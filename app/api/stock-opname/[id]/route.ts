@@ -1,678 +1,212 @@
 import { NextRequest, NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 
-// =================================
-// GET DETAIL STOCK OPNAME
-// =================================
+/*
+ * Stock Opname Pusat - detail, simpan hasil hitung, dan hapus draft.
+ * Route ini tidak mengubah Barang.stock. Penyesuaian stok hanya boleh
+ * dilakukan melalui proses pengesahan yang terpisah.
+ */
+
+async function getCurrentUser() {
+  try {
+    const cookieStore = await cookies();
+    const session = cookieStore.get("erp-session") ?? cookieStore.get("session");
+    if (!session) return null;
+
+    let sessionData: any;
+    try {
+      sessionData = JSON.parse(session.value);
+    } catch {
+      return null;
+    }
+
+    if (!sessionData?.id) return null;
+    const user = await prisma.user.findUnique({ where: { id: Number(sessionData.id) } });
+    return user?.active ? user : null;
+  } catch (error) {
+    console.error("STOCK OPNAME DETAIL AUTH ERROR:", error);
+    return null;
+  }
+}
+
+function isPusatUser(user: any) {
+  return Boolean(user && (user.outletId === null || user.outletId === undefined));
+}
+
+async function authorizePusat() {
+  const user = await getCurrentUser();
+  if (!user) {
+    return { user: null, response: NextResponse.json({ success: false, message: "Session user tidak ditemukan." }, { status: 401 }) };
+  }
+  if (!isPusatUser(user)) {
+    return { user: null, response: NextResponse.json({ success: false, message: "Stock Opname ini khusus untuk user Pusat." }, { status: 403 }) };
+  }
+  return { user, response: null };
+}
+
+function serializeOpname(opname: any) {
+  return {
+    id: opname.id,
+    code: opname.code,
+    date: opname.date,
+    type: opname.type,
+    status: opname.status,
+    outletId: null,
+    totalItem: opname.items.length,
+    totalDifference: opname.items.reduce((sum: number, item: any) => sum + Number(item.difference || 0), 0),
+    items: opname.items.map((item: any) => ({
+      id: item.id,
+      barangId: item.barangId,
+      code: item.barang?.code ?? null,
+      barcode: item.barang?.barcode ?? null,
+      name: item.barang?.name ?? "Barang tidak ditemukan",
+      unit: item.barang?.unit ?? null,
+      systemQty: Number(item.systemQty || 0),
+      physicalQty: Number(item.physicalQty || 0),
+      difference: Number(item.difference || 0),
+      note: item.note ?? null,
+    })),
+  };
+}
 
 export async function GET(
-  req: NextRequest,
-  {
-    params,
-  }: {
-    params: Promise<{
-      id: string;
-    }>;
-  }
+  _req: NextRequest,
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params;
+    const auth = await authorizePusat();
+    if (auth.response) return auth.response;
 
-    const opnameId = Number(id);
-
-    if (!Number.isInteger(opnameId) || opnameId <= 0) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "ID tidak valid",
-        },
-        {
-          status: 400,
-        }
-      );
+    const { id: rawId } = await context.params;
+    const id = Number(rawId);
+    if (!Number.isInteger(id) || id <= 0) {
+      return NextResponse.json({ success: false, message: "ID Stock Opname tidak valid." }, { status: 400 });
     }
 
-    const opname =
-      await prisma.stockOpname.findUnique({
-        where: {
-          id: opnameId,
-        },
-
-        include: {
-          items: {
-            include: {
-              barang: true,
-            },
-
-            orderBy: {
-              id: "asc",
-            },
-          },
-        },
-      });
+    const opname = await prisma.stockOpname.findFirst({
+      where: { id, outletId: null },
+      include: { items: { include: { barang: true }, orderBy: { id: "asc" } } },
+    });
 
     if (!opname) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Stock Opname tidak ditemukan",
-        },
-        {
-          status: 404,
-        }
-      );
+      return NextResponse.json({ success: false, message: "Stock Opname Pusat tidak ditemukan." }, { status: 404 });
     }
 
-    return NextResponse.json({
-      success: true,
-
-      data: {
-        ...opname,
-
-        items: opname.items.map((item) => ({
-          ...item,
-
-          difference:
-            item.physicalQty -
-            item.systemQty,
-        })),
-      },
-    });
+    return NextResponse.json({ success: true, data: serializeOpname(opname) });
   } catch (error) {
-    console.error(
-      "GET STOCK OPNAME DETAIL ERROR:",
-      error
-    );
-
-    return NextResponse.json(
-      {
-        success: false,
-        message:
-          "Gagal mengambil detail",
-      },
-      {
-        status: 500,
-      }
-    );
+    console.error("GET STOCK OPNAME DETAIL ERROR:", error);
+    return NextResponse.json({ success: false, message: "Gagal mengambil detail Stock Opname." }, { status: 500 });
   }
 }
-
-// =================================
-// UPDATE QTY FISIK
-// =================================
 
 export async function PATCH(
-  req: NextRequest
-) {
-  try {
-    const body = await req.json();
-
-    const itemId = Number(
-      body.itemId
-    );
-
-    const physicalQty = Number(
-      body.physicalQty
-    );
-
-    if (
-      !Number.isInteger(itemId) ||
-      itemId <= 0
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Item ID tidak valid",
-        },
-        {
-          status: 400,
-        }
-      );
-    }
-
-    if (
-      !Number.isFinite(
-        physicalQty
-      ) ||
-      physicalQty < 0
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Physical Qty tidak valid",
-        },
-        {
-          status: 400,
-        }
-      );
-    }
-
-    const item =
-      await prisma.stockOpnameItem.findUnique(
-        {
-          where: {
-            id: itemId,
-          },
-
-          include: {
-            opname: true,
-          },
-        }
-      );
-
-    if (!item) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Item tidak ditemukan",
-        },
-        {
-          status: 404,
-        }
-      );
-    }
-
-    // =================================
-    // TIDAK BOLEH EDIT SETELAH APPROVED
-    // =================================
-
-    if (
-      item.opname.status ===
-      "APPROVED"
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Stock Opname sudah disahkan dan tidak dapat diubah",
-        },
-        {
-          status: 400,
-        }
-      );
-    }
-
-    const difference =
-      physicalQty -
-      item.systemQty;
-
-    await prisma.stockOpnameItem.update(
-      {
-        where: {
-          id: itemId,
-        },
-
-        data: {
-          physicalQty,
-          difference,
-        },
-      }
-    );
-
-    return NextResponse.json({
-      success: true,
-      message:
-        "Qty berhasil disimpan",
-    });
-  } catch (error) {
-    console.error(
-      "UPDATE STOCK OPNAME ERROR:",
-      error
-    );
-
-    return NextResponse.json(
-      {
-        success: false,
-        message:
-          "Update qty gagal",
-      },
-      {
-        status: 500,
-      }
-    );
-  }
-}
-
-// =================================
-// APPROVE STOCK OPNAME
-// =================================
-
-export async function POST(
   req: NextRequest,
-  {
-    params,
-  }: {
-    params: Promise<{
-      id: string;
-    }>;
-  }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params;
+    const auth = await authorizePusat();
+    if (auth.response) return auth.response;
 
-    const opnameId = Number(id);
-
-    if (
-      !Number.isInteger(opnameId) ||
-      opnameId <= 0
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "ID tidak valid",
-        },
-        {
-          status: 400,
-        }
-      );
+    const { id: rawId } = await context.params;
+    const id = Number(rawId);
+    if (!Number.isInteger(id) || id <= 0) {
+      return NextResponse.json({ success: false, message: "ID Stock Opname tidak valid." }, { status: 400 });
     }
 
-    const opname =
-      await prisma.stockOpname.findUnique(
-        {
-          where: {
-            id: opnameId,
-          },
+    const body = await req.json().catch(() => null);
+    if (!body || !Array.isArray(body.items)) {
+      return NextResponse.json({ success: false, message: "Rincian hasil pemeriksaan tidak valid." }, { status: 400 });
+    }
 
-          include: {
-            items: true,
-          },
-        }
-      );
+    const opname = await prisma.stockOpname.findFirst({
+      where: { id, outletId: null },
+      include: { items: { select: { id: true, systemQty: true } } },
+    });
 
     if (!opname) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Stock Opname tidak ditemukan",
-        },
-        {
-          status: 404,
-        }
-      );
+      return NextResponse.json({ success: false, message: "Stock Opname Pusat tidak ditemukan." }, { status: 404 });
+    }
+    if (opname.status === "APPROVED" || opname.status === "CLOSED") {
+      return NextResponse.json({ success: false, message: "Stock Opname sudah disahkan dan tidak dapat diubah." }, { status: 409 });
     }
 
-    // =================================
-    // JANGAN APPROVE DUA KALI
-    // =================================
+    const knownItems = new Map(opname.items.map((item) => [item.id, item]));
+    const seen = new Set<number>();
+    const updates: Array<{ id: number; physicalQty: number; note: string | null; difference: number }> = [];
 
-    if (
-      opname.status ===
-      "APPROVED"
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Stock Opname sudah approve",
-        },
-        {
-          status: 400,
-        }
-      );
+    for (const rawItem of body.items) {
+      const itemId = Number(rawItem?.id);
+      const physicalQty = Number(rawItem?.physicalQty);
+      if (!Number.isInteger(itemId) || !knownItems.has(itemId) || seen.has(itemId)) {
+        return NextResponse.json({ success: false, message: "Ada item yang tidak valid atau bukan bagian dari sesi opname ini." }, { status: 400 });
+      }
+      if (!Number.isFinite(physicalQty) || physicalQty < 0) {
+        return NextResponse.json({ success: false, message: "Jumlah stok fisik harus berupa angka valid dan tidak boleh negatif." }, { status: 400 });
+      }
+      const note = rawItem?.note == null ? null : String(rawItem.note).trim().slice(0, 500) || null;
+      const systemQty = Number(knownItems.get(itemId)!.systemQty || 0);
+      updates.push({ id: itemId, physicalQty, note, difference: physicalQty - systemQty });
+      seen.add(itemId);
     }
 
-    // =================================
-    // PASTIKAN ADA ITEM
-    // =================================
-
-    if (
-      opname.items.length === 0
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Stock Opname tidak memiliki item",
-        },
-        {
-          status: 400,
-        }
-      );
+    if (updates.length !== knownItems.size) {
+      return NextResponse.json({ success: false, message: "Semua item harus dikirim saat menyimpan hasil pemeriksaan." }, { status: 400 });
     }
 
     await prisma.$transaction(
-      async (tx) => {
-        for (
-          const item of opname.items
-        ) {
-          const difference =
-            item.physicalQty -
-            item.systemQty;
-
-          // =================================
-          // 1. UPDATE BARANG.STOCK
-          // =================================
-
-          await tx.barang.update({
-            where: {
-              id: item.barangId,
-            },
-
-            data: {
-              stock:
-                item.physicalQty,
-            },
-          });
-
-          // =================================
-          // 2. UPDATE / CREATE INVENTORY
-          // =================================
-
-          const inventory =
-            await tx.inventory.findUnique(
-              {
-                where: {
-                  barangId:
-                    item.barangId,
-                },
-              }
-            );
-
-          if (inventory) {
-            const availableStock =
-              Math.max(
-                item.physicalQty -
-                  inventory.reservedStock,
-                0
-              );
-
-            await tx.inventory.update(
-              {
-                where: {
-                  barangId:
-                    item.barangId,
-                },
-
-                data: {
-                  stock:
-                    item.physicalQty,
-
-                  availableStock,
-                },
-              }
-            );
-          } else {
-            await tx.inventory.create({
-              data: {
-                barangId:
-                  item.barangId,
-
-                warehouse:
-                  "MAIN",
-
-                stock:
-                  item.physicalQty,
-
-                reservedStock:
-                  0,
-
-                availableStock:
-                  item.physicalQty,
-
-                minimumStock:
-                  0,
-
-                maximumStock:
-                  0,
-
-                lastPurchase:
-                  0,
-
-                averageCost:
-                  0,
-              },
-            });
-          }
-
-          // =================================
-          // 3. STOCK CARD
-          // =================================
-
-          if (
-            difference !== 0
-          ) {
-            await tx.stockCard.create(
-              {
-                data: {
-                  barangId:
-                    item.barangId,
-
-                  trxType:
-                    "STOCK_OPNAME",
-
-                  trxNumber:
-                    opname.code,
-
-                  qtyIn:
-                    difference > 0
-                      ? difference
-                      : 0,
-
-                  qtyOut:
-                    difference < 0
-                      ? Math.abs(
-                          difference
-                        )
-                      : 0,
-
-                  balance:
-                    item.physicalQty,
-
-                  note:
-                    `Penyesuaian Stock Opname ${opname.code}`,
-                },
-              }
-            );
-
-            // =================================
-            // 4. STOCK OPNAME HISTORY
-            // =================================
-
-            await tx.stockOpnameHistory.create(
-              {
-                data: {
-                  opnameId:
-                    opname.id,
-
-                  barangId:
-                    item.barangId,
-
-                  systemQty:
-                    item.systemQty,
-
-                  physicalQty:
-                    item.physicalQty,
-
-                  difference,
-
-                  createdBy: 1,
-                },
-              }
-            );
-          }
-        }
-
-        // =================================
-        // 5. UPDATE STATUS OPNAME
-        // =================================
-
-        await tx.stockOpname.update({
-          where: {
-            id: opnameId,
-          },
-
-          data: {
-            status:
-              "APPROVED",
-
-            approvedBy: 1,
-          },
-        });
-
-        // =================================
-        // 6. HISTORY GLOBAL ERP
-        // =================================
-
-        await tx.history.create({
-          data: {
-            transactionType:
-              "STOCK_OPNAME",
-
-            referenceNumber:
-              opname.code,
-
-            description:
-              `Approve Stock Opname ${opname.code}`,
-
-            userId: 1,
-          },
-        });
-      }
+      updates.map((item) => prisma.stockOpnameItem.update({
+        where: { id: item.id },
+        data: { physicalQty: item.physicalQty, difference: item.difference, note: item.note },
+      }))
     );
+
+    const updated = await prisma.stockOpname.findFirst({
+      where: { id, outletId: null },
+      include: { items: { include: { barang: true }, orderBy: { id: "asc" } } },
+    });
+
+    if (!updated) {
+      return NextResponse.json({ success: false, message: "Data opname tidak ditemukan setelah disimpan." }, { status: 404 });
+    }
 
     return NextResponse.json({
       success: true,
-
-      message:
-        "Stock Opname berhasil approve",
+      message: "Hasil pemeriksaan berhasil disimpan. Stok sistem belum diubah.",
+      data: serializeOpname(updated),
     });
   } catch (error) {
-    console.error(
-      "APPROVE STOCK OPNAME ERROR:",
-      error
-    );
-
-    return NextResponse.json(
-      {
-        success: false,
-        message:
-          "Approve gagal",
-      },
-      {
-        status: 500,
-      }
-    );
+    console.error("SAVE STOCK OPNAME DETAIL ERROR:", error);
+    return NextResponse.json({ success: false, message: "Gagal menyimpan hasil pemeriksaan Stock Opname." }, { status: 500 });
   }
 }
 
-// =================================
-// DELETE STOCK OPNAME
-// =================================
-
 export async function DELETE(
-  req: NextRequest,
-  {
-    params,
-  }: {
-    params: Promise<{
-      id: string;
-    }>;
-  }
+  _req: NextRequest,
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params;
+    const auth = await authorizePusat();
+    if (auth.response) return auth.response;
 
-    const opnameId = Number(id);
-
-    if (
-      !Number.isInteger(opnameId) ||
-      opnameId <= 0
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "ID tidak valid",
-        },
-        {
-          status: 400,
-        }
-      );
+    const { id: rawId } = await context.params;
+    const id = Number(rawId);
+    if (!Number.isInteger(id) || id <= 0) {
+      return NextResponse.json({ success: false, message: "ID Stock Opname tidak valid." }, { status: 400 });
     }
 
-    // =================================
-    // CARI STOCK OPNAME
-    // =================================
-
-    const opname =
-      await prisma.stockOpname.findUnique(
-        {
-          where: {
-            id: opnameId,
-          },
-        }
-      );
-
+    const opname = await prisma.stockOpname.findFirst({ where: { id, outletId: null } });
     if (!opname) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Stock Opname tidak ditemukan",
-        },
-        {
-          status: 404,
-        }
-      );
+      return NextResponse.json({ success: false, message: "Stock Opname Pusat tidak ditemukan." }, { status: 404 });
+    }
+    if (opname.status === "APPROVED" || opname.status === "CLOSED") {
+      return NextResponse.json({ success: false, message: "Stock Opname yang sudah disahkan tidak dapat dihapus." }, { status: 409 });
     }
 
-    // =================================
-    // OPNAME YANG SUDAH APPROVED
-    // TIDAK BOLEH DIHAPUS
-    // =================================
-
-    if (
-      opname.status ===
-      "APPROVED"
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Stock Opname yang sudah APPROVED tidak dapat dihapus",
-        },
-        {
-          status: 400,
-        }
-      );
-    }
-
-    // =================================
-    // HANYA COUNTING YANG BOLEH DIHAPUS
-    // =================================
-
-    await prisma.stockOpname.delete({
-      where: {
-        id: opnameId,
-      },
-    });
-
-    return NextResponse.json({
-      success: true,
-
-      message:
-        "Stock Opname berhasil dihapus",
-    });
+    await prisma.stockOpname.delete({ where: { id } });
+    return NextResponse.json({ success: true, message: "Stock Opname berhasil dihapus." });
   } catch (error) {
-    console.error(
-      "DELETE STOCK OPNAME ERROR:",
-      error
-    );
-
-    return NextResponse.json(
-      {
-        success: false,
-        message:
-          "Gagal menghapus Stock Opname",
-      },
-      {
-        status: 500,
-      }
-    );
+    console.error("DELETE STOCK OPNAME ERROR:", error);
+    return NextResponse.json({ success: false, message: "Gagal menghapus Stock Opname." }, { status: 500 });
   }
 }

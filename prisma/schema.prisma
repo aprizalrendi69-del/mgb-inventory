@@ -41,6 +41,9 @@ model User {
   outletTransferCommentMentions OutletTransferCommentMention[]
   payableReminderLogs           PayableReminderLog[]
   whatsappPhone                 String?
+  hostedCallRooms               CallRoom[]          @relation("CallRoomHost")
+  callParticipants              CallParticipant[]
+  sentCallSignals               CallSignal[]         @relation("CallSignalSender")
 }
 
 model Outlet {
@@ -75,6 +78,7 @@ model Outlet {
   stockMutations    StockMutation[]
   outletAdjustments OutletAdjustment[]
   inventoryMonthly  OutletInventoryMonthly[]
+  financialEntries  FinancialManualEntry[]
 }
 
 model OutletStockOut {
@@ -1497,4 +1501,72 @@ model PayableReminderLog {
   @@index([userId, createdAt])
   @@index([payableId, stage])
   @@index([whatsappStatus])
+}
+
+
+model CallRoom {
+  id             Int               @id @default(autoincrement())
+  roomCode       String            @unique
+  kind           String            @default("DIRECT")
+  mediaMode      String            @default("VIDEO")
+  status         String            @default("RINGING")
+  conversationId Int?
+  hostId         Int
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  endedAt        DateTime?
+  host           User              @relation("CallRoomHost", fields: [hostId], references: [id], onDelete: Cascade)
+  participants   CallParticipant[]
+  signals        CallSignal[]
+  @@index([status, createdAt])
+  @@index([conversationId])
+}
+
+model CallParticipant {
+  id         Int      @id @default(autoincrement())
+  roomId     Int
+  userId     Int
+  status     String   @default("RINGING")
+  joinedAt   DateTime?
+  leftAt     DateTime?
+  createdAt  DateTime @default(now())
+  room       CallRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([roomId, userId])
+  @@index([userId, status])
+  @@index([roomId, status])
+}
+
+model CallSignal {
+  id         Int      @id @default(autoincrement())
+  roomId     Int
+  fromUserId Int
+  toUserId   Int?
+  type       String
+  payload    String
+  createdAt  DateTime @default(now())
+  room       CallRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  sender     User     @relation("CallSignalSender", fields: [fromUserId], references: [id], onDelete: Cascade)
+  @@index([roomId, id])
+  @@index([toUserId, id])
+}
+
+
+model FinancialManualEntry {
+  id          Int      @id @default(autoincrement())
+  date        DateTime
+  outletId    Int?
+  category    String
+  accountCode String?
+  description String
+  amount      Float
+  entryType   String   @default("EXPENSE")
+  createdBy   Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  outlet      Outlet?  @relation(fields: [outletId], references: [id])
+
+  @@index([date])
+  @@index([outletId])
+  @@index([entryType])
 }

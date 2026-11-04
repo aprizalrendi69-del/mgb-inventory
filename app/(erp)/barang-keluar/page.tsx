@@ -94,6 +94,10 @@ export default function BarangKeluarPage() {
   const [processingRequestId, setProcessingRequestId] = useState<number | null>(
     null
   );
+  const [requestActionFeedback, setRequestActionFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   const [expandedRequestId, setExpandedRequestId] = useState<number | null>(
     null
@@ -549,36 +553,11 @@ export default function BarangKeluarPage() {
   // =========================================================
 
   async function approveDeliveryRequest(id: number) {
-    const request = deliveryRequests.find(
-      (item) => Number(item.id) === Number(id)
-    );
+    // Approve langsung dijalankan tanpa confirm/alert bawaan browser.
+    // Approve tidak mengurangi stock pusat, termasuk ketika stock kurang/kosong.
+    if (processingRequestId !== null) return;
 
-    /*
-     * PENTING:
-     * APPROVE DELIVERY REQUEST TIDAK BOLEH DIBLOKIR OLEH STOCK.
-     *
-     * Delivery Request adalah dokumen permintaan/replenishment.
-     * Jadi request tetap dapat di-approve walaupun:
-     * - stock pusat = 0
-     * - stock pusat kurang dari qty request
-     *
-     * Validasi stock tetap berlaku untuk jalur BARANG KELUAR MANUAL
-     * melalui cart/simpan() dan tidak diubah di sini.
-     */
-    const hasInsufficientStock =
-      request && requestHasInsufficientStock(request);
-
-    const confirmMessage = hasInsufficientStock
-      ? "Delivery Request ini memiliki item dengan stock pusat kurang atau kosong.\n\n" +
-        "Request tetap dapat di-APPROVE karena validasi stock tidak digunakan untuk memblokir Delivery Request.\n\n" +
-        "Lanjutkan APPROVE?"
-      : "Approve Delivery Request ini?\n\nApprove tidak akan mengurangi stock pusat.";
-
-    const yakin = confirm(confirmMessage);
-
-    if (!yakin) {
-      return;
-    }
+    setRequestActionFeedback(null);
 
     try {
       setProcessingRequestId(id);
@@ -598,13 +577,18 @@ export default function BarangKeluarPage() {
         );
       }
 
-      alert(json.message || "Delivery Request berhasil di-approve");
+      setRequestActionFeedback({
+        type: "success",
+        message: json.message || "Delivery Request berhasil di-approve.",
+      });
 
       await loadDeliveryRequests();
     } catch (error: any) {
       console.error("APPROVE DELIVERY REQUEST ERROR:", error);
-
-      alert(error?.message || "Gagal approve Delivery Request");
+      setRequestActionFeedback({
+        type: "error",
+        message: error?.message || "Gagal approve Delivery Request",
+      });
     } finally {
       setProcessingRequestId(null);
     }
@@ -615,37 +599,12 @@ export default function BarangKeluarPage() {
   // =========================================================
 
   async function processDeliveryRequest(id: number) {
-    const request = deliveryRequests.find(
-      (item) => Number(item.id) === Number(id)
-    );
+    // Proses langsung menjadi Delivery Order DRAFT tanpa confirm/alert.
+    // Stock pusat belum dikurangi pada tahap ini. Validasi stock untuk
+    // barang keluar manual tetap berjalan seperti sebelumnya.
+    if (processingRequestId !== null) return;
 
-    /*
-     * PENTING:
-     * PROCESS DELIVERY REQUEST JUGA TIDAK DIBLOKIR OLEH STOCK.
-     *
-     * Request boleh dipindahkan menjadi Delivery Order DRAFT walaupun
-     * stock pusat kosong/kurang. Stock pusat BELUM dikurangi pada tahap
-     * process ini.
-     *
-     * Jalur BARANG KELUAR MANUAL tetap menggunakan validasi stock yang
-     * sudah ada pada tambahKeCart()/simpan() dan tidak disentuh.
-     */
-    const hasInsufficientStock =
-      request && requestHasInsufficientStock(request);
-
-    const confirmMessage = hasInsufficientStock
-      ? "Delivery Request ini memiliki item dengan stock pusat kurang atau kosong.\n\n" +
-        "Request tetap dapat diproses menjadi Delivery Order DRAFT.\n" +
-        "Stock pusat belum akan berkurang pada tahap ini.\n\n" +
-        "Lanjutkan proses Delivery?"
-      : "Proses Delivery Request ini menjadi Delivery Order DRAFT?\n\n" +
-        "Stock pusat belum akan berkurang.";
-
-    const yakin = confirm(confirmMessage);
-
-    if (!yakin) {
-      return;
-    }
+    setRequestActionFeedback(null);
 
     try {
       setProcessingRequestId(id);
@@ -668,25 +627,24 @@ export default function BarangKeluarPage() {
       const delivery = json.data?.delivery;
 
       setDeliveryRequests((prev) =>
-        prev.filter((request) => request.id !== id)
+        prev.filter((item) => Number(item.id) !== Number(id))
       );
 
-      if (requestDetail?.id === id) {
+      if (Number(requestDetail?.id) === Number(id)) {
         setShowRequestDetail(false);
         setRequestDetail(null);
       }
 
-      if (expandedRequestId === id) {
+      if (Number(expandedRequestId) === Number(id)) {
         setExpandedRequestId(null);
       }
 
-      alert(
-        `Delivery Request berhasil diproses.\n\n` +
-          `Delivery: ${delivery?.number || "-"}\n` +
-          `Status: DRAFT\n\n` +
-          `Request sudah dipindahkan ke proses Delivery.\n` +
-          `Stock pusat belum berkurang.`
-      );
+      setRequestActionFeedback({
+        type: "success",
+        message:
+          `Delivery Request berhasil diproses menjadi ${delivery?.number || "Delivery Order DRAFT"}. ` +
+          "Stock pusat belum berkurang.",
+      });
 
       await loadDeliveryRequests();
 
@@ -694,8 +652,10 @@ export default function BarangKeluarPage() {
       // Tidak ada redirect / confirm untuk membuka halaman detail Delivery.
     } catch (error: any) {
       console.error("PROCESS DELIVERY REQUEST ERROR:", error);
-
-      alert(error?.message || "Gagal memproses Delivery Request");
+      setRequestActionFeedback({
+        type: "error",
+        message: error?.message || "Gagal memproses Delivery Request",
+      });
     } finally {
       setProcessingRequestId(null);
     }
@@ -3082,6 +3042,33 @@ export default function BarangKeluarPage() {
               </div>
             </div>
           </div>
+
+          {requestActionFeedback && (
+            <div
+              role="status"
+              aria-live="polite"
+              className={`mx-5 mt-4 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm md:mx-6 ${
+                requestActionFeedback.type === "success"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300"
+                  : "border-red-200 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300"
+              }`}
+            >
+              {requestActionFeedback.type === "success" ? (
+                <CircleCheck size={17} className="mt-0.5 shrink-0" />
+              ) : (
+                <AlertTriangle size={17} className="mt-0.5 shrink-0" />
+              )}
+              <p className="min-w-0 flex-1">{requestActionFeedback.message}</p>
+              <button
+                type="button"
+                onClick={() => setRequestActionFeedback(null)}
+                aria-label="Tutup pemberitahuan"
+                className="rounded-md p-0.5 opacity-70 transition hover:opacity-100"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          )}
 
           <div className="p-5 md:p-6">
             {loadingRequests ? (

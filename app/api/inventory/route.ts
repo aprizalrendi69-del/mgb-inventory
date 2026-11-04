@@ -14,8 +14,9 @@ import { cookies } from "next/headers";
  * 1. Default periode = bulan berjalan.
  *
  * 2. Stock Awal bulan:
- *    = physicalQty dari StockOpname APPROVED
- *      bulan kalender sebelumnya.
+ *    = physicalQty APPROVED terbaru per barang pada bulan
+ *      kalender sebelumnya (opname pusat/outletId null).
+ *      Mendukung opname parsial/bertahap.
  *
  *    BUKAN:
  *    - Barang.stock
@@ -537,6 +538,7 @@ export async function GET(
 
           inventory: {
             select: {
+              warehouse: true,
               stock: true,
               reservedStock: true,
               availableStock: true,
@@ -572,8 +574,8 @@ export async function GET(
      * Yang menjadi opening adalah physicalQty.
      * --------------------------------------------------------
      */
-    const previousApprovedOpname =
-      await prisma.stockOpname.findFirst({
+    const previousApprovedOpnames =
+      await prisma.stockOpname.findMany({
         where: {
           outletId: null,
           status: "APPROVED",
@@ -583,12 +585,8 @@ export async function GET(
           },
         },
         orderBy: [
-          {
-            date: "desc",
-          },
-          {
-            id: "desc",
-          },
+          { date: "desc" },
+          { id: "desc" },
         ],
         select: {
           id: true,
@@ -605,21 +603,31 @@ export async function GET(
         },
       });
 
+    // Dokumen opname terbaru untuk metadata laporan.
+    const previousApprovedOpname =
+      previousApprovedOpnames[0] ?? null;
+
     /**
-     * Map:
-     * barangId -> physicalQty
+     * Opening per barang menggunakan physicalQty APPROVED terbaru
+     * yang tercatat untuk barang tersebut pada bulan sebelumnya.
+     * Ini mendukung opname parsial/bertahap: barang yang tidak
+     * tercantum pada dokumen terbaru tetap memakai hitungan valid
+     * dari opname APPROVED sebelumnya di bulan yang sama.
+     *
+     * Urutan query DESC membuat item pertama per barang adalah
+     * hasil hitung fisik paling baru.
      */
     const openingByBarang =
       new Map<number, number>();
 
-    if (previousApprovedOpname) {
-      for (
-        const item of previousApprovedOpname.items
-      ) {
-        openingByBarang.set(
-          item.barangId,
-          Number(item.physicalQty) || 0,
-        );
+    for (const opname of previousApprovedOpnames) {
+      for (const item of opname.items) {
+        if (!openingByBarang.has(item.barangId)) {
+          openingByBarang.set(
+            item.barangId,
+            Number(item.physicalQty) || 0,
+          );
+        }
       }
     }
 
@@ -845,12 +853,13 @@ export async function GET(
          *
          * Inventory.stock hanya dipakai di sini.
          */
+        // Laporan pusat hanya membaca Inventory gudang MAIN.
+        // Barang.stock tidak dijadikan fallback karena dapat stale
+        // atau tidak sinkron dengan ledger Inventory.
         const liveInventoryStock =
-          Number(
-            barang.inventory?.stock ??
-              barang.stock ??
-              0,
-          );
+          barang.inventory?.warehouse === "MAIN"
+            ? Number(barang.inventory.stock) || 0
+            : 0;
 
         const endingStock =
           currentMonth
@@ -1126,11 +1135,9 @@ export async function GET(
 
           availableStock:
             roundNumber(
-              Number(
-                barang.inventory
-                  ?.availableStock ??
-                  liveInventoryStock,
-              ),
+              barang.inventory?.warehouse === "MAIN"
+                ? Number(barang.inventory.availableStock) || 0
+                : 0,
             ),
 
           /**
@@ -1408,8 +1415,7 @@ export async function GET(
           ),
 
         itemCount:
-          previousApprovedOpname
-            ?.items.length ?? 0,
+          openingByBarang.size,
       },
 
       ending: {

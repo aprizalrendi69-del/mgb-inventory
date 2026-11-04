@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
 
 import {
   AlertTriangle,
@@ -1558,9 +1560,354 @@ export default function InventoryPage() {
     directionFilter !== "ALL";
 
   /* =======================================================
+   * PREMIUM PDF EXPORT — MUTASI STOCK
+   * ======================================================= */
+  async function downloadMutationPdf() {
+    if (!filteredData.length) {
+      setErrorMessage("Tidak ada data mutasi untuk diekspor. Sesuaikan filter terlebih dahulu.");
+      return;
+    }
+
+    try {
+      const doc = new jsPDF({
+        orientation: "landscape",
+        unit: "mm",
+        format: "a4",
+        compress: true,
+      });
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = { left: 8, right: 8, top: 35, bottom: 14 };
+      const generatedAt = new Date().toLocaleString("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
+
+      const navy: [number, number, number] = [22, 48, 42];
+      const emerald: [number, number, number] = [55, 112, 91];
+      const muted: [number, number, number] = [100, 116, 110];
+
+      const drawHeader = () => {
+        doc.setFillColor(...navy);
+        doc.rect(0, 0, pageWidth, 25, "F");
+        doc.setFillColor(...emerald);
+        doc.rect(0, 25, pageWidth, 2, "F");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(15);
+        doc.text("PT. MITRA GARAM BOGATAMA", margin.left, 9);
+        doc.setFontSize(10);
+        doc.text("LAPORAN MUTASI STOCK PUSAT", margin.left, 16);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.text(`Periode: ${formatDate(effectiveDateFrom)} – ${formatDate(effectiveDateTo)}`, margin.left, 21);
+
+        doc.setFontSize(8);
+        doc.text(`Dicetak: ${generatedAt}`, pageWidth - margin.right, 10, { align: "right" });
+        doc.text(`Bulan laporan: ${monthLabel}`, pageWidth - margin.right, 16, { align: "right" });
+        doc.text("Dokumen internal • Persediaan & kontrol biaya", pageWidth - margin.right, 21, { align: "right" });
+      };
+
+      const detailRows: (string | number)[][] = [];
+      let transactionCount = 0;
+
+      filteredData.forEach((row, index) => {
+        const transactions = getTransactions(row);
+        const status = getRowEnding(row) <= getRowMinStock(row) ? "KRITIS" : "AMAN";
+        const common = {
+          code: getRowCode(row),
+          name: getRowName(row),
+          unit: getRowUnit(row),
+        };
+
+        if (transactions.length) {
+          transactions.forEach((trx, trxIndex) => {
+            const direction = getTransactionDirection(trx);
+            const qty = getTransactionQty(trx);
+            const unitCost = getTransactionUnitCost(trx);
+            const totalCost = getTransactionCost(trx) || qty * unitCost;
+            detailRows.push([
+              String(index + 1),
+              common.code,
+              common.name,
+              common.unit,
+              trxIndex === 0 ? formatNumber(getRowOpening(row)) : "—",
+              direction === "IN" ? formatNumber(qty) : "—",
+              direction === "OUT" ? formatNumber(qty) : "—",
+              trxIndex === transactions.length - 1 ? formatNumber(getRowEnding(row)) : "—",
+              formatDateTime(getTransactionDate(trx)),
+              String(trx.reference ?? trx.referenceNo ?? trx.number ?? "-"),
+              direction || "-",
+              String(trx.note ?? trx.description ?? trx.source ?? "-"),
+              formatCurrency(unitCost),
+              formatCurrency(totalCost),
+              trxIndex === 0 ? status : "",
+            ]);
+            transactionCount += 1;
+          });
+        } else {
+          detailRows.push([
+            String(index + 1), common.code, common.name, common.unit,
+            formatNumber(getRowOpening(row)), formatNumber(getRowIn(row)),
+            formatNumber(getRowOut(row)), formatNumber(getRowEnding(row)),
+            "—", "—", "RINGKASAN", "Rincian transaksi tidak disediakan API",
+            formatCurrency(getRowCost(row)), formatCurrency(getRowEndingValue(row)), status,
+          ]);
+        }
+      });
+
+      const summaryRows = [
+        ["Jumlah item", String(filteredData.length), "Total barang masuk", formatNumber(filteredData.reduce((n, r) => n + getRowIn(r), 0))],
+        ["Total barang keluar", formatNumber(filteredData.reduce((n, r) => n + getRowOut(r), 0)), "Nilai barang masuk", formatCurrency(filteredData.reduce((n, r) => n + getRowIncomingCost(r), 0))],
+        ["Nilai barang keluar", formatCurrency(filteredData.reduce((n, r) => n + getRowOutgoingCost(r), 0)), "Estimasi nilai stock akhir", formatCurrency(filteredData.reduce((n, r) => n + getRowEndingValue(r), 0))],
+        ["Stock kritis", String(filteredData.filter((r) => getRowEnding(r) <= getRowMinStock(r)).length), "Stock aman", String(filteredData.filter((r) => getRowEnding(r) > getRowMinStock(r)).length)],
+      ];
+
+      drawHeader();
+      doc.setTextColor(...navy);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9);
+      doc.text("RINGKASAN EKSEKUTIF", margin.left, 32);
+
+      autoTable(doc, {
+        startY: 35,
+        margin: { left: margin.left, right: margin.right },
+        head: [["Indikator", "Nilai", "Indikator", "Nilai"]],
+        body: summaryRows,
+        theme: "grid",
+        styles: { font: "helvetica", fontSize: 7, cellPadding: 2.1, textColor: [44, 59, 53], lineColor: [220, 230, 224], lineWidth: 0.15 },
+        headStyles: { fillColor: emerald, textColor: 255, fontStyle: "bold" },
+        alternateRowStyles: { fillColor: [246, 250, 247] },
+        columnStyles: { 0: { cellWidth: 48 }, 1: { cellWidth: 37, halign: "right" }, 2: { cellWidth: 55 }, 3: { halign: "right" } },
+      });
+
+      const afterSummary = (doc as any).lastAutoTable?.finalY ?? 63;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9);
+      doc.setTextColor(...navy);
+      doc.text("RINCIAN MUTASI PER ITEM", margin.left, afterSummary + 7);
+
+      autoTable(doc, {
+        startY: afterSummary + 10,
+        margin,
+        tableWidth: pageWidth - margin.left - margin.right,
+        head: [[
+          "No", "Kode", "Nama Barang", "Unit", "Stock Awal",
+          "Masuk", "Keluar", "Stock Akhir", "Tanggal / Waktu",
+          "Referensi", "Arah", "Catatan / Sumber", "Cost / Unit",
+          "Nilai Transaksi", "Status",
+        ]],
+        body: detailRows,
+        theme: "grid",
+        showHead: "everyPage",
+        styles: {
+          font: "helvetica",
+          fontSize: 6.2,
+          cellPadding: 1.65,
+          overflow: "linebreak",
+          valign: "middle",
+          textColor: [42, 54, 49],
+          lineColor: [220, 230, 224],
+          lineWidth: 0.12,
+        },
+        headStyles: {
+          fillColor: navy,
+          textColor: [255, 255, 255],
+          fontStyle: "bold",
+          halign: "center",
+          cellPadding: 2.2,
+        },
+        alternateRowStyles: { fillColor: [247, 250, 248] },
+        columnStyles: {
+          0: { cellWidth: 7, halign: "center" },
+          1: { cellWidth: 18 },
+          2: { cellWidth: 34 },
+          3: { cellWidth: 12, halign: "center" },
+          4: { cellWidth: 16, halign: "right" },
+          5: { cellWidth: 14, halign: "right" },
+          6: { cellWidth: 14, halign: "right" },
+          7: { cellWidth: 16, halign: "right" },
+          8: { cellWidth: 23 },
+          9: { cellWidth: 21 },
+          10: { cellWidth: 13, halign: "center" },
+          11: { cellWidth: 39 },
+          12: { cellWidth: 20, halign: "right" },
+          13: { cellWidth: 22, halign: "right" },
+          14: { cellWidth: 12, halign: "center" },
+        },
+        didDrawPage: () => {
+          drawHeader();
+          const pageNumber = (doc as any).internal.getNumberOfPages();
+          doc.setDrawColor(218, 228, 222);
+          doc.line(margin.left, pageHeight - 10, pageWidth - margin.right, pageHeight - 10);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          doc.setTextColor(...muted);
+          doc.text("PT. Mitra Garam Bogatama • Mutasi Stock Pusat", margin.left, pageHeight - 5);
+          doc.text(`Halaman ${pageNumber}`, pageWidth - margin.right, pageHeight - 5, { align: "right" });
+        },
+      });
+
+      const safeMonth = selectedMonth.replace("-", "");
+      doc.save(`MGB_Mutasi_Stock_Pusat_${safeMonth}.pdf`);
+    } catch (error) {
+      console.error("EXPORT MUTASI STOCK PDF ERROR:", error);
+      setErrorMessage("PDF gagal dibuat. Pastikan package jspdf dan jspdf-autotable sudah terpasang: npm install jspdf jspdf-autotable");
+    }
+  }
+
+  /* =========================================================
+   * PDF RINGKAS — MUTASI STOCK SAJA
+   * Tidak menyertakan rincian transaksi, referensi, cost,
+   * catatan, atau analisis perbandingan.
+   * ========================================================= */
+  function downloadMutationSummaryPdf() {
+    const mutationRows = filteredData.filter(
+      (row) => getRowIn(row) !== 0 || getRowOut(row) !== 0
+    );
+
+    if (!mutationRows.length) {
+      setErrorMessage("Tidak ada mutasi barang masuk/keluar pada periode dan filter yang dipilih.");
+      return;
+    }
+
+    try {
+      const doc = new jsPDF({
+        orientation: "landscape",
+        unit: "mm",
+        format: "a4",
+        compress: true,
+      });
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const marginLeft = 8;
+      const marginRight = 8;
+      const generatedAt = new Date().toLocaleString("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
+      const dark: [number, number, number] = [22, 48, 42];
+      const green: [number, number, number] = [55, 112, 91];
+      const muted: [number, number, number] = [100, 116, 110];
+
+      const drawHeader = () => {
+        doc.setFillColor(...dark);
+        doc.rect(0, 0, pageWidth, 24, "F");
+        doc.setFillColor(...green);
+        doc.rect(0, 24, pageWidth, 1.8, "F");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14);
+        doc.text("PT. MITRA GARAM BOGATAMA", marginLeft, 9);
+        doc.setFontSize(10);
+        doc.text("RINGKASAN MUTASI STOCK PUSAT", marginLeft, 16);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.text(
+          `Periode: ${formatDate(effectiveDateFrom)} - ${formatDate(effectiveDateTo)}`,
+          marginLeft,
+          21
+        );
+        doc.text(`Dicetak: ${generatedAt}`, pageWidth - marginRight, 10, {
+          align: "right",
+        });
+        doc.text(`Bulan laporan: ${monthLabel}`, pageWidth - marginRight, 16, {
+          align: "right",
+        });
+      };
+
+      const totalIn = mutationRows.reduce((sum, row) => sum + getRowIn(row), 0);
+      const totalOut = mutationRows.reduce((sum, row) => sum + getRowOut(row), 0);
+
+      autoTable(doc, {
+        startY: 31,
+        margin: { top: 31, left: marginLeft, right: marginRight, bottom: 13 },
+        tableWidth: pageWidth - marginLeft - marginRight,
+        head: [[
+          "No",
+          "Kode Barang",
+          "Nama Barang",
+          "Unit",
+          "Stock Awal",
+          "Barang Masuk",
+          "Barang Keluar",
+          "Stock Akhir",
+        ]],
+        body: mutationRows.map((row, index) => [
+          String(index + 1),
+          getRowCode(row),
+          getRowName(row),
+          getRowUnit(row),
+          formatNumber(getRowOpening(row)),
+          formatNumber(getRowIn(row)),
+          formatNumber(getRowOut(row)),
+          formatNumber(getRowEnding(row)),
+        ]),
+        theme: "grid",
+        showHead: "everyPage",
+        styles: {
+          font: "helvetica",
+          fontSize: 8,
+          cellPadding: 2.8,
+          overflow: "linebreak",
+          valign: "middle",
+          textColor: [42, 54, 49],
+          lineColor: [220, 230, 224],
+          lineWidth: 0.15,
+        },
+        headStyles: {
+          fillColor: dark,
+          textColor: [255, 255, 255],
+          fontStyle: "bold",
+          halign: "center",
+          cellPadding: 3,
+        },
+        alternateRowStyles: { fillColor: [247, 250, 248] },
+        columnStyles: {
+          0: { cellWidth: 10, halign: "center" },
+          1: { cellWidth: 29 },
+          2: { cellWidth: 88 },
+          3: { cellWidth: 18, halign: "center" },
+          4: { cellWidth: 34, halign: "right" },
+          5: { cellWidth: 34, halign: "right" },
+          6: { cellWidth: 34, halign: "right" },
+          7: { cellWidth: 34, halign: "right" },
+        },
+        didDrawPage: () => {
+          drawHeader();
+          const pageNumber = (doc as any).internal.getCurrentPageInfo().pageNumber;
+          doc.setDrawColor(218, 228, 222);
+          doc.line(marginLeft, pageHeight - 9, pageWidth - marginRight, pageHeight - 9);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          doc.setTextColor(...muted);
+          doc.text(
+            `Total ${mutationRows.length} item bermutasi  |  Masuk: ${formatNumber(totalIn)}  |  Keluar: ${formatNumber(totalOut)}`,
+            marginLeft,
+            pageHeight - 4
+          );
+          doc.text(`Halaman ${pageNumber}`, pageWidth - marginRight, pageHeight - 4, {
+            align: "right",
+          });
+        },
+      });
+
+      const safeMonth = selectedMonth.replace("-", "");
+      doc.save(`MGB_Ringkasan_Mutasi_Stock_${safeMonth}.pdf`);
+      setErrorMessage("");
+    } catch (error) {
+      console.error("EXPORT RINGKASAN MUTASI STOCK PDF ERROR:", error);
+      setErrorMessage("PDF ringkasan mutasi gagal dibuat. Pastikan package jspdf dan jspdf-autotable sudah terpasang.");
+    }
+  }
+
+  /* =======================================================
    * RENDER
    * ======================================================= */
-
   return (
     <div className="min-h-full bg-[#F6F9F7] px-4 py-5 text-[#17352D] transition-colors dark:bg-[#0B1411] dark:text-[#E7F0EC] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1800px]">
@@ -1673,6 +2020,17 @@ export default function InventoryPage() {
                 {loading
                   ? "Memuat..."
                   : "Refresh"}
+              </button>
+
+              <button
+                type="button"
+                onClick={downloadMutationPdf}
+                disabled={loading || loadingPrevious || filteredData.length === 0}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#173F34] to-[#2F725B] px-4 text-sm font-bold text-white shadow-lg shadow-[#173F34]/15 transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+                title="Unduh laporan mutasi stock dalam PDF A4 landscape"
+              >
+                <FileText size={17} />
+                Download PDF
               </button>
 
             </div>
@@ -2405,6 +2763,21 @@ export default function InventoryPage() {
                   CENTRAL
 
                 </div>
+
+                <button
+                  type="button"
+                  onClick={downloadMutationSummaryPdf}
+                  disabled={
+                    loading ||
+                    loadingPrevious ||
+                    !filteredData.some((row) => getRowIn(row) !== 0 || getRowOut(row) !== 0)
+                  }
+                  title="Unduh PDF ringkasan mutasi saja tanpa rincian transaksi"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#173F34] to-[#2F725B] px-3.5 text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <ArrowDownToLine size={15} />
+                  PDF Mutasi Saja
+                </button>
 
               </div>
 
@@ -3854,9 +4227,9 @@ export default function InventoryPage() {
                     <p className="mt-1 text-[10px] text-gray-400 dark:text-gray-500">
                       Sebelum:{" "}
                       {formatCurrency(
-                        previousRow
+                        getPreviousRow(selectedRow)
                           ? getRowCost(
-                              previousRow
+                              getPreviousRow(selectedRow)!
                             )
                           : getRowPreviousCost(
                               selectedRow

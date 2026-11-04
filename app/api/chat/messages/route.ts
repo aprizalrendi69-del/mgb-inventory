@@ -1,5 +1,12 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+
+// =====================================================
+// CHAT CONFIGURATION
+// =====================================================
+
+const MISSED_CALL_MARKER = "__MGB_CALL_EVENT__:MISSED:";
 
 // =====================================================
 // CHAT AUTHENTICATION
@@ -19,9 +26,15 @@ async function getCurrentUser(request: NextRequest) {
       return null;
     }
 
+    const userId = Number(sessionData.id);
+
+    if (!Number.isSafeInteger(userId) || userId <= 0) {
+      return null;
+    }
+
     const user = await prisma.user.findUnique({
       where: {
-        id: Number(sessionData.id),
+        id: userId,
       },
     });
 
@@ -54,6 +67,10 @@ async function verifyConversationParticipant(
   });
 
   return Boolean(participant);
+}
+
+function isMissedCallEvent(message: string) {
+  return message.startsWith(MISSED_CALL_MARKER);
 }
 
 // =====================================================
@@ -180,8 +197,11 @@ export async function POST(request: NextRequest) {
     }
 
     const conversationId = Number(body.conversationId);
+
     const message =
-      typeof body.message === "string" ? body.message.trim() : "";
+      typeof body.message === "string"
+        ? body.message.trim()
+        : "";
 
     if (
       !Number.isInteger(conversationId) ||
@@ -216,6 +236,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Marker event panggilan hanya boleh dibuat oleh API panggilan.
+    // Mencegah pengguna mengirim pesan palsu sebagai sistem.
+    if (isMissedCallEvent(message)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Format pesan sistem tidak diizinkan.",
+        },
+        { status: 403 },
+      );
+    }
+
     const isParticipant = await verifyConversationParticipant(
       conversationId,
       currentUser.id,
@@ -231,33 +263,39 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const createdMessage = await prisma.chatMessage.create({
-      data: {
-        conversationId,
-        senderId: currentUser.id,
-        message,
-      },
-      include: {
-        sender: {
-          select: {
-            id: true,
-            username: true,
-            fullname: true,
-            role: true,
-            outletId: true,
+    const createdMessage = await prisma.$transaction(
+      async (tx) => {
+        const newMessage = await tx.chatMessage.create({
+          data: {
+            conversationId,
+            senderId: currentUser.id,
+            message,
           },
-        },
-      },
-    });
+          include: {
+            sender: {
+              select: {
+                id: true,
+                username: true,
+                fullname: true,
+                role: true,
+                outletId: true,
+              },
+            },
+          },
+        });
 
-    await prisma.chatConversation.update({
-      where: {
-        id: conversationId,
+        await tx.chatConversation.update({
+          where: {
+            id: conversationId,
+          },
+          data: {
+            updatedAt: new Date(),
+          },
+        });
+
+        return newMessage;
       },
-      data: {
-        updatedAt: new Date(),
-      },
-    });
+    );
 
     return NextResponse.json(
       {
@@ -288,10 +326,12 @@ export async function POST(request: NextRequest) {
 // Clear a conversation:
 //   ?conversationId=456&clear=true
 //
-// Security:
-// - The requester must be an active user and a conversation participant.
-// - A single message can only be deleted by its sender.
-// - clear=true removes all messages in the selected conversation.
+// SECURITY:
+// - Requester must be an active user.
+// - Requester must be a conversation participant.
+// - Single message can only be deleted by its sender.
+// - System missed-call events cannot be deleted individually.
+// - Clear conversation preserves missed-call events.
 // =====================================================
 
 export async function DELETE(request: NextRequest) {
@@ -309,8 +349,13 @@ export async function DELETE(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url);
-    const rawConversationId = searchParams.get("conversationId");
-    const rawMessageId = searchParams.get("messageId");
+
+    const rawConversationId =
+      searchParams.get("conversationId");
+
+    const rawMessageId =
+      searchParams.get("messageId");
+
     const shouldClearConversation =
       searchParams.get("clear") === "true";
 
@@ -345,35 +390,55 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Clear all messages in this conversation.
+    // =================================================
+    // CLEAR CONVERSATION
+    //
+    // Pesan biasa dihapus.
+    // Riwayat missed call tetap disimpan.
+    // =================================================
+
     if (shouldClearConversation) {
-      const result = await prisma.$transaction(async (tx) => {
-        const deleted = await tx.chatMessage.deleteMany({
-          where: {
-            conversationId,
-          },
-        });
+      const result = await prisma.$transaction(
+        async (tx) => {
+          const deleted = await tx.chatMessage.deleteMany({
+            where: {
+              conversationId,
 
-        await tx.chatConversation.update({
-          where: {
-            id: conversationId,
-          },
-          data: {
-            updatedAt: new Date(),
-          },
-        });
+              // Pertahankan seluruh event missed call.
+              NOT: {
+                message: {
+                  startsWith: MISSED_CALL_MARKER,
+                },
+              },
+            },
+          });
 
-        return deleted;
-      });
+          await tx.chatConversation.update({
+            where: {
+              id: conversationId,
+            },
+            data: {
+              updatedAt: new Date(),
+            },
+          });
+
+          return deleted;
+        },
+      );
 
       return NextResponse.json({
         success: true,
-        message: "Percakapan berhasil dibersihkan",
+        message:
+          "Pesan percakapan berhasil dibersihkan. Riwayat panggilan tak terjawab tetap tersimpan.",
         deletedCount: result.count,
+        preservedMissedCallEvents: true,
       });
     }
 
-    // Delete one message, only if the current user sent it.
+    // =================================================
+    // DELETE ONE MESSAGE
+    // =================================================
+
     const messageId = Number(rawMessageId);
 
     if (
@@ -398,6 +463,7 @@ export async function DELETE(request: NextRequest) {
         id: true,
         conversationId: true,
         senderId: true,
+        message: true,
       },
     });
 
@@ -414,11 +480,25 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
+    // Event sistem tidak boleh dihapus melalui fitur
+    // hapus pesan biasa.
+    if (isMissedCallEvent(targetMessage.message)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "Riwayat panggilan tak terjawab tidak dapat dihapus.",
+        },
+        { status: 403 },
+      );
+    }
+
     if (targetMessage.senderId !== currentUser.id) {
       return NextResponse.json(
         {
           success: false,
-          error: "Anda hanya dapat menghapus pesan yang Anda kirim",
+          error:
+            "Anda hanya dapat menghapus pesan yang Anda kirim",
         },
         { status: 403 },
       );

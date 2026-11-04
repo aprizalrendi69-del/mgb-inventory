@@ -161,6 +161,13 @@ type PriceChangeInfo = {
   number?: string | null;
 };
 
+function displayPurchaseQty(value: number, unit?: string | null) {
+  if (/^(kg|kilogram)$/i.test(String(unit ?? "").trim())) {
+    return Math.round((value + Number.EPSILON) * 100) / 100;
+  }
+  return value;
+}
+
 export default function PurchaseOutletDetailPage() {
   const router = useRouter();
   const params = useParams();
@@ -1041,8 +1048,9 @@ export default function PurchaseOutletDetailPage() {
                 }
 
                 const normalizedQty =
-                  toNumber(
-                    normalized.qty
+                  displayPurchaseQty(
+                    toNumber(normalized.qty),
+                    normalized.barang?.unit
                   );
 
                 const historicalPrice =
@@ -2654,9 +2662,17 @@ export default function PurchaseOutletDetailPage() {
    * ==========================================================
    */
   async function handleDelete() {
-    if (!isDraft) {
+    // Penghapusan di halaman ini diizinkan untuk DRAFT dan APPROVED.
+    // RECEIVED tidak boleh dihapus dari halaman ini karena dapat
+    // berdampak pada stok outlet dan transaksi pembayaran.
+    const deletableStatus = ["DRAFT", "APPROVED"];
+    const currentStatus = String(purchase?.status || "")
+      .trim()
+      .toUpperCase();
+
+    if (!purchase || !deletableStatus.includes(currentStatus)) {
       alert(
-        "Purchase Outlet ini tidak dapat dihapus"
+        "Purchase Outlet hanya dapat dihapus saat status DRAFT atau APPROVED"
       );
       return;
     }
@@ -3108,7 +3124,9 @@ export default function PurchaseOutletDetailPage() {
                 </button>
               )}
 
-              {isDraft && (
+              {["DRAFT", "APPROVED"].includes(
+                String(purchase.status || "").trim().toUpperCase()
+              ) && (
                 <button
                   type="button"
                   onClick={

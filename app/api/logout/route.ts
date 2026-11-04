@@ -1,15 +1,24 @@
 import { NextResponse } from "next/server";
 
 export async function POST() {
+  const response = NextResponse.json({ success: true });
 
-  const res = NextResponse.json({
-
-    success: true
-
+  response.cookies.set("erp-session", "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    expires: new Date(0),
+    path: "/",
   });
 
-  res.cookies.delete("erp-session");
+  // Hapus cookie JWT legacy bila masih tersimpan di browser.
+  response.cookies.set("token", "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    expires: new Date(0),
+    path: "/",
+  });
 
-  return res;
-
+  return response;
 }

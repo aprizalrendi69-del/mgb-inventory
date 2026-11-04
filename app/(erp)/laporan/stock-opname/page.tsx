@@ -1493,7 +1493,7 @@ export default function LaporanStockOpnamePage() {
                       ">
 
                         <Link
-                          href={`/stock-opname/${item.id}`}
+                          href={`/laporan/stock-opname/${item.id}`}
                           className="
                             inline-flex
                             items-center

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import {
   AlertCircle,
   Building2,
@@ -1163,6 +1162,35 @@ export default function PurchasePayablePage() {
 
   /*
    * ========================================================
+   * PAYMENT MODAL
+   * ========================================================
+   */
+  const [paymentModalRow, setPaymentModalRow] =
+    useState<PayableRow | null>(null);
+
+  const [paymentAmount, setPaymentAmount] =
+    useState("");
+
+  const [paymentMethod, setPaymentMethod] =
+    useState("TRANSFER");
+
+  const [paymentDate, setPaymentDate] =
+    useState("");
+
+  const [paymentReference, setPaymentReference] =
+    useState("");
+
+  const [paymentRemarks, setPaymentRemarks] =
+    useState("");
+
+  const [savingPayment, setSavingPayment] =
+    useState(false);
+
+  const [paymentError, setPaymentError] =
+    useState("");
+
+  /*
+   * ========================================================
    * LOAD USER
    * ========================================================
    */
@@ -1375,6 +1403,202 @@ export default function PurchasePayablePage() {
     isCenterAdmin(
       userContext.role
     );
+
+  // Selaras dengan hak akses pada halaman Payment acuan.
+  const canPay =
+    !outletAdmin &&
+    [
+      "ADMIN",
+      "MANAGER",
+      "PURCHASING",
+      "ADMIN_PUSAT",
+      "PUSAT_ADMIN",
+      "SUPER_ADMIN",
+      "SUPERADMIN",
+    ].includes(userContext.role);
+
+  /*
+   * ========================================================
+   * PAYMENT MODAL HANDLERS
+   * ========================================================
+   */
+
+  function getTodayDateInput() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
+  function closePaymentModal() {
+    if (savingPayment) return;
+
+    setPaymentModalRow(null);
+    setPaymentAmount("");
+    setPaymentMethod("TRANSFER");
+    setPaymentDate("");
+    setPaymentReference("");
+    setPaymentRemarks("");
+    setPaymentError("");
+  }
+
+  function openPaymentModal(row: PayableRow) {
+    if (!canPay) {
+      window.alert(
+        "Anda tidak memiliki akses untuk melakukan pembayaran."
+      );
+      return;
+    }
+
+    if (row.remaining <= 0) {
+      window.alert("Invoice tersebut sudah lunas.");
+      return;
+    }
+
+    setPaymentError("");
+    setPaymentModalRow(row);
+    setPaymentAmount(String(row.remaining));
+    setPaymentMethod("TRANSFER");
+    setPaymentDate(getTodayDateInput());
+    setPaymentReference("");
+    setPaymentRemarks("");
+  }
+
+  async function submitPayment() {
+    if (!canPay || !paymentModalRow) {
+      setPaymentError(
+        "Anda tidak memiliki akses untuk melakukan pembayaran."
+      );
+      return;
+    }
+
+    const row = paymentModalRow;
+    const payableId = Number(row.payableId);
+    const amount = Number(
+      String(paymentAmount).trim().replace(",", ".")
+    );
+
+    if (!Number.isInteger(payableId) || payableId <= 0) {
+      setPaymentError("Data payable tidak valid.");
+      return;
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setPaymentError("Nominal pembayaran harus lebih dari 0.");
+      return;
+    }
+
+    if (amount - row.remaining > 0.000001) {
+      setPaymentError(
+        `Nominal pembayaran tidak boleh melebihi outstanding ${formatRupiah(row.remaining)}.`
+      );
+      return;
+    }
+
+    const purchaseId =
+      row.source === "PUSAT"
+        ? Number(row.purchase.id)
+        : null;
+
+    const outletPurchaseId =
+      row.source === "OUTLET"
+        ? Number(row.purchase.id)
+        : null;
+
+    if (
+      (!purchaseId || !Number.isInteger(purchaseId) || purchaseId <= 0) &&
+      (!outletPurchaseId ||
+        !Number.isInteger(outletPurchaseId) ||
+        outletPurchaseId <= 0)
+    ) {
+      setPaymentError(
+        "Purchase tidak memiliki referensi PO pusat atau PO outlet yang valid."
+      );
+      return;
+    }
+
+    if (!paymentMethod) {
+      setPaymentError("Pilih metode pembayaran.");
+      return;
+    }
+
+    try {
+      setSavingPayment(true);
+      setPaymentError("");
+
+      const paymentBody: Record<string, unknown> = {
+        payableId,
+        amount,
+        method:
+          paymentMethod === "PETTY_CASH"
+            ? "CASH"
+            : paymentMethod,
+        paymentDate: paymentDate || undefined,
+        referenceNumber: paymentReference.trim() || undefined,
+        remarks: paymentRemarks.trim() || undefined,
+      };
+
+      if (purchaseId) {
+        paymentBody.purchaseId = purchaseId;
+      }
+
+      if (outletPurchaseId) {
+        paymentBody.outletPurchaseId = outletPurchaseId;
+      }
+
+      const response = await fetch("/api/payment", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(paymentBody),
+      });
+
+      const contentType =
+        response.headers.get("content-type") || "";
+
+      if (!contentType.includes("application/json")) {
+        const responseText = await response.text();
+
+        throw new Error(
+          `Server mengembalikan response bukan JSON (${response.status}). ${responseText.slice(0, 150)}`
+        );
+      }
+
+      const json = await response.json();
+
+      if (!response.ok || json?.success === false) {
+        throw new Error(
+          json?.message ||
+            json?.error ||
+            "Gagal menyimpan pembayaran."
+        );
+      }
+
+      setPaymentModalRow(null);
+      setPaymentAmount("");
+      setPaymentMethod("TRANSFER");
+      setPaymentDate("");
+      setPaymentReference("");
+      setPaymentRemarks("");
+      setPaymentError("");
+
+      await loadData(true);
+
+      window.alert("Pembayaran berhasil disimpan.");
+    } catch (err) {
+      console.error("SUBMIT PAYMENT ERROR:", err);
+      setPaymentError(
+        err instanceof Error
+          ? err.message
+          : "Gagal menyimpan pembayaran."
+      );
+    } finally {
+      setSavingPayment(false);
+    }
+  }
 
   /*
    * ========================================================
@@ -2853,9 +3077,6 @@ export default function PurchasePayablePage() {
                         dueTime <
                           Date.now();
 
-                      const paymentUrl =
-                        `/payment?payableId=${row.payableId}`;
-
                       return (
                         <tr
                           key={
@@ -3230,7 +3451,7 @@ export default function PurchasePayablePage() {
                                 />
                                 Lunas
                               </span>
-                            ) : outletAdmin ? (
+                            ) : !canPay ? (
                               <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-bold text-slate-400">
                                 <LockKeyhole
                                   size={12}
@@ -3238,18 +3459,17 @@ export default function PurchasePayablePage() {
                                 Tidak tersedia
                               </span>
                             ) : (
-                              <Link
-                                href={
-                                  paymentUrl
-                                }
-                                className="group/pay inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#527A6B] to-[#456B5D] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_5px_14px_rgba(82,122,107,0.2)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(82,122,107,0.28)]"
+                              <button
+                                type="button"
+                                onClick={() => openPaymentModal(row)}
+                                className="group/pay inline-flex items-center gap-1.5 rounded-xl bg-[#00529C] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_5px_14px_rgba(0,82,156,0.20)] transition hover:-translate-y-0.5 hover:bg-[#00417D] hover:shadow-[0_8px_18px_rgba(0,82,156,0.28)]"
                               >
                                 <CreditCard
                                   size={12}
                                   className="transition group-hover/pay:scale-110"
                                 />
                                 Bayar
-                              </Link>
+                              </button>
                             )}
 
                           </td>
@@ -3388,6 +3608,256 @@ export default function PurchasePayablePage() {
         </div>
 
       </main>
+
+      {/* ==================================================
+          PREMIUM PAYMENT MODAL
+      ================================================== */}
+      {paymentModalRow && canPay && (
+        <div
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#071B2D]/60 p-3 backdrop-blur-md sm:p-5"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              closePaymentModal();
+            }
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="payment-modal-title"
+            className="relative flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.28)]"
+          >
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#003B73] via-[#00529C] to-[#8CB5A6]" />
+
+            <header className="flex items-start justify-between gap-4 border-b border-[#DFEAF4] bg-gradient-to-r from-[#F5F9FD] via-white to-white px-5 py-5 sm:px-6">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#003B73] text-white shadow-lg shadow-[#003B73]/20">
+                  <CreditCard size={22} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2
+                      id="payment-modal-title"
+                      className="text-lg font-black tracking-tight text-[#003B73]"
+                    >
+                      Proses Pembayaran
+                    </h2>
+                    <span className="rounded-full bg-[#E8F2FB] px-2.5 py-1 text-[8px] font-extrabold tracking-[0.12em] text-[#00529C]">
+                      PAYMENT
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] leading-5 text-slate-400">
+                    Catat pembayaran supplier untuk invoice yang dipilih.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={closePaymentModal}
+                disabled={savingPayment}
+                aria-label="Tutup modal pembayaran"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <X size={17} />
+              </button>
+            </header>
+
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
+              <div className="rounded-2xl border border-[#D7E6F3] bg-gradient-to-br from-[#F4F9FE] via-white to-[#F8FBFE] p-4 sm:p-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8DDF0] bg-[#E8F2FB] px-2.5 py-1 text-[9px] font-extrabold tracking-wide text-[#00529C]">
+                      {paymentModalRow.source === "PUSAT" ? (
+                        <Building2 size={11} />
+                      ) : (
+                        <Store size={11} />
+                      )}
+                      PURCHASE {paymentModalRow.source}
+                    </span>
+                    <p className="mt-3 truncate text-sm font-black text-[#003B73]">
+                      {paymentModalRow.purchase.number || "-"}
+                    </p>
+                    <p className="mt-1 truncate text-xs font-semibold text-slate-500">
+                      {paymentModalRow.supplier?.name || "Supplier tidak diketahui"}
+                    </p>
+                    <p className="mt-1 text-[10px] text-slate-400">
+                      Invoice: {paymentModalRow.invoiceNumber || `PAYABLE-${paymentModalRow.payableId}`}
+                    </p>
+                  </div>
+
+                  <div className="min-w-[150px] rounded-xl border border-red-100 bg-white px-3.5 py-3 text-right shadow-sm">
+                    <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
+                      Outstanding
+                    </p>
+                    <p className="mt-1 text-base font-black tracking-tight text-red-600">
+                      {formatRupiah(paymentModalRow.remaining)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#E3EDF5] pt-4">
+                  <div>
+                    <p className="text-[9px] font-bold uppercase tracking-wide text-slate-400">
+                      Total Invoice
+                    </p>
+                    <p className="mt-1 text-xs font-extrabold text-slate-700">
+                      {formatRupiah(paymentModalRow.total)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[9px] font-bold uppercase tracking-wide text-slate-400">
+                      Sudah Dibayar
+                    </p>
+                    <p className="mt-1 text-xs font-extrabold text-emerald-600">
+                      {formatRupiah(paymentModalRow.paid)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {paymentError && (
+                <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-xs font-semibold leading-5 text-red-700">
+                  <AlertCircle size={16} className="mt-0.5 shrink-0" />
+                  <span>{paymentError}</span>
+                </div>
+              )}
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block sm:col-span-2">
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                    Nominal Pembayaran <span className="text-red-500">*</span>
+                  </span>
+                  <div className="relative">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#00529C]">
+                      Rp
+                    </span>
+                    <input
+                      type="number"
+                      min="1"
+                      max={paymentModalRow.remaining}
+                      step="any"
+                      value={paymentAmount}
+                      onChange={(event) => {
+                        setPaymentAmount(event.target.value);
+                        setPaymentError("");
+                      }}
+                      placeholder="Masukkan nominal pembayaran"
+                      className="h-12 w-full rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] pl-10 pr-3 text-sm font-extrabold text-[#003B73] outline-none transition placeholder:font-medium placeholder:text-slate-300 focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                    />
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[9px] text-slate-400">
+                      Pembayaran tidak boleh melebihi sisa hutang.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPaymentAmount(String(paymentModalRow.remaining));
+                        setPaymentError("");
+                      }}
+                      className="text-[9px] font-extrabold text-[#00529C] transition hover:text-[#003B73]"
+                    >
+                      Bayar penuh
+                    </button>
+                  </div>
+                </label>
+
+                <label className="block">
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                    Metode Pembayaran <span className="text-red-500">*</span>
+                  </span>
+                  <select
+                    value={paymentMethod}
+                    onChange={(event) => setPaymentMethod(event.target.value)}
+                    className="h-11 w-full rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] px-3 text-xs font-bold text-slate-700 outline-none transition focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                  >
+                    <option value="TRANSFER">Transfer Bank</option>
+                    <option value="CASH">Tunai / Cash</option>
+                    <option value="PETTY_CASH">Petty Cash</option>
+                    <option value="COD">COD</option>
+                    <option value="CBD">CBD</option>
+                  </select>
+                </label>
+
+                <label className="block">
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                    Tanggal Pembayaran <span className="text-red-500">*</span>
+                  </span>
+                  <input
+                    type="date"
+                    value={paymentDate}
+                    onChange={(event) => setPaymentDate(event.target.value)}
+                    className="h-11 w-full rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] px-3 text-xs font-bold text-slate-700 outline-none transition focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                  />
+                </label>
+
+                <label className="block sm:col-span-2">
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                    Nomor Referensi
+                  </span>
+                  <input
+                    type="text"
+                    value={paymentReference}
+                    onChange={(event) => setPaymentReference(event.target.value)}
+                    placeholder="No. transfer / bukti pembayaran (opsional)"
+                    maxLength={120}
+                    className="h-11 w-full rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] px-3.5 text-xs font-semibold text-slate-700 outline-none transition placeholder:font-medium placeholder:text-slate-300 focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                  />
+                </label>
+
+                <label className="block sm:col-span-2">
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                    Catatan Pembayaran
+                  </span>
+                  <textarea
+                    rows={3}
+                    value={paymentRemarks}
+                    onChange={(event) => setPaymentRemarks(event.target.value)}
+                    placeholder="Tambahkan catatan jika diperlukan..."
+                    maxLength={1000}
+                    className="w-full resize-y rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] px-3.5 py-3 text-xs font-medium leading-5 text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <footer className="flex flex-col-reverse gap-2 border-t border-[#DFEAF4] bg-[#F8FBFE] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p className="text-[9px] leading-4 text-slate-400">
+                Data pembayaran akan diproses melalui sistem settlement Purchase Payable.
+              </p>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={closePaymentModal}
+                  disabled={savingPayment}
+                  className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-600 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void submitPayment()}
+                  disabled={savingPayment}
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#00529C] px-5 text-xs font-extrabold text-white shadow-lg shadow-[#00529C]/20 transition hover:-translate-y-0.5 hover:bg-[#00417D] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {savingPayment ? (
+                    <>
+                      <RefreshCw size={14} className="animate-spin" />
+                      Memproses...
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard size={14} />
+                      Proses Pembayaran
+                    </>
+                  )}
+                </button>
+              </div>
+            </footer>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

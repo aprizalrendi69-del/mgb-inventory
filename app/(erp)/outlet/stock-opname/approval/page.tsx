@@ -106,7 +106,7 @@ export default function OutletStockOpnameApprovalPage() {
 
   const isAdminPusat = currentRole === "ADMIN";
   const isManager = currentRole === "MANAGER";
-  const isOutletAdmin = currentRole === "OUTLET_ADMIN";
+  const isOutletAdmin = currentRole === "OUTLET_ADMIN" || currentRole === "ADMIN_OUTLET";
 
   // =====================================================
   // SAFE UNIQUE KEYS
@@ -174,14 +174,6 @@ export default function OutletStockOpnameApprovalPage() {
   // =====================================================
   // HELPER TYPE
   // =====================================================
-
-  function isMonthly(opname: StockOpname) {
-    return String(opname.type || "").toUpperCase() === "MONTHLY";
-  }
-
-  function isWeekly(opname: StockOpname) {
-    return String(opname.type || "").toUpperCase() === "WEEKLY";
-  }
 
   function typeLabel(type: string) {
     switch (String(type || "").toUpperCase()) {
@@ -454,7 +446,6 @@ export default function OutletStockOpnameApprovalPage() {
 
   const totalWaiting = filteredData.filter(
     (item) =>
-      isMonthly(item) &&
       String(item.status).toUpperCase() === "COUNTING"
   ).length;
 
@@ -1684,14 +1675,6 @@ export default function OutletStockOpnameApprovalPage() {
       return;
     }
 
-    if (!isMonthly(opname)) {
-      alert(
-        "Stock Opname Mingguan tidak memerlukan approval."
-      );
-
-      return;
-    }
-
     if (
       String(opname.status).toUpperCase() !==
       "COUNTING"
@@ -1704,8 +1687,8 @@ export default function OutletStockOpnameApprovalPage() {
 
     const message =
       difference === 0
-        ? `Approve ${opname.code}?\n\nJenis: Stock Opname Bulanan\nTidak ada selisih stock.`
-        : `Approve ${opname.code}?\n\nJenis: Stock Opname Bulanan\nTotal selisih: ${
+        ? `Approve ${opname.code}?\n\nJenis: Stock Opname\nTidak ada selisih stock.`
+        : `Approve ${opname.code}?\n\nJenis: Stock Opname\nTotal selisih: ${
             difference > 0
               ? "+"
               : ""
@@ -1750,7 +1733,7 @@ export default function OutletStockOpnameApprovalPage() {
       }
 
       alert(
-        "Stock Opname Bulanan berhasil diapprove.\nStock outlet sudah diperbarui."
+        "Stock Opname berhasil diapprove.\nStock outlet sudah diperbarui."
       );
 
       setSelected(null);
@@ -2469,13 +2452,7 @@ export default function OutletStockOpnameApprovalPage() {
                       );
 
                     const waiting =
-                      isMonthly(
-                        opname
-                      ) &&
-                      String(
-                        opname.status
-                      ).toUpperCase() ===
-                        "COUNTING";
+                      String(opname.status).toUpperCase() === "COUNTING";
 
                     /*
                      * Pengaman tambahan jika data legacy
@@ -3629,9 +3606,6 @@ export default function OutletStockOpnameApprovalPage() {
 
                 {!editing &&
                   isAdminPusat &&
-                  isMonthly(
-                    selected
-                  ) &&
                   String(
                     selected.status
                   ).toUpperCase() ===

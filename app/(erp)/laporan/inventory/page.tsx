@@ -103,7 +103,7 @@ export default function LaporanInventoryPage() {
   }
 
   function getStockStatus(item: any): StockStatus {
-    const stock = Number(item.stock ?? 0);
+    const stock = Number(item.endingStock ?? 0);
     const minimum = getMinimumStock(item);
 
     if (stock <= 0) {
@@ -200,7 +200,7 @@ export default function LaporanInventoryPage() {
     return filteredData.reduce(
       (total, item) =>
         total +
-        Number(item.stock ?? 0),
+        Number(item.endingStock ?? 0),
       0
     );
   }, [filteredData]);
@@ -209,14 +209,15 @@ export default function LaporanInventoryPage() {
     return filteredData.reduce(
       (total, item) => {
         const stock =
-          Number(item.stock ?? 0);
+          Number(item.endingStock ?? 0);
 
         const price =
           Number(
-            item.purchasePrice ?? 0
+            item.averageCost ?? 0
           );
 
-        return total + stock * price;
+        const assetValue = Number(item.endingValue ?? stock * price);
+        return total + assetValue;
       },
       0
     );
@@ -275,15 +276,15 @@ export default function LaporanInventoryPage() {
   const rows = filteredData.map(
     (item: any, index: number) => {
       const stock =
-        Number(item.stock ?? 0);
+        Number(item.endingStock ?? 0);
 
       const price =
         Number(
-          item.purchasePrice ?? 0
+          item.averageCost ?? 0
         );
 
       const asset =
-        stock * price;
+        Number(item.endingValue ?? stock * price);
 
       return [
         index + 1,
@@ -1494,7 +1495,7 @@ export default function LaporanInventoryPage() {
                   ) => {
                     const stock =
                       Number(
-                        item.stock ?? 0
+                        item.endingStock ?? 0
                       );
 
                     const price =
@@ -1504,7 +1505,7 @@ export default function LaporanInventoryPage() {
                       );
 
                     const asset =
-                      stock * price;
+                      Number(item.endingValue ?? stock * price);
 
                     const status =
                       getStockStatus(

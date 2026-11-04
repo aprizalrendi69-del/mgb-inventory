@@ -86,7 +86,8 @@ async function getLoginUser() {
   if (
     role !== "ADMIN" &&
     role !== "MANAGER" &&
-    role !== "OUTLET_ADMIN"
+    role !== "OUTLET_ADMIN" &&
+    role !== "ADMIN_OUTLET"
   ) {
     return {
       error:
@@ -96,7 +97,7 @@ async function getLoginUser() {
   }
 
   const isOutletAdmin =
-    role === "OUTLET_ADMIN";
+    role === "OUTLET_ADMIN" || role === "ADMIN_OUTLET";
 
   // =====================================================
   // OUTLET ADMIN WAJIB TERHUBUNG OUTLET
@@ -118,377 +119,6 @@ async function getLoginUser() {
     role,
     isOutletAdmin,
   } as const;
-}
-
-// =====================================================
-// HELPER: AMBIL MASTER BARANG OUTLET TERBARU
-//
-// HANYA BARANG MASTER OUTLET YANG AKTIF
-//
-// OutletBarang:
-//   outletId
-//   barangId
-//   aktif
-//
-// Barang:
-//   category
-//   code
-//   name
-//   unit
-// =====================================================
-
-async function getOutletMasterBarang(
-  outletId: number
-) {
-  return prisma.outletBarang.findMany({
-    where: {
-      outletId,
-      aktif: true,
-    },
-
-    select: {
-      id: true,
-      outletId: true,
-      barangId: true,
-      harga: true,
-      aktif: true,
-
-      barang: {
-        select: {
-          id: true,
-          code: true,
-          name: true,
-          category: true,
-          unit: true,
-          baseUnit: true,
-          conversionRate: true,
-          purchasePrice: true,
-          sellingPrice: true,
-          active: true,
-        },
-      },
-    },
-
-    orderBy: {
-      barang: {
-        name: "asc",
-      },
-    },
-  });
-}
-
-// =====================================================
-// HELPER: MERGE DETAIL OPNAME DENGAN MASTER BARANG OUTLET
-//
-// RULE:
-// - COUNTING:
-//   otomatis membaca Master Barang Outlet terbaru
-//
-// - Barang yang belum ada di StockOpnameItem:
-//   dibuat sebagai virtual detail dengan:
-//   masterBaru = true
-//
-// - systemQty barang baru:
-//   membaca OutletStock terbaru
-//
-// - physicalQty barang baru:
-//   0
-//
-// - Barang lama:
-//   TETAP menggunakan StockOpnameItem existing
-//
-// - Barang yang sudah tidak ada di Master Barang Outlet:
-//   TETAP dipertahankan jika sudah menjadi detail opname
-//
-// Ini penting supaya perubahan master tidak menghapus
-// histori/detail yang sudah ada.
-// =====================================================
-
-async function mergeCountingWithOutletMaster(
-  opname: any
-) {
-  const outletId = Number(opname.outletId);
-
-  if (!Number.isInteger(outletId) || outletId <= 0) {
-    return opname;
-  }
-
-  const masterBarang =
-    await getOutletMasterBarang(outletId);
-
-  const existingItems =
-    Array.isArray(opname.items)
-      ? opname.items
-      : [];
-
-  const existingBarangIds =
-    new Set<number>();
-
-  const existingItemsByBarangId =
-    new Map<number, any>();
-
-  for (const item of existingItems) {
-    const barangId = Number(item.barangId);
-
-    if (
-      Number.isInteger(barangId) &&
-      barangId > 0
-    ) {
-      existingBarangIds.add(barangId);
-      existingItemsByBarangId.set(
-        barangId,
-        item
-      );
-    }
-  }
-
-  const missingMaster =
-    masterBarang.filter(
-      (master) =>
-        !existingBarangIds.has(
-          Number(master.barangId)
-        )
-    );
-
-  // =====================================================
-  // TIDAK ADA BARANG BARU
-  // =====================================================
-
-  if (missingMaster.length === 0) {
-    return {
-      ...opname,
-
-      items: existingItems.map(
-        (item: any) => ({
-          ...item,
-
-          masterBaru: false,
-
-          barang: item.barang
-            ? {
-                ...item.barang,
-
-                category:
-                  item.barang.category ??
-                  null,
-              }
-            : null,
-        })
-      ),
-
-      meta: {
-        ...(opname.meta || {}),
-        masterSynced: true,
-        masterBarangCount:
-          masterBarang.length,
-        masterBaruCount: 0,
-      },
-    };
-  }
-
-  // =====================================================
-  // AMBIL STOCK OUTLET TERKINI UNTUK BARANG BARU
-  // =====================================================
-
-  const missingBarangIds =
-    missingMaster.map(
-      (master) => Number(master.barangId)
-    );
-
-  const outletStocks =
-    missingBarangIds.length > 0
-      ? await prisma.outletStock.findMany({
-          where: {
-            outletId,
-
-            barangId: {
-              in: missingBarangIds,
-            },
-          },
-
-          select: {
-            id: true,
-            outletId: true,
-            barangId: true,
-            stock: true,
-            minimumStock: true,
-            averageCost: true,
-          },
-        })
-      : [];
-
-  const stockMap =
-    new Map<number, any>();
-
-  for (const stock of outletStocks) {
-    stockMap.set(
-      Number(stock.barangId),
-      stock
-    );
-  }
-
-  // =====================================================
-  // TAMBAHKAN MASTER BARU KE DETAIL
-  // =====================================================
-
-  const newItems =
-    missingMaster.map(
-      (master, index) => {
-        const barangId =
-          Number(master.barangId);
-
-        const outletStock =
-          stockMap.get(barangId);
-
-        const systemQty = Number(
-          outletStock?.stock ?? 0
-        );
-
-        const safeSystemQty =
-          Number.isFinite(systemQty) &&
-          systemQty >= 0
-            ? systemQty
-            : 0;
-
-        return {
-          id: null,
-
-          // PENTING:
-          // Frontend harus menganggap null sebagai
-          // detail baru dan ketika PUT mengirim
-          // barangId.
-          opnameId: opname.id,
-
-          barangId,
-
-          systemQty:
-            safeSystemQty,
-
-          physicalQty: 0,
-
-          difference:
-            0 - safeSystemQty,
-
-          note: null,
-
-          masterBaru: true,
-
-          // temporary ordering supaya berada
-          // bersama daftar barang.
-          _masterOrder: index,
-
-          barang: {
-            id: master.barang.id,
-            code: master.barang.code,
-            name: master.barang.name,
-
-            // =================================================
-            // KATEGORI
-            // =================================================
-            category:
-              master.barang.category ??
-              null,
-
-            unit: master.barang.unit,
-            baseUnit:
-              master.barang.baseUnit ??
-              null,
-
-            conversionRate:
-              Number(
-                master.barang.conversionRate ??
-                  1
-              ),
-
-            purchasePrice:
-              Number(
-                master.barang.purchasePrice ??
-                  0
-              ),
-
-            sellingPrice:
-              Number(
-                master.barang.sellingPrice ??
-                  0
-              ),
-          },
-
-          outletMaster: {
-            id: master.id,
-            outletId: master.outletId,
-            barangId: master.barangId,
-            harga:
-              Number(master.harga ?? 0),
-            aktif: master.aktif,
-          },
-        };
-      }
-    );
-
-  // =====================================================
-  // NORMALISASI ITEM LAMA
-  // =====================================================
-
-  const oldItems =
-    existingItems.map(
-      (item: any) => ({
-        ...item,
-
-        masterBaru: false,
-
-        barang: item.barang
-          ? {
-              ...item.barang,
-
-              category:
-                item.barang.category ??
-                null,
-            }
-          : null,
-
-        outletMaster:
-          null,
-      })
-    );
-
-  // =====================================================
-  // GABUNGKAN
-  // =====================================================
-
-  const mergedItems = [
-    ...oldItems,
-    ...newItems,
-  ].sort((a: any, b: any) => {
-    const nameA =
-      String(
-        a?.barang?.name ?? ""
-      ).toLowerCase();
-
-    const nameB =
-      String(
-        b?.barang?.name ?? ""
-      ).toLowerCase();
-
-    return nameA.localeCompare(
-      nameB,
-      "id"
-    );
-  });
-
-  return {
-    ...opname,
-
-    items: mergedItems,
-
-    meta: {
-      ...(opname.meta || {}),
-      masterSynced: true,
-      masterBarangCount:
-        masterBarang.length,
-      masterBaruCount:
-        newItems.length,
-    },
-  };
 }
 
 // =====================================================
@@ -650,9 +280,14 @@ export async function GET(
     if (
       requestedStatus === "COUNTING" ||
       requestedStatus === "COMPLETED" ||
-      requestedStatus === "APPROVED"
+      requestedStatus === "APPROVED" ||
+      requestedStatus === "REJECTED"
     ) {
       where.status = requestedStatus;
+    } else {
+      // Dokumen DRAFT tetap berada di halaman Stock Opname,
+      // tidak boleh muncul dalam antrean Approval.
+      where.status = { not: "DRAFT" };
     }
 
     // =================================================
@@ -741,49 +376,17 @@ export async function GET(
         },
       });
 
-    // =================================================
-    // SINKRONISASI MASTER BARANG
-    //
-    // HANYA COUNTING
-    //
-    // APPROVED TIDAK BOLEH DITAMBAH OTOMATIS
-    // COMPLETED JUGA TIDAK.
-    // =================================================
-
-    const data = [];
-
-    for (const opname of rawData) {
-      const status =
-        String(
-          opname.status || ""
-        ).toUpperCase();
-
-      if (
-        status === "COUNTING" &&
-        opname.outletId
-      ) {
-        const merged =
-          await mergeCountingWithOutletMaster(
-            opname
-          );
-
-        data.push(merged);
-      } else {
-        data.push({
-          ...opname,
-
-          items: normalizeOpnameItems(
-            opname.items || []
-          ),
-
-          meta: {
-            masterSynced: false,
-            masterBarangCount: 0,
-            masterBaruCount: 0,
-          },
-        });
-      }
-    }
+    // Dokumen yang dikirim ke Approval adalah snapshot.
+    // Jangan menambah/menghapus item berdasarkan Master Barang terkini.
+    const data = rawData.map((opname) => ({
+      ...opname,
+      items: normalizeOpnameItems(opname.items || []),
+      meta: {
+        masterSynced: false,
+        masterBarangCount: opname.items?.length || 0,
+        masterBaruCount: 0,
+      },
+    }));
 
     // =================================================
     // LIST OUTLET
@@ -826,8 +429,8 @@ export async function GET(
       data,
 
       meta: {
-        approvalType: "MONTHLY",
-        weeklyRequiresApproval: false,
+        approvalType: "WEEKLY_AND_MONTHLY",
+        weeklyRequiresApproval: true,
         adminCanDeleteAll: true,
 
         // =================================================
@@ -930,7 +533,8 @@ export async function POST(
     if (
       role !== "ADMIN" &&
       role !== "MANAGER" &&
-      role !== "OUTLET_ADMIN"
+      role !== "OUTLET_ADMIN" &&
+      role !== "ADMIN_OUTLET"
     ) {
       return NextResponse.json(
         {
@@ -1098,16 +702,10 @@ export async function POST(
         opname.type
       ).toUpperCase();
 
-    if (opnameType !== "MONTHLY") {
+    if (opnameType !== "MONTHLY" && opnameType !== "WEEKLY") {
       return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Stock Opname Mingguan tidak memerlukan approval",
-        },
-        {
-          status: 400,
-        }
+        { success: false, message: "Jenis stock opname tidak valid untuk approval." },
+        { status: 400 }
       );
     }
 
@@ -1125,7 +723,7 @@ export async function POST(
         {
           success: false,
           message:
-            "Stock Opname Bulanan ini sudah disetujui",
+            "Stock Opname ini sudah disetujui",
         },
         {
           status: 400,
@@ -1313,15 +911,9 @@ export async function POST(
           // TYPE
           // =========================================
 
-          if (
-            String(
-              currentOpname.type
-            ).toUpperCase() !==
-            "MONTHLY"
-          ) {
-            throw new Error(
-              "Stock Opname Mingguan tidak memerlukan approval"
-            );
+          const currentType = String(currentOpname.type || "").toUpperCase();
+          if (currentType !== "MONTHLY" && currentType !== "WEEKLY") {
+            throw new Error("Jenis stock opname tidak valid untuk approval");
           }
 
           // =========================================
@@ -1335,7 +927,7 @@ export async function POST(
             "COUNTING"
           ) {
             throw new Error(
-              "Stock Opname Bulanan sudah diproses"
+              "Stock Opname sudah diproses"
             );
           }
 
@@ -1767,7 +1359,7 @@ export async function POST(
       success: true,
 
       message:
-        "Stock Opname Bulanan berhasil disetujui dan stock outlet telah diperbarui",
+        "Stock Opname berhasil disetujui dan stock outlet telah diperbarui",
 
       data: result.opname,
 
@@ -1775,7 +1367,7 @@ export async function POST(
         result.opname.outlet,
 
       meta: {
-        type: "MONTHLY",
+        type: opnameType,
         status: "APPROVED",
 
         stockChanged: true,
@@ -1889,7 +1481,8 @@ export async function PUT(
 
     if (
       role !== "ADMIN" &&
-      role !== "OUTLET_ADMIN"
+      role !== "OUTLET_ADMIN" &&
+      role !== "ADMIN_OUTLET"
     ) {
       return NextResponse.json(
         {
@@ -2287,19 +1880,9 @@ export async function PUT(
           // TYPE
           // =============================================
 
-          const currentType =
-            String(
-              currentOpname.type ||
-                ""
-            ).toUpperCase();
-
-          if (
-            currentType !==
-            "MONTHLY"
-          ) {
-            throw new Error(
-              "Stock Opname Mingguan tidak memerlukan approval"
-            );
+          const currentType = String(currentOpname.type || "").toUpperCase();
+          if (currentType !== "MONTHLY" && currentType !== "WEEKLY") {
+            throw new Error("Jenis stock opname tidak valid");
           }
 
           // =============================================

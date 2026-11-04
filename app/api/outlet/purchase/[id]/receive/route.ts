@@ -17,8 +17,10 @@ function roundMoney(value: number) {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-function roundQty(value: number) {
-  return Math.round((value + Number.EPSILON) * 1000000) / 1000000;
+function roundQty(value: number, unit?: string | null) {
+  const precision = /^(kg|kilogram)$/i.test(String(unit ?? "").trim()) ? 2 : 6;
+  const factor = 10 ** precision;
+  return Math.round((value + Number.EPSILON) * factor) / factor;
 }
 
 function addDays(date: Date, days: number) {
@@ -516,9 +518,8 @@ export async function POST(
                       (item) => {
                         const qty =
                           roundQty(
-                            Number(
-                              item.qty
-                            )
+                            Number(item.qty),
+                            item.barang?.unit
                           );
 
                         const price =
@@ -571,7 +572,8 @@ export async function POST(
           ) {
             const qty =
               roundQty(
-                Number(item.qty)
+                Number(item.qty),
+                item.barang?.unit
               );
 
             const price =

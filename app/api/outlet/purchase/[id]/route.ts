@@ -1541,7 +1541,7 @@ export async function PATCH(
           item?.barangId
         );
 
-      const qty =
+      let qty =
         Number(
           item?.qty
         );
@@ -1655,6 +1655,7 @@ export async function PATCH(
           select: {
             id: true,
             name: true,
+            unit: true,
             active: true,
           },
         });
@@ -1670,6 +1671,11 @@ export async function PATCH(
             status: 404,
           }
         );
+      }
+
+      // Normalize weighted KG quantities to the precision used by receiving.
+      if (/^(kg|kilogram)$/i.test(String(barang.unit ?? "").trim())) {
+        qty = Math.round((qty + Number.EPSILON) * 100) / 100;
       }
 
       if (
@@ -2106,23 +2112,77 @@ export async function DELETE(
     }
 
     // =================================================
-    // HANYA DRAFT
+    // STATUS DELETE
+    // =================================================
+    // DRAFT:
+    //   Boleh dihapus.
+    //
+    // APPROVED:
+    //   Boleh dihapus hanya jika belum ada Receipt dan
+    //   belum terhubung ke payable/tagihan.
+    //
+    // RECEIVED/CANCELLED/status lain:
+    //   Tidak boleh dihapus karena berpotensi sudah
+    //   berdampak pada stok atau keuangan.
     // =================================================
 
     if (
-      existing.status !==
-      "DRAFT"
+      existing.status !== "DRAFT" &&
+      existing.status !== "APPROVED"
     ) {
       return NextResponse.json(
         {
           success: false,
           message:
-            "Purchase Outlet hanya dapat dihapus jika status masih DRAFT",
+            `Purchase Outlet berstatus ${existing.status}. Hanya status DRAFT atau APPROVED yang dapat dihapus.`,
         },
         {
           status: 400,
         }
       );
+    }
+
+    if (existing.status === "APPROVED") {
+      const [receiptCount, purchaseWithPayable] =
+        await Promise.all([
+          prisma.outletReceipt.count({
+            where: { purchaseId },
+          }),
+          prisma.outletPurchase.findUnique({
+            where: { id: purchaseId },
+            select: {
+              payable: {
+                select: { id: true },
+              },
+            },
+          }),
+        ]);
+
+      if (receiptCount > 0) {
+        return NextResponse.json(
+          {
+            success: false,
+            message:
+              "Purchase Outlet APPROVED sudah memiliki Receipt. Hapus tidak diizinkan agar riwayat penerimaan dan stok tetap aman.",
+          },
+          {
+            status: 400,
+          }
+        );
+      }
+
+      if (purchaseWithPayable?.payable) {
+        return NextResponse.json(
+          {
+            success: false,
+            message:
+              "Purchase Outlet sudah terhubung ke tagihan/payable. Hapus tidak diizinkan agar data keuangan tetap aman.",
+          },
+          {
+            status: 400,
+          }
+        );
+      }
     }
 
     // =================================================
@@ -2146,6 +2206,11 @@ export async function DELETE(
               number: true,
               outletId: true,
               status: true,
+              payable: {
+                select: {
+                  id: true,
+                },
+              },
             },
           });
 
@@ -2175,12 +2240,30 @@ export async function DELETE(
         // =============================================
 
         if (
-          current.status !==
-          "DRAFT"
+          current.status !== "DRAFT" &&
+          current.status !== "APPROVED"
         ) {
           throw new Error(
-            "Purchase Outlet sudah diproses dan tidak dapat dihapus"
+            `Purchase Outlet berstatus ${current.status}. Hanya status DRAFT atau APPROVED yang dapat dihapus.`
           );
+        }
+
+        if (current.status === "APPROVED") {
+          const receiptCount = await tx.outletReceipt.count({
+            where: { purchaseId },
+          });
+
+          if (receiptCount > 0) {
+            throw new Error(
+              "Purchase Outlet APPROVED sudah memiliki Receipt dan tidak dapat dihapus."
+            );
+          }
+
+          if (current.payable) {
+            throw new Error(
+              "Purchase Outlet sudah terhubung ke tagihan/payable dan tidak dapat dihapus."
+            );
+          }
         }
 
         // =============================================

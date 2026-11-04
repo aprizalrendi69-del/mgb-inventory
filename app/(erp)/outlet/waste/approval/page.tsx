@@ -235,7 +235,7 @@ export default function WasteApprovalPage() {
   /**
    * LOAD CURRENT USER
    *
-   * Endpoint utama /api/auth/me.
+   * Endpoint utama /api/me.
    * Kalau gagal, role akan tetap dicoba dari API Waste.
    */
   const loadCurrentUser = useCallback(async () => {
@@ -243,7 +243,7 @@ export default function WasteApprovalPage() {
       setUserLoading(true);
 
       const response = await fetch(
-        "/api/auth/me",
+        "/api/me",
         {
           method: "GET",
           cache: "no-store",
@@ -310,7 +310,7 @@ export default function WasteApprovalPage() {
       if (userFromWaste) {
         setCurrentUser((current) => {
           /**
-           * Kalau /api/auth/me sudah memberikan user
+           * Kalau /api/me sudah memberikan user
            * lengkap, jangan ditimpa.
            */
           if (current) {

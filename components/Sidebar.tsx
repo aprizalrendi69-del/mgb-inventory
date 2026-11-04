@@ -33,7 +33,7 @@ const ICON_TONES: Record<IconTone, { icon: string; bg: string; border: string; g
   emerald: { icon: "text-emerald-300 group-hover:text-emerald-200", bg: "bg-emerald-400/[0.075] group-hover:bg-emerald-400/[0.115]", border: "border-emerald-300/[0.08] group-hover:border-emerald-300/[0.13]", glow: "bg-emerald-400/[0.12]" },
   teal: { icon: "text-teal-300 group-hover:text-teal-200", bg: "bg-teal-400/[0.075] group-hover:bg-teal-400/[0.115]", border: "border-teal-300/[0.08] group-hover:border-teal-300/[0.13]", glow: "bg-teal-400/[0.12]" },
   cyan: { icon: "text-cyan-300 group-hover:text-cyan-200", bg: "bg-cyan-400/[0.075] group-hover:bg-cyan-400/[0.115]", border: "border-cyan-300/[0.08] group-hover:border-cyan-300/[0.13]", glow: "bg-cyan-400/[0.12]" },
-  sky: { icon: "text-sky-300 group-hover:text-sky-200", bg: "bg-sky-400/[0.07] group-hover:bg-sky-400/[0.11]", border: "border-sky-300/[0.08] group-hover:border-sky-300/[0.13]", glow: "bg-sky-400/[0.11]" },
+  sky: { icon: "text-sky-300 group-hover:text-sky-200", bg: "bg-sky-400/[0.07] group-hover:bg-sky-400/[0.11]", border: "border-sky-300/[0.08] group-hover:border-sky-300/[0.13]", glow: "bg-sky-300/[0.11]" },
   blue: { icon: "text-blue-300 group-hover:text-blue-200", bg: "bg-blue-400/[0.07] group-hover:bg-blue-400/[0.11]", border: "border-blue-300/[0.08] group-hover:border-blue-300/[0.13]", glow: "bg-blue-400/[0.11]" },
   violet: { icon: "text-violet-300 group-hover:text-violet-200", bg: "bg-violet-400/[0.075] group-hover:bg-violet-400/[0.115]", border: "border-violet-300/[0.08] group-hover:border-violet-300/[0.13]", glow: "bg-violet-400/[0.12]" },
   amber: { icon: "text-amber-300 group-hover:text-amber-200", bg: "bg-amber-400/[0.075] group-hover:bg-amber-400/[0.115]", border: "border-amber-300/[0.08] group-hover:border-amber-300/[0.13]", glow: "bg-amber-400/[0.12]" },
@@ -53,6 +53,7 @@ const menus: Menu[] = [
   { title: "Pengingat Pembayaran Hutang", url: "/pengingat-hutang", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: FileClock, iconTone: "orange" },
   { title: "Petty Cash", url: "/petty-cash", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: WalletCards, iconTone: "emerald" },
   { title: "Master Account", url: "/petty-cash/accounts", roles: ["ADMIN", "ADMIN_PUSAT"], icon: WalletCards, iconTone: "violet" },
+  { title: "Financial Report", url: "/financial-report", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: TrendingUp, iconTone: "teal" },
 
   { title: "PROCUREMENT & PURCHASING", header: true },
   { title: "Purchase Order", url: "/purchase", roles: ["ADMIN", "ADMIN_PUSAT"], icon: ShoppingCart, iconTone: "emerald" },
@@ -151,7 +152,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
   const role = user?.role;
   const [pendingCounts, setPendingCounts] = useState<PendingCounts>(EMPTY_PENDING_COUNTS);
   const [menuSearch, setMenuSearch] = useState("");
-  // Sengaja kosong: seluruh kelompok tertutup secara default, termasuk saat login.
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -235,7 +235,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
     setExpandedSections((previous) => ({ ...previous, [title]: !(previous[title] ?? false) }));
   }, []);
 
-  // Jangan auto-expand kelompok aktif. Judul tetap terlihat dan aktif diberi aksen.
   const isSectionExpanded = useCallback((section: MenuSection) => {
     if (hasSearch) return true;
     return expandedSections[section.title] ?? false;
@@ -300,7 +299,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
   return <>
     {open && <button type="button" aria-label="Tutup sidebar" onClick={onClose} className="fixed inset-0 z-40 cursor-default bg-[#03170F]/70 backdrop-blur-[6px] transition-opacity duration-300" />}
     <aside className={`fixed left-0 top-0 z-50 flex h-dvh w-[292px] shrink-0 flex-col overflow-hidden border-r border-emerald-100/[0.09] bg-[#06251A] text-white shadow-[24px_0_90px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "translate-x-0" : "-translate-x-full"}`}>
-      {/* Premium deep emerald backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-44 -top-40 h-[470px] w-[470px] rounded-full bg-emerald-400/[0.10] blur-[135px]" />
         <div className="absolute -right-40 top-[28%] h-[390px] w-[390px] rounded-full bg-teal-300/[0.055] blur-[125px]" />
@@ -309,7 +307,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-[#02150D]/25 via-transparent to-black/[0.20]" />
       </div>
 
-      {/* BRAND + PROFILE + SEARCH */}
       <div className="relative shrink-0 border-b border-emerald-100/[0.08] px-5 pb-4 pt-5">
         <div className="flex items-start gap-3">
           <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-emerald-200/[0.18] bg-gradient-to-br from-emerald-300/[0.20] via-emerald-100/[0.06] to-transparent shadow-lg">
@@ -353,7 +350,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
         </div>
       </div>
 
-      {/* NAVIGATION */}
       <nav aria-label="Navigasi utama" className="relative flex-1 overflow-y-auto px-3.5 py-3.5 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-emerald-100/[0.08] hover:[&::-webkit-scrollbar-thumb]:bg-emerald-100/[0.16]">
         {filteredStandaloneMenus.length > 0 && <div className="mb-3">{filteredStandaloneMenus.map(renderMenuItem)}</div>}
 
@@ -395,7 +391,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
         </div>}
       </nav>
 
-      {/* FOOTER */}
       <div className="relative shrink-0 border-t border-emerald-100/[0.08] px-4 py-3.5">
         <div className="flex items-center justify-between">
           <div className="min-w-0">

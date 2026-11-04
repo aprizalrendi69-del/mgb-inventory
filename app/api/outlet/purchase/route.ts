@@ -841,7 +841,7 @@ export async function POST(
           item?.barangId
         );
 
-      const qty =
+      let qty =
         Number(
           item?.qty
         );
@@ -1000,6 +1000,11 @@ export async function POST(
       // -------------------------------------------------
       // BARANG ACTIVE
       // -------------------------------------------------
+
+      // Normalize weighted KG quantities to the precision used by receiving.
+      if (/^(kg|kilogram)$/i.test(String(barang.unit ?? "").trim())) {
+        qty = Math.round((qty + Number.EPSILON) * 100) / 100;
+      }
 
       if (
         barang.active ===

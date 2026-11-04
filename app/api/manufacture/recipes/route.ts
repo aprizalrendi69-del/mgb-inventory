@@ -138,8 +138,20 @@ async function getCurrentUser(): Promise<CurrentUser | null> {
   }
 }
 
-function canManageRecipe(role: unknown) {
+function canAccessManufacture(role: unknown) {
   return ALLOWED_ROLES.has(roleOf(role));
+}
+
+/**
+ * STAFF_OUTLET boleh membaca BOM untuk produksi, tetapi tidak
+ * boleh membuat, mengubah, atau menghapus master BOM.
+ */
+function canManageRecipe(role: unknown) {
+  const normalized = roleOf(role);
+  return (
+    ALLOWED_ROLES.has(normalized) &&
+    normalized !== ROLE_STAFF_OUTLET
+  );
 }
 
 function resolveOutletId(
@@ -808,9 +820,7 @@ export async function GET(
       );
     }
 
-    if (
-      !canManageRecipe(user.role)
-    ) {
+    if (!canAccessManufacture(user.role)) {
       return jsonError(
         "Anda tidak memiliki akses Manufacture",
         403,

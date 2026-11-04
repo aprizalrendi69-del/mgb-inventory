@@ -104,7 +104,7 @@ export default function DokumenPage() {
     (async () => {
       try {
         setLoading(true); setError("");
-        const response = await fetch("/api/settings/document-numbers", { credentials: "include", cache: "no-store" });
+        const response = await fetch("/api/settings/document-number", { credentials: "include", cache: "no-store" });
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Gagal memuat konfigurasi.");
         if (cancelled) return;
@@ -185,7 +185,7 @@ export default function DokumenPage() {
   async function handleSave() {
     try {
       setSaving(true); setSaved(false); setError("");
-      const response = await fetch("/api/settings/document-numbers", {
+      const response = await fetch("/api/settings/document-number", {
         method: "PUT", credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ documents: documents.map(({ id, prefix }) => ({ id, prefix })) }),
