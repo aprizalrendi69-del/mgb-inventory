@@ -8,7 +8,6 @@ import { cookies } from "next/headers";
 import {
   normalizeBaseQty,
   calculateStockAfter,
-  assertEnoughStock,
   roundQty,
   roundMoney,
 } from "@/lib/unit-conversion";
@@ -1179,6 +1178,21 @@ export async function POST(
            * ==================================================
            */
 
+          /*
+           * Tanggal transaksi stok mengikuti tanggal produksi
+           * yang tersimpan pada ManufactureOrder, bukan waktu
+           * operator menekan tombol Selesaikan.
+           *
+           * createdAt pada StockMutation adalah satu-satunya
+           * tanggal transaksi yang tersedia pada schema saat ini.
+           */
+          const transactionDate =
+            new Date(order.productionDate);
+
+          /*
+           * Waktu eksekusi tetap disimpan sebagai timestamp
+           * aktual untuk updatedAt/status order.
+           */
           const now =
             new Date();
 
@@ -1435,11 +1449,19 @@ export async function POST(
              * qty = BASE UNIT
              */
 
-            assertEnoughStock(
-              beforeBase,
-              qty,
-              `${outletStock.barang.name} di outlet ${order.outlet.name}`,
-            );
+            /*
+             * Perbandingan toleran terhadap floating-point.
+             * Qty sudah dinormalisasi ke 6 desimal; toleransi
+             * 1e-6 mencegah stok 1.5678 ditolak saat kebutuhan
+             * juga 1.5678 akibat representasi binary float.
+             */
+            const stockTolerance = 0.000001;
+            if (beforeBase + stockTolerance < qty) {
+              throw new Error(
+                `${outletStock.barang.name} di outlet ${order.outlet.name}: stock tidak cukup. ` +
+                  `Tersedia ${beforeBase} ${baseUnit}, membutuhkan ${qty} ${baseUnit}.`,
+              );
+            }
 
             /*
              * ------------------------------------------------
@@ -1466,7 +1488,9 @@ export async function POST(
 
             const afterBase =
               normalizeBaseQty(
-                stockResult.stockAfter,
+                Math.abs(stockResult.stockAfter) <= stockTolerance
+                  ? 0
+                  : stockResult.stockAfter,
               );
 
             /*
@@ -1639,7 +1663,15 @@ export async function POST(
                     material.barangId,
 
                   trxDate:
-                    now,
+                    transactionDate,
+
+                  /*
+                   * createdAt juga mengikuti tanggal transaksi Manufacture
+                   * agar history yang membaca createdAt tidak bergeser
+                   * ke tanggal operator menyelesaikan order.
+                   */
+                  createdAt:
+                    transactionDate,
 
                   trxType:
                     "MANUFACTURE_CONSUME",
@@ -1707,6 +1739,9 @@ export async function POST(
 
                 reference:
                   order.number,
+
+                createdAt:
+                  transactionDate,
 
                 description:
                   `Konsumsi bahan Manufacture ${order.number} • Outlet ${order.outlet.name} • ${material.qtyOut} ${material.baseUnit} • Stock ${material.stockBeforeUnit} ${material.unit} → ${material.stockAfterUnit} ${material.unit}`,
@@ -1837,7 +1872,15 @@ export async function POST(
                   outputStock.barangId,
 
                 trxDate:
-                  now,
+                  transactionDate,
+
+                /*
+                 * createdAt juga mengikuti tanggal transaksi Manufacture
+                 * agar history yang membaca createdAt tidak bergeser
+                 * ke tanggal operator menyelesaikan order.
+                 */
+                createdAt:
+                  transactionDate,
 
                 trxType:
                   "MANUFACTURE_OUTPUT",
@@ -1905,6 +1948,9 @@ export async function POST(
 
               reference:
                 order.number,
+
+              createdAt:
+                transactionDate,
 
               description:
                 `Output Manufacture ${order.number} • Outlet ${order.outlet.name} • ${qtyProduced} ${outputBaseUnit} • ${plannedBatchQty} batch × ${outputQtyBom} ${outputBaseUnit} • Stock ${beforeOutputUnit} ${outputUnit} → ${afterOutputUnit} ${outputUnit}`,

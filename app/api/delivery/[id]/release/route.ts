@@ -708,6 +708,35 @@ export async function POST(
     );
 
     // =====================================================
+    // NOTIFIKASI DELIVERY RELEASE KE USER OUTLET
+    // =====================================================
+
+    try {
+      const outletUsers = await prisma.user.findMany({
+        where: {
+          outletId: result.outlet.id,
+          active: true,
+        },
+        select: { id: true },
+      });
+
+      if (outletUsers.length > 0) {
+        await prisma.notificationEvent.createMany({
+          data: outletUsers.map((user) => ({
+            userId: user.id,
+            type: "DELIVERY_RELEASED",
+            title: "Pengiriman dari Gudang Pusat",
+            message: `Delivery ${result.delivery.number} telah direlease dan dikirim ke outlet Anda.`,
+            link: `/outlet/barang-masuk/TRANSFER-${result.transfer.id}`,
+          })),
+        });
+      }
+    } catch (notificationError) {
+      // Release sudah berhasil; kegagalan notifikasi tidak membatalkan stok/pengiriman.
+      console.error("DELIVERY RELEASE NOTIFICATION ERROR:", notificationError);
+    }
+
+    // =====================================================
     // RESPONSE
     // =====================================================
 

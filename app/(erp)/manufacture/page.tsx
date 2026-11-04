@@ -382,6 +382,18 @@ export default function ManufacturePage() {
   const [savingOrder, setSavingOrder] =
     useState(false);
 
+  const [completeDialog, setCompleteDialog] =
+    useState<{
+      id: number;
+      number: string;
+      outletId: string;
+      outletName: string;
+      producedQty: string;
+    } | null>(null);
+
+  const [completingOrder, setCompletingOrder] =
+    useState(false);
+
   const [importingBom, setImportingBom] =
     useState(false);
 
@@ -956,16 +968,46 @@ export default function ManufacturePage() {
     [barangs]
   );
 
-  const scopedOrders = useMemo(
-    () =>
-      orders.filter((item) =>
-        canAccessOutlet(
-          user,
-          item.outletId
-        )
-      ),
-    [orders, user]
-  );
+  /*
+   * SCOPE ORDER BERDASARKAN OUTLET AKTIF.
+   *
+   * Admin pusat memang boleh mengakses seluruh outlet, tetapi daftar
+   * dokumen/order yang ditampilkan tetap harus mengikuti outlet yang
+   * sedang dipilih pada selector. Tanpa outlet terpilih, jangan tampilkan
+   * gabungan seluruh dokumen.
+   *
+   * Role outlet tetap dikunci ke outlet milik user dan tidak mengikuti
+   * pilihan outlet dari client.
+   */
+  const scopedOrders = useMemo(() => {
+    if (!user) return [];
+
+    if (isCentralRole(user.role)) {
+      if (!selectedOutletId) return [];
+
+      const activeOutletId = Number(selectedOutletId);
+      if (!Number.isInteger(activeOutletId) || activeOutletId <= 0) {
+        return [];
+      }
+
+      return orders.filter(
+        (item) => Number(item.outletId) === activeOutletId
+      );
+    }
+
+    if (isOutletRole(user.role)) {
+      const ownOutletId = Number(user.outletId ?? 0);
+      if (!Number.isInteger(ownOutletId) || ownOutletId <= 0) {
+        return [];
+      }
+
+      return orders.filter(
+        (item) => Number(item.outletId) === ownOutletId
+      );
+    }
+
+    return [];
+  }, [orders, user, selectedOutletId]);
 
   const completedOrders =
     useMemo(
@@ -2007,82 +2049,62 @@ export default function ManufacturePage() {
    * COMPLETE
    * ========================================================= */
 
-  async function complete(
-    id: number
-  ) {
-    const target =
-      orders.find(
-        (x) => x.id === id
-      );
-
+  async function complete(id: number) {
+    const target = orders.find((x) => Number(x.id) === Number(id));
     if (!target) {
+      toast.error("Order produksi tidak ditemukan");
       return;
     }
 
-    const targetOutletId =
-      target.outletId
-        ? String(
-            target.outletId
-          )
-        : selectedOutletId;
+    const targetOutletId = target.outletId
+      ? String(target.outletId)
+      : selectedOutletId;
 
     if (
       isOutletAdmin &&
-      Number(
-        targetOutletId
-      ) !==
-        Number(
-          user?.outletId
-        )
+      Number(targetOutletId) !== Number(user?.outletId)
     ) {
-      return toast.error(
-        "Anda hanya dapat mengakses outlet milik sendiri"
-      );
+      toast.error("Anda hanya dapat mengakses outlet milik sendiri");
+      return;
     }
 
     if (!targetOutletId) {
-      return toast.error(
-        "Outlet produksi belum ditentukan"
-      );
+      toast.error("Outlet produksi belum ditentukan");
+      return;
     }
 
     const targetRecipe = recipes.find(
       (recipe) =>
         (target.recipe?.id != null &&
-          Number(recipe.id) ===
-            Number(target.recipe.id)) ||
-        (recipe.name ===
-          target.recipe?.name &&
+          Number(recipe.id) === Number(target.recipe.id)) ||
+        (recipe.name === target.recipe?.name &&
           Number(recipe.outputBarang?.id) ===
             Number(target.recipe?.outputBarang?.id))
     );
+    const outputPerBatch = Number(
+      target.recipe?.outputQty ?? targetRecipe?.outputQty ?? 0
+    );
 
-    const outputPerBatch =
-      Number(
-        target.recipe?.outputQty ??
-          targetRecipe?.outputQty ??
-          0
-      );
-
-    if (
-      !Number.isFinite(outputPerBatch) ||
-      outputPerBatch <= 0
-    ) {
-      return toast.error(
-        "Hasil per Batch pada BOM tidak ditemukan"
-      );
+    if (!Number.isFinite(outputPerBatch) || outputPerBatch <= 0) {
+      toast.error("Hasil per Batch pada BOM tidak ditemukan");
+      return;
     }
 
-    // Validasi kesiapan bahan sebelum meminta qty hasil.
-    // Order tetap boleh dibuat saat stok kurang; penyelesaian hanya
-    // diizinkan jika seluruh komponen mencukupi di outlet tujuan.
+    // Konversi saldo OutletStock ke base unit sebelum dibandingkan
+    // dengan plannedQty order yang juga tersimpan dalam base unit.
     const stockByBarangId = new Map<number, number>();
     outletStocks
       .filter((stock) => Number(stock.outletId) === Number(targetOutletId))
       .forEach((stock) => {
+        const orderItem = (target.items || []).find(
+          (item) => Number(item.barang?.id) === Number(stock.barangId)
+        );
         stockByBarangId.set(
           Number(stock.barangId),
-          normalizeQty(stock.stock, 8)
+          normalizeQty(
+            getStockInBaseUnit(stock.stock, orderItem?.barang),
+            4
+          )
         );
       });
 
@@ -2090,135 +2112,102 @@ export default function ManufacturePage() {
       .filter((item) => Number(item.barang?.id) > 0)
       .map((item) => {
         const barangId = Number(item.barang?.id);
-        const required = normalizeQty(item.plannedQty, 8);
-        const available = normalizeQty(stockByBarangId.get(barangId) ?? 0, 8);
+        const required = normalizeQty(item.plannedQty, 4);
+        const available = normalizeQty(
+          stockByBarangId.get(barangId) ?? 0,
+          4
+        );
         return {
           name: item.barang?.name || item.name || `Barang #${barangId}`,
           unit: getStockUnitLabel(item.barang) || item.unit || "",
           required,
           available,
-          shortage: normalizeQty(required - available, 8),
+          shortage: normalizeQty(Math.max(0, required - available), 4),
         };
       })
-      .filter((item) => item.shortage > 0.00000001);
+      .filter((item) => item.shortage > 0);
 
     if (shortages.length) {
       const detail = shortages
-        .map((item) => `• ${item.name}: kurang ${formatNumber(item.shortage)} ${item.unit} (butuh ${formatNumber(item.required)}, tersedia ${formatNumber(item.available)})`)
+        .map(
+          (item) =>
+            `• ${item.name}: kurang ${formatNumber(item.shortage)} ${item.unit} (butuh ${formatNumber(item.required)}, tersedia ${formatNumber(item.available)})`
+        )
         .join("\\n");
-      return toast.error(
-        `Stok komponen belum mencukupi. Order tetap tersimpan, tetapi belum bisa diselesaikan.\\n${detail}`,
-        { duration: 7000 }
-      );
+      toast.error(`Stok komponen belum mencukupi.\\n${detail}`, {
+        duration: 7000,
+      });
+      return;
     }
 
     const defaultProducedQty = normalizeQty(
-      normalizeQty(target.plannedQty, 8) * normalizeQty(outputPerBatch, 8),
+      normalizeQty(target.plannedQty, 8) *
+        normalizeQty(outputPerBatch, 8),
       4
     );
-
-    const qty =
-      window.prompt(
-        "Qty hasil produksi:",
-        String(
-          defaultProducedQty
-        )
-      );
-
-    if (qty === null) {
-      return;
-    }
-
-    const parsedQty = Number(String(qty).trim().replace(",", "."));
-    const n = normalizeQty(parsedQty, 4);
-
-    if (
-      !Number.isFinite(parsedQty) ||
-      parsedQty <= 0 ||
-      n <= 0
-    ) {
-      return toast.error(
-        "Qty tidak valid"
-      );
-    }
-
     const outletName =
-      outlets.find(
-        (x) =>
-          String(x.id) ===
-          String(
-            targetOutletId
-          )
-      )?.name ??
+      outlets.find((x) => String(x.id) === String(targetOutletId))?.name ??
+      target.outlet?.name ??
       "Outlet";
 
-    const confirmed =
-      window.confirm(
-        `Selesaikan produksi ${target.number} sebanyak ${n} untuk ${outletName}? Stok bahan akan berkurang dan stok hasil bertambah di outlet tersebut.`
-      );
+    // Dialog React menghindari dialog browser yang dapat diblokir.
+    setCompleteDialog({
+      id: target.id,
+      number: target.number,
+      outletId: String(targetOutletId),
+      outletName,
+      producedQty: String(defaultProducedQty),
+    });
+  }
 
-    if (!confirmed) {
+  async function confirmComplete() {
+    if (!completeDialog || completingOrder) return;
+
+    const parsedQty = Number(
+      String(completeDialog.producedQty).trim().replace(",", ".")
+    );
+    const producedQty = normalizeQty(parsedQty, 4);
+
+    if (!Number.isFinite(parsedQty) || parsedQty <= 0 || producedQty <= 0) {
+      toast.error("Qty hasil produksi harus lebih besar dari 0");
       return;
     }
 
+    setCompletingOrder(true);
     try {
-      const res =
-        await fetch(
-          `/api/manufacture/orders/${id}/complete`,
-          {
-            method: "POST",
+      const res = await fetch(
+        `/api/manufacture/orders/${completeDialog.id}/complete`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            producedQty,
+            outletId: Number(completeDialog.outletId),
+          }),
+        }
+      );
+      const data = await res.json().catch(() => ({}));
 
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-
-            body:
-              JSON.stringify({
-                producedQty:
-                  n,
-
-                outletId:
-                  Number(
-                    targetOutletId
-                  ),
-              }),
-          }
+      if (!res.ok || !data.success) {
+        toast.error(
+          data.message || `Gagal menyelesaikan produksi (${res.status})`
         );
-
-      const data =
-        await res.json();
-
-      if (
-        !res.ok ||
-        !data.success
-      ) {
-        return toast.error(
-          data.message ||
-            "Gagal menyelesaikan produksi"
-        );
+        return;
       }
 
-      toast.success(
-        "Produksi berhasil diselesaikan"
-      );
-
-      await Promise.all([
-        load(),
-
-        loadOutletStock(
-          targetOutletId
-        ),
-      ]);
+      toast.success("Produksi berhasil diselesaikan");
+      const outletId = completeDialog.outletId;
+      setCompleteDialog(null);
+      await Promise.all([load(), loadOutletStock(outletId)]);
     } catch (error) {
-      console.error(
-        "COMPLETE ORDER ERROR:",
-        error
-      );
-
+      console.error("COMPLETE ORDER ERROR:", error);
       toast.error(
-        "Gagal menyelesaikan produksi"
+        error instanceof Error
+          ? `Gagal menyelesaikan produksi: ${error.message}`
+          : "Gagal menyelesaikan produksi"
       );
+    } finally {
+      setCompletingOrder(false);
     }
   }
 
@@ -2863,7 +2852,7 @@ export default function ManufacturePage() {
                   </div>
 
                   <div className="mt-0.5 text-sm font-bold text-[#29473B]">
-                    Pilih outlet untuk melihat stock
+                    Pilih outlet untuk melihat dokumen dan stock
                   </div>
                 </div>
               </div>
@@ -3251,24 +3240,42 @@ export default function ManufacturePage() {
                               .filter((orderItem) => Number(orderItem.barang?.id) > 0)
                               .map((orderItem) => {
                                 const barangId = Number(orderItem.barang?.id);
-                                const required = normalizeQty(Number(orderItem.plannedQty || 0), 8);
-                                const available = normalizeQty(
-                                  outletStocks.find(
-                                    (stock) =>
-                                      Number(stock.outletId) === orderOutletId &&
-                                      Number(stock.barangId) === barangId
-                                  )?.stock ?? 0,
-                                  8
+                                // Kebutuhan Manufacture tersimpan dalam base unit.
+                                // OutletStock.stock tersimpan dalam unit barang,
+                                // sehingga saldo wajib dikonversi sebelum dibandingkan.
+                                const required = normalizeQty(
+                                  Number(orderItem.plannedQty || 0),
+                                  4
                                 );
+                                const stockRecord = outletStocks.find(
+                                  (stock) =>
+                                    Number(stock.outletId) === orderOutletId &&
+                                    Number(stock.barangId) === barangId
+                                );
+                                const available = normalizeQty(
+                                  getStockInBaseUnit(
+                                    stockRecord?.stock ?? 0,
+                                    orderItem.barang
+                                  ),
+                                  4
+                                );
+                                const shortage = normalizeQty(
+                                  Math.max(0, required - available),
+                                  4
+                                );
+
                                 return {
                                   name: orderItem.barang?.name || orderItem.name || `Barang #${barangId}`,
                                   unit: getStockUnitLabel(orderItem.barang) || orderItem.unit || "",
                                   required,
                                   available,
-                                  shortage: normalizeQty(required - available, 8),
+                                  shortage,
                                 };
                               })
-                              .filter((shortage) => shortage.shortage > 0.00000001)
+                              // UI menampilkan kuantitas sampai 4 desimal.
+                              // Gunakan presisi yang sama untuk validasi agar
+                              // residu floating-point tidak menampilkan "kurang 0".
+                              .filter((shortage) => shortage.shortage > 0)
                           : [];
 
                         const orderStockReady =
@@ -4905,6 +4912,107 @@ export default function ManufacturePage() {
                   )}
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {completeDialog && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#10251D]/55 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="complete-manufacture-title"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !completingOrder) {
+              setCompleteDialog(null);
+            }
+          }}
+        >
+          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-[#DCE7E2] bg-white shadow-2xl">
+            <div className="flex items-start justify-between gap-4 border-b border-[#E8EFEB] bg-[#F8FBF9] p-5">
+              <div className="flex items-start gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E2F0E8] text-[#28634F]">
+                  <CheckCircle2 size={21} />
+                </div>
+                <div>
+                  <h2 id="complete-manufacture-title" className="text-base font-black text-[#29473B]">
+                    Selesaikan produksi
+                  </h2>
+                  <p className="mt-1 text-xs text-[#718178]">
+                    Order {completeDialog.number} • {completeDialog.outletName}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCompleteDialog(null)}
+                disabled={completingOrder}
+                className="rounded-xl p-2 text-[#829189] transition hover:bg-[#EAF1ED] disabled:opacity-40"
+                aria-label="Tutup dialog"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="space-y-4 p-5">
+              <label className="block">
+                <span className="mb-2 block text-xs font-black text-[#52685D]">
+                  Kuantitas hasil produksi
+                </span>
+                <input
+                  autoFocus
+                  type="text"
+                  inputMode="decimal"
+                  value={completeDialog.producedQty}
+                  onChange={(event) =>
+                    setCompleteDialog((current) =>
+                      current
+                        ? { ...current, producedQty: event.target.value }
+                        : current
+                    )
+                  }
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") void confirmComplete();
+                    if (event.key === "Escape" && !completingOrder) {
+                      setCompleteDialog(null);
+                    }
+                  }}
+                  className="w-full rounded-xl border border-[#DCE7E2] bg-white px-4 py-3 text-lg font-black text-[#29473B] outline-none transition focus:border-[#5B8D78] focus:ring-4 focus:ring-[#5B8D78]/10"
+                  placeholder="Masukkan jumlah"
+                />
+              </label>
+              <p className="text-xs leading-5 text-[#7D8B84]">
+                Setelah dikonfirmasi, stok bahan baku akan berkurang dan stok produk hasil akan bertambah pada outlet ini.
+              </p>
+            </div>
+
+            <div className="flex justify-end gap-2 border-t border-[#E8EFEB] bg-[#FAFCFB] p-4">
+              <button
+                type="button"
+                onClick={() => setCompleteDialog(null)}
+                disabled={completingOrder}
+                className="rounded-xl border border-[#D6E3DD] bg-white px-4 py-2.5 text-xs font-bold text-[#52685D] transition hover:bg-[#F2F7F4] disabled:opacity-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => void confirmComplete()}
+                disabled={completingOrder}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3E7462] px-4 py-2.5 text-xs font-black text-white shadow-sm transition hover:bg-[#315F51] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {completingOrder ? (
+                  <>
+                    <Loader2 size={14} className="animate-spin" />
+                    Memproses...
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 size={14} />
+                    Konfirmasi Produksi
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </div>

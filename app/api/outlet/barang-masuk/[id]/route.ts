@@ -820,7 +820,20 @@ export async function GET(
 
             items: {
               include: {
-                barang: true,
+                // Ambil hanya field master barang yang dipakai halaman
+                // penerimaan. Menghindari serialisasi seluruh kolom Barang.
+                barang: {
+                  select: {
+                    id: true,
+                    code: true,
+                    name: true,
+                    unit: true,
+                    baseUnit: true,
+                    conversionRate: true,
+                    purchasePrice: true,
+                    source: true,
+                  },
+                },
               },
             },
 
@@ -903,7 +916,20 @@ export async function GET(
 
             items: {
               include: {
-                barang: true,
+                // Ambil hanya field master barang yang dipakai halaman
+                // penerimaan. Menghindari serialisasi seluruh kolom Barang.
+                barang: {
+                  select: {
+                    id: true,
+                    code: true,
+                    name: true,
+                    unit: true,
+                    baseUnit: true,
+                    conversionRate: true,
+                    purchasePrice: true,
+                    source: true,
+                  },
+                },
               },
             },
           },

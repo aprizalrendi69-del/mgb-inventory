@@ -1145,6 +1145,25 @@ export async function POST(
         }
       );
 
+    // Notify active users at the destination outlet that a transfer was released.
+    const destinationRecipients = await prisma.user.findMany({
+      where: { outletId: result.transfer.outletId, active: true, id: { not: user.id } },
+      select: { id: true },
+    });
+    if (destinationRecipients.length) {
+      await prisma.notificationEvent.createMany({
+        data: destinationRecipients.map((recipient) => ({
+          userId: recipient.id,
+          actorId: user.id,
+          type: "TRANSFER_RELEASED",
+          title: "Transfer barang dikirim",
+          message: `${result.transfer.number} • ${result.transfer.sourceOutlet?.name ?? "Outlet asal"} → ${result.transfer.outlet.name}`,
+          link: `/outlet/barang-masuk/TRANSFER-${result.transfer.id}`,
+          transferId: result.transfer.id,
+        })),
+      });
+    }
+
     // ===================================================
     // 17. RESPONSE
     // ===================================================

@@ -162,6 +162,7 @@ export async function POST() {
           userId:
             currentUser.id,
 
+          hiddenAt: null,
           readAt: null,
         },
 
@@ -180,6 +181,7 @@ export async function POST() {
           userId:
             currentUser.id,
 
+          hiddenAt: null,
           readAt: null,
         },
 
@@ -189,6 +191,15 @@ export async function POST() {
       });
 
     // =========================================================
+    // MARK EVENT NOTIFICATIONS AS READ
+    // =========================================================
+
+    const eventResult = await prisma.notificationEvent.updateMany({
+      where: { userId: currentUser.id, hiddenAt: null, readAt: null },
+      data: { readAt },
+    });
+
+    // =========================================================
     // MARK PAYABLE REMINDERS AS READ
     // =========================================================
 
@@ -196,6 +207,7 @@ export async function POST() {
       await prisma.payableReminderLog.updateMany({
         where: {
           userId: currentUser.id,
+          hiddenAt: null,
           readAt: null,
         },
         data: { readAt },
@@ -208,6 +220,7 @@ export async function POST() {
     const updated =
       purchaseResult.count +
       transferResult.count +
+      eventResult.count +
       payableResult.count;
 
     // =========================================================

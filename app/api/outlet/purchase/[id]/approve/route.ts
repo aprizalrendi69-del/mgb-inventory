@@ -1206,6 +1206,25 @@ export async function POST(
         }
       );
 
+    // Notify active users belonging to the purchase outlet.
+    const outletRecipients = await prisma.user.findMany({
+      where: { outletId: result.purchase.outletId, active: true, id: { not: user.id } },
+      select: { id: true },
+    });
+    if (outletRecipients.length) {
+      await prisma.notificationEvent.createMany({
+        data: outletRecipients.map((recipient) => ({
+          userId: recipient.id,
+          actorId: user.id,
+          type: "OUTLET_PURCHASE_APPROVED",
+          title: "Purchase Outlet disetujui",
+          message: `${result.purchase.number} • ${result.purchase.supplier.name} • ${result.purchase.outlet.name}`,
+          link: `/outlet/purchase/${result.purchase.id}`,
+          outletPurchaseId: result.purchase.id,
+        })),
+      });
+    }
+
     /*
     ========================================================
     9. MESSAGE

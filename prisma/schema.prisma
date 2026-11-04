@@ -44,6 +44,7 @@ model User {
   hostedCallRooms               CallRoom[]          @relation("CallRoomHost")
   callParticipants              CallParticipant[]
   sentCallSignals               CallSignal[]         @relation("CallSignalSender")
+  notificationEvents             NotificationEvent[]
 }
 
 model Outlet {
@@ -357,6 +358,7 @@ model PurchaseCommentMention {
   commentId Int
   userId    Int
   createdAt DateTime  @default(now())
+  hiddenAt DateTime?
   readAt    DateTime?
 
   comment PurchaseComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
@@ -367,6 +369,7 @@ model PurchaseCommentMention {
   @@index([userId])
   @@index([createdAt])
   @@index([userId, readAt, createdAt])
+  @@index([userId, hiddenAt, createdAt])
 }
 
 model OutletTransferComment {
@@ -391,6 +394,7 @@ model OutletTransferCommentMention {
   commentId Int
   userId    Int
   createdAt DateTime  @default(now())
+  hiddenAt DateTime?
   readAt    DateTime?
 
   comment OutletTransferComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
@@ -401,6 +405,7 @@ model OutletTransferCommentMention {
   @@index([userId])
   @@index([createdAt])
   @@index([userId, readAt, createdAt])
+  @@index([userId, hiddenAt, createdAt])
 }
 
 model Payment {
@@ -965,6 +970,27 @@ model StockMutation {
   @@index([barangId])
 }
 
+model NotificationEvent {
+  id               Int      @id @default(autoincrement())
+  userId           Int
+  actorId          Int?
+  type             String
+  title            String
+  message          String
+  link             String?
+  outletPurchaseId Int?
+  transferId       Int?
+  createdAt        DateTime @default(now())
+  hiddenAt DateTime?
+  readAt           DateTime?
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@index([outletPurchaseId])
+  @@index([transferId])
+  @@index([userId, hiddenAt, createdAt])
+}
+
 model Company {
   id         Int      @id @default(autoincrement())
   name       String
@@ -1489,6 +1515,7 @@ model PayableReminderLog {
   invoiceNumber  String
   outstanding    Float           @default(0)
   message        String
+  hiddenAt DateTime?
   readAt         DateTime?
   whatsappStatus String          @default("PENDING")
   whatsappSentAt DateTime?
@@ -1501,6 +1528,7 @@ model PayableReminderLog {
   @@index([userId, createdAt])
   @@index([payableId, stage])
   @@index([whatsappStatus])
+  @@index([userId, hiddenAt, createdAt])
 }
 
 

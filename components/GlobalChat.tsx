@@ -61,13 +61,15 @@ type CurrentUser = {
   outletId?: number | null;
 };
 
-type MissedCallEvent = {
+type CallHistoryEvent = {
   version?: number;
-  type: "MISSED_CALL";
+  type: "MISSED_CALL" | "DECLINED_CALL" | "COMPLETED_CALL";
   roomId: string;
   mediaMode: "AUDIO" | "VIDEO" | string;
   callerId: number;
   callerName: string;
+  actorName?: string;
+  durationSeconds?: number;
   createdAt?: string;
 };
 
@@ -127,7 +129,8 @@ type MessagesResponse = {
 
 const POLLING_INTERVAL = 3000;
 
-const MISSED_CALL_MARKER = "__MGB_CALL_EVENT__:MISSED:";
+const CALL_EVENT_MARKER = "__MGB_CALL_EVENT__:";
+const LEGACY_MISSED_CALL_MARKER = "__MGB_CALL_EVENT__:MISSED:";
 
 const EMOJIS = [
   "😀", "😃", "😄", "😁", "😂", "🤣", "😊", "😍",
@@ -144,112 +147,68 @@ const EMOJIS = [
 // MISSED CALL EVENT HELPERS
 // =====================================================
 
-function parseMissedCallEvent(
-  message?: string | null,
-): MissedCallEvent | null {
-  if (!message?.startsWith(MISSED_CALL_MARKER)) {
-    return null;
-  }
-
+function parseCallHistoryEvent(message?: string | null): CallHistoryEvent | null {
+  if (!message) return null;
   try {
-    const payloadText = message.slice(
-      MISSED_CALL_MARKER.length,
-    );
+    let type: CallHistoryEvent["type"];
+    let rest: string;
+    if (message.startsWith(LEGACY_MISSED_CALL_MARKER)) {
+      type = "MISSED_CALL";
+      rest = message.slice(LEGACY_MISSED_CALL_MARKER.length);
+    } else if (message.startsWith(CALL_EVENT_MARKER)) {
+      const value = message.slice(CALL_EVENT_MARKER.length);
+      const split = value.indexOf(":");
+      if (split < 1) return null;
+      const rawType = value.slice(0, split);
+      if (!["MISSED_CALL", "DECLINED_CALL", "COMPLETED_CALL"].includes(rawType)) return null;
+      type = rawType as CallHistoryEvent["type"];
+      rest = value.slice(split + 1);
+    } else return null;
 
-    const separatorIndex = payloadText.indexOf(":");
-
+    const separatorIndex = rest.indexOf(":");
     if (separatorIndex < 1) return null;
-
-    const markerRoomId = payloadText
-      .slice(0, separatorIndex)
-      .trim();
-
-    const jsonText = payloadText
-      .slice(separatorIndex + 1)
-      .trim();
-
-    if (!jsonText) return null;
-
-    const payload: unknown = JSON.parse(jsonText);
-
-    if (
-      typeof payload !== "object" ||
-      payload === null ||
-      Array.isArray(payload)
-    ) {
-      return null;
-    }
-
-    const data = payload as Record<string, unknown>;
-
-    if (data.type !== "MISSED_CALL") return null;
-
-    const roomId =
-      data.roomId !== undefined &&
-      data.roomId !== null &&
-      String(data.roomId).trim() !== ""
-        ? String(data.roomId)
-        : markerRoomId;
-
-    const callerName =
-      typeof data.callerName === "string" &&
-      data.callerName.trim()
-        ? data.callerName.trim()
-        : "Pengguna";
-
-    const mediaMode =
-      typeof data.mediaMode === "string" &&
-      data.mediaMode.toUpperCase() === "VIDEO"
-        ? "VIDEO"
-        : "AUDIO";
-
-    const callerId = Number(data.callerId);
-
+    const markerRoomId = rest.slice(0, separatorIndex).trim();
+    const data: unknown = JSON.parse(rest.slice(separatorIndex + 1));
+    if (typeof data !== "object" || data === null || Array.isArray(data)) return null;
+    const payload = data as Record<string, unknown>;
+    const mediaMode = String(payload.mediaMode || "AUDIO").toUpperCase() === "VIDEO" ? "VIDEO" : "AUDIO";
+    const callerId = Number(payload.callerId);
+    const duration = Number(payload.durationSeconds || 0);
     return {
-      version:
-        typeof data.version === "number"
-          ? data.version
-          : undefined,
-      type: "MISSED_CALL",
-      roomId,
+      version: typeof payload.version === "number" ? payload.version : undefined,
+      type,
+      roomId: String(payload.roomId ?? markerRoomId),
       mediaMode,
-      callerId:
-        Number.isSafeInteger(callerId) && callerId > 0
-          ? callerId
-          : 0,
-      callerName,
-      createdAt:
-        typeof data.createdAt === "string"
-          ? data.createdAt
-          : undefined,
+      callerId: Number.isSafeInteger(callerId) && callerId > 0 ? callerId : 0,
+      callerName: typeof payload.callerName === "string" && payload.callerName.trim() ? payload.callerName.trim() : "Pengguna",
+      actorName: typeof payload.actorName === "string" ? payload.actorName : undefined,
+      durationSeconds: Number.isFinite(duration) ? Math.max(0, duration) : 0,
+      createdAt: typeof payload.createdAt === "string" ? payload.createdAt : undefined,
     };
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
-function isMissedCallMessage(
-  message?: string | null,
-): boolean {
-  return Boolean(
-    message?.startsWith(MISSED_CALL_MARKER),
-  );
+function isCallHistoryMessage(message?: string | null): boolean {
+  return Boolean(message && (message.startsWith(CALL_EVENT_MARKER) || message.startsWith(LEGACY_MISSED_CALL_MARKER)));
 }
 
-function getMessagePreview(
-  message?: string | null,
-): string {
+function formatCallHistoryDuration(seconds = 0): string {
+  const safe = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  const secs = safe % 60;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return hours ? `${pad(hours)}:${pad(minutes)}:${pad(secs)}` : `${pad(minutes)}:${pad(secs)}`;
+}
+
+function getMessagePreview(message?: string | null): string {
   if (!message) return "";
-
-  if (isMissedCallMessage(message)) {
-    const event = parseMissedCallEvent(message);
-
-    return event?.mediaMode === "VIDEO"
-      ? "📹 Panggilan video tak terjawab"
-      : "📞 Panggilan tak terjawab";
-  }
-
-  return message;
+  const event = parseCallHistoryEvent(message);
+  if (!event) return message;
+  const media = event.mediaMode === "VIDEO" ? "video" : "suara";
+  if (event.type === "MISSED_CALL") return `📞 Panggilan ${media} tidak terjawab`;
+  if (event.type === "DECLINED_CALL") return `📵 Panggilan ${media} ditolak`;
+  return `📞 Panggilan ${media} · ${formatCallHistoryDuration(event.durationSeconds)}`;
 }
 
 // =====================================================
@@ -377,47 +336,24 @@ function getChatUserProfile(
 // MISSED CALL SYSTEM CARD
 // =====================================================
 
-function MissedCallCard({
-  event,
-  createdAt,
-}: {
-  event: MissedCallEvent;
-  createdAt: string;
-}) {
-  const isVideo =
-    event.mediaMode?.toUpperCase() === "VIDEO";
-
+function CallHistoryCard({ event, createdAt }: { event: CallHistoryEvent; createdAt: string }) {
+  const isVideo = event.mediaMode?.toUpperCase() === "VIDEO";
+  const missed = event.type === "MISSED_CALL";
+  const declined = event.type === "DECLINED_CALL";
+  const title = missed ? "Panggilan tidak terjawab" : declined ? "Panggilan ditolak" : "Panggilan selesai";
+  const tone = missed ? "rose" : declined ? "amber" : "emerald";
   const eventTime = event.createdAt || createdAt;
-
+  const detail = missed ? `Panggilan ${isVideo ? "video" : "suara"} tidak terjawab` : declined ? `${event.actorName || "Penerima"} menolak panggilan` : `Panggilan ${isVideo ? "video" : "suara"} · ${formatCallHistoryDuration(event.durationSeconds)}`;
   return (
     <div className="flex w-full justify-center py-2">
-      <div
-        role="status"
-        aria-label={`Panggilan ${isVideo ? "video" : "audio"} tak terjawab dari ${event.callerName}`}
-        className="flex w-full max-w-[300px] items-center gap-3 rounded-2xl border border-rose-200/80 bg-white/95 px-3.5 py-3 shadow-[0_3px_12px_rgba(70,40,40,.07)]"
-      >
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-600">
-          {isVideo ? (
-            <Video className="h-[19px] w-[19px]" />
-          ) : (
-            <PhoneMissed className="h-[19px] w-[19px]" />
-          )}
+      <div role="status" aria-label={title} className={`flex w-full max-w-[320px] items-center gap-3 rounded-2xl border bg-white/95 px-3.5 py-3 shadow-[0_3px_12px_rgba(30,50,35,.07)] ${tone === "rose" ? "border-rose-200" : tone === "amber" ? "border-amber-200" : "border-emerald-200"}`}>
+        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${tone === "rose" ? "bg-rose-50 text-rose-600" : tone === "amber" ? "bg-amber-50 text-amber-600" : "bg-emerald-50 text-emerald-600"}`}>
+          {isVideo ? <Video className="h-[19px] w-[19px]" /> : <PhoneMissed className="h-[19px] w-[19px]" />}
         </div>
-
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] font-extrabold text-rose-700">
-            Panggilan tak terjawab
-          </div>
-
-          <div className="mt-1 truncate text-[10px] font-semibold text-[#59675E]">
-            {event.callerName || "Pengguna"}
-          </div>
-
-          <div className="mt-0.5 text-[9px] text-[#89958D]">
-            Panggilan {isVideo ? "video" : "audio"}
-            {" · "}
-            {formatTime(eventTime)}
-          </div>
+          <div className={`text-[11px] font-extrabold ${tone === "rose" ? "text-rose-700" : tone === "amber" ? "text-amber-700" : "text-emerald-700"}`}>{title}</div>
+          <div className="mt-1 truncate text-[10px] font-semibold text-[#59675E]">{detail}</div>
+          <div className="mt-0.5 text-[9px] text-[#89958D]">{event.callerName || "Pengguna"} · {formatTime(eventTime)}</div>
         </div>
       </div>
     </div>
@@ -596,6 +532,7 @@ export default function GlobalChat() {
   const [error, setError] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [newMessagePulse, setNewMessagePulse] = useState(false);
+  const [incomingMessagePopup, setIncomingMessagePopup] = useState<{ conversationId: number; senderName: string; preview: string; messageId: number } | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -821,28 +758,34 @@ export default function GlobalChat() {
         }
 
         if (initializedLatestRef.current) {
-          const hasNewIncoming = next.some((conversation) => {
-            const last = conversation.lastMessage;
+          const incomingConversation = next
+            .filter((conversation) => {
+              const last = conversation.lastMessage;
+              const previousId = previousLatestRef.current[conversation.id];
+              return Boolean(
+                last &&
+                previousId !== undefined &&
+                last.id > previousId &&
+                last.senderId !== currentUser?.id &&
+                conversation.id !== conversationIdRef.current,
+              );
+            })
+            .sort((a, b) =>
+              new Date(b.lastMessage?.createdAt ?? 0).getTime() -
+              new Date(a.lastMessage?.createdAt ?? 0).getTime()
+            )[0];
 
-            const previousId =
-              previousLatestRef.current[conversation.id];
-
-            return Boolean(
-              last &&
-              previousId !== undefined &&
-              last.id > previousId &&
-              last.senderId !== currentUser?.id &&
-              conversation.id !== conversationIdRef.current,
-            );
-          });
-
-          if (hasNewIncoming) {
+          if (incomingConversation?.lastMessage) {
+            const last = incomingConversation.lastMessage;
+            const sender = last.sender;
+            setIncomingMessagePopup({
+              conversationId: incomingConversation.id,
+              senderName: last.senderName || "Pesan baru",
+              preview: getMessagePreview(last.message).slice(0, 140),
+              messageId: last.id,
+            });
             setNewMessagePulse(true);
-
-            window.setTimeout(
-              () => setNewMessagePulse(false),
-              1200,
-            );
+            window.setTimeout(() => setNewMessagePulse(false), 1200);
           }
         } else {
           initializedLatestRef.current = true;
@@ -1211,7 +1154,7 @@ export default function GlobalChat() {
         return;
       }
 
-      if (isMissedCallMessage(message.message)) {
+      if (isCallHistoryMessage(message.message)) {
         setError(
           "Riwayat panggilan tak terjawab tidak dapat dihapus.",
         );
@@ -1385,6 +1328,12 @@ export default function GlobalChat() {
     return () => window.clearInterval(interval);
   }, [loadUsers, loadConversations]);
 
+  useEffect(() => {
+    if (!incomingMessagePopup) return;
+    const timeout = window.setTimeout(() => setIncomingMessagePopup(null), 12000);
+    return () => window.clearTimeout(timeout);
+  }, [incomingMessagePopup]);
+
   // ===================================================
   // MESSAGE POLLING
   // ===================================================
@@ -1488,6 +1437,41 @@ export default function GlobalChat() {
   return (
     <>
       <GlobalChatStyles />
+
+      {incomingMessagePopup && (
+        <div className="fixed right-4 top-4 z-[10020] w-[min(380px,calc(100vw-2rem))] animate-in slide-in-from-top-3 duration-300">
+          <button
+            type="button"
+            onClick={() => {
+              const conversationId = incomingMessagePopup.conversationId;
+              setIncomingMessagePopup(null);
+              setOpen(true);
+              setMinimized(false);
+              void openConversation(conversationId);
+            }}
+            className="flex w-full items-center gap-3 rounded-2xl border border-emerald-100 bg-white/95 p-4 text-left shadow-[0_18px_55px_rgba(15,45,30,.22)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-[0_22px_60px_rgba(15,45,30,.28)] dark:border-emerald-800 dark:bg-[#142219]/95"
+          >
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 dark:bg-emerald-900/70 dark:text-emerald-300">
+              <MessageCircle className="h-5 w-5" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-extrabold text-emerald-800 dark:text-emerald-200">Pesan baru</span>
+                <span className="text-[10px] font-semibold text-slate-400">Sekarang</span>
+              </div>
+              <div className="mt-1 truncate text-sm font-bold text-slate-800 dark:text-white">{incomingMessagePopup.senderName}</div>
+              <div className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-300">{incomingMessagePopup.preview || "Mengirim pesan..."}</div>
+              <div className="mt-2 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">Klik untuk membuka room chat →</div>
+            </div>
+            <span
+              role="button"
+              aria-label="Tutup notifikasi"
+              onClick={(event) => { event.stopPropagation(); setIncomingMessagePopup(null); }}
+              className="self-start rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            ><X className="h-4 w-4" /></span>
+          </button>
+        </div>
+      )}
 
       {!open && (
         <CallMeetingPanel
@@ -1765,36 +1749,11 @@ export default function GlobalChat() {
 
                 <div className="relative space-y-2.5">
                   {messages.map((message) => {
-                    const missedCall =
-                      parseMissedCallEvent(message.message);
-
-                    if (missedCall) {
-                      return (
-                        <MissedCallCard
-                          key={message.id}
-                          event={missedCall}
-                          createdAt={message.createdAt}
-                        />
-                      );
+                    const callEvent = parseCallHistoryEvent(message.message);
+                    if (callEvent) {
+                      return <CallHistoryCard key={message.id} event={callEvent} createdAt={message.createdAt} />;
                     }
-
-                    if (isMissedCallMessage(message.message)) {
-                      return (
-                        <MissedCallCard
-                          key={message.id}
-                          event={{
-                            type: "MISSED_CALL",
-                            roomId: "unknown",
-                            mediaMode: "AUDIO",
-                            callerId: message.senderId,
-                            callerName:
-                              message.sender?.fullname ||
-                              "Pengguna",
-                          }}
-                          createdAt={message.createdAt}
-                        />
-                      );
-                    }
+                    if (isCallHistoryMessage(message.message)) return null;
 
                     const mine =
                       message.senderId === currentUser?.id;

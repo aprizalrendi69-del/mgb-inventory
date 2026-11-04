@@ -230,7 +230,12 @@ export default function OutletHistoryStockPage() {
   function formatDate(value: string) {
     if (!value) return "-";
 
-    const date = new Date(value);
+    // Gunakan tanggal kalender dari trxDate, bukan konversi
+    // timezone dari timestamp tengah malam UTC.
+    const match = String(value).match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+    const date = match
+      ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12)
+      : new Date(value);
 
     if (Number.isNaN(date.getTime())) {
       return "-";
@@ -264,7 +269,10 @@ export default function OutletHistoryStockPage() {
   function formatDateForPdf(value: string) {
     if (!value) return "-";
 
-    const date = new Date(value);
+    const match = String(value).match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+    const date = match
+      ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12)
+      : new Date(value);
 
     if (Number.isNaN(date.getTime())) {
       return "-";

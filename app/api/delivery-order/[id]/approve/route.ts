@@ -1348,6 +1348,39 @@ export async function POST(
       );
 
     // ========================================================
+    // NOTIFICATION: DELIVERY RELEASED FROM CENTRAL WAREHOUSE
+    // Notify active users assigned to the destination outlet.
+    // Notification failure must not roll back a successful release.
+    // ========================================================
+
+    try {
+      const recipientUsers = await prisma.user.findMany({
+        where: {
+          active: true,
+          outletId: result.outlet.id,
+          id: { not: user.id },
+        },
+        select: { id: true },
+      });
+
+      if (recipientUsers.length > 0) {
+        await prisma.notificationEvent.createMany({
+          data: recipientUsers.map((recipient) => ({
+            userId: recipient.id,
+            actorId: user.id,
+            type: "DELIVERY_RELEASED",
+            title: "Pengiriman dari Pusat Dilepas",
+            message: `Delivery ${result.delivery.number} telah dilepas dari gudang pusat menuju ${result.outlet.name}. Transfer ${result.outletTransfer.number} siap diterima.`,
+            link: `/delivery/${result.delivery.id}`,
+            transferId: result.outletTransfer.id,
+          })),
+        });
+      }
+    } catch (notificationError) {
+      console.error("DELIVERY RELEASE NOTIFICATION ERROR:", notificationError);
+    }
+
+    // ========================================================
     // 18. SUCCESS RESPONSE
     // ========================================================
 

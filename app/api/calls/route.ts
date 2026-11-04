@@ -7,8 +7,7 @@ import { prisma } from "@/lib/prisma";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const MISSED_CALL_MARKER = "__MGB_CALL_EVENT__:MISSED";
-
+const CALL_EVENT_MARKER = "__MGB_CALL_EVENT__:";
 const roomInclude = {
   participants: {
     include: {
@@ -156,20 +155,10 @@ async function getRoomForMember(
 }
 
 /**
- * Membuat event panggilan tak terjawab di ruang chat.
- *
- * Aturan:
- * - Hanya berlaku untuk panggilan DIRECT.
- * - Hanya caller/host yang mengakhiri panggilan.
- * - Penerima harus masih berstatus RINGING.
- * - Decline tidak membuat event missed call.
- * - Satu room hanya menghasilkan satu event.
- *
- * Event disimpan sebagai ChatMessage agar tetap tersedia
- * setelah halaman chat ditutup atau dimuat ulang.
- * Tidak membutuhkan tabel baru atau perubahan schema.
+ * Simpan satu catatan sistem untuk setiap panggilan DIRECT.
+ * Marker memakai roomId + jenis event agar polling/retry tidak menggandakan pesan.
  */
-async function createMissedCallEvent(
+async function createCallEvent(
   tx: Prisma.TransactionClient,
   room: {
     id: number;
@@ -178,83 +167,57 @@ async function createMissedCallEvent(
     mediaMode: string;
     hostId: number;
   },
-  caller: {
-    id: number;
-    fullname: string | null;
-    username: string;
-  },
-  now: Date
+  actor: { id: number; fullname: string | null; username: string },
+  eventType: "MISSED_CALL" | "DECLINED_CALL" | "COMPLETED_CALL",
+  now: Date,
 ) {
-  if (
-    room.kind !== "DIRECT" ||
-    !room.conversationId ||
-    room.hostId !== caller.id
-  ) {
-    return;
-  }
+  if (room.kind !== "DIRECT" || !room.conversationId) return;
 
-  // Cari penerima yang belum menjawab panggilan.
-  const waitingRecipients = await tx.callParticipant.findMany({
-    where: {
-      roomId: room.id,
-      userId: { not: caller.id },
-      status: "RINGING",
-    },
-    select: {
-      userId: true,
-    },
+  const prefix = `${CALL_EVENT_MARKER}${eventType}:${room.id}:`;
+  const existing = await tx.chatMessage.findFirst({
+    where: { conversationId: room.conversationId, message: { startsWith: prefix } },
+    select: { id: true },
   });
+  if (existing) return;
 
-  // Tidak ada penerima yang masih menunggu.
-  // Artinya tidak ada missed call yang perlu dicatat.
-  if (waitingRecipients.length === 0) {
-    return;
-  }
-
-  // Marker unik berdasarkan ID room untuk mencegah duplikasi.
-  const markerPrefix = `${MISSED_CALL_MARKER}:${room.id}:`;
-
-  const existingEvent = await tx.chatMessage.findFirst({
-    where: {
-      conversationId: room.conversationId,
-      message: {
-        startsWith: markerPrefix,
-      },
-    },
-    select: {
-      id: true,
-    },
+  const participants = await tx.callParticipant.findMany({
+    where: { roomId: room.id },
+    select: { userId: true, status: true, joinedAt: true },
   });
+  const connected = participants.find((item) => item.userId !== room.hostId && item.joinedAt);
+  const durationSeconds = eventType === "COMPLETED_CALL" && connected?.joinedAt
+    ? Math.max(0, Math.floor((now.getTime() - connected.joinedAt.getTime()) / 1000))
+    : 0;
 
-  if (existingEvent) {
-    return;
-  }
-
-  const callerName =
-    caller.fullname?.trim() ||
-    caller.username ||
-    "Pengguna";
-
+  const caller = await tx.user.findUnique({
+    where: { id: room.hostId },
+    select: { id: true, fullname: true, username: true },
+  });
+  const callerName = caller?.fullname?.trim() || caller?.username || actor.fullname?.trim() || actor.username || "Pengguna";
   const payload = {
     version: 1,
-    type: "MISSED_CALL",
+    type: eventType,
     roomId: room.id,
     mediaMode: room.mediaMode,
-    callerId: caller.id,
+    callerId: room.hostId,
     callerName,
+    actorId: actor.id,
+    actorName: actor.fullname?.trim() || actor.username || "Pengguna",
+    durationSeconds,
     createdAt: now.toISOString(),
   };
-
-  const message =
-    `${markerPrefix}${JSON.stringify(payload)}`;
 
   await tx.chatMessage.create({
     data: {
       conversationId: room.conversationId,
-      senderId: caller.id,
-      message,
+      senderId: room.hostId,
+      message: `${prefix}${JSON.stringify(payload)}`,
       createdAt: now,
     },
+  });
+  await tx.chatConversation.update({
+    where: { id: room.conversationId },
+    data: { updatedAt: now },
   });
 }
 
@@ -705,22 +668,17 @@ export async function PATCH(request: NextRequest) {
       }
 
       await prisma.$transaction(async (tx) => {
-        /*
-         * Jika caller menutup panggilan pribadi ketika
-         * penerima masih RINGING, simpan event missed call.
-         *
-         * Sengaja tidak dijalankan pada action "decline".
-         */
-        if (
-          action === "leave" &&
-          room.kind === "DIRECT" &&
-          room.hostId === user.id
-        ) {
-          await createMissedCallEvent(
-            tx,
-            room,
-            user,
-            now
+        if (action === "decline" && room.kind === "DIRECT" && user.id !== room.hostId) {
+          await createCallEvent(tx, room, user, "DECLINED_CALL", now);
+        }
+        if (action === "leave" && room.kind === "DIRECT") {
+          const answered = await tx.callParticipant.count({
+            where: { roomId, userId: { not: room.hostId }, joinedAt: { not: null } },
+          });
+          await createCallEvent(
+            tx, room, user,
+            answered > 0 ? "COMPLETED_CALL" : "MISSED_CALL",
+            now,
           );
         }
 
@@ -734,53 +692,23 @@ export async function PATCH(request: NextRequest) {
 
         if (room.kind === "DIRECT") {
           if (action === "leave") {
+            // Panggilan pribadi berakhir untuk kedua pihak saat salah satu menutup.
             await tx.callRoom.update({
               where: { id: roomId },
-              data: {
-                status: "ENDED",
-                endedAt: now,
-              },
+              data: { status: "ENDED", endedAt: now },
             });
-
             await tx.callParticipant.updateMany({
-              where: {
-                roomId,
-                status: {
-                  in: ["JOINED", "RINGING"],
-                },
-              },
-              data: {
-                status: "LEFT",
-                leftAt: now,
-              },
+              where: { roomId, status: { in: ["JOINED", "RINGING"] } },
+              data: { status: "LEFT", leftAt: now },
             });
           } else {
-            const remainingRinging =
-              await tx.callParticipant.count({
-                where: {
-                  roomId,
-                  status: "RINGING",
-                },
-              });
-
-            const remainingJoined =
-              await tx.callParticipant.count({
-                where: {
-                  roomId,
-                  status: "JOINED",
-                },
-              });
-
-            if (
-              remainingRinging === 0 &&
-              remainingJoined === 0
-            ) {
-              await tx.callRoom.update({
-                where: { id: roomId },
-                data: {
-                  status: "ENDED",
-                  endedAt: now,
-                },
+            const remainingRinging = await tx.callParticipant.count({ where: { roomId, status: "RINGING" } });
+            if (remainingRinging === 0) {
+              // Tidak ada lagi penerima yang dapat menjawab panggilan pribadi.
+              await tx.callRoom.update({ where: { id: roomId }, data: { status: "ENDED", endedAt: now } });
+              await tx.callParticipant.updateMany({
+                where: { roomId, status: { in: ["JOINED", "RINGING"] } },
+                data: { status: "LEFT", leftAt: now },
               });
             }
           }
@@ -824,12 +752,13 @@ export async function PATCH(request: NextRequest) {
       }
 
       await prisma.$transaction(async (tx) => {
-        // Catat missed call sebelum status peserta diubah menjadi LEFT.
-        await createMissedCallEvent(
-          tx,
-          room,
-          user,
-          now
+        const answered = await tx.callParticipant.count({
+          where: { roomId, userId: { not: room.hostId }, joinedAt: { not: null } },
+        });
+        await createCallEvent(
+          tx, room, user,
+          answered > 0 ? "COMPLETED_CALL" : "MISSED_CALL",
+          now,
         );
 
         await tx.callRoom.update({

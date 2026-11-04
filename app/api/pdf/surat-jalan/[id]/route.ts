@@ -79,6 +79,8 @@ doc.on(
 
 
 
+const companyBrand = await getCompanyPdfBrand();
+
 const pdf =
 new Promise(
 resolve=>{
@@ -97,8 +99,6 @@ Buffer.concat(buffers)
 );
 
 
-
-const companyBrand = await getCompanyPdfBrand();
 if (companyBrand.logoBuffer && companyBrand.logoFormat) {
   try { doc.image(companyBrand.logoBuffer, 50, 35, { fit: [64, 64] }); } catch (error) { console.error("PDF_COMPANY_LOGO_ERROR", error); }
   doc.fontSize(16).text(companyBrand.name, 125, 40, { width: 390, align: "left" });

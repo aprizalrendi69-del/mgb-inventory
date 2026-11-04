@@ -10,6 +10,21 @@ type CurrentUser = {
   outletId?: number | null;
 };
 
+type NotificationBody = {
+  mentionId?: number | string;
+  notificationId?: number | string;
+};
+
+type NotificationType =
+  | "PURCHASE"
+  | "TRANSFER"
+  | "PAYABLE_REMINDER"
+  | "EVENT";
+
+// =========================================================
+// CURRENT USER
+// =========================================================
+
 async function getCurrentUser(): Promise<CurrentUser | null> {
   const cookieStore = await cookies();
 
@@ -51,7 +66,7 @@ async function getCurrentUser(): Promise<CurrentUser | null> {
       return null;
     }
 
-    const user = await prisma.user.findUnique({
+    return await prisma.user.findUnique({
       where: { id: userId },
       select: {
         id: true,
@@ -61,8 +76,6 @@ async function getCurrentUser(): Promise<CurrentUser | null> {
         outletId: true,
       },
     });
-
-    return user ?? null;
   } catch {
     return null;
   }
@@ -80,12 +93,132 @@ function formatNotificationMessage(
   return clean || fallback;
 }
 
+function parsePositiveId(value: unknown): number | null {
+  const id = Number(value);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return null;
+  }
+
+  return id;
+}
+
+function getNotificationId(
+  body: NotificationBody
+): number | string | undefined {
+  return body.notificationId ?? body.mentionId;
+}
+
+function getNotificationTypeAndId(
+  value: number | string
+): {
+  type: NotificationType;
+  id: number;
+} | null {
+  if (typeof value === "string") {
+    if (value.startsWith("event-notification-")) {
+      const id = parsePositiveId(
+        value.replace("event-notification-", "")
+      );
+
+      return id ? { type: "EVENT", id } : null;
+    }
+
+    if (value.startsWith("purchase-comment-mention-")) {
+      const id = parsePositiveId(
+        value.replace("purchase-comment-mention-", "")
+      );
+
+      return id ? { type: "PURCHASE", id } : null;
+    }
+
+    if (value.startsWith("transfer-comment-mention-")) {
+      const id = parsePositiveId(
+        value.replace("transfer-comment-mention-", "")
+      );
+
+      return id ? { type: "TRANSFER", id } : null;
+    }
+
+    if (value.startsWith("payable-reminder-")) {
+      const id = parsePositiveId(
+        value.replace("payable-reminder-", "")
+      );
+
+      return id ? { type: "PAYABLE_REMINDER", id } : null;
+    }
+  }
+
+  // ID numerik tanpa prefix dianggap purchase mention
+  // untuk kompatibilitas dengan frontend lama.
+  const id = parsePositiveId(value);
+
+  return id ? { type: "PURCHASE", id } : null;
+}
+
+async function getUnreadCount(userId: number): Promise<number> {
+  const [
+    unreadPurchaseCount,
+    unreadTransferCount,
+    unreadPayableCount,
+    unreadEventCount,
+  ] = await Promise.all([
+    prisma.purchaseCommentMention.count({
+      where: {
+        userId,
+        hiddenAt: null,
+        readAt: null,
+      },
+    }),
+    prisma.outletTransferCommentMention.count({
+      where: {
+        userId,
+        hiddenAt: null,
+        readAt: null,
+      },
+    }),
+    prisma.payableReminderLog.count({
+      where: {
+        userId,
+        hiddenAt: null,
+        readAt: null,
+      },
+    }),
+    prisma.notificationEvent.count({
+      where: {
+        userId,
+        hiddenAt: null,
+        readAt: null,
+      },
+    }),
+  ]);
+
+  return (
+    unreadPurchaseCount +
+    unreadTransferCount +
+    unreadPayableCount +
+    unreadEventCount
+  );
+}
+
+function unauthorizedResponse() {
+  return NextResponse.json(
+    {
+      ok: false,
+      message: "Unauthorized",
+    },
+    { status: 401 }
+  );
+}
+
 // =========================================================
 // GET NOTIFICATIONS
-// Menggabungkan seluruh:
+//
+// Menggabungkan:
 // 1. PurchaseCommentMention
 // 2. OutletTransferCommentMention
 // 3. PayableReminderLog
+// 4. NotificationEvent
 //
 // Tidak menggunakan batas jumlah notifikasi.
 // =========================================================
@@ -95,26 +228,27 @@ export async function GET() {
     const currentUser = await getCurrentUser();
 
     if (!currentUser) {
-      return NextResponse.json(
-        { ok: false, message: "Unauthorized" },
-        { status: 401 }
-      );
+      return unauthorizedResponse();
     }
 
     const [
       purchaseMentions,
       transferMentions,
       payableReminders,
+      eventNotifications,
     ] = await Promise.all([
+      // -----------------------------------------------------
       // PURCHASE COMMENT MENTIONS
+      // -----------------------------------------------------
+
       prisma.purchaseCommentMention.findMany({
         where: {
           userId: currentUser.id,
+          hiddenAt: null,
         },
         orderBy: {
           createdAt: "desc",
         },
-        // Tidak ada take: 50.
         select: {
           id: true,
           userId: true,
@@ -160,15 +294,18 @@ export async function GET() {
         },
       }),
 
+      // -----------------------------------------------------
       // OUTLET TRANSFER COMMENT MENTIONS
+      // -----------------------------------------------------
+
       prisma.outletTransferCommentMention.findMany({
         where: {
           userId: currentUser.id,
+          hiddenAt: null,
         },
         orderBy: {
           createdAt: "desc",
         },
-        // Tidak ada take: 50.
         select: {
           id: true,
           userId: true,
@@ -213,15 +350,18 @@ export async function GET() {
         },
       }),
 
+      // -----------------------------------------------------
       // PAYABLE REMINDERS
+      // -----------------------------------------------------
+
       prisma.payableReminderLog.findMany({
         where: {
           userId: currentUser.id,
+          hiddenAt: null,
         },
         orderBy: {
           createdAt: "desc",
         },
-        // Tidak ada take: 50.
         select: {
           id: true,
           stage: true,
@@ -236,173 +376,198 @@ export async function GET() {
           whatsappStatus: true,
         },
       }),
+
+      // -----------------------------------------------------
+      // PURCHASE APPROVAL / TRANSFER RELEASE EVENTS
+      // -----------------------------------------------------
+
+      prisma.notificationEvent.findMany({
+        where: {
+          userId: currentUser.id,
+          hiddenAt: null,
+        },
+        orderBy: {
+          createdAt: "desc",
+        },
+      }),
     ]);
 
     // =======================================================
     // TRANSFORM PURCHASE NOTIFICATIONS
     // =======================================================
 
-    const purchaseNotifications = purchaseMentions.map((mention) => {
-      const comment = mention.comment;
+    const purchaseNotifications = purchaseMentions.map(
+      (mention) => {
+        const comment = mention.comment;
 
-      const actorName =
-        comment.user?.fullname ||
-        comment.user?.username ||
-        "User";
+        const actorName =
+          comment.user?.fullname ||
+          comment.user?.username ||
+          "User";
 
-      const isOutletPurchase = Boolean(comment.outletPurchaseId);
-      const purchase = comment.purchase;
-      const outletPurchase = comment.outletPurchase;
+        const isOutletPurchase = Boolean(
+          comment.outletPurchaseId
+        );
 
-      let context = "Purchase";
+        const purchase = comment.purchase;
+        const outletPurchase = comment.outletPurchase;
 
-      if (isOutletPurchase) {
-        context = outletPurchase?.outlet?.name
-          ? `Purchase Outlet • ${outletPurchase.outlet.name}`
-          : "Purchase Outlet";
-      } else if (purchase) {
-        context = "Purchase Pusat";
+        let context = "Purchase";
+
+        if (isOutletPurchase) {
+          context = outletPurchase?.outlet?.name
+            ? `Purchase Outlet • ${outletPurchase.outlet.name}`
+            : "Purchase Outlet";
+        } else if (purchase) {
+          context = "Purchase Pusat";
+        }
+
+        let link = "/purchase";
+
+        if (outletPurchase?.id) {
+          link = `/outlet/purchase/${outletPurchase.id}`;
+        } else if (purchase?.id) {
+          link = `/purchase/${purchase.id}`;
+        }
+
+        return {
+          id: `purchase-comment-mention-${mention.id}`,
+          mentionId: mention.id,
+          type: "PURCHASE_COMMENT_MENTION",
+          title: `${actorName} menyebut Anda`,
+          message: formatNotificationMessage(
+            comment.comment,
+            "Anda disebut dalam komentar purchase."
+          ),
+          description: context,
+          createdAt: mention.createdAt,
+          read: Boolean(mention.readAt),
+          readAt: mention.readAt,
+          commentId: comment.id,
+          purchaseId: comment.purchaseId,
+          outletPurchaseId: comment.outletPurchaseId,
+          link,
+          actor: {
+            id: comment.user?.id ?? comment.userId,
+            fullname: comment.user?.fullname ?? null,
+            username: comment.user?.username ?? null,
+          },
+          purchase: purchase
+            ? {
+                id: purchase.id,
+                purchaseDate: purchase.purchaseDate,
+                status: purchase.status,
+                paymentMethod: purchase.paymentMethod,
+                total: purchase.total,
+              }
+            : null,
+          outletPurchase: outletPurchase
+            ? {
+                id: outletPurchase.id,
+                outlet: outletPurchase.outlet,
+              }
+            : null,
+          meta: {
+            context,
+            source: "PURCHASE_COMMENT_MENTION",
+          },
+        };
       }
-
-      let link = "/purchase";
-
-      if (outletPurchase?.id) {
-        link = `/outlet/purchase/${outletPurchase.id}`;
-      } else if (purchase?.id) {
-        link = `/purchase/${purchase.id}`;
-      }
-
-      return {
-        id: `purchase-comment-mention-${mention.id}`,
-        mentionId: mention.id,
-        type: "PURCHASE_COMMENT_MENTION",
-        title: `${actorName} menyebut Anda`,
-        message: formatNotificationMessage(
-          comment.comment,
-          "Anda disebut dalam komentar purchase."
-        ),
-        description: context,
-        createdAt: mention.createdAt,
-        read: Boolean(mention.readAt),
-        readAt: mention.readAt,
-        commentId: comment.id,
-        purchaseId: comment.purchaseId,
-        outletPurchaseId: comment.outletPurchaseId,
-        link,
-        actor: {
-          id: comment.user?.id ?? comment.userId,
-          fullname: comment.user?.fullname ?? null,
-          username: comment.user?.username ?? null,
-        },
-        purchase: purchase
-          ? {
-              id: purchase.id,
-              purchaseDate: purchase.purchaseDate,
-              status: purchase.status,
-              paymentMethod: purchase.paymentMethod,
-              total: purchase.total,
-            }
-          : null,
-        outletPurchase: outletPurchase
-          ? {
-              id: outletPurchase.id,
-              outlet: outletPurchase.outlet,
-            }
-          : null,
-        meta: {
-          context,
-          source: "PURCHASE_COMMENT_MENTION",
-        },
-      };
-    });
+    );
 
     // =======================================================
     // TRANSFORM TRANSFER NOTIFICATIONS
     // =======================================================
 
-    const transferNotifications = transferMentions.map((mention) => {
-      const comment = mention.comment;
-      const transfer = comment.transfer;
+    const transferNotifications = transferMentions.map(
+      (mention) => {
+        const comment = mention.comment;
+        const transfer = comment.transfer;
 
-      const actorName =
-        comment.user?.fullname ||
-        comment.user?.username ||
-        "User";
+        const actorName =
+          comment.user?.fullname ||
+          comment.user?.username ||
+          "User";
 
-      const transferNumber =
-        transfer?.number || `TRANSFER-${comment.transferId}`;
+        const transferNumber =
+          transfer?.number ||
+          `TRANSFER-${comment.transferId}`;
 
-      let context = `Transfer • ${transferNumber}`;
+        let context = `Transfer • ${transferNumber}`;
 
-      if (transfer?.sourceOutlet?.name && transfer?.outlet?.name) {
-        context =
-          `Transfer • ${transferNumber} • ${transfer.sourceOutlet.name} → ${transfer.outlet.name}`;
-      } else if (transfer?.outlet?.name) {
-        context = `Transfer • ${transferNumber} • ${transfer.outlet.name}`;
+        if (
+          transfer?.sourceOutlet?.name &&
+          transfer?.outlet?.name
+        ) {
+          context =
+            `Transfer • ${transferNumber} • ` +
+            `${transfer.sourceOutlet.name} → ${transfer.outlet.name}`;
+        } else if (transfer?.outlet?.name) {
+          context =
+            `Transfer • ${transferNumber} • ${transfer.outlet.name}`;
+        }
+
+        return {
+          id: `transfer-comment-mention-${mention.id}`,
+          mentionId: mention.id,
+          type: "TRANSFER_COMMENT_MENTION",
+          title: `${actorName} menyebut Anda`,
+          message: formatNotificationMessage(
+            comment.comment,
+            "Anda disebut dalam komentar transfer."
+          ),
+          description: context,
+          createdAt: mention.createdAt,
+          read: Boolean(mention.readAt),
+          readAt: mention.readAt,
+          commentId: comment.id,
+          transferId: comment.transferId,
+          transferNumber,
+          link: `/outlet/barang-masuk/TRANSFER-${comment.transferId}`,
+          actor: {
+            id: comment.user?.id ?? comment.userId,
+            fullname: comment.user?.fullname ?? null,
+            username: comment.user?.username ?? null,
+          },
+          transfer: transfer
+            ? {
+                id: transfer.id,
+                number: transfer.number,
+                transferDate: transfer.transferDate,
+                status: transfer.status,
+              }
+            : {
+                id: comment.transferId,
+                number: transferNumber,
+                transferDate: null,
+                status: null,
+              },
+          meta: {
+            context,
+            source: "OUTLET_TRANSFER_COMMENT_MENTION",
+            sourceOutlet: transfer?.sourceOutlet
+              ? {
+                  id: transfer.sourceOutlet.id,
+                  name: transfer.sourceOutlet.name,
+                }
+              : null,
+            destinationOutlet: transfer?.outlet
+              ? {
+                  id: transfer.outlet.id,
+                  name: transfer.outlet.name,
+                }
+              : null,
+          },
+        };
       }
-
-      const link = `/outlet/barang-masuk/TRANSFER-${comment.transferId}`;
-
-      return {
-        id: `transfer-comment-mention-${mention.id}`,
-        mentionId: mention.id,
-        type: "TRANSFER_COMMENT_MENTION",
-        title: `${actorName} menyebut Anda`,
-        message: formatNotificationMessage(
-          comment.comment,
-          "Anda disebut dalam komentar transfer."
-        ),
-        description: context,
-        createdAt: mention.createdAt,
-        read: Boolean(mention.readAt),
-        readAt: mention.readAt,
-        commentId: comment.id,
-        transferId: comment.transferId,
-        transferNumber,
-        link,
-        actor: {
-          id: comment.user?.id ?? comment.userId,
-          fullname: comment.user?.fullname ?? null,
-          username: comment.user?.username ?? null,
-        },
-        transfer: transfer
-          ? {
-              id: transfer.id,
-              number: transfer.number,
-              transferDate: transfer.transferDate,
-              status: transfer.status,
-            }
-          : {
-              id: comment.transferId,
-              number: transferNumber,
-              transferDate: null,
-              status: null,
-            },
-        meta: {
-          context,
-          source: "OUTLET_TRANSFER_COMMENT_MENTION",
-          sourceOutlet: transfer?.sourceOutlet
-            ? {
-                id: transfer.sourceOutlet.id,
-                name: transfer.sourceOutlet.name,
-              }
-            : null,
-          destinationOutlet: transfer?.outlet
-            ? {
-                id: transfer.outlet.id,
-                name: transfer.outlet.name,
-              }
-            : null,
-        },
-      };
-    });
+    );
 
     // =======================================================
     // TRANSFORM PAYABLE REMINDERS
     // =======================================================
 
-    const payableReminderNotifications = payableReminders.map(
-      (reminder) => ({
+    const payableReminderNotifications =
+      payableReminders.map((reminder) => ({
         id: `payable-reminder-${reminder.id}`,
         mentionId: reminder.id,
         type: "PAYABLE_REMINDER",
@@ -413,7 +578,8 @@ export async function GET() {
               ? "Hutang jatuh tempo hari ini"
               : `Pengingat pembayaran hutang ${reminder.stage}`,
         message: reminder.message,
-        description: `${reminder.supplierName} • ${reminder.invoiceNumber}`,
+        description:
+          `${reminder.supplierName} • ${reminder.invoiceNumber}`,
         createdAt: reminder.createdAt,
         read: Boolean(reminder.readAt),
         readAt: reminder.readAt,
@@ -427,58 +593,51 @@ export async function GET() {
           outletOrSource: reminder.source,
           whatsappStatus: reminder.whatsappStatus,
         },
+      }));
+
+    // =======================================================
+    // TRANSFORM EVENT NOTIFICATIONS
+    // =======================================================
+
+    const eventNotificationItems = eventNotifications.map(
+      (event) => ({
+        id: `event-notification-${event.id}`,
+        mentionId: event.id,
+        type: event.type,
+        title: event.title,
+        message: event.message,
+        description: event.message,
+        createdAt: event.createdAt,
+        read: Boolean(event.readAt),
+        readAt: event.readAt,
+        link: event.link,
+        outletPurchaseId: event.outletPurchaseId,
+        transferId: event.transferId,
+        actor: event.actorId
+          ? { id: event.actorId }
+          : null,
       })
     );
 
     // =======================================================
     // MERGE ALL NOTIFICATIONS
-    // Tidak ada .slice(0, 50).
-    // Semua hasil dari ketiga sumber dipertahankan.
+    // Tidak ada pembatas jumlah notifikasi.
     // =======================================================
 
     const notifications = [
       ...purchaseNotifications,
       ...transferNotifications,
       ...payableReminderNotifications,
+      ...eventNotificationItems,
     ].sort(
       (a, b) =>
         new Date(b.createdAt).getTime() -
         new Date(a.createdAt).getTime()
     );
 
-    // =======================================================
-    // UNREAD COUNT
-    // =======================================================
-
-    const [
-      unreadPurchaseCount,
-      unreadTransferCount,
-      unreadPayableCount,
-    ] = await Promise.all([
-      prisma.purchaseCommentMention.count({
-        where: {
-          userId: currentUser.id,
-          readAt: null,
-        },
-      }),
-      prisma.outletTransferCommentMention.count({
-        where: {
-          userId: currentUser.id,
-          readAt: null,
-        },
-      }),
-      prisma.payableReminderLog.count({
-        where: {
-          userId: currentUser.id,
-          readAt: null,
-        },
-      }),
-    ]);
-
-    const unreadCount =
-      unreadPurchaseCount +
-      unreadTransferCount +
-      unreadPayableCount;
+    const unreadCount = await getUnreadCount(
+      currentUser.id
+    );
 
     return NextResponse.json({
       ok: true,
@@ -513,19 +672,10 @@ export async function POST(request: Request) {
     const currentUser = await getCurrentUser();
 
     if (!currentUser) {
-      return NextResponse.json(
-        {
-          ok: false,
-          message: "Unauthorized",
-        },
-        { status: 401 }
-      );
+      return unauthorizedResponse();
     }
 
-    let body: {
-      mentionId?: number | string;
-      notificationId?: number | string;
-    };
+    let body: NotificationBody;
 
     try {
       body = await request.json();
@@ -539,299 +689,260 @@ export async function POST(request: Request) {
       );
     }
 
-    let mentionIdValue = body.mentionId ?? body.notificationId;
+    const rawNotificationId = getNotificationId(body);
 
-    let notificationType: "PURCHASE" | "TRANSFER" | null = null;
-
-    // PURCHASE PREFIX
     if (
-      typeof mentionIdValue === "string" &&
-      mentionIdValue.startsWith("purchase-comment-mention-")
+      rawNotificationId === undefined ||
+      rawNotificationId === null ||
+      rawNotificationId === ""
     ) {
-      notificationType = "PURCHASE";
-      mentionIdValue = mentionIdValue.replace(
-        "purchase-comment-mention-",
-        ""
-      );
-    }
-    // TRANSFER PREFIX
-    else if (
-      typeof mentionIdValue === "string" &&
-      mentionIdValue.startsWith("transfer-comment-mention-")
-    ) {
-      notificationType = "TRANSFER";
-      mentionIdValue = mentionIdValue.replace(
-        "transfer-comment-mention-",
-        ""
-      );
-    }
-
-    // PAYABLE REMINDER
-    if (
-      typeof mentionIdValue === "string" &&
-      mentionIdValue.startsWith("payable-reminder-")
-    ) {
-      const reminderId = Number(
-        mentionIdValue.replace("payable-reminder-", "")
-      );
-
-      if (!Number.isInteger(reminderId) || reminderId <= 0) {
-        return NextResponse.json(
-          {
-            ok: false,
-            message: "ID pengingat tidak valid.",
-          },
-          { status: 400 }
-        );
-      }
-
-      const updated = await prisma.payableReminderLog.updateMany({
-        where: {
-          id: reminderId,
-          userId: currentUser.id,
-          readAt: null,
-        },
-        data: {
-          readAt: new Date(),
-        },
-      });
-
-      const [
-        unreadPurchaseCount,
-        unreadTransferCount,
-        unreadPayableCount,
-      ] = await Promise.all([
-        prisma.purchaseCommentMention.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-        prisma.outletTransferCommentMention.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-        prisma.payableReminderLog.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-      ]);
-
-      return NextResponse.json({
-        ok: true,
-        alreadyRead: updated.count === 0,
-        notificationType: "PAYABLE_REMINDER",
-        unreadCount:
-          unreadPurchaseCount +
-          unreadTransferCount +
-          unreadPayableCount,
-      });
-    }
-
-    // VALIDATE MENTION ID
-    const mentionId = Number(mentionIdValue);
-
-    if (!Number.isInteger(mentionId) || mentionId <= 0) {
       return NextResponse.json(
         {
           ok: false,
-          message: "mentionId notification tidak valid.",
+          message: "ID notifikasi wajib diisi.",
         },
         { status: 400 }
       );
     }
 
+    const parsedNotification =
+      getNotificationTypeAndId(rawNotificationId);
+
+    if (!parsedNotification) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message: "ID notifikasi tidak valid.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const { type, id } = parsedNotification;
+    const readAt = new Date();
+
     // =======================================================
-    // TRANSFER NOTIFICATION
+    // MARK EVENT NOTIFICATION AS READ
     // =======================================================
 
-    if (notificationType === "TRANSFER") {
-      const mention =
-        await prisma.outletTransferCommentMention.findFirst({
+    if (type === "EVENT") {
+      const existing =
+        await prisma.notificationEvent.findFirst({
           where: {
-            id: mentionId,
+            id,
             userId: currentUser.id,
+            hiddenAt: null,
           },
           select: {
             id: true,
-            userId: true,
             readAt: true,
           },
         });
 
-      if (!mention) {
+      if (!existing) {
         return NextResponse.json(
           {
             ok: false,
-            message: "Notification transfer tidak ditemukan.",
+            message: "Notifikasi event tidak ditemukan.",
           },
           { status: 404 }
         );
       }
 
-      if (mention.readAt) {
-        const [
-          unreadPurchaseCount,
-          unreadTransferCount,
-          unreadPayableCount,
-        ] = await Promise.all([
-          prisma.purchaseCommentMention.count({
-            where: { userId: currentUser.id, readAt: null },
-          }),
-          prisma.outletTransferCommentMention.count({
-            where: { userId: currentUser.id, readAt: null },
-          }),
-          prisma.payableReminderLog.count({
-            where: { userId: currentUser.id, readAt: null },
-          }),
-        ]);
-
-        return NextResponse.json({
-          ok: true,
-          alreadyRead: true,
-          readAt: mention.readAt,
-          mentionId: mention.id,
-          notificationType: "TRANSFER",
-          unreadCount:
-            unreadPurchaseCount +
-            unreadTransferCount +
-            unreadPayableCount,
+      if (!existing.readAt) {
+        await prisma.notificationEvent.updateMany({
+          where: {
+            id,
+            userId: currentUser.id,
+            hiddenAt: null,
+            readAt: null,
+          },
+          data: {
+            readAt,
+          },
         });
       }
 
-      const readAt = new Date();
-
-      const updated =
-        await prisma.outletTransferCommentMention.update({
-          where: { id: mention.id },
-          data: { readAt },
-          select: {
-            id: true,
-            userId: true,
-            readAt: true,
-          },
-        });
-
-      const [
-        unreadPurchaseCount,
-        unreadTransferCount,
-        unreadPayableCount,
-      ] = await Promise.all([
-        prisma.purchaseCommentMention.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-        prisma.outletTransferCommentMention.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-        prisma.payableReminderLog.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-      ]);
+      const unreadCount = await getUnreadCount(
+        currentUser.id
+      );
 
       return NextResponse.json({
         ok: true,
-        alreadyRead: false,
-        mentionId: updated.id,
-        readAt: updated.readAt,
-        notificationType: "TRANSFER",
-        unreadCount:
-          unreadPurchaseCount +
-          unreadTransferCount +
-          unreadPayableCount,
+        alreadyRead: Boolean(existing.readAt),
+        readAt: existing.readAt ?? readAt,
+        notificationId: `event-notification-${id}`,
+        notificationType: "EVENT",
+        unreadCount,
       });
     }
 
     // =======================================================
-    // PURCHASE NOTIFICATION
-    // ID tanpa prefix tetap dianggap Purchase
-    // untuk kompatibilitas dengan frontend lama.
+    // MARK PAYABLE REMINDER AS READ
     // =======================================================
 
-    const mention = await prisma.purchaseCommentMention.findFirst({
-      where: {
-        id: mentionId,
-        userId: currentUser.id,
-      },
-      select: {
-        id: true,
-        userId: true,
-        readAt: true,
-      },
-    });
+    if (type === "PAYABLE_REMINDER") {
+      const existing =
+        await prisma.payableReminderLog.findFirst({
+          where: {
+            id,
+            userId: currentUser.id,
+            hiddenAt: null,
+          },
+          select: {
+            id: true,
+            readAt: true,
+          },
+        });
 
-    if (!mention) {
+      if (!existing) {
+        return NextResponse.json(
+          {
+            ok: false,
+            message: "Pengingat pembayaran tidak ditemukan.",
+          },
+          { status: 404 }
+        );
+      }
+
+      if (!existing.readAt) {
+        await prisma.payableReminderLog.updateMany({
+          where: {
+            id,
+            userId: currentUser.id,
+            hiddenAt: null,
+            readAt: null,
+          },
+          data: {
+            readAt,
+          },
+        });
+      }
+
+      const unreadCount = await getUnreadCount(
+        currentUser.id
+      );
+
+      return NextResponse.json({
+        ok: true,
+        alreadyRead: Boolean(existing.readAt),
+        readAt: existing.readAt ?? readAt,
+        notificationId: `payable-reminder-${id}`,
+        notificationType: "PAYABLE_REMINDER",
+        unreadCount,
+      });
+    }
+
+    // =======================================================
+    // MARK TRANSFER COMMENT MENTION AS READ
+    // =======================================================
+
+    if (type === "TRANSFER") {
+      const existing =
+        await prisma.outletTransferCommentMention.findFirst({
+          where: {
+            id,
+            userId: currentUser.id,
+            hiddenAt: null,
+          },
+          select: {
+            id: true,
+            readAt: true,
+          },
+        });
+
+      if (!existing) {
+        return NextResponse.json(
+          {
+            ok: false,
+            message: "Notifikasi transfer tidak ditemukan.",
+          },
+          { status: 404 }
+        );
+      }
+
+      if (!existing.readAt) {
+        await prisma.outletTransferCommentMention.updateMany({
+          where: {
+            id,
+            userId: currentUser.id,
+            hiddenAt: null,
+            readAt: null,
+          },
+          data: {
+            readAt,
+          },
+        });
+      }
+
+      const unreadCount = await getUnreadCount(
+        currentUser.id
+      );
+
+      return NextResponse.json({
+        ok: true,
+        alreadyRead: Boolean(existing.readAt),
+        readAt: existing.readAt ?? readAt,
+        mentionId: id,
+        notificationId: `transfer-comment-mention-${id}`,
+        notificationType: "TRANSFER",
+        unreadCount,
+      });
+    }
+
+    // =======================================================
+    // MARK PURCHASE COMMENT MENTION AS READ
+    // =======================================================
+
+    const existing =
+      await prisma.purchaseCommentMention.findFirst({
+        where: {
+          id,
+          userId: currentUser.id,
+          hiddenAt: null,
+        },
+        select: {
+          id: true,
+          readAt: true,
+        },
+      });
+
+    if (!existing) {
       return NextResponse.json(
         {
           ok: false,
-          message: "Notification tidak ditemukan.",
+          message: "Notifikasi purchase tidak ditemukan.",
         },
         { status: 404 }
       );
     }
 
-    if (mention.readAt) {
-      const [
-        unreadPurchaseCount,
-        unreadTransferCount,
-        unreadPayableCount,
-      ] = await Promise.all([
-        prisma.purchaseCommentMention.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-        prisma.outletTransferCommentMention.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-        prisma.payableReminderLog.count({
-          where: { userId: currentUser.id, readAt: null },
-        }),
-      ]);
-
-      return NextResponse.json({
-        ok: true,
-        alreadyRead: true,
-        readAt: mention.readAt,
-        mentionId: mention.id,
-        notificationType: "PURCHASE",
-        unreadCount:
-          unreadPurchaseCount +
-          unreadTransferCount +
-          unreadPayableCount,
+    if (!existing.readAt) {
+      await prisma.purchaseCommentMention.updateMany({
+        where: {
+          id,
+          userId: currentUser.id,
+          hiddenAt: null,
+          readAt: null,
+        },
+        data: {
+          readAt,
+        },
       });
     }
 
-    const readAt = new Date();
-
-    const updated = await prisma.purchaseCommentMention.update({
-      where: { id: mention.id },
-      data: { readAt },
-      select: {
-        id: true,
-        userId: true,
-        readAt: true,
-      },
-    });
-
-    const [
-      unreadPurchaseCount,
-      unreadTransferCount,
-      unreadPayableCount,
-    ] = await Promise.all([
-      prisma.purchaseCommentMention.count({
-        where: { userId: currentUser.id, readAt: null },
-      }),
-      prisma.outletTransferCommentMention.count({
-        where: { userId: currentUser.id, readAt: null },
-      }),
-      prisma.payableReminderLog.count({
-        where: { userId: currentUser.id, readAt: null },
-      }),
-    ]);
+    const unreadCount = await getUnreadCount(
+      currentUser.id
+    );
 
     return NextResponse.json({
       ok: true,
-      alreadyRead: false,
-      mentionId: updated.id,
-      readAt: updated.readAt,
+      alreadyRead: Boolean(existing.readAt),
+      readAt: existing.readAt ?? readAt,
+      mentionId: id,
+      notificationId: `purchase-comment-mention-${id}`,
       notificationType: "PURCHASE",
-      unreadCount:
-        unreadPurchaseCount +
-        unreadTransferCount +
-        unreadPayableCount,
+      unreadCount,
     });
   } catch (error) {
     console.error("[POST /api/notifications] Error:", error);
@@ -842,7 +953,65 @@ export async function POST(request: Request) {
         message:
           error instanceof Error
             ? error.message
-            : "Gagal menandai notification sebagai dibaca.",
+            : "Gagal menandai notifikasi sebagai dibaca.",
+      },
+      { status: 500 }
+    );
+  }
+}
+
+// =========================================================
+// DELETE - HIDE ALL NOTIFICATIONS FOR CURRENT USER
+// Soft-hide: data and audit history remain in database.
+// =========================================================
+
+export async function DELETE() {
+  try {
+    const currentUser = await getCurrentUser();
+
+    if (!currentUser) {
+      return unauthorizedResponse();
+    }
+
+    const hiddenAt = new Date();
+
+    const results = await prisma.$transaction([
+      prisma.purchaseCommentMention.updateMany({
+        where: { userId: currentUser.id, hiddenAt: null },
+        data: { hiddenAt },
+      }),
+      prisma.outletTransferCommentMention.updateMany({
+        where: { userId: currentUser.id, hiddenAt: null },
+        data: { hiddenAt },
+      }),
+      prisma.payableReminderLog.updateMany({
+        where: { userId: currentUser.id, hiddenAt: null },
+        data: { hiddenAt },
+      }),
+      prisma.notificationEvent.updateMany({
+        where: { userId: currentUser.id, hiddenAt: null },
+        data: { hiddenAt },
+      }),
+    ]);
+
+    const hiddenCount = results.reduce((sum, result) => sum + result.count, 0);
+
+    return NextResponse.json({
+      ok: true,
+      hiddenCount,
+      unreadCount: await getUnreadCount(currentUser.id),
+      message: "Notifikasi berhasil disembunyikan dari tampilan Anda.",
+    });
+  } catch (error) {
+    console.error("[DELETE /api/notifications] Error:", error);
+
+    return NextResponse.json(
+      {
+        ok: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : "Gagal membersihkan notifikasi.",
       },
       { status: 500 }
     );

@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { DeliveryStatus, HistoryType } from "@prisma/client";
@@ -20,9 +21,7 @@ export async function PUT(
           success: false,
           message: "ID Delivery tidak valid",
         },
-        {
-          status: 400,
-        }
+        { status: 400 }
       );
     }
 
@@ -50,9 +49,7 @@ export async function PUT(
           success: false,
           message: "Delivery Order tidak ditemukan",
         },
-        {
-          status: 404,
-        }
+        { status: 404 }
       );
     }
 
@@ -66,9 +63,7 @@ export async function PUT(
           success: false,
           message: `Delivery Order ${delivery.number} sudah ${delivery.status}`,
         },
-        {
-          status: 400,
-        }
+        { status: 400 }
       );
     }
 
@@ -78,9 +73,7 @@ export async function PUT(
           success: false,
           message: "Delivery Order tidak memiliki barang",
         },
-        {
-          status: 400,
-        }
+        { status: 400 }
       );
     }
 
@@ -126,57 +119,39 @@ export async function PUT(
           );
         }
 
-        const stockSesudah =
-          stockSebelum - qtyKeluar;
+        const stockSesudah = stockSebelum - qtyKeluar;
 
         // =================================================
         // HARGA
         // =================================================
 
         const unitPrice = Number(
-          item.price ??
-            barang.sellingPrice ??
-            0
+          item.price ?? barang.sellingPrice ?? 0
         );
 
-        const totalValue =
-          unitPrice * qtyKeluar;
+        const totalValue = unitPrice * qtyKeluar;
 
         // =================================================
         // FEFO + SIMPAN BATCH ALLOCATION
-        //
-        // INI PENTING UNTUK VOID ITEM.
-        //
-        // Contoh:
-        // Batch A keluar 5
-        // Batch B keluar 3
-        //
-        // DeliveryItemBatch akan menyimpan:
-        // A = 5
-        // B = 3
-        //
-        // Sehingga saat VOID nanti stock bisa dikembalikan
-        // tepat ke batch asal.
         // =================================================
 
         if (barang.hasExpired) {
-          const batches =
-            await tx.batchStock.findMany({
-              where: {
-                barangId: barang.id,
-                qty: {
-                  gt: 0,
-                },
+          const batches = await tx.batchStock.findMany({
+            where: {
+              barangId: barang.id,
+              qty: {
+                gt: 0,
               },
-              orderBy: [
-                {
-                  expiredDate: "asc",
-                },
-                {
-                  id: "asc",
-                },
-              ],
-            });
+            },
+            orderBy: [
+              {
+                expiredDate: "asc",
+              },
+              {
+                id: "asc",
+              },
+            ],
+          });
 
           if (batches.length === 0) {
             throw new Error(
@@ -184,12 +159,10 @@ export async function PUT(
             );
           }
 
-          const totalBatchStock =
-            batches.reduce(
-              (total, batch) =>
-                total + Number(batch.qty),
-              0
-            );
+          const totalBatchStock = batches.reduce(
+            (total, batch) => total + Number(batch.qty),
+            0
+          );
 
           if (totalBatchStock < qtyKeluar) {
             throw new Error(
@@ -205,23 +178,15 @@ export async function PUT(
             }
 
             const batchQty = Number(batch.qty);
-
-            const usedQty = Math.min(
-              batchQty,
-              remainingQty
-            );
+            const usedQty = Math.min(batchQty, remainingQty);
 
             if (usedQty <= 0) {
               continue;
             }
 
-            const newQty =
-              batchQty - usedQty;
+            const newQty = batchQty - usedQty;
 
-            // ---------------------------------------------
             // KURANGI BATCH
-            // ---------------------------------------------
-
             await tx.batchStock.update({
               where: {
                 id: batch.id,
@@ -231,12 +196,7 @@ export async function PUT(
               },
             });
 
-            // ---------------------------------------------
-            // SIMPAN ALOKASI BATCH
-            //
-            // WAJIB supaya VOID bisa restore exact batch.
-            // ---------------------------------------------
-
+            // SIMPAN ALOKASI BATCH UNTUK VOID
             await tx.deliveryItemBatch.create({
               data: {
                 deliveryItemId: item.id,
@@ -259,15 +219,14 @@ export async function PUT(
         // UPDATE BARANG STOCK
         // =================================================
 
-        const updatedBarang =
-          await tx.barang.update({
-            where: {
-              id: barang.id,
-            },
-            data: {
-              stock: stockSesudah,
-            },
-          });
+        const updatedBarang = await tx.barang.update({
+          where: {
+            id: barang.id,
+          },
+          data: {
+            stock: stockSesudah,
+          },
+        });
 
         // =================================================
         // INVENTORY
@@ -277,18 +236,15 @@ export async function PUT(
           where: {
             barangId: barang.id,
           },
-
           update: {
             stock: stockSesudah,
             availableStock: stockSesudah,
           },
-
           create: {
             barangId: barang.id,
             stock: stockSesudah,
             availableStock: stockSesudah,
-            minimumStock:
-              Number(barang.minimumStock ?? 0),
+            minimumStock: Number(barang.minimumStock ?? 0),
           },
         });
 
@@ -299,25 +255,15 @@ export async function PUT(
         await tx.stockCard.create({
           data: {
             barangId: barang.id,
-
             trxType: "DELIVERY",
-
             trxNumber: delivery.number,
-
             referenceId: delivery.id,
-
             warehouse: "MAIN",
-
             qtyIn: 0,
-
             qtyOut: qtyKeluar,
-
             balance: Number(updatedBarang.stock),
-
             unitPrice,
-
             totalValue,
-
             note:
               delivery.remarks ||
               `Barang keluar Delivery Order ${delivery.number}`,
@@ -331,19 +277,12 @@ export async function PUT(
         await tx.stockMutation.create({
           data: {
             barangId: barang.id,
-
             type: "OUT",
-
             qty: qtyKeluar,
-
             stockBefore: stockSebelum,
-
             stockAfter: stockSesudah,
-
             reference: delivery.number,
-
-            description:
-              `Release Delivery Order ${delivery.number}`,
+            description: `Release Delivery Order ${delivery.number}`,
           },
         });
       }
@@ -356,7 +295,6 @@ export async function PUT(
         where: {
           id: delivery.id,
         },
-
         data: {
           status: DeliveryStatus.RELEASED,
         },
@@ -366,12 +304,11 @@ export async function PUT(
       // BUAT SURAT JALAN
       // ===================================================
 
-      const suratJalan =
-        await tx.suratJalan.findUnique({
-          where: {
-            deliveryId: delivery.id,
-          },
-        });
+      const suratJalan = await tx.suratJalan.findUnique({
+        where: {
+          deliveryId: delivery.id,
+        },
+      });
 
       if (!suratJalan) {
         await tx.suratJalan.create({
@@ -388,17 +325,49 @@ export async function PUT(
 
       await tx.history.create({
         data: {
-          transactionType:
-            HistoryType.DELIVERY,
-
-          referenceNumber:
-            delivery.number,
-
-          description:
-            `Release Delivery Order ${delivery.number}`,
+          transactionType: HistoryType.DELIVERY,
+          referenceNumber: delivery.number,
+          description: `Release Delivery Order ${delivery.number}`,
         },
       });
     });
+
+    // =====================================================
+    // NOTIFIKASI DELIVERY RELEASE KE OUTLET
+    // =====================================================
+
+    if (delivery.outletId) {
+      try {
+        const outletUsers = await prisma.user.findMany({
+          where: {
+            outletId: delivery.outletId,
+            active: true,
+          },
+          select: {
+            id: true,
+          },
+        });
+
+        if (outletUsers.length > 0) {
+          await prisma.notificationEvent.createMany({
+            data: outletUsers.map((user) => ({
+              userId: user.id,
+              type: "DELIVERY_RELEASED",
+              title: "Pengiriman dari Gudang Pusat",
+              message: `Delivery ${delivery.number} telah direlease dan siap diterima.`,
+              link: "/outlet/barang-masuk",
+            })),
+          });
+        }
+      } catch (notificationError) {
+        // Release sudah berhasil; notifikasi gagal tidak
+        // boleh membatalkan transaksi stok.
+        console.error(
+          "DELIVERY RELEASE NOTIFICATION ERROR:",
+          notificationError
+        );
+      }
+    }
 
     // =====================================================
     // SUCCESS
@@ -406,27 +375,22 @@ export async function PUT(
 
     return NextResponse.json({
       success: true,
-
       message:
-        `Delivery Order ${delivery.number} berhasil di-Release. Stock, batch FEFO, inventory, kartu stock, mutasi stock, dan batch allocation telah diperbarui.`,
+        `Delivery Order ${delivery.number} berhasil di-Release. ` +
+        `Stock, batch FEFO, inventory, kartu stock, mutasi stock, ` +
+        `dan batch allocation telah diperbarui.`,
     });
   } catch (error: any) {
-    console.error(
-      "RELEASE DELIVERY ERROR:",
-      error
-    );
+    console.error("RELEASE DELIVERY ERROR:", error);
 
     return NextResponse.json(
       {
         success: false,
-
         message:
           error?.message ||
           "Gagal melakukan release Delivery Order",
       },
-      {
-        status: 500,
-      }
+      { status: 500 }
     );
   }
 }

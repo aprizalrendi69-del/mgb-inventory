@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -13,10 +12,12 @@ import {
   LogOut,
   Menu,
   MessageCircle,
+  PackageCheck,
   RotateCcw,
   Search,
   ShieldCheck,
   SlidersHorizontal,
+  Trash2,
   Users,
   X,
 } from "lucide-react";
@@ -112,27 +113,120 @@ interface NotificationsResponse {
 
 type DateFilter = "all" | "today" | "7days" | "30days" | "custom";
 
+function isDeliveryNotification(item: NotificationItem): boolean {
+  const type = String(item.type ?? "").trim().toUpperCase();
+  const title = String(item.title ?? "").trim().toLowerCase();
+  const message = String(item.message ?? item.description ?? "")
+    .trim()
+    .toLowerCase();
+
+  const deliveryTypes = [
+    "DELIVERY_RELEASED",
+    "DELIVERY_RELEASE",
+    "DELIVERY",
+    "DO_RELEASED",
+    "DELIVERY_ORDER_RELEASED",
+    "SHIPMENT_RELEASED",
+  ];
+
+  if (deliveryTypes.some((value) => type.includes(value))) return true;
+
+  const combined = `${title} ${message}`;
+
+  return (
+    combined.includes("delivery") ||
+    combined.includes("surat jalan") ||
+    combined.includes("pengiriman dari gudang pusat") ||
+    combined.includes("pengiriman gudang pusat") ||
+    combined.includes("barang dari gudang pusat")
+  );
+}
+
+function isTransferNotification(item: NotificationItem): boolean {
+  const type = String(item.type ?? "").trim().toUpperCase();
+  const title = String(item.title ?? "").trim().toLowerCase();
+  const message = String(item.message ?? item.description ?? "")
+    .trim()
+    .toLowerCase();
+
+  if (
+    item.transferId !== null &&
+    item.transferId !== undefined &&
+    String(item.transferId).trim() !== ""
+  ) {
+    return true;
+  }
+
+  if (item.transfer?.id !== null && item.transfer?.id !== undefined) {
+    return true;
+  }
+
+  if (type.includes("TRANSFER")) return true;
+
+  const combined = `${title} ${message}`;
+
+  return (
+    combined.includes("transfer barang") ||
+    combined.includes("transfer stok") ||
+    combined.includes("transfer stock") ||
+    combined.includes("penerimaan transfer")
+  );
+}
+
+function normalizeTransferId(value: number | string): string {
+  const id = String(value).trim();
+
+  if (id.toUpperCase().startsWith("TRANSFER-")) {
+    return id;
+  }
+
+  return `TRANSFER-${id}`;
+}
+
+function normalizeNotification(item: NotificationItem): NotificationItem {
+  if (!isDeliveryNotification(item)) return item;
+
+  return {
+    ...item,
+    type: "DELIVERY_RELEASED",
+    title: "Pengiriman dari Gudang Pusat",
+    message:
+      item.message?.trim() ||
+      "Pengiriman dari Gudang Pusat telah direlease dan siap diterima.",
+  };
+}
+
 function normalizeNotifications(
   payload: NotificationsResponse | NotificationItem[] | null | undefined
 ): NotificationItem[] {
   if (Array.isArray(payload)) {
-    return payload.filter(Boolean).map((item, index) => ({
-      ...item,
-      id: item.id ?? `notification-${index}`,
-    }));
+    return payload
+      .filter(Boolean)
+      .map((item, index) =>
+        normalizeNotification({
+          ...item,
+          id: item.id ?? `notification-${index}`,
+        })
+      );
   }
 
   const items = payload?.notifications ?? payload?.data ?? [];
 
   return Array.isArray(items)
-    ? items.filter(Boolean).map((item, index) => ({
-        ...item,
-        id: item.id ?? `notification-${index}`,
-      }))
+    ? items
+        .filter(Boolean)
+        .map((item, index) =>
+          normalizeNotification({
+            ...item,
+            id: item.id ?? `notification-${index}`,
+          })
+        )
     : [];
 }
 
 function getNotificationActor(item: NotificationItem): string {
+  if (isDeliveryNotification(item)) return "Gudang Pusat";
+
   return (
     item.actor?.fullname ||
     item.actor?.name ||
@@ -155,18 +249,45 @@ function getPurchaseLabel(item: NotificationItem): string | null {
 }
 
 function getTransferLabel(item: NotificationItem): string | null {
+  if (isDeliveryNotification(item)) return null;
+
   const number = item.transferNumber || item.transfer?.number;
   if (number) return `Transfer ${number}`;
   if (item.transferId) return `Transfer #${item.transferId}`;
   return null;
 }
 
+/**
+ * Transfer dan Delivery harus diprioritaskan sebelum link generik dari API.
+ * Keduanya menuju halaman penerimaan barang dengan ID TRANSFER-{id}.
+ */
 function getNotificationLink(item: NotificationItem): string | null {
+  if (isDeliveryNotification(item) || isTransferNotification(item)) {
+    const transferId = item.transferId ?? item.transfer?.id;
+
+    if (transferId !== null && transferId !== undefined) {
+      return `/outlet/barang-masuk/${encodeURIComponent(
+        normalizeTransferId(transferId)
+      )}`;
+    }
+
+    return "/outlet/barang-masuk";
+  }
+
+  // Link API hanya digunakan untuk notifikasi selain Transfer/Delivery.
   if (item.link) return item.link;
   if (item.href) return item.href;
-  if (item.outletPurchaseId) return `/outlet/purchase/${item.outletPurchaseId}`;
-  if (item.purchaseId) return `/purchase/${item.purchaseId}`;
-  if (item.transferId) return `/outlet/barang-masuk/TRANSFER-${item.transferId}`;
+
+  if (item.outletPurchaseId) {
+    return `/outlet/purchase/${encodeURIComponent(
+      String(item.outletPurchaseId)
+    )}`;
+  }
+
+  if (item.purchaseId) {
+    return `/purchase/${encodeURIComponent(String(item.purchaseId))}`;
+  }
+
   return null;
 }
 
@@ -232,12 +353,14 @@ function getUserName(user: OnlineUser): string {
 
 function getUserInitials(user: OnlineUser): string {
   const name = getUserName(user);
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("") || "U";
+  return (
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join("") || "U"
+  );
 }
 
 export default function Header({ onMenuClick }: HeaderProps) {
@@ -255,9 +378,14 @@ export default function Header({ onMenuClick }: HeaderProps) {
   const [isUserOnline, setIsUserOnline] = useState(false);
   const [profilePhotoUrl, setProfilePhotoUrl] = useState<string | null>(null);
   const [profileDisplayName, setProfileDisplayName] = useState("User");
-  const [companyBrand, setCompanyBrand] = useState<{ name: string; logo: string | null }>({ name: "PT. Mitra Garam Bogatama", logo: null });
+  const [companyBrand, setCompanyBrand] = useState<{
+    name: string;
+    logo: string | null;
+  }>({
+    name: "PT. Mitra Garam Bogatama",
+    logo: null,
+  });
 
-  // Daftar user lain yang online, diambil dari /api/chat/users.
   const [onlineUsers, setOnlineUsers] = useState<OnlineUser[]>([]);
   const [onlineUsersLoading, setOnlineUsersLoading] = useState(true);
 
@@ -266,6 +394,11 @@ export default function Header({ onMenuClick }: HeaderProps) {
   const [notificationLoading, setNotificationLoading] = useState(false);
   const [notificationError, setNotificationError] = useState("");
   const [markingRead, setMarkingRead] = useState(false);
+  const [clearingNotifications, setClearingNotifications] = useState(false);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const seenNotificationIdsRef = useRef<Set<string> | null>(null);
+  const [pushNotification, setPushNotification] =
+    useState<NotificationItem | null>(null);
 
   const [filterOpen, setFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -277,22 +410,42 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
   useEffect(() => {
     let cancelled = false;
+
     const loadCompanyBrand = async () => {
       try {
-        const response = await fetch("/api/company", { credentials: "include", cache: "no-store", headers: { Accept: "application/json" } });
+        const response = await fetch("/api/company", {
+          credentials: "include",
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+        });
+
         if (!response.ok) return;
+
         const payload = await response.json();
         const company = payload?.data;
+
         if (!cancelled && payload?.success && company) {
           setCompanyBrand({
-            name: typeof company.name === "string" && company.name.trim() ? company.name.trim() : "PT. Mitra Garam Bogatama",
-            logo: typeof company.logo === "string" && company.logo.trim() ? company.logo.trim() : null,
+            name:
+              typeof company.name === "string" && company.name.trim()
+                ? company.name.trim()
+                : "PT. Mitra Garam Bogatama",
+            logo:
+              typeof company.logo === "string" && company.logo.trim()
+                ? company.logo.trim()
+                : null,
           });
         }
-      } catch (error) { console.error("Gagal memuat identitas perusahaan di header", error); }
+      } catch (error) {
+        console.error("Gagal memuat identitas perusahaan di header", error);
+      }
     };
+
     void loadCompanyBrand();
-    return () => { cancelled = true; };
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -494,7 +647,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
   // =========================================================
   // LOAD USER ONLINE LIST
-  // GET /api/chat/users -> users[] with online: boolean
   // =========================================================
 
   useEffect(() => {
@@ -526,9 +678,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
           signal: controller.signal,
         });
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const payload = (await response.json()) as OnlineUsersResponse;
 
@@ -536,25 +686,17 @@ export default function Header({ onMenuClick }: HeaderProps) {
           throw new Error("Format respons /api/chat/users tidak sesuai");
         }
 
-        // Hanya tampilkan user yang benar-benar dinyatakan online oleh API.
         const currentlyOnline = payload.users.filter(
           (user) => user && user.online === true
         );
 
-        if (!cancelled) {
-          setOnlineUsers(currentlyOnline);
-        }
+        if (!cancelled) setOnlineUsers(currentlyOnline);
       } catch (error) {
-        // Jangan mempertahankan daftar lama ketika endpoint gagal,
-        // karena status online yang lama bisa sudah kedaluwarsa.
-        if (!cancelled) {
-          setOnlineUsers([]);
-        }
+        if (!cancelled) setOnlineUsers([]);
         console.error("[Header] Gagal memuat daftar user online:", error);
       } finally {
         window.clearTimeout(timeout);
         requestInProgress = false;
-
         if (!cancelled) setOnlineUsersLoading(false);
       }
     };
@@ -664,9 +806,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
     if (userRoleLoading || userRole === null) return;
 
     if (isStaffOutlet) {
-      if (pathname !== "/manufacture") {
-        router.replace("/manufacture");
-      }
+      if (pathname !== "/manufacture") router.replace("/manufacture");
       return;
     }
 
@@ -700,7 +840,41 @@ export default function Header({ onMenuClick }: HeaderProps) {
         | NotificationsResponse
         | NotificationItem[];
 
-      setNotifications(normalizeNotifications(payload));
+      const nextNotifications = normalizeNotifications(payload);
+      const seen = seenNotificationIdsRef.current;
+
+      if (seen === null) {
+        const nextSeen = new Set(
+          nextNotifications.map((item) => String(item.id))
+        );
+        seenNotificationIdsRef.current = nextSeen;
+
+        const recentDelivery = nextNotifications.find((item) => {
+          if (!isDeliveryNotification(item)) return false;
+          if (item.read === true || item.readAt) return false;
+
+          const createdAt = new Date(item.createdAt).getTime();
+          return (
+            Number.isFinite(createdAt) &&
+            Date.now() - createdAt <= 2 * 60 * 1000
+          );
+        });
+
+        if (recentDelivery) setPushNotification(recentDelivery);
+      } else {
+        const fresh = nextNotifications.find(
+          (item) =>
+            !seen.has(String(item.id)) &&
+            item.read !== true &&
+            !item.readAt
+        );
+
+        nextNotifications.forEach((item) => seen.add(String(item.id)));
+
+        if (fresh) setPushNotification(fresh);
+      }
+
+      setNotifications(nextNotifications);
     } catch {
       if (!silent) {
         setNotificationError(
@@ -754,6 +928,23 @@ export default function Header({ onMenuClick }: HeaderProps) {
       document.removeEventListener("keydown", handleEscape);
     };
   }, [notificationOpen]);
+
+  useEffect(() => {
+    if (!pushNotification) return;
+
+    const timeout = window.setTimeout(
+      () => setPushNotification(null),
+      10_000
+    );
+
+    return () => window.clearTimeout(timeout);
+  }, [pushNotification]);
+
+  const openPushNotification = () => {
+    if (!pushNotification) return;
+    void openNotification(pushNotification);
+    setPushNotification(null);
+  };
 
   const unreadCount = useMemo(
     () =>
@@ -898,13 +1089,62 @@ export default function Header({ onMenuClick }: HeaderProps) {
     }
   };
 
+  const clearNotifications = async () => {
+    if (clearingNotifications || notifications.length === 0) return;
+
+    setClearConfirmOpen(false);
+    setClearingNotifications(true);
+    setNotificationError("");
+
+    try {
+      const response = await fetch("/api/notifications", {
+        method: "DELETE",
+        credentials: "include",
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+      });
+
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || payload?.ok === false) {
+        throw new Error(payload?.message || `HTTP ${response.status}`);
+      }
+
+      setNotifications([]);
+      setPushNotification(null);
+      setSearchQuery("");
+      setDateFilter("all");
+      setCustomStartDate("");
+      setCustomEndDate("");
+      await loadNotifications(true);
+    } catch (error) {
+      setNotificationError(
+        error instanceof Error
+          ? error.message
+          : "Gagal membersihkan notifikasi."
+      );
+    } finally {
+      setClearingNotifications(false);
+    }
+  };
+
   const openNotification = async (item: NotificationItem) => {
     const link = getNotificationLink(item);
+    const notificationId = String(item.id);
+    const alreadyRead = item.read === true || Boolean(item.readAt);
     const optimisticReadAt = item.readAt ?? new Date().toISOString();
+
+    setNotificationOpen(false);
+    setFilterOpen(false);
+    setNotificationError("");
+
+    if (alreadyRead) {
+      if (link) router.push(link);
+      return;
+    }
 
     setNotifications((current) =>
       current.map((notification) =>
-        notification.id === item.id
+        String(notification.id) === notificationId
           ? {
               ...notification,
               read: true,
@@ -913,9 +1153,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
           : notification
       )
     );
-
-    setNotificationOpen(false);
-    setFilterOpen(false);
 
     try {
       const response = await fetch("/api/notifications", {
@@ -931,17 +1168,27 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-      const payload = (await response.json()) as {
-        readAt?: string | null;
-      };
+      let payload: { readAt?: string | null; success?: boolean } = {};
+
+      try {
+        payload = await response.json();
+      } catch {
+        // Endpoint boleh mengembalikan respons kosong jika berhasil.
+      }
+
+      if (payload.success === false) {
+        throw new Error("API gagal menandai notifikasi sebagai dibaca");
+      }
+
+      const readAt = payload.readAt ?? optimisticReadAt;
 
       setNotifications((current) =>
         current.map((notification) =>
-          notification.id === item.id
+          String(notification.id) === notificationId
             ? {
                 ...notification,
                 read: true,
-                readAt: payload.readAt ?? optimisticReadAt,
+                readAt,
               }
             : notification
         )
@@ -951,9 +1198,9 @@ export default function Header({ onMenuClick }: HeaderProps) {
         "[Header] Gagal menandai pemberitahuan sebagai dibaca:",
         error
       );
+    } finally {
+      if (link) router.push(link);
     }
-
-    if (link) router.push(link);
   };
 
   const handleLogout = async () => {
@@ -1024,9 +1271,21 @@ export default function Header({ onMenuClick }: HeaderProps) {
           <div className="hidden items-center gap-3 sm:flex">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/25 bg-white/80 p-1 shadow-sm">
               {companyBrand.logo ? (
-                <img src={companyBrand.logo} alt={`Logo ${companyBrand.name}`} className="h-full w-full object-contain" onError={() => setCompanyBrand((current) => ({ ...current, logo: null }))} />
+                <img
+                  src={companyBrand.logo}
+                  alt={`Logo ${companyBrand.name}`}
+                  className="h-full w-full object-contain"
+                  onError={() =>
+                    setCompanyBrand((current) => ({
+                      ...current,
+                      logo: null,
+                    }))
+                  }
+                />
               ) : (
-                <span className="text-xs font-black text-emerald-800">MGB</span>
+                <span className="text-xs font-black text-emerald-800">
+                  MGB
+                </span>
               )}
             </div>
             <div className="hidden min-w-0 md:block">
@@ -1049,7 +1308,10 @@ export default function Header({ onMenuClick }: HeaderProps) {
             aria-label={`Jam ${digitalTime} WIB, ${digitalDate}`}
             title={`${digitalDate} — Waktu Indonesia Barat`}
           >
-            <Clock size={16} className="shrink-0 text-emerald-700 dark:text-emerald-400" />
+            <Clock
+              size={16}
+              className="shrink-0 text-emerald-700 dark:text-emerald-400"
+            />
             <div className="flex min-w-0 flex-col justify-center gap-1">
               <div className="flex items-baseline gap-1.5">
                 <span className="font-mono text-[15px] font-bold tabular-nums text-slate-800 dark:text-slate-100">
@@ -1066,11 +1328,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
             <span className="ml-0.5 hidden h-7 w-px bg-slate-200/80 dark:bg-slate-700/80 xl:block" />
           </div>
 
-          {/* =================================================
-              ONLINE USERS IN HEADER
-              Avatar hanya untuk user dengan online === true.
-              Polling API dilakukan setiap 15 detik.
-          ================================================== */}
+          {/* ONLINE USERS */}
           <div
             className="flex max-w-[min(44vw,330px)] items-center gap-2 rounded-2xl border border-white/30 bg-white/20 px-2 py-1.5 shadow-[0_8px_25px_rgba(15,118,110,0.08)] backdrop-blur-2xl sm:px-3"
             title="User lain yang sedang online"
@@ -1177,7 +1435,9 @@ export default function Header({ onMenuClick }: HeaderProps) {
             <span
               className={[
                 "h-2.5 w-2.5 rounded-full",
-                isUserOnline ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-600",
+                isUserOnline
+                  ? "bg-emerald-500"
+                  : "bg-slate-300 dark:bg-slate-600",
               ].join(" ")}
             />
             <span className="text-[10px] font-extrabold uppercase tracking-[0.12em]">
@@ -1294,15 +1554,27 @@ export default function Header({ onMenuClick }: HeaderProps) {
                         ? `${unreadCount} notifikasi menunggu perhatian`
                         : "Semua notifikasi sudah dibaca"}
                     </span>
-                    <button
-                      type="button"
-                      onClick={markAllAsRead}
-                      disabled={markingRead || unreadCount === 0}
-                      className="flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/10 px-3 py-1.5 text-[9px] font-extrabold text-white hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35"
-                    >
-                      <Check size={12} />
-                      {markingRead ? "Memproses..." : "Tandai dibaca"}
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setClearConfirmOpen(true)}
+                        disabled={clearingNotifications || notifications.length === 0}
+                        className="flex items-center gap-1.5 rounded-xl border border-rose-200/20 bg-rose-400/10 px-3 py-1.5 text-[9px] font-extrabold text-rose-50 transition hover:border-rose-100/40 hover:bg-rose-400/20 disabled:cursor-not-allowed disabled:opacity-35"
+                        title="Sembunyikan semua notifikasi"
+                      >
+                        <Trash2 size={12} />
+                        {clearingNotifications ? "Membersihkan..." : "Bersihkan"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={markAllAsRead}
+                        disabled={markingRead || unreadCount === 0}
+                        className="flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/10 px-3 py-1.5 text-[9px] font-extrabold text-white hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35"
+                      >
+                        <Check size={12} />
+                        {markingRead ? "Memproses..." : "Tandai dibaca"}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -1475,7 +1747,9 @@ export default function Header({ onMenuClick }: HeaderProps) {
                         const purchaseLabel = getPurchaseLabel(item);
                         const transferLabel = getTransferLabel(item);
                         const link = getNotificationLink(item);
-                        const title = item.title || item.type || "Pemberitahuan baru";
+                        const isDelivery = isDeliveryNotification(item);
+                        const title =
+                          item.title || item.type || "Pemberitahuan baru";
                         const message =
                           item.message ||
                           item.description ||
@@ -1506,7 +1780,11 @@ export default function Header({ onMenuClick }: HeaderProps) {
                                   : "border-slate-100 bg-slate-50 text-slate-400",
                               ].join(" ")}
                             >
-                              <MessageCircle size={18} />
+                              {isDelivery ? (
+                                <PackageCheck size={18} />
+                              ) : (
+                                <MessageCircle size={18} />
+                              )}
                             </div>
 
                             <div className="min-w-0 flex-1">
@@ -1599,6 +1877,102 @@ export default function Header({ onMenuClick }: HeaderProps) {
           </button>
         </div>
       </div>
+
+      {/* PREMIUM CLEAR NOTIFICATIONS CONFIRMATION */}
+      {clearConfirmOpen && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setClearConfirmOpen(false);
+          }}
+        >
+          <div className="w-full max-w-[380px] overflow-hidden rounded-[26px] border border-white/70 bg-white shadow-[0_30px_100px_rgba(2,44,34,0.28)] animate-in fade-in zoom-in-95 duration-200">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#047857] to-[#022C22] px-6 pb-6 pt-7 text-white">
+              <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
+              <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 shadow-inner">
+                <Trash2 size={21} />
+              </div>
+              <h3 className="relative mt-4 text-lg font-black tracking-tight">Bersihkan notifikasi?</h3>
+              <p className="relative mt-1 text-xs leading-relaxed text-emerald-50/80">
+                Semua notifikasi akan disembunyikan dari daftar Anda. Riwayat aslinya tetap tersimpan dan tidak dihapus dari database.
+              </p>
+            </div>
+            <div className="flex gap-2 p-4">
+              <button
+                type="button"
+                onClick={() => setClearConfirmOpen(false)}
+                className="h-10 flex-1 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition hover:bg-slate-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => void clearNotifications()}
+                disabled={clearingNotifications}
+                className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-xs font-extrabold text-white shadow-lg shadow-rose-900/15 transition hover:brightness-105 disabled:opacity-60"
+              >
+                <Trash2 size={14} />
+                Ya, bersihkan
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* POP-UP NOTIFICATION */}
+      {pushNotification && (
+        <div className="fixed right-4 top-[88px] z-[100] w-[min(390px,calc(100vw-2rem))] animate-in slide-in-from-right-4 duration-300">
+          <div className="overflow-hidden rounded-[22px] border border-white/70 bg-white/95 shadow-[0_20px_70px_rgba(15,23,42,0.22)] backdrop-blur-xl">
+            <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+                {isDeliveryNotification(pushNotification) ? (
+                  <PackageCheck size={19} />
+                ) : (
+                  <Bell size={19} />
+                )}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">
+                  MGB Inventory • Pemberitahuan
+                </p>
+                <p className="mt-0.5 text-xs font-semibold text-slate-500">
+                  Baru saja
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPushNotification(null)}
+                aria-label="Tutup pemberitahuan"
+                className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={openPushNotification}
+              className="block w-full px-4 py-4 text-left transition hover:bg-emerald-50/50"
+            >
+              <p className="text-sm font-extrabold text-slate-900">
+                {pushNotification.title || "Pemberitahuan baru"}
+              </p>
+              <p className="mt-1 line-clamp-3 text-xs leading-5 text-slate-600">
+                {pushNotification.message ||
+                  pushNotification.description ||
+                  "Ada aktivitas baru pada sistem."}
+              </p>
+              <div className="mt-3 flex items-center justify-between">
+                <span className="text-[10px] font-bold text-slate-400">
+                  Ketuk untuk melihat detail
+                </span>
+                <span className="flex items-center gap-1 text-xs font-extrabold text-emerald-700">
+                  Buka <ChevronRight size={14} />
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      )}
 
       <style jsx global>{`
         @keyframes notificationShake {

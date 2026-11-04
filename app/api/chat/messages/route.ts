@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 // CHAT CONFIGURATION
 // =====================================================
 
-const MISSED_CALL_MARKER = "__MGB_CALL_EVENT__:MISSED:";
+const CALL_EVENT_MARKER = "__MGB_CALL_EVENT__:";
 
 // =====================================================
 // CHAT AUTHENTICATION
@@ -69,8 +69,8 @@ async function verifyConversationParticipant(
   return Boolean(participant);
 }
 
-function isMissedCallEvent(message: string) {
-  return message.startsWith(MISSED_CALL_MARKER);
+function isCallHistoryEvent(message: string) {
+  return message.startsWith(CALL_EVENT_MARKER);
 }
 
 // =====================================================
@@ -238,7 +238,7 @@ export async function POST(request: NextRequest) {
 
     // Marker event panggilan hanya boleh dibuat oleh API panggilan.
     // Mencegah pengguna mengirim pesan palsu sebagai sistem.
-    if (isMissedCallEvent(message)) {
+    if (isCallHistoryEvent(message)) {
       return NextResponse.json(
         {
           success: false,
@@ -330,8 +330,8 @@ export async function POST(request: NextRequest) {
 // - Requester must be an active user.
 // - Requester must be a conversation participant.
 // - Single message can only be deleted by its sender.
-// - System missed-call events cannot be deleted individually.
-// - Clear conversation preserves missed-call events.
+// - System riwayat panggilan events cannot be deleted individually.
+// - Clear conversation preserves riwayat panggilan events.
 // =====================================================
 
 export async function DELETE(request: NextRequest) {
@@ -394,7 +394,7 @@ export async function DELETE(request: NextRequest) {
     // CLEAR CONVERSATION
     //
     // Pesan biasa dihapus.
-    // Riwayat missed call tetap disimpan.
+    // Riwayat riwayat panggilan tetap disimpan.
     // =================================================
 
     if (shouldClearConversation) {
@@ -404,10 +404,10 @@ export async function DELETE(request: NextRequest) {
             where: {
               conversationId,
 
-              // Pertahankan seluruh event missed call.
+              // Pertahankan seluruh event riwayat panggilan.
               NOT: {
                 message: {
-                  startsWith: MISSED_CALL_MARKER,
+                  startsWith: CALL_EVENT_MARKER,
                 },
               },
             },
@@ -482,12 +482,12 @@ export async function DELETE(request: NextRequest) {
 
     // Event sistem tidak boleh dihapus melalui fitur
     // hapus pesan biasa.
-    if (isMissedCallEvent(targetMessage.message)) {
+    if (isCallHistoryEvent(targetMessage.message)) {
       return NextResponse.json(
         {
           success: false,
           error:
-            "Riwayat panggilan tak terjawab tidak dapat dihapus.",
+            "Riwayat panggilan tidak dapat dihapus melalui penghapusan pesan biasa.",
         },
         { status: 403 },
       );
