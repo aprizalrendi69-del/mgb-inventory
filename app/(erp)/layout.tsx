@@ -1,3 +1,4 @@
+
 "use client";
 
 import Sidebar from "@/components/Sidebar";
@@ -18,18 +19,7 @@ export default function ERPLayout({
 
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  /**
-   * Global modal state.
-   *
-   * HANYA modal yang sedang terbuka yang boleh
-   * menyembunyikan Header + Sidebar.
-   *
-   * URL / pathname TIDAK digunakan untuk
-   * menyembunyikan Header.
-   */
   const [modalOpen, setModalOpen] = useState(false);
 
   // =====================================================
@@ -37,35 +27,48 @@ export default function ERPLayout({
   // =====================================================
 
   useEffect(() => {
-    loadUser();
-  }, []);
+    let active = true;
 
-  async function loadUser() {
-    try {
-      setLoading(true);
+    async function loadUser() {
+      try {
+        setLoading(true);
 
-      const res = await fetch("/api/me", {
-        cache: "no-store",
-      });
+        const res = await fetch("/api/me", {
+          cache: "no-store",
+        });
 
-      const data = await res.json();
+        const data = await res.json();
 
-      if (!res.ok || !data.success || !data.user) {
-        router.push("/login");
-        return;
+        if (!active) return;
+
+        if (!res.ok || !data.success || !data.user) {
+          router.replace("/login");
+          return;
+        }
+
+        setUser(data.user);
+      } catch (error) {
+        console.error("Gagal mengambil data user:", error);
+
+        if (active) {
+          router.replace("/login");
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
       }
-
-      setUser(data.user);
-    } catch (error) {
-      console.error("Gagal mengambil data user:", error);
-      router.push("/login");
-    } finally {
-      setLoading(false);
     }
-  }
+
+    loadUser();
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   // =====================================================
-  // DETECT GLOBAL MODAL STATE
+  // GLOBAL MODAL DETECTION
   // =====================================================
 
   useEffect(() => {
@@ -78,25 +81,9 @@ export default function ERPLayout({
       setModalOpen(isOpen);
     };
 
-    // Sync pertama kali
     syncModalState();
 
-    /**
-     * Pantau perubahan:
-     *
-     * document.body.dataset.modalOpen
-     *
-     * Contoh saat modal dibuka:
-     *
-     * document.body.dataset.modalOpen = "true";
-     *
-     * Saat modal ditutup:
-     *
-     * document.body.dataset.modalOpen = "false";
-     */
-    const observer = new MutationObserver(() => {
-      syncModalState();
-    });
+    const observer = new MutationObserver(syncModalState);
 
     observer.observe(document.body, {
       attributes: true,
@@ -133,31 +120,125 @@ export default function ERPLayout({
   useEffect(() => {
     if (typeof document === "undefined") return;
 
+    const previousOverflow = document.body.style.overflow;
+
     if (modalOpen || sidebarOpen) {
       document.body.style.overflow = "hidden";
-
-      return () => {
-        document.body.style.overflow = "";
-      };
+    } else {
+      document.body.style.overflow = "";
     }
 
-    document.body.style.overflow = "";
-
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [modalOpen, sidebarOpen]);
 
   // =====================================================
-  // LOADING
+  // LOADING SCREEN
   // =====================================================
 
   if (loading) {
     return (
-      <Loading
-        text="Memuat aplikasi..."
-        fullscreen
-      />
+      <div className="
+        relative flex min-h-screen
+        items-center justify-center
+        overflow-hidden
+        bg-slate-50
+        text-slate-900
+        transition-colors duration-300
+        dark:bg-[#080f1e]
+        dark:text-white
+      ">
+        {/* Background Decoration */}
+
+        <div className="
+          pointer-events-none absolute inset-0 overflow-hidden
+        ">
+          <div className="
+            absolute -left-32 -top-32
+            h-80 w-80 rounded-full
+            bg-blue-400/10 blur-[110px]
+            dark:bg-blue-500/10
+          " />
+
+          <div className="
+            absolute -bottom-32 -right-32
+            h-80 w-80 rounded-full
+            bg-emerald-400/10 blur-[110px]
+            dark:bg-emerald-500/10
+          " />
+        </div>
+
+        <div className="
+          relative z-10 w-full max-w-md
+          px-6
+        ">
+          <div className="
+            rounded-3xl
+            border border-slate-200/80
+            bg-white/90
+            px-7 py-10
+            shadow-2xl shadow-slate-200/40
+            backdrop-blur-xl
+            dark:border-slate-700/60
+            dark:bg-[#111c30]/90
+            dark:shadow-black/20
+          ">
+            <div className="mb-7 flex flex-col items-center">
+              <div className="
+                flex h-14 w-14 items-center justify-center
+                rounded-2xl
+                border border-emerald-100
+                bg-gradient-to-br from-blue-50 to-emerald-50
+                dark:border-slate-600
+                dark:from-blue-500/15
+                dark:to-emerald-500/15
+              ">
+                <div className="
+                  h-6 w-6 rounded-full
+                  border-[3px] border-slate-200
+                  border-t-emerald-600
+                  animate-spin
+                  dark:border-slate-600
+                  dark:border-t-emerald-400
+                " />
+              </div>
+
+              <h2 className="
+                mt-5 text-xl font-bold tracking-tight
+                text-slate-800
+                dark:text-white
+              ">
+                MGB ERP
+              </h2>
+
+              <p className="
+                mt-1 text-[10px] font-semibold
+                uppercase tracking-[0.2em]
+                text-slate-400
+                dark:text-slate-500
+              ">
+                Enterprise Management System
+              </p>
+            </div>
+
+            <Loading text="Memuat aplikasi..." />
+
+            <div className="
+              mt-7 border-t border-slate-100 pt-5
+              dark:border-slate-700/60
+            ">
+              <p className="
+                text-center text-[11px] font-medium
+                text-slate-400
+                dark:text-slate-500
+              ">
+                Mohon tunggu, sedang menyiapkan sistem...
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     );
   }
 
@@ -170,27 +251,51 @@ export default function ERPLayout({
   }
 
   // =====================================================
-  // RENDER
+  // RENDER APPLICATION
   // =====================================================
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
+    <div className="
+      relative min-h-screen w-full
+      overflow-x-clip
+      bg-slate-50 text-slate-900
+      transition-colors duration-300
+      dark:bg-[#080f1e] dark:text-slate-100
+    ">
+
+      {/* =================================================
+          BACKGROUND DECORATION
+      ================================================= */}
+
+      <div className="
+        pointer-events-none fixed inset-0 z-0
+        overflow-hidden
+      ">
+        <div className="
+          absolute -right-40 -top-40
+          h-[420px] w-[420px]
+          rounded-full bg-blue-400/[0.035]
+          blur-[120px]
+          dark:bg-blue-500/[0.045]
+        " />
+
+        <div className="
+          absolute -bottom-40 -left-40
+          h-[420px] w-[420px]
+          rounded-full bg-emerald-400/[0.035]
+          blur-[120px]
+          dark:bg-emerald-500/[0.045]
+        " />
+      </div>
 
       {/* =================================================
           SIDEBAR
-
-          Normal:
-          - Muncul
-
-          Ketika modal/premium UI dibuka:
-          - Hilang
-          - Tidak bisa diklik
       ================================================= */}
 
       <div
         className={`
           relative z-[200]
-          transition-all duration-200 ease-out
+          transition-all duration-300 ease-in-out
           ${
             modalOpen
               ? "pointer-events-none invisible opacity-0"
@@ -209,36 +314,31 @@ export default function ERPLayout({
           MAIN APPLICATION
       ================================================= */}
 
-      <main className="relative z-0 min-h-screen w-full bg-background text-foreground">
+      <main className="
+        relative z-10
+        min-h-screen w-full
+        bg-transparent
+        transition-colors duration-300
+      ">
 
-        <div className="w-full p-6">
+        <div className="
+          relative mx-auto
+          min-h-screen w-full
+          p-3
+          sm:p-4
+          lg:p-6
+        ">
 
           {/* =================================================
               HEADER
-
-              Header TETAP muncul ketika:
-
-              - masuk halaman Approve
-              - masuk halaman Release
-              - masuk halaman Terima Barang
-              - masuk halaman Tambah Barang
-
-              Header BARU hilang ketika:
-
-              modalOpen === true
           ================================================= */}
 
           {!modalOpen && (
-            <div
-              className="
-                sticky
-                top-0
-                z-[100]
-                transition-all
-                duration-200
-                ease-out
-              "
-            >
+            <div className="
+              sticky top-0 z-[100]
+              mb-5
+              transition-all duration-300 ease-in-out
+            ">
               <Header
                 onMenuClick={() =>
                   setSidebarOpen((current) => !current)
@@ -251,7 +351,14 @@ export default function ERPLayout({
               PAGE CONTENT
           ================================================= */}
 
-          <div className="relative z-0">
+          <div className="
+            relative z-0
+            min-h-[calc(100vh-100px)]
+            w-full
+            text-slate-800
+            transition-colors duration-300
+            dark:text-slate-100
+          ">
             {children}
           </div>
 
@@ -260,29 +367,14 @@ export default function ERPLayout({
 
       {/* =====================================================
           GLOBAL CHAT
-
-          GlobalChat TIDAK TERGANTUNG modalOpen.
-
-          Jadi tetap muncul ketika:
-
-          - halaman biasa
-          - halaman Approve
-          - halaman Release
-          - halaman Terima Barang
-          - halaman Tambah Barang
-          - modal terbuka
-          - Header menghilang
-          - Sidebar menghilang
+          ALWAYS AVAILABLE
       ===================================================== */}
 
-      <div
-        className="
-          pointer-events-none
-          fixed
-          inset-0
-          z-[9990]
-        "
-      >
+      <div className="
+        pointer-events-none
+        fixed inset-0
+        z-[9990]
+      ">
         <div className="pointer-events-auto">
           <GlobalChat currentUser={user} />
         </div>

@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireCentralReportAccess } from "@/lib/report-auth";
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const access = await requireCentralReportAccess();
+    if (access.response) return access.response;
+
     const { id } = await params;
 
     const customerId = Number(id);
@@ -58,6 +62,8 @@ export async function GET(
 
     const where: any = {
       customerId,
+      status: { in: ["RELEASED", "DELIVERED"] },
+      voidedAt: null,
     };
 
     /*
@@ -69,12 +75,12 @@ export async function GET(
 
       if (from) {
         where.deliveryDate.gte =
-          new Date(`${from}T00:00:00`);
+          new Date(`${from}T00:00:00.000+07:00`);
       }
 
       if (to) {
         where.deliveryDate.lte =
-          new Date(`${to}T23:59:59`);
+          new Date(`${to}T23:59:59.999+07:00`);
       }
     }
 
@@ -188,60 +194,6 @@ export async function GET(
 
     /*
      * =====================================================
-     * AMBIL BARANG ID
-     * =====================================================
-     */
-
-    const barangIds = [
-      ...new Set(
-        deliveries.flatMap((delivery) =>
-          delivery.items.map(
-            (item) => item.barangId
-          )
-        )
-      ),
-    ];
-
-    /*
-     * =====================================================
-     * PRICE SUMMARY
-     * =====================================================
-     */
-
-    const priceSummaries =
-      barangIds.length > 0
-        ? await prisma.priceSummary.findMany({
-            where: {
-              barangId: {
-                in: barangIds,
-              },
-            },
-
-            select: {
-              barangId: true,
-              lastPrice: true,
-            },
-          })
-        : [];
-
-    /*
-     * =====================================================
-     * PRICE MAP
-     * =====================================================
-     */
-
-    const priceMap =
-      new Map<number, number>();
-
-    priceSummaries.forEach((item) => {
-      priceMap.set(
-        item.barangId,
-        Number(item.lastPrice ?? 0)
-      );
-    });
-
-    /*
-     * =====================================================
      * TOTAL
      * =====================================================
      */
@@ -270,78 +222,14 @@ export async function GET(
             const deliveryPrice =
               Number(item.price ?? 0);
 
-            /*
-             * Harga terakhir dari PriceSummary
-             */
-
-            const summaryPrice =
-              Number(
-                priceMap.get(
-                  item.barangId
-                ) ?? 0
-              );
-
-            /*
-             * Harga jual barang
-             */
-
-            const sellingPrice =
-              Number(
-                item.barang?.sellingPrice ?? 0
-              );
-
-            /*
-             * =================================================
-             * PRIORITAS HARGA
-             * =================================================
-             *
-             * 1. DeliveryItem.price
-             * 2. PriceSummary.lastPrice
-             * 3. Barang.sellingPrice
-             */
-
-            let harga = 0;
-
-            if (deliveryPrice > 0) {
-              harga = deliveryPrice;
-            } else if (
-              summaryPrice > 0
-            ) {
-              harga = summaryPrice;
-            } else if (
-              sellingPrice > 0
-            ) {
-              harga = sellingPrice;
-            }
-
-            /*
-             * =================================================
-             * SUBTOTAL
-             * =================================================
-             */
-
-            const originalSubtotal =
-              Number(
-                item.subtotal ?? 0
-              );
-
-            let subtotal = 0;
-
-            /*
-             * Kalau DeliveryItem sudah punya
-             * harga + subtotal valid, pertahankan.
-             */
-
-            if (
-              deliveryPrice > 0 &&
+            const harga = deliveryPrice;
+            const originalSubtotal = Number(item.subtotal ?? 0);
+            const subtotal =
               originalSubtotal > 0
-            ) {
-              subtotal =
-                originalSubtotal;
-            } else {
-              subtotal =
-                qty * harga;
-            }
+                ? originalSubtotal
+                : qty > 0 && deliveryPrice > 0
+                  ? qty * deliveryPrice
+                  : 0;
 
             totalQty += qty;
 

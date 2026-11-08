@@ -65,11 +65,55 @@ type UsageRow = {
   wasteQty: number;
   otherOutQty: number;
   grossStockOut: number | null;
-  usageQty: number | null;
+  manufactureQty: number;
+  posQty: number;
+  manualUsageQty: number;
+  usageHistoryCount: number;
+  usageQty: number;
+  usageCost: number;
   discrepancyQty: number;
+  reconciledUsageQty: number | null;
+  unclassifiedUsageQty: number | null;
   unitCost: number;
-  usageCost: number | null;
   canCalculate: boolean;
+};
+
+type UsageHistoryRow = {
+  id: string;
+  date: string;
+  type: string;
+  number: string;
+  barangId: number;
+  code: string;
+  name: string;
+  unit: string;
+  qty: number;
+  cost: number;
+  status: string;
+  description: string | null;
+  actor: string | null;
+};
+
+type ManufactureHistory = {
+  id: number;
+  number: string;
+  date: string;
+  status: string;
+  recipe: string;
+  recipeCode: string;
+  plannedQty: number;
+  producedQty: number;
+  note: string | null;
+  actor: string | null;
+  items: Array<{
+    barangId: number;
+    code: string;
+    name: string;
+    unit: string;
+    plannedQty: number;
+    actualQty: number;
+    ledgerQty: number;
+  }>;
 };
 
 type Report = {
@@ -102,8 +146,14 @@ type Report = {
     wasteQty: number;
     usageQty: number;
     usageCost: number;
+    manufactureQty?: number;
+    posQty?: number;
+    manualUsageQty?: number;
+    historyCount?: number;
   };
   rows?: UsageRow[];
+  usageHistory?: UsageHistoryRow[];
+  manufactureHistory?: ManufactureHistory[];
 };
 
 type CategorySummary = {
@@ -453,7 +503,7 @@ export default function LaporanPemakaianOutletPage() {
           row.usageCost !== null) ||
         (statusFilter === "PENDING" &&
           (!row.canCalculate || row.usageCost === null)) ||
-        (statusFilter === "DISCREPANCY" && row.discrepancyQty < 0);
+        (statusFilter === "DISCREPANCY" && Math.abs(row.discrepancyQty) > 0.000001);
 
       return matchesSearch && matchesCategory && matchesStatus;
     });
@@ -530,8 +580,11 @@ export default function LaporanPemakaianOutletPage() {
   const selectedOutlet = report?.outlet;
 
   const discrepancyCount = allRows.filter(
-    (row) => row.discrepancyQty < 0,
+    (row) => Math.abs(row.discrepancyQty) > 0.000001,
   ).length;
+
+  const usageHistory = report?.usageHistory ?? [];
+  const manufactureHistory = report?.manufactureHistory ?? [];
 
   // ==========================================================
   // CSV EXPORT
@@ -554,11 +607,15 @@ export default function LaporanPemakaianOutletPage() {
       "Stok Akhir",
       "Waste/Rusak",
       "Keluar Non-Pemakaian",
-      "Estimasi Pemakaian Bersih",
-      "Biaya per Satuan",
-      "Estimasi Biaya Pemakaian",
+      "Pemakaian Manufacture",
+      "Pemakaian POS",
+      "Pemakaian Manual",
+      "Total Pemakaian Aktual",
+      "Selisih Rekonsiliasi",
+      "Biaya per Satuan Historis",
+      "Biaya Pemakaian Aktual",
       "Status Perhitungan",
-      "Selisih Tidak Wajar",
+      "Jumlah Riwayat",
     ];
 
     const escape = (value: unknown) =>
@@ -579,18 +636,44 @@ export default function LaporanPemakaianOutletPage() {
         row.endingStock ?? "",
         row.wasteQty,
         row.otherOutQty,
-        row.usageQty ?? "",
+        row.manufactureQty,
+        row.posQty,
+        row.manualUsageQty,
+        row.usageQty,
+        row.discrepancyQty,
         row.unitCost,
-        row.usageCost ?? "",
-        row.canCalculate ? "TERHITUNG" : "BELUM LENGKAP",
-        row.discrepancyQty < 0 ? row.discrepancyQty : "",
+        row.usageCost,
+        row.canCalculate ? "ADA HISTORI / REKONSILIASI" : "BELUM LENGKAP",
+        row.usageHistoryCount,
       ]
         .map(escape)
         .join(","),
     );
 
-    const csv =
-      "\uFEFF" + [header.map(escape).join(","), ...lines].join("\r\n");
+    const historyHeader = ["Tanggal", "Sumber", "No. Dokumen", "Kode Barang", "Nama Barang", "Qty Base", "Satuan", "Biaya", "Status", "Pelaksana", "Catatan"];
+    const historyLines = usageHistory.map((item) => [
+      item.date, item.type, item.number, item.code, item.name, item.qty,
+      item.unit, item.cost, item.status, item.actor || "", item.description || "",
+    ].map(escape).join(","));
+    const manufactureHeader = ["Tanggal", "No. Order", "Status", "Resep", "Batch Rencana", "Hasil Produksi", "Kode Bahan", "Nama Bahan", "Qty Rencana", "ActualQty", "Qty StockCard", "Satuan"];
+    const manufactureLines = manufactureHistory.flatMap((order) => order.items.map((item) => [
+      order.date, order.number, order.status, order.recipe, order.plannedQty,
+      order.producedQty, item.code, item.name, item.plannedQty, item.actualQty,
+      item.ledgerQty, item.unit,
+    ].map(escape).join(",")));
+
+    const csv = "\uFEFF" + [
+      header.map(escape).join(","),
+      ...lines,
+      "",
+      "RIWAYAT PEMAKAIAN AKTUAL",
+      historyHeader.map(escape).join(","),
+      ...historyLines,
+      "",
+      "RIWAYAT MANUFACTURE DAN RINCIAN BAHAN",
+      manufactureHeader.map(escape).join(","),
+      ...manufactureLines,
+    ].join("\r\n");
 
     const blob = new Blob([csv], {
       type: "text/csv;charset=utf-8;",
@@ -665,10 +748,14 @@ export default function LaporanPemakaianOutletPage() {
       "🧾 *KELENGKAPAN DATA*",
       `• Terhitung: ${currentCompleteness.calculated}/${allRows.length} barang (${currentCompleteness.percentage}%)`,
       `• Belum lengkap: ${currentCompleteness.pending} barang`,
-      `• Selisih stok tidak wajar: ${discrepancyCount} barang`,
+      `• Riwayat transaksi pemakaian: ${usageHistory.length} baris`,
+      `• Manufacture: ${fmtQty(report?.summary?.manufactureQty ?? 0)}`,
+      `• POS: ${fmtQty(report?.summary?.posQty ?? 0)}`,
+      `• Pemakaian manual: ${fmtQty(report?.summary?.manualUsageQty ?? 0)}`,
+      `• Selisih rekonsiliasi stok vs histori: ${discrepancyCount} barang`,
       `• Stok akhir: ${report?.opname?.isProvisional ? "Sementara, memakai saldo sistem" : report?.opname?.ending ? "Stock Opname disetujui" : "Belum tersedia"}`,
       "",
-      "ℹ️ *Catatan:* Biaya adalah estimasi rekonsiliasi stok berdasarkan data yang terhitung, bukan konsumsi POS/BOM aktual. Kenaikan biaya tidak otomatis berarti pemborosan. Periksa kuantitas, harga bahan, waste, dan kelengkapan stok.",
+      "ℹ️ *Catatan:* Kuantitas pemakaian dibaca dari histori StockCard POS, StockCard Manufacture, dan transaksi OutletStockOut yang disetujui. Selisih terhadap rekonsiliasi stok ditampilkan terpisah agar histori yang belum lengkap dapat ditelusuri.",
       "",
       "_Dibuat melalui MGB ERP — Inventory Control_",
     );
@@ -689,6 +776,8 @@ export default function LaporanPemakaianOutletPage() {
     allRows.length,
     discrepancyCount,
     report?.opname,
+    report?.summary,
+    usageHistory.length,
   ]);
 
   const copyWhatsAppMessage = async () => {
@@ -888,9 +977,14 @@ export default function LaporanPemakaianOutletPage() {
           "Stok Akhir",
           "Waste/Rusak",
           "Keluar Lain",
-          "Pemakaian",
+          "Manufacture",
+          "POS",
+          "Manual",
+          "Pemakaian Aktual",
+          "Selisih",
           "Biaya/Unit",
-          "Estimasi Biaya",
+          "Biaya Aktual",
+          "Jumlah Riwayat",
           "Status",
         ]],
         body: allRows.map((row) => [
@@ -907,9 +1001,14 @@ export default function LaporanPemakaianOutletPage() {
           fmtQty(row.endingStock),
           fmtQty(row.wasteQty),
           fmtQty(row.otherOutQty),
+          fmtQty(row.manufactureQty),
+          fmtQty(row.posQty),
+          fmtQty(row.manualUsageQty),
           fmtQty(row.usageQty),
+          fmtQty(row.discrepancyQty),
           fmtMoney(row.unitCost),
           fmtMoney(row.usageCost),
+          String(row.usageHistoryCount),
           row.canCalculate && row.usageCost !== null
             ? "Terhitung"
             : "Belum lengkap",
@@ -940,7 +1039,7 @@ export default function LaporanPemakaianOutletPage() {
           doc.setFontSize(7);
           doc.setTextColor(100, 110, 105);
           doc.text(
-            "MGB ERP | Estimasi rekonsiliasi stok — bukan konsumsi POS/BOM aktual",
+            "MGB ERP | Pemakaian aktual dari histori POS, Manufacture, dan OutletStockOut",
             8,
             pageHeight - 6,
           );
@@ -952,6 +1051,43 @@ export default function LaporanPemakaianOutletPage() {
           );
         },
       });
+
+      if (usageHistory.length) {
+        const historyY = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 100) + 9;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text("RIWAYAT PEMAKAIAN AKTUAL", 14, historyY);
+        autoTable(doc, {
+          startY: historyY + 3,
+          head: [["Tanggal", "Sumber", "No. Dokumen", "Barang", "Qty", "Satuan", "Biaya", "Status", "Pelaksana"]],
+          body: usageHistory.map((item) => [fmtDate(item.date), item.type, item.number, `${item.code} - ${item.name}`, fmtQty(item.qty), item.unit, fmtMoney(item.cost), item.status, item.actor || "—"]),
+          theme: "striped",
+          headStyles: { fillColor: [24, 53, 45], textColor: 255, fontStyle: "bold" },
+          styles: { fontSize: 6, cellPadding: 1.5, overflow: "linebreak" },
+          margin: { left: 8, right: 8, top: 12, bottom: 15 },
+        });
+      }
+
+      if (manufactureHistory.length) {
+        const manufactureY = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 100) + 9;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text("RIWAYAT MANUFACTURE DAN RINCIAN BAHAN", 14, manufactureY);
+        autoTable(doc, {
+          startY: manufactureY + 3,
+          head: [["Tanggal", "No. Order", "Status", "Resep", "Batch", "Hasil", "Bahan", "Qty Rencana", "ActualQty", "StockCard", "Unit"]],
+          body: manufactureHistory.flatMap((order) => order.items.map((item) => [
+            fmtDate(order.date), order.number, order.status, order.recipe,
+            fmtQty(order.plannedQty), fmtQty(order.producedQty),
+            `${item.code} - ${item.name}`, fmtQty(item.plannedQty),
+            fmtQty(item.actualQty), fmtQty(item.ledgerQty), item.unit,
+          ])),
+          theme: "striped",
+          headStyles: { fillColor: [40, 106, 85], textColor: 255, fontStyle: "bold" },
+          styles: { fontSize: 6, cellPadding: 1.5, overflow: "linebreak" },
+          margin: { left: 8, right: 8, top: 12, bottom: 15 },
+        });
+      }
 
       const filename =
         `laporan-pemakaian-${safeFilePart(
@@ -1059,9 +1195,8 @@ export default function LaporanPemakaianOutletPage() {
               </h1>
 
               <p className="mt-3 max-w-2xl text-sm leading-6 text-emerald-50/80">
-                Analisis rekonsiliasi stok outlet, estimasi biaya per
-                kategori, waste, serta perubahan biaya terhadap bulan
-                sebelumnya.
+                Riwayat pemakaian aktual dari Manufacture, POS, dan transaksi
+                outlet, dilengkapi rekonsiliasi stok serta perbandingan periode.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-emerald-50/80">
@@ -1264,7 +1399,7 @@ export default function LaporanPemakaianOutletPage() {
         {/* KPI */}
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Metric
-            title="Total Estimasi Biaya"
+            title="Total Biaya Pemakaian Aktual"
             value={report ? fmtMoney(currentTotalCost) : "—"}
             detail={`${periodLabel(year, month)} · barang yang terhitung`}
             icon={<Wallet className="h-5 w-5" />}
@@ -1609,22 +1744,89 @@ export default function LaporanPemakaianOutletPage() {
             <GuideCard number="01" title="Stok Awal" description="Saldo dari Stock Opname sebelumnya yang telah disetujui." tone="blue" />
             <GuideCard number="02" title="Barang Masuk" description="Penambahan stok yang tercatat, seperti penerimaan PO, transfer, delivery, dan penyesuaian masuk." tone="green" />
             <GuideCard number="03" title="Stok Akhir" description="Saldo fisik dari Stock Opname akhir yang disetujui, atau saldo sistem sementara jika belum tersedia." tone="amber" />
-            <GuideCard number="04" title="Estimasi Pemakaian" description="Sisa pergerakan stok setelah memperhitungkan stok awal, barang masuk, stok akhir, waste, dan pengeluaran lain." tone="violet" />
+            <GuideCard number="04" title="Pemakaian Aktual" description="Diambil dari histori pemakaian Manufacture, POS, dan transaksi pemakaian manual yang sudah disetujui." tone="violet" />
           </div>
 
           <div className="mt-4 rounded-xl border border-[#D9E8E1] bg-[#F4F8F5] p-4 dark:border-emerald-900 dark:bg-[#14241B]">
             <p className="text-xs font-bold uppercase tracking-wider text-[#286A55] dark:text-emerald-300">
-              Rumus rekonsiliasi
+              Sumber kuantitas pemakaian
             </p>
             <p className="mt-2 text-sm font-bold leading-6 text-slate-800 dark:text-slate-100">
-              Estimasi Pemakaian = Stok Awal + Total Masuk − Stok Akhir
-              − Waste/Rusak − Keluar Non-Pemakaian
+              Pemakaian Aktual = Manufacture + POS + Pemakaian Manual
+              (OutletStockOut yang sudah disetujui)
             </p>
             <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
-              Hasil ini adalah estimasi rekonsiliasi stok, bukan konsumsi
-              POS atau BOM aktual. Angka negatif atau selisih tidak wajar
-              perlu ditinjau.
+              Rekonsiliasi stok awal + barang masuk − stok akhir tetap
+              ditampilkan sebagai pembanding. Selisih antara histori transaksi
+              dan rekonsiliasi tidak ditambahkan diam-diam ke pemakaian aktual.
             </p>
+          </div>
+        </section>
+
+        {/* RIWAYAT PEMAKAIAN AKTUAL */}
+        <section className="print-card overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-700 dark:bg-[#19231E]">
+          <div className="border-b border-slate-100 p-4 dark:border-slate-700 sm:p-5">
+            <SectionTitle
+              icon={<ClipboardCheck className="h-5 w-5" />}
+              title="Riwayat Pemakaian Aktual"
+              description="Setiap baris berasal dari dokumen sumber: StockCard Manufacture, StockCard POS, atau OutletStockOut yang disetujui. Dokumen pusat dan POS VOID tidak dimasukkan."
+            />
+            <div className="mt-3 flex flex-wrap gap-2 text-xs">
+              <span className="rounded-full bg-emerald-50 px-3 py-1.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">Manufacture: {fmtQty(report?.summary?.manufactureQty ?? 0)}</span>
+              <span className="rounded-full bg-blue-50 px-3 py-1.5 font-bold text-blue-800 dark:bg-blue-950 dark:text-blue-200">POS: {fmtQty(report?.summary?.posQty ?? 0)}</span>
+              <span className="rounded-full bg-violet-50 px-3 py-1.5 font-bold text-violet-800 dark:bg-violet-950 dark:text-violet-200">Manual: {fmtQty(report?.summary?.manualUsageQty ?? 0)}</span>
+              <span className="rounded-full bg-slate-100 px-3 py-1.5 font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{usageHistory.length} transaksi</span>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[1050px] border-collapse text-left text-xs">
+              <thead className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+                <tr>
+                  <th className="px-4 py-3">Tanggal</th><th className="px-3 py-3">Sumber</th><th className="px-3 py-3">No. Dokumen</th><th className="px-3 py-3">Barang</th><th className="px-3 py-3 text-right">Qty Aktual</th><th className="px-3 py-3 text-right">Biaya Historis</th><th className="px-3 py-3">Status</th><th className="px-4 py-3">Pelaksana / Catatan</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
+                {loading && <tr><td colSpan={8} className="px-4 py-8 text-center text-slate-500">Memuat riwayat transaksi...</td></tr>}
+                {!loading && usageHistory.map((item) => (
+                  <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                    <td className="whitespace-nowrap px-4 py-3 text-slate-600 dark:text-slate-300">{fmtDate(item.date)}</td>
+                    <td className="px-3 py-3"><span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold dark:bg-slate-800">{item.type}</span></td>
+                    <td className="px-3 py-3 font-bold text-slate-800 dark:text-slate-100">{item.number}</td>
+                    <td className="px-3 py-3"><p className="font-semibold text-slate-800 dark:text-slate-100">{item.name}</p><p className="text-[10px] text-slate-500">{item.code}</p></td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-extrabold text-[#286A55] dark:text-emerald-300">{fmtQty(item.qty)} {item.unit}</td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-semibold">{fmtMoney(item.cost)}</td>
+                    <td className="px-3 py-3">{item.status}</td>
+                    <td className="max-w-[280px] px-4 py-3 text-slate-500 dark:text-slate-400"><p>{item.actor || "—"}</p><p className="mt-1 text-[10px]">{item.description || "—"}</p></td>
+                  </tr>
+                ))}
+                {!loading && usageHistory.length === 0 && <tr><td colSpan={8} className="px-4 py-12 text-center text-slate-500 dark:text-slate-400"><p className="font-bold">Belum ada riwayat pemakaian aktual pada periode ini.</p><p className="mt-1 text-xs">Periksa periode, outlet, atau apakah transaksi sudah disetujui / diselesaikan.</p></td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* RIWAYAT ORDER MANUFACTURE */}
+        <section className="print-card overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-700 dark:bg-[#19231E]">
+          <div className="border-b border-slate-100 p-4 dark:border-slate-700 sm:p-5">
+            <SectionTitle icon={<Layers3 className="h-5 w-5" />} title="Riwayat Manufacture dan Rincian Bahan" description="Mengikuti histori Manufacture per order, termasuk status, resep, jumlah rencana, hasil produksi, dan actualQty setiap bahan." />
+          </div>
+          <div className="space-y-3 p-4 sm:p-5">
+            {manufactureHistory.map((order) => (
+              <article key={order.id} className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-3 dark:bg-slate-800">
+                  <div><p className="font-extrabold text-slate-800 dark:text-slate-100">{order.number} · {order.recipe}</p><p className="mt-1 text-[11px] text-slate-500">{fmtDate(order.date)} · {order.recipeCode || "Tanpa kode resep"} · {order.actor || "Pelaksana tidak tersedia"}</p></div>
+                  <div className="flex flex-wrap gap-2 text-[10px] font-bold"><span className="rounded-full bg-white px-2.5 py-1.5 text-slate-700 dark:bg-slate-900 dark:text-slate-200">{order.status}</span><span className="rounded-full bg-emerald-50 px-2.5 py-1.5 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">Rencana {fmtQty(order.plannedQty)} batch</span><span className="rounded-full bg-blue-50 px-2.5 py-1.5 text-blue-800 dark:bg-blue-950 dark:text-blue-200">Hasil {fmtQty(order.producedQty)}</span></div>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[680px] text-left text-xs">
+                    <thead className="text-[10px] uppercase tracking-wider text-slate-500"><tr><th className="px-4 py-2.5">Bahan</th><th className="px-3 py-2.5 text-right">Rencana</th><th className="px-3 py-2.5 text-right">ActualQty Order</th><th className="px-4 py-2.5 text-right">Qty StockCard</th></tr></thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-700">{order.items.map((item, index) => <tr key={`${order.id}-${item.barangId}-${index}`}><td className="px-4 py-2.5"><p className="font-semibold">{item.name}</p><p className="text-[10px] text-slate-500">{item.code}</p></td><td className="px-3 py-2.5 text-right">{fmtQty(item.plannedQty)} {item.unit}</td><td className="px-3 py-2.5 text-right font-bold">{fmtQty(item.actualQty)} {item.unit}</td><td className="px-4 py-2.5 text-right">{fmtQty(item.ledgerQty)} {item.unit}</td></tr>)}</tbody>
+                  </table>
+                </div>
+                {order.note && <p className="border-t border-slate-100 px-4 py-2.5 text-[11px] text-slate-500 dark:border-slate-700">Catatan: {order.note}</p>}
+              </article>
+            ))}
+            {manufactureHistory.length === 0 && <p className="rounded-xl border border-dashed border-slate-300 px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-700">Belum ada order Manufacture pada periode dan outlet ini.</p>}
           </div>
         </section>
 
@@ -1633,8 +1835,8 @@ export default function LaporanPemakaianOutletPage() {
           <div className="flex flex-col justify-between gap-4 border-b border-slate-100 p-4 dark:border-slate-700 sm:p-5 xl:flex-row xl:items-center">
             <SectionTitle
               icon={<Package className="h-5 w-5" />}
-              title="Rincian Pemakaian per Barang"
-              description="Biaya per barang menggunakan biaya satuan dari API. Kuantitas mengikuti satuan stok pada laporan."
+              title="Rincian Pemakaian Aktual per Barang"
+              description="Kuantitas berasal dari riwayat transaksi aktual. Biaya mengikuti nilai transaksi tersimpan, dengan fallback harga rata-rata jika nilai historis tidak tersedia."
             />
 
             <div className="no-print grid gap-2 sm:grid-cols-3 xl:min-w-[650px]">
@@ -1716,9 +1918,13 @@ export default function LaporanPemakaianOutletPage() {
                   <th className="whitespace-nowrap px-3 py-3.5 text-right">Stok Akhir</th>
                   <th className="whitespace-nowrap px-3 py-3.5 text-right">Waste/Rusak</th>
                   <th className="whitespace-nowrap px-3 py-3.5 text-right">Keluar Lain</th>
-                  <th className="whitespace-nowrap px-3 py-3.5 text-right">Pemakaian</th>
+                  <th className="whitespace-nowrap px-3 py-3.5 text-right">Manufacture</th>
+                  <th className="whitespace-nowrap px-3 py-3.5 text-right">POS</th>
+                  <th className="whitespace-nowrap px-3 py-3.5 text-right">Manual</th>
+                  <th className="whitespace-nowrap px-3 py-3.5 text-right">Pemakaian Aktual</th>
                   <th className="whitespace-nowrap px-3 py-3.5 text-right">Biaya / Unit</th>
-                  <th className="whitespace-nowrap px-4 py-3.5 text-right">Estimasi Biaya</th>
+                  <th className="whitespace-nowrap px-4 py-3.5 text-right">Biaya Aktual</th>
+                  <th className="whitespace-nowrap px-3 py-3.5 text-right">Riwayat</th>
                   <th className="whitespace-nowrap px-4 py-3.5">Status</th>
                 </tr>
               </thead>
@@ -1726,7 +1932,7 @@ export default function LaporanPemakaianOutletPage() {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
                 {loading && (
                   <tr>
-                    <td colSpan={14} className="px-4 py-14 text-center text-slate-500 dark:text-slate-400">
+                    <td colSpan={18} className="px-4 py-14 text-center text-slate-500 dark:text-slate-400">
                       <RefreshCw className="mx-auto mb-2 h-5 w-5 animate-spin text-[#497F70]" />
                       <p className="font-semibold text-slate-700 dark:text-slate-200">Memuat laporan...</p>
                       <p className="mt-1 text-xs">Sedang mengambil data stok dan transaksi.</p>
@@ -1736,7 +1942,7 @@ export default function LaporanPemakaianOutletPage() {
 
                 {!loading &&
                   rows.map((row) => {
-                    const hasDiscrepancy = row.discrepancyQty < 0;
+                    const hasDiscrepancy = Math.abs(row.discrepancyQty) > 0.000001;
 
                     return (
                       <tr key={row.barangId} className="transition hover:bg-[#F5FAF7] dark:hover:bg-slate-800/70">
@@ -1755,13 +1961,16 @@ export default function LaporanPemakaianOutletPage() {
                         <NumCell value={row.endingStock} unit={row.unit} />
                         <NumCell value={row.wasteQty} unit={row.unit} />
                         <NumCell value={row.otherOutQty} unit={row.unit} />
+                        <NumCell value={row.manufactureQty} unit={row.unit} />
+                        <NumCell value={row.posQty} unit={row.unit} />
+                        <NumCell value={row.manualUsageQty} unit={row.unit} />
 
                         <td className="whitespace-nowrap px-3 py-3.5 text-right">
                           <span className={`font-extrabold ${row.usageQty === null ? "text-slate-400" : hasDiscrepancy ? "text-rose-700 dark:text-rose-300" : "text-[#286A55] dark:text-emerald-300"}`}>
                             {row.usageQty === null ? "—" : `${fmtQty(row.usageQty)} ${row.unit}`}
                           </span>
                           {hasDiscrepancy && (
-                            <p className="mt-1 text-[10px] font-semibold text-rose-600 dark:text-rose-300">Perlu diperiksa</p>
+                            <p className="mt-1 text-[10px] font-semibold text-rose-600 dark:text-rose-300">Selisih {fmtQty(row.discrepancyQty)} {row.unit}</p>
                           )}
                         </td>
 
@@ -1771,6 +1980,7 @@ export default function LaporanPemakaianOutletPage() {
                         <td className="whitespace-nowrap px-4 py-3.5 text-right font-bold text-slate-800 dark:text-slate-100">
                           {fmtMoney(row.usageCost)}
                         </td>
+                        <td className="whitespace-nowrap px-3 py-3.5 text-right text-slate-600 dark:text-slate-300">{fmtQty(row.usageHistoryCount)}</td>
                         <td className="px-4 py-3.5">
                           {row.canCalculate && row.usageCost !== null ? (
                             <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[10px] font-bold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">
@@ -1790,7 +2000,7 @@ export default function LaporanPemakaianOutletPage() {
 
                 {!loading && rows.length === 0 && (
                   <tr>
-                    <td colSpan={14} className="px-4 py-14 text-center text-slate-500 dark:text-slate-400">
+                    <td colSpan={18} className="px-4 py-14 text-center text-slate-500 dark:text-slate-400">
                       <Search className="mx-auto mb-3 h-7 w-7 text-slate-300" />
                       <p className="font-semibold text-slate-700 dark:text-slate-200">Tidak ada barang yang cocok</p>
                       <p className="mt-1 text-xs">Coba ubah kata pencarian atau filter laporan.</p>
@@ -1803,8 +2013,8 @@ export default function LaporanPemakaianOutletPage() {
 
           <div className="grid gap-3 border-t border-slate-100 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-[#151E19] sm:grid-cols-3 sm:px-5">
             <MiniSummary label="Barang pada tampilan" value={fmtQty(rows.length)} description="Setelah filter diterapkan" />
-            <MiniSummary label="Estimasi biaya pada tampilan" value={fmtMoney(sumCalculatedCost(rows))} description="Hanya barang yang terhitung" />
-            <MiniSummary label="Barang perlu ditinjau" value={fmtQty(rows.filter((row) => row.discrepancyQty < 0).length)} description="Selisih tidak wajar" />
+            <MiniSummary label="Biaya pemakaian aktual" value={fmtMoney(sumCalculatedCost(rows))} description="Berdasarkan histori transaksi" />
+            <MiniSummary label="Barang perlu ditinjau" value={fmtQty(rows.filter((row) => Math.abs(row.discrepancyQty) > 0.000001).length)} description="Selisih histori dan rekonsiliasi stok" />
           </div>
 
           <div className="flex flex-col gap-2 border-t border-slate-100 px-4 py-3 text-[11px] leading-5 text-slate-500 dark:border-slate-700 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-5">
@@ -1826,7 +2036,7 @@ export default function LaporanPemakaianOutletPage() {
           </div>
           <div className="sm:text-right">
             <p className="font-semibold text-slate-700 dark:text-slate-200">{periodLabel(year, month)}</p>
-            <p>Estimasi rekonsiliasi stok · Bukan konsumsi POS/BOM aktual</p>
+            <p>Pemakaian aktual dari histori POS, Manufacture, dan pemakaian manual</p>
           </div>
         </footer>
       </div>

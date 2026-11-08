@@ -34,6 +34,7 @@ model User {
   sessions                Session[]
   stockWastes             StockWaste[]
   outlet                  Outlet?                  @relation(fields: [outletId], references: [id])
+  cuttingProcesses CuttingProcess[]
 
   customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
 
@@ -45,6 +46,10 @@ model User {
   callParticipants              CallParticipant[]
   sentCallSignals               CallSignal[]         @relation("CallSignalSender")
   notificationEvents             NotificationEvent[]
+  // Relasi untuk fitur postingan tim
+  statusPosts                    StatusPost[]    @relation("StatusPostAuthor")
+  statusLikes                    StatusLike[]    @relation("StatusLikeUser")
+  statusComments                 StatusComment[] @relation("StatusCommentAuthor")
 }
 
 model Outlet {
@@ -80,6 +85,7 @@ model Outlet {
   outletAdjustments OutletAdjustment[]
   inventoryMonthly  OutletInventoryMonthly[]
   financialEntries  FinancialManualEntry[]
+  cuttingProcesses CuttingProcess[]
 }
 
 model OutletStockOut {
@@ -243,6 +249,8 @@ model Barang {
   stockWastes           StockWaste[]
   outletAdjustmentItems OutletAdjustmentItem[]
   inventoryMonthly      OutletInventoryMonthly[]
+  cuttingInputs CuttingProcess[] @relation("CuttingInputBarang")
+  cuttingLines  CuttingProcessLine[]
 
   @@index([source])
   @@index([sourceOutletId])
@@ -1126,6 +1134,7 @@ model OutletTransferItem {
   transferId  Int
   barangId    Int
   qty         Float
+  unitPrice   Float @default(0)
   receivedQty Float @default(0)
 
   // VOID ITEM
@@ -1386,6 +1395,88 @@ model OutletInventoryMonthly {
   @@unique([outletId, barangId, periodYear, periodMonth])
   @@index([outletId, periodYear, periodMonth])
   @@index([barangId])
+}
+
+model CuttingProcess {
+  id            Int      @id @default(autoincrement())
+  number        String   @unique
+  outletId      Int
+  inputBarangId Int
+  inputQty      Float
+  inputUnitCost Float    @default(0)
+  saleableQty   Float    @default(0)
+  unitCostPerKg Float    @default(0)
+  byproductQty  Float    @default(0)
+  processDate   DateTime @default(now())
+  note          String?
+  createdBy     Int?
+  createdAt     DateTime @default(now())
+
+  outlet      Outlet   @relation(fields: [outletId], references: [id])
+  inputBarang Barang  @relation("CuttingInputBarang", fields: [inputBarangId], references: [id])
+  creator     User?   @relation(fields: [createdBy], references: [id])
+  lines       CuttingProcessLine[]
+
+  @@index([outletId, processDate])
+  @@index([inputBarangId])
+}
+
+model CuttingProcessLine {
+  id              Int      @id @default(autoincrement())
+  processId       Int
+  barangId        Int
+  outputType      String
+  qty             Float
+  unitCostPerBase Float    @default(0)
+  totalCost       Float    @default(0)
+
+  process CuttingProcess @relation(fields: [processId], references: [id], onDelete: Cascade)
+  barang  Barang         @relation(fields: [barangId], references: [id])
+
+  @@index([processId])
+  @@index([barangId])
+}
+
+model StatusPost {
+  id        Int            @id @default(autoincrement())
+  authorId  Int
+  content   String         @default("")
+  imageUrl  String?
+  theme     String         @default("emerald")
+  createdAt DateTime       @default(now())
+  // Dipertahankan untuk kompatibilitas database lama; postingan feed tidak kedaluwarsa.
+  expiresAt DateTime
+  author    User           @relation("StatusPostAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  likes     StatusLike[]
+  comments  StatusComment[]
+
+  @@index([expiresAt, createdAt])
+  @@index([authorId, createdAt])
+}
+
+model StatusLike {
+  id        Int        @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  createdAt DateTime   @default(now())
+  post      StatusPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User       @relation("StatusLikeUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+  @@index([userId, createdAt])
+}
+
+model StatusComment {
+  id        Int        @id @default(autoincrement())
+  postId    Int
+  authorId  Int
+  content   String
+  createdAt DateTime   @default(now())
+  post      StatusPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author    User       @relation("StatusCommentAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([postId, createdAt])
+  @@index([authorId, createdAt])
 }
 
 enum Role {

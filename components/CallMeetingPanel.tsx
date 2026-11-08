@@ -1527,7 +1527,7 @@ export default function CallMeetingPanel({
         <div
           className={
             room.kind === "MEETING"
-              ? "fixed inset-0 z-[10010] flex flex-col overflow-hidden bg-[#08110E] text-white"
+              ? "fixed inset-0 z-[10010] flex flex-col overflow-hidden bg-[#060d0a] text-white selection:bg-emerald-300/30"
               : "fixed inset-0 z-[10010] flex items-center justify-center overflow-y-auto bg-black/75 p-3 text-white backdrop-blur-md sm:p-6"
           }
         >
@@ -1542,9 +1542,9 @@ export default function CallMeetingPanel({
                   }`
             }
           >
-            <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#0C1712] px-3 py-3 sm:px-6">
+            <header className="relative z-20 flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0b1511]/95 px-3 py-3 shadow-[0_8px_35px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-6">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/15 bg-gradient-to-br from-emerald-400/20 to-teal-500/10 text-emerald-200 shadow-[0_8px_24px_rgba(16,185,129,0.10)]">
                   {room.kind === "MEETING" && isPresentationMode ? (
                     <MonitorUp className="h-5 w-5" />
                   ) : room.kind === "DIRECT" && room.mediaMode === "AUDIO" ? (
@@ -1758,18 +1758,35 @@ export default function CallMeetingPanel({
                 )}
               </main>
             ) : (
-              <main
-                className={`grid min-h-0 flex-1 gap-3 overflow-auto p-3 transition-all duration-300 sm:p-5 ${
-                  isPresentationMode
-                    ? "grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px]"
-                    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-                }`}
-              >
+              <main className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.09),transparent_42%),linear-gradient(145deg,#0b1512_0%,#07100d_55%,#0b1512_100%)]">
+                <div className="flex shrink-0 items-center justify-between gap-3 px-4 pb-3 pt-4 sm:px-7 sm:pt-5">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                        Live meeting
+                      </span>
+                      <span className="text-xs text-white/35">•</span>
+                      <span className="text-xs font-medium text-white/55">
+                        {participants.filter((participant) => participant.status === "JOINED").length} orang di ruang
+                      </span>
+                    </div>
+                    <p className="mt-1.5 truncate text-xs text-white/40">
+                      {isPresentationMode ? "Mode presentasi aktif" : "Tampilan galeri peserta"}
+                      {sharingScreen ? " · Anda sedang membagikan layar" : ""}
+                    </p>
+                  </div>
+                  <div className="hidden shrink-0 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-3 py-2 text-[11px] text-white/45 sm:flex">
+                    <Wifi className="h-3.5 w-3.5 text-emerald-300" />
+                    Koneksi terenkripsi
+                  </div>
+                </div>
+
                 {isPresentationMode && presentingParticipant ? (
-                  <>
+                  <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-auto px-3 pb-4 sm:px-6 sm:pb-6 lg:grid-cols-[minmax(0,1fr)_250px]">
                     <section
                       ref={remotePresentationRef}
-                      className="relative min-h-[35vh] overflow-hidden rounded-2xl border border-emerald-400/50 bg-black shadow-2xl sm:min-h-[45vh] lg:min-h-0"
+                      className="group relative min-h-[34vh] overflow-hidden rounded-[26px] border border-emerald-300/20 bg-black shadow-[0_24px_70px_rgba(0,0,0,0.38)] sm:min-h-[48vh] lg:min-h-0"
                     >
                       {room.mediaMode === "VIDEO" ? (
                         <video
@@ -1783,210 +1800,156 @@ export default function CallMeetingPanel({
                           className="absolute inset-0 h-full w-full bg-black object-contain"
                         />
                       ) : (
-                        <div className="flex min-h-[35vh] items-center justify-center text-5xl font-bold sm:min-h-[45vh]">
+                        <div className="flex min-h-[34vh] items-center justify-center text-5xl font-bold sm:min-h-[48vh]">
                           {initials(presentingParticipant.user.fullname)}
                         </div>
                       )}
-
                       {fullscreenButton(remotePresentationRef.current)}
-
-                      <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-black/70 px-3 py-2 text-xs font-bold text-emerald-100 backdrop-blur sm:left-4 sm:top-4 sm:text-sm">
+                      <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-black/65 px-3 py-2 text-xs font-semibold text-emerald-100 backdrop-blur-xl">
                         <MonitorUp className="h-4 w-4" />
-                        Layar {presentingParticipant.user.fullname}
+                        Presentasi · {presentingParticipant.user.fullname}
                       </div>
-
-                      <div className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-lg bg-black/60 px-3 py-2 text-xs text-white/80 sm:bottom-4 sm:right-4">
-                        Tampilan presentasi
+                      <div className="pointer-events-none absolute bottom-4 left-4 rounded-xl border border-white/10 bg-black/55 px-3 py-2 text-[11px] text-white/70 backdrop-blur-xl">
+                        Konten dibagikan
                       </div>
                     </section>
 
-                    <aside className="flex min-h-0 flex-row gap-3 overflow-x-auto overflow-y-hidden lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto">
-                      <div className="relative min-h-[130px] min-w-[170px] flex-1 overflow-hidden rounded-2xl border border-emerald-400/40 bg-[#1A2922] sm:min-w-[210px] lg:min-h-[140px] lg:flex-none">
+                    <aside className="flex min-h-0 gap-3 overflow-x-auto pb-1 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:pr-1">
+                      <div className="relative min-h-[130px] min-w-[190px] flex-1 overflow-hidden rounded-[22px] border border-emerald-300/30 bg-[#14221c] shadow-lg lg:min-h-[150px] lg:flex-none">
                         {room.mediaMode === "VIDEO" ? (
-                          <video
-                            ref={attachLocalVideo}
-                            autoPlay
-                            muted
-                            playsInline
-                            className="h-full min-h-[130px] w-full object-cover sm:min-h-[150px]"
-                          />
+                          <video ref={attachLocalVideo} autoPlay muted playsInline className="h-full min-h-[130px] w-full object-cover lg:min-h-[150px]" />
                         ) : (
-                          <div className="flex h-full min-h-[130px] items-center justify-center text-3xl font-bold">
-                            {initials(String(currentUserId || "MGB"))}
-                          </div>
+                          <div className="flex h-full min-h-[130px] items-center justify-center text-3xl font-bold">{initials(String(currentUserId || "MGB"))}</div>
                         )}
-
-                        <span className="absolute bottom-2 left-2 rounded-lg bg-black/65 px-2 py-1 text-xs">
-                          Anda {muted ? "· Mic mati" : ""}
-                        </span>
+                        <span className="absolute bottom-2.5 left-2.5 rounded-lg border border-white/10 bg-black/65 px-2.5 py-1.5 text-[11px] font-semibold text-white">Anda{muted ? " · Mic mati" : ""}</span>
                       </div>
 
                       {joinedParticipants
-                        .filter(
-                          (participant) =>
-                            participant.userId !== presentingParticipant.userId,
-                        )
+                        .filter((participant) => participant.userId !== presentingParticipant.userId)
                         .map((participant) => (
-                          <div
-                            key={participant.userId}
-                            className="relative min-h-[130px] min-w-[170px] flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#1A2922] sm:min-w-[210px] lg:min-h-[140px] lg:flex-none"
-                          >
+                          <div key={participant.userId} className="relative min-h-[130px] min-w-[190px] flex-1 overflow-hidden rounded-[22px] border border-white/10 bg-[#14221c] lg:min-h-[150px] lg:flex-none">
                             {room.mediaMode === "VIDEO" ? (
-                              <video
-                                autoPlay
-                                playsInline
-                                ref={
-                                  getRemoteMediaRef(participant.userId) as (
-                                    element: HTMLVideoElement | null,
-                                  ) => void
-                                }
-                                className="h-full min-h-[130px] w-full object-cover sm:min-h-[150px] lg:min-h-[140px]"
-                              />
+                              <video autoPlay playsInline ref={getRemoteMediaRef(participant.userId) as (element: HTMLVideoElement | null) => void} className="h-full min-h-[130px] w-full object-cover lg:min-h-[150px]" />
                             ) : (
                               <>
-                                <audio
-                                  autoPlay
-                                  ref={getRemoteMediaRef(participant.userId)}
-                                />
-                                <div className="flex h-full min-h-[130px] items-center justify-center text-3xl font-bold">
-                                  {initials(participant.user.fullname)}
-                                </div>
+                                <audio autoPlay ref={getRemoteMediaRef(participant.userId)} />
+                                <div className="flex h-full min-h-[130px] items-center justify-center text-3xl font-bold">{initials(participant.user.fullname)}</div>
                               </>
                             )}
-
-                            <span className="absolute bottom-2 left-2 rounded-lg bg-black/65 px-2 py-1 text-xs">
-                              {participant.user.fullname}
-                            </span>
+                            <span className="absolute bottom-2.5 left-2.5 max-w-[85%] truncate rounded-lg border border-white/10 bg-black/65 px-2.5 py-1.5 text-[11px] font-semibold text-white">{participant.user.fullname}</span>
                           </div>
                         ))}
                     </aside>
-                  </>
+                  </div>
                 ) : (
-                  <>
+                  <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto px-3 pb-4 sm:px-6 sm:pb-6">
                     <div
-                      ref={sharingScreen ? localPresentationRef : undefined}
-                      className={`relative min-h-[180px] overflow-hidden rounded-2xl border bg-[#1A2922] sm:min-h-[220px] ${
-                        sharingScreen
-                          ? "border-emerald-400/70 ring-2 ring-emerald-400/20"
-                          : "border-white/5"
+                      className={`grid w-full content-center gap-3 sm:gap-4 ${
+                        joinedParticipants.length === 0
+                          ? "max-w-2xl grid-cols-1"
+                          : joinedParticipants.length === 1
+                            ? "max-w-5xl grid-cols-1 sm:grid-cols-2"
+                            : joinedParticipants.length <= 3
+                              ? "max-w-6xl grid-cols-2"
+                              : joinedParticipants.length <= 7
+                                ? "max-w-[1400px] grid-cols-2 lg:grid-cols-3"
+                                : "max-w-[1600px] grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
                       }`}
                     >
-                      {room.mediaMode === "VIDEO" ? (
-                        <video
-                          ref={attachLocalVideo}
-                          autoPlay
-                          muted
-                          playsInline
-                          className={localVideoClass}
-                        />
-                      ) : (
-                        <div className="flex h-full min-h-[180px] items-center justify-center text-5xl font-bold">
-                          {initials(String(currentUserId || "MGB"))}
-                        </div>
-                      )}
-
-                      {sharingScreen && (
-                        <>
-                          {fullscreenButton(localPresentationRef.current)}
-                          <span className="absolute right-16 top-3 z-10 rounded-lg bg-emerald-500 px-2.5 py-1.5 text-[11px] font-bold text-[#062417]">
-                            LAYAR ANDA
-                          </span>
-                        </>
-                      )}
-
-                      <span className="absolute bottom-3 left-3 z-10 rounded-lg border border-white/10 bg-black/60 px-2.5 py-1.5 text-xs font-semibold">
-                        Anda {sharingScreen ? "· Berbagi layar" : ""}
-                        {muted ? " · Mic mati" : ""}
-                      </span>
-                    </div>
-
-                    {joinedParticipants.map((participant) => (
                       <div
-                        key={participant.userId}
-                        ref={
-                          remoteSharing[participant.userId]
-                            ? (element) => {
-                                if (element) {
-                                  remotePresentationRef.current = element;
-                                }
-                              }
-                            : undefined
-                        }
-                        className={`relative min-h-[180px] overflow-hidden rounded-2xl border bg-[#1A2922] sm:min-h-[220px] ${
-                          remoteSharing[participant.userId]
-                            ? "border-emerald-400/70 ring-2 ring-emerald-400/20"
-                            : "border-white/5"
+                        ref={sharingScreen ? localPresentationRef : undefined}
+                        className={`group relative aspect-video min-h-[190px] overflow-hidden rounded-[24px] border bg-[#14221c] shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition duration-300 sm:min-h-[230px] ${
+                          sharingScreen
+                            ? "border-emerald-300/60 ring-2 ring-emerald-400/20"
+                            : "border-white/[0.09] hover:border-white/20"
                         }`}
                       >
                         {room.mediaMode === "VIDEO" ? (
-                          <video
-                            autoPlay
-                            playsInline
-                            ref={
-                              getRemoteMediaRef(participant.userId) as (
-                                element: HTMLVideoElement | null,
-                              ) => void
-                            }
-                            className={`h-full min-h-[180px] w-full sm:min-h-[220px] ${
-                              remoteSharing[participant.userId]
-                                ? "bg-black object-contain"
-                                : "object-cover"
-                            }`}
-                          />
+                          <video ref={attachLocalVideo} autoPlay muted playsInline className={localVideoClass} />
                         ) : (
+                          <div className="flex h-full min-h-[190px] items-center justify-center bg-[radial-gradient(circle,rgba(16,185,129,0.16),transparent_65%)] text-5xl font-bold sm:min-h-[230px]">
+                            <span className="flex h-24 w-24 items-center justify-center rounded-full border border-emerald-200/20 bg-emerald-300/10 text-emerald-100 shadow-2xl">{initials(String(currentUserId || "MGB"))}</span>
+                          </div>
+                        )}
+                        {sharingScreen && (
                           <>
-                            <audio
-                              autoPlay
-                              ref={getRemoteMediaRef(participant.userId)}
-                            />
-                            <div className="flex h-full min-h-[180px] items-center justify-center text-5xl font-bold">
-                              {initials(participant.user.fullname)}
-                            </div>
+                            {fullscreenButton(localPresentationRef.current)}
+                            <span className="absolute right-16 top-3 rounded-lg border border-emerald-300/20 bg-emerald-400 px-2.5 py-1.5 text-[10px] font-extrabold tracking-wide text-[#062417]">LAYAR ANDA</span>
                           </>
                         )}
-
-                        {remoteSharing[participant.userId] && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={(event) => {
-                                const container =
-                                  event.currentTarget.parentElement;
-                                void toggleFullscreen(container);
-                              }}
-                              title="Layar penuh"
-                              aria-label={`Layar penuh presentasi ${participant.user.fullname}`}
-                              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-white shadow-lg backdrop-blur transition hover:bg-black/85 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-                            >
-                              <Maximize2 className="h-5 w-5" />
-                            </button>
-
-                            <span className="absolute right-16 top-3 z-10 rounded-lg bg-emerald-500 px-2.5 py-1.5 text-[11px] font-bold text-[#062417]">
-                              LAYAR DIBAGIKAN
-                            </span>
-                          </>
-                        )}
-
-                        <span className="absolute bottom-3 left-3 z-10 rounded-lg border border-white/10 bg-black/60 px-2.5 py-1.5 text-xs font-semibold">
-                          {participant.user.fullname}
-                          {remoteSharing[participant.userId]
-                            ? " · Berbagi layar"
-                            : ""}
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 to-transparent" />
+                        <span className="absolute bottom-3 left-3 inline-flex max-w-[85%] items-center gap-2 truncate rounded-xl border border-white/10 bg-black/55 px-3 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-xl">
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                          Anda{sharingScreen ? " · Berbagi layar" : ""}{muted ? " · Mic mati" : ""}
                         </span>
+                        <span className="absolute right-3 top-3 rounded-lg border border-white/10 bg-black/45 px-2 py-1 text-[10px] font-semibold text-white/65 backdrop-blur">HOST</span>
                       </div>
-                    ))}
-                  </>
+
+                      {joinedParticipants.map((participant) => (
+                        <div
+                          key={participant.userId}
+                          ref={remoteSharing[participant.userId] ? (element) => {
+                            if (element) remotePresentationRef.current = element;
+                          } : undefined}
+                          className={`group relative aspect-video min-h-[190px] overflow-hidden rounded-[24px] border bg-[#14221c] shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition duration-300 sm:min-h-[230px] ${
+                            remoteSharing[participant.userId]
+                              ? "border-emerald-300/60 ring-2 ring-emerald-400/20"
+                              : "border-white/[0.09] hover:border-white/20"
+                          }`}
+                        >
+                          {room.mediaMode === "VIDEO" ? (
+                            <video
+                              autoPlay
+                              playsInline
+                              ref={getRemoteMediaRef(participant.userId) as (element: HTMLVideoElement | null) => void}
+                              className={`h-full min-h-[190px] w-full sm:min-h-[230px] ${
+                                remoteSharing[participant.userId] ? "bg-black object-contain" : "object-cover"
+                              }`}
+                            />
+                          ) : (
+                            <>
+                              <audio autoPlay ref={getRemoteMediaRef(participant.userId)} />
+                              <div className="flex h-full min-h-[190px] items-center justify-center bg-[radial-gradient(circle,rgba(16,185,129,0.14),transparent_65%)] sm:min-h-[230px]">
+                                <span className="flex h-24 w-24 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-4xl font-bold text-white/85 shadow-xl">{initials(participant.user.fullname)}</span>
+                              </div>
+                            </>
+                          )}
+                          {remoteSharing[participant.userId] && (
+                            <>
+                              <button type="button" onClick={(event) => void toggleFullscreen(event.currentTarget.parentElement)} title="Layar penuh" aria-label={`Layar penuh presentasi ${participant.user.fullname}`} className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-white shadow-lg backdrop-blur transition hover:bg-black/85 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                                <Maximize2 className="h-4 w-4" />
+                              </button>
+                              <span className="absolute left-3 top-3 rounded-lg border border-emerald-300/20 bg-emerald-400 px-2.5 py-1.5 text-[10px] font-extrabold tracking-wide text-[#062417]">SHARING SCREEN</span>
+                            </>
+                          )}
+                          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 to-transparent" />
+                          <span className="absolute bottom-3 left-3 inline-flex max-w-[85%] items-center gap-2 truncate rounded-xl border border-white/10 bg-black/55 px-3 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-xl">
+                            <span className={`h-2 w-2 shrink-0 rounded-full ${remoteSharing[participant.userId] ? "bg-emerald-300" : "bg-white/45"}`} />
+                            {participant.user.fullname}
+                            {remoteSharing[participant.userId] ? " · Berbagi layar" : ""}
+                          </span>
+                        </div>
+                      ))}
+
+                      {joinedParticipants.length === 0 && (
+                        <div className="col-span-1 mt-1 flex items-center justify-center gap-2 text-center text-xs text-white/40 sm:col-span-2">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-300" />
+                          Menunggu peserta lain bergabung…
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 )}
               </main>
             )}
 
-            <footer className="shrink-0 border-t border-white/10 bg-[#0C1712] px-3 py-3 sm:px-6 sm:py-4">
-              <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <footer className="relative z-20 shrink-0 border-t border-white/[0.08] bg-[#0b1511]/95 px-3 py-3 shadow-[0_-10px_35px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-6 sm:py-4">
+              <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={toggleMic}
                   title={muted ? "Nyalakan mikrofon" : "Matikan mikrofon"}
-                  className={`flex h-11 w-11 items-center justify-center rounded-2xl transition sm:h-12 sm:w-12 ${
+                  className={`flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.07] transition duration-200 hover:-translate-y-0.5 sm:h-[52px] sm:w-[52px] ${
                     muted
                       ? "bg-rose-600 text-white"
                       : "bg-white/10 text-white hover:bg-white/15"
@@ -2004,7 +1967,7 @@ export default function CallMeetingPanel({
                     type="button"
                     onClick={toggleCamera}
                     title={cameraOff ? "Nyalakan kamera" : "Matikan kamera"}
-                    className={`flex h-11 w-11 items-center justify-center rounded-2xl transition sm:h-12 sm:w-12 ${
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.07] transition duration-200 hover:-translate-y-0.5 sm:h-[52px] sm:w-[52px] ${
                       cameraOff
                         ? "bg-rose-600 text-white"
                         : "bg-white/10 text-white hover:bg-white/15"
@@ -2027,7 +1990,7 @@ export default function CallMeetingPanel({
                         ? "Hentikan berbagi layar"
                         : "Bagikan layar"
                     }
-                    className={`flex h-11 items-center justify-center gap-2 rounded-2xl px-3 text-xs font-bold transition sm:h-12 sm:px-4 sm:text-sm ${
+                    className={`flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/[0.07] px-4 text-xs font-bold transition duration-200 hover:-translate-y-0.5 sm:h-[52px] sm:px-5 sm:text-sm ${
                       sharingScreen
                         ? "bg-emerald-400 text-[#082217] hover:bg-emerald-300"
                         : "bg-white/10 text-white hover:bg-white/15"
@@ -2072,7 +2035,7 @@ export default function CallMeetingPanel({
                         : "Keluar dari meeting"
                       : "Akhiri panggilan"
                   }
-                  className="flex h-11 items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 font-bold text-white transition hover:bg-rose-500 sm:h-12 sm:px-5"
+                  className="flex h-12 items-center justify-center gap-2 rounded-2xl border border-rose-300/20 bg-gradient-to-br from-rose-500 to-rose-700 px-5 font-bold text-white shadow-[0_10px_28px_rgba(225,29,72,0.25)] transition duration-200 hover:-translate-y-0.5 hover:from-rose-400 hover:to-rose-600 sm:h-[52px] sm:px-6"
                 >
                   <Phone className="h-5 w-5 rotate-[135deg]" />
                   <span>

@@ -1,11 +1,9 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-
 import { prisma } from "@/lib/prisma";
 
-// =====================================================
-// TYPES
-// =====================================================
+export const dynamic = "force-dynamic";
 
 type ReportRow = {
   id: string;
@@ -14,46 +12,33 @@ type ReportRow = {
   outletId: number | null;
   outletCode: string;
   outletName: string;
-
   source: string;
   sourceLabel: string;
-
   type: string;
   typeLabel: string;
-
   barangId: number;
   barangCode: string;
   barcode: string | null;
   barangName: string;
   unit: string;
-
   qtyOut: number;
   unitCost: number;
   totalCost: number;
-
   referenceId: number | null;
   reference: string | null;
-
   status: string | null;
   userName: string | null;
-
   note: string | null;
 };
 
-// =====================================================
-// CURRENT LOGIN USER
-// =====================================================
-
 async function getLoginUser() {
   const cookieStore = await cookies();
+  const session =
+    cookieStore.get("erp-session") ??
+    cookieStore.get("session");
 
-  const session = cookieStore.get("erp-session");
-
-  if (!session) {
-    return {
-      error: "Tidak login",
-      status: 401,
-    } as const;
+  if (!session?.value) {
+    return { error: "Tidak login", status: 401 } as const;
   }
 
   let sessionData: any;
@@ -61,131 +46,75 @@ async function getLoginUser() {
   try {
     sessionData = JSON.parse(session.value);
   } catch {
-    return {
-      error: "Session tidak valid",
-      status: 401,
-    } as const;
+    return { error: "Session tidak valid", status: 401 } as const;
   }
 
   const userId = Number(
-    sessionData?.id ??
-      sessionData?.user?.id ??
-      0
+    sessionData?.id ?? sessionData?.user?.id ?? 0
   );
 
   if (!Number.isInteger(userId) || userId <= 0) {
-    return {
-      error: "Session tidak valid",
-      status: 401,
-    } as const;
+    return { error: "Session tidak valid", status: 401 } as const;
   }
 
-  const user =
-    await prisma.user.findUnique({
-      where: {
-        id: userId,
-      },
-
-      select: {
-        id: true,
-        fullname: true,
-        role: true,
-        active: true,
-        outletId: true,
-
-        outlet: {
-          select: {
-            id: true,
-            code: true,
-            name: true,
-          },
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      fullname: true,
+      role: true,
+      active: true,
+      outletId: true,
+      outlet: {
+        select: {
+          id: true,
+          code: true,
+          name: true,
         },
       },
-    });
+    },
+  });
 
   if (!user) {
-    return {
-      error: "User tidak ditemukan",
-      status: 404,
-    } as const;
+    return { error: "User tidak ditemukan", status: 404 } as const;
   }
 
   if (!user.active) {
+    return { error: "User tidak aktif", status: 403 } as const;
+  }
+
+  const role = String(user.role).toUpperCase();
+
+  if (!["ADMIN", "MANAGER", "OUTLET_ADMIN"].includes(role)) {
     return {
-      error: "User tidak aktif",
+      error: "Anda tidak memiliki akses laporan barang keluar outlet",
       status: 403,
     } as const;
   }
 
-  const role =
-    String(user.role).toUpperCase();
+  const isOutletAdmin = role === "OUTLET_ADMIN";
 
-  // ===================================================
-  // REPORT OUTLET
-  // ===================================================
-
-  if (
-    role !== "ADMIN" &&
-    role !== "MANAGER" &&
-    role !== "OUTLET_ADMIN"
-  ) {
+  if (isOutletAdmin && (!user.outletId || !user.outlet)) {
     return {
-      error:
-        "Anda tidak memiliki akses laporan barang keluar outlet",
-      status: 403,
-    } as const;
-  }
-
-  const isOutletAdmin =
-    role === "OUTLET_ADMIN";
-
-  if (
-    isOutletAdmin &&
-    (!user.outletId || !user.outlet)
-  ) {
-    return {
-      error:
-        "User outlet belum terhubung dengan outlet",
+      error: "User outlet belum terhubung dengan outlet",
       status: 400,
     } as const;
   }
 
-  return {
-    user,
-    role,
-    isOutletAdmin,
-  } as const;
+  return { user, role, isOutletAdmin } as const;
 }
 
-// =====================================================
-// HELPERS
-// =====================================================
-
-function safeNumber(
-  value: unknown
-): number {
+function safeNumber(value: unknown): number {
   const number = Number(value);
-
-  return Number.isFinite(number)
-    ? number
-    : 0;
+  return Number.isFinite(number) ? number : 0;
 }
 
-function normalizeText(
-  value: unknown
-): string {
-  return String(value ?? "")
-    .trim()
-    .toLowerCase();
+function normalizeText(value: unknown): string {
+  return String(value ?? "").trim().toLowerCase();
 }
 
-function getSourceFromTrxType(
-  trxType: string
-) {
-  switch (
-    String(trxType)
-      .toUpperCase()
-  ) {
+function getSourceFromTrxType(trxType: string) {
+  switch (String(trxType).toUpperCase()) {
     case "OUTLET_STOCK_OUT":
       return {
         source: "BARANG_KELUAR",
@@ -201,22 +130,19 @@ function getSourceFromTrxType(
     case "MANUFACTURE_CONSUME":
       return {
         source: "MANUFACTURE",
-        sourceLabel:
-          "Manufacture / Produksi",
+        sourceLabel: "Manufacture / Produksi",
       };
 
     case "OUTLET_TRANSFER_OUT":
       return {
         source: "TRANSFER",
-        sourceLabel:
-          "Transfer Antar Outlet",
+        sourceLabel: "Transfer Antar Outlet",
       };
 
     case "STOCK_OPNAME_OUT":
       return {
         source: "STOCK_OPNAME",
-        sourceLabel:
-          "Stock Opname Bulanan",
+        sourceLabel: "Stock Opname",
       };
 
     default:
@@ -224,286 +150,170 @@ function getSourceFromTrxType(
   }
 }
 
-function getTypeLabel(
-  trxType: string
-): string {
-  switch (
-    String(trxType)
-      .toUpperCase()
-  ) {
+function getTypeLabel(trxType: string): string {
+  switch (String(trxType).toUpperCase()) {
     case "OUTLET_STOCK_OUT":
       return "Barang Keluar";
-
     case "POS_OUT":
       return "POS / BOM";
-
     case "MANUFACTURE_CONSUME":
       return "Manufacture";
-
     case "OUTLET_TRANSFER_OUT":
       return "Transfer Outlet";
-
     case "STOCK_OPNAME_OUT":
       return "Stock Opname";
-
     case "ADJUSTMENT_OUT":
       return "Adjustment MINUS";
-
     default:
       return trxType;
   }
 }
 
-function getStatusLabel(
-  status: string | null
-): string | null {
-  if (!status) {
-    return null;
+function parseDate(value: string, endOfDay = false): Date | undefined {
+  if (!value) return undefined;
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return undefined;
   }
 
-  switch (
-    String(status)
-      .toUpperCase()
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(
+    year,
+    month - 1,
+    day,
+    endOfDay ? 23 : 0,
+    endOfDay ? 59 : 0,
+    endOfDay ? 59 : 0,
+    endOfDay ? 999 : 0
+  );
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
   ) {
-    case "PENDING":
-      return "Pending";
-
-    case "APPROVED":
-      return "Approved";
-
-    case "REJECTED":
-      return "Rejected";
-
-    case "SENT":
-      return "Sent";
-
-    case "PARTIAL":
-      return "Partial";
-
-    case "RECEIVED":
-      return "Received";
-
-    default:
-      return status;
+    return undefined;
   }
+
+  return date;
 }
 
-// =====================================================
-// GET
-//
-// SUMBER OUTBOUND:
-// 1. StockCard
-//    - OUTLET_STOCK_OUT
-//    - POS_OUT
-//    - MANUFACTURE_CONSUME
-//    - OUTLET_TRANSFER_OUT
-//    - STOCK_OPNAME_OUT
-//
-// 2. StockMutation
-//    - ADJUSTMENT_OUT
-//
-// Tidak menggunakan:
-// - History
-// - OutletStockOut sebagai qty kedua
-// - OutletSaleItem
-// - ManufactureOrderItem
-// - OutletTransferItem
-// =====================================================
+function getMonthStartDate() {
+  const now = new Date();
+  return new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    1,
+    0,
+    0,
+    0,
+    0
+  );
+}
 
-export async function GET(
-  req: NextRequest
-) {
+function getTodayEndDate() {
+  const now = new Date();
+  return new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate(),
+    23,
+    59,
+    59,
+    999
+  );
+}
+
+export async function GET(req: NextRequest) {
   try {
-    const login =
-      await getLoginUser();
+    const login = await getLoginUser();
 
     if ("error" in login) {
       return NextResponse.json(
-        {
-          success: false,
-          message: login.error,
-        },
-        {
-          status: login.status,
-        }
+        { success: false, message: login.error },
+        { status: login.status }
       );
     }
 
-    const {
-      user,
-      role,
-      isOutletAdmin,
-    } = login;
+    const { user, role, isOutletAdmin } = login;
+    const { searchParams } = new URL(req.url);
 
-    const { searchParams } =
-      new URL(req.url);
-
-    // =================================================
-    // QUERY
-    // =================================================
-
-    const requestedOutletId =
-      Number(
-        searchParams.get(
-          "outletId"
-        ) ?? 0
-      );
-
-    const dateFrom =
-      searchParams
-        .get("dateFrom")
-        ?.trim() || "";
-
-    const dateTo =
-      searchParams
-        .get("dateTo")
-        ?.trim() || "";
-
-    const source =
-      searchParams
-        .get("source")
-        ?.trim()
-        .toUpperCase() || "";
-
-    const search =
-      searchParams
-        .get("search")
-        ?.trim() || "";
-
-    const page =
-      Math.max(
-        1,
-        Number(
-          searchParams.get(
-            "page"
-          ) ?? 1
-        ) || 1
-      );
-
-    const pageSizeRaw =
-      Number(
-        searchParams.get(
-          "pageSize"
-        ) ?? 25
-      );
-
-    const pageSize = Math.min(
-      100,
-      Math.max(
-        10,
-        Number.isFinite(
-          pageSizeRaw
-        )
-          ? pageSizeRaw
-          : 25
-      )
+    const requestedOutletId = Number(
+      searchParams.get("outletId") ?? 0
     );
+
+    const dateFrom = searchParams.get("dateFrom")?.trim() || "";
+    const dateTo = searchParams.get("dateTo")?.trim() || "";
+    const source = searchParams.get("source")?.trim().toUpperCase() || "";
+    const search = searchParams.get("search")?.trim() || "";
+
+    // Default bulan berjalan.
+    const fromDate = dateFrom
+      ? parseDate(dateFrom)
+      : getMonthStartDate();
+
+    const toDate = dateTo
+      ? parseDate(dateTo, true)
+      : getTodayEndDate();
+
+    if (dateFrom && !fromDate) {
+      return NextResponse.json(
+        { success: false, message: "Tanggal awal tidak valid" },
+        { status: 400 }
+      );
+    }
+
+    if (dateTo && !toDate) {
+      return NextResponse.json(
+        { success: false, message: "Tanggal akhir tidak valid" },
+        { status: 400 }
+      );
+    }
+
+    if (fromDate && toDate && fromDate > toDate) {
+      return NextResponse.json(
+        { success: false, message: "Rentang tanggal tidak valid" },
+        { status: 400 }
+      );
+    }
 
     // =================================================
     // OUTLET ACCESS
     // =================================================
 
-    let allowedOutletIds:
-      | number[]
-      | null = null;
+    const outletRows = await prisma.outlet.findMany({
+      select: {
+        id: true,
+        code: true,
+        name: true,
+        active: true,
+      },
+      orderBy: { name: "asc" },
+    });
 
-    if (isOutletAdmin) {
-      allowedOutletIds = [
-        Number(user.outletId),
-      ];
-    } else {
-      const outlets =
-        await prisma.outlet.findMany({
-          where: {
-            active: true,
-          },
+    const allowedOutletIds = isOutletAdmin
+      ? [Number(user.outletId)]
+      : outletRows
+          .filter((outlet) => outlet.active)
+          .map((outlet) => outlet.id);
 
-          select: {
-            id: true,
-          },
-        });
+    let selectedOutletIds = allowedOutletIds;
 
-      allowedOutletIds =
-        outlets.map(
-          (outlet) => outlet.id
-        );
-    }
-
-    // =================================================
-    // OUTLET FILTER
-    // =================================================
-
-    let selectedOutletIds =
-      allowedOutletIds;
-
-    if (
-      Number.isInteger(
-        requestedOutletId
-      ) &&
-      requestedOutletId > 0
-    ) {
+    if (requestedOutletId > 0) {
       if (
-        !allowedOutletIds.includes(
-          requestedOutletId
-        )
+        !Number.isInteger(requestedOutletId) ||
+        !allowedOutletIds.includes(requestedOutletId)
       ) {
         return NextResponse.json(
           {
             success: false,
-            message:
-              "Anda tidak memiliki akses ke outlet tersebut",
+            message: "Anda tidak memiliki akses ke outlet tersebut",
           },
-          {
-            status: 403,
-          }
+          { status: 403 }
         );
       }
 
-      selectedOutletIds = [
-        requestedOutletId,
-      ];
-    }
-
-    // =================================================
-    // DATE
-    // =================================================
-
-    let fromDate:
-      | Date
-      | undefined;
-
-    let toDate:
-      | Date
-      | undefined;
-
-    if (dateFrom) {
-      const date =
-        new Date(
-          `${dateFrom}T00:00:00`
-        );
-
-      if (
-        !Number.isNaN(
-          date.getTime()
-        )
-      ) {
-        fromDate = date;
-      }
-    }
-
-    if (dateTo) {
-      const date =
-        new Date(
-          `${dateTo}T23:59:59.999`
-        );
-
-      if (
-        !Number.isNaN(
-          date.getTime()
-        )
-      ) {
-        toDate = date;
-      }
+      selectedOutletIds = [requestedOutletId];
     }
 
     // =================================================
@@ -520,86 +330,43 @@ export async function GET(
           "STOCK_OPNAME_OUT",
         ],
       },
-
-      qtyOut: {
-        gt: 0,
-      },
+      qtyOut: { gt: 0 },
     };
 
-    if (
-      fromDate ||
-      toDate
-    ) {
-      stockCardWhere.trxDate = {};
+    stockCardWhere.trxDate = {
+      ...(fromDate ? { gte: fromDate } : {}),
+      ...(toDate ? { lte: toDate } : {}),
+    };
 
-      if (fromDate) {
-        stockCardWhere.trxDate.gte =
-          fromDate;
-      }
-
-      if (toDate) {
-        stockCardWhere.trxDate.lte =
-          toDate;
-      }
-    }
-
-    const stockCards =
-      await prisma.stockCard.findMany({
-        where: stockCardWhere,
-
-        include: {
-          barang: {
-            select: {
-              id: true,
-              code: true,
-              barcode: true,
-              name: true,
-              unit: true,
-            },
+    const stockCards = await prisma.stockCard.findMany({
+      where: stockCardWhere,
+      include: {
+        barang: {
+          select: {
+            id: true,
+            code: true,
+            barcode: true,
+            name: true,
+            unit: true,
           },
         },
-
-        orderBy: [
-          {
-            trxDate: "desc",
-          },
-          {
-            id: "desc",
-          },
-        ],
-      });
+      },
+      orderBy: [
+        { trxDate: "desc" },
+        { id: "desc" },
+      ],
+    });
 
     // =================================================
     // OUTLET MAP
-    //
-    // StockCard tidak memiliki outletId.
-    //
-    // Outlet ditentukan dari:
-    // warehouse = OUTLET:<OUTLET_CODE>
     // =================================================
 
-    const outletRows =
-      await prisma.outlet.findMany({
-        select: {
-          id: true,
-          code: true,
-          name: true,
-        },
+    const outletByWarehouse = new Map<
+      string,
+      (typeof outletRows)[number]
+    >();
 
-        orderBy: {
-          name: "asc",
-        },
-      });
-
-    const outletByWarehouse =
-      new Map<
-        string,
-        (typeof outletRows)[number]
-      >();
-
-    for (
-      const outlet of outletRows
-    ) {
+    for (const outlet of outletRows) {
       outletByWarehouse.set(
         `OUTLET:${outlet.code}`.toUpperCase(),
         outlet
@@ -607,78 +374,115 @@ export async function GET(
     }
 
     // =================================================
-    // STOCK MUTATION
+    // TRANSFER VALIDATION
     //
-    // HANYA ADJUSTMENT_OUT
+    // Transfer yang dibatalkan:
+    // - Parent OutletTransfer dihapus.
+    // - StockCard OUT lama tetap ada.
+    // - StockCard IN pembalik dibuat dengan referenceId
+    //   dan warehouse yang sama.
+    //
+    // Jangan menghapus atau mengubah histori.
+    // Cukup keluarkan pasangan transaksi yang dibatalkan.
+    // =================================================
+
+    const transferCards = stockCards.filter(
+      (card) => card.trxType === "OUTLET_TRANSFER_OUT"
+    );
+
+    const transferReferenceIds = Array.from(
+      new Set(
+        transferCards
+          .map((card) => card.referenceId)
+          .filter(
+            (id): id is number =>
+              id !== null && id !== undefined
+          )
+      )
+    );
+
+    const [transferReversals, existingTransfers] =
+      await Promise.all([
+        transferReferenceIds.length
+          ? prisma.stockCard.findMany({
+              where: {
+                trxType: "OUTLET_TRANSFER_IN",
+                qtyIn: { gt: 0 },
+                referenceId: { in: transferReferenceIds },
+              },
+              select: {
+                referenceId: true,
+                warehouse: true,
+              },
+            })
+          : Promise.resolve([]),
+
+        transferReferenceIds.length
+          ? prisma.outletTransfer.findMany({
+              where: {
+                id: { in: transferReferenceIds },
+              },
+              select: {
+                id: true,
+                status: true,
+              },
+            })
+          : Promise.resolve([]),
+      ]);
+
+    const reversedTransferKeys = new Set(
+      transferReversals.map(
+        (item) =>
+          `${item.referenceId}:${String(item.warehouse ?? "").toUpperCase()}`
+      )
+    );
+
+    const transferStatusById = new Map(
+      existingTransfers.map((transfer) => [
+        transfer.id,
+        String(transfer.status).toUpperCase(),
+      ])
+    );
+
+    // =================================================
+    // STOCK MUTATION
     // =================================================
 
     const mutationWhere: any = {
       type: "ADJUSTMENT_OUT",
-
-      qty: {
-        gt: 0,
+      qty: { gt: 0 },
+      outletId: { in: selectedOutletIds },
+      createdAt: {
+        ...(fromDate ? { gte: fromDate } : {}),
+        ...(toDate ? { lte: toDate } : {}),
       },
     };
 
-    if (
-      selectedOutletIds &&
-      selectedOutletIds.length > 0
-    ) {
-      mutationWhere.outletId = {
-        in: selectedOutletIds,
-      };
-    }
-
-    if (
-      fromDate ||
-      toDate
-    ) {
-      mutationWhere.createdAt = {};
-
-      if (fromDate) {
-        mutationWhere.createdAt.gte =
-          fromDate;
-      }
-
-      if (toDate) {
-        mutationWhere.createdAt.lte =
-          toDate;
-      }
-    }
-
-    const mutations =
-      await prisma.stockMutation.findMany({
-        where: mutationWhere,
-
-        include: {
-          barang: {
-            select: {
-              id: true,
-              code: true,
-              barcode: true,
-              name: true,
-              unit: true,
-            },
-          },
-
-          outlet: {
-            select: {
-              id: true,
-              code: true,
-              name: true,
-            },
+    const mutations = await prisma.stockMutation.findMany({
+      where: mutationWhere,
+      include: {
+        barang: {
+          select: {
+            id: true,
+            code: true,
+            barcode: true,
+            name: true,
+            unit: true,
           },
         },
-
-        orderBy: [
-          {
-            createdAt: "desc",
+        outlet: {
+          select: {
+            id: true,
+            code: true,
+            name: true,
           },
-          {
-            id: "desc",
-          },
-        ],
-      });
+        },
+      },
+      orderBy: [
+        { createdAt: "desc" },
+        { id: "desc" },
+      ],
+    });
 
     // =================================================
     // BUILD STOCK CARD ROWS
@@ -686,186 +490,98 @@ export async function GET(
 
     const rows: ReportRow[] = [];
 
-    for (
-      const card of stockCards
-    ) {
-      const sourceInfo =
-        getSourceFromTrxType(
-          card.trxType
-        );
+    for (const card of stockCards) {
+      const sourceInfo = getSourceFromTrxType(card.trxType);
+      if (!sourceInfo) continue;
 
-      if (!sourceInfo) {
-        continue;
-      }
+      const warehouse = String(card.warehouse ?? "").toUpperCase();
+      const outlet = outletByWarehouse.get(warehouse);
 
-      const warehouse =
-        String(
-          card.warehouse ?? ""
-        ).toUpperCase();
+      if (!outlet) continue;
+      if (!selectedOutletIds.includes(outlet.id)) continue;
 
-      const outlet =
-        outletByWarehouse.get(
-          warehouse
-        );
+      // Transfer harus lolos validasi pembatalan.
+      if (card.trxType === "OUTLET_TRANSFER_OUT") {
+        const reversalKey = `${card.referenceId}:${warehouse}`;
 
-      // -------------------------------------------------
-      // Hanya transaksi outlet
-      // -------------------------------------------------
-
-      if (!outlet) {
-        continue;
-      }
-
-      // -------------------------------------------------
-      // Security
-      // -------------------------------------------------
-
-      if (
-        !selectedOutletIds.includes(
-          outlet.id
-        )
-      ) {
-        continue;
-      }
-
-      // -------------------------------------------------
-      // Search
-      // -------------------------------------------------
-
-      if (search) {
-        const needle =
-          normalizeText(
-            search
-          );
-
-        const haystack =
-          normalizeText(
-            [
-              card.trxNumber,
-              card.barang?.code,
-              card.barang?.barcode,
-              card.barang?.name,
-              card.note,
-              outlet.code,
-              outlet.name,
-            ].join(" ")
-          );
-
-        if (
-          !haystack.includes(
-            needle
-          )
-        ) {
+        // Ada jurnal pembalik pada outlet asal:
+        // transfer sudah dibatalkan.
+        if (reversedTransferKeys.has(reversalKey)) {
           continue;
+        }
+
+        // Jika parent masih ada, hanya status transfer
+        // yang benar-benar sudah dikirim/diterima yang valid.
+        if (card.referenceId !== null) {
+          const transferStatus = transferStatusById.get(
+            card.referenceId
+          );
+
+          if (
+            transferStatus &&
+            !["SENT", "PARTIAL", "RECEIVED"].includes(
+              transferStatus
+            )
+          ) {
+            continue;
+          }
         }
       }
 
-      // -------------------------------------------------
-      // Source filter
-      // -------------------------------------------------
-
-      if (
-        source &&
-        source !==
-          sourceInfo.source
-      ) {
-        continue;
-      }
-
-      const qtyOut =
-        Math.abs(
-          safeNumber(
-            card.qtyOut
-          )
+      if (search) {
+        const needle = normalizeText(search);
+        const haystack = normalizeText(
+          [
+            card.trxNumber,
+            card.barang?.code,
+            card.barang?.barcode,
+            card.barang?.name,
+            card.note,
+            outlet.code,
+            outlet.name,
+          ].join(" ")
         );
 
-      if (qtyOut <= 0) {
-        continue;
+        if (!haystack.includes(needle)) continue;
       }
 
-      const unitCost =
-        safeNumber(
-          card.unitPrice
-        );
+      if (source && source !== sourceInfo.source) continue;
+
+      const qtyOut = Math.abs(safeNumber(card.qtyOut));
+      if (qtyOut <= 0) continue;
+
+      const unitCost = safeNumber(card.unitPrice);
+      const storedTotal = safeNumber(card.totalValue);
 
       const totalCost =
-        safeNumber(
-          card.totalValue
-        ) ||
-        qtyOut * unitCost;
+        storedTotal !== 0
+          ? Math.abs(storedTotal)
+          : qtyOut * unitCost;
 
       rows.push({
-        id:
-          `SC-${card.id}`,
-
-        date:
-          card.trxDate.toISOString(),
-
-        number:
-          card.trxNumber,
-
-        outletId:
-          outlet.id,
-
-        outletCode:
-          outlet.code,
-
-        outletName:
-          outlet.name,
-
-        source:
-          sourceInfo.source,
-
-        sourceLabel:
-          sourceInfo.sourceLabel,
-
-        type:
-          String(
-            card.trxType
-          ),
-
-        typeLabel:
-          getTypeLabel(
-            card.trxType
-          ),
-
-        barangId:
-          card.barang.id,
-
-        barangCode:
-          card.barang.code,
-
-        barcode:
-          card.barang.barcode,
-
-        barangName:
-          card.barang.name,
-
-        unit:
-          card.barang.unit,
-
+        id: `SC-${card.id}`,
+        date: card.trxDate.toISOString(),
+        number: card.trxNumber,
+        outletId: outlet.id,
+        outletCode: outlet.code,
+        outletName: outlet.name,
+        source: sourceInfo.source,
+        sourceLabel: sourceInfo.sourceLabel,
+        type: String(card.trxType),
+        typeLabel: getTypeLabel(card.trxType),
+        barangId: card.barang.id,
+        barangCode: card.barang.code,
+        barcode: card.barang.barcode,
+        barangName: card.barang.name,
+        unit: card.barang.unit,
         qtyOut,
-
         unitCost,
-
         totalCost,
-
-        referenceId:
-          card.referenceId ??
-          null,
-
-        reference:
-          card.trxNumber,
-
-        status:
-          null,
-
-        userName:
-          null,
-
-        note:
-          card.note ??
-          null,
+        referenceId: card.referenceId ?? null,
+        reference: card.trxNumber,
+        status: null,
+        userName: null,
+        note: card.note ?? null,
       });
     }
 
@@ -873,180 +589,72 @@ export async function GET(
     // BUILD ADJUSTMENT ROWS
     // =================================================
 
-    for (
-      const mutation of mutations
-    ) {
-      if (
-        !mutation.outlet
-      ) {
+    for (const mutation of mutations) {
+      if (!mutation.outlet) continue;
+
+      if (!selectedOutletIds.includes(mutation.outlet.id)) {
         continue;
       }
-
-      if (
-        !selectedOutletIds.includes(
-          mutation.outlet.id
-        )
-      ) {
-        continue;
-      }
-
-      // -------------------------------------------------
-      // Search
-      // -------------------------------------------------
 
       if (search) {
-        const needle =
-          normalizeText(
-            search
-          );
-
-        const haystack =
-          normalizeText(
-            [
-              mutation.reference,
-              mutation.description,
-              mutation.barang?.code,
-              mutation.barang?.barcode,
-              mutation.barang?.name,
-              mutation.outlet.code,
-              mutation.outlet.name,
-            ].join(" ")
-          );
-
-        if (
-          !haystack.includes(
-            needle
-          )
-        ) {
-          continue;
-        }
-      }
-
-      // -------------------------------------------------
-      // Source filter
-      // -------------------------------------------------
-
-      if (
-        source &&
-        source !==
-          "ADJUSTMENT"
-      ) {
-        continue;
-      }
-
-      const qtyOut =
-        Math.abs(
-          safeNumber(
-            mutation.qty
-          )
+        const needle = normalizeText(search);
+        const haystack = normalizeText(
+          [
+            mutation.reference,
+            mutation.description,
+            mutation.barang?.code,
+            mutation.barang?.barcode,
+            mutation.barang?.name,
+            mutation.outlet.code,
+            mutation.outlet.name,
+          ].join(" ")
         );
 
-      if (qtyOut <= 0) {
-        continue;
+        if (!haystack.includes(needle)) continue;
       }
 
-      // -------------------------------------------------
-      // Adjustment menggunakan stockBefore/after.
-      //
-      // Tidak ada unit cost khusus di StockMutation.
-      // Ambil averageCost saat ini sebagai fallback.
-      // -------------------------------------------------
+      if (source && source !== "ADJUSTMENT") continue;
 
-      const outletStock =
-        await prisma.outletStock.findUnique({
-          where: {
-            outletId_barangId: {
-              outletId:
-                mutation.outlet.id,
+      const qtyOut = Math.abs(safeNumber(mutation.qty));
+      if (qtyOut <= 0) continue;
 
-              barangId:
-                mutation.barang.id,
-            },
+      const outletStock = await prisma.outletStock.findUnique({
+        where: {
+          outletId_barangId: {
+            outletId: mutation.outlet.id,
+            barangId: mutation.barang.id,
           },
+        },
+        select: { averageCost: true },
+      });
 
-          select: {
-            averageCost: true,
-          },
-        });
-
-      const unitCost =
-        safeNumber(
-          outletStock?.averageCost
-        );
-
-      const totalCost =
-        qtyOut *
-        unitCost;
+      const unitCost = safeNumber(outletStock?.averageCost);
+      const totalCost = qtyOut * unitCost;
 
       rows.push({
-        id:
-          `SM-${mutation.id}`,
-
-        date:
-          mutation.createdAt.toISOString(),
-
-        number:
-          mutation.reference ||
-          `ADJ-${mutation.id}`,
-
-        outletId:
-          mutation.outlet.id,
-
-        outletCode:
-          mutation.outlet.code,
-
-        outletName:
-          mutation.outlet.name,
-
-        source:
-          "ADJUSTMENT",
-
-        sourceLabel:
-          "Adjustment MINUS",
-
-        type:
-          "ADJUSTMENT_OUT",
-
-        typeLabel:
-          "Adjustment MINUS",
-
-        barangId:
-          mutation.barang.id,
-
-        barangCode:
-          mutation.barang.code,
-
-        barcode:
-          mutation.barang.barcode,
-
-        barangName:
-          mutation.barang.name,
-
-        unit:
-          mutation.barang.unit,
-
+        id: `SM-${mutation.id}`,
+        date: mutation.createdAt.toISOString(),
+        number: mutation.reference || `ADJ-${mutation.id}`,
+        outletId: mutation.outlet.id,
+        outletCode: mutation.outlet.code,
+        outletName: mutation.outlet.name,
+        source: "ADJUSTMENT",
+        sourceLabel: "Adjustment MINUS",
+        type: "ADJUSTMENT_OUT",
+        typeLabel: "Adjustment MINUS",
+        barangId: mutation.barang.id,
+        barangCode: mutation.barang.code,
+        barcode: mutation.barang.barcode,
+        barangName: mutation.barang.name,
+        unit: mutation.barang.unit,
         qtyOut,
-
         unitCost,
-
         totalCost,
-
-        referenceId:
-          mutation.id,
-
-        reference:
-          mutation.reference ??
-          null,
-
-        status:
-          "APPROVED",
-
-        userName:
-          null,
-
-        note:
-          mutation.description ??
-          null,
+        referenceId: mutation.id,
+        reference: mutation.reference ?? null,
+        status: "APPROVED",
+        userName: null,
+        note: mutation.description ?? null,
       });
     }
 
@@ -1054,179 +662,95 @@ export async function GET(
     // FINAL SORT
     // =================================================
 
-    rows.sort(
-      (a, b) => {
-        const dateDiff =
-          new Date(b.date).getTime() -
-          new Date(a.date).getTime();
+    rows.sort((a, b) => {
+      const dateDiff =
+        new Date(b.date).getTime() -
+        new Date(a.date).getTime();
 
-        if (
-          dateDiff !== 0
-        ) {
-          return dateDiff;
-        }
+      if (dateDiff !== 0) return dateDiff;
 
-        return (
-          b.id.localeCompare(
-            a.id
-          )
-        );
-      }
-    );
+      return b.id.localeCompare(a.id);
+    });
 
     // =================================================
-    // PAGINATION
-    // =================================================
-
-    const total =
-      rows.length;
-
-    const totalPages =
-      Math.max(
-        1,
-        Math.ceil(
-          total / pageSize
-        )
-      );
-
-    const safePage =
-      Math.min(
-        page,
-        totalPages
-      );
-
-    const start =
-      (safePage - 1) *
-      pageSize;
-
-    const paginatedRows =
-      rows.slice(
-        start,
-        start + pageSize
-      );
-
-    // =================================================
-    // SUMMARY
+    // SUMMARY - SELURUH DATA, BUKAN PER HALAMAN
     // =================================================
 
     const summary = {
-      totalTransactions:
-        total,
+      totalTransactions: rows.length,
 
-      totalQtyOut:
-        rows.reduce(
-          (
-            sum,
-            row
-          ) =>
-            sum +
-            safeNumber(
-              row.qtyOut
-            ),
-          0
-        ),
+      totalQtyOut: rows.reduce(
+        (sum, row) => sum + safeNumber(row.qtyOut),
+        0
+      ),
 
-      totalCost:
-        rows.reduce(
-          (
-            sum,
-            row
-          ) =>
-            sum +
-            safeNumber(
-              row.totalCost
-            ),
-          0
-        ),
+      totalCost: rows.reduce(
+        (sum, row) => sum + safeNumber(row.totalCost),
+        0
+      ),
 
-      barangKeluar:
-        rows.filter(
-          (row) =>
-            row.source ===
-            "BARANG_KELUAR"
-        ).length,
+      barangKeluar: rows.filter(
+        (row) => row.source === "BARANG_KELUAR"
+      ).length,
 
-      pos:
-        rows.filter(
-          (row) =>
-            row.source ===
-            "POS"
-        ).length,
+      pos: rows.filter(
+        (row) => row.source === "POS"
+      ).length,
 
-      manufacture:
-        rows.filter(
-          (row) =>
-            row.source ===
-            "MANUFACTURE"
-        ).length,
+      manufacture: rows.filter(
+        (row) => row.source === "MANUFACTURE"
+      ).length,
 
-      transfer:
-        rows.filter(
-          (row) =>
-            row.source ===
-            "TRANSFER"
-        ).length,
+      transfer: rows.filter(
+        (row) => row.source === "TRANSFER"
+      ).length,
 
-      stockOpname:
-        rows.filter(
-          (row) =>
-            row.source ===
-            "STOCK_OPNAME"
-        ).length,
+      stockOpname: rows.filter(
+        (row) => row.source === "STOCK_OPNAME"
+      ).length,
 
-      adjustment:
-        rows.filter(
-          (row) =>
-            row.source ===
-            "ADJUSTMENT"
-        ).length,
+      adjustment: rows.filter(
+        (row) => row.source === "ADJUSTMENT"
+      ).length,
     };
-
-    // =================================================
-    // RETURN
-    // =================================================
 
     return NextResponse.json({
       success: true,
+      data: rows,
 
-      data: paginatedRows,
-
-      outlets:
-        isOutletAdmin
-          ? user.outlet
-            ? [user.outlet]
-            : []
-          : outletRows,
+      outlets: isOutletAdmin
+        ? user.outlet
+          ? [user.outlet]
+          : []
+        : outletRows.filter((outlet) => outlet.active),
 
       user: {
         id: user.id,
         fullname: user.fullname,
         role,
-        outletId:
-          user.outletId,
+        outletId: user.outletId,
       },
 
       pagination: {
-        page: safePage,
-        pageSize,
-        total,
-        totalPages,
+        page: 1,
+        pageSize: rows.length,
+        total: rows.length,
+        totalPages: 1,
       },
 
       summary,
 
       meta: {
-        report:
-          "SEMUA_BARANG_KELUAR_OUTLET",
-
-        deliveryIncluded:
-          false,
-
+        report: "SEMUA_BARANG_KELUAR_OUTLET",
+        period: {
+          dateFrom: fromDate?.toISOString() ?? null,
+          dateTo: toDate?.toISOString() ?? null,
+        },
+        deliveryIncluded: false,
         authoritativeLedger: [
           "STOCKCARD",
           "STOCKMUTATION_ADJUSTMENT_OUT",
         ],
-
         stockCardTypes: [
           "OUTLET_STOCK_OUT",
           "POS_OUT",
@@ -1234,13 +758,10 @@ export async function GET(
           "OUTLET_TRANSFER_OUT",
           "STOCK_OPNAME_OUT",
         ],
-
-        stockMutationTypes: [
-          "ADJUSTMENT_OUT",
-        ],
-
-        doubleCountProtection:
-          true,
+        stockMutationTypes: ["ADJUSTMENT_OUT"],
+        cancelledTransferExcluded: true,
+        doubleCountProtection: true,
+        paginationDisabled: true,
       },
     });
   } catch (error: any) {
@@ -1256,9 +777,7 @@ export async function GET(
           error?.message ||
           "Gagal mengambil laporan semua barang keluar outlet",
       },
-      {
-        status: 500,
-      }
+      { status: 500 }
     );
   }
 }

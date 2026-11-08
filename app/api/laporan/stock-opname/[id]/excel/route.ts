@@ -1,5 +1,6 @@
 import { NextRequest,NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireCentralReportAccess } from "@/lib/report-auth";
 import * as XLSX from "xlsx";
 
 
@@ -19,6 +20,9 @@ id:string
 
 
 try{
+    const access = await requireCentralReportAccess();
+    if (access.response) return access.response;
+
 
 
 const {id}=await params;

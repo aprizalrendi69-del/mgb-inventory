@@ -927,12 +927,17 @@ export async function POST(
                 }
               );
 
+            // Harga pada dokumen transfer menjadi sumber utama nilai penerimaan.
+            // Fallback hanya untuk dokumen lama yang unitPrice-nya masih 0.
+            const transferUnitPrice = Number(item.unitPrice || 0);
             const unitCost =
-              Number(
-                stock?.averageCost ??
-                  barang?.purchasePrice ??
-                  0
-              );
+              transferUnitPrice > 0
+                ? transferUnitPrice
+                : Number(
+                    stock?.averageCost ??
+                      barang?.purchasePrice ??
+                      0
+                  );
 
             // -------------------------------------------
             // STOCK AFTER

@@ -1,167 +1,114 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { cookies } from "next/headers";
+import { getOutletActor } from "@/lib/outlet-access";
 
-export async function GET() {
+export const dynamic = "force-dynamic";
+
+/**
+ * Laporan Delivery Outlet.
+ * - Hanya ADMIN/MANAGER pusat dan OUTLET_ADMIN yang boleh membaca.
+ * - OUTLET_ADMIN selalu dibatasi ke outlet dari session, bukan query URL.
+ * - Dokumen yang dihitung sebagai delivery aktif hanya RELEASED.
+ * - Item VOID tetap ditampilkan sebagai histori, tetapi tidak masuk total.
+ * - Harga laporan berasal dari snapshot DeliveryItem, bukan harga master terbaru.
+ */
+export async function GET(request: NextRequest) {
   try {
-    const cookieStore = await cookies();
-    const session = cookieStore.get("erp-session");
+    const actor = await getOutletActor();
 
-    if (!session) {
+    if (!actor || !actor.active) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Tidak login",
-        },
-        { status: 401 }
+        { success: false, message: "Sesi tidak valid. Silakan login kembali." },
+        { status: 401, headers: { "Cache-Control": "no-store" } },
       );
     }
 
-    const sessionData = JSON.parse(session.value);
-
-    const user = await prisma.user.findUnique({
-      where: {
-        id: Number(sessionData.id),
-      },
-      select: {
-        id: true,
-        role: true,
-        outletId: true,
-        outlet: {
-          select: {
-            id: true,
-            code: true,
-            name: true,
-          },
-        },
-      },
-    });
-
-    if (!user) {
+    const role = String(actor.role ?? "").toUpperCase();
+    if (!["ADMIN", "MANAGER", "OUTLET_ADMIN"].includes(role)) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "User tidak ditemukan",
-        },
-        { status: 404 }
+        { success: false, message: "Anda tidak memiliki akses laporan Delivery Outlet." },
+        { status: 403, headers: { "Cache-Control": "no-store" } },
       );
     }
 
-    // =====================================================
-    // OUTLET ADMIN WAJIB PUNYA OUTLET
-    // =====================================================
-
-    if (user.role === "OUTLET_ADMIN" && !user.outletId) {
-      return NextResponse.json({
-        success: true,
-        outlet: null,
-        data: [],
-      });
+    if (role === "OUTLET_ADMIN" && (!actor.outletId || actor.outletId <= 0)) {
+      return NextResponse.json(
+        { success: false, message: "Akun outlet belum terhubung dengan outlet." },
+        { status: 403, headers: { "Cache-Control": "no-store" } },
+      );
     }
 
-    // =====================================================
-    // FILTER DELIVERY
-    // =====================================================
-    //
-    // LAPORAN DELIVERY OUTLET:
-    //
-    // HANYA DELIVERY DENGAN STATUS RELEASED
-    // YANG DITAMPILKAN.
-    //
-    // DRAFT  -> TIDAK DITAMPILKAN
-    // RELEASED -> DITAMPILKAN
-    // DELIVERED -> TIDAK DITAMPILKAN
-    // VOID -> TIDAK DITAMPILKAN
-    //
-    // Untuk OUTLET_ADMIN:
-    // outletId selalu berasal dari user login.
-    //
-    // Untuk ADMIN:
-    // dapat melihat seluruh outlet.
-    // =====================================================
+    const requestedOutlet = request.nextUrl.searchParams.get("outletId");
+    let outletId: number | undefined;
 
-    const where =
-      user.role === "OUTLET_ADMIN"
-        ? {
-            outletId: user.outletId!,
-            status: "RELEASED" as const,
-          }
-        : {
-            status: "RELEASED" as const,
-          };
+    if (role === "OUTLET_ADMIN") {
+      // Jangan pernah mempercayai outletId dari browser untuk akun outlet.
+      outletId = Number(actor.outletId);
+    } else if (requestedOutlet) {
+      outletId = Number(requestedOutlet);
+      if (!Number.isInteger(outletId) || outletId <= 0) {
+        return NextResponse.json(
+          { success: false, message: "outletId tidak valid." },
+          { status: 400 },
+        );
+      }
+    }
 
-    const deliveries = await prisma.delivery.findMany({
-      where,
+    const where = {
+      status: "RELEASED" as const,
+      ...(outletId ? { outletId } : {}),
+    };
 
-      orderBy: {
-        deliveryDate: "desc",
-      },
-
-      include: {
-        customer: true,
-
-        outlet: true,
-
-        items: {
-          include: {
-            barang: true,
+    const [deliveries, outlets] = await Promise.all([
+      prisma.delivery.findMany({
+        where,
+        orderBy: [{ deliveryDate: "desc" }, { id: "desc" }],
+        include: {
+          customer: true,
+          outlet: true,
+          items: {
+            include: {
+              barang: {
+                select: {
+                  id: true,
+                  code: true,
+                  name: true,
+                  unit: true,
+                  sellingPrice: true,
+                  purchasePrice: true,
+                },
+              },
+            },
           },
+          suratJalan: true,
         },
-
-        suratJalan: true,
-      },
-    });
-
-    // =====================================================
-    // NORMALISASI DATA DELIVERY
-    // =====================================================
-    //
-    // ITEM VOID TETAP DIKIRIM KE FRONTEND.
-    //
-    // Tujuannya:
-    // - histori item dalam DO tetap lengkap
-    // - item VOID dapat diberi tanda VOID
-    // - item VOID tidak ikut total qty
-    // - item VOID tidak ikut total nilai
-    //
-    // TIDAK ADA DATA DATABASE YANG DIUBAH.
-    // =====================================================
+      }),
+      role === "OUTLET_ADMIN"
+        ? prisma.outlet.findMany({
+            where: { id: Number(actor.outletId) },
+            select: { id: true, code: true, name: true },
+          })
+        : prisma.outlet.findMany({
+            where: { active: true },
+            select: { id: true, code: true, name: true },
+            orderBy: { name: "asc" },
+          }),
+    ]);
 
     const data = deliveries.map((delivery) => {
       let total = 0;
       let totalQty = 0;
 
       const items = delivery.items.map((item) => {
-        // =================================================
-        // STATUS VOID
-        // =================================================
-
         const voided = Boolean(item.voided);
-
-        // =================================================
-        // NORMALISASI HARGA
-        // =================================================
-        //
-        // Prioritas:
-        // 1. DeliveryItem.price
-        // 2. Barang.sellingPrice
-        //
-        // Untuk DO lama yang price = 0,
-        // tetap dapat menampilkan harga.
-        // =================================================
-
-        const price =
-          Number(item.price) > 0
-            ? Number(item.price)
-            : Number(item.barang.sellingPrice ?? 0);
-
-        const qty = Number(item.qty);
-
-        const subtotal = qty * price;
-
-        // =================================================
-        // TOTAL HANYA ITEM AKTIF
-        // =================================================
+        const qty = Number(item.qty ?? 0);
+        // Snapshot transaksi adalah sumber laporan historis.
+        // Jangan memakai sellingPrice/purchasePrice master saat snapshot 0.
+        const price = Number(item.price ?? 0);
+        const storedSubtotal = Number(item.subtotal ?? 0);
+        const subtotal = Number.isFinite(storedSubtotal) && storedSubtotal !== 0
+          ? storedSubtotal
+          : qty * price;
 
         if (!voided) {
           total += subtotal;
@@ -170,112 +117,56 @@ export async function GET() {
 
         return {
           id: item.id,
-
           barangId: item.barangId,
-
           qty,
-
           price,
-
           subtotal,
-
           note: item.note,
-
-          // =================================================
-          // VOID INFORMATION
-          // =================================================
-
           voided,
-
           voidedAt: item.voidedAt ?? null,
-
           voidReason: item.voidReason ?? null,
-
-          // =================================================
-          // MASTER BARANG
-          // =================================================
-
           barang: {
             id: item.barang.id,
-
             code: item.barang.code,
-
             name: item.barang.name,
-
             unit: item.barang.unit,
-
-            sellingPrice: Number(
-              item.barang.sellingPrice ?? 0
-            ),
-
-            purchasePrice: Number(
-              item.barang.purchasePrice ?? 0
-            ),
+            // Harga master disediakan hanya untuk informasi master,
+            // bukan sebagai pengganti snapshot harga transaksi.
+            sellingPrice: Number(item.barang.sellingPrice ?? 0),
+            purchasePrice: Number(item.barang.purchasePrice ?? 0),
           },
         };
       });
 
       return {
         id: delivery.id,
-
         number: delivery.number,
-
         deliveryDate: delivery.deliveryDate,
-
-        // Karena query sudah difilter RELEASED,
-        // status di laporan ini adalah RELEASED.
         status: delivery.status,
-
         remarks: delivery.remarks,
-
-        // ===================================================
-        // TOTAL AKTIF
-        // ===================================================
-        //
-        // Tidak menggunakan delivery.totalQty secara langsung
-        // karena totalQty database bisa masih mencakup item
-        // yang kemudian di-VOID.
-        // ===================================================
-
         totalQty,
-
         total,
-
         customer: delivery.customer,
-
         outlet: delivery.outlet,
-
         suratJalan: delivery.suratJalan,
-
         items,
       };
     });
 
-    // =====================================================
-    // RESPONSE
-    // =====================================================
-
-    return NextResponse.json({
-      success: true,
-
-      outlet: user.outlet,
-
-      data,
-    });
-  } catch (error: any) {
-    console.error(
-      "GET OUTLET DELIVERY REPORT ERROR:",
-      error
-    );
-
     return NextResponse.json(
       {
-        success: false,
-        message:
-          error?.message ||
-          "Gagal mengambil laporan Delivery",
+        success: true,
+        outlet: role === "OUTLET_ADMIN" ? outlets[0] ?? null : null,
+        outlets,
+        data,
       },
-      { status: 500 }
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    console.error("GET OUTLET DELIVERY REPORT ERROR:", error);
+    return NextResponse.json(
+      { success: false, message: "Gagal mengambil laporan Delivery." },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
     );
   }
 }

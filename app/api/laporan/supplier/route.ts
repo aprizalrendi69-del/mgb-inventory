@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireCentralReportAccess } from "@/lib/report-auth";
 
 export async function GET() {
   try {
+    const access = await requireCentralReportAccess();
+    if (access.response) return access.response;
+
 
     const purchases = await prisma.purchase.findMany({
+      where: { status: { in: ["APPROVED", "RECEIVED"] } },
       include: {
         supplier: true,
       },

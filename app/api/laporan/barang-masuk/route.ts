@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireCentralReportAccess } from "@/lib/report-auth";
 
 export async function GET(req: NextRequest) {
 
   try {
+    const access = await requireCentralReportAccess();
+    if (access.response) return access.response;
+
 
     const { searchParams } = new URL(req.url);
 
@@ -12,16 +16,11 @@ export async function GET(req: NextRequest) {
 
     const where: any = {};
 
-    if (start && end) {
-
+    if (start || end) {
       where.receiptDate = {
-
-        gte: new Date(start),
-
-        lte: new Date(end + "T23:59:59")
-
+        ...(start ? { gte: new Date(`${start}T00:00:00.000+07:00`) } : {}),
+        ...(end ? { lte: new Date(`${end}T23:59:59.999+07:00`) } : {}),
       };
-
     }
 
     const data = await prisma.receipt.findMany({

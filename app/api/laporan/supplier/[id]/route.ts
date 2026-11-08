@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireCentralReportAccess } from "@/lib/report-auth";
 
 export async function GET(
   req: NextRequest,
@@ -10,6 +11,9 @@ export async function GET(
   }
 ) {
   try {
+    const access = await requireCentralReportAccess();
+    if (access.response) return access.response;
+
     const { id } = await params;
 
     const supplierId = Number(id);
@@ -51,11 +55,12 @@ export async function GET(
 
     const where: any = {
       supplierId,
+      status: { in: ["APPROVED", "RECEIVED"] },
     };
 
     // FILTER DARI TANGGAL
     if (from) {
-      const fromDate = new Date(`${from}T00:00:00`);
+      const fromDate = new Date(`${from}T00:00:00.000+07:00`);
 
       where.purchaseDate = {
         ...(where.purchaseDate || {}),
@@ -65,7 +70,7 @@ export async function GET(
 
     // FILTER SAMPAI TANGGAL
     if (to) {
-      const toDate = new Date(`${to}T23:59:59.999`);
+      const toDate = new Date(`${to}T23:59:59.999+07:00`);
 
       where.purchaseDate = {
         ...(where.purchaseDate || {}),

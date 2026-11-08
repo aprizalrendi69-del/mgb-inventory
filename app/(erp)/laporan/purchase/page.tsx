@@ -84,125 +84,44 @@ export default function LaporanPurchase() {
     try {
       setLoading(true);
 
-      /*
-       * Laporan purchase tidak selalu mengirim stock pada setiap
-       * PurchaseItem. Karena ending stock harus tetap tersedia di
-       * pesan WhatsApp, ambil juga master Barang sebagai fallback
-       * berdasarkan barangId.
-       *
-       * Jika API laporan sudah mengirim endingStock/stock, nilai dari
-       * laporan tetap menjadi prioritas.
-       */
-      const [purchaseRes, barangRes] = await Promise.all([
-        fetch("/api/laporan/purchase", {
-          cache: "no-store",
-        }),
-        fetch("/api/master/barang", {
-          cache: "no-store",
-        }).catch(() => null),
-      ]);
+      // API laporan sudah mengirim snapshot stok barang yang diperlukan.
+      // Tidak perlu request kedua ke /api/master/barang yang mengambil
+      // seluruh master barang setiap kali laporan dibuka.
+      const purchaseRes = await fetch("/api/laporan/purchase", {
+        cache: "no-store",
+      });
+
+      if (!purchaseRes.ok) {
+        throw new Error(`Gagal memuat laporan purchase (${purchaseRes.status})`);
+      }
 
       const result = await purchaseRes.json();
-
-      let stockByBarangId = new Map<number, number>();
-
-      if (barangRes?.ok) {
-        try {
-          const barangResult = await barangRes.json();
-
-          const rawBarang =
-            Array.isArray(barangResult)
-              ? barangResult
-              : Array.isArray(barangResult?.data)
-                ? barangResult.data
-                : Array.isArray(barangResult?.barang)
-                  ? barangResult.barang
-                  : Array.isArray(barangResult?.data?.barang)
-                    ? barangResult.data.barang
-                    : [];
-
-          rawBarang.forEach((barang: any) => {
-            const id = Number(
-              barang?.id ??
-              barang?.barangId
-            );
-
-            const stock = Number(
-              barang?.stock ??
-              barang?.currentStock ??
-              barang?.endingStock ??
-              0
-            );
-
-            if (
-              Number.isFinite(id) &&
-              id > 0 &&
-              Number.isFinite(stock)
-            ) {
-              stockByBarangId.set(id, stock);
-            }
-          });
-        } catch (error) {
-          console.warn(
-            "Master barang tidak dapat dipakai sebagai fallback ending stock:",
-            error
-          );
-        }
+      if (!result?.success || !Array.isArray(result.data)) {
+        throw new Error(result?.message || "Format data laporan purchase tidak valid");
       }
 
-      console.log("LAPORAN PURCHASE:", result);
-
-      if (result.success) {
-        const normalizedData: Purchase[] = (
-          result.data ?? []
-        ).map((purchase: Purchase) => ({
-          ...purchase,
-          items: (purchase.items ?? []).map(
-            (item: PurchaseItem) => {
-              const nestedItem =
-                item as PurchaseItem & {
-                  barang?: Record<string, unknown> | null;
-                  Barang?: Record<string, unknown> | null;
-                };
-
-              const directStock =
-                nestedItem.endingStock ??
-                nestedItem.stock ??
-                nestedItem.currentStock ??
-                nestedItem.remainingStock ??
-                nestedItem.barang?.endingStock ??
-                nestedItem.barang?.stock ??
-                nestedItem.Barang?.endingStock ??
-                nestedItem.Barang?.stock;
-
-              const fallbackStock =
-                stockByBarangId.get(
-                  Number(item.barangId)
-                );
-
-              return {
-                ...item,
-                endingStock:
-                  directStock !== null &&
-                  directStock !== undefined &&
-                  directStock !== ""
-                    ? Number(directStock)
-                    : fallbackStock ?? 0,
-              };
-            }
+      const normalizedData: Purchase[] = result.data.map((purchase: any) => ({
+        ...purchase,
+        // Utamakan tanggal dokumen yang bisa diedit, bukan createdAt.
+        date: purchase.purchaseDate ?? purchase.date,
+        items: (purchase.items ?? []).map((item: any) => ({
+          ...item,
+          endingStock: Number(
+            item.endingStock ??
+            item.stock ??
+            item.currentStock ??
+            item.remainingStock ??
+            0
           ),
-        }));
+          qty: Number(item.qty ?? 0),
+          harga: Number(item.harga ?? 0),
+          subtotal: Number(item.subtotal ?? 0),
+        })),
+      }));
 
-        setData(normalizedData);
-      } else {
-        setData([]);
-      }
+      setData(normalizedData);
     } catch (error) {
-      console.error(
-        "Gagal mengambil laporan purchase:",
-        error
-      );
-
+      console.error("Gagal mengambil laporan purchase:", error);
       setData([]);
     } finally {
       setLoading(false);
@@ -210,7 +129,7 @@ export default function LaporanPurchase() {
   }
 
   useEffect(() => {
-    loadData();
+    void loadData();
   }, []);
 
   // =====================================================

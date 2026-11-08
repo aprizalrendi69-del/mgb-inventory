@@ -1,0 +1,1 @@
+ALTER TABLE "OutletTransferItem" ADD COLUMN "unitPrice" REAL NOT NULL DEFAULT 0;

@@ -575,21 +575,21 @@ function StatusBadge({
   const config = {
     LUNAS: {
       icon: CheckCircle2,
-      label: "LUNAS",
+      label: "PAID",
       className:
         "border-emerald-200 bg-emerald-50 text-emerald-700",
     },
 
     SEBAGIAN: {
       icon: Clock3,
-      label: "SEBAGIAN",
+      label: "PARTIAL",
       className:
         "border-amber-200 bg-amber-50 text-amber-700",
     },
 
     "BELUM BAYAR": {
       icon: AlertCircle,
-      label: "BELUM BAYAR",
+      label: "UNPAID",
       className:
         "border-red-200 bg-red-50 text-red-700",
     },

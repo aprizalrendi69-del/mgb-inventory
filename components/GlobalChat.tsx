@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -144,71 +145,175 @@ const EMOJIS = [
 ];
 
 // =====================================================
+// DATA NORMALIZATION
+// =====================================================
+
+function uniqueById<T extends { id: number }>(items: T[]): T[] {
+  const seen = new Set<number>();
+  const result: T[] = [];
+
+  for (const item of items) {
+    if (!item || typeof item !== "object") continue;
+
+    const id = Number(item.id);
+
+    if (Number.isSafeInteger(id) && id > 0) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+    }
+
+    result.push(item);
+  }
+
+  return result;
+}
+
+// =====================================================
 // MISSED CALL EVENT HELPERS
 // =====================================================
 
-function parseCallHistoryEvent(message?: string | null): CallHistoryEvent | null {
+function parseCallHistoryEvent(
+  message?: string | null,
+): CallHistoryEvent | null {
   if (!message) return null;
+
   try {
     let type: CallHistoryEvent["type"];
     let rest: string;
+
     if (message.startsWith(LEGACY_MISSED_CALL_MARKER)) {
       type = "MISSED_CALL";
       rest = message.slice(LEGACY_MISSED_CALL_MARKER.length);
     } else if (message.startsWith(CALL_EVENT_MARKER)) {
       const value = message.slice(CALL_EVENT_MARKER.length);
       const split = value.indexOf(":");
+
       if (split < 1) return null;
+
       const rawType = value.slice(0, split);
-      if (!["MISSED_CALL", "DECLINED_CALL", "COMPLETED_CALL"].includes(rawType)) return null;
+
+      if (
+        ![
+          "MISSED_CALL",
+          "DECLINED_CALL",
+          "COMPLETED_CALL",
+        ].includes(rawType)
+      ) {
+        return null;
+      }
+
       type = rawType as CallHistoryEvent["type"];
       rest = value.slice(split + 1);
-    } else return null;
+    } else {
+      return null;
+    }
 
     const separatorIndex = rest.indexOf(":");
+
     if (separatorIndex < 1) return null;
+
     const markerRoomId = rest.slice(0, separatorIndex).trim();
-    const data: unknown = JSON.parse(rest.slice(separatorIndex + 1));
-    if (typeof data !== "object" || data === null || Array.isArray(data)) return null;
+
+    const data: unknown = JSON.parse(
+      rest.slice(separatorIndex + 1),
+    );
+
+    if (
+      typeof data !== "object" ||
+      data === null ||
+      Array.isArray(data)
+    ) {
+      return null;
+    }
+
     const payload = data as Record<string, unknown>;
-    const mediaMode = String(payload.mediaMode || "AUDIO").toUpperCase() === "VIDEO" ? "VIDEO" : "AUDIO";
+
+    const mediaMode =
+      String(payload.mediaMode || "AUDIO").toUpperCase() === "VIDEO"
+        ? "VIDEO"
+        : "AUDIO";
+
     const callerId = Number(payload.callerId);
     const duration = Number(payload.durationSeconds || 0);
+
     return {
-      version: typeof payload.version === "number" ? payload.version : undefined,
+      version:
+        typeof payload.version === "number"
+          ? payload.version
+          : undefined,
       type,
       roomId: String(payload.roomId ?? markerRoomId),
       mediaMode,
-      callerId: Number.isSafeInteger(callerId) && callerId > 0 ? callerId : 0,
-      callerName: typeof payload.callerName === "string" && payload.callerName.trim() ? payload.callerName.trim() : "Pengguna",
-      actorName: typeof payload.actorName === "string" ? payload.actorName : undefined,
-      durationSeconds: Number.isFinite(duration) ? Math.max(0, duration) : 0,
-      createdAt: typeof payload.createdAt === "string" ? payload.createdAt : undefined,
+      callerId:
+        Number.isSafeInteger(callerId) && callerId > 0
+          ? callerId
+          : 0,
+      callerName:
+        typeof payload.callerName === "string" &&
+        payload.callerName.trim()
+          ? payload.callerName.trim()
+          : "Pengguna",
+      actorName:
+        typeof payload.actorName === "string"
+          ? payload.actorName
+          : undefined,
+      durationSeconds: Number.isFinite(duration)
+        ? Math.max(0, duration)
+        : 0,
+      createdAt:
+        typeof payload.createdAt === "string"
+          ? payload.createdAt
+          : undefined,
     };
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 function isCallHistoryMessage(message?: string | null): boolean {
-  return Boolean(message && (message.startsWith(CALL_EVENT_MARKER) || message.startsWith(LEGACY_MISSED_CALL_MARKER)));
+  return Boolean(
+    message &&
+      (
+        message.startsWith(CALL_EVENT_MARKER) ||
+        message.startsWith(LEGACY_MISSED_CALL_MARKER)
+      ),
+  );
 }
 
 function formatCallHistoryDuration(seconds = 0): string {
   const safe = Math.max(0, Math.floor(seconds));
+
   const hours = Math.floor(safe / 3600);
   const minutes = Math.floor((safe % 3600) / 60);
   const secs = safe % 60;
+
   const pad = (n: number) => String(n).padStart(2, "0");
-  return hours ? `${pad(hours)}:${pad(minutes)}:${pad(secs)}` : `${pad(minutes)}:${pad(secs)}`;
+
+  return hours
+    ? `${pad(hours)}:${pad(minutes)}:${pad(secs)}`
+    : `${pad(minutes)}:${pad(secs)}`;
 }
 
 function getMessagePreview(message?: string | null): string {
   if (!message) return "";
+
   const event = parseCallHistoryEvent(message);
+
   if (!event) return message;
+
   const media = event.mediaMode === "VIDEO" ? "video" : "suara";
-  if (event.type === "MISSED_CALL") return `📞 Panggilan ${media} tidak terjawab`;
-  if (event.type === "DECLINED_CALL") return `📵 Panggilan ${media} ditolak`;
-  return `📞 Panggilan ${media} · ${formatCallHistoryDuration(event.durationSeconds)}`;
+
+  if (event.type === "MISSED_CALL") {
+    return `📞 Panggilan ${media} tidak terjawab`;
+  }
+
+  if (event.type === "DECLINED_CALL") {
+    return `📵 Panggilan ${media} ditolak`;
+  }
+
+  return `📞 Panggilan ${media} · ${formatCallHistoryDuration(
+    event.durationSeconds,
+  )}`;
 }
 
 // =====================================================
@@ -278,11 +383,11 @@ function getRoleLabel(role?: string) {
 
 function getAvatarTone(id: number) {
   const tones = [
-    "from-emerald-100 to-teal-200 text-emerald-800",
-    "from-blue-100 to-sky-200 text-blue-800",
-    "from-violet-100 to-purple-200 text-violet-800",
-    "from-amber-100 to-orange-200 text-orange-800",
-    "from-cyan-100 to-teal-200 text-teal-800",
+    "from-emerald-100 to-green-200 text-emerald-900",
+    "from-teal-100 to-emerald-200 text-teal-900",
+    "from-green-100 to-lime-200 text-green-900",
+    "from-cyan-100 to-teal-200 text-cyan-900",
+    "from-emerald-100 to-teal-200 text-emerald-900",
   ];
 
   return tones[Math.abs(id) % tones.length];
@@ -292,14 +397,6 @@ function getAvatarTone(id: number) {
 // PROFILE FALLBACK
 // =====================================================
 
-/**
- * Sumber foto profil:
- * 1. Data sender pada pesan.
- * 2. Data user dari endpoint /api/chat/users.
- *
- * Ini mengatasi kondisi ketika API messages tidak menyertakan
- * photo pada relasi sender.
- */
 function getChatUserProfile(
   userId: number,
   users: User[],
@@ -314,17 +411,14 @@ function getChatUserProfile(
       sender?.fullname ||
       userProfile?.fullname ||
       "Pengguna",
-
     photo:
       sender?.photo ||
       userProfile?.photo ||
       null,
-
     role:
       sender?.role ||
       userProfile?.role ||
       "",
-
     outletId:
       sender?.outletId ??
       userProfile?.outletId ??
@@ -336,24 +430,88 @@ function getChatUserProfile(
 // MISSED CALL SYSTEM CARD
 // =====================================================
 
-function CallHistoryCard({ event, createdAt }: { event: CallHistoryEvent; createdAt: string }) {
+function CallHistoryCard({
+  event,
+  createdAt,
+}: {
+  event: CallHistoryEvent;
+  createdAt: string;
+}) {
   const isVideo = event.mediaMode?.toUpperCase() === "VIDEO";
   const missed = event.type === "MISSED_CALL";
   const declined = event.type === "DECLINED_CALL";
-  const title = missed ? "Panggilan tidak terjawab" : declined ? "Panggilan ditolak" : "Panggilan selesai";
-  const tone = missed ? "rose" : declined ? "amber" : "emerald";
+
+  const title = missed
+    ? "Panggilan tidak terjawab"
+    : declined
+      ? "Panggilan ditolak"
+      : "Panggilan selesai";
+
+  const tone = missed
+    ? "rose"
+    : declined
+      ? "amber"
+      : "emerald";
+
   const eventTime = event.createdAt || createdAt;
-  const detail = missed ? `Panggilan ${isVideo ? "video" : "suara"} tidak terjawab` : declined ? `${event.actorName || "Penerima"} menolak panggilan` : `Panggilan ${isVideo ? "video" : "suara"} · ${formatCallHistoryDuration(event.durationSeconds)}`;
+
+  const detail = missed
+    ? `Panggilan ${isVideo ? "video" : "suara"} tidak terjawab`
+    : declined
+      ? `${event.actorName || "Penerima"} menolak panggilan`
+      : `Panggilan ${
+          isVideo ? "video" : "suara"
+        } · ${formatCallHistoryDuration(event.durationSeconds)}`;
+
   return (
     <div className="flex w-full justify-center py-2">
-      <div role="status" aria-label={title} className={`flex w-full max-w-[320px] items-center gap-3 rounded-2xl border bg-white/95 px-3.5 py-3 shadow-[0_3px_12px_rgba(30,50,35,.07)] ${tone === "rose" ? "border-rose-200" : tone === "amber" ? "border-amber-200" : "border-emerald-200"}`}>
-        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${tone === "rose" ? "bg-rose-50 text-rose-600" : tone === "amber" ? "bg-amber-50 text-amber-600" : "bg-emerald-50 text-emerald-600"}`}>
-          {isVideo ? <Video className="h-[19px] w-[19px]" /> : <PhoneMissed className="h-[19px] w-[19px]" />}
+      <div
+        role="status"
+        aria-label={title}
+        className={`flex w-full max-w-[320px] items-center gap-3 rounded-2xl border bg-white/95 px-3.5 py-3 shadow-[0_3px_12px_rgba(30,50,35,.07)] ${
+          tone === "rose"
+            ? "border-rose-200"
+            : tone === "amber"
+              ? "border-amber-200"
+              : "border-emerald-200"
+        }`}
+      >
+        <div
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+            tone === "rose"
+              ? "bg-rose-50 text-rose-600"
+              : tone === "amber"
+                ? "bg-amber-50 text-amber-600"
+                : "bg-emerald-50 text-emerald-700"
+          }`}
+        >
+          {isVideo ? (
+            <Video className="h-[19px] w-[19px]" />
+          ) : (
+            <PhoneMissed className="h-[19px] w-[19px]" />
+          )}
         </div>
+
         <div className="min-w-0 flex-1">
-          <div className={`text-[11px] font-extrabold ${tone === "rose" ? "text-rose-700" : tone === "amber" ? "text-amber-700" : "text-emerald-700"}`}>{title}</div>
-          <div className="mt-1 truncate text-[10px] font-semibold text-[#59675E]">{detail}</div>
-          <div className="mt-0.5 text-[9px] text-[#89958D]">{event.callerName || "Pengguna"} · {formatTime(eventTime)}</div>
+          <div
+            className={`text-[11px] font-extrabold ${
+              tone === "rose"
+                ? "text-rose-700"
+                : tone === "amber"
+                  ? "text-amber-700"
+                  : "text-emerald-800"
+            }`}
+          >
+            {title}
+          </div>
+
+          <div className="mt-1 truncate text-[10px] font-semibold text-[#405D4C]">
+            {detail}
+          </div>
+
+          <div className="mt-0.5 text-[9px] text-[#789181]">
+            {event.callerName || "Pengguna"} · {formatTime(eventTime)}
+          </div>
         </div>
       </div>
     </div>
@@ -368,48 +526,132 @@ function GlobalChatStyles() {
   return (
     <style jsx global>{`
       @keyframes mgb-chat-pop {
-        0% { transform: scale(.75); opacity: .5; }
-        70% { transform: scale(1.12); }
-        100% { transform: scale(1); opacity: 1; }
+        0% {
+          transform: scale(.75);
+          opacity: .5;
+        }
+        70% {
+          transform: scale(1.12);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
       }
 
       @keyframes mgb-chat-shake {
-        0%, 100% { transform: rotate(0); }
-        15% { transform: rotate(-5deg); }
-        30% { transform: rotate(5deg); }
-        45% { transform: rotate(-4deg); }
-        60% { transform: rotate(4deg); }
-        75% { transform: rotate(-2deg); }
+        0%, 100% {
+          transform: rotate(0);
+        }
+        15% {
+          transform: rotate(-5deg);
+        }
+        30% {
+          transform: rotate(5deg);
+        }
+        45% {
+          transform: rotate(-4deg);
+        }
+        60% {
+          transform: rotate(4deg);
+        }
+        75% {
+          transform: rotate(-2deg);
+        }
       }
 
       @keyframes mgb-chat-pulse {
-        0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .35); }
-        70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        0% {
+          box-shadow: 0 0 0 0 rgba(5, 150, 105, .38);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(5, 150, 105, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+        }
       }
 
-      .mgb-chat-pop { animation: mgb-chat-pop .25s ease-out; }
-      .mgb-chat-shake { animation: mgb-chat-shake .8s ease-in-out; }
-      .mgb-chat-pulse { animation: mgb-chat-pulse 1.8s infinite; }
+      .mgb-chat-pop {
+        animation: mgb-chat-pop .25s ease-out;
+      }
+
+      .mgb-chat-shake {
+        animation: mgb-chat-shake .8s ease-in-out;
+      }
+
+      .mgb-chat-pulse {
+        animation: mgb-chat-pulse 1.8s infinite;
+      }
+
+      /* =================================================
+         WHATSAPP-STYLE ROOM CHAT WALLPAPER
+         Hanya memengaruhi area percakapan.
+         ================================================= */
 
       .mgb-chat-wallpaper {
+        position: relative;
+        isolation: isolate;
         background-color: #efeae2;
         background-image:
-          radial-gradient(circle at 20% 30%, rgba(92,112,94,.07) 1px, transparent 1.5px),
-          radial-gradient(circle at 75% 65%, rgba(92,112,94,.06) 1px, transparent 1.5px),
-          radial-gradient(circle at 50% 10%, rgba(92,112,94,.045) 1px, transparent 1.5px);
-        background-size: 34px 34px, 42px 42px, 28px 28px;
+          radial-gradient(
+            circle at 15% 20%,
+            rgba(115, 103, 84, .075) 0 1.2px,
+            transparent 1.8px
+          ),
+          radial-gradient(
+            circle at 75% 65%,
+            rgba(115, 103, 84, .065) 0 1.4px,
+            transparent 2px
+          ),
+          radial-gradient(
+            ellipse at 50% 50%,
+            transparent 0 42%,
+            rgba(115, 103, 84, .035) 43%,
+            transparent 44%
+          ),
+          repeating-linear-gradient(
+            45deg,
+            transparent 0,
+            transparent 32px,
+            rgba(115, 103, 84, .018) 33px,
+            transparent 34px
+          ),
+          repeating-linear-gradient(
+            -45deg,
+            transparent 0,
+            transparent 46px,
+            rgba(115, 103, 84, .015) 47px,
+            transparent 48px
+          );
+
+        background-size:
+          37px 37px,
+          49px 49px,
+          120px 120px,
+          68px 68px,
+          82px 82px;
+
+        background-position:
+          0 0,
+          15px 20px,
+          center,
+          0 0,
+          20px 15px;
       }
 
       .mgb-chat-scroll {
         scrollbar-width: thin;
-        scrollbar-color: #c5d2c9 transparent;
+        scrollbar-color: #A9C5B2 transparent;
       }
 
-      .mgb-chat-scroll::-webkit-scrollbar { width: 5px; }
+      .mgb-chat-scroll::-webkit-scrollbar {
+        width: 5px;
+      }
+
       .mgb-chat-scroll::-webkit-scrollbar-thumb {
         border-radius: 999px;
-        background: #c5d2c9;
+        background: #A9C5B2;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -452,7 +694,7 @@ function UserAvatar({
     <div
       className={`relative flex shrink-0 items-center justify-center overflow-hidden ${size} ${rounded} ${
         validPhoto
-          ? "bg-[#EAF2EE]"
+          ? "bg-[#E6F0E9]"
           : `bg-gradient-to-br ${getAvatarTone(id)}`
       } text-xs font-black`}
     >
@@ -484,12 +726,12 @@ function SectionLabel({
 }) {
   return (
     <div className="flex items-center justify-between px-4 pb-2 pt-5">
-      <span className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#71847A] dark:text-emerald-300/80">
+      <span className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#527563] dark:text-emerald-300/80">
         {children}
       </span>
 
       {count !== undefined && (
-        <span className="rounded-full bg-[#E8F2EB] px-2 py-1 text-[10px] font-bold text-[#527762] dark:bg-emerald-950/70 dark:text-emerald-300">
+        <span className="rounded-full bg-[#E1EFE5] px-2 py-1 text-[10px] font-bold text-[#176344] dark:bg-emerald-950/70 dark:text-emerald-300">
           {count}
         </span>
       )}
@@ -509,6 +751,7 @@ export default function GlobalChat() {
     useState<CurrentUser | null>(null);
 
   const [users, setUsers] = useState<User[]>([]);
+
   const [conversations, setConversations] =
     useState<Conversation[]>([]);
 
@@ -532,15 +775,32 @@ export default function GlobalChat() {
   const [error, setError] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [newMessagePulse, setNewMessagePulse] = useState(false);
-  const [incomingMessagePopup, setIncomingMessagePopup] = useState<{ conversationId: number; senderName: string; preview: string; messageId: number } | null>(null);
+
+  const [incomingMessagePopup, setIncomingMessagePopup] =
+    useState<{
+      conversationId: number;
+      senderName: string;
+      preview: string;
+      messageId: number;
+    } | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const requestGenerationRef = useRef(0);
   const conversationIdRef = useRef<number | null>(null);
+
   const previousLatestRef = useRef<Record<number, number>>({});
   const initializedLatestRef = useRef(false);
+
+  const usersRequestInFlightRef = useRef(false);
+  const conversationsRequestInFlightRef = useRef(false);
+
+  const currentUserIdRef = useRef<number | null>(null);
+  const conversationsRef = useRef<Conversation[]>([]);
+
+  currentUserIdRef.current = currentUser?.id ?? null;
+  conversationsRef.current = conversations;
 
   const selectedConversation = useMemo(
     () =>
@@ -569,32 +829,26 @@ export default function GlobalChat() {
     return {
       ...userProfile,
       ...participant,
-
       photo:
         participant.photo ||
         userProfile?.photo ||
         null,
-
       fullname:
         participant.fullname ||
         userProfile?.fullname ||
         "Pengguna",
-
       username:
         participant.username ||
         userProfile?.username ||
         "",
-
       role:
         participant.role ||
         userProfile?.role ||
         "",
-
       online:
         participant.online ??
         userProfile?.online ??
         false,
-
       outlet:
         participant.outlet ||
         userProfile?.outlet ||
@@ -619,8 +873,8 @@ export default function GlobalChat() {
 
       return Boolean(
         last &&
-        last.senderId !== currentUser.id &&
-        !last.readAt,
+          last.senderId !== currentUser.id &&
+          !last.readAt,
       );
     }).length;
   }, [conversations, currentUser]);
@@ -686,6 +940,10 @@ export default function GlobalChat() {
   // ===================================================
 
   const loadUsers = useCallback(async (silent = false) => {
+    if (usersRequestInFlightRef.current) return;
+
+    usersRequestInFlightRef.current = true;
+
     try {
       if (!silent) setLoadingUsers(true);
 
@@ -705,7 +963,9 @@ export default function GlobalChat() {
       }
 
       setUsers(
-        Array.isArray(data.users) ? data.users : [],
+        uniqueById(
+          Array.isArray(data.users) ? data.users : [],
+        ),
       );
 
       if (!silent) setError("");
@@ -716,7 +976,11 @@ export default function GlobalChat() {
         setError("Gagal mengambil daftar pengguna.");
       }
     } finally {
-      if (!silent) setLoadingUsers(false);
+      usersRequestInFlightRef.current = false;
+
+      if (!silent) {
+        setLoadingUsers(false);
+      }
     }
   }, []);
 
@@ -726,6 +990,10 @@ export default function GlobalChat() {
 
   const loadConversations = useCallback(
     async (silent = false) => {
+      if (conversationsRequestInFlightRef.current) return;
+
+      conversationsRequestInFlightRef.current = true;
+
       try {
         const response = await fetch(
           "/api/chat/conversations",
@@ -742,9 +1010,11 @@ export default function GlobalChat() {
         const data =
           (await response.json()) as ConversationsResponse;
 
-        const next = Array.isArray(data.conversations)
-          ? data.conversations
-          : [];
+        const next = uniqueById(
+          Array.isArray(data.conversations)
+            ? data.conversations
+            : [],
+        );
 
         setConversations(next);
 
@@ -761,31 +1031,47 @@ export default function GlobalChat() {
           const incomingConversation = next
             .filter((conversation) => {
               const last = conversation.lastMessage;
-              const previousId = previousLatestRef.current[conversation.id];
+
+              const previousId =
+                previousLatestRef.current[conversation.id];
+
               return Boolean(
                 last &&
-                previousId !== undefined &&
-                last.id > previousId &&
-                last.senderId !== currentUser?.id &&
-                conversation.id !== conversationIdRef.current,
+                  previousId !== undefined &&
+                  last.id > previousId &&
+                  last.senderId !== currentUserIdRef.current &&
+                  conversation.id !== conversationIdRef.current,
               );
             })
-            .sort((a, b) =>
-              new Date(b.lastMessage?.createdAt ?? 0).getTime() -
-              new Date(a.lastMessage?.createdAt ?? 0).getTime()
+            .sort(
+              (a, b) =>
+                new Date(
+                  b.lastMessage?.createdAt ?? 0,
+                ).getTime() -
+                new Date(
+                  a.lastMessage?.createdAt ?? 0,
+                ).getTime(),
             )[0];
 
           if (incomingConversation?.lastMessage) {
             const last = incomingConversation.lastMessage;
-            const sender = last.sender;
+
             setIncomingMessagePopup({
               conversationId: incomingConversation.id,
               senderName: last.senderName || "Pesan baru",
-              preview: getMessagePreview(last.message).slice(0, 140),
+              preview: getMessagePreview(last.message).slice(
+                0,
+                140,
+              ),
               messageId: last.id,
             });
+
             setNewMessagePulse(true);
-            window.setTimeout(() => setNewMessagePulse(false), 1200);
+
+            window.setTimeout(
+              () => setNewMessagePulse(false),
+              1200,
+            );
           }
         } else {
           initializedLatestRef.current = true;
@@ -800,9 +1086,11 @@ export default function GlobalChat() {
         if (!silent) {
           setError("Gagal mengambil percakapan.");
         }
+      } finally {
+        conversationsRequestInFlightRef.current = false;
       }
     },
-    [currentUser?.id],
+    [],
   );
 
   // ===================================================
@@ -811,6 +1099,20 @@ export default function GlobalChat() {
 
   const markAsRead = useCallback(
     async (conversationId: number) => {
+      const conversation = conversationsRef.current.find(
+        (item) => item.id === conversationId,
+      );
+
+      const last = conversation?.lastMessage;
+
+      if (
+        !last ||
+        last.senderId === currentUserIdRef.current ||
+        last.readAt
+      ) {
+        return;
+      }
+
       try {
         const response = await fetch("/api/chat/read", {
           method: "POST",
@@ -822,35 +1124,41 @@ export default function GlobalChat() {
 
         if (!response.ok) return;
 
-        setConversations((previous) =>
-          previous.map((conversation) => {
-            if (conversation.id !== conversationId) {
-              return conversation;
+        const readAt = new Date().toISOString();
+
+        setConversations((previous) => {
+          const next = previous.map((item) => {
+            if (item.id !== conversationId) {
+              return item;
             }
 
-            const last = conversation.lastMessage;
+            const latestMessage = item.lastMessage;
 
             if (
-              !last ||
-              last.senderId === currentUser?.id
+              !latestMessage ||
+              latestMessage.senderId === currentUserIdRef.current
             ) {
-              return conversation;
+              return item;
             }
 
             return {
-              ...conversation,
+              ...item,
               lastMessage: {
-                ...last,
-                readAt: new Date().toISOString(),
+                ...latestMessage,
+                readAt,
               },
             };
-          }),
-        );
+          });
+
+          conversationsRef.current = next;
+
+          return next;
+        });
       } catch (err) {
         console.error("markAsRead:", err);
       }
     },
-    [currentUser?.id],
+    [],
   );
 
   // ===================================================
@@ -891,9 +1199,11 @@ export default function GlobalChat() {
         }
 
         setMessages(
-          Array.isArray(data.messages)
-            ? data.messages
-            : [],
+          uniqueById(
+            Array.isArray(data.messages)
+              ? data.messages
+              : [],
+          ),
         );
 
         if (!silent) {
@@ -926,7 +1236,9 @@ export default function GlobalChat() {
 
   const openConversation = useCallback(
     async (conversationId: number) => {
-      requestGenerationRef.current++;
+      const generation =
+        ++requestGenerationRef.current;
+
       conversationIdRef.current = conversationId;
 
       setSelectedConversationId(conversationId);
@@ -954,15 +1266,18 @@ export default function GlobalChat() {
           (await response.json()) as MessagesResponse;
 
         if (
+          generation !== requestGenerationRef.current ||
           conversationId !== conversationIdRef.current
         ) {
           return;
         }
 
         setMessages(
-          Array.isArray(data.messages)
-            ? data.messages
-            : [],
+          uniqueById(
+            Array.isArray(data.messages)
+              ? data.messages
+              : [],
+          ),
         );
 
         window.setTimeout(
@@ -972,20 +1287,31 @@ export default function GlobalChat() {
 
         await markAsRead(conversationId);
 
-        window.setTimeout(
-          () => inputRef.current?.focus(),
-          120,
-        );
+        if (
+          generation === requestGenerationRef.current &&
+          conversationId === conversationIdRef.current
+        ) {
+          window.setTimeout(
+            () => inputRef.current?.focus(),
+            120,
+          );
+        }
       } catch (err) {
         console.error("openConversation:", err);
 
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Gagal membuka percakapan.",
-        );
+        if (
+          generation === requestGenerationRef.current &&
+          conversationId === conversationIdRef.current
+        ) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Gagal membuka percakapan.",
+          );
+        }
       } finally {
         if (
+          generation === requestGenerationRef.current &&
           conversationId === conversationIdRef.current
         ) {
           setLoadingMessages(false);
@@ -1042,12 +1368,18 @@ export default function GlobalChat() {
           throw new Error("Data percakapan tidak valid.");
         }
 
-        setConversations((previous) => [
-          conversation,
-          ...previous.filter(
-            (item) => item.id !== conversation.id,
-          ),
-        ]);
+        setConversations((previous) => {
+          const next = uniqueById([
+            conversation,
+            ...previous.filter(
+              (item) => item.id !== conversation.id,
+            ),
+          ]);
+
+          conversationsRef.current = next;
+
+          return next;
+        });
 
         await loadConversations(true);
         await openConversation(conversation.id);
@@ -1104,6 +1436,10 @@ export default function GlobalChat() {
       }
 
       const newMessage = data.message as ChatMessage;
+
+      if (!newMessage?.id) {
+        throw new Error("Respons pesan tidak valid.");
+      }
 
       setMessages((previous) => {
         if (
@@ -1318,19 +1654,48 @@ export default function GlobalChat() {
   // ===================================================
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
+    let active = true;
 
-      void loadUsers(true);
-      void loadConversations(true);
-    }, POLLING_INTERVAL);
+    let timeout: ReturnType<typeof setTimeout> | null = null;
 
-    return () => window.clearInterval(interval);
+    const poll = async () => {
+      if (!active) return;
+
+      if (document.visibilityState === "visible") {
+        await Promise.all([
+          loadUsers(true),
+          loadConversations(true),
+        ]);
+      }
+
+      if (active) {
+        timeout = setTimeout(poll, POLLING_INTERVAL);
+      }
+    };
+
+    timeout = setTimeout(poll, POLLING_INTERVAL);
+
+    return () => {
+      active = false;
+
+      if (timeout) {
+        clearTimeout(timeout);
+      }
+    };
   }, [loadUsers, loadConversations]);
+
+  // ===================================================
+  // INCOMING MESSAGE POPUP TIMEOUT
+  // ===================================================
 
   useEffect(() => {
     if (!incomingMessagePopup) return;
-    const timeout = window.setTimeout(() => setIncomingMessagePopup(null), 12000);
+
+    const timeout = window.setTimeout(
+      () => setIncomingMessagePopup(null),
+      12000,
+    );
+
     return () => window.clearTimeout(timeout);
   }, [incomingMessagePopup]);
 
@@ -1341,21 +1706,43 @@ export default function GlobalChat() {
   useEffect(() => {
     if (!open || !selectedConversationId) return;
 
+    let active = true;
+
+    let timeout: ReturnType<typeof setTimeout> | null = null;
+
     const conversationId = selectedConversationId;
 
-    const poll = () => {
-      if (document.visibilityState !== "visible") return;
+    const poll = async () => {
+      if (!active) return;
 
-      void loadMessages(conversationId, true);
-      void markAsRead(conversationId);
+      if (
+        document.visibilityState === "visible" &&
+        conversationIdRef.current === conversationId
+      ) {
+        await loadMessages(conversationId, true);
+
+        if (
+          active &&
+          conversationIdRef.current === conversationId
+        ) {
+          await markAsRead(conversationId);
+        }
+      }
+
+      if (active) {
+        timeout = setTimeout(poll, POLLING_INTERVAL);
+      }
     };
 
-    const interval = window.setInterval(
-      poll,
-      POLLING_INTERVAL,
-    );
+    timeout = setTimeout(poll, POLLING_INTERVAL);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      active = false;
+
+      if (timeout) {
+        clearTimeout(timeout);
+      }
+    };
   }, [
     open,
     selectedConversationId,
@@ -1443,32 +1830,56 @@ export default function GlobalChat() {
           <button
             type="button"
             onClick={() => {
-              const conversationId = incomingMessagePopup.conversationId;
+              const conversationId =
+                incomingMessagePopup.conversationId;
+
               setIncomingMessagePopup(null);
               setOpen(true);
               setMinimized(false);
+
               void openConversation(conversationId);
             }}
-            className="flex w-full items-center gap-3 rounded-2xl border border-emerald-100 bg-white/95 p-4 text-left shadow-[0_18px_55px_rgba(15,45,30,.22)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-[0_22px_60px_rgba(15,45,30,.28)] dark:border-emerald-800 dark:bg-[#142219]/95"
+            className="flex w-full items-center gap-3 rounded-2xl border border-emerald-200 bg-white/95 p-4 text-left shadow-[0_18px_55px_rgba(6,78,59,.22)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-[0_22px_60px_rgba(6,78,59,.28)] dark:border-emerald-800 dark:bg-[#10251B]/95"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 dark:bg-emerald-900/70 dark:text-emerald-300">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">
               <MessageCircle className="h-5 w-5" />
             </div>
+
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-extrabold text-emerald-800 dark:text-emerald-200">Pesan baru</span>
-                <span className="text-[10px] font-semibold text-slate-400">Sekarang</span>
+                <span className="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
+                  Pesan baru
+                </span>
+
+                <span className="text-[10px] font-semibold text-slate-400">
+                  Sekarang
+                </span>
               </div>
-              <div className="mt-1 truncate text-sm font-bold text-slate-800 dark:text-white">{incomingMessagePopup.senderName}</div>
-              <div className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-300">{incomingMessagePopup.preview || "Mengirim pesan..."}</div>
-              <div className="mt-2 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">Klik untuk membuka room chat →</div>
+
+              <div className="mt-1 truncate text-sm font-bold text-slate-800 dark:text-white">
+                {incomingMessagePopup.senderName}
+              </div>
+
+              <div className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-300">
+                {incomingMessagePopup.preview || "Mengirim pesan..."}
+              </div>
+
+              <div className="mt-2 text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300">
+                Klik untuk membuka room chat →
+              </div>
             </div>
+
             <span
               role="button"
               aria-label="Tutup notifikasi"
-              onClick={(event) => { event.stopPropagation(); setIncomingMessagePopup(null); }}
-              className="self-start rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-            ><X className="h-4 w-4" /></span>
+              onClick={(event) => {
+                event.stopPropagation();
+                setIncomingMessagePopup(null);
+              }}
+              className="self-start rounded-full p-1 text-slate-400 hover:bg-emerald-50 dark:hover:bg-emerald-950"
+            >
+              <X className="h-4 w-4" />
+            </span>
           </button>
         </div>
       )}
@@ -1490,7 +1901,7 @@ export default function GlobalChat() {
               setMinimized(false);
             }}
             aria-label="Buka MGB Chat"
-            className={`mgb-chat-pulse relative flex h-[60px] w-[60px] items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-700 text-white shadow-[0_8px_28px_rgba(5,150,105,.35)] transition hover:scale-105 hover:from-emerald-500 hover:via-emerald-600 hover:to-emerald-800 active:scale-95 ${
+            className={`mgb-chat-pulse relative flex h-[60px] w-[60px] items-center justify-center rounded-full bg-gradient-to-br from-[#065F46] via-[#047857] to-[#059669] text-white shadow-[0_8px_28px_rgba(6,78,59,.38)] transition hover:scale-105 hover:from-[#064E3B] hover:via-[#065F46] hover:to-[#047857] active:scale-95 ${
               newMessagePulse ? "mgb-chat-shake" : ""
             }`}
           >
@@ -1510,9 +1921,9 @@ export default function GlobalChat() {
           <button
             type="button"
             onClick={() => setMinimized(false)}
-            className="flex h-[56px] items-center gap-3 rounded-full border border-[#D9E6DD] bg-white px-3 pr-5 shadow-[0_8px_32px_rgba(24,60,42,.18)] transition hover:-translate-y-0.5"
+            className="flex h-[56px] items-center gap-3 rounded-full border border-[#C8DED0] bg-white px-3 pr-5 shadow-[0_8px_32px_rgba(6,78,59,.18)] transition hover:-translate-y-0.5"
           >
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-700 text-white">
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#065F46] via-[#047857] to-[#059669] text-white">
               <MessagesSquare className="h-5 w-5" />
 
               {unread && (
@@ -1523,11 +1934,11 @@ export default function GlobalChat() {
             </span>
 
             <span className="text-left">
-              <span className="block text-xs font-bold text-[#253D31]">
+              <span className="block text-xs font-bold text-[#123D2C]">
                 MGB Chat
               </span>
 
-              <span className="mt-0.5 block text-[10px] text-[#7D9185]">
+              <span className="mt-0.5 block text-[10px] text-[#6C8A78]">
                 {unread
                   ? `${totalUnread} pesan belum dibaca`
                   : "Komunikasi internal"}
@@ -1539,7 +1950,7 @@ export default function GlobalChat() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Tutup chat"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#63776A] shadow-md transition hover:bg-rose-50 hover:text-rose-600"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#527563] shadow-md transition hover:bg-rose-50 hover:text-rose-600"
           >
             <X className="h-4 w-4" />
           </button>
@@ -1555,13 +1966,13 @@ export default function GlobalChat() {
       {open && !minimized && (
         <section
           aria-label="MGB Chat"
-          className={`fixed bottom-0 left-0 right-0 z-[9999] flex h-[min(820px,100dvh)] flex-col overflow-hidden border border-[#D8E4DB] bg-white shadow-[0_15px_70px_rgba(22,52,37,.24)] sm:bottom-5 sm:left-auto sm:right-5 sm:h-[min(760px,calc(100dvh-40px))] sm:w-[440px] sm:max-w-[calc(100vw-40px)] sm:rounded-[18px] ${
+          className={`fixed bottom-0 left-0 right-0 z-[9999] flex h-[min(820px,100dvh)] flex-col overflow-hidden border border-[#C8DED0] bg-white shadow-[0_15px_70px_rgba(6,78,59,.24)] sm:bottom-5 sm:left-auto sm:right-5 sm:h-[min(760px,calc(100dvh-40px))] sm:w-[440px] sm:max-w-[calc(100vw-40px)] sm:rounded-[18px] ${
             selectedConversationId
               ? ""
-              : "dark:border-emerald-950 dark:bg-[#101A14] dark:text-emerald-50"
+              : "dark:border-emerald-950 dark:bg-[#0D1D14] dark:text-emerald-50"
           }`}
         >
-          <header className="relative z-20 flex shrink-0 items-center justify-between gap-2 bg-[#075E54] px-3 py-3 text-white sm:px-4">
+          <header className="relative z-20 flex shrink-0 items-center justify-between gap-2 bg-gradient-to-r from-[#064E3B] via-[#065F46] to-[#047857] px-3 py-3 text-white sm:px-4">
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
               {selectedConversationId ? (
                 <>
@@ -1583,9 +1994,9 @@ export default function GlobalChat() {
                     />
 
                     <span
-                      className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#075E54] ${
+                      className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#064E3B] ${
                         selectedUser?.online
-                          ? "bg-[#25D366]"
+                          ? "bg-[#34D399]"
                           : "bg-slate-300"
                       }`}
                     />
@@ -1617,7 +2028,7 @@ export default function GlobalChat() {
                     </div>
 
                     <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-white/75">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
                       {onlineCount} pengguna online
                     </div>
                   </div>
@@ -1648,7 +2059,7 @@ export default function GlobalChat() {
                   </button>
 
                   {menuOpen && (
-                    <div className="absolute right-0 top-10 z-50 w-48 overflow-hidden rounded-xl border border-[#E0E9E3] bg-white py-1 text-[#34483C] shadow-[0_10px_35px_rgba(20,50,35,.2)]">
+                    <div className="absolute right-0 top-10 z-50 w-48 overflow-hidden rounded-xl border border-[#D5E6DA] bg-white py-1 text-[#234B35] shadow-[0_10px_35px_rgba(6,78,59,.2)]">
                       <button
                         type="button"
                         disabled={
@@ -1665,6 +2076,7 @@ export default function GlobalChat() {
                         ) : (
                           <Trash2 className="h-4 w-4" />
                         )}
+
                         Bersihkan percakapan
                       </button>
                     </div>
@@ -1713,17 +2125,18 @@ export default function GlobalChat() {
             <>
               <div className="mgb-chat-wallpaper mgb-chat-scroll relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-4">
                 <div className="sticky top-0 z-10 mb-4 flex justify-center">
-                  <span className="rounded-lg bg-[#FDF8E8] px-3 py-1.5 text-center text-[9px] leading-4 text-[#7B7057] shadow-sm">
+                  <span className="rounded-lg border border-[#E4DCCF] bg-[#F8F4EC]/95 px-3 py-1.5 text-center text-[9px] leading-4 text-[#756B5C] shadow-sm backdrop-blur-sm">
                     <ShieldCheck className="mr-1 inline h-3 w-3" />
                     Pesan komunikasi internal MGB
                   </span>
                 </div>
 
                 {loadingMessages && messages.length === 0 && (
-                  <div className="flex min-h-48 flex-col items-center justify-center gap-3 text-[#71847A]">
+                  <div className="flex min-h-48 flex-col items-center justify-center gap-3 text-[#527563]">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/80 shadow-sm">
-                      <MessagesSquare className="h-5 w-5 animate-pulse text-[#128C7E]" />
+                      <MessagesSquare className="h-5 w-5 animate-pulse text-[#047857]" />
                     </span>
+
                     <span className="text-xs">
                       Memuat percakapan...
                     </span>
@@ -1732,15 +2145,15 @@ export default function GlobalChat() {
 
                 {!loadingMessages && messages.length === 0 && (
                   <div className="flex min-h-52 flex-col items-center justify-center px-5 text-center">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/85 text-[#128C7E] shadow-sm">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/85 text-[#047857] shadow-sm">
                       <MessageCircle className="h-6 w-6" />
                     </div>
 
-                    <div className="mt-3 text-sm font-bold text-[#405348]">
+                    <div className="mt-3 text-sm font-bold text-[#234B35]">
                       Mulai percakapan
                     </div>
 
-                    <p className="mt-1 max-w-[240px] text-[11px] leading-5 text-[#718176]">
+                    <p className="mt-1 max-w-[240px] text-[11px] leading-5 text-[#668171]">
                       Kirim pesan pertama kepada{" "}
                       {selectedUser?.fullname || "rekan kerja"}.
                     </p>
@@ -1749,17 +2162,27 @@ export default function GlobalChat() {
 
                 <div className="relative space-y-2.5">
                   {messages.map((message) => {
-                    const callEvent = parseCallHistoryEvent(message.message);
+                    const callEvent = parseCallHistoryEvent(
+                      message.message,
+                    );
+
                     if (callEvent) {
-                      return <CallHistoryCard key={message.id} event={callEvent} createdAt={message.createdAt} />;
+                      return (
+                        <CallHistoryCard
+                          key={message.id}
+                          event={callEvent}
+                          createdAt={message.createdAt}
+                        />
+                      );
                     }
-                    if (isCallHistoryMessage(message.message)) return null;
+
+                    if (isCallHistoryMessage(message.message)) {
+                      return null;
+                    }
 
                     const mine =
                       message.senderId === currentUser?.id;
 
-                    // FOTO DAN NAMA PENGIRIM:
-                    // Prioritaskan data sender, fallback ke users.
                     const senderProfile = getChatUserProfile(
                       message.senderId,
                       users,
@@ -1770,7 +2193,9 @@ export default function GlobalChat() {
                       <div
                         key={message.id}
                         className={`group flex items-end gap-1.5 ${
-                          mine ? "justify-end" : "justify-start"
+                          mine
+                            ? "justify-end"
+                            : "justify-start"
                         }`}
                       >
                         {!mine && (
@@ -1784,11 +2209,13 @@ export default function GlobalChat() {
 
                         <div
                           className={`flex max-w-[86%] flex-col ${
-                            mine ? "items-end" : "items-start"
+                            mine
+                              ? "items-end"
+                              : "items-start"
                           }`}
                         >
                           {!mine && (
-                            <span className="mb-1 ml-2 text-[10px] font-bold text-[#54776B]">
+                            <span className="mb-1 ml-2 text-[10px] font-bold text-[#28664A]">
                               {senderProfile.fullname}
                             </span>
                           )}
@@ -1796,8 +2223,8 @@ export default function GlobalChat() {
                           <div
                             className={`relative min-w-[78px] rounded-[10px] px-2.5 pb-1.5 pt-2 shadow-[0_2px_5px_rgba(15,50,30,.10)] ${
                               mine
-                                ? "rounded-br-[3px] border border-emerald-400/30 bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-700 text-white shadow-[0_3px_10px_rgba(5,150,105,.20)]"
-                                : "rounded-bl-[3px] bg-white text-[#293B31]"
+                                ? "rounded-br-[3px] border border-emerald-300/30 bg-gradient-to-br from-[#065F46] via-[#047857] to-[#059669] text-white shadow-[0_3px_10px_rgba(6,78,59,.24)]"
+                                : "rounded-bl-[3px] border border-[#E8E3DA] bg-[#FFFCF7] text-[#193D2B]"
                             }`}
                           >
                             {mine && (
@@ -1811,7 +2238,7 @@ export default function GlobalChat() {
                                 }
                                 title="Hapus pesan"
                                 aria-label="Hapus pesan ini"
-                                className="absolute -right-1.5 -top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-[#E5EDE6] bg-white text-rose-500 opacity-100 shadow-sm transition hover:bg-rose-50 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+                                className="absolute -right-1.5 -top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-[#D5E6DA] bg-white text-rose-500 opacity-100 shadow-sm transition hover:bg-rose-50 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
                               >
                                 {deletingMessageId === message.id ? (
                                   <span className="h-3 w-3 animate-spin rounded-full border-2 border-rose-200 border-t-rose-500" />
@@ -1830,7 +2257,7 @@ export default function GlobalChat() {
                                 className={`text-[9px] ${
                                   mine
                                     ? "text-white/75"
-                                    : "text-[#7D8A80]"
+                                    : "text-[#718C7C]"
                                 }`}
                               >
                                 {formatTime(message.createdAt)}
@@ -1838,7 +2265,7 @@ export default function GlobalChat() {
 
                               {mine &&
                                 (message.readAt ? (
-                                  <CheckCheck className="h-3.5 w-3.5 text-emerald-100" />
+                                  <CheckCheck className="h-3.5 w-3.5 text-emerald-200" />
                                 ) : (
                                   <Check className="h-3.5 w-3.5 text-white/80" />
                                 ))}
@@ -1846,7 +2273,7 @@ export default function GlobalChat() {
                           </div>
 
                           {mine && message.readAt && (
-                            <span className="mt-0.5 mr-1 text-[9px] text-[#638678]">
+                            <span className="mt-0.5 mr-1 text-[9px] text-[#477A5C]">
                               Sudah dibaca
                             </span>
                           )}
@@ -1859,18 +2286,18 @@ export default function GlobalChat() {
                 <div ref={messagesEndRef} />
               </div>
 
-              <footer className="relative z-20 shrink-0 border-t border-[#E1E9E3] bg-[#F0F2F0] px-2.5 py-2.5 pb-[calc(.625rem+env(safe-area-inset-bottom))] sm:px-3">
+              <footer className="relative z-20 shrink-0 border-t border-[#D5E5D9] bg-[#EDF4EF] px-2.5 py-2.5 pb-[calc(.625rem+env(safe-area-inset-bottom))] sm:px-3">
                 {showEmojiPicker && (
-                  <div className="mb-2 rounded-2xl border border-[#DDE7DF] bg-white p-3 shadow-[0_8px_25px_rgba(30,60,42,.12)]">
+                  <div className="mb-2 rounded-2xl border border-[#D1E3D6] bg-white p-3 shadow-[0_8px_25px_rgba(6,78,59,.12)]">
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#6C8174]">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#35664B]">
                         Pilih emoji
                       </span>
 
                       <button
                         type="button"
                         onClick={() => setShowEmojiPicker(false)}
-                        className="rounded-full p-1 text-[#84958A] hover:bg-[#F1F5F2]"
+                        className="rounded-full p-1 text-[#789181] hover:bg-[#EAF3EC]"
                         aria-label="Tutup emoji"
                       >
                         <X className="h-4 w-4" />
@@ -1886,9 +2313,10 @@ export default function GlobalChat() {
                             setMessageInput(
                               (previous) => previous + emoji,
                             );
+
                             inputRef.current?.focus();
                           }}
-                          className="flex h-8 items-center justify-center rounded-lg text-lg transition hover:bg-[#EAF5EC] active:scale-90"
+                          className="flex h-8 items-center justify-center rounded-lg text-lg transition hover:bg-[#E4F2E8] active:scale-90"
                           aria-label={`Tambah emoji ${emoji}`}
                         >
                           {emoji}
@@ -1908,14 +2336,14 @@ export default function GlobalChat() {
                     aria-expanded={showEmojiPicker}
                     className={`mb-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
                       showEmojiPicker
-                        ? "bg-[#D8EDE0] text-[#087E69]"
-                        : "text-[#64776B] hover:bg-white/70"
+                        ? "bg-[#D6EBDD] text-[#065F46]"
+                        : "text-[#527563] hover:bg-white/70"
                     }`}
                   >
                     <Smile className="h-[23px] w-[23px]" />
                   </button>
 
-                  <div className="flex min-h-11 min-w-0 flex-1 items-center rounded-[24px] border border-[#E0E7E1] bg-white px-3 shadow-[0_1px_2px_rgba(0,0,0,.04)] focus-within:border-[#A6CDB4]">
+                  <div className="flex min-h-11 min-w-0 flex-1 items-center rounded-[24px] border border-[#D4E3D8] bg-white px-3 shadow-[0_1px_2px_rgba(0,0,0,.04)] focus-within:border-[#7DB494]">
                     <input
                       ref={inputRef}
                       value={messageInput}
@@ -1926,7 +2354,7 @@ export default function GlobalChat() {
                       placeholder="Ketik pesan"
                       maxLength={5000}
                       disabled={sending}
-                      className="min-w-0 flex-1 bg-transparent py-2.5 text-xs text-[#2F4538] outline-none placeholder:text-[#93A096]"
+                      className="min-w-0 flex-1 bg-transparent py-2.5 text-xs text-[#193D2B] outline-none placeholder:text-[#829A89]"
                     />
 
                     {messageInput.length > 0 && (
@@ -1934,7 +2362,7 @@ export default function GlobalChat() {
                         type="button"
                         onClick={() => setMessageInput("")}
                         aria-label="Hapus teks"
-                        className="ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#8A9B8F] hover:bg-[#F0F4F1]"
+                        className="ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#789181] hover:bg-[#EAF3EC]"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -1948,7 +2376,7 @@ export default function GlobalChat() {
                       sending || !messageInput.trim()
                     }
                     aria-label="Kirim pesan"
-                    className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-700 text-white shadow-[0_4px_12px_rgba(5,150,105,.22)] transition hover:from-emerald-500 hover:via-emerald-600 hover:to-emerald-800 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#065F46] via-[#047857] to-[#059669] text-white shadow-[0_4px_12px_rgba(6,78,59,.25)] transition hover:from-[#064E3B] hover:via-[#065F46] hover:to-[#047857] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {sending ? (
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -1958,7 +2386,7 @@ export default function GlobalChat() {
                   </button>
                 </div>
 
-                <div className="mt-1.5 flex items-center justify-between px-2 text-[9px] text-[#91A096]">
+                <div className="mt-1.5 flex items-center justify-between px-2 text-[9px] text-[#789181]">
                   <span>Enter untuk mengirim</span>
                   <span>{messageInput.length}/5000</span>
                 </div>
@@ -1966,9 +2394,9 @@ export default function GlobalChat() {
             </>
           ) : (
             <>
-              <div className="shrink-0 border-b border-[#E7ECE8] bg-white px-3 py-3 dark:border-emerald-900/60 dark:bg-[#101A14]">
-                <div className="flex items-center gap-2.5 rounded-full border border-[#E0E8E1] bg-[#F6F8F6] px-3.5 py-2.5 transition focus-within:border-[#B5D4BF] focus-within:bg-white dark:border-emerald-900/70 dark:bg-[#17251C] dark:focus-within:border-emerald-600 dark:focus-within:bg-[#1B2C21]">
-                  <Search className="h-[17px] w-[17px] shrink-0 text-[#809187] dark:text-emerald-300/70" />
+              <div className="shrink-0 border-b border-[#DCE9DF] bg-white px-3 py-3 dark:border-emerald-900/60 dark:bg-[#0D1D14]">
+                <div className="flex items-center gap-2.5 rounded-full border border-[#D5E5D9] bg-[#F1F7F2] px-3.5 py-2.5 transition focus-within:border-[#91BFA1] focus-within:bg-white dark:border-emerald-900/70 dark:bg-[#14291D] dark:focus-within:border-emerald-600 dark:focus-within:bg-[#193524]">
+                  <Search className="h-[17px] w-[17px] shrink-0 text-[#648472] dark:text-emerald-300/70" />
 
                   <input
                     value={search}
@@ -1976,7 +2404,7 @@ export default function GlobalChat() {
                       setSearch(event.target.value)
                     }
                     placeholder="Cari nama atau pesan..."
-                    className="min-w-0 flex-1 bg-transparent text-xs text-[#344A3C] outline-none placeholder:text-[#96A39A] dark:text-emerald-50 dark:placeholder:text-emerald-200/40"
+                    className="min-w-0 flex-1 bg-transparent text-xs text-[#234B35] outline-none placeholder:text-[#829A89] dark:text-emerald-50 dark:placeholder:text-emerald-200/40"
                   />
 
                   {search && (
@@ -1985,13 +2413,13 @@ export default function GlobalChat() {
                       onClick={() => setSearch("")}
                       aria-label="Hapus pencarian"
                     >
-                      <X className="h-4 w-4 text-[#87988D] dark:text-emerald-300/70" />
+                      <X className="h-4 w-4 text-[#648472] dark:text-emerald-300/70" />
                     </button>
                   )}
                 </div>
               </div>
 
-              <div className="mgb-chat-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white dark:bg-[#101A14]">
+              <div className="mgb-chat-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white dark:bg-[#0D1D14]">
                 {filteredConversations.length > 0 && (
                   <section>
                     <SectionLabel
@@ -2023,8 +2451,8 @@ export default function GlobalChat() {
 
                       const isUnread = Boolean(
                         last &&
-                        last.senderId !== currentUser?.id &&
-                        !last.readAt,
+                          last.senderId !== currentUser?.id &&
+                          !last.readAt,
                       );
 
                       const lastPreview = getMessagePreview(
@@ -2038,9 +2466,9 @@ export default function GlobalChat() {
                           onClick={() =>
                             void openConversation(conversation.id)
                           }
-                          className={`flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-[#F5F8F5] active:bg-[#EBF4ED] dark:hover:bg-emerald-900/25 dark:active:bg-emerald-900/40 ${
+                          className={`flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-[#EFF7F1] active:bg-[#E3F1E7] dark:hover:bg-emerald-900/25 dark:active:bg-emerald-900/40 ${
                             isUnread
-                              ? "bg-[#FAFCFA] dark:bg-emerald-950/35"
+                              ? "bg-[#F5FAF6] dark:bg-emerald-950/35"
                               : ""
                           }`}
                         >
@@ -2056,21 +2484,21 @@ export default function GlobalChat() {
                             />
 
                             <span
-                              className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-[#101A14] ${
+                              className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-[#0D1D14] ${
                                 person.online
-                                  ? "bg-[#25D366]"
-                                  : "bg-[#CBD5CE]"
+                                  ? "bg-[#34D399]"
+                                  : "bg-[#B8C9BD]"
                               }`}
                             />
                           </div>
 
-                          <div className="min-w-0 flex-1 border-b border-[#EDF1ED] pb-3 dark:border-emerald-900/50">
+                          <div className="min-w-0 flex-1 border-b border-[#E5EEE7] pb-3 dark:border-emerald-900/50">
                             <div className="flex items-center justify-between gap-2">
                               <span
                                 className={`truncate text-[12px] ${
                                   isUnread
-                                    ? "font-extrabold text-[#253D30] dark:text-emerald-50"
-                                    : "font-bold text-[#405248] dark:text-emerald-100/90"
+                                    ? "font-extrabold text-[#123D2C] dark:text-emerald-50"
+                                    : "font-bold text-[#355B43] dark:text-emerald-100/90"
                                 }`}
                               >
                                 {person.fullname ||
@@ -2081,8 +2509,8 @@ export default function GlobalChat() {
                               <span
                                 className={`shrink-0 text-[9px] ${
                                   isUnread
-                                    ? "font-bold text-[#128C7E] dark:text-emerald-300"
-                                    : "text-[#91A096] dark:text-emerald-200/50"
+                                    ? "font-bold text-[#047857] dark:text-emerald-300"
+                                    : "text-[#829A89] dark:text-emerald-200/50"
                                 }`}
                               >
                                 {formatConversationTime(
@@ -2094,16 +2522,16 @@ export default function GlobalChat() {
                             <div className="mt-1.5 flex items-center gap-1.5">
                               {last?.senderId === currentUser?.id &&
                                 (last.readAt ? (
-                                  <CheckCheck className="h-3.5 w-3.5 shrink-0 text-[#34A8D8]" />
+                                  <CheckCheck className="h-3.5 w-3.5 shrink-0 text-[#059669]" />
                                 ) : (
-                                  <Check className="h-3.5 w-3.5 shrink-0 text-[#84958A] dark:text-emerald-300/60" />
+                                  <Check className="h-3.5 w-3.5 shrink-0 text-[#789181] dark:text-emerald-300/60" />
                                 ))}
 
                               <span
                                 className={`min-w-0 flex-1 truncate text-[10px] ${
                                   isUnread
-                                    ? "font-bold text-[#52685A] dark:text-emerald-100/90"
-                                    : "text-[#8A998F] dark:text-emerald-200/55"
+                                    ? "font-bold text-[#456650] dark:text-emerald-100/90"
+                                    : "text-[#829A89] dark:text-emerald-200/55"
                                 }`}
                               >
                                 {last
@@ -2116,7 +2544,7 @@ export default function GlobalChat() {
                               </span>
 
                               {isUnread && (
-                                <span className="mgb-chat-pop flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-700 px-1 text-[9px] font-extrabold text-white shadow-sm">
+                                <span className="mgb-chat-pop flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#065F46] to-[#059669] px-1 text-[9px] font-extrabold text-white shadow-sm">
                                   1
                                 </span>
                               )}
@@ -2143,11 +2571,11 @@ export default function GlobalChat() {
                           key={item}
                           className="flex animate-pulse items-center gap-3"
                         >
-                          <div className="h-12 w-12 rounded-full bg-[#EDF2EE] dark:bg-emerald-950/80" />
+                          <div className="h-12 w-12 rounded-full bg-[#E5EEE7] dark:bg-emerald-950/80" />
 
                           <div className="flex-1 space-y-2">
-                            <div className="h-3 w-28 rounded-full bg-[#EDF2EE] dark:bg-emerald-950/80" />
-                            <div className="h-2 w-20 rounded-full bg-[#F1F4F2] dark:bg-emerald-950/60" />
+                            <div className="h-3 w-28 rounded-full bg-[#E5EEE7] dark:bg-emerald-950/80" />
+                            <div className="h-2 w-20 rounded-full bg-[#EDF4EF] dark:bg-emerald-950/60" />
                           </div>
                         </div>
                       ))}
@@ -2157,15 +2585,15 @@ export default function GlobalChat() {
                   {!loadingUsers &&
                     filteredUsers.length === 0 && (
                       <div className="px-5 py-10 text-center">
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F1F6F2] text-[#82988A] dark:bg-emerald-950/70 dark:text-emerald-300/60">
+                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EDF5EF] text-[#648472] dark:bg-emerald-950/70 dark:text-emerald-300/60">
                           <Search className="h-5 w-5" />
                         </div>
 
-                        <p className="mt-3 text-xs font-bold text-[#52675A] dark:text-emerald-100">
+                        <p className="mt-3 text-xs font-bold text-[#355B43] dark:text-emerald-100">
                           Pengguna tidak ditemukan
                         </p>
 
-                        <p className="mt-1 text-[10px] text-[#96A49A] dark:text-emerald-200/50">
+                        <p className="mt-1 text-[10px] text-[#829A89] dark:text-emerald-200/50">
                           Coba kata pencarian yang lain.
                         </p>
                       </div>
@@ -2178,7 +2606,7 @@ export default function GlobalChat() {
                       onClick={() =>
                         void startConversation(user.id)
                       }
-                      className="flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-[#F5F8F5] active:bg-[#EBF4ED] dark:hover:bg-emerald-900/25 dark:active:bg-emerald-900/40"
+                      className="flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-[#EFF7F1] active:bg-[#E3F1E7] dark:hover:bg-emerald-900/25 dark:active:bg-emerald-900/40"
                     >
                       <div className="relative shrink-0">
                         <UserAvatar
@@ -2189,20 +2617,20 @@ export default function GlobalChat() {
                         />
 
                         <span
-                          className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-[#101A14] ${
+                          className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-[#0D1D14] ${
                             user.online
-                              ? "bg-[#25D366]"
-                              : "bg-[#CBD5CE]"
+                              ? "bg-[#34D399]"
+                              : "bg-[#B8C9BD]"
                           }`}
                         />
                       </div>
 
-                      <div className="min-w-0 flex-1 border-b border-[#EDF1ED] pb-3 dark:border-emerald-900/50">
-                        <div className="truncate text-xs font-bold text-[#344B3C] dark:text-emerald-50">
+                      <div className="min-w-0 flex-1 border-b border-[#E5EEE7] pb-3 dark:border-emerald-900/50">
+                        <div className="truncate text-xs font-bold text-[#234B35] dark:text-emerald-50">
                           {user.fullname}
                         </div>
 
-                        <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[10px] text-[#8B9A90] dark:text-emerald-200/55">
+                        <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[10px] text-[#829A89] dark:text-emerald-200/55">
                           <span className="truncate">
                             {getRoleLabel(user.role)}
                           </span>
@@ -2210,6 +2638,7 @@ export default function GlobalChat() {
                           {user.outlet?.name && (
                             <>
                               <span>·</span>
+
                               <span className="truncate">
                                 {user.outlet.name}
                               </span>
@@ -2221,8 +2650,8 @@ export default function GlobalChat() {
                       <span
                         className={`shrink-0 rounded-full px-2 py-1 text-[8px] font-extrabold ${
                           user.online
-                            ? "bg-[#E4F7E9] text-[#16804A] dark:bg-emerald-900/60 dark:text-emerald-300"
-                            : "bg-[#F1F3F1] text-[#89968D] dark:bg-slate-800 dark:text-slate-400"
+                            ? "bg-[#DDF4E5] text-[#087443] dark:bg-emerald-900/60 dark:text-emerald-300"
+                            : "bg-[#EDF2EE] text-[#829187] dark:bg-slate-800 dark:text-slate-400"
                         }`}
                       >
                         {user.online ? "ONLINE" : "OFFLINE"}
@@ -2232,16 +2661,16 @@ export default function GlobalChat() {
                 </section>
               </div>
 
-              <footer className="flex shrink-0 items-center justify-between border-t border-[#E3EAE4] bg-[#F7F9F7] px-4 py-3 dark:border-emerald-900/60 dark:bg-[#142219]">
-                <div className="flex items-center gap-2 text-[9px] text-[#809186] dark:text-emerald-200/60">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#128C7E] dark:text-emerald-400" />
+              <footer className="flex shrink-0 items-center justify-between border-t border-[#DCE9DF] bg-[#F1F7F2] px-4 py-3 dark:border-emerald-900/60 dark:bg-[#10251B]">
+                <div className="flex items-center gap-2 text-[9px] text-[#648472] dark:text-emerald-200/60">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#047857] dark:text-emerald-400" />
                   MGB ERP Internal Chat
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[9px] font-bold text-[#16804A] dark:text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+                <div className="flex items-center gap-1.5 text-[9px] font-bold text-[#087443] dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
                   Aktif
-                  <ChevronDown className="ml-0.5 h-3.5 w-3.5 text-[#9BA89F] dark:text-emerald-200/50" />
+                  <ChevronDown className="ml-0.5 h-3.5 w-3.5 text-[#829A89] dark:text-emerald-200/50" />
                 </div>
               </footer>
             </>

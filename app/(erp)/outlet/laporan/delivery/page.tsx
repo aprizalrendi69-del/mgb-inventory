@@ -393,49 +393,25 @@ export default function OutletDeliveryReportPage() {
   // PRICE
   // =====================================================
 
-  function getItemPrice(
-    item: DeliveryItem
-  ) {
-    const deliveryPrice =
-      Number(item.price || 0);
-
-    if (deliveryPrice > 0) {
-      return deliveryPrice;
-    }
-
-    const sellingPrice =
-      Number(
-        item.barang?.sellingPrice || 0
-      );
-
-    if (sellingPrice > 0) {
-      return sellingPrice;
-    }
-
-    return Number(
-      item.barang?.purchasePrice || 0
-    );
+  function getItemPrice(item: DeliveryItem) {
+    // Harga laporan wajib mengikuti snapshot DeliveryItem,
+    // bukan harga master barang yang dapat berubah setelah transaksi.
+    const price = Number(item.price ?? 0);
+    return Number.isFinite(price) ? price : 0;
   }
 
   // =====================================================
   // SUBTOTAL
   // =====================================================
 
-  function getItemSubtotal(
-    item: DeliveryItem
-  ) {
-    const subtotal =
-      Number(item.subtotal || 0);
-
-    if (subtotal > 0) {
+  function getItemSubtotal(item: DeliveryItem) {
+    const subtotal = Number(item.subtotal ?? 0);
+    if (Number.isFinite(subtotal) && subtotal !== 0) {
       return subtotal;
     }
-
-    return (
-      Number(item.qty || 0) *
-      getItemPrice(item)
-    );
+    return Number(item.qty || 0) * getItemPrice(item);
   }
+
 
   // =====================================================
   // TOTAL DO

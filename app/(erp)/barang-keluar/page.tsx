@@ -85,6 +85,7 @@ export default function BarangKeluarPage() {
   // =========================================================
 
   const [deliveryRequests, setDeliveryRequests] = useState<any[]>([]);
+  const [showDeliveryRequestCart, setShowDeliveryRequestCart] = useState(false);
   const [loadingRequests, setLoadingRequests] = useState(false);
   const [requestStatusFilter, setRequestStatusFilter] = useState("ALL");
 
@@ -262,6 +263,16 @@ export default function BarangKeluarPage() {
 
   useEffect(() => {
     loadDeliveryRequests();
+  }, [requestStatusFilter]);
+
+  // Pantau request baru dari outlet secara berkala tanpa perlu reload halaman.
+  // Data hanya dibaca; tidak ada perubahan pada transaksi maupun stock.
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      loadDeliveryRequests();
+    }, 20000);
+
+    return () => window.clearInterval(intervalId);
   }, [requestStatusFilter]);
 
   // =========================================================
@@ -2910,21 +2921,31 @@ export default function BarangKeluarPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="hidden items-center gap-3 rounded-[22px] border border-[#DDE8E1] bg-[#FAF9F6] px-4 py-3 sm:flex dark:border-[#2E4038] dark:bg-[#111B17] dark:border-[#34453D] dark:bg-[#18241F]">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
-                  <ShoppingCart size={17} />
-                </div>
+              <button
+                type="button"
+                onClick={() => setShowDeliveryRequestCart(true)}
+                className="group relative flex items-center gap-3 rounded-[22px] border border-[#CFE0D5] bg-white px-4 py-3 text-left shadow-[0_8px_30px_rgba(23,58,47,0.07)] transition hover:-translate-y-0.5 hover:border-[#8FB49C] hover:shadow-[0_14px_35px_rgba(23,58,47,0.12)] dark:border-[#344F42] dark:bg-[#14221C]"
+                aria-label="Buka keranjang Delivery Request"
+              >
+                <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3ED] text-[#386A52] dark:bg-[#20372C] dark:text-[#8ED0AA]">
+                  <ShoppingCart size={18} />
+                  {deliveryRequests.length > 0 && (
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-[#D97735] px-1 text-[9px] font-black text-white dark:border-[#14221C]">
+                      {deliveryRequests.length > 99 ? "99+" : deliveryRequests.length}
+                    </span>
+                  )}
+                </span>
 
-                <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
-                    Keranjang
-                  </p>
-
-                  <p className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
-                    {cart.length} jenis barang
-                  </p>
-                </div>
-              </div>
+                <span>
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#789184] dark:text-[#91A99B]">
+                    Keranjang Request
+                  </span>
+                  <span className="mt-0.5 block text-sm font-black text-[#173A2F] dark:text-[#E5F1EB]">
+                    {loadingRequests ? "Memuat..." : `${deliveryRequests.length} permintaan`}
+                  </span>
+                </span>
+                <ArrowRight size={15} className="ml-1 text-[#8BA596] transition group-hover:translate-x-0.5" />
+              </button>
 
               <div className="flex items-center gap-2 rounded-[22px] border border-[#DDE8E1] bg-white px-4 py-3 shadow-[0_8px_30px_rgba(23,58,47,0.055)] dark:border-[#2E4038] dark:bg-[#101A16] dark:border-[#34453D]">
                 <div className="h-2 w-2 rounded-full bg-[#5F8A72] dark:bg-[#4F8F73]" />
@@ -2953,17 +2974,28 @@ export default function BarangKeluarPage() {
 
                 <div>
                   <h2 className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
-                    Request Pengiriman Outlet
+                    Keranjang Delivery Request
                   </h2>
 
                   <p className="mt-0.5 text-xs text-gray-500 dark:text-[#93A69D]">
-                    Request dari outlet masuk ke sini sebelum
-                    diproses menjadi Delivery Order.
+                    Semua permintaan outlet terkumpul di sini. Buka keranjang untuk melihat dan memprosesnya.
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => setShowDeliveryRequestCart((value) => !value)}
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#173A2F] px-4 text-xs font-black text-white shadow-[0_8px_20px_rgba(23,58,47,0.13)] transition hover:bg-[#285744] dark:bg-[#356B58] dark:hover:bg-[#43806A]"
+                >
+                  <ShoppingCart size={14} />
+                  {showDeliveryRequestCart ? "Tutup Keranjang" : "Buka Keranjang"}
+                  <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px]">
+                    {deliveryRequests.length}
+                  </span>
+                </button>
+
                 <select
                   value={requestStatusFilter}
                   onChange={(e) =>
@@ -3070,7 +3102,22 @@ export default function BarangKeluarPage() {
             </div>
           )}
 
+          {showDeliveryRequestCart ? (
           <div className="p-5 md:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DDE8E1] bg-[#F7FAF8] px-4 py-3 dark:border-[#34453D] dark:bg-[#17241F]">
+              <div className="flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F0E9] text-[#386A52] dark:bg-[#20372C] dark:text-[#8ED0AA]">
+                  <ClipboardList size={16} />
+                </span>
+                <div>
+                  <p className="text-xs font-black text-[#173A2F] dark:text-[#E5F1EB]">Permintaan masuk</p>
+                  <p className="text-[10px] text-[#789184] dark:text-[#91A99B]">Diperbarui otomatis setiap 20 detik</p>
+                </div>
+              </div>
+              <span className="rounded-full border border-[#CFE0D5] bg-white px-3 py-1.5 text-[10px] font-black text-[#386A52] dark:border-[#344F42] dark:bg-[#14221C] dark:text-[#8ED0AA]">
+                {deliveryRequests.length} request aktif
+              </span>
+            </div>
             {loadingRequests ? (
               <div className="flex min-h-[180px] items-center justify-center">
                 <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-[#93A69D]">
@@ -3493,6 +3540,30 @@ export default function BarangKeluarPage() {
               </div>
             )}
           </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowDeliveryRequestCart(true)}
+              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-[#F8FAF8] dark:hover:bg-[#17241F] md:px-6"
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3ED] text-[#386A52] dark:bg-[#20372C] dark:text-[#8ED0AA]">
+                  <ShoppingCart size={18} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-black text-[#173A2F] dark:text-[#E5F1EB]">
+                    {loadingRequests ? "Memeriksa permintaan outlet..." : deliveryRequests.length > 0 ? `${deliveryRequests.length} Delivery Request menunggu dibuka` : "Keranjang Delivery Request kosong"}
+                  </span>
+                  <span className="mt-1 block text-xs text-gray-500 dark:text-[#93A69D]">
+                    {deliveryRequests.length > 0 ? "Tekan untuk melihat detail, validasi stock, approve, dan proses Delivery." : "Permintaan baru dari outlet akan muncul otomatis di keranjang ini."}
+                  </span>
+                </span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#CFE0D5] bg-white px-3.5 py-2.5 text-xs font-black text-[#386A52] transition hover:bg-[#EEF6F0] dark:border-[#344F42] dark:bg-[#14221C] dark:text-[#8ED0AA]">
+                Buka <ArrowRight size={14} />
+              </span>
+            </button>
+          )}
         </section>
 
         {/* =====================================================

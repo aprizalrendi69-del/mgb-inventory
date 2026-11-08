@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireCentralReportAccess } from "@/lib/report-auth";
 
 
 export async function GET(req:Request){
 
 try{
+    const access = await requireCentralReportAccess();
+    if (access.response) return access.response;
+
 
 
 const {searchParams}=new URL(req.url);
@@ -43,7 +47,7 @@ const employees =
 await prisma.employee.findMany({
 
 where:{
-active:true
+  attendances: { some: { date: { gte: start, lte: end } } },
 },
 
 include:{

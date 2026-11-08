@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireCentralReportAccess } from "@/lib/report-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,9 @@ const errorResponse = (message: string, status = 400) =>
 
 export async function GET(req: NextRequest) {
   try {
+    const access = await requireCentralReportAccess();
+    if (access.response) return access.response;
+
     const { searchParams } = req.nextUrl;
 
     const type = searchParams.get("type")?.trim().toLowerCase();
@@ -239,11 +243,11 @@ export async function GET(req: NextRequest) {
     // =========================================================
 
     if (type === "barang-keluar") {
-      const where = dateFilter
-        ? {
-            deliveryDate: dateFilter,
-          }
-        : {};
+      const where: any = {
+        status: { in: ["RELEASED", "DELIVERED"] },
+        voidedAt: null,
+        ...(dateFilter ? { deliveryDate: dateFilter } : {}),
+      };
 
       const [total, deliveries] = await Promise.all([
         prisma.delivery.count({ where }),
