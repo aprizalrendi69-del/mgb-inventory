@@ -4,32 +4,46 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ChangeEvent,
   type FormEvent,
+  type ReactNode,
 } from "react";
 
 import {
+  Activity,
+  Bookmark,
   Camera,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
   Heart,
+  Home,
   ImagePlus,
   Loader2,
   MessageCircle,
+  MoreHorizontal,
+  Moon,
   Plus,
   RefreshCw,
+  Search,
   Send,
+  Settings2,
   Sparkles,
+  Sun,
   Trash2,
-  X,
-  Smile,
+  UserRound,
   Users,
-  Image as ImageIcon,
-  CheckCircle2,
-  Globe2,
-  Clock3,
-  MessageSquare,
+  X,
 } from "lucide-react";
+
+/* =========================================================
+   MGB COMMUNITY — PREMIUM SOCIAL EXPERIENCE
+   Theme: Forest Green / Emerald
+========================================================= */
 
 type Person = {
   id: number;
@@ -59,59 +73,79 @@ type StatusItem = {
   likedByMe: boolean;
   comments: StatusComment[];
   isMine: boolean;
+  likedUsers?: Person[];
 };
 
 type ThemeItem = {
   id: string;
   label: string;
   className: string;
-  softClassName: string;
+  preview: string;
 };
 
 const THEMES: ThemeItem[] = [
   {
     id: "emerald",
     label: "Emerald",
-    className: "from-emerald-500 via-teal-500 to-cyan-600",
-    softClassName:
-      "from-emerald-50 via-teal-50 to-cyan-50 dark:from-emerald-950/40 dark:via-teal-950/30 dark:to-cyan-950/30",
+    className: "from-emerald-500 via-teal-500 to-green-700",
+    preview: "bg-gradient-to-br from-emerald-500 to-green-700",
   },
   {
     id: "violet",
     label: "Violet",
     className: "from-violet-600 via-purple-600 to-fuchsia-600",
-    softClassName:
-      "from-violet-50 via-purple-50 to-fuchsia-50 dark:from-violet-950/40 dark:via-purple-950/30 dark:to-fuchsia-950/30",
+    preview: "bg-gradient-to-br from-violet-600 to-fuchsia-600",
   },
   {
     id: "sunset",
     label: "Sunset",
     className: "from-orange-500 via-rose-500 to-pink-600",
-    softClassName:
-      "from-orange-50 via-rose-50 to-pink-50 dark:from-orange-950/40 dark:via-rose-950/30 dark:to-pink-950/30",
+    preview: "bg-gradient-to-br from-orange-500 to-pink-600",
   },
   {
     id: "ocean",
     label: "Ocean",
     className: "from-sky-500 via-blue-600 to-indigo-700",
-    softClassName:
-      "from-sky-50 via-blue-50 to-indigo-50 dark:from-sky-950/40 dark:via-blue-950/30 dark:to-indigo-950/30",
+    preview: "bg-gradient-to-br from-sky-500 to-indigo-700",
   },
   {
     id: "rose",
     label: "Rose",
     className: "from-rose-500 via-pink-500 to-red-600",
-    softClassName:
-      "from-rose-50 via-pink-50 to-red-50 dark:from-rose-950/40 dark:via-pink-950/30 dark:to-red-950/30",
+    preview: "bg-gradient-to-br from-rose-500 to-red-600",
   },
   {
     id: "midnight",
-    label: "Midnight",
-    className: "from-slate-700 via-slate-800 to-black",
-    softClassName:
-      "from-slate-100 via-slate-200 to-slate-300 dark:from-slate-800 dark:via-slate-900 dark:to-slate-950",
+    label: "Forest",
+    className: "from-[#173c2c] via-[#10291f] to-[#07150f]",
+    preview: "bg-gradient-to-br from-[#173c2c] to-[#07150f]",
   },
 ];
+
+const UI = {
+  light: {
+    page: "bg-[#f4f7f4] text-[#20342a]",
+    surface: "bg-white border-[#e6ece7]",
+    muted: "text-[#84958a]",
+    subtle: "bg-[#f5f8f5]",
+    hover: "hover:bg-[#edf4ee]",
+    border: "border-[#e6ece7]",
+    accent: "text-[#23835b]",
+    accentBg: "bg-[#23835b]",
+    input: "bg-[#f4f7f4]",
+  },
+  dark: {
+    page: "bg-[#0c1711] text-[#eaf3ec]",
+    surface: "bg-[#142219] border-[#273a2d]",
+    muted: "text-[#82968a]",
+    subtle: "bg-[#192b20]",
+    hover: "hover:bg-[#203529]",
+    border: "border-[#273a2d]",
+    accent: "text-[#62c991]",
+    accentBg: "bg-[#268456]",
+    input: "bg-[#192b20]",
+  },
+};
 
 function initials(name?: string) {
   return (name || "U")
@@ -156,6 +190,14 @@ function getTheme(themeId: string) {
   return THEMES.find((item) => item.id === themeId) || THEMES[0];
 }
 
+function formatNumber(value: number) {
+  return Number(value || 0).toLocaleString("id-ID");
+}
+
+/* =========================================================
+   AVATAR
+========================================================= */
+
 function Avatar({
   person,
   size = "md",
@@ -168,22 +210,22 @@ function Avatar({
   className?: string;
 }) {
   const dimensions = {
-    xs: "h-7 w-7",
-    sm: "h-9 w-9",
-    md: "h-11 w-11",
-    lg: "h-14 w-14",
-    xl: "h-[72px] w-[72px]",
+    xs: "h-7 w-7 text-[9px]",
+    sm: "h-9 w-9 text-[10px]",
+    md: "h-11 w-11 text-xs",
+    lg: "h-[62px] w-[62px] text-sm",
+    xl: "h-[76px] w-[76px] text-base",
   }[size];
 
   return (
     <div
-      className={`shrink-0 rounded-full ${
+      className={`relative shrink-0 rounded-full ${
         ring
-          ? "bg-gradient-to-tr from-amber-400 via-rose-500 to-violet-600 p-[2.5px]"
-          : "bg-emerald-100 dark:bg-emerald-900/50"
+          ? "bg-gradient-to-tr from-amber-400 via-rose-500 to-emerald-500 p-[2.5px]"
+          : "bg-[#e5f0e7] dark:bg-[#294735]"
       } ${dimensions} ${className}`}
     >
-      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full border-2 border-white bg-emerald-50 text-xs font-bold text-emerald-800 dark:border-[#142b25] dark:bg-[#193a30] dark:text-emerald-100">
+      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full border-[2px] border-white bg-[#e8f2e9] font-bold text-[#286444] dark:border-[#142219] dark:bg-[#294735] dark:text-[#b9edc9]">
         {person?.photo ? (
           <img
             src={person.photo}
@@ -198,9 +240,77 @@ function Avatar({
   );
 }
 
+/* =========================================================
+   REUSABLE COMPONENTS
+========================================================= */
+
+function IconButton({
+  children,
+  onClick,
+  title,
+  active = false,
+  className = "",
+  disabled = false,
+}: {
+  children: ReactNode;
+  onClick?: () => void;
+  title?: string;
+  active?: boolean;
+  className?: string;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      title={title}
+      onClick={onClick}
+      disabled={disabled}
+      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-200 active:scale-90 disabled:opacity-40 ${
+        active
+          ? "bg-[#e6f3e9] text-[#23835b] dark:bg-[#24432f] dark:text-[#75d69c]"
+          : "text-[#718478] hover:bg-[#edf4ee] hover:text-[#23835b] dark:text-[#9aafa0] dark:hover:bg-[#263d2d] dark:hover:text-[#80dda3]"
+      } ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function SectionHeading({
+  title,
+  subtitle,
+  action,
+}: {
+  title: string;
+  subtitle?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="mb-4 flex items-center justify-between gap-3">
+      <div>
+        <h2 className="text-[15px] font-bold tracking-tight">{title}</h2>
+        {subtitle && (
+          <p className="mt-0.5 text-xs text-[#87978b]">{subtitle}</p>
+        )}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+/* =========================================================
+   MAIN PAGE
+========================================================= */
+
 export default function StatusPage() {
   const [statuses, setStatuses] = useState<StatusItem[]>([]);
   const [currentUser, setCurrentUser] = useState<Person | null>(null);
+
+  const [darkMode, setDarkMode] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const [storyIndex, setStoryIndex] = useState<number | null>(null);
+  const [likesFor, setLikesFor] = useState<StatusItem | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -218,9 +328,11 @@ export default function StatusPage() {
   const [sendingComment, setSendingComment] = useState<number | null>(null);
   const [deletingStatus, setDeletingStatus] = useState<number | null>(null);
 
-  const [commentDrafts, setCommentDrafts] = useState<Record<number, string>>({});
-  const [expandedComments, setExpandedComments] = useState<number[]>([]);
+  const [commentDrafts, setCommentDrafts] = useState<Record<number, string>>(
+    {}
+  );
 
+  const [expandedComments, setExpandedComments] = useState<number[]>([]);
   const [error, setError] = useState("");
   const [composerError, setComposerError] = useState("");
 
@@ -229,9 +341,13 @@ export default function StatusPage() {
 
   const requestInFlight = useRef(false);
   const mountedRef = useRef(true);
-
-  // Mencegah hasil GET lama memunculkan kembali postingan yang sedang dihapus.
   const deletedStatusIdsRef = useRef<Set<number>>(new Set());
+
+  const t = darkMode ? UI.dark : UI.light;
+
+  /* -------------------------------------------------------
+     LOAD DATA
+  ------------------------------------------------------- */
 
   const loadStatuses = useCallback(async (quiet = false) => {
     if (requestInFlight.current) return;
@@ -262,7 +378,8 @@ export default function StatusPage() {
 
       setStatuses(
         (Array.isArray(data.statuses) ? data.statuses : []).filter(
-          (item: StatusItem) => !deletedStatusIdsRef.current.has(item.id)
+          (item: StatusItem) =>
+            !deletedStatusIdsRef.current.has(item.id)
         )
       );
 
@@ -293,7 +410,7 @@ export default function StatusPage() {
       if (document.visibilityState === "visible") {
         void loadStatuses(true);
       }
-    }, 3000);
+    }, 10000);
 
     const handleVisibility = () => {
       if (document.visibilityState === "visible") {
@@ -309,6 +426,41 @@ export default function StatusPage() {
       document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [loadStatuses]);
+
+  /* -------------------------------------------------------
+     THEME
+  ------------------------------------------------------- */
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("mgb-community-theme");
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+
+    const enabled = saved ? saved === "dark" : prefersDark;
+
+    setDarkMode(enabled);
+    document.documentElement.classList.toggle("dark", enabled);
+  }, []);
+
+  const toggleTheme = () => {
+    setDarkMode((current) => {
+      const next = !current;
+
+      document.documentElement.classList.toggle("dark", next);
+
+      window.localStorage.setItem(
+        "mgb-community-theme",
+        next ? "dark" : "light"
+      );
+
+      return next;
+    });
+  };
+
+  /* -------------------------------------------------------
+     PHOTO PREVIEW
+  ------------------------------------------------------- */
 
   useEffect(() => {
     if (!photoFile) {
@@ -331,6 +483,10 @@ export default function StatusPage() {
 
     return () => window.clearTimeout(timeout);
   }, [composerOpen]);
+
+  /* -------------------------------------------------------
+     COMPOSER
+  ------------------------------------------------------- */
 
   const openComposer = () => {
     setError("");
@@ -361,7 +517,11 @@ export default function StatusPage() {
 
     if (!file) return;
 
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
 
     if (!allowedTypes.includes(file.type)) {
       setComposerError("Foto harus berformat JPG, PNG, atau WEBP.");
@@ -387,7 +547,9 @@ export default function StatusPage() {
     const trimmedContent = content.trim();
 
     if (!trimmedContent && !photoFile) {
-      setComposerError("Tulis sesuatu atau tambahkan foto terlebih dahulu.");
+      setComposerError(
+        "Tulis sesuatu atau tambahkan foto terlebih dahulu."
+      );
       return;
     }
 
@@ -420,7 +582,9 @@ export default function StatusPage() {
           typeof uploadData.url !== "string" ||
           !uploadData.url
         ) {
-          throw new Error(uploadData.message || "Foto gagal diunggah.");
+          throw new Error(
+            uploadData.message || "Foto gagal diunggah."
+          );
         }
 
         imageUrl = uploadData.url;
@@ -442,20 +606,29 @@ export default function StatusPage() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || "Postingan gagal dibuat.");
+        throw new Error(
+          data.message || "Postingan gagal dibuat."
+        );
       }
 
       setComposerOpen(false);
       resetComposer();
+
       await loadStatuses(true);
     } catch (err) {
       setComposerError(
-        err instanceof Error ? err.message : "Postingan gagal dibuat."
+        err instanceof Error
+          ? err.message
+          : "Postingan gagal dibuat."
       );
     } finally {
       setSaving(false);
     }
   };
+
+  /* -------------------------------------------------------
+     LIKE
+  ------------------------------------------------------- */
 
   const toggleLike = async (status: StatusItem) => {
     if (busyLike === status.id) return;
@@ -481,10 +654,13 @@ export default function StatusPage() {
     );
 
     try {
-      const response = await fetch(`/api/status/${status.id}/like`, {
-        method: "POST",
-        credentials: "include",
-      });
+      const response = await fetch(
+        `/api/status/${status.id}/like`,
+        {
+          method: "POST",
+          credentials: "include",
+        }
+      );
 
       const data = await response.json();
 
@@ -516,35 +692,50 @@ export default function StatusPage() {
         )
       );
 
-      setError(err instanceof Error ? err.message : "Like gagal.");
+      setError(
+        err instanceof Error ? err.message : "Like gagal."
+      );
     } finally {
       setBusyLike(null);
     }
   };
 
+  /* -------------------------------------------------------
+     COMMENTS
+  ------------------------------------------------------- */
+
   const sendComment = async (status: StatusItem) => {
     const text = (commentDrafts[status.id] || "").trim();
 
-    if (!text || text.length > 500 || sendingComment === status.id) {
+    if (
+      !text ||
+      text.length > 500 ||
+      sendingComment === status.id
+    ) {
       return;
     }
 
     setSendingComment(status.id);
 
     try {
-      const response = await fetch(`/api/status/${status.id}/comments`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ content: text }),
-      });
+      const response = await fetch(
+        `/api/status/${status.id}/comments`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ content: text }),
+        }
+      );
 
       const data = await response.json();
 
       if (!response.ok || !data.success || !data.comment) {
-        throw new Error(data.message || "Komentar gagal dikirim.");
+        throw new Error(
+          data.message || "Komentar gagal dikirim."
+        );
       }
 
       setStatuses((current) =>
@@ -568,24 +759,38 @@ export default function StatusPage() {
       }));
 
       setExpandedComments((current) =>
-        current.includes(status.id) ? current : [...current, status.id]
+        current.includes(status.id)
+          ? current
+          : [...current, status.id]
       );
 
       setError("");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Komentar gagal dikirim."
+        err instanceof Error
+          ? err.message
+          : "Komentar gagal dikirim."
       );
     } finally {
       setSendingComment(null);
     }
   };
 
-  // DELETE: langsung hilangkan dari tampilan tanpa konfirmasi browser.
+  const toggleComments = (statusId: number) => {
+    setExpandedComments((current) =>
+      current.includes(statusId)
+        ? current.filter((id) => id !== statusId)
+        : [...current, statusId]
+    );
+  };
+
+  /* -------------------------------------------------------
+     DELETE
+  ------------------------------------------------------- */
+
   const deleteStatus = async (status: StatusItem) => {
     if (deletingStatus === status.id) return;
 
-    // Pengamanan tambahan di sisi frontend.
     if (
       !status.isMine ||
       status.author.id !== currentUser?.id
@@ -598,10 +803,8 @@ export default function StatusPage() {
     setDeletingStatus(statusId);
     setError("");
 
-    // Simpan ID agar auto-refresh tidak memunculkan postingan lama kembali.
     deletedStatusIdsRef.current.add(statusId);
 
-    // Optimistic delete: postingan langsung hilang saat tombol ditekan.
     setStatuses((current) =>
       current.filter((item) => item.id !== statusId)
     );
@@ -617,305 +820,615 @@ export default function StatusPage() {
     });
 
     try {
-      // API menerima ID melalui query parameter.
-      const response = await fetch(`/api/status?id=${statusId}`, {
-        method: "DELETE",
-        credentials: "include",
-        cache: "no-store",
-      });
+      const response = await fetch(
+        `/api/status?id=${statusId}`,
+        {
+          method: "DELETE",
+          credentials: "include",
+          cache: "no-store",
+        }
+      );
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || "Postingan gagal dihapus.");
+        throw new Error(
+          data.message || "Postingan gagal dihapus."
+        );
       }
 
-      // Postingan sudah terhapus secara permanen dari database.
-      // ID tetap disimpan selama halaman terbuka untuk menghindari
-      // respons GET lama memunculkan postingan kembali.
       setError("");
     } catch (err) {
-      // Jika gagal, izinkan postingan muncul kembali saat refresh.
       deletedStatusIdsRef.current.delete(statusId);
 
       setError(
         err instanceof Error
           ? err.message
-          : "Postingan gagal dihapus. Silakan coba kembali."
+          : "Postingan gagal dihapus."
       );
 
-      // Ambil ulang data agar tampilan kembali sesuai database.
       void loadStatuses(true);
     } finally {
       setDeletingStatus(null);
     }
   };
 
-  const toggleComments = (statusId: number) => {
-    setExpandedComments((current) =>
-      current.includes(statusId)
-        ? current.filter((id) => id !== statusId)
-        : [...current, statusId]
-    );
-  };
+  /* -------------------------------------------------------
+     DERIVED DATA
+  ------------------------------------------------------- */
+
+  const stories = useMemo(() => {
+    return statuses.reduce<StatusItem[]>((items, item) => {
+      if (
+        !items.some(
+          (entry) => entry.author.id === item.author.id
+        )
+      ) {
+        items.push(item);
+      }
+
+      return items;
+    }, []);
+  }, [statuses]);
+
+  const activeStory =
+    storyIndex === null
+      ? null
+      : stories[storyIndex] || null;
+
+  const filteredStatuses = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    if (!query) return statuses;
+
+    return statuses.filter((status) => {
+      return (
+        status.content.toLowerCase().includes(query) ||
+        status.author.fullname.toLowerCase().includes(query) ||
+        status.author.username.toLowerCase().includes(query) ||
+        (status.author.outlet?.name || "")
+          .toLowerCase()
+          .includes(query)
+      );
+    });
+  }, [statuses, searchQuery]);
+
+  const otherMembers = stories.filter(
+    (story) => story.author.id !== currentUser?.id
+  );
 
   const totalLikes = statuses.reduce(
     (total, item) => total + item.likeCount,
     0
   );
 
-  const totalComments = statuses.reduce(
-    (total, item) => total + item.commentCount,
-    0
-  );
-
-  const myPosts = statuses.filter((item) => item.isMine).length;
-
-  const surface =
-    "border border-emerald-100 bg-white shadow-sm dark:border-[#29473b] dark:bg-[#142b25]";
-
-  const mutedSurface =
-    "bg-emerald-50/70 dark:bg-[#19372e]";
-
-  const textMain = "text-slate-900 dark:text-[#f0f8f3]";
-  const textMuted = "text-slate-500 dark:text-[#a6c1b3]";
-  const divider = "border-emerald-100 dark:border-[#29473b]";
+  /* =========================================================
+     RENDER
+  ========================================================= */
 
   return (
-    <div className="min-h-full bg-[#f1f7f3] pb-12 text-slate-900 transition-colors duration-300 dark:bg-[#10251f] dark:text-[#f0f8f3]">
+    <div
+      className={`min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${t.page}`}
+    >
+      {/* =====================================================
+          DESKTOP SIDEBAR
+      ===================================================== */}
 
-      {/* NAVIGATION */}
-      <div className="sticky top-0 z-40 -mx-3 mb-6 border-b border-emerald-100/80 bg-white/95 backdrop-blur-2xl dark:border-[#29473b] dark:bg-[#142b25]/95 sm:-mx-5 lg:-mx-7">
-        <div className="mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-7">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-600/20">
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 hidden w-[82px] flex-col border-r px-3 py-7 transition-all duration-300 2xl:w-[248px] 2xl:px-5 lg:flex ${t.surface}`}
+      >
+        {/* Logo */}
+
+        <div className="mb-11 flex items-center justify-center gap-3 2xl:justify-start 2xl:px-2">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#287b50] to-[#145d39] text-white shadow-lg shadow-emerald-900/15">
+            <Sparkles size={22} />
+          </div>
+
+          <div className="hidden min-w-0 2xl:block">
+            <p className="text-[19px] font-black tracking-tight">
+              MGB
+            </p>
+            <p className="-mt-1 text-[9px] font-bold tracking-[0.25em] text-[#8a9c8f]">
+              COMMUNITY
+            </p>
+          </div>
+        </div>
+
+        {/* Navigation */}
+
+        <nav className="flex flex-1 flex-col gap-2">
+          {[
+            {
+              label: "Beranda",
+              icon: Home,
+              action: () =>
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                }),
+              active: true,
+            },
+            {
+              label: "Jelajahi",
+              icon: Compass,
+              action: () =>
+                document
+                  .getElementById("community-feed")
+                  ?.scrollIntoView({ behavior: "smooth" }),
+            },
+            {
+              label: "Komunitas",
+              icon: Users,
+              action: () =>
+                document
+                  .getElementById("community-stories")
+                  ?.scrollIntoView({ behavior: "smooth" }),
+            },
+            {
+              label: "Aktivitas",
+              icon: Activity,
+              action: () =>
+                document
+                  .getElementById("community-feed")
+                  ?.scrollIntoView({ behavior: "smooth" }),
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <button
+                key={item.label}
+                onClick={item.action}
+                title={item.label}
+                className={`group flex h-[52px] items-center justify-center gap-4 rounded-xl px-3 transition-all 2xl:justify-start 2xl:px-4 ${
+                  item.active
+                    ? "bg-[#e9f4eb] font-bold text-[#247b4d] dark:bg-[#24432f] dark:text-[#85d9a1]"
+                    : "text-[#728479] hover:bg-[#f0f5f0] dark:text-[#a1b3a5] dark:hover:bg-[#203529]"
+                }`}
+              >
+                <Icon
+                  size={22}
+                  strokeWidth={item.active ? 2.4 : 1.9}
+                />
+                <span className="hidden text-[14px] 2xl:block">
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+
+          <button
+            onClick={openComposer}
+            className="mt-3 flex h-[52px] items-center justify-center gap-4 rounded-xl bg-gradient-to-r from-[#287e50] to-[#1c6b42] px-3 font-semibold text-white shadow-lg shadow-emerald-900/15 transition hover:brightness-110 active:scale-[0.98] 2xl:justify-start 2xl:px-4"
+          >
+            <Plus size={23} />
+            <span className="hidden text-sm 2xl:block">
+              Buat Postingan
+            </span>
+          </button>
+        </nav>
+
+        {/* Bottom profile */}
+
+        <div className="mt-5 border-t border-[#e6ece7] pt-5 dark:border-[#273a2d]">
+          <div className="flex items-center justify-center gap-3 rounded-xl px-2 py-3 2xl:justify-start">
+            <Avatar person={currentUser} size="md" />
+
+            <div className="hidden min-w-0 flex-1 2xl:block">
+              <p className="truncate text-xs font-bold">
+                {currentUser?.fullname || "Pengguna MGB"}
+              </p>
+              <p className="mt-0.5 truncate text-[10px] text-[#8a9c8f]">
+                {currentUser?.role || "Member"}
+              </p>
+            </div>
+
+            <button
+              onClick={toggleTheme}
+              title="Ganti tema"
+              className="hidden text-[#829489] transition hover:text-[#268452] 2xl:block"
+            >
+              {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* =====================================================
+          TOP HEADER
+      ===================================================== */}
+
+      <header
+        className={`sticky top-0 z-30 border-b backdrop-blur-2xl lg:ml-[82px] 2xl:ml-[248px] ${t.surface} bg-white/95 dark:bg-[#142219]/95`}
+      >
+        <div className="mx-auto flex h-[70px] max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-7">
+          <div className="flex min-w-0 items-center gap-3 lg:hidden">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#287b50] to-[#145d39] text-white">
               <Sparkles size={20} />
             </div>
 
-            <div>
-              <h1 className={`text-[17px] font-black tracking-tight ${textMain}`}>
-                MGB<span className="text-emerald-600">.</span>
-              </h1>
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-emerald-700/60 dark:text-emerald-300/70">
-                Community
+            <div className="min-w-0">
+              <p className="text-lg font-black tracking-tight">
+                MGB
+              </p>
+              <p className="-mt-1 text-[8px] font-bold tracking-[0.23em] text-[#829489]">
+                COMMUNITY
               </p>
             </div>
           </div>
 
-          <div className={`hidden items-center gap-2 rounded-full px-4 py-2 text-xs font-medium sm:flex ${mutedSurface} ${textMuted}`}>
-            <Globe2 size={14} className="text-emerald-600 dark:text-emerald-400" />
-            Ruang berbagi seluruh tim
+          <div className="hidden lg:block">
+            <h1 className="text-lg font-extrabold tracking-tight">
+              Community
+            </h1>
+            <p className="text-[11px] text-[#8a9c8f]">
+              Ruang berbagi cerita dan inspirasi tim MGB
+            </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => void loadStatuses(true)}
-              disabled={refreshing}
-              title="Refresh timeline"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-50 dark:text-emerald-300 dark:hover:bg-[#214538]"
+          <div className="hidden w-full max-w-[390px] lg:block">
+            <div
+              className={`flex h-11 items-center gap-3 rounded-xl border border-transparent px-4 transition focus-within:border-[#7eb995] ${t.input}`}
             >
-              <RefreshCw size={18} className={refreshing ? "animate-spin" : ""} />
-            </button>
+              <Search size={18} className="shrink-0 text-[#8a9c8f]" />
+
+              <input
+                value={searchQuery}
+                onChange={(event) =>
+                  setSearchQuery(event.target.value)
+                }
+                placeholder="Cari postingan, anggota, outlet..."
+                className="w-full bg-transparent text-[13px] outline-none placeholder:text-[#91a096]"
+              />
+
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="text-[#8a9c8f]"
+                >
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            <IconButton
+              title="Muat ulang"
+              onClick={() => void loadStatuses(true)}
+            >
+              <RefreshCw
+                size={19}
+                className={refreshing ? "animate-spin" : ""}
+              />
+            </IconButton>
+
+            <IconButton
+              title={darkMode ? "Light mode" : "Dark mode"}
+              onClick={toggleTheme}
+            >
+              {darkMode ? <Sun size={19} /> : <Moon size={19} />}
+            </IconButton>
 
             <button
               onClick={openComposer}
-              className="flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-4 text-xs font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5"
+              className="ml-1 flex h-10 items-center gap-2 rounded-xl bg-[#247b4d] px-4 text-xs font-bold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-[#1b6940] active:scale-95"
             >
-              <Plus size={16} />
-              <span className="hidden sm:inline">Buat Postingan</span>
-              <span className="sm:hidden">Buat</span>
+              <Plus size={17} />
+              <span className="hidden sm:inline">Buat</span>
             </button>
 
-            <Avatar person={currentUser} size="sm" ring />
+            <div className="ml-1 hidden sm:block">
+              <Avatar person={currentUser} size="sm" />
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="mx-auto max-w-7xl space-y-6">
+      {/* =====================================================
+          MAIN LAYOUT
+      ===================================================== */}
 
-        {/* INTRO */}
-        <section className="relative overflow-hidden rounded-[30px] border border-emerald-800/10 bg-gradient-to-br from-[#07513c] via-[#08775a] to-[#087c85] px-6 py-7 text-white shadow-xl shadow-emerald-950/10 sm:px-9 sm:py-9">
-          <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-emerald-300/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-36 left-1/3 h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl" />
-          <div className="pointer-events-none absolute right-[25%] top-10 h-32 w-32 rounded-full border border-white/10" />
+      <main className="mx-auto grid w-full max-w-[1480px] grid-cols-1 gap-8 px-0 pb-24 pt-6 sm:px-5 lg:ml-[82px] lg:w-[calc(100%-82px)] lg:px-7 lg:pt-8 2xl:ml-[248px] 2xl:w-[calc(100%-248px)] 2xl:grid-cols-[minmax(0,740px)_minmax(260px,330px)] 2xl:justify-center 2xl:gap-12 2xl:px-10">
+        {/* =================================================
+            FEED COLUMN
+        ================================================= */}
 
-          <div className="relative flex flex-col justify-between gap-7 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[10px] font-extrabold tracking-[0.18em] text-emerald-50 backdrop-blur-md">
-                <Sparkles size={13} />
-                ONE TEAM · ONE COMMUNITY
-              </div>
+        <div className="mx-auto min-w-0 w-full max-w-[740px]">
+          {/* Mobile search */}
 
-              <h2 className="text-3xl font-black tracking-tight sm:text-4xl lg:text-[42px]">
-                Cerita Tim, <span className="text-emerald-200">Satu Ruang.</span>
-              </h2>
+          <div className="mb-5 px-4 lg:hidden">
+            <div
+              className={`flex h-11 items-center gap-3 rounded-xl px-4 ${t.input}`}
+            >
+              <Search size={17} className="text-[#8a9c8f]" />
+              <input
+                value={searchQuery}
+                onChange={(event) =>
+                  setSearchQuery(event.target.value)
+                }
+                placeholder="Cari di MGB Community..."
+                className="w-full bg-transparent text-sm outline-none placeholder:text-[#91a096]"
+              />
+            </div>
+          </div>
 
-              <p className="mt-3 max-w-xl text-sm leading-7 text-emerald-50/80 sm:text-[15px]">
-                Tempat berbagi momen, pencapaian, cerita,
-                dan inspirasi dari seluruh keluarga besar MGB.
-              </p>
+          {/* Error */}
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+          {error && (
+            <div className="mx-4 mb-5 flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200">
+              <span>{error}</span>
+              <button
+                onClick={() => setError("")}
+                className="shrink-0"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          )}
+
+          {/* =================================================
+              WELCOME BANNER
+          ================================================= */}
+
+          <section className="relative mx-3 mb-6 overflow-hidden rounded-[25px] bg-gradient-to-br from-[#16452e] via-[#1d6540] to-[#2b8655] p-6 text-white shadow-xl shadow-emerald-950/10 sm:mx-0 sm:p-8">
+            <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border-[35px] border-white/[0.05]" />
+            <div className="pointer-events-none absolute -bottom-24 right-24 h-56 w-56 rounded-full bg-emerald-300/10 blur-3xl" />
+
+            <div className="relative z-10 flex items-center justify-between gap-5">
+              <div className="max-w-[430px]">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-wide text-emerald-100 backdrop-blur-md">
+                  <Sparkles size={12} />
+                  MGB PEOPLE & COMMUNITY
+                </div>
+
+                <h2 className="text-[25px] font-black leading-tight tracking-tight sm:text-[32px]">
+                  Cerita kita,
+                  <br />
+                  inspirasi bersama.
+                </h2>
+
+                <p className="mt-2 max-w-[350px] text-xs leading-6 text-emerald-50/75 sm:text-sm">
+                  Bagikan momen, apresiasi rekan kerja, dan
+                  inspirasi dari seluruh keluarga besar MGB.
+                </p>
+
                 <button
                   onClick={openComposer}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-emerald-950 shadow-lg transition hover:-translate-y-0.5 hover:bg-emerald-50"
+                  className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-xs font-bold text-[#236a43] shadow-lg transition hover:bg-emerald-50 active:scale-95"
                 >
-                  <Plus size={18} />
-                  Bagikan Cerita
+                  <Plus size={16} />
+                  Bagikan cerita
                 </button>
+              </div>
 
-                <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-3 text-xs font-semibold text-white/80 backdrop-blur-md">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-300" />
-                  Live community feed
+              <div className="hidden shrink-0 sm:block">
+                <div className="grid h-24 w-24 place-items-center rounded-[30px] border border-white/15 bg-white/10 shadow-inner backdrop-blur-xl">
+                  <Users size={43} strokeWidth={1.3} />
                 </div>
               </div>
             </div>
+          </section>
 
-            <div className="grid grid-cols-3 gap-2 sm:min-w-[290px] sm:gap-3">
-              {[
-                { label: "Postingan", value: statuses.length, icon: Users },
-                { label: "Total suka", value: totalLikes, icon: Heart },
-                { label: "Komentar", value: totalComments, icon: MessageCircle },
-              ].map((item) => {
-                const Icon = item.icon;
+          {/* =================================================
+              STORIES
+          ================================================= */}
 
-                return (
-                  <div
-                    key={item.label}
-                    className="rounded-2xl border border-white/10 bg-white/[0.08] p-3.5 backdrop-blur-md sm:p-4"
-                  >
-                    <Icon size={17} className="mb-3 text-emerald-200" />
-                    <p className="text-2xl font-black tabular-nums">{item.value}</p>
-                    <p className="mt-1 text-[10px] font-semibold text-white/60 sm:text-xs">
-                      {item.label}
-                    </p>
+          <section
+            id="community-stories"
+            className={`mx-3 mb-6 rounded-[22px] border p-5 sm:mx-0 sm:p-6 ${t.surface}`}
+          >
+            <SectionHeading
+              title="Stories"
+              subtitle="Lihat momen terbaru dari tim MGB"
+              action={
+                <span className="rounded-full bg-[#edf5ee] px-3 py-1 text-[10px] font-bold text-[#39835b] dark:bg-[#24432f] dark:text-[#9ae0b1]">
+                  {stories.length} anggota
+                </span>
+              }
+            />
+
+            <div className="flex gap-5 overflow-x-auto pb-2 pt-1 [scrollbar-width:thin]">
+              {/* Add story */}
+
+              <button
+                onClick={openComposer}
+                className="group flex w-[72px] shrink-0 flex-col items-center gap-2"
+              >
+                <div className="relative rounded-full border-2 border-dashed border-[#b8cbbd] p-[3px] transition group-hover:border-[#2d8a58] dark:border-[#476451]">
+                  <Avatar
+                    person={currentUser}
+                    size="lg"
+                  />
+                  <span className="absolute bottom-0 right-0 grid h-6 w-6 place-items-center rounded-full border-[2px] border-white bg-[#25834f] text-white shadow-md dark:border-[#142219]">
+                    <Plus size={13} />
+                  </span>
+                </div>
+
+                <span className="max-w-full truncate text-[10px] font-semibold">
+                  Cerita Anda
+                </span>
+              </button>
+
+              {stories.map((story, index) => (
+                <button
+                  key={story.id}
+                  onClick={() => setStoryIndex(index)}
+                  className="group flex w-[72px] shrink-0 flex-col items-center gap-2"
+                >
+                  <div className="rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-emerald-500 p-[2.5px] transition duration-300 group-hover:scale-105">
+                    <div className="rounded-full border-[3px] border-white bg-white p-[1px] dark:border-[#142219] dark:bg-[#142219]">
+                      <Avatar
+                        person={story.author}
+                        size="lg"
+                      />
+                    </div>
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
-        {/* ERROR */}
-        {error && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-800 dark:bg-[#422321] dark:text-rose-200">
-            <span>{error}</span>
+                  <span className="max-w-full truncate text-[10px] font-semibold">
+                    {story.author.id === currentUser?.id
+                      ? "Cerita Anda"
+                      : story.author.fullname.split(" ")[0]}
+                  </span>
+                </button>
+              ))}
+
+              {!loading && stories.length === 0 && (
+                <p className="self-center py-5 text-xs text-[#87978b]">
+                  Belum ada cerita. Jadilah yang pertama!
+                </p>
+              )}
+            </div>
+          </section>
+
+          {/* =================================================
+              QUICK COMPOSER
+          ================================================= */}
+
+          <section
+            className={`mx-3 mb-6 rounded-[22px] border p-4 sm:mx-0 sm:p-5 ${t.surface}`}
+          >
+            <div className="flex items-center gap-3">
+              <Avatar person={currentUser} size="md" />
+
+              <button
+                onClick={openComposer}
+                className={`flex h-11 min-w-0 flex-1 items-center rounded-xl px-4 text-left text-xs transition hover:ring-1 hover:ring-[#8bc5a0] sm:text-sm ${t.input} ${t.muted}`}
+              >
+                Apa yang ingin kamu bagikan hari ini?
+              </button>
+
+              <IconButton
+                onClick={openComposer}
+                title="Tambahkan foto"
+              >
+                <ImagePlus size={21} />
+              </IconButton>
+            </div>
+
+            <div className="mt-4 flex items-center gap-2 border-t border-[#edf0ed] pt-3 dark:border-[#273a2d]">
+              <button
+                onClick={openComposer}
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[11px] font-semibold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+              >
+                <ImagePlus size={17} />
+                Foto
+              </button>
+
+              <div className="h-5 w-px bg-[#e6ece7] dark:bg-[#273a2d]" />
+
+              <button
+                onClick={openComposer}
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[11px] font-semibold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+              >
+                <Sparkles size={17} />
+                Cerita
+              </button>
+
+              <div className="h-5 w-px bg-[#e6ece7] dark:bg-[#273a2d]" />
+
+              <button
+                onClick={openComposer}
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[11px] font-semibold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+              >
+                <Users size={17} />
+                Komunitas
+              </button>
+            </div>
+          </section>
+
+          {/* =================================================
+              FEED HEADER
+          ================================================= */}
+
+          <div
+            id="community-feed"
+            className="mb-4 flex items-center justify-between px-4 sm:px-1"
+          >
+            <div>
+              <h2 className="text-lg font-black tracking-tight">
+                Community Feed
+              </h2>
+              <p className="mt-1 text-[11px] text-[#87978b]">
+                Cerita terbaru dari seluruh keluarga MGB
+              </p>
+            </div>
+
             <button
-              onClick={() => setError("")}
-              aria-label="Tutup pesan"
-              className="rounded-lg p-1 hover:bg-rose-100 dark:hover:bg-rose-900/40"
+              onClick={() => void loadStatuses(true)}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold text-[#34865a] transition hover:bg-[#e9f3eb] dark:hover:bg-[#203529]"
             >
-              <X size={16} />
+              <RefreshCw
+                size={14}
+                className={refreshing ? "animate-spin" : ""}
+              />
+              Refresh
             </button>
           </div>
-        )}
 
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+          {/* =================================================
+              LOADING
+          ================================================= */}
 
-          {/* MAIN FEED */}
-          <main className="min-w-0 space-y-5">
-
-            {/* QUICK CREATE */}
-            <section className={`rounded-[26px] p-5 ${surface}`}>
-              <div className="mb-5 flex items-center justify-between">
-                <div>
-                  <h3 className={`text-sm font-extrabold ${textMain}`}>
-                    Bagikan Momen
-                  </h3>
-                  <p className={`mt-1 text-[11px] ${textMuted}`}>
-                    Cerita kecil, semangat besar.
-                  </p>
-                </div>
-
-                <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-[9px] font-extrabold tracking-wider text-emerald-700 dark:bg-[#214538] dark:text-emerald-300">
-                  COMMUNITY
-                </span>
+          {loading ? (
+            <div
+              className={`mx-3 flex min-h-[300px] flex-col items-center justify-center rounded-[22px] border sm:mx-0 ${t.surface}`}
+            >
+              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#e9f4eb] dark:bg-[#24432f]">
+                <Loader2
+                  size={26}
+                  className="animate-spin text-[#328356]"
+                />
               </div>
-
-              <div className="flex items-center gap-3">
-                <Avatar person={currentUser} size="lg" ring />
-
-                <button
-                  onClick={openComposer}
-                  className="flex min-h-[49px] min-w-0 flex-1 items-center rounded-full border border-emerald-100 px-5 text-left text-sm text-slate-400 transition hover:border-emerald-300 hover:bg-emerald-50/50 dark:border-[#355a49] dark:bg-[#19372e] dark:text-emerald-200/50 dark:hover:border-emerald-600"
-                >
-                  Apa yang ingin kamu bagikan hari ini?
-                </button>
-
-                <button
-                  onClick={openComposer}
-                  title="Tambah foto"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100 dark:bg-[#214538] dark:text-emerald-300 dark:hover:bg-[#285743]"
-                >
-                  <ImagePlus size={19} />
-                </button>
-              </div>
-            </section>
-
-            {/* FEED TITLE */}
-            <div className="flex items-center justify-between px-1">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className={`text-lg font-black tracking-tight ${textMain}`}>
-                    Timeline Tim
-                  </h2>
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                </div>
-                <p className={`mt-1 text-[11px] ${textMuted}`}>
-                  Aktivitas terbaru komunitas MGB
-                </p>
-              </div>
-
-              <div className="text-right">
-                <span className={`rounded-full border px-3 py-1.5 text-[11px] font-bold ${surface} ${textMuted}`}>
-                  {statuses.length} postingan
-                </span>
-                <p className={`mt-2 flex items-center justify-end gap-1 text-[9px] ${textMuted}`}>
-                  <span className={`h-1.5 w-1.5 rounded-full ${refreshing ? "animate-pulse bg-amber-400" : "bg-emerald-500"}`} />
-                  Auto-sync 3 detik
-                </p>
-              </div>
+              <p className="mt-4 text-sm font-bold">
+                Menyiapkan community...
+              </p>
+              <p className="mt-1 text-xs text-[#87978b]">
+                Memuat cerita terbaru dari tim MGB
+              </p>
             </div>
-
-            {/* LOADING */}
-            {loading ? (
-              <div className={`flex flex-col items-center justify-center rounded-[26px] py-20 ${surface}`}>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-[#214538] dark:text-emerald-300">
-                  <Loader2 size={23} className="animate-spin" />
-                </div>
-                <p className={`mt-4 text-sm font-bold ${textMain}`}>
-                  Menyiapkan timeline...
-                </p>
-                <p className={`mt-1 text-xs ${textMuted}`}>
-                  Mengambil postingan terbaru
-                </p>
+          ) : filteredStatuses.length === 0 ? (
+            <div
+              className={`mx-3 rounded-[22px] border px-6 py-20 text-center sm:mx-0 ${t.surface}`}
+            >
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-[22px] bg-[#e9f4eb] text-[#36865a] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                {searchQuery ? (
+                  <Search size={29} />
+                ) : (
+                  <Camera size={29} />
+                )}
               </div>
-            ) : statuses.length === 0 ? (
-              <div className={`overflow-hidden rounded-[26px] border border-dashed border-emerald-200 px-6 py-16 text-center dark:border-[#355a49] ${surface}`}>
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[22px] bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-600/20">
-                  <Camera size={27} />
-                </div>
-                <h3 className={`mt-5 text-lg font-extrabold ${textMain}`}>
-                  Timeline masih kosong
-                </h3>
-                <p className={`mx-auto mt-2 max-w-sm text-sm leading-6 ${textMuted}`}>
-                  Belum ada yang membagikan cerita. Jadilah orang pertama
-                  yang menghidupkan komunitas MGB.
-                </p>
-                <button
-                  onClick={openComposer}
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-700"
-                >
-                  <Plus size={17} />
-                  Buat Postingan Pertama
-                </button>
-              </div>
-            ) : (
-              statuses.map((status) => {
-                const postTheme = getTheme(status.theme);
-                const commentsOpen = expandedComments.includes(status.id);
 
-                // Tombol hapus hanya untuk pemilik postingan.
+              <h3 className="mt-5 text-base font-extrabold">
+                {searchQuery
+                  ? "Tidak ada hasil ditemukan"
+                  : "Belum ada postingan"}
+              </h3>
+
+              <p className="mx-auto mt-2 max-w-[290px] text-xs leading-6 text-[#87978b]">
+                {searchQuery
+                  ? "Coba gunakan kata kunci lain untuk mencari postingan."
+                  : "Jadilah anggota pertama yang membagikan cerita di MGB Community."}
+              </p>
+
+              <button
+                onClick={() =>
+                  searchQuery
+                    ? setSearchQuery("")
+                    : openComposer()
+                }
+                className="mt-5 rounded-xl bg-[#287c4d] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#1d693e]"
+              >
+                {searchQuery ? "Hapus pencarian" : "Buat postingan"}
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-5">
+              {filteredStatuses.map((status) => {
+                const commentsOpen = expandedComments.includes(
+                  status.id
+                );
+
                 const canDelete =
                   status.isMine &&
                   status.author.id === currentUser?.id;
@@ -923,219 +1436,305 @@ export default function StatusPage() {
                 return (
                   <article
                     key={status.id}
-                    className={`group overflow-hidden rounded-[26px] transition duration-300 hover:shadow-lg hover:shadow-emerald-950/5 dark:hover:shadow-black/10 ${surface}`}
+                    className={`group overflow-hidden rounded-none border-y transition-all duration-300 sm:rounded-[22px] sm:border ${
+                      t.surface
+                    }`}
                   >
                     {/* POST HEADER */}
-                    <div className="flex items-center gap-3 px-4 pb-3 pt-4 sm:px-5 sm:pt-5">
-                      <Avatar person={status.author} size="md" ring />
+
+                    <div className="flex items-center gap-3 px-4 py-4 sm:px-5">
+                      <Avatar
+                        person={status.author}
+                        size="md"
+                        ring
+                      />
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className={`truncate text-[13px] font-extrabold ${textMain}`}>
+                          <p className="truncate text-[13px] font-extrabold">
                             {status.author.fullname}
-                          </h3>
+                          </p>
 
                           {status.author.id === currentUser?.id && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-emerald-700 dark:bg-[#214538] dark:text-emerald-300">
-                              <CheckCircle2 size={10} />
+                            <span className="rounded-full bg-[#e9f4eb] px-2 py-0.5 text-[9px] font-bold text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
                               Anda
                             </span>
                           )}
                         </div>
 
-                        <div className={`mt-1 flex flex-wrap items-center gap-1.5 text-[10px] ${textMuted}`}>
-                          <span className="font-semibold">
-                            {status.author.outlet?.name || status.author.role || "Tim MGB"}
-                          </span>
-                          <span>·</span>
-                          <Clock3 size={10} />
-                          <span>{timeAgo(status.createdAt)}</span>
-                          <span>·</span>
-                          <Globe2 size={10} />
-                        </div>
+                        <p className="mt-1 truncate text-[10px] text-[#87978b]">
+                          {status.author.outlet?.name ||
+                            status.author.role ||
+                            "Tim MGB"}{" "}
+                          <span className="mx-1">·</span>
+                          {timeAgo(status.createdAt)}
+                        </p>
                       </div>
 
                       {canDelete && (
-                        <button
-                          type="button"
-                          onClick={() => void deleteStatus(status)}
-                          disabled={deletingStatus === status.id}
-                          title="Hapus postingan"
-                          aria-label="Hapus postingan"
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 active:scale-90 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
-                        >
-                          {deletingStatus === status.id ? (
-                            <Loader2 size={17} className="animate-spin" />
-                          ) : (
-                            <Trash2 size={17} />
-                          )}
-                        </button>
+                        <div className="relative">
+                          <button
+                            onClick={() =>
+                              void deleteStatus(status)
+                            }
+                            disabled={
+                              deletingStatus === status.id
+                            }
+                            title="Hapus postingan"
+                            className="grid h-9 w-9 place-items-center rounded-full text-[#829489] transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30"
+                          >
+                            {deletingStatus === status.id ? (
+                              <Loader2
+                                size={17}
+                                className="animate-spin"
+                              />
+                            ) : (
+                              <MoreHorizontal size={21} />
+                            )}
+                          </button>
+                        </div>
                       )}
                     </div>
 
-                    {/* POST TEXT */}
+                    {/* POST CONTENT */}
+
                     {status.content && (
                       <div className="px-4 pb-4 sm:px-5">
-                        <p className={`whitespace-pre-wrap break-words text-[13px] leading-7 ${textMain}`}>
+                        <p className="whitespace-pre-wrap break-words text-[13px] leading-[1.9] sm:text-sm">
                           {status.content}
                         </p>
                       </div>
                     )}
 
                     {/* POST IMAGE */}
-                    {status.imageUrl && (
-                      <div className="relative overflow-hidden border-y border-emerald-100 bg-emerald-50/50 dark:border-[#29473b] dark:bg-[#10251f]">
+
+                    {status.imageUrl ? (
+                      <div className="relative overflow-hidden bg-[#edf1ed] dark:bg-[#0b160f]">
                         <img
                           src={status.imageUrl}
-                          alt={`Postingan dari ${status.author.fullname}`}
-                          className="mx-auto max-h-[680px] w-full object-contain"
+                          alt={`Postingan ${status.author.fullname}`}
                           loading="lazy"
+                          className="mx-auto max-h-[750px] w-full object-contain transition duration-500 group-hover:scale-[1.005]"
                         />
                       </div>
-                    )}
-
-                    {/* TEXT THEME */}
-                    {!status.imageUrl && status.content && (
-                      <div className={`mx-4 mb-3 overflow-hidden rounded-2xl bg-gradient-to-br ${postTheme.softClassName} p-4 sm:mx-5`}>
-                        <div className={`flex items-center gap-2 text-[10px] font-bold tracking-wider ${textMuted}`}>
-                          <Sparkles size={13} />
-                          MGB COMMUNITY
+                    ) : status.content ? (
+                      <div
+                        className={`mx-3 mb-3 flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${getTheme(status.theme).className} p-8 text-center text-white sm:min-h-[360px]`}
+                      >
+                        <div className="max-w-[500px]">
+                          <Sparkles
+                            size={24}
+                            className="mx-auto mb-5 opacity-70"
+                          />
+                          <p className="whitespace-pre-wrap break-words text-xl font-extrabold leading-relaxed sm:text-[27px]">
+                            {status.content}
+                          </p>
+                          <p className="mt-7 text-[9px] font-bold tracking-[0.3em] opacity-60">
+                            MGB COMMUNITY
+                          </p>
                         </div>
-                        <div className={`mt-3 h-1 w-12 rounded-full bg-gradient-to-r ${postTheme.className}`} />
                       </div>
-                    )}
+                    ) : null}
 
-                    {/* REACTION COUNTS */}
-                    <div className="flex items-center justify-between px-5 pb-3 pt-3">
-                      <div className="flex items-center gap-2">
-                        {status.likeCount > 0 && (
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-white shadow-sm">
-                            <Heart size={11} fill="currentColor" />
-                          </span>
-                        )}
+                    {/* ACTIONS */}
 
-                        <span className={`text-[11px] font-medium ${textMuted}`}>
-                          {status.likeCount > 0 ? `${status.likeCount} suka` : "Belum ada suka"}
-                        </span>
+                    <div className="flex items-center justify-between px-4 pt-3 sm:px-5">
+                      <div className="flex items-center gap-1">
+                        <button
+                          disabled={busyLike === status.id}
+                          onClick={() =>
+                            void toggleLike(status)
+                          }
+                          aria-label="Suka"
+                          className={`flex h-10 items-center gap-2 rounded-xl px-2 transition active:scale-90 ${
+                            status.likedByMe
+                              ? "text-rose-500"
+                              : "text-[#6f8175] hover:bg-[#f0f5f0] hover:text-rose-500 dark:hover:bg-[#203529]"
+                          }`}
+                        >
+                          <Heart
+                            size={23}
+                            fill={
+                              status.likedByMe
+                                ? "currentColor"
+                                : "none"
+                            }
+                            strokeWidth={1.9}
+                          />
+                        </button>
+
+                        <button
+                          onClick={() =>
+                            toggleComments(status.id)
+                          }
+                          aria-label="Komentar"
+                          className="flex h-10 items-center gap-2 rounded-xl px-2 text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+                        >
+                          <MessageCircle size={22} strokeWidth={1.9} />
+                        </button>
+
+                        <button
+                          onClick={() =>
+                            toggleComments(status.id)
+                          }
+                          aria-label="Kirim komentar"
+                          className="flex h-10 items-center gap-2 rounded-xl px-2 text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+                        >
+                          <Send size={20} strokeWidth={1.9} />
+                        </button>
                       </div>
 
                       <button
-                        onClick={() => toggleComments(status.id)}
-                        className={`text-[11px] font-medium transition hover:text-emerald-600 dark:hover:text-emerald-300 ${textMuted}`}
+                        title="Simpan"
+                        className="grid h-10 w-10 place-items-center rounded-xl text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
                       >
-                        {status.commentCount} komentar
+                        <Bookmark size={21} strokeWidth={1.9} />
                       </button>
                     </div>
 
-                    <div className={`mx-4 border-t sm:mx-5 ${divider}`} />
+                    {/* ENGAGEMENT */}
 
-                    {/* ACTIONS */}
-                    <div className="grid grid-cols-2 gap-2 px-3 py-2">
+                    <div className="px-5 pb-4 pt-1">
                       <button
-                        disabled={busyLike === status.id}
-                        onClick={() => void toggleLike(status)}
-                        className={`flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition active:scale-[0.98] disabled:opacity-50 ${
-                          status.likedByMe
-                            ? "bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300"
-                            : `${textMuted} hover:bg-emerald-50 dark:hover:bg-[#19372e]`
-                        }`}
+                        onClick={() => setLikesFor(status)}
+                        className="text-[12px] font-extrabold transition hover:text-[#328356]"
                       >
-                        <Heart
-                          size={18}
-                          fill={status.likedByMe ? "currentColor" : "none"}
-                          className={status.likedByMe ? "animate-pulse" : ""}
-                        />
-                        {status.likedByMe ? "Disukai" : "Suka"}
+                        {formatNumber(status.likeCount)} suka
                       </button>
 
-                      <button
-                        onClick={() => toggleComments(status.id)}
-                        className={`flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition active:scale-[0.98] ${
-                          commentsOpen
-                            ? "bg-emerald-50 text-emerald-700 dark:bg-[#214538] dark:text-emerald-300"
-                            : `${textMuted} hover:bg-emerald-50 dark:hover:bg-[#19372e]`
-                        }`}
-                      >
-                        <MessageCircle size={18} />
-                        Komentar
-                      </button>
+                      {status.content && (
+                        <p className="mt-2 line-clamp-2 text-[12px] leading-6">
+                          <span className="mr-2 font-extrabold">
+                            {status.author.fullname}
+                          </span>
+                          {status.content}
+                        </p>
+                      )}
+
+                      {status.commentCount > 0 && (
+                        <button
+                          onClick={() =>
+                            toggleComments(status.id)
+                          }
+                          className="mt-2 text-[11px] text-[#87978b] transition hover:text-[#328356]"
+                        >
+                          {commentsOpen
+                            ? "Sembunyikan komentar"
+                            : `Lihat semua ${status.commentCount} komentar`}
+                        </button>
+                      )}
+
+                      <p className="mt-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#9aa99e]">
+                        {new Date(
+                          status.createdAt
+                        ).toLocaleDateString("id-ID", {
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                        })}
+                      </p>
                     </div>
 
                     {/* COMMENTS */}
+
                     {commentsOpen && (
-                      <div className={`space-y-4 border-t px-4 py-4 sm:px-5 ${divider} bg-emerald-50/50 dark:bg-[#10251f]`}>
-                        <div className="flex items-center justify-between">
-                          <h4 className={`text-[10px] font-extrabold uppercase tracking-wider ${textMuted}`}>
+                      <div className="border-t border-[#edf0ed] bg-[#fafcf9] px-4 py-5 dark:border-[#273a2d] dark:bg-[#101d15] sm:px-5">
+                        <div className="mb-4 flex items-center justify-between">
+                          <h4 className="text-xs font-extrabold">
                             Percakapan
                           </h4>
-                          <span className={`text-[10px] ${textMuted}`}>
+
+                          <span className="text-[10px] text-[#87978b]">
                             {status.commentCount} komentar
                           </span>
                         </div>
 
-                        {status.comments.map((comment) => (
-                          <div key={comment.id} className="flex items-start gap-2.5">
-                            <Avatar person={comment.author} size="sm" />
+                        <div className="max-h-80 space-y-4 overflow-y-auto">
+                          {status.comments.map((comment) => (
+                            <div
+                              key={comment.id}
+                              className="flex items-start gap-2.5"
+                            >
+                              <Avatar
+                                person={comment.author}
+                                size="sm"
+                              />
 
-                            <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md border border-emerald-100 bg-white px-3.5 py-2.5 dark:border-[#29473b] dark:bg-[#19372e]">
-                              <div className="flex flex-wrap items-center justify-between gap-2">
-                                <p className={`text-xs font-extrabold ${textMain}`}>
-                                  {comment.author.fullname}
-                                </p>
-                                <p className={`text-[10px] ${textMuted}`}>
+                              <div className="min-w-0 flex-1">
+                                <div className="rounded-2xl rounded-tl-sm bg-white px-3 py-2.5 dark:bg-[#1c3023]">
+                                  <p className="text-[11px] font-extrabold">
+                                    {comment.author.fullname}
+                                  </p>
+
+                                  <p className="mt-1 whitespace-pre-wrap break-words text-[12px] leading-5">
+                                    {comment.content}
+                                  </p>
+                                </div>
+
+                                <p className="ml-2 mt-1 text-[9px] text-[#87978b]">
                                   {timeAgo(comment.createdAt)}
                                 </p>
                               </div>
+                            </div>
+                          ))}
 
-                              <p className={`mt-1 whitespace-pre-wrap break-words text-[13px] leading-6 ${textMuted}`}>
-                                {comment.content}
+                          {status.comments.length === 0 && (
+                            <div className="py-5 text-center">
+                              <MessageCircle
+                                size={24}
+                                className="mx-auto text-[#a0b0a4]"
+                              />
+                              <p className="mt-2 text-xs text-[#87978b]">
+                                Belum ada komentar.
                               </p>
                             </div>
-                          </div>
-                        ))}
+                          )}
+                        </div>
 
-                        {status.comments.length === 0 && (
-                          <div className={`rounded-2xl border border-dashed py-6 text-center ${divider}`}>
-                            <MessageCircle size={21} className="mx-auto text-emerald-300 dark:text-emerald-800" />
-                            <p className={`mt-2 text-xs font-medium ${textMuted}`}>
-                              Belum ada komentar.
-                            </p>
-                            <p className={`mt-1 text-[11px] ${textMuted}`}>
-                              Jadilah yang pertama memulai percakapan.
-                            </p>
-                          </div>
-                        )}
-
-                        {/* COMMENT INPUT */}
                         <form
                           onSubmit={(event) => {
                             event.preventDefault();
                             void sendComment(status);
                           }}
-                          className="flex items-center gap-2"
+                          className="mt-5 flex items-center gap-2 border-t border-[#e9eee9] pt-4 dark:border-[#273a2d]"
                         >
-                          <Avatar person={currentUser} size="sm" />
-
-                          <input
-                            value={commentDrafts[status.id] || ""}
-                            onChange={(event) =>
-                              setCommentDrafts((current) => ({
-                                ...current,
-                                [status.id]: event.target.value,
-                              }))
-                            }
-                            maxLength={500}
-                            placeholder="Tulis komentar..."
-                            className="h-11 min-w-0 flex-1 rounded-full border border-emerald-100 bg-white px-4 text-xs text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/10 dark:border-[#355a49] dark:bg-[#19372e] dark:text-white dark:placeholder:text-emerald-200/40 dark:focus:border-emerald-500"
+                          <Avatar
+                            person={currentUser}
+                            size="sm"
                           />
+
+                          <div
+                            className={`flex h-10 min-w-0 flex-1 items-center rounded-xl px-3 ${t.input}`}
+                          >
+                            <input
+                              value={
+                                commentDrafts[status.id] || ""
+                              }
+                              onChange={(event) =>
+                                setCommentDrafts((current) => ({
+                                  ...current,
+                                  [status.id]: event.target.value,
+                                }))
+                              }
+                              maxLength={500}
+                              placeholder="Tulis komentar..."
+                              className="w-full bg-transparent text-[11px] outline-none placeholder:text-[#9aa99e]"
+                            />
+                          </div>
 
                           <button
                             type="submit"
-                            disabled={!(commentDrafts[status.id] || "").trim() || sendingComment === status.id}
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+                            disabled={
+                              !(commentDrafts[status.id] || "").trim() ||
+                              sendingComment === status.id
+                            }
+                            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#287c4d] text-white transition hover:bg-[#1d693e] disabled:opacity-40"
                           >
                             {sendingComment === status.id ? (
-                              <Loader2 size={16} className="animate-spin" />
+                              <Loader2
+                                size={16}
+                                className="animate-spin"
+                              />
                             ) : (
                               <Send size={16} />
                             )}
@@ -1145,496 +1744,714 @@ export default function StatusPage() {
                     )}
                   </article>
                 );
-              })
-            )}
+              })}
+            </div>
+          )}
 
-            {!loading && statuses.length > 0 && (
-              <div className="py-7 text-center">
-                <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-[#214538] dark:text-emerald-300">
-                  <CheckCircle2 size={17} />
-                </div>
-                <p className={`text-[11px] font-semibold ${textMuted}`}>
-                  Kamu sudah melihat semua postingan.
-                </p>
-              </div>
-            )}
-          </main>
+          <div className="py-10 text-center">
+            <div className="mx-auto mb-3 grid h-9 w-9 place-items-center rounded-xl bg-[#e9f4eb] text-[#39865a] dark:bg-[#24432f] dark:text-[#91d9a7]">
+              <Check size={17} />
+            </div>
 
-          {/* SIDEBAR */}
-          <aside className="space-y-5 lg:sticky lg:top-[90px]">
+            <p className="text-[11px] font-bold text-[#7c9282]">
+              Kamu sudah melihat postingan terbaru
+            </p>
 
-            {/* PROFILE */}
-            <section className={`overflow-hidden rounded-[26px] ${surface}`}>
-              <div className="relative h-24 overflow-hidden bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700">
-                <div className="absolute -right-8 -top-12 h-36 w-36 rounded-full border border-white/15" />
-                <div className="absolute -bottom-12 left-10 h-28 w-28 rounded-full bg-white/10 blur-2xl" />
-                <div className="absolute left-5 top-5 text-[9px] font-extrabold tracking-[0.2em] text-white/70">
-                  MGB COMMUNITY
-                </div>
-              </div>
+            <p className="mt-1 text-[9px] tracking-wide text-[#a0ada3]">
+              MGB COMMUNITY · GROW TOGETHER
+            </p>
+          </div>
+        </div>
+
+        {/* =================================================
+            RIGHT SIDEBAR
+        ================================================= */}
+
+        <aside className="hidden 2xl:block">
+          <div className="sticky top-[94px] space-y-5">
+            {/* PROFILE CARD */}
+
+            <section
+              className={`overflow-hidden rounded-[22px] border ${t.surface}`}
+            >
+              <div className="h-20 bg-gradient-to-r from-[#17452e] via-[#287d4f] to-[#4ba36b]" />
 
               <div className="px-5 pb-5">
-                <div className="flex items-center justify-between pt-4">
-                  <Avatar
-                    person={currentUser}
-                    size="xl"
-                    className="border-[3px] border-white dark:border-[#142b25]"
-                  />
+                <div className="-mt-9 flex items-end justify-between">
+                  <div className="rounded-full border-[4px] border-white dark:border-[#142219]">
+                    <Avatar
+                      person={currentUser}
+                      size="xl"
+                    />
+                  </div>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-extrabold text-emerald-700 dark:bg-[#214538] dark:text-emerald-300">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                    AKTIF
-                  </span>
+                  <button
+                    onClick={toggleTheme}
+                    className="mb-2 grid h-9 w-9 place-items-center rounded-xl bg-[#edf4ee] text-[#328356] transition hover:bg-[#dceee0] dark:bg-[#24432f] dark:text-[#91d9a7]"
+                    title="Ganti tema"
+                  >
+                    {darkMode ? (
+                      <Sun size={17} />
+                    ) : (
+                      <Moon size={17} />
+                    )}
+                  </button>
                 </div>
 
-                <div className="mt-3">
-                  <h3 className={`text-[15px] font-extrabold ${textMain}`}>
-                    {currentUser?.fullname || "Pengguna MGB"}
-                  </h3>
+                <h3 className="mt-3 truncate text-sm font-extrabold">
+                  {currentUser?.fullname || "Pengguna MGB"}
+                </h3>
 
-                  <p className={`mt-1 text-[11px] ${textMuted}`}>
-                    {currentUser?.role || "Member Community"}
-                  </p>
+                <p className="mt-1 text-[10px] text-[#87978b]">
+                  {currentUser?.username
+                    ? `@${currentUser.username}`
+                    : currentUser?.role || "Member MGB"}
+                </p>
 
-                  {currentUser?.outlet?.name && (
-                    <p className={`mt-1 text-[10px] ${textMuted}`}>
-                      {currentUser.outlet.name}
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <div className="rounded-xl bg-[#f0f5f0] p-3 dark:bg-[#1c3023]">
+                    <p className="text-lg font-black">
+                      {statuses.length}
                     </p>
-                  )}
-                </div>
-
-                <div className="mt-5 grid grid-cols-2 gap-2">
-                  <div className={`rounded-2xl p-3 ${mutedSurface}`}>
-                    <p className={`text-xl font-black ${textMain}`}>{myPosts}</p>
-                    <p className={`mt-0.5 text-[10px] font-semibold ${textMuted}`}>
-                      Postingan saya
+                    <p className="mt-1 text-[9px] font-semibold text-[#87978b]">
+                      Postingan
                     </p>
                   </div>
 
-                  <div className={`rounded-2xl p-3 ${mutedSurface}`}>
-                    <p className={`text-xl font-black ${textMain}`}>
-                      {statuses.filter((item) => item.likedByMe).length}
+                  <div className="rounded-xl bg-[#f0f5f0] p-3 dark:bg-[#1c3023]">
+                    <p className="text-lg font-black">
+                      {formatNumber(totalLikes)}
                     </p>
-                    <p className={`mt-0.5 text-[10px] font-semibold ${textMuted}`}>
-                      Disukai saya
+                    <p className="mt-1 text-[9px] font-semibold text-[#87978b]">
+                      Total likes
                     </p>
                   </div>
                 </div>
-
-                <button
-                  onClick={openComposer}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3 text-xs font-extrabold text-white shadow-md shadow-emerald-600/15 transition hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  <Plus size={16} />
-                  Buat Postingan
-                </button>
               </div>
             </section>
 
-            {/* COMMUNITY STATISTICS */}
-            <section className={`rounded-[26px] p-5 ${surface}`}>
-              <div className="flex items-center justify-between">
-                <h3 className={`text-[13px] font-extrabold ${textMain}`}>
-                  Community Insights
-                </h3>
-                <Sparkles size={16} className="text-emerald-500" />
-              </div>
+            {/* PEOPLE */}
 
-              <p className={`mt-1 text-[10px] ${textMuted}`}>
-                Aktivitas komunitas saat ini
-              </p>
+            <section
+              className={`rounded-[22px] border p-5 ${t.surface}`}
+            >
+              <SectionHeading
+                title="Anggota komunitas"
+                subtitle="Kenali rekan satu tim"
+                action={
+                  <span className="text-[10px] font-bold text-[#328356]">
+                    {otherMembers.length} anggota
+                  </span>
+                }
+              />
 
-              <div className="mt-5 space-y-4">
-                {[
-                  {
-                    icon: Camera,
-                    label: "Total postingan",
-                    value: statuses.length,
-                    color: "bg-emerald-50 text-emerald-600 dark:bg-[#214538] dark:text-emerald-300",
-                  },
-                  {
-                    icon: Heart,
-                    label: "Total apresiasi",
-                    value: totalLikes,
-                    color: "bg-rose-50 text-rose-600 dark:bg-[#472d32] dark:text-rose-300",
-                  },
-                  {
-                    icon: MessageCircle,
-                    label: "Total percakapan",
-                    value: totalComments,
-                    color: "bg-sky-50 text-sky-600 dark:bg-[#203c40] dark:text-sky-300",
-                  },
-                ].map((item) => {
-                  const Icon = item.icon;
+              <div className="space-y-4">
+                {otherMembers.slice(0, 6).map((story) => (
+                  <div
+                    key={story.author.id}
+                    className="flex items-center gap-3"
+                  >
+                    <Avatar
+                      person={story.author}
+                      size="sm"
+                    />
 
-                  return (
-                    <div key={item.label} className="flex items-center gap-3">
-                      <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${item.color}`}>
-                        <Icon size={16} />
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <p className={`text-[11px] font-semibold ${textMuted}`}>
-                          {item.label}
-                        </p>
-                      </div>
-
-                      <p className={`text-sm font-black tabular-nums ${textMain}`}>
-                        {item.value}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[11px] font-extrabold">
+                        {story.author.fullname}
+                      </p>
+                      <p className="mt-1 truncate text-[9px] text-[#87978b]">
+                        {story.author.outlet?.name ||
+                          story.author.role ||
+                          "Komunitas MGB"}
                       </p>
                     </div>
-                  );
-                })}
+
+                    <button
+                      onClick={() =>
+                        setStoryIndex(
+                          stories.findIndex(
+                            (item) =>
+                              item.author.id === story.author.id
+                          )
+                        )
+                      }
+                      className="rounded-lg px-2.5 py-1.5 text-[10px] font-bold text-[#328356] transition hover:bg-[#edf5ee] dark:hover:bg-[#203529]"
+                    >
+                      Lihat
+                    </button>
+                  </div>
+                ))}
+
+                {otherMembers.length === 0 && (
+                  <p className="py-5 text-center text-xs text-[#87978b]">
+                    Belum ada anggota lain yang aktif.
+                  </p>
+                )}
               </div>
             </section>
 
             {/* COMMUNITY INFO */}
-            <section className={`rounded-[26px] p-5 ${surface}`}>
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md">
-                  <Users size={19} />
+
+            <section
+              className={`rounded-[22px] border p-5 ${t.surface}`}
+            >
+              <div className="flex items-center gap-2">
+                <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#e9f4eb] text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                  <Sparkles size={18} />
                 </div>
 
                 <div>
-                  <h3 className={`text-[13px] font-extrabold ${textMain}`}>
-                    Komunitas MGB
-                  </h3>
-                  <p className={`mt-0.5 text-[9px] font-medium ${textMuted}`}>
-                    One team, one community
+                  <p className="text-xs font-extrabold">
+                    MGB Community
+                  </p>
+                  <p className="text-[9px] text-[#87978b]">
+                    Together we grow
                   </p>
                 </div>
               </div>
 
-              <p className={`mt-4 text-[11px] leading-6 ${textMuted}`}>
-                Ruang bersama untuk membagikan kabar tim,
-                pencapaian, pengumuman, dokumentasi kegiatan,
-                dan informasi antar-outlet maupun kantor pusat.
-              </p>
-
-              <div className={`mt-4 space-y-3 border-t pt-4 ${divider}`}>
-                {[
-                  { icon: Camera, label: "Postingan komunitas" },
-                  { icon: Heart, label: "Like dari tim" },
-                  { icon: MessageSquare, label: "Diskusi dan komentar" },
-                  { icon: Globe2, label: "Terhubung seluruh MGB" },
-                ].map((item, index) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <div key={item.label} className="flex items-center gap-2.5">
-                      <div
-                        className={`flex h-7 w-7 items-center justify-center rounded-lg ${
-                          index === 1
-                            ? "bg-rose-50 text-rose-600 dark:bg-[#472d32] dark:text-rose-300"
-                            : index === 2
-                              ? "bg-sky-50 text-sky-600 dark:bg-[#203c40] dark:text-sky-300"
-                              : "bg-emerald-50 text-emerald-600 dark:bg-[#214538] dark:text-emerald-300"
-                        }`}
-                      >
-                        <Icon size={14} />
-                      </div>
-
-                      <span className={`text-[11px] font-medium ${textMuted}`}>
-                        {item.label}
-                      </span>
-                    </div>
-                  );
-                })}
+              <div className="mt-4 border-t border-[#edf0ed] pt-4 text-[10px] leading-6 text-[#87978b] dark:border-[#273a2d]">
+                Ruang digital untuk berbagi informasi, momen,
+                pengalaman, dan inspirasi seluruh keluarga
+                besar PT. MITRA GARAM BOGATAMA.
               </div>
-            </section>
 
-            {/* COMMUNITY TIP */}
-            <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-5 text-white shadow-lg shadow-emerald-900/10">
-              <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-
-              <div className="relative">
-                <div className="flex items-center gap-2 text-emerald-100">
-                  <Sparkles size={16} />
-                  <span className="text-[9px] font-extrabold uppercase tracking-[0.18em]">
-                    Community tip
-                  </span>
-                </div>
-
-                <p className="mt-4 text-lg font-extrabold leading-7">
-                  Satu kabar baik bisa menjadi semangat untuk seluruh tim.
-                </p>
-
-                <p className="mt-2 text-[11px] leading-5 text-white/70">
-                  Bagikan hal positif dan jadikan setiap momen berarti.
-                </p>
-
-                <button
-                  onClick={openComposer}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2.5 text-[11px] font-bold text-white backdrop-blur-md transition hover:bg-white/25"
-                >
-                  Bagikan cerita
-                  <Send size={13} />
-                </button>
+              <div className="mt-3 flex items-center gap-2 text-[9px] text-[#87978b]">
+                <span className="h-2 w-2 rounded-full bg-[#36a66b]" />
+                Sinkronisasi otomatis aktif
               </div>
-            </section>
 
-            {/* FOOTER */}
-            <div className={`space-y-1 px-2 text-[9px] leading-5 ${textMuted}`}>
-              <div className="flex flex-wrap items-center gap-2">
-                <span>Tentang</span>
-                <span>·</span>
-                <span>Komunitas</span>
-                <span>·</span>
-                <span>Panduan</span>
-                <span>·</span>
-                <span>Privasi</span>
-              </div>
-              <p>MGB Community © {new Date().getFullYear()}</p>
-              <p className="flex items-center gap-1">
-                <RefreshCw size={9} />
-                Pembaruan otomatis setiap 3 detik
-              </p>
               {lastUpdated && (
-                <p>
-                  Sinkronisasi terakhir:{" "}
+                <p className="mt-2 text-[9px] text-[#9aa99e]">
+                  Update terakhir{" "}
                   {lastUpdated.toLocaleTimeString("id-ID")}
                 </p>
               )}
-            </div>
-          </aside>
-        </div>
-      </div>
 
-      {/* COMPOSER MODAL */}
+              <p className="mt-5 border-t border-[#edf0ed] pt-4 text-[9px] tracking-wide text-[#9aa99e] dark:border-[#273a2d]">
+                © {new Date().getFullYear()} MGB COMMUNITY
+              </p>
+            </section>
+          </div>
+        </aside>
+      </main>
+
+      {/* =====================================================
+          MOBILE BOTTOM NAVIGATION
+      ===================================================== */}
+
+      <nav
+        className={`fixed inset-x-0 bottom-0 z-40 flex h-[68px] items-center justify-around border-t px-3 backdrop-blur-2xl lg:hidden ${t.surface} bg-white/95 dark:bg-[#142219]/95`}
+      >
+        {[
+          {
+            label: "Beranda",
+            icon: Home,
+            action: () =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              }),
+            active: true,
+          },
+          {
+            label: "Cari",
+            icon: Search,
+            action: () =>
+              document
+                .getElementById("community-feed")
+                ?.scrollIntoView({ behavior: "smooth" }),
+          },
+          {
+            label: "Buat",
+            icon: Plus,
+            action: openComposer,
+          },
+          {
+            label: "Stories",
+            icon: Compass,
+            action: () =>
+              document
+                .getElementById("community-stories")
+                ?.scrollIntoView({ behavior: "smooth" }),
+          },
+          {
+            label: "Profil",
+            icon: UserRound,
+            action: () =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              }),
+          },
+        ].map((item) => {
+          const Icon = item.icon;
+
+          return (
+            <button
+              key={item.label}
+              onClick={item.action}
+              className={`flex min-w-[55px] flex-col items-center justify-center gap-1 ${
+                item.active
+                  ? "text-[#287c4d] dark:text-[#86d9a1]"
+                  : "text-[#87978b]"
+              }`}
+            >
+              <div
+                className={`grid h-9 w-10 place-items-center rounded-xl ${
+                  item.label === "Buat"
+                    ? "bg-[#287c4d] text-white shadow-lg shadow-emerald-900/20"
+                    : ""
+                }`}
+              >
+                <Icon size={item.label === "Buat" ? 22 : 21} />
+              </div>
+
+              <span className="text-[9px] font-semibold">
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* =====================================================
+          STORY VIEWER
+      ===================================================== */}
+
+      {activeStory && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/95 p-0 backdrop-blur-xl sm:p-5"
+          onClick={() => setStoryIndex(null)}
+        >
+          <div
+            className="relative flex h-full w-full max-w-[490px] flex-col overflow-hidden bg-[#101a13] sm:h-[min(92vh,850px)] sm:rounded-[22px] sm:border sm:border-white/10"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {/* Progress */}
+
+            <div className="absolute left-3 right-3 top-3 z-30 flex gap-1">
+              {stories.map((_, index) => (
+                <span
+                  key={index}
+                  className={`h-[3px] flex-1 rounded-full ${
+                    index <= (storyIndex ?? 0)
+                      ? "bg-white"
+                      : "bg-white/30"
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* User */}
+
+            <div className="absolute left-4 right-4 top-8 z-30 flex items-center gap-3 text-white">
+              <Avatar
+                person={activeStory.author}
+                size="sm"
+              />
+
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-bold">
+                  {activeStory.author.fullname}
+                </p>
+
+                <p className="mt-0.5 text-[10px] text-white/60">
+                  {timeAgo(activeStory.createdAt)}
+                </p>
+              </div>
+
+              <button
+                onClick={() => setStoryIndex(null)}
+                className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white backdrop-blur-md"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Story content */}
+
+            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-[#1c3023] to-black">
+              {activeStory.imageUrl ? (
+                <img
+                  src={activeStory.imageUrl}
+                  alt="Cerita komunitas"
+                  className="max-h-full w-full object-contain"
+                />
+              ) : (
+                <div
+                  className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${getTheme(activeStory.theme).className} p-10 text-center text-white`}
+                >
+                  <p className="whitespace-pre-wrap break-words text-2xl font-black leading-relaxed">
+                    {activeStory.content || "Momen komunitas MGB"}
+                  </p>
+                </div>
+              )}
+
+              <button
+                onClick={() =>
+                  setStoryIndex((index) =>
+                    Math.max(0, (index ?? 0) - 1)
+                  )
+                }
+                disabled={storyIndex === 0}
+                className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/35 text-white backdrop-blur-md disabled:opacity-20"
+              >
+                <ChevronLeft size={23} />
+              </button>
+
+              <button
+                onClick={() =>
+                  setStoryIndex((index) =>
+                    Math.min(
+                      stories.length - 1,
+                      (index ?? 0) + 1
+                    )
+                  )
+                }
+                disabled={
+                  (storyIndex ?? 0) >= stories.length - 1
+                }
+                className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/35 text-white backdrop-blur-md disabled:opacity-20"
+              >
+                <ChevronRight size={23} />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-3 bg-[#101a13] px-5 py-4 text-white">
+              <span className="flex-1 text-xs text-white/60">
+                Cerita dari komunitas MGB
+              </span>
+              <Heart size={20} />
+              <Send size={19} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================
+          LIKED USERS MODAL
+      ===================================================== */}
+
+      {likesFor && (
+        <div
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setLikesFor(null);
+            }
+          }}
+        >
+          <section
+            className={`w-full max-w-[430px] overflow-hidden rounded-[22px] border shadow-2xl ${t.surface}`}
+          >
+            <header className="flex items-center justify-between border-b border-[#e6ece7] px-5 py-4 dark:border-[#273a2d]">
+              <div>
+                <h3 className="text-sm font-extrabold">
+                  Disukai oleh
+                </h3>
+                <p className="mt-1 text-[10px] text-[#87978b]">
+                  {formatNumber(likesFor.likeCount)} orang menyukai
+                  postingan ini
+                </p>
+              </div>
+
+              <IconButton
+                onClick={() => setLikesFor(null)}
+              >
+                <X size={19} />
+              </IconButton>
+            </header>
+
+            <div className="max-h-[55vh] overflow-y-auto p-5">
+              {likesFor.likedUsers?.length ? (
+                likesFor.likedUsers.map((person) => (
+                  <div
+                    key={person.id}
+                    className="mb-4 flex items-center gap-3"
+                  >
+                    <Avatar person={person} size="md" />
+
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-extrabold">
+                        {person.fullname}
+                      </p>
+
+                      <p className="mt-1 truncate text-[10px] text-[#87978b]">
+                        {person.username
+                          ? `@${person.username}`
+                          : person.outlet?.name ||
+                            person.role ||
+                            "Anggota MGB"}
+                      </p>
+                    </div>
+
+                    <Heart
+                      size={17}
+                      className="text-rose-500"
+                      fill="currentColor"
+                    />
+                  </div>
+                ))
+              ) : (
+                <div className="py-10 text-center">
+                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#e9f4eb] text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                    <Heart size={25} />
+                  </div>
+
+                  <p className="mt-4 text-sm font-extrabold">
+                    Daftar akun belum tersedia
+                  </p>
+
+                  <p className="mx-auto mt-2 max-w-[270px] text-[11px] leading-6 text-[#87978b]">
+                    API /api/status perlu mengirim properti
+                    likedUsers berisi data pengguna yang memberi
+                    like.
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* =====================================================
+          CREATE POST MODAL
+      ===================================================== */}
+
       {composerOpen && (
         <div
-          className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-md sm:p-5"
+          className="fixed inset-0 z-[140] flex items-center justify-center bg-black/60 p-3 backdrop-blur-md"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget && !saving) {
+            if (
+              event.target === event.currentTarget &&
+              !saving
+            ) {
               closeComposer();
             }
           }}
         >
           <form
             onSubmit={createStatus}
-            className="max-h-[94vh] w-full max-w-[590px] overflow-y-auto rounded-[28px] border border-emerald-100 bg-white shadow-2xl dark:border-[#355a49] dark:bg-[#142b25]"
+            className={`max-h-[94vh] w-full max-w-[590px] overflow-y-auto rounded-[24px] border shadow-2xl ${t.surface}`}
           >
-            {/* MODAL HEADER */}
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-emerald-100 bg-white/95 px-5 py-4 backdrop-blur-xl dark:border-[#29473b] dark:bg-[#142b25]/95 sm:px-6">
+            {/* Modal header */}
+
+            <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#e6ece7] bg-white/95 px-5 py-4 backdrop-blur-xl dark:border-[#273a2d] dark:bg-[#142219]/95 sm:px-6">
               <div>
-                <h2 className={`text-lg font-black tracking-tight ${textMain}`}>
+                <h2 className="text-[15px] font-extrabold">
                   Buat postingan
                 </h2>
-                <p className={`mt-0.5 text-[11px] ${textMuted}`}>
-                  Bagikan sesuatu kepada komunitas MGB.
+                <p className="mt-1 text-[10px] text-[#87978b]">
+                  Bagikan momen bersama keluarga MGB
                 </p>
               </div>
 
-              <button
-                type="button"
+              <IconButton
                 onClick={closeComposer}
                 disabled={saving}
-                aria-label="Tutup"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100 disabled:opacity-40 dark:bg-[#214538] dark:text-emerald-300 dark:hover:bg-[#285743]"
               >
-                <X size={18} />
-              </button>
-            </div>
+                <X size={20} />
+              </IconButton>
+            </header>
 
             <div className="space-y-5 p-5 sm:p-6">
+              {/* Author */}
 
-              {/* AUTHOR */}
               <div className="flex items-center gap-3">
-                <Avatar person={currentUser} size="lg" ring />
+                <Avatar
+                  person={currentUser}
+                  size="md"
+                />
 
-                <div className="min-w-0 flex-1">
-                  <p className={`truncate text-sm font-extrabold ${textMain}`}>
-                    {currentUser?.fullname || "Pengguna"}
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold">
+                    {currentUser?.fullname || "Pengguna MGB"}
                   </p>
 
-                  <div className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700 dark:bg-[#214538] dark:text-emerald-300">
-                    <Globe2 size={11} />
-                    Dibagikan ke seluruh user MGB
+                  <div className="mt-1 inline-flex items-center gap-1 rounded-md bg-[#edf5ee] px-2 py-1 text-[9px] font-bold text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                    <Users size={10} />
+                    Komunitas MGB
                   </div>
                 </div>
               </div>
 
-              {/* TEXT INPUT */}
-              <div className="overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50/60 transition focus-within:border-emerald-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-500/5 dark:border-[#355a49] dark:bg-[#19372e] dark:focus-within:bg-[#19372e]">
+              {/* Text */}
+
+              <div>
                 <textarea
                   ref={textareaRef}
                   value={content}
                   onChange={(event) => {
                     setContent(event.target.value);
-                    if (composerError) setComposerError("");
+
+                    if (composerError) {
+                      setComposerError("");
+                    }
                   }}
                   maxLength={1500}
                   rows={5}
                   placeholder="Apa yang ingin kamu bagikan hari ini?"
-                  className="w-full resize-none bg-transparent p-4 text-[15px] leading-7 text-slate-800 outline-none placeholder:text-slate-400 dark:text-white dark:placeholder:text-emerald-200/40"
+                  className="w-full resize-none bg-transparent text-[15px] leading-7 outline-none placeholder:text-[#a0ada3]"
                 />
 
-                <div className={`flex items-center justify-between border-t px-4 py-2.5 ${divider}`}>
-                  <div className={`flex items-center gap-2 text-[11px] ${textMuted}`}>
-                    <Smile size={14} />
-                    Ceritakan momenmu
-                  </div>
-
-                  <span className={`text-[11px] font-semibold ${content.length >= 1450 ? "text-rose-500" : textMuted}`}>
-                    {content.length}/1500
-                  </span>
+                <div className="flex justify-end text-[10px] text-[#87978b]">
+                  {content.length}/1500 karakter
                 </div>
               </div>
 
-              {/* THEME SELECTOR */}
-              <div>
-                <div className="mb-3 flex items-center justify-between">
-                  <span className={`text-xs font-extrabold ${textMain}`}>
-                    Gaya postingan
-                  </span>
-                  <span className={`text-[10px] ${textMuted}`}>
-                    Pilih tema warna
-                  </span>
+              {/* Themes */}
+
+              <div className="rounded-2xl border border-[#e6ece7] p-4 dark:border-[#273a2d]">
+                <div className="mb-3 flex items-center gap-2">
+                  <Sparkles
+                    size={15}
+                    className="text-[#328356]"
+                  />
+                  <p className="text-xs font-extrabold">
+                    Pilih gaya postingan
+                  </p>
                 </div>
 
                 <div className="flex flex-wrap gap-3">
                   {THEMES.map((item) => (
                     <button
-                      type="button"
                       key={item.id}
-                      onClick={() => setTheme(item.id)}
+                      type="button"
                       title={item.label}
-                      aria-label={`Pilih tema ${item.label}`}
-                      aria-pressed={theme === item.id}
-                      className={`relative h-9 w-9 rounded-full bg-gradient-to-br ${item.className} transition hover:scale-110 ${
+                      onClick={() => setTheme(item.id)}
+                      className={`relative h-9 w-9 rounded-full transition hover:scale-110 ${item.preview} ${
                         theme === item.id
-                          ? "ring-[3px] ring-emerald-500 ring-offset-[3px] dark:ring-offset-[#142b25]"
-                          : "opacity-75 hover:opacity-100"
+                          ? "ring-[3px] ring-[#328356] ring-offset-[3px] ring-offset-white dark:ring-offset-[#142219]"
+                          : ""
                       }`}
                     >
                       {theme === item.id && (
-                        <CheckCircle2
-                          size={15}
-                          className="absolute inset-0 m-auto text-white drop-shadow"
+                        <Check
+                          size={16}
+                          className="absolute inset-0 m-auto text-white"
                         />
                       )}
                     </button>
                   ))}
                 </div>
+
+                <p className="mt-3 text-[10px] text-[#87978b]">
+                  Tema aktif: {getTheme(theme).label}
+                </p>
               </div>
 
-              {/* IMAGE UPLOAD */}
-              <div className={`overflow-hidden rounded-2xl border ${divider}`}>
-                <div className={`flex items-center justify-between border-b px-4 py-3 ${divider}`}>
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-[#214538] dark:text-emerald-300">
-                      <ImageIcon size={16} />
-                    </div>
+              {/* Image upload */}
 
-                    <div>
-                      <p className={`text-xs font-extrabold ${textMain}`}>
-                        Foto dan media
-                      </p>
-                      <p className={`text-[10px] ${textMuted}`}>
-                        JPG, PNG, WEBP · Maksimal 8 MB
-                      </p>
-                    </div>
-                  </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handlePhoto}
+                className="hidden"
+              />
 
-                  {!photoPreview && (
+              {photoPreview ? (
+                <div className="relative overflow-hidden rounded-2xl border border-[#e6ece7] bg-[#f0f5f0] dark:border-[#273a2d] dark:bg-[#0c1711]">
+                  <img
+                    src={photoPreview}
+                    alt="Pratinjau postingan"
+                    className="max-h-[370px] w-full object-contain"
+                  />
+
+                  <div className="absolute right-3 top-3 flex gap-2">
                     <button
                       type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="rounded-lg bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-[#214538] dark:text-emerald-300 dark:hover:bg-[#285743]"
+                      onClick={() =>
+                        fileInputRef.current?.click()
+                      }
+                      className="grid h-9 w-9 place-items-center rounded-xl bg-black/60 text-white backdrop-blur-md transition hover:bg-black/80"
                     >
-                      Tambah foto
+                      <Camera size={16} />
                     </button>
-                  )}
-                </div>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={handlePhoto}
-                  className="hidden"
-                />
-
-                {photoPreview ? (
-                  <div className="relative bg-emerald-50 dark:bg-[#10251f]">
-                    <img
-                      src={photoPreview}
-                      alt="Pratinjau foto postingan"
-                      className="max-h-[330px] w-full object-contain"
-                    />
-
-                    <div className="absolute left-3 top-3 rounded-full bg-slate-950/65 px-3 py-1.5 text-[10px] font-bold text-white backdrop-blur">
-                      Pratinjau foto
-                    </div>
 
                     <button
                       type="button"
                       onClick={() => {
                         setPhotoFile(null);
+
                         if (fileInputRef.current) {
                           fileInputRef.current.value = "";
                         }
                       }}
-                      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/70 text-white transition hover:bg-rose-600"
-                      title="Hapus foto"
-                      aria-label="Hapus foto"
+                      className="grid h-9 w-9 place-items-center rounded-xl bg-black/60 text-white backdrop-blur-md transition hover:bg-rose-600"
                     >
-                      <X size={17} />
+                      <Trash2 size={16} />
                     </button>
                   </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="flex w-full flex-col items-center justify-center px-4 py-8 text-center transition hover:bg-emerald-50 dark:hover:bg-[#19372e]"
-                  >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-[#214538] dark:text-emerald-300">
-                      <ImagePlus size={22} />
-                    </div>
 
-                    <p className={`mt-3 text-xs font-bold ${textMain}`}>
-                      Klik untuk menambahkan foto
-                    </p>
-                    <p className={`mt-1 text-[10px] ${textMuted}`}>
-                      Pilih foto terbaik untuk postinganmu
-                    </p>
-                  </button>
-                )}
-              </div>
+                  <div className="absolute bottom-3 left-3 rounded-lg bg-black/60 px-3 py-1.5 text-[9px] font-bold text-white backdrop-blur-md">
+                    PREVIEW FOTO
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    fileInputRef.current?.click()
+                  }
+                  className="group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#cbdccf] bg-[#f8faf8] py-9 transition hover:border-[#398b5b] hover:bg-[#eff7f0] dark:border-[#385643] dark:bg-[#101d15] dark:hover:bg-[#1c3023]"
+                >
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#e6f2e8] text-[#328356] transition group-hover:scale-105 dark:bg-[#24432f] dark:text-[#91d9a7]">
+                    <ImagePlus size={25} />
+                  </div>
 
-              {/* ERROR */}
+                  <p className="mt-4 text-xs font-extrabold">
+                    Tambahkan foto
+                  </p>
+
+                  <p className="mt-1 text-[10px] text-[#87978b]">
+                    JPG, PNG, atau WEBP · Maksimal 8 MB
+                  </p>
+                </button>
+              )}
+
+              {/* Error */}
+
               {composerError && (
-                <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-xs text-rose-700 dark:border-rose-800 dark:bg-[#422321] dark:text-rose-200">
-                  <X size={15} className="mt-0.5 shrink-0" />
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200">
                   {composerError}
                 </div>
               )}
 
-              {/* FOOTER */}
-              <div className={`flex flex-col-reverse gap-2 border-t pt-4 dark:border-[#29473b] sm:flex-row sm:justify-end ${divider}`}>
+              {/* Footer */}
+
+              <div className="flex items-center justify-between gap-3 border-t border-[#e6ece7] pt-5 dark:border-[#273a2d]">
                 <button
                   type="button"
                   onClick={closeComposer}
                   disabled={saving}
-                  className={`rounded-xl border px-5 py-3 text-sm font-bold transition hover:bg-emerald-50 disabled:opacity-50 dark:hover:bg-[#19372e] ${divider} ${textMuted}`}
+                  className="rounded-xl px-4 py-3 text-xs font-bold text-[#87978b] transition hover:bg-[#f0f5f0] dark:hover:bg-[#203529]"
                 >
                   Batal
                 </button>
 
                 <button
                   type="submit"
-                  disabled={saving || (!content.trim() && !photoFile)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={
+                    saving ||
+                    (!content.trim() && !photoFile)
+                  }
+                  className="flex min-w-[155px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#287e50] to-[#1c6b42] px-5 py-3 text-xs font-extrabold text-white shadow-lg shadow-emerald-900/15 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {saving ? (
                     <>
-                      <Loader2 size={17} className="animate-spin" />
+                      <Loader2
+                        size={16}
+                        className="animate-spin"
+                      />
                       Menerbitkan...
                     </>
                   ) : (
                     <>
-                      <Send size={16} />
-                      Bagikan Postingan
+                      <Send size={15} />
+                      Bagikan postingan
                     </>
                   )}
                 </button>

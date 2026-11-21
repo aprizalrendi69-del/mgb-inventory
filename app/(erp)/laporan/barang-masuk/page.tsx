@@ -37,6 +37,9 @@ type Receipt = {
   id: number;
   number: string;
   receiptDate: string;
+  transactionDate?: string;
+  receivedAt?: string | null;
+  purchase?: { purchaseDate?: string };
 
   /**
    * Nomor invoice dari supplier.
@@ -57,6 +60,7 @@ type ReportRow = {
   noReceive: string;
   invoiceSupplier: string;
   tanggal: string;
+  diterimaAktual: string;
   supplier: string;
   kodeBarang: string;
   barang: string;
@@ -109,9 +113,29 @@ export default function LaporanBarangMasuk() {
 
     data.forEach((receipt) => {
       receipt.items?.forEach((item) => {
-        const date = new Date(receipt.receiptDate);
+        // Tanggal laporan mengikuti tanggal PO, bukan tanggal tim
+        // menyimpan penerimaan (Receipt.receiptDate).
+        const sourceDate =
+          receipt.transactionDate ??
+          receipt.purchase?.purchaseDate ??
+          receipt.receiptDate;
 
-        const tanggalISO = date.toISOString().split("T")[0];
+        const tanggalISO = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Jakarta",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).format(new Date(sourceDate));
+
+        const receivedDate = receipt.receivedAt ?? receipt.receiptDate;
+        const receivedAtISO = receivedDate
+          ? new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Asia/Jakarta",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+            }).format(new Date(receivedDate))
+          : "-";
 
         result.push({
           noReceive: receipt.number,
@@ -120,6 +144,7 @@ export default function LaporanBarangMasuk() {
             receipt.invoiceNumber?.trim() || "-",
 
           tanggal: tanggalISO,
+          diterimaAktual: receivedAtISO,
 
           supplier:
             receipt.supplier?.name?.trim() || "-",
@@ -267,7 +292,8 @@ export default function LaporanBarangMasuk() {
   const exportColumns = [
     "No Receive",
     "Invoice Supplier",
-    "Tanggal",
+    "Tanggal Transaksi PO",
+    "Diterima Aktual",
     "Supplier",
     "Kode Barang",
     "Barang",
@@ -281,6 +307,7 @@ export default function LaporanBarangMasuk() {
       row.noReceive,
       row.invoiceSupplier,
       formatTanggal(row.tanggal),
+      row.diterimaAktual === "-" ? "-" : formatTanggal(row.diterimaAktual),
       row.supplier,
       row.kodeBarang,
       row.barang,
@@ -938,7 +965,7 @@ export default function LaporanBarangMasuk() {
                 </th>
 
                 <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
-                  Tanggal
+                  Tanggal Transaksi PO
                 </th>
 
                 <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
@@ -1119,7 +1146,16 @@ export default function LaporanBarangMasuk() {
                             className="text-gray-400"
                           />
 
-                          {formatTanggal(row.tanggal)}
+                          <div className="flex flex-col">
+                            <span className="font-semibold text-gray-700">
+                              {formatTanggal(row.tanggal)}
+                            </span>
+                            {row.diterimaAktual !== "-" && (
+                              <span className="mt-0.5 text-[10px] text-gray-400">
+                                Dicatat: {formatTanggal(row.diterimaAktual)}
+                              </span>
+                            )}
+                          </div>
 
                         </div>
 

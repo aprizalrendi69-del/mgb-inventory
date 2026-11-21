@@ -30,6 +30,11 @@ type Employee = {
   phone?: string | null;
   photo?: string | null;
   active?: boolean | null;
+  userId?: number | null;
+  outletId?: number | null;
+  workLocationType?: string | null;
+  user?: { id: number; username: string; fullname: string; role: string } | null;
+  outlet?: { id: number; name: string; code?: string } | null;
 };
 
 type StatusFilter = "all" | "active" | "inactive";
@@ -42,6 +47,9 @@ type EmployeeForm = {
   department: string;
   phone: string;
   address: string;
+  userId: string;
+  workLocationType: string;
+  outletId: string;
 };
 
 type AttendanceRecord = {
@@ -85,10 +93,22 @@ export default function EmployeePage() {
     department: "",
     phone: "",
     address: "",
+    userId: "",
+    workLocationType: "PUSAT",
+    outletId: "",
   });
+  const [userOptions, setUserOptions] = useState<any[]>([]);
+  const [outletOptions, setOutletOptions] = useState<any[]>([]);
+  const [currentRole, setCurrentRole] = useState("");
+  const [currentOutletId, setCurrentOutletId] = useState<number | null>(null);
   const [selectedEmployee, setSelectedEmployee] = useState<EmployeeDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
+  const [linkingUserId, setLinkingUserId] = useState("");
+  const [linkingLocationType, setLinkingLocationType] = useState("PUSAT");
+  const [linkingOutletId, setLinkingOutletId] = useState("");
+  const [linkSaving, setLinkSaving] = useState(false);
+  const [linkError, setLinkError] = useState("");
 
   const loadEmployee = useCallback(async (isRefresh = false) => {
     try {
@@ -122,6 +142,25 @@ export default function EmployeePage() {
   useEffect(() => {
     void loadEmployee();
   }, [loadEmployee]);
+
+  useEffect(() => {
+    let mounted = true;
+    const loadRelations = async () => {
+      try {
+        const response = await fetch("/api/employee/options", { cache: "no-store" });
+        const json = await response.json().catch(() => ({}));
+        if (!mounted || !json?.success) return;
+        setUserOptions(Array.isArray(json.data?.users) ? json.data.users : []);
+        setOutletOptions(Array.isArray(json.data?.outlets) ? json.data.outlets : []);
+        setCurrentRole(String(json.currentUser?.role ?? ""));
+        setCurrentOutletId(json.currentUser?.outletId ?? null);
+      } catch (error) {
+        console.error("LOAD EMPLOYEE RELATIONS ERROR:", error);
+      }
+    };
+    void loadRelations();
+    return () => { mounted = false; };
+  }, []);
 
   const departments = useMemo(() => {
     const unique = new Set(
@@ -171,6 +210,9 @@ export default function EmployeePage() {
       department: "",
       phone: "",
       address: "",
+      userId: "",
+      workLocationType: currentRole === "OUTLET_ADMIN" ? "OUTLET" : "PUSAT",
+      outletId: currentRole === "OUTLET_ADMIN" && currentOutletId ? String(currentOutletId) : "",
     });
     setFormError("");
     setIsCreateOpen(true);
@@ -185,7 +227,11 @@ export default function EmployeePage() {
       const res = await fetch("/api/employee", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          userId: form.userId || null,
+          outletId: form.workLocationType === "OUTLET" ? (form.outletId || currentOutletId || null) : null,
+        }),
       });
 
       const json = await res.json().catch(() => ({}));
@@ -203,6 +249,9 @@ export default function EmployeePage() {
         department: "",
         phone: "",
         address: "",
+        userId: "",
+        workLocationType: "PUSAT",
+        outletId: "",
       });
     } catch (err) {
       setFormError(err instanceof Error ? err.message : "Terjadi kesalahan saat menyimpan karyawan.");
@@ -226,11 +275,44 @@ export default function EmployeePage() {
         ...json.data,
         attendances: Array.isArray(json.data.attendances) ? json.data.attendances : [],
       });
+      setLinkingUserId(json.data.userId ? String(json.data.userId) : "");
+      setLinkingLocationType(json.data.workLocationType || (json.data.outletId ? "OUTLET" : "PUSAT"));
+      setLinkingOutletId(json.data.outletId ? String(json.data.outletId) : "");
+      setLinkError("");
     } catch (err) {
       setDetailError(err instanceof Error ? err.message : "Terjadi kesalahan saat memuat detail.");
       setSelectedEmployee({ ...employee, attendances: [] });
     } finally {
       setDetailLoading(false);
+    }
+  };
+
+  const saveEmployeeLink = async () => {
+    if (!selectedEmployee) return;
+    setLinkSaving(true);
+    setLinkError("");
+    try {
+      const res = await fetch(`/api/employee/${selectedEmployee.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: linkingUserId || null,
+          workLocationType: linkingLocationType,
+          outletId: linkingLocationType === "OUTLET" ? linkingOutletId : null,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json?.success) throw new Error(json?.message || "Gagal menyimpan relasi karyawan.");
+      setSelectedEmployee((current) => current ? {
+        ...current,
+        ...json.data,
+        attendances: current.attendances || [],
+      } : current);
+      await loadEmployee(true);
+    } catch (error) {
+      setLinkError(error instanceof Error ? error.message : "Gagal menyimpan relasi karyawan.");
+    } finally {
+      setLinkSaving(false);
     }
   };
 
@@ -720,6 +802,43 @@ export default function EmployeePage() {
                         </FormField>
                       </div>
                     </div>
+                    <div className="mt-5 rounded-2xl border border-[#DDE8E1] dark:border-[#30483A] bg-[#F7FAF8] dark:bg-[#142019] p-4">
+                      <div className="mb-3 text-sm font-bold text-[#315545] dark:text-[#CFE3D5]">Integrasi akun ERP dan lokasi kerja</div>
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField label="Akun User ERP (opsional)">
+                          <select value={form.userId} onChange={(event) => setForm({ ...form, userId: event.target.value })} className={fieldClass}>
+                            <option value="">Tidak memiliki akun login</option>
+                            {userOptions.filter((user) => !data.some((employee) => employee.userId === user.id) || String(user.id) === form.userId).map((user) => (
+                              <option key={user.id} value={user.id}>{user.fullname} (@{user.username}) · {user.role}</option>
+                            ))}
+                          </select>
+                        </FormField>
+                        <FormField label="Penempatan kerja">
+                          <select
+                            value={form.workLocationType}
+                            onChange={(event) => setForm({ ...form, workLocationType: event.target.value, outletId: event.target.value === "PUSAT" ? "" : (currentRole === "OUTLET_ADMIN" && currentOutletId ? String(currentOutletId) : form.outletId) })}
+                            disabled={currentRole === "OUTLET_ADMIN"}
+                            className={fieldClass}
+                          >
+                            <option value="PUSAT">Pusat</option>
+                            <option value="OUTLET">Outlet</option>
+                          </select>
+                        </FormField>
+                        {form.workLocationType === "OUTLET" && (
+                          <div className="sm:col-span-2">
+                            <FormField label="Outlet penempatan">
+                              <select value={form.outletId} onChange={(event) => setForm({ ...form, outletId: event.target.value })} disabled={currentRole === "OUTLET_ADMIN"} required className={fieldClass}>
+                                <option value="">Pilih outlet</option>
+                                {outletOptions.filter((outlet) => outlet.active !== false && (currentRole !== "OUTLET_ADMIN" || outlet.id === currentOutletId)).map((outlet) => (
+                                  <option key={outlet.id} value={outlet.id}>{outlet.name} ({outlet.code})</option>
+                                ))}
+                              </select>
+                            </FormField>
+                          </div>
+                        )}
+                      </div>
+                      <p className="mt-2 text-xs text-[#718579] dark:text-[#A9BEB0]">Satu akun hanya dapat terhubung ke satu karyawan. Karyawan tanpa akun tetap dapat mengikuti absensi dan jadwal.</p>
+                    </div>
                   </div>
                 </div>
 
@@ -835,6 +954,50 @@ export default function EmployeePage() {
                             <DetailInfo label="Alamat" value={selectedEmployee.address || "—"} />
                           </div>
                         </div>
+
+                        {["ADMIN", "PURCHASING", "GUDANG", "MANAGER", "OUTLET_ADMIN"].includes(currentRole) && (
+                          <div className="mt-5 rounded-2xl border border-[#DDE8E1] dark:border-[#30483A] bg-[#F7FAF8] dark:bg-[#142019] p-4">
+                            <div className="mb-3">
+                              <h3 className="text-sm font-bold text-[#315545] dark:text-[#CFE3D5]">Relasi User dan Outlet</h3>
+                              <p className="mt-1 text-xs text-[#718579] dark:text-[#A9BEB0]">Hubungkan akun login dan tetapkan lokasi kerja karyawan ini.</p>
+                            </div>
+                            {linkError && <p className="mb-3 rounded-lg bg-rose-50 dark:bg-[#351F22] px-3 py-2 text-xs text-rose-700 dark:text-rose-200">{linkError}</p>}
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                              <FormField label="Akun User ERP">
+                                <select value={linkingUserId} onChange={(event) => setLinkingUserId(event.target.value)} className={fieldClass}>
+                                  <option value="">Tidak terhubung ke akun login</option>
+                                  {selectedEmployee.user && (
+                                    <option value={selectedEmployee.user.id}>{selectedEmployee.user.fullname} (@{selectedEmployee.user.username}) · {selectedEmployee.user.role}</option>
+                                  )}
+                                  {userOptions.filter((user) => String(user.id) !== linkingUserId).map((user) => (
+                                    <option key={user.id} value={user.id}>{user.fullname} (@{user.username}) · {user.role}</option>
+                                  ))}
+                                </select>
+                              </FormField>
+                              <FormField label="Penempatan kerja">
+                                <select value={linkingLocationType} onChange={(event) => setLinkingLocationType(event.target.value)} disabled={currentRole === "OUTLET_ADMIN" || (currentRole === "MANAGER" && currentOutletId !== null)} className={fieldClass}>
+                                  <option value="PUSAT">Pusat</option>
+                                  <option value="OUTLET">Outlet</option>
+                                </select>
+                              </FormField>
+                              {linkingLocationType === "OUTLET" && (
+                                <div className="sm:col-span-2">
+                                  <FormField label="Outlet">
+                                    <select value={linkingOutletId} onChange={(event) => setLinkingOutletId(event.target.value)} disabled={currentRole === "OUTLET_ADMIN" || (currentRole === "MANAGER" && currentOutletId !== null)} className={fieldClass}>
+                                      <option value="">Pilih outlet</option>
+                                      {outletOptions.map((outlet) => <option key={outlet.id} value={outlet.id}>{outlet.name} ({outlet.code})</option>)}
+                                    </select>
+                                  </FormField>
+                                </div>
+                              )}
+                            </div>
+                            <div className="mt-3 flex justify-end">
+                              <button type="button" onClick={saveEmployeeLink} disabled={linkSaving} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#497F70] px-4 text-sm font-semibold text-white transition hover:bg-[#3E6E61] disabled:opacity-50">
+                                {linkSaving ? "Menyimpan..." : "Simpan Relasi"}
+                              </button>
+                            </div>
+                          </div>
+                        )}
 
                         <div className="mt-7">
                           <div className="mb-3 flex flex-wrap items-end justify-between gap-2">

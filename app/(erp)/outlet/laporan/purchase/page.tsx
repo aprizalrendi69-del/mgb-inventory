@@ -1538,6 +1538,136 @@ export default function LaporanPurchaseOutletPage() {
         },
       });
 
+      // =====================================================
+      // RINCIAN ITEM PER PURCHASE ORDER
+      // =====================================================
+      // PDF tidak hanya menampilkan ringkasan PO, tetapi juga
+      // seluruh barang yang terdapat di dalam setiap PO.
+      // Sumber data mengikuti item yang dikirim API /api/outlet/purchase.
+      // =====================================================
+
+      const itemRows = filteredData.flatMap((purchase) => {
+        const items = Array.isArray(purchase.items)
+          ? purchase.items
+          : [];
+
+        return items.map((item, itemIndex) => {
+          const itemName =
+            item.name ||
+            item.nama ||
+            item.barang?.name ||
+            item.barang?.nama ||
+            item.product?.name ||
+            "Barang tanpa nama";
+
+          const itemCode =
+            item.code ||
+            item.kode ||
+            item.barang?.code ||
+            item.barang?.kode ||
+            "-";
+
+          const qty = Number(
+            item.qty ?? item.quantity ?? item.jumlah ?? 0,
+          ) || 0;
+
+          const unit =
+            item.unit ||
+            item.satuan ||
+            item.barang?.unit ||
+            item.barang?.satuan ||
+            "-";
+
+          const unitPrice = Number(
+            item.price ?? item.unitPrice ?? item.harga ?? 0,
+          ) || 0;
+
+          const subtotalValue = Number(
+            item.subtotal ?? item.total ?? item.amount ?? qty * unitPrice,
+          );
+
+          const subtotal = Number.isFinite(subtotalValue)
+            ? subtotalValue
+            : qty * unitPrice;
+
+          return [
+            purchase.number || "-",
+            itemIndex + 1,
+            itemCode,
+            itemName,
+            `${formatNumber(qty)} ${unit}`.trim(),
+            formatRupiah(unitPrice),
+            formatRupiah(subtotal),
+          ];
+        });
+      });
+
+      const summaryFinalY =
+        (doc as any).lastAutoTable?.finalY ?? filterY + 23;
+
+      const detailTitleY = summaryFinalY + 12;
+
+      doc.setTextColor(24, 53, 45);
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "bold");
+      doc.text("RINCIAN ITEM PURCHASE ORDER", 15, detailTitleY);
+
+      if (itemRows.length > 0) {
+        autoTable(doc, {
+          startY: detailTitleY + 4,
+          head: [[
+            "Nomor PO",
+            "No",
+            "Kode Barang",
+            "Nama Barang",
+            "Qty",
+            "Harga Satuan",
+            "Subtotal",
+          ]],
+          body: itemRows,
+          theme: "grid",
+          styles: {
+            font: "helvetica",
+            fontSize: 7,
+            cellPadding: 2.5,
+            textColor: [45, 55, 50],
+            lineColor: [220, 230, 225],
+            lineWidth: 0.2,
+            overflow: "linebreak",
+          },
+          headStyles: {
+            fillColor: [24, 53, 45],
+            textColor: [255, 255, 255],
+            fontStyle: "bold",
+          },
+          alternateRowStyles: {
+            fillColor: [249, 251, 250],
+          },
+          columnStyles: {
+            0: { cellWidth: 35 },
+            1: { cellWidth: 10, halign: "center" },
+            2: { cellWidth: 25 },
+            3: { cellWidth: 75 },
+            4: { cellWidth: 25, halign: "right" },
+            5: { cellWidth: 35, halign: "right" },
+            6: { cellWidth: 35, halign: "right" },
+          },
+          didDrawPage: () => {
+            // Header halaman tambahan tetap konsisten saat rincian
+            // item berlanjut ke halaman PDF berikutnya.
+          },
+        });
+      } else {
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(120, 130, 125);
+        doc.text(
+          "Tidak ada rincian item pada data purchase yang diterima dari API.",
+          15,
+          detailTitleY + 7,
+        );
+      }
+
       const pageCount =
         doc.getNumberOfPages();
 

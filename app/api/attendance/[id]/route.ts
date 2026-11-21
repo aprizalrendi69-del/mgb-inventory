@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { employeeScope, getEmployeeActor } from "@/lib/employee-auth";
 
 
 export async function GET(
@@ -16,6 +17,8 @@ export async function GET(
 
 try{
 
+const actor = await getEmployeeActor();
+if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
 
 const {id}=await params;
 
@@ -78,10 +81,11 @@ month,
 
 
 const employee =
-await prisma.employee.findUnique({
+await prisma.employee.findFirst({
 
 where:{
-id:employeeId
+id:employeeId,
+...employeeScope(actor),
 },
 
 

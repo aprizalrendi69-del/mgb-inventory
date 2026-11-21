@@ -52,6 +52,7 @@ const COST_CATEGORIES = [
   "CLEANING SUPPLY",
   "GUEST SUPPLY",
   "PACKAGING",
+  "EQUIPMENT",
 ] as const;
 
 function normalizeCategory(value: any): string {
@@ -72,6 +73,7 @@ function normalizeCategory(value: any): string {
   if (n.includes("CLEAN")) return "CLEANING SUPPLY";
   if (n.includes("GUEST")) return "GUEST SUPPLY";
   if (n.includes("PACK")) return "PACKAGING";
+  if (n.includes("EQUIP") || n.includes("PERALATAN")) return "EQUIPMENT";
   return n;
 }
 
@@ -84,14 +86,44 @@ function normalizeCategoryRows(rows: any[] = []) {
     if (!existing) {
       map.set(category, { ...row, category });
     } else {
-      for (const key of ["opening", "purchase", "received", "ending", "waste", "cost", "sales", "netSales"]) {
-        existing[key] = Number(existing[key] ?? 0) + Number(row?.[key] ?? 0);
+      // Nilai nominal dari baris dengan kategori sama dijumlahkan.
+      // Rasio juga dijumlahkan dari rasio API karena tiap baris sumber
+      // sudah memakai denominator laporan yang sama. Jangan menghitung
+      // cost / sales untuk Share Cost: itu rasio yang berbeda.
+      for (const key of [
+        "opening",
+        "purchase",
+        "received",
+        "ending",
+        "waste",
+        "cost",
+        "sales",
+        "netSales",
+      ]) {
+        const current = Number(existing[key] ?? 0);
+        const incoming = Number(row?.[key] ?? 0);
+        existing[key] = current + (Number.isFinite(incoming) ? incoming : 0);
       }
-      existing.ratioFoodCost = Number(existing.sales ?? existing.netSales ?? 0) > 0
-        ? (Number(existing.cost ?? 0) / Number(existing.sales ?? existing.netSales ?? 0)) * 100
-        : 0;
-      existing.foodCost = existing.ratioFoodCost;
-      existing.ratioToSales = existing.ratioFoodCost;
+
+      // Rasio hanya diagregasi jika memang dikirim API. Jangan membuat
+      // nilai 0 palsu karena itu akan dianggap sebagai rasio valid.
+      for (const key of ["ratioFoodCost", "ratioToSales"]) {
+        const hasIncoming =
+          row?.[key] !== null &&
+          row?.[key] !== undefined &&
+          row?.[key] !== "" &&
+          Number.isFinite(Number(row[key]));
+
+        if (hasIncoming) {
+          const current = Number(existing[key] ?? 0);
+          existing[key] = current + Number(row[key]);
+        }
+      }
+
+      // Alias foodCost mengikuti rasio Cost / Sales, bukan Share Cost.
+      if (existing.ratioToSales !== undefined) {
+        existing.foodCost = Number(existing.ratioToSales);
+      }
     }
   }
 
@@ -106,9 +138,9 @@ function normalizeCategoryRows(rows: any[] = []) {
       cost: 0,
       sales: 0,
       netSales: 0,
-      ratioFoodCost: 0,
-      foodCost: 0,
-      ratioToSales: 0,
+      ratioFoodCost: undefined,
+      foodCost: undefined,
+      ratioToSales: undefined,
     }
   ).concat(
     Array.from(map.entries())
@@ -123,38 +155,27 @@ function normalizeCategoryRows(rows: any[] = []) {
  * =========================================================
  */
 
-function parseBenchmark(value: any): number {
-  if (
-    value === null ||
-    value === undefined ||
-    value === ""
-  ) {
-    return 0;
+function parseBenchmark(value: any): number[] {
+  if (Array.isArray(value)) {
+    return value.map((item) => {
+      const parsed = Number(String(item ?? "").replace("%", "").replace(",", "."));
+      return Number.isFinite(parsed) ? parsed : 0;
+    });
   }
 
-  if (typeof value === "number") {
-    return Number.isFinite(value) ? value : 0;
-  }
-
-  const parsed = Number(
-    String(value)
-      .replace("%", "")
-      .replace(",", ".")
-      .trim()
-  );
-
-  return Number.isFinite(parsed) ? parsed : 0;
+  if (value === null || value === undefined || value === "") return [];
+  const parsed = Number(String(value).replace("%", "").replace(",", ".").trim());
+  return Number.isFinite(parsed) && parsed > 0 ? [parsed] : [];
 }
 
-function getBenchmark(
-  row: any,
-  outlet: any
-): number {
+function getBenchmark(row: any, outlet: any): number[] {
   const candidates = [
+    row?.foodBenchmark,
     row?.benchmark,
     row?.benchmarkValue,
     row?.foodCostBenchmark,
     row?.foodCostTarget,
+    outlet?.benchmarks?.food?.[row?.category],
     outlet?.benchmark,
     outlet?.foodCostBenchmark,
     outlet?.foodCostTarget,
@@ -162,13 +183,15 @@ function getBenchmark(
 
   for (const value of candidates) {
     const parsed = parseBenchmark(value);
-
-    if (parsed > 0) {
-      return parsed;
-    }
+    if (parsed.length && parsed.some((item) => item > 0)) return parsed;
   }
+  return [];
+}
 
-  return 0;
+function benchmarkLabel(value: any): string {
+  const values = parseBenchmark(value);
+  if (!values.length || values.every((item) => item === 0)) return "N/A";
+  return values.map((item) => `${item.toFixed(1)}%`).join(" / ");
 }
 
 /*
@@ -182,27 +205,19 @@ type CostStatus =
   | "WARNING"
   | "OVER";
 
-function getCostStatus(
-  ratioFoodCost: number,
-  benchmark: number
-): CostStatus {
+function getCostStatus(ratioFoodCost: number, benchmark: number[] | number): CostStatus {
   const ratio = Number(ratioFoodCost || 0);
-  const target = Number(benchmark || 0);
+  const thresholds = Array.isArray(benchmark)
+    ? benchmark
+    : (Number(benchmark) > 0 ? [Number(benchmark)] : []);
+  if (!thresholds.length || thresholds.every((value) => value <= 0)) return "NORMAL";
 
-  if (target <= 0) {
-    return "NORMAL";
-  }
-
-  const warningLimit = target * 0.9;
-
-  if (ratio > target) {
-    return "OVER";
-  }
-
-  if (ratio > warningLimit) {
-    return "WARNING";
-  }
-
+  // Sama persis dengan API: [target, warning, critical].
+  // Status ditentukan oleh batas warning dan critical, bukan 90% dari target.
+  const warning = Number(thresholds[1] ?? thresholds[0] ?? 0);
+  const critical = Number(thresholds[2] ?? thresholds[1] ?? thresholds[0] ?? 0);
+  if (critical > 0 && ratio >= critical) return "OVER";
+  if (warning > 0 && ratio >= warning) return "WARNING";
   return "NORMAL";
 }
 
@@ -331,7 +346,10 @@ function getCategoryGroup(
 
   if (
     category === "OTHERS" ||
-    category === "OTHER"
+    category === "OTHER" ||
+    category === "EQUIPMENT" ||
+    category.includes("EQUIP") ||
+    category.includes("PERALATAN")
   ) {
     return "OTHERS";
   }
@@ -367,7 +385,7 @@ function groupRows(rows: any[]) {
  * =========================================================
  */
 
-function sumRows(rows: any[]) {
+function sumRows(rows: any[], denominatorRows: any[] = rows) {
   const opening = rows.reduce(
     (sum, row) =>
       sum + Number(row.opening || 0),
@@ -409,10 +427,39 @@ function sumRows(rows: any[]) {
     0
   );
 
-  const ratioFoodCost =
-    sales > 0
-      ? (cost / sales) * 100
-      : 0;
+  // Dua rasio ini memiliki denominator yang berbeda:
+  // - ratioFoodCost = cost kategori / total cost seluruh kategori x 100 (Share Cost).
+  // - ratioToSales = cost kategori / Net Sales x 100 (Cost / Sales).
+  // Untuk subtotal, jumlahkan rasio API per kategori agar denominator laporan
+  // tetap sama. Jika API tidak mengirim rasio sama sekali, gunakan fallback
+  // nominal; jangan memakai satu rasio untuk mengisi kedua kolom.
+  const hasShareCostRatio = rows.some(
+    (row) => row?.ratioFoodCost !== null &&
+      row?.ratioFoodCost !== undefined &&
+      row?.ratioFoodCost !== "" &&
+      Number.isFinite(Number(row.ratioFoodCost))
+  );
+  const hasCostSalesRatio = rows.some(
+    (row) => row?.ratioToSales !== null &&
+      row?.ratioToSales !== undefined &&
+      row?.ratioToSales !== "" &&
+      Number.isFinite(Number(row.ratioToSales))
+  );
+
+  const denominatorTotalCost = denominatorRows.reduce(
+    (sum, row) => sum + Number(row?.cost || 0),
+    0
+  );
+
+  const ratioFoodCost = hasShareCostRatio
+    ? rows.reduce((sum, row) => sum + Number(row?.ratioFoodCost ?? 0), 0)
+    : (denominatorTotalCost > 0
+        ? (cost / denominatorTotalCost) * 100
+        : 0);
+
+  const ratioToSales = hasCostSalesRatio
+    ? rows.reduce((sum, row) => sum + Number(row?.ratioToSales ?? 0), 0)
+    : (sales > 0 ? (cost / sales) * 100 : 0);
 
   return {
     opening,
@@ -422,31 +469,21 @@ function sumRows(rows: any[]) {
     cost,
     sales,
     ratioFoodCost,
-    foodCost: ratioFoodCost,
-    ratioToSales: ratioFoodCost,
+    foodCost: ratioToSales,
+    ratioToSales,
   };
 }
 
 function getTotalStatus(
   rows: any[],
-  outlet: any
+  outlet: any,
+  denominatorRows: any[] = rows
 ) {
-  const totals = sumRows(rows);
-
-  const benchmark = getBenchmark(
-    rows?.[0],
-    outlet
-  );
-
-  const status = getCostStatus(
-    totals.ratioFoodCost,
-    benchmark
-  );
-
+  const totals = sumRows(rows, denominatorRows);
   return {
     ...totals,
-    benchmark,
-    status,
+    benchmark: [],
+    status: "NORMAL" as CostStatus,
   };
 }
 
@@ -528,6 +565,9 @@ export default function CostControlPage() {
 
   const [exporting, setExporting] =
     useState(false);
+
+  const [exportError, setExportError] =
+    useState("");
 
   /*
    * =======================================================
@@ -727,504 +767,466 @@ export default function CostControlPage() {
     if (!data) return;
 
     setExporting(true);
+    setExportError("");
 
     try {
       const pdf = new jsPDF({
         orientation: "landscape",
         unit: "mm",
-        format: "a4",
+        format: "a3",
+        compress: true,
       });
 
-      const pageWidth =
-        pdf.internal.pageSize.getWidth();
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const marginX = 13;
+      const contentWidth = pageWidth - marginX * 2;
+      const selectedOutlet = outletId
+        ? outlets.find((item) => String(item.id) === String(outletId))
+        : null;
+      const reportTitle = selectedOutlet?.name || "SEMUA OUTLET";
+      const reportMonth = monthLabel(data.month || month);
+      const generatedAt = new Date().toLocaleString("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
 
-      const pageHeight =
-        pdf.internal.pageSize.getHeight();
+      const C = {
+        forest: [24, 53, 45] as [number, number, number],
+        forest2: [37, 83, 69] as [number, number, number],
+        emerald: [63, 126, 103] as [number, number, number],
+        mint: [232, 242, 236] as [number, number, number],
+        pale: [247, 250, 248] as [number, number, number],
+        line: [218, 229, 222] as [number, number, number],
+        ink: [39, 53, 46] as [number, number, number],
+        muted: [105, 121, 112] as [number, number, number],
+        red: [184, 60, 60] as [number, number, number],
+        amber: [177, 126, 35] as [number, number, number],
+        green: [38, 128, 83] as [number, number, number],
+      };
 
-      const selectedOutlet =
-        outletId
-          ? outlets.find(
-              (x) =>
-                String(x.id) ===
-                String(outletId)
-            )
-          : null;
+      const safeNumber = (value: any) => {
+        const parsed = Number(value ?? 0);
+        return Number.isFinite(parsed) ? parsed : 0;
+      };
+      const moneyPdf = (value: any) =>
+        `Rp ${new Intl.NumberFormat("id-ID", {
+          maximumFractionDigits: 0,
+        }).format(safeNumber(value))}`;
+      const pctPdf = (value: any) => `${safeNumber(value).toFixed(2)}%`;
+      const cleanText = (value: any) =>
+        String(value ?? "-").replace(/[•→]/g, "-");
+      const statusColor = (status: any): [number, number, number] => {
+        const normalized = String(status ?? "").toUpperCase();
+        if (["OVER", "CRITICAL"].includes(normalized)) return C.red;
+        if (normalized === "WARNING") return C.amber;
+        if (["NORMAL", "AMAN"].includes(normalized)) return C.green;
+        return C.muted;
+      };
+      const resolveStatus = (row: any, ratioKey: string, benchmarkKey: string, statusKey: string) => {
+        const apiStatus = row?.[statusKey];
+        return String(
+          apiStatus || getCostStatus(safeNumber(row?.[ratioKey]), parseBenchmark(row?.[benchmarkKey]))
+        ).toUpperCase();
+      };
 
-      const reportTitle =
-        selectedOutlet?.name ||
-        "SEMUA OUTLET";
-
-      /*
-       * HEADER
-       */
-
-      pdf.setFontSize(20);
-      pdf.setFont(
-        "helvetica",
-        "bold"
-      );
-
-      pdf.text(
-        "COST CONTROL REPORT",
-        14,
-        18
-      );
-
-      pdf.setFontSize(10);
-      pdf.setFont(
-        "helvetica",
-        "normal"
-      );
-
-      pdf.text(
-        `${reportTitle} • ${monthLabel(
-          data.month
-        )}`,
-        14,
-        25
-      );
-
-      pdf.text(
-        `Generated: ${new Date().toLocaleString(
-          "id-ID"
-        )}`,
-        pageWidth - 14,
-        25,
-        {
+      // Running header/footer is drawn on every page, including pages
+      // automatically created by jspdf-autotable when a table overflows.
+      const drawPageChrome = (pageNo: number) => {
+        pdf.setFillColor(...C.forest);
+        pdf.rect(0, 0, pageWidth, 13, "F");
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(7.5);
+        pdf.text("MGB  /  INVENTORY & COST MANAGEMENT", marginX, 8.5);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(7);
+        pdf.text(`COST CONTROL  |  ${reportMonth.toUpperCase()}`, pageWidth - marginX, 8.5, {
           align: "right",
-        }
-      );
+        });
 
-      /*
-       * SUMMARY
-       */
+        pdf.setDrawColor(...C.line);
+        pdf.setLineWidth(0.25);
+        pdf.line(marginX, pageHeight - 12, pageWidth - marginX, pageHeight - 12);
+        pdf.setTextColor(...C.muted);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(6.8);
+        pdf.text("CONFIDENTIAL BUSINESS REPORT  •  INTERNAL USE ONLY", marginX, pageHeight - 7);
+        pdf.text(`PAGE ${pageNo}`, pageWidth - marginX, pageHeight - 7, { align: "right" });
+      };
 
-      const summary =
-        data.monthly;
-
-      const cards = [
-        [
-          "STOCK AWAL",
-          money(summary.opening),
-        ],
-        [
-          "PEMBELIAN",
-          money(summary.purchase),
-        ],
-        [
-          "STOCK AKHIR",
-          money(summary.ending),
-        ],
-        [
-          "WASTE / SPOILAGE",
-          money(summary.waste),
-        ],
-        [
-          "COST OF SALE",
-          money(summary.cost),
-        ],
-        [
-          "NET SALES",
-          money(summary.netSales),
-        ],
-        [
-          "FOOD COST",
-          pct(summary.foodCost),
-        ],
-      ];
-
-      let cardX = 14;
-
-      const cardY = 32;
-      const cardWidth = 34;
-      const cardHeight = 20;
-      const cardGap = 3;
-
-      cards.forEach(
-        ([label, value]) => {
-          if (
-            cardX + cardWidth >
-            pageWidth - 10
-          ) {
-            cardX = 14;
-          }
-
-          pdf.rect(
-            cardX,
-            cardY,
-            cardWidth,
-            cardHeight
-          );
-
-          pdf.setFontSize(7);
-          pdf.setFont(
-            "helvetica",
-            "normal"
-          );
-
-          pdf.text(
-            label,
-            cardX + 3,
-            cardY + 7
-          );
-
-          pdf.setFontSize(8);
-          pdf.setFont(
-            "helvetica",
-            "bold"
-          );
-
-          pdf.text(
-            value,
-            cardX + 3,
-            cardY + 15
-          );
-
-          cardX +=
-            cardWidth +
-            cardGap;
-        }
-      );
-
-      let currentY = 62;
-
-      /*
-       * OUTLET DETAIL
-       */
-
-      for (
-        let outletIndex = 0;
-        outletIndex <
-        data.outlets.length;
-        outletIndex++
-      ) {
-        const outlet =
-          data.outlets[
-            outletIndex
-          ];
-
-        if (
-          currentY >
-          pageHeight - 45
-        ) {
-          pdf.addPage();
-          currentY = 15;
-        }
-
-        const outletRows =
-          outlet.weeks.flatMap(
-            (week: any) =>
-              week.rows || []
-          );
-
-        const outletBenchmark =
-          getBenchmark(
-            outletRows?.[0],
-            outlet
-          );
-
-        const outletStatus =
-          getCostStatus(
-            outlet?.monthly?.foodCost,
-            outletBenchmark
-          );
-
-        pdf.setFontSize(14);
-        pdf.setFont(
-          "helvetica",
-          "bold"
-        );
-
-        pdf.text(
-          outlet.outlet.name,
-          14,
-          currentY
-        );
-
-        currentY += 6;
-
+      const drawSectionTitle = (title: string, subtitle?: string, y = 0) => {
+        pdf.setFillColor(...C.mint);
+        pdf.roundedRect(marginX, y, contentWidth, 8, 1.5, 1.5, "F");
+        pdf.setTextColor(...C.forest);
+        pdf.setFont("helvetica", "bold");
         pdf.setFontSize(8);
-        pdf.setFont(
-          "helvetica",
-          "normal"
+        pdf.text(title.toUpperCase(), marginX + 3, y + 5.2);
+        if (subtitle) {
+          pdf.setTextColor(...C.muted);
+          pdf.setFont("helvetica", "normal");
+          pdf.setFontSize(6.5);
+          pdf.text(subtitle, pageWidth - marginX - 3, y + 5.2, { align: "right" });
+        }
+      };
+
+      const drawKpiCard = (x: number, y: number, w: number, label: string, value: string, accent = false) => {
+        pdf.setFillColor(...(accent ? C.mint : C.pale));
+        pdf.setDrawColor(...C.line);
+        pdf.setLineWidth(0.2);
+        pdf.roundedRect(x, y, w, 19, 2, 2, "FD");
+        pdf.setFillColor(...(accent ? C.emerald : C.line));
+        pdf.roundedRect(x, y, 1.3, 19, 0.5, 0.5, "F");
+        pdf.setTextColor(...C.muted);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(5.8);
+        pdf.text(label.toUpperCase(), x + 3.5, y + 6);
+        pdf.setTextColor(...(accent ? C.forest : C.ink));
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(value.length > 18 ? 7 : 8.2);
+        pdf.text(value, x + 3.5, y + 13.5, { maxWidth: w - 6 });
+      };
+
+      const tableBase = {
+        theme: "grid" as const,
+        margin: { left: marginX, right: marginX, top: 21, bottom: 16 },
+        styles: {
+          font: "helvetica",
+          fontSize: 7.2,
+          cellPadding: { top: 2.4, right: 2.2, bottom: 2.4, left: 2.2 },
+          textColor: C.ink,
+          lineColor: C.line,
+          lineWidth: 0.15,
+          overflow: "linebreak" as const,
+          valign: "middle" as const,
+        },
+        headStyles: {
+          fillColor: C.forest,
+          textColor: [255, 255, 255] as [number, number, number],
+          fontStyle: "bold" as const,
+          fontSize: 6.8,
+          cellPadding: 2.5,
+        },
+        alternateRowStyles: { fillColor: [249, 251, 249] as [number, number, number] },
+        didDrawPage: () => drawPageChrome(pdf.getNumberOfPages()),
+      };
+
+      // PAGE 1 — executive summary.
+      pdf.setFillColor(...C.forest);
+      pdf.rect(0, 13, pageWidth, 42, "F");
+      pdf.setTextColor(193, 220, 207);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(7);
+      pdf.text("MONTHLY PERFORMANCE REPORT", marginX, 23);
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(21);
+      pdf.text("COST CONTROL", marginX, 34);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(9);
+      pdf.text(`${cleanText(reportTitle)}  |  ${reportMonth}`, marginX, 42);
+      pdf.setTextColor(215, 231, 222);
+      pdf.setFontSize(6.5);
+      pdf.text(`Generated ${generatedAt}`, pageWidth - marginX, 49, { align: "right" });
+
+      const summary = data.monthly || {};
+      const summaryCards = [
+        ["STOCK AWAL", moneyPdf(summary.opening)],
+        ["PEMBELIAN", moneyPdf(summary.purchase)],
+        ["STOCK AKHIR", moneyPdf(summary.ending)],
+        ["WASTE / SPOILAGE", moneyPdf(summary.waste)],
+        ["COST OF SALE", moneyPdf(summary.cost)],
+        ["NET SALES", moneyPdf(summary.netSales)],
+        ["FOOD COST", pctPdf(summary.foodCost)],
+      ];
+      const kpiGap = 2;
+      const kpiW = (contentWidth - kpiGap * 6) / 7;
+      summaryCards.forEach(([label, value], index) => {
+        drawKpiCard(marginX + index * (kpiW + kpiGap), 61, kpiW, label, value, index === 6);
+      });
+
+      let overviewY = 88;
+      drawSectionTitle("Executive overview", "Monthly consolidated figures", overviewY);
+      overviewY += 11;
+
+      const outletOverview = (data.outlets || []).map((outlet: any) => {
+        const monthly = outlet.monthly || {};
+        const rows = normalizeCategoryRows(monthly.rows || []).filter((row: any) =>
+          [row.opening, row.received ?? row.purchase, row.ending, row.waste, row.cost]
+            .some((value) => safeNumber(value) !== 0)
         );
+        const statuses = rows.flatMap((row: any) => [
+          resolveStatus(row, "ratioFoodCost", "foodBenchmark", "foodStatus"),
+          resolveStatus(row, "ratioToSales", "salesBenchmark", "salesStatus"),
+        ]);
+        const overallStatus = statuses.includes("OVER") || statuses.includes("CRITICAL")
+          ? "OVER"
+          : statuses.includes("WARNING") ? "WARNING" : "NORMAL";
+        return [
+          cleanText(outlet?.outlet?.name || "Outlet"),
+          moneyPdf(monthly.netSales),
+          moneyPdf(monthly.cost),
+          pctPdf(monthly.foodCost),
+          String(outlet.opnameCount ?? 0),
+          overallStatus,
+        ];
+      });
 
-        pdf.text(
-          `Net Sales: ${money(
-            outlet.monthly.netSales
-          )} | Cost: ${money(
-            outlet.monthly.cost
-          )} | Food Cost: ${pct(
-            outlet.monthly.foodCost
-          )} | Benchmark: ${pct(
-            outletBenchmark
-          )} | Status: ${outletStatus} | SO Approved: ${
-            outlet.opnameCount
-          }`,
-          14,
-          currentY
-        );
-
-        currentY += 5;
-
-        for (
-          let weekIndex = 0;
-          weekIndex <
-          outlet.weeks.length;
-          weekIndex++
-        ) {
-          const week =
-            outlet.weeks[
-              weekIndex
-            ];
-
-          if (
-            currentY >
-            pageHeight - 65
-          ) {
-            pdf.addPage();
-            currentY = 15;
+      autoTable(pdf, {
+        ...tableBase,
+        tableWidth: contentWidth,
+        startY: overviewY,
+        head: [["OUTLET", "NET SALES", "COST OF SALE", "FOOD COST", "SO APPROVED", "INDICATOR"]],
+        body: outletOverview.length ? outletOverview : [["Tidak ada data outlet", "-", "-", "-", "-", "-"]],
+        columnStyles: {
+          0: { cellWidth: 100, fontStyle: "bold" },
+          1: { halign: "right", cellWidth: 85 },
+          2: { halign: "right", cellWidth: 85 },
+          3: { halign: "right", cellWidth: 42 },
+          4: { halign: "center", cellWidth: 36 },
+          5: { halign: "center", cellWidth: 46, fontStyle: "bold" },
+        },
+        didParseCell: (hook: any) => {
+          if (hook.section === "body" && hook.column.index === 5) {
+            hook.cell.styles.textColor = statusColor(hook.cell.raw);
+            hook.cell.styles.fontStyle = "bold";
           }
+        },
+      });
 
-          pdf.setFontSize(9);
-          pdf.setFont(
-            "helvetica",
-            "bold"
-          );
+      const overviewFinalY = (pdf as any).lastAutoTable?.finalY || overviewY + 15;
+      const monthlyNoteY = Math.min(overviewFinalY + 9, pageHeight - 29);
+      pdf.setTextColor(...C.muted);
+      pdf.setFont("helvetica", "italic");
+      pdf.setFontSize(6.5);
+      pdf.text(
+        "Catatan: indikator outlet merangkum status benchmark kategori yang tersedia pada data API. Nilai Food Cost outlet tetap menggunakan rasio total Cost of Sale terhadap Net Sales.",
+        marginX,
+        monthlyNoteY,
+        { maxWidth: contentWidth }
+      );
 
-          pdf.text(
-            `WEEK ${
-              weekIndex + 1
-            } • ${
-              week.code
-            } • ${dateLabel(
-              week.date
-            )}`,
-            14,
-            currentY
-          );
+      // DETAIL — each outlet begins on a fresh page for a clean report hierarchy.
+      for (let outletIndex = 0; outletIndex < (data.outlets || []).length; outletIndex++) {
+        const outlet = data.outlets[outletIndex];
+        pdf.addPage();
 
-          currentY += 3;
+        const outletName = cleanText(outlet?.outlet?.name || `OUTLET ${outletIndex + 1}`);
+        const monthly = outlet?.monthly || {};
+        const monthlyRows = normalizeCategoryRows(monthly.rows || []).filter((row: any) =>
+          [row.opening, row.received ?? row.purchase, row.ending, row.waste, row.cost]
+            .some((value) => safeNumber(value) !== 0)
+        );
 
-          const grouped =
-            groupRows(
-              week.rows || []
+        pdf.setTextColor(...C.forest);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(15);
+        pdf.text(outletName, marginX, 26);
+        pdf.setTextColor(...C.muted);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(7);
+        pdf.text(`MONTHLY COST CONTROL  /  ${reportMonth}`, marginX, 32);
+        pdf.text(`Stock Opname Approved: ${outlet.opnameCount ?? 0}`, pageWidth - marginX, 32, { align: "right" });
+
+        const detailCards = [
+          ["OPENING STOCK", moneyPdf(monthly.opening)],
+          ["PURCHASE / RECEIVED", moneyPdf(monthly.purchase)],
+          ["ENDING STOCK", moneyPdf(monthly.ending)],
+          ["WASTE", moneyPdf(monthly.waste)],
+          ["COST OF SALE", moneyPdf(monthly.cost)],
+          ["NET SALES", moneyPdf(monthly.netSales)],
+          ["FOOD COST", pctPdf(monthly.foodCost)],
+        ];
+        detailCards.forEach(([label, value], index) => {
+          drawKpiCard(marginX + index * (kpiW + kpiGap), 38, kpiW, label, value, index === 6);
+        });
+
+        drawSectionTitle("Monthly category performance", "Source: API monthly.rows", 62);
+        const monthlyBody = monthlyRows.map((row: any) => {
+          const foodStatus = resolveStatus(row, "ratioFoodCost", "foodBenchmark", "foodStatus");
+          const salesStatus = resolveStatus(row, "ratioToSales", "salesBenchmark", "salesStatus");
+          return [
+            cleanText(row.category),
+            moneyPdf(row.opening),
+            moneyPdf(row.received ?? row.purchase),
+            moneyPdf(row.ending),
+            moneyPdf(row.waste),
+            moneyPdf(row.cost),
+            pctPdf(row.ratioFoodCost),
+            pctPdf(row.ratioToSales),
+            benchmarkLabel(row.foodBenchmark),
+            benchmarkLabel(row.salesBenchmark),
+            foodStatus,
+            salesStatus,
+          ];
+        });
+
+        const monthlyTotals = {
+          opening: safeNumber(monthly.opening),
+          purchase: safeNumber(monthly.purchase),
+          ending: safeNumber(monthly.ending),
+          waste: safeNumber(monthly.waste),
+          cost: safeNumber(monthly.cost),
+        };
+        monthlyBody.push([
+          "TOTAL MONTHLY",
+          moneyPdf(monthlyTotals.opening),
+          moneyPdf(monthlyTotals.purchase),
+          moneyPdf(monthlyTotals.ending),
+          moneyPdf(monthlyTotals.waste),
+          moneyPdf(monthlyTotals.cost),
+          "100.00%",
+          pctPdf(monthly.foodCost),
+          "—",
+          "—",
+          "—",
+          "—",
+        ]);
+
+        autoTable(pdf, {
+          ...tableBase,
+          tableWidth: contentWidth,
+          startY: 73,
+          head: [[
+            "CATEGORY", "OPENING", "RECEIVED", "ENDING", "WASTE", "COST",
+            "SHARE COST", "COST / SALES", "FOOD BENCH.", "SALES BENCH.", "FOOD STATUS", "SALES STATUS",
+          ]],
+          body: monthlyBody.length > 1
+            ? monthlyBody
+            : [["No monthly category data", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]],
+          styles: { ...tableBase.styles, fontSize: 7, cellPadding: 2.1 },
+          headStyles: { ...tableBase.headStyles, fontSize: 6.4 },
+          columnStyles: {
+            0: { cellWidth: 54, fontStyle: "bold" },
+            1: { cellWidth: 32, halign: "right" },
+            2: { cellWidth: 32, halign: "right" },
+            3: { cellWidth: 32, halign: "right" },
+            4: { cellWidth: 32, halign: "right" },
+            5: { cellWidth: 32, halign: "right", fontStyle: "bold" },
+            6: { cellWidth: 25, halign: "right" },
+            7: { cellWidth: 25, halign: "right" },
+            8: { cellWidth: 31, halign: "center" },
+            9: { cellWidth: 31, halign: "center" },
+            10: { cellWidth: 34, halign: "center" },
+            11: { cellWidth: 34, halign: "center" },
+          },
+          didParseCell: (hook: any) => {
+            if (hook.section !== "body") return;
+            if (hook.row.index === monthlyBody.length - 1 && monthlyBody.length > 1) {
+              hook.cell.styles.fillColor = C.mint;
+              hook.cell.styles.textColor = C.forest;
+              hook.cell.styles.fontStyle = "bold";
+            }
+            if (hook.column.index === 10 || hook.column.index === 11) {
+              hook.cell.styles.textColor = statusColor(hook.cell.raw);
+              hook.cell.styles.fontStyle = "bold";
+            }
+          },
+        });
+
+        let detailY = ((pdf as any).lastAutoTable?.finalY || 80) + 9;
+
+        // Weekly source rows remain available as supporting detail below the monthly recap.
+        if ((outlet.weeks || []).length) {
+          if (detailY > pageHeight - 42) {
+            pdf.addPage();
+            detailY = 23;
+          }
+          drawSectionTitle("Weekly supporting detail", "Approved stock opname by week", detailY);
+          detailY += 10;
+
+          for (let weekIndex = 0; weekIndex < outlet.weeks.length; weekIndex++) {
+            const week = outlet.weeks[weekIndex];
+            const weekRows = normalizeCategoryRows(week.rows || []).filter((row: any) =>
+              [row.opening, row.purchase, row.ending, row.waste, row.cost]
+                .some((value) => safeNumber(value) !== 0)
+            );
+            if (!weekRows.length) continue;
+
+            if (detailY > pageHeight - 35) {
+              pdf.addPage();
+              detailY = 23;
+            }
+
+            pdf.setTextColor(...C.forest2);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(7.2);
+            pdf.text(
+              `WEEK ${weekIndex + 1}  /  ${cleanText(week.code)}  /  ${dateLabel(week.date)}`,
+              marginX,
+              detailY + 1
             );
 
-          const groups = [
-            {
-              title: "FOOD COST",
-              rows:
-                grouped.foodCost,
-            },
-            {
-              title: "OTHERS",
-              rows:
-                grouped.others,
-            },
-          ].filter(
-            (group) =>
-              group.rows.length > 0
-          );
-
-          for (
-            const group of groups
-          ) {
-            const total =
-              getTotalStatus(
-                group.rows,
-                outlet
-              );
-
-            const rows =
-              group.rows.map(
-                (row: any) => {
-                  const benchmark =
-                    getBenchmark(
-                      row,
-                      outlet
-                    );
-
-                  const status =
-                    getCostStatus(
-                      row.ratioFoodCost,
-                      benchmark
-                    );
-
-                  return [
-                    row.category,
-                    money(row.opening),
-                    money(row.purchase),
-                    money(row.ending),
-                    money(row.waste),
-                    money(row.cost),
-                    pct(
-                      row.ratioFoodCost
-                    ),
-                    pct(
-                      row.ratioToSales
-                    ),
-                    status,
-                  ];
-                }
-              );
-
-            rows.push([
-              `TOTAL ${group.title}`,
-              money(total.opening),
-              money(total.purchase),
-              money(total.ending),
-              money(total.waste),
-              money(total.cost),
-              pct(total.ratioFoodCost),
-              pct(total.ratioToSales),
-              total.status,
-            ]);
-
-            autoTable(pdf, {
-              startY: currentY + 2,
-
-              head: [
-                [
-                  group.title,
-                  "STOCK AWAL",
-                  "PEMBELIAN",
-                  "STOCK AKHIR",
-                  "WASTE",
-                  "COST OF SALE",
-                  "FOOD COST %",
-                  "SALES %",
-                  "STATUS",
-                ],
-              ],
-
-              body: rows,
-
-              theme: "grid",
-
-              styles: {
-                fontSize: 7,
-                cellPadding: 2,
-              },
-
-              headStyles: {
-                fontSize: 7,
-              },
-
-              columnStyles: {
-                0: {
-                  cellWidth: 30,
-                },
-                1: {
-                  cellWidth: 27,
-                },
-                2: {
-                  cellWidth: 27,
-                },
-                3: {
-                  cellWidth: 27,
-                },
-                4: {
-                  cellWidth: 24,
-                },
-                5: {
-                  cellWidth: 29,
-                },
-                6: {
-                  cellWidth: 23,
-                },
-                7: {
-                  cellWidth: 22,
-                },
-                8: {
-                  cellWidth: 23,
-                },
-              },
+            const weekBody = weekRows.map((row: any) => {
+              const foodStatus = resolveStatus(row, "ratioFoodCost", "foodBenchmark", "foodStatus");
+              return [
+                cleanText(row.category),
+                moneyPdf(row.opening),
+                moneyPdf(row.purchase),
+                moneyPdf(row.ending),
+                moneyPdf(row.waste),
+                moneyPdf(row.cost),
+                pctPdf(row.ratioFoodCost),
+                pctPdf(row.ratioToSales),
+                benchmarkLabel(row.foodBenchmark),
+                foodStatus,
+              ];
             });
 
-            currentY =
-              (
-                pdf as any
-              ).lastAutoTable
-                .finalY + 8;
+            autoTable(pdf, {
+              ...tableBase,
+              tableWidth: contentWidth,
+              startY: detailY + 3,
+              head: [["CATEGORY", "OPENING", "PURCHASE", "ENDING", "WASTE", "COST", "SHARE COST", "COST / SALES", "BENCHMARK", "STATUS"]],
+              body: weekBody,
+              styles: { ...tableBase.styles, fontSize: 7.1, cellPadding: 2.1 },
+              headStyles: { ...tableBase.headStyles, fontSize: 6.5 },
+              columnStyles: {
+                0: { cellWidth: 58, fontStyle: "bold" },
+                1: { cellWidth: 38, halign: "right" },
+                2: { cellWidth: 38, halign: "right" },
+                3: { cellWidth: 38, halign: "right" },
+                4: { cellWidth: 38, halign: "right" },
+                5: { cellWidth: 38, halign: "right", fontStyle: "bold" },
+                6: { cellWidth: 27, halign: "right" },
+                7: { cellWidth: 27, halign: "right" },
+                8: { cellWidth: 42, halign: "center" },
+                9: { cellWidth: 50, halign: "center", fontStyle: "bold" },
+              },
+              didParseCell: (hook: any) => {
+                if (hook.section === "body" && hook.column.index === 9) {
+                  hook.cell.styles.textColor = statusColor(hook.cell.raw);
+                  hook.cell.styles.fontStyle = "bold";
+                }
+              },
+            });
+            detailY = ((pdf as any).lastAutoTable?.finalY || detailY + 12) + 6;
           }
+        } else {
+          pdf.setTextColor(...C.muted);
+          pdf.setFont("helvetica", "italic");
+          pdf.setFontSize(7);
+          pdf.text("Tidak ada data Stock Opname APPROVED untuk periode ini.", marginX, detailY + 2);
         }
-
-        if (
-          outlet.weeks.length === 0
-        ) {
-          pdf.setFontSize(8);
-
-          pdf.text(
-            "Belum ada Stock Opname APPROVED pada bulan ini.",
-            14,
-            currentY
-          );
-
-          currentY += 10;
-        }
-
-        currentY += 3;
       }
 
-      /*
-       * FOOTER
-       */
-
-      const totalPages =
-        pdf.getNumberOfPages();
-
-      for (
-        let page = 1;
-        page <= totalPages;
-        page++
-      ) {
+      // Repaint page number/footer after all autoTable pages have been created.
+      const totalPages = pdf.getNumberOfPages();
+      for (let page = 1; page <= totalPages; page++) {
         pdf.setPage(page);
-
-        pdf.setFontSize(7);
-        pdf.setFont(
-          "helvetica",
-          "normal"
-        );
-
-        pdf.text(
-          `Cost Control • ${monthLabel(
-            data.month
-          )}`,
-          14,
-          pageHeight - 7
-        );
-
-        pdf.text(
-          `Page ${page} / ${totalPages}`,
-          pageWidth - 14,
-          pageHeight - 7,
-          {
-            align: "right",
-          }
-        );
+        drawPageChrome(page);
+        pdf.setTextColor(...C.muted);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(6.5);
+        pdf.text(`PAGE ${page} OF ${totalPages}`, pageWidth - marginX, pageHeight - 7, { align: "right" });
       }
 
-      const filename =
-        `Cost-Control-${data.month}${
-          selectedOutlet
-            ? `-${selectedOutlet.name.replace(
-                /\s+/g,
-                "-"
-              )}`
-            : ""
-        }.pdf`;
-
-      pdf.save(filename);
+      const safeOutletName = selectedOutlet
+        ? `-${String(selectedOutlet.name).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}`
+        : "-All-Outlets";
+      pdf.save(`MGB-Cost-Control-${data.month || month}${safeOutletName}.pdf`);
     } catch (error) {
-      console.error(
-        "EXPORT PDF ERROR:",
-        error
-      );
-
-      alert(
-        "Gagal membuat PDF"
-      );
+      console.error("EXPORT PDF ERROR:", error);
+      setExportError("PDF gagal dibuat. Silakan refresh data dan coba kembali.");
     } finally {
       setExporting(false);
     }
@@ -1327,6 +1329,12 @@ export default function CostControlPage() {
           </button>
         </div>
       </div>
+
+      {exportError && (
+        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {exportError}
+        </div>
+      )}
 
       {/* FILTER */}
 
@@ -1665,19 +1673,19 @@ export default function CostControlPage() {
           <StatusBadge status="NORMAL" />
 
           <span className="text-xs text-slate-400">
-            ≤ 90% benchmark
+            Di bawah batas warning
           </span>
 
           <StatusBadge status="WARNING" />
 
           <span className="text-xs text-slate-400">
-            &gt; 90% – 100% benchmark
+            Mencapai batas warning
           </span>
 
           <StatusBadge status="OVER" />
 
           <span className="text-xs text-slate-400">
-            &gt; benchmark
+            Mencapai batas critical
           </span>
         </div>
       </section>
@@ -1799,16 +1807,8 @@ export default function CostControlPage() {
 
                 const outletBenchmark =
                   getBenchmark(
-                    allOutletRows?.[0],
+                    outlet?.monthly?.rows?.[0] || allOutletRows?.[0],
                     outlet
-                  );
-
-                const outletStatus =
-                  getCostStatus(
-                    outlet
-                      ?.monthly
-                      ?.foodCost,
-                    outletBenchmark
                   );
 
                 return (
@@ -1854,16 +1854,14 @@ export default function CostControlPage() {
                               </span>
 
                               <span className="text-xs font-bold text-slate-700">
-                                {pct(
+                                {benchmarkLabel(
                                   outletBenchmark
                                 )}
                               </span>
 
-                              <StatusBadge
-                                status={
-                                  outletStatus
-                                }
-                              />
+                              <span className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold text-slate-600">
+                                BENCHMARK PER KATEGORI
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -1904,11 +1902,9 @@ export default function CostControlPage() {
                             )}
                           />
 
-                          <StatusBadge
-                            status={
-                              outletStatus
-                            }
-                          />
+                          <span className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold text-slate-600">
+                            TOTAL COST / NET SALES
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -2020,13 +2016,15 @@ export default function CostControlPage() {
                               const foodTotal =
                                 getTotalStatus(
                                   grouped.foodCost,
-                                  outlet
+                                  outlet,
+                                  week.rows || []
                                 );
 
                               const othersTotal =
                                 getTotalStatus(
                                   grouped.others,
-                                  outlet
+                                  outlet,
+                                  week.rows || []
                                 );
 
                               const subtotal =
@@ -2085,18 +2083,9 @@ export default function CostControlPage() {
                                         )}
                                       />
 
-                                      <StatusBadge
-                                        status={getCostStatus(
-                                          week
-                                            .totals
-                                            .foodCost,
-                                          getBenchmark(
-                                            week
-                                              .rows?.[0],
-                                            outlet
-                                          )
-                                        )}
-                                      />
+                                      <span className="text-[10px] font-semibold text-slate-500">
+                                        RATIO TOTAL MINGGUAN
+                                      </span>
                                     </div>
                                   </div>
 
@@ -2173,11 +2162,11 @@ export default function CostControlPage() {
                                           </th>
 
                                           <th className="px-3 py-3 text-right">
-                                            Food Cost %
+                                            Share Cost %
                                           </th>
 
                                           <th className="px-3 py-3 text-right">
-                                            Sales %
+                                            Cost / Sales %
                                           </th>
 
                                           <th className="px-3 py-3 text-center">
@@ -2360,11 +2349,11 @@ function CostGroupTable({
             </th>
 
             <th className="px-3 py-3 text-right">
-              Food Cost %
+              Share Cost %
             </th>
 
             <th className="px-3 py-3 text-right">
-              Sales %
+              Cost / Sales %
             </th>
 
             <th className="px-3 py-3 text-center">
@@ -2386,10 +2375,8 @@ function CostGroupTable({
                 );
 
               const status =
-                getCostStatus(
-                  row.ratioFoodCost,
-                  benchmark
-                );
+                row.foodStatus ||
+                getCostStatus(row.ratioFoodCost, benchmark);
 
               return (
                 <tr

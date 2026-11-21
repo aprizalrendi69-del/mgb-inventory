@@ -1867,13 +1867,23 @@ export async function PUT(
                 ""
             ).toUpperCase();
 
+          const isApprovedEdit = currentStatus === "APPROVED";
+
           if (
-            currentStatus !==
-            "COUNTING"
+            currentStatus !== "COUNTING" &&
+            !(isApprovedEdit && role === "ADMIN")
           ) {
             throw new Error(
-              `Stock Opname tidak dapat diedit karena status saat ini ${currentOpname.status}`
+              `Stock Opname tidak dapat diedit karena status saat ini ${currentOpname.status}. Edit setelah approval hanya dapat dilakukan Admin Pusat.`
             );
+          }
+
+          if (isApprovedEdit && role !== "ADMIN") {
+            throw new Error("Hanya Admin Pusat yang dapat mengedit Stock Opname yang sudah disetujui.");
+          }
+
+          if (isApprovedEdit && requestedItems.some((item: any) => !item.itemId)) {
+            throw new Error("Stock Opname yang sudah APPROVED hanya dapat mengubah qty/catatan item yang sudah ada. Penambahan barang tidak diizinkan.");
           }
 
           // =============================================
@@ -2138,6 +2148,80 @@ export async function PUT(
               physicalQty -
               systemQty;
 
+            // APPROVED: stok outlet sudah pernah disesuaikan saat approval.
+            // Terapkan hanya delta perubahan (qty baru - qty approved lama)
+            // ke stok terkini agar transaksi setelah approval tetap terjaga.
+            if (isApprovedEdit) {
+              const previousPhysicalQty = Number(currentItem.physicalQty ?? 0);
+              const adjustmentDelta = physicalQty - previousPhysicalQty;
+
+              if (!Number.isFinite(previousPhysicalQty) || previousPhysicalQty < 0) {
+                throw new Error(`Qty fisik sebelumnya tidak valid untuk barang ${currentItem.barang?.name || currentItem.barangId}`);
+              }
+
+              if (adjustmentDelta !== 0) {
+                const outletStock = await tx.outletStock.findUnique({
+                  where: {
+                    outletId_barangId: {
+                      outletId,
+                      barangId: Number(currentItem.barangId),
+                    },
+                  },
+                });
+
+                if (!outletStock) {
+                  throw new Error(`Stok outlet tidak ditemukan untuk barang ${currentItem.barang?.name || currentItem.barangId}`);
+                }
+
+                const stockBefore = Number(outletStock.stock ?? 0);
+                const stockAfter = stockBefore + adjustmentDelta;
+
+                if (!Number.isFinite(stockBefore) || stockBefore < 0 || stockAfter < 0) {
+                  throw new Error(`Penyesuaian qty akan membuat stok tidak valid untuk barang ${currentItem.barang?.name || currentItem.barangId}`);
+                }
+
+                const averageCostRaw = Number(outletStock.averageCost ?? 0);
+                const averageCost = Number.isFinite(averageCostRaw) ? averageCostRaw : 0;
+                const qty = Math.abs(adjustmentDelta);
+                const isIn = adjustmentDelta > 0;
+
+                await tx.outletStock.update({
+                  where: { id: outletStock.id },
+                  data: { stock: stockAfter },
+                });
+
+                await tx.stockCard.create({
+                  data: {
+                    barangId: Number(currentItem.barangId),
+                    trxDate: new Date(),
+                    trxType: isIn ? "STOCK_OPNAME_IN" : "STOCK_OPNAME_OUT",
+                    trxNumber: `${currentOpname.code}-EDIT`,
+                    referenceId: currentOpname.id,
+                    warehouse: `OUTLET:${currentOpname.outlet.code}`,
+                    qtyIn: isIn ? qty : 0,
+                    qtyOut: isIn ? 0 : qty,
+                    balance: stockAfter,
+                    unitPrice: averageCost,
+                    totalValue: qty * averageCost,
+                    note: `Koreksi edit Stock Opname APPROVED ${currentOpname.code} oleh Admin Pusat (${previousPhysicalQty} → ${physicalQty}); stok berjalan ${stockBefore} → ${stockAfter}`,
+                  },
+                });
+
+                await tx.stockMutation.create({
+                  data: {
+                    outletId,
+                    barangId: Number(currentItem.barangId),
+                    type: isIn ? "ADJUSTMENT_IN" : "ADJUSTMENT_OUT",
+                    qty,
+                    stockBefore,
+                    stockAfter,
+                    reference: `${currentOpname.code}-EDIT`,
+                    description: `Koreksi edit Stock Opname APPROVED: qty fisik ${previousPhysicalQty} → ${physicalQty}`,
+                  },
+                });
+              }
+            }
+
             await tx.stockOpnameItem.update({
               where: {
                 id: currentItem.id,
@@ -2330,7 +2414,9 @@ export async function PUT(
       success: true,
 
       message:
-        "Perubahan Stock Opname berhasil disimpan",
+        String(result.status || "").toUpperCase() === "APPROVED"
+          ? "Qty Stock Opname APPROVED berhasil diperbarui dan stok outlet telah disesuaikan."
+          : "Perubahan Stock Opname berhasil disimpan",
 
       data: {
         ...result,
@@ -2350,21 +2436,19 @@ export async function PUT(
           result.status || ""
         ).toUpperCase(),
 
-        stockChanged: false,
+        stockChanged: String(result.status || "").toUpperCase() === "APPROVED",
 
-        outletStockChanged: false,
+        outletStockChanged: String(result.status || "").toUpperCase() === "APPROVED",
 
-        stockCardCreated: false,
+        stockCardCreated: String(result.status || "").toUpperCase() === "APPROVED",
 
-        stockMutationCreated: false,
+        stockMutationCreated: String(result.status || "").toUpperCase() === "APPROVED",
 
-        approvalRequired: true,
+        approvalRequired: String(result.status || "").toUpperCase() !== "APPROVED",
 
-        statusPreserved:
-          String(
-            result.status || ""
-          ).toUpperCase() ===
-          "COUNTING",
+        approvedEdit: String(result.status || "").toUpperCase() === "APPROVED",
+
+        statusPreserved: true,
 
         masterBarangSupported:
           true,

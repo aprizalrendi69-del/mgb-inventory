@@ -452,7 +452,7 @@ export async function GET(req: NextRequest) {
       type: "ADJUSTMENT_OUT",
       qty: { gt: 0 },
       outletId: { in: selectedOutletIds },
-      createdAt: {
+      trxDate: {
         ...(fromDate ? { gte: fromDate } : {}),
         ...(toDate ? { lte: toDate } : {}),
       },
@@ -479,7 +479,7 @@ export async function GET(req: NextRequest) {
         },
       },
       orderBy: [
-        { createdAt: "desc" },
+        { trxDate: "desc" },
         { id: "desc" },
       ],
     });
@@ -633,7 +633,7 @@ export async function GET(req: NextRequest) {
 
       rows.push({
         id: `SM-${mutation.id}`,
-        date: mutation.createdAt.toISOString(),
+        date: mutation.trxDate.toISOString(),
         number: mutation.reference || `ADJ-${mutation.id}`,
         outletId: mutation.outlet.id,
         outletCode: mutation.outlet.code,

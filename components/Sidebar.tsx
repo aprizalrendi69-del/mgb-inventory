@@ -8,7 +8,7 @@ import {
   LayoutDashboard, CalendarCheck, History, Package, Truck, Users, UserCog,
   UserRound, ShoppingCart, Tag, ClipboardCheck, ArrowDownToLine, Warehouse,
   Boxes, PackageMinus, ArrowLeftRight, ClipboardList, SlidersHorizontal,
-  FileClock, Send, FileText, Settings, ChevronRight, TrendingUp,
+  FileClock, Send, FileText, Settings, FileSpreadsheet, ChevronRight, TrendingUp,
   ArrowDownCircle, Trash2, CreditCard, WalletCards, Factory, Utensils, X,
   Search, Sparkles,
 } from "lucide-react";
@@ -145,6 +145,7 @@ const ICON_TONES: Record<IconTone, {
   },
 };
 
+
 const menus: Menu[] = [
   { title: "Dashboard", url: "/dashboard", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "GUDANG"], icon: LayoutDashboard, iconTone: "emerald" },
   { title: "Dashboard Outlet", url: "/outlet/dashboard", roles: ["OUTLET_ADMIN"], icon: LayoutDashboard, iconTone: "teal" },
@@ -214,12 +215,18 @@ const menus: Menu[] = [
   { title: "Laporan Delivery Outlet", url: "/outlet/laporan/delivery", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "cyan" },
   { title: "Laporan Stock Outlet", url: "/outlet/laporan/stock", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "violet" },
 
-  { title: "MASTER DATA & HUMAN RESOURCES", header: true },
+  { title: "MASTER DATA, HUMAN RESOURCES & ATTENDANCE", header: true },
   { title: "Master Barang", url: "/master-barang", roles: ["ADMIN", "ADMIN_PUSAT", "PURCHASING"], icon: Package, iconTone: "emerald" },
   { title: "Master Customer", url: "/customer", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Users, iconTone: "violet" },
   { title: "Master User", url: "/master/user", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: UserCog, iconTone: "indigo" },
   { title: "Master Outlet", url: "/master/outlet", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Warehouse, iconTone: "amber" },
   { title: "Master Karyawan", url: "/employee", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: UserRound, iconTone: "rose" },
+
+  // Menu absensi sekarang berada satu kelompok dengan Master Karyawan.
+  { title: "Dashboard Absensi", url: "/attendance/dashboard", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: FileClock, iconTone: "cyan" },
+  { title: "Attendance", url: "/attendance", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: CalendarCheck, iconTone: "sky" },
+  { title: "Riwayat Absensi", url: "/attendance/history", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: History, iconTone: "violet" },
+  { title: "Laporan Attendance", url: "/laporan/attendance", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: FileText, iconTone: "sky" },
 
   { title: "REPORTS & ANALYTICS PUSAT", header: true },
   { title: "Laporan To Owner", url: "/laporan/owner", roles: ["ADMIN", "MANAGER"], icon: TrendingUp, iconTone: "emerald" },
@@ -231,15 +238,13 @@ const menus: Menu[] = [
   { title: "Laporan Customer", url: "/laporan/customer", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: FileText, iconTone: "violet" },
   { title: "Laporan Stock Opname", url: "/laporan/stock-opname", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: FileText, iconTone: "amber" },
 
-  { title: "ATTENDANCE", header: true },
-  { title: "Dashboard Absensi", url: "/attendance/dashboard", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: FileClock, iconTone: "cyan" },
-  { title: "Attendance", url: "/attendance", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: CalendarCheck, iconTone: "sky" },
-  { title: "Riwayat Absensi", url: "/attendance/history", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: History, iconTone: "violet" },
-  { title: "Laporan Attendance", url: "/laporan/attendance", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: FileText, iconTone: "sky" },
+  { title: "INTEGRATIONS", header: true },
+  { title: "Google Sheets Integration", url: "/integrations/google-sheets", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: FileSpreadsheet, iconTone: "emerald" },
 
   { title: "SETTINGS", header: true },
   { title: "Pengaturan", url: "/pengaturan", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Settings, iconTone: "slate" },
 ];
+
 
 function normalizeCount(value: unknown): number {
   const n = Number(value ?? 0);

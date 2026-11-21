@@ -1,34 +1,22 @@
+
 "use client";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   ShoppingCart,
-  PackageCheck,
-  Clock3,
   AlertTriangle,
   ClipboardList,
-  ArrowRight,
   RefreshCw,
-  CalendarDays,
   Boxes,
   ChevronRight,
-  FileText,
   Warehouse,
-  CheckCircle2,
   CircleAlert,
-  Truck,
   Users,
   Activity,
-  TrendingUp,
-  BarChart3,
-  UserCheck,
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  Trash2,
-  Sparkles,
-  Layers3,
   CircleDollarSign,
+  LayoutDashboard,
+  Wallet,
 } from "lucide-react";
 
 // ============================================================
@@ -79,20 +67,16 @@ type DashboardData = {
   charts?: {
     stockMovementTrend?: MovementTrend[];
     stockMovementSummary?: MovementSummary;
-
     purchaseTrend?: {
       month: string;
       total: number;
       count: number;
     }[];
-
     purchaseStatus?: {
       name: string;
       value: number;
     }[];
-
     lowStockChart?: unknown[];
-
     transferTrend?: {
       month: string;
       sent: number;
@@ -151,18 +135,11 @@ type OnlineUser = {
 
 function cleanNumber(value: unknown): number {
   const n = Number(value);
-
-  if (!Number.isFinite(n)) {
-    return 0;
-  }
-
-  return n;
+  return Number.isFinite(n) ? n : 0;
 }
 
 function formatNumber(value: unknown): string {
-  return new Intl.NumberFormat("id-ID").format(
-    cleanNumber(value)
-  );
+  return new Intl.NumberFormat("id-ID").format(cleanNumber(value));
 }
 
 function formatCurrency(value: unknown): string {
@@ -178,31 +155,12 @@ function formatDate(value: string): string {
 
   const date = new Date(value);
 
-  if (Number.isNaN(date.getTime())) {
-    return value;
-  }
+  if (Number.isNaN(date.getTime())) return value;
 
   return date.toLocaleDateString("id-ID", {
     day: "2-digit",
     month: "short",
     year: "numeric",
-  });
-}
-
-function formatDateTime(value?: string): string {
-  if (!value) return "";
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-
-  return date.toLocaleString("id-ID", {
-    day: "2-digit",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
   });
 }
 
@@ -217,39 +175,169 @@ function getInitials(name: string): string {
   );
 }
 
-function formatUserRole(role?: string): string {
-  const normalized = String(role || "")
-    .trim()
-    .toUpperCase();
+function getStatusStyle(status: string, dark: boolean) {
+  const normalized = String(status || "").toUpperCase();
 
-  const labels: Record<string, string> = {
-    ADMIN: "Admin",
-    MANAGER: "Manager",
-    OUTLET_ADMIN: "Outlet Admin",
-    OUTLET_MANUFACTURE: "Outlet Manufacture",
-    STAF_MANUFACTURE: "Staf Manufacture",
-    STAFF_MANUFACTURE: "Staff Manufacture",
-    STAFF: "Staff",
-    USER: "User",
+  const styles: Record<string, string> = {
+    APPROVED: dark
+      ? "bg-emerald-400/10 text-emerald-300 border-emerald-400/20"
+      : "bg-emerald-50 text-emerald-700 border-emerald-200",
+    RECEIVED: dark
+      ? "bg-emerald-400/10 text-emerald-300 border-emerald-400/20"
+      : "bg-emerald-50 text-emerald-700 border-emerald-200",
+    COMPLETED: dark
+      ? "bg-emerald-400/10 text-emerald-300 border-emerald-400/20"
+      : "bg-emerald-50 text-emerald-700 border-emerald-200",
+    DRAFT: dark
+      ? "bg-amber-400/10 text-amber-300 border-amber-400/20"
+      : "bg-amber-50 text-amber-700 border-amber-200",
+    PENDING: dark
+      ? "bg-amber-400/10 text-amber-300 border-amber-400/20"
+      : "bg-amber-50 text-amber-700 border-amber-200",
+    SUBMITTED: dark
+      ? "bg-blue-400/10 text-blue-300 border-blue-400/20"
+      : "bg-blue-50 text-blue-700 border-blue-200",
+    PROCESSING: dark
+      ? "bg-blue-400/10 text-blue-300 border-blue-400/20"
+      : "bg-blue-50 text-blue-700 border-blue-200",
+    CANCELLED: dark
+      ? "bg-red-400/10 text-red-300 border-red-400/20"
+      : "bg-red-50 text-red-700 border-red-200",
+    CANCELED: dark
+      ? "bg-red-400/10 text-red-300 border-red-400/20"
+      : "bg-red-50 text-red-700 border-red-200",
+    VOID: dark
+      ? "bg-red-400/10 text-red-300 border-red-400/20"
+      : "bg-red-50 text-red-700 border-red-200",
+    REJECTED: dark
+      ? "bg-red-400/10 text-red-300 border-red-400/20"
+      : "bg-red-50 text-red-700 border-red-200",
   };
 
-  if (labels[normalized]) {
-    return labels[normalized];
-  }
+  return (
+    styles[normalized] ||
+    (dark
+      ? "bg-[#17263a] text-slate-300 border-[#304258]"
+      : "bg-slate-100 text-slate-600 border-slate-200")
+  );
+}
 
-  if (!normalized) {
-    return "Active User";
-  }
+// ============================================================
+// THEME
+// ============================================================
 
-  return normalized
-    .toLowerCase()
-    .split("_")
-    .map(
-      (part) =>
-        part.charAt(0).toUpperCase() +
-        part.slice(1)
-    )
-    .join(" ");
+function useDashboardTheme() {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const updateTheme = () => {
+      const root = document.documentElement;
+      const body = document.body;
+
+      const isDark =
+        root.classList.contains("dark") ||
+        body.classList.contains("dark") ||
+        root.getAttribute("data-theme") === "dark" ||
+        body.getAttribute("data-theme") === "dark" ||
+        root.getAttribute("data-mode") === "dark" ||
+        body.getAttribute("data-mode") === "dark" ||
+        root.style.colorScheme === "dark" ||
+        body.style.colorScheme === "dark" ||
+        getComputedStyle(root).colorScheme === "dark";
+
+      setDark(isDark);
+    };
+
+    updateTheme();
+
+    const observer = new MutationObserver(updateTheme);
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "data-mode", "style"],
+    });
+
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "data-mode", "style"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return dark;
+}
+
+// ============================================================
+// THEME TOKENS
+// ============================================================
+
+function getTheme(dark: boolean) {
+  return {
+    page: dark
+      ? "bg-[#071B17] text-slate-100"
+      : "bg-[#f3f7f5] text-slate-900",
+
+    header: dark
+      ? "border-[#245446]"
+      : "border-slate-200",
+
+    muted: dark
+      ? "text-slate-400"
+      : "text-slate-500",
+
+    secondary: dark
+      ? "text-slate-300"
+      : "text-slate-600",
+
+    panel: dark
+      ? "border-[#245446] bg-[linear-gradient(145deg,#123A30,#0D2821)] shadow-[0_12px_35px_rgba(0,0,0,.32)]"
+      : "border-slate-200 bg-white shadow-[0_8px_30px_rgba(15,23,42,.045)]",
+
+    panelAlt: dark
+      ? "border-[#245446] bg-[#0D2821]"
+      : "border-slate-100 bg-slate-50",
+
+    heading: dark
+      ? "text-slate-100"
+      : "text-slate-900",
+
+    line: dark
+      ? "border-[#245446]"
+      : "border-slate-200",
+
+    subtle: dark
+      ? "bg-[#0D2821]"
+      : "bg-slate-50",
+
+    input: dark
+      ? "border-[#2B5B4D] bg-[#0D2821] text-slate-100"
+      : "border-slate-200 bg-white text-slate-800",
+  };
+}
+
+// ============================================================
+// PANEL
+// ============================================================
+
+function Panel({
+  children,
+  dark,
+  className = "",
+}: {
+  children: React.ReactNode;
+  dark: boolean;
+  className?: string;
+}) {
+  const t = getTheme(dark);
+
+  return (
+    <section
+      className={`rounded-[20px] border p-4 transition-colors duration-300 sm:p-5 ${t.panel} ${className}`}
+    >
+      {children}
+    </section>
+  );
 }
 
 // ============================================================
@@ -259,52 +347,17 @@ function formatUserRole(role?: string): string {
 function ProfileAvatar({
   name,
   photo,
-  size = "md",
   online = false,
-  dark = false,
 }: {
   name: string;
   photo?: string | null;
-  size?: "sm" | "md" | "lg";
   online?: boolean;
-  dark?: boolean;
 }) {
-  const [imageError, setImageError] =
-    useState(false);
-
-  const initials = getInitials(name);
-
-  const sizeClass =
-    size === "sm"
-      ? "h-10 w-10 text-[10px]"
-      : size === "lg"
-      ? "h-14 w-14 text-sm"
-      : "h-11 w-11 text-xs";
-
-  const onlineClass =
-    size === "sm"
-      ? "h-3 w-3"
-      : size === "lg"
-      ? "h-3.5 w-3.5"
-      : "h-3 w-3";
-
-  const borderClass = dark
-    ? "border-[#071c17]"
-    : "border-white";
+  const [imageError, setImageError] = useState(false);
 
   return (
     <div className="relative shrink-0">
-      <div
-        className={`
-          relative flex ${sizeClass}
-          items-center justify-center
-          overflow-hidden rounded-full
-          border-2 ${borderClass}
-          bg-gradient-to-br from-[#497F70] to-[#18352D]
-          font-black text-white
-          shadow-[0_4px_14px_rgba(7,28,23,0.18)]
-        `}
-      >
+      <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-emerald-400/30 bg-gradient-to-br from-[#497F70] to-[#18352D] text-[10px] font-black text-white shadow-lg">
         {photo && !imageError ? (
           <img
             src={photo}
@@ -313,96 +366,45 @@ function ProfileAvatar({
             onError={() => setImageError(true)}
           />
         ) : (
-          <span>{initials}</span>
+          getInitials(name)
         )}
       </div>
 
       {online && (
-        <span
-          aria-label="Online"
-          className={`
-            absolute bottom-0 right-0
-            ${onlineClass}
-            rounded-full
-            border-2 ${borderClass}
-            bg-[#39d98a]
-            shadow-[0_0_0_2px_rgba(57,217,138,0.10),0_0_10px_rgba(57,217,138,0.45)]
-          `}
-        />
+        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#17263a] bg-[#39d98a] shadow-[0_0_10px_rgba(57,217,138,.5)]" />
       )}
     </div>
   );
 }
 
 // ============================================================
-// STATUS BADGE
+// MINI SPARKLINE
 // ============================================================
 
-function StatusBadge({
-  status,
+function Sparkline({
+  color,
+  variant = 0,
 }: {
-  status: string;
+  color: string;
+  variant?: number;
 }) {
-  const normalized = String(status || "").toUpperCase();
-
-  let className =
-    "bg-slate-100 text-slate-600 border-slate-200";
-
-  let label = normalized || "-";
-
-  if (
-    normalized === "APPROVED" ||
-    normalized === "RECEIVED" ||
-    normalized === "COMPLETED" ||
-    normalized === "PAID"
-  ) {
-    className =
-      "bg-emerald-50 text-emerald-700 border-emerald-200";
-  } else if (
-    normalized === "DRAFT" ||
-    normalized === "PENDING"
-  ) {
-    className =
-      "bg-amber-50 text-amber-700 border-amber-200";
-  } else if (
-    normalized === "CANCELLED" ||
-    normalized === "CANCELED" ||
-    normalized === "VOID" ||
-    normalized === "REJECTED"
-  ) {
-    className =
-      "bg-red-50 text-red-700 border-red-200";
-  } else if (
-    normalized === "SUBMITTED" ||
-    normalized === "PROCESSING"
-  ) {
-    className =
-      "bg-blue-50 text-blue-700 border-blue-200";
-  }
-
-  const labels: Record<string, string> = {
-    DRAFT: "Draft",
-    PENDING: "Pending",
-    SUBMITTED: "Submitted",
-    APPROVED: "Approved",
-    RECEIVED: "Received",
-    COMPLETED: "Completed",
-    PAID: "Paid",
-    CANCELLED: "Cancelled",
-    CANCELED: "Canceled",
-    VOID: "Void",
-    REJECTED: "Rejected",
-    PROCESSING: "Processing",
-  };
-
-  label = labels[normalized] || normalized;
+  const paths = [
+    "M2 27 C14 27 16 17 26 20 S39 29 49 16 S64 22 74 10 S88 15 98 3",
+    "M2 28 C14 23 18 25 27 16 S42 25 51 15 S65 17 75 8 S90 11 98 4",
+    "M2 25 C12 26 17 12 27 17 S40 25 49 14 S62 18 72 9 S86 17 98 4",
+    "M2 27 C12 23 17 26 27 15 S40 19 49 12 S62 18 72 8 S87 13 98 3",
+  ];
 
   return (
-    <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${className}`}
-    >
-      {label}
-    </span>
+    <svg viewBox="0 0 100 34" className="h-9 w-[78px]">
+      <path
+        d={paths[variant % paths.length]}
+        fill="none"
+        stroke={color}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 
@@ -410,250 +412,106 @@ function StatusBadge({
 // KPI CARD
 // ============================================================
 
-function KpiCard({
+function MetricCard({
   title,
   value,
   subtitle,
   icon: Icon,
-  href,
-  tone = "emerald",
+  color,
+  dark,
+  variant = 0,
+  highlighted = false,
 }: {
   title: string;
   value: string;
   subtitle: string;
   icon: any;
-  href?: string;
-  tone?:
-    | "emerald"
-    | "blue"
-    | "amber"
-    | "purple"
-    | "red"
-    | "slate";
+  color: "emerald" | "teal" | "blue" | "amber";
+  dark: boolean;
+  variant?: number;
+  highlighted?: boolean;
 }) {
-  const tones = {
+  const palette = {
     emerald: {
-      icon:
-        "bg-emerald-50 text-emerald-700 ring-emerald-100",
-      accent: "bg-emerald-500",
-      glow:
-        "group-hover:shadow-emerald-100/70",
+      border: dark ? "border-emerald-400/35" : "border-emerald-200",
+      icon: dark
+        ? "bg-emerald-300/10 text-emerald-200"
+        : "bg-emerald-50 text-emerald-700",
+      value: dark ? "text-emerald-200" : "text-emerald-800",
+      line: "#6EE7B7",
+    },
+    teal: {
+      border: dark ? "border-teal-300/25" : "border-teal-200",
+      icon: dark
+        ? "bg-teal-300/10 text-teal-200"
+        : "bg-teal-50 text-teal-700",
+      value: dark ? "text-teal-200" : "text-teal-800",
+      line: "#5EEAD4",
     },
     blue: {
-      icon:
-        "bg-blue-50 text-blue-700 ring-blue-100",
-      accent: "bg-blue-500",
-      glow:
-        "group-hover:shadow-blue-100/70",
+      border: dark ? "border-blue-300/25" : "border-blue-200",
+      icon: dark
+        ? "bg-blue-300/10 text-blue-200"
+        : "bg-blue-50 text-blue-700",
+      value: dark ? "text-blue-200" : "text-blue-800",
+      line: "#93C5FD",
     },
     amber: {
-      icon:
-        "bg-amber-50 text-amber-700 ring-amber-100",
-      accent: "bg-amber-500",
-      glow:
-        "group-hover:shadow-amber-100/70",
-    },
-    purple: {
-      icon:
-        "bg-purple-50 text-purple-700 ring-purple-100",
-      accent: "bg-purple-500",
-      glow:
-        "group-hover:shadow-purple-100/70",
-    },
-    red: {
-      icon:
-        "bg-red-50 text-red-700 ring-red-100",
-      accent: "bg-red-500",
-      glow:
-        "group-hover:shadow-red-100/70",
-    },
-    slate: {
-      icon:
-        "bg-slate-100 text-slate-700 ring-slate-200",
-      accent: "bg-slate-500",
-      glow:
-        "group-hover:shadow-slate-100/70",
+      border: dark ? "border-amber-300/25" : "border-amber-200",
+      icon: dark
+        ? "bg-amber-300/10 text-amber-200"
+        : "bg-amber-50 text-amber-700",
+      value: dark ? "text-amber-200" : "text-amber-800",
+      line: "#FCD34D",
     },
   };
 
-  const selectedTone = tones[tone];
+  const p = palette[color];
 
-  const content = (
-    <div
-      className={`group relative h-full min-h-[165px] overflow-hidden rounded-[24px] border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${selectedTone.glow}`}
+  return (
+    <section
+      className={`group relative min-h-[122px] overflow-hidden rounded-[19px] border p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${p.border} ${
+  highlighted
+    ? dark
+      ? "bg-[linear-gradient(145deg,#174437,#0D2821)] shadow-[0_0_24px_rgba(16,185,129,.15)]"
+      : "bg-gradient-to-br from-emerald-50 to-white shadow-[0_8px_28px_rgba(16,185,129,.08)]"
+    : dark
+      ? "bg-[linear-gradient(145deg,#123A30,#0D2821)] shadow-[0_12px_30px_rgba(0,0,0,.24)]"
+      : "bg-white shadow-[0_6px_22px_rgba(15,23,42,.035)]"
+}`}
     >
-      <div
-        className={`absolute left-0 top-0 h-1 w-full ${selectedTone.accent}`}
-      />
-
-      <div className="flex items-start justify-between gap-4">
-        <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-4 ${selectedTone.icon}`}
+      <div className="flex items-center justify-between gap-2">
+        <p
+          className={`text-[9px] font-bold uppercase tracking-[.13em] ${
+            dark ? "text-slate-300" : "text-slate-500"
+          }`}
         >
-          <Icon
-            size={22}
-            strokeWidth={2.2}
-          />
-        </div>
-
-        {href && (
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-50 text-slate-400 transition group-hover:bg-slate-900 group-hover:text-white">
-            <ChevronRight size={16} />
-          </div>
-        )}
-      </div>
-
-      <div className="mt-5">
-        <div className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">
           {title}
-        </div>
+        </p>
 
-        <div className="mt-1 text-[27px] font-black tracking-tight text-slate-900">
-          {value}
-        </div>
-
-        <div className="mt-1 text-xs font-medium text-slate-500">
-          {subtitle}
-        </div>
+        <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${p.icon}`}>
+          <Icon size={16} />
+        </span>
       </div>
 
-      <div className="pointer-events-none absolute -bottom-10 -right-10 h-28 w-28 rounded-full bg-slate-100/70 blur-2xl transition group-hover:scale-150" />
-    </div>
-  );
+      <div className="mt-3 flex items-end justify-between gap-2">
+        <div className="min-w-0">
+          <p className={`break-words text-[clamp(21px,2vw,30px)] font-bold leading-none tracking-tight ${p.value}`}>
+            {value}
+          </p>
 
-  if (!href) {
-    return content;
-  }
-
-  return (
-    <Link
-      href={href}
-      className="block h-full"
-    >
-      {content}
-    </Link>
-  );
-}
-
-// ============================================================
-// QUICK MENU
-// ============================================================
-
-function QuickMenu({
-  href,
-  title,
-  description,
-  icon: Icon,
-  number,
-}: {
-  href: string;
-  title: string;
-  description: string;
-  icon: any;
-  number: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="group relative overflow-hidden rounded-[22px] border border-slate-200/80 bg-white p-4 shadow-[0_6px_24px_rgba(15,23,42,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl"
-    >
-      <div className="flex items-center gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-50 text-slate-700 transition group-hover:bg-emerald-50 group-hover:text-emerald-700">
-          <Icon size={20} />
+          <p
+            className={`mt-2 text-[9px] font-medium ${
+              dark ? "text-slate-400" : "text-slate-500"
+            }`}
+          >
+            {subtitle}
+          </p>
         </div>
 
-        <div className="min-w-0 flex-1">
-          <div className="text-sm font-bold text-slate-900">
-            {title}
-          </div>
-
-          <div className="mt-0.5 truncate text-[11px] font-medium text-slate-500">
-            {description}
-          </div>
-        </div>
-
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-50 text-[9px] font-black text-slate-400 transition group-hover:bg-emerald-600 group-hover:text-white">
-          {number}
-        </div>
+        <Sparkline color={p.line} variant={variant} />
       </div>
-
-      <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-emerald-500 transition-all duration-300 group-hover:w-full" />
-    </Link>
-  );
-}
-
-// ============================================================
-// MOVEMENT SUMMARY CARD
-// ============================================================
-
-function MovementSummaryCard({
-  title,
-  value,
-  subtitle,
-  icon: Icon,
-  variant,
-}: {
-  title: string;
-  value: number;
-  subtitle: string;
-  icon: any;
-  variant: "in" | "out" | "waste" | "net";
-}) {
-  const styles = {
-    in: {
-      box: "bg-emerald-50 text-emerald-700",
-      value: "text-emerald-800",
-      dot: "bg-emerald-500",
-    },
-    out: {
-      box: "bg-blue-50 text-blue-700",
-      value: "text-blue-800",
-      dot: "bg-blue-500",
-    },
-    waste: {
-      box: "bg-red-50 text-red-700",
-      value: "text-red-800",
-      dot: "bg-red-500",
-    },
-    net: {
-      box: "bg-slate-100 text-slate-700",
-      value: "text-slate-900",
-      dot: "bg-slate-700",
-    },
-  };
-
-  const style = styles[variant];
-
-  return (
-    <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div
-          className={`flex h-9 w-9 items-center justify-center rounded-xl ${style.box}`}
-        >
-          <Icon size={17} />
-        </div>
-
-        <span
-          className={`mt-1 h-2 w-2 rounded-full ${style.dot}`}
-        />
-      </div>
-
-      <div className="mt-4">
-        <div className="text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">
-          {title}
-        </div>
-
-        <div
-          className={`mt-1 text-xl font-black tracking-tight ${style.value}`}
-        >
-          {formatNumber(value)}
-        </div>
-
-        <div className="mt-0.5 text-[10px] font-medium text-slate-400">
-          {subtitle}
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }
 
@@ -663,467 +521,272 @@ function MovementSummaryCard({
 
 function MovementChart({
   data,
+  dark,
 }: {
   data: MovementTrend[];
+  dark: boolean;
 }) {
   const width = 1100;
-  const height = 390;
+  const height = 350;
 
-  const paddingLeft = 68;
-  const paddingRight = 28;
-  const paddingTop = 34;
-  const paddingBottom = 58;
+  const left = 65;
+  const right = 28;
+  const top = 30;
+  const bottom = 52;
 
-  const chartWidth =
-    width - paddingLeft - paddingRight;
+  const chartWidth = width - left - right;
+  const chartHeight = height - top - bottom;
 
-  const chartHeight =
-    height - paddingTop - paddingBottom;
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  const [hoveredIndex, setHoveredIndex] =
-    useState<number | null>(null);
-
-  const normalizedData =
-    data.length > 0
-      ? data
-      : Array.from({ length: 6 }).map(
-          (_, index) => ({
-            month: `Bulan ${index + 1}`,
-            stockIn: 0,
-            stockOut: 0,
-            waste: 0,
-            net: 0,
-          })
-        );
+  const normalized = data.length
+    ? data
+    : Array.from({ length: 6 }, (_, i) => ({
+        month: `Bulan ${i + 1}`,
+        stockIn: 0,
+        stockOut: 0,
+        waste: 0,
+        net: 0,
+      }));
 
   const maxValue = Math.max(
     1,
-    ...normalizedData.flatMap((item) => [
+    ...normalized.flatMap((item) => [
       cleanNumber(item.stockIn),
       cleanNumber(item.stockOut),
       cleanNumber(item.waste),
     ])
   );
 
-  const tickStep =
+  const step =
     maxValue <= 10
       ? 2
       : maxValue <= 50
-      ? 10
-      : maxValue <= 100
-      ? 20
-      : maxValue <= 500
-      ? 100
-      : Math.pow(
-          10,
-          Math.max(
-            0,
-            Math.floor(Math.log10(maxValue)) - 1
-          )
-        ) * 2;
+        ? 10
+        : maxValue <= 100
+          ? 20
+          : maxValue <= 500
+            ? 100
+            : Math.pow(
+                10,
+                Math.max(0, Math.floor(Math.log10(maxValue)) - 1)
+              ) * 2;
 
-  const roundedMax = Math.max(
-    tickStep,
-    Math.ceil(maxValue / tickStep) * tickStep
-  );
+  const max = Math.max(step, Math.ceil(maxValue / step) * step);
 
-  const getX = (index: number) => {
-    if (normalizedData.length === 1) {
-      return paddingLeft + chartWidth / 2;
-    }
+  const getX = (index: number) =>
+    normalized.length === 1
+      ? left + chartWidth / 2
+      : left + (index / (normalized.length - 1)) * chartWidth;
 
-    return (
-      paddingLeft +
-      (index / (normalizedData.length - 1)) *
-        chartWidth
-    );
-  };
+  const getY = (value: number) =>
+    top +
+    chartHeight -
+    (Math.max(0, cleanNumber(value)) / max) * chartHeight;
 
-  const getY = (value: number) => {
-    const safeValue = Math.max(
-      0,
-      cleanNumber(value)
-    );
-
-    return (
-      paddingTop +
-      chartHeight -
-      (safeValue / roundedMax) *
-        chartHeight
-    );
-  };
-
-  const buildSmoothPath = (
-    key: keyof Pick<
-      MovementTrend,
-      "stockIn" | "stockOut" | "waste"
-    >
+  const smoothPath = (
+    key: "stockIn" | "stockOut" | "waste"
   ) => {
-    const points = normalizedData.map(
-      (item, index) => ({
-        x: getX(index),
-        y: getY(cleanNumber(item[key])),
-      })
-    );
+    const points = normalized.map((item, index) => ({
+      x: getX(index),
+      y: getY(item[key]),
+    }));
 
-    if (points.length === 0) {
-      return "";
-    }
+    if (!points.length) return "";
 
     if (points.length === 1) {
       return `M ${points[0].x} ${points[0].y}`;
     }
 
-    let path =
-      `M ${points[0].x} ${points[0].y}`;
+    let path = `M ${points[0].x} ${points[0].y}`;
 
-    for (
-      let index = 0;
-      index < points.length - 1;
-      index++
-    ) {
-      const current = points[index];
-      const next = points[index + 1];
+    for (let i = 0; i < points.length - 1; i++) {
+      const current = points[i];
+      const next = points[i + 1];
+      const middle = (current.x + next.x) / 2;
 
-      const controlX =
-        (current.x + next.x) / 2;
-
-      path += ` C ${controlX} ${current.y}, ${controlX} ${next.y}, ${next.x} ${next.y}`;
+      path += ` C ${middle} ${current.y}, ${middle} ${next.y}, ${next.x} ${next.y}`;
     }
 
     return path;
   };
 
-  const buildAreaPath = (
-    key: keyof Pick<
-      MovementTrend,
-      "stockIn" | "stockOut"
-    >
-  ) => {
-    const points = normalizedData.map(
-      (item, index) => ({
-        x: getX(index),
-        y: getY(cleanNumber(item[key])),
-      })
-    );
+  const areaPath = (key: "stockIn" | "stockOut") => {
+    const points = normalized.map((item, index) => ({
+      x: getX(index),
+      y: getY(item[key]),
+    }));
 
-    if (points.length === 0) {
-      return "";
-    }
-
-    const linePath =
-      buildSmoothPath(key);
-
-    const first = points[0];
-    const last =
-      points[points.length - 1];
-
-    const bottom =
-      paddingTop + chartHeight;
+    if (!points.length) return "";
 
     return [
-      linePath,
-      `L ${last.x} ${bottom}`,
-      `L ${first.x} ${bottom}`,
+      smoothPath(key),
+      `L ${points[points.length - 1].x} ${top + chartHeight}`,
+      `L ${points[0].x} ${top + chartHeight}`,
       "Z",
     ].join(" ");
   };
 
-  const gridCount = 5;
-
-  const gridValues =
-    Array.from({
-      length: gridCount + 1,
-    }).map((_, index) => {
-      return (
-        roundedMax -
-        (roundedMax / gridCount) * index
-      );
-    });
+  const gridColor = dark ? "#304258" : "#e2e8f0";
+  const labelColor = dark ? "#94a3b8" : "#64748b";
+  const tooltipBg = dark ? "#111d2e" : "#ffffff";
+  const tooltipBorder = dark ? "#34465c" : "#e2e8f0";
+  const tooltipText = dark ? "#f1f5f9" : "#0f172a";
+  const tooltipMuted = dark ? "#94a3b8" : "#64748b";
 
   const hovered =
-    hoveredIndex !== null
-      ? normalizedData[hoveredIndex]
-      : null;
+    hoveredIndex !== null ? normalized[hoveredIndex] : null;
 
   const hoveredX =
-    hoveredIndex !== null
-      ? getX(hoveredIndex)
-      : null;
+    hoveredIndex !== null ? getX(hoveredIndex) : null;
 
   return (
-    <div className="relative w-full">
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="w-full">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">
+          <p className={`text-[10px] font-bold uppercase tracking-[.14em] ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
             Movement Trend
-          </div>
-
-          <div className="mt-1 text-xs font-bold text-slate-600">
+          </p>
+          <p className={`mt-1 text-xs font-semibold ${dark ? "text-slate-300" : "text-slate-600"}`}>
             Volume pergerakan inventory
-          </div>
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-[10px] font-bold text-emerald-700">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Masuk
-          </div>
-
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-[10px] font-bold text-blue-700">
-            <span className="h-2 w-2 rounded-full bg-blue-500" />
-            Keluar
-          </div>
-
-          <div className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-3 py-1.5 text-[10px] font-bold text-red-700">
-            <span className="h-2 w-2 rounded-full bg-red-500" />
-            Waste
-          </div>
+        <div className="flex flex-wrap gap-3">
+          {[
+            { label: "Masuk", color: "#10b981" },
+            { label: "Keluar", color: "#3b82f6" },
+            { label: "Waste", color: "#ef4444" },
+          ].map((item) => (
+            <span
+              key={item.label}
+              className={`flex items-center gap-1.5 text-[9px] font-bold ${
+                dark ? "text-slate-300" : "text-slate-600"
+              }`}
+            >
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: item.color }}
+              />
+              {item.label}
+            </span>
+          ))}
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-[22px] border border-slate-100 bg-gradient-to-b from-slate-50/80 via-white to-white p-2 sm:p-3">
+      <div
+        className={`overflow-x-auto rounded-[17px] border p-2 sm:p-3 ${
+          dark
+            ? "border-[#304258] bg-[#0d1928]"
+            : "border-slate-200 bg-gradient-to-b from-slate-50 to-white"
+        }`}
+      >
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="h-auto w-full min-w-[760px]"
+          className="h-auto w-full min-w-[650px]"
           preserveAspectRatio="none"
-          onMouseLeave={() =>
-            setHoveredIndex(null)
-          }
+          onMouseLeave={() => setHoveredIndex(null)}
         >
           <defs>
-            <linearGradient
-              id="movementInGradientPremium"
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="1"
-            >
-              <stop
-                offset="0%"
-                stopColor="#10b981"
-                stopOpacity="0.20"
-              />
-              <stop
-                offset="55%"
-                stopColor="#10b981"
-                stopOpacity="0.07"
-              />
-              <stop
-                offset="100%"
-                stopColor="#10b981"
-                stopOpacity="0"
-              />
+            <linearGradient id="movementInGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#10b981" stopOpacity={dark ? "0.25" : "0.20"} />
+              <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
             </linearGradient>
 
-            <linearGradient
-              id="movementOutGradientPremium"
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="1"
-            >
-              <stop
-                offset="0%"
-                stopColor="#3b82f6"
-                stopOpacity="0.14"
-              />
-              <stop
-                offset="55%"
-                stopColor="#3b82f6"
-                stopOpacity="0.05"
-              />
-              <stop
-                offset="100%"
-                stopColor="#3b82f6"
-                stopOpacity="0"
-              />
+            <linearGradient id="movementOutGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#3b82f6" stopOpacity={dark ? "0.20" : "0.15"} />
+              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
             </linearGradient>
 
-            <filter
-              id="movementGreenGlow"
-              x="-50%"
-              y="-50%"
-              width="200%"
-              height="200%"
-            >
-              <feGaussianBlur
-                stdDeviation="4"
-                result="blur"
-              />
-
+            <filter id="movementGlow">
+              <feGaussianBlur stdDeviation="4" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
 
-            <filter
-              id="movementBlueGlow"
-              x="-50%"
-              y="-50%"
-              width="200%"
-              height="200%"
-            >
-              <feGaussianBlur
-                stdDeviation="4"
-                result="blur"
-              />
-
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-
-            <filter
-              id="movementPointShadow"
-              x="-100%"
-              y="-100%"
-              width="300%"
-              height="300%"
-            >
-              <feDropShadow
-                dx="0"
-                dy="2"
-                stdDeviation="2"
-                floodOpacity="0.16"
-              />
+            <filter id="movementShadow">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" floodOpacity="0.2" />
             </filter>
           </defs>
 
-          {gridValues.map(
-            (value, index) => {
-              const percent =
-                index / gridCount;
+          {Array.from({ length: 6 }, (_, index) => {
+            const y = top + chartHeight - (index / 5) * chartHeight;
+            const value = (index / 5) * max;
 
-              const y =
-                paddingTop +
-                chartHeight -
-                percent * chartHeight;
-
-              return (
-                <g
-                  key={`grid-${index}`}
-                >
-                  <line
-                    x1={paddingLeft}
-                    y1={y}
-                    x2={
-                      width -
-                      paddingRight
-                    }
-                    y2={y}
-                    stroke="#e2e8f0"
-                    strokeWidth={
-                      index === gridCount
-                        ? 1.3
-                        : 1
-                    }
-                    strokeDasharray={
-                      index === gridCount
-                        ? undefined
-                        : "3 6"
-                    }
-                  />
-
-                  <text
-                    x={paddingLeft - 12}
-                    y={y + 4}
-                    textAnchor="end"
-                    fontSize="10"
-                    fontWeight="700"
-                    fill="#94a3b8"
-                  >
-                    {formatNumber(value)}
-                  </text>
-                </g>
-              );
-            }
-          )}
-
-          {normalizedData.map(
-            (item, index) => {
-              const x = getX(index);
-
-              return (
+            return (
+              <g key={index}>
                 <line
-                  key={`vertical-${item.month}-${index}`}
-                  x1={x}
-                  y1={paddingTop}
-                  x2={x}
-                  y2={
-                    paddingTop +
-                    chartHeight
-                  }
-                  stroke="#f1f5f9"
+                  x1={left}
+                  y1={y}
+                  x2={width - right}
+                  y2={y}
+                  stroke={gridColor}
                   strokeWidth="1"
+                  strokeDasharray={index === 0 ? undefined : "4 6"}
                 />
-              );
-            }
-          )}
 
-          {normalizedData.length > 0 && (
-            <rect
-              x={Math.max(
-                paddingLeft,
-                getX(
-                  normalizedData.length - 1
-                ) - 42
-              )}
-              y={paddingTop}
-              width="84"
-              height={chartHeight}
-              rx="16"
-              fill="#10b981"
-              opacity="0.025"
+                <text
+                  x={left - 12}
+                  y={y + 4}
+                  textAnchor="end"
+                  fontSize="10"
+                  fontWeight="700"
+                  fill={labelColor}
+                >
+                  {formatNumber(value)}
+                </text>
+              </g>
+            );
+          })}
+
+          {normalized.map((item, index) => (
+            <line
+              key={`vertical-${index}`}
+              x1={getX(index)}
+              y1={top}
+              x2={getX(index)}
+              y2={top + chartHeight}
+              stroke={gridColor}
+              opacity=".35"
             />
-          )}
+          ))}
+
+          <path d={areaPath("stockIn")} fill="url(#movementInGradient)" />
+          <path d={areaPath("stockOut")} fill="url(#movementOutGradient)" />
 
           <path
-            d={buildAreaPath("stockIn")}
-            fill="url(#movementInGradientPremium)"
-          />
-
-          <path
-            d={buildAreaPath("stockOut")}
-            fill="url(#movementOutGradientPremium)"
-          />
-
-          <path
-            d={buildSmoothPath("stockIn")}
+            d={smoothPath("stockIn")}
             fill="none"
             stroke="#10b981"
             strokeWidth="8"
             strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity="0.08"
-            filter="url(#movementGreenGlow)"
+            opacity=".13"
+            filter="url(#movementGlow)"
           />
 
           <path
-            d={buildSmoothPath("stockOut")}
+            d={smoothPath("stockOut")}
             fill="none"
             stroke="#3b82f6"
             strokeWidth="8"
             strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity="0.07"
-            filter="url(#movementBlueGlow)"
+            opacity=".12"
+            filter="url(#movementGlow)"
           />
 
           <path
-            d={buildSmoothPath("waste")}
+            d={smoothPath("waste")}
             fill="none"
             stroke="#ef4444"
             strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
             strokeDasharray="7 6"
+            strokeLinecap="round"
           />
 
           <path
-            d={buildSmoothPath("stockIn")}
+            d={smoothPath("stockIn")}
             fill="none"
             stroke="#10b981"
             strokeWidth="3.5"
@@ -1132,7 +795,7 @@ function MovementChart({
           />
 
           <path
-            d={buildSmoothPath("stockOut")}
+            d={smoothPath("stockOut")}
             fill="none"
             stroke="#3b82f6"
             strokeWidth="3.5"
@@ -1140,311 +803,238 @@ function MovementChart({
             strokeLinejoin="round"
           />
 
-          {normalizedData.map(
-            (item, index) => {
-              const x = getX(index);
+          {normalized.map((item, index) => {
+            const x = getX(index);
+            const active = hoveredIndex === index;
 
-              const stockInY =
-                getY(item.stockIn);
-
-              const stockOutY =
-                getY(item.stockOut);
-
-              const wasteY =
-                getY(item.waste);
-
-              const active =
-                hoveredIndex === index;
-
-              return (
-                <g
-                  key={`points-${index}`}
-                  className="cursor-crosshair"
-                  onMouseEnter={() =>
-                    setHoveredIndex(index)
-                  }
-                >
-                  <rect
-                    x={x - 30}
-                    y={paddingTop}
-                    width="60"
-                    height={chartHeight}
-                    fill="transparent"
-                  />
-
-                  {active && (
-                    <line
-                      x1={x}
-                      y1={paddingTop}
-                      x2={x}
-                      y2={
-                        paddingTop +
-                        chartHeight
-                      }
-                      stroke="#64748b"
-                      strokeWidth="1"
-                      strokeDasharray="4 5"
-                      opacity="0.65"
-                    />
-                  )}
-
-                  <circle
-                    cx={x}
-                    cy={stockInY}
-                    r={active ? 7 : 4.5}
-                    fill="white"
-                    stroke="#10b981"
-                    strokeWidth={
-                      active ? 3.5 : 2.5
-                    }
-                    filter={
-                      active
-                        ? "url(#movementPointShadow)"
-                        : undefined
-                    }
-                  />
-
-                  <circle
-                    cx={x}
-                    cy={stockOutY}
-                    r={active ? 7 : 4.5}
-                    fill="white"
-                    stroke="#3b82f6"
-                    strokeWidth={
-                      active ? 3.5 : 2.5
-                    }
-                    filter={
-                      active
-                        ? "url(#movementPointShadow)"
-                        : undefined
-                    }
-                  />
-
-                  <circle
-                    cx={x}
-                    cy={wasteY}
-                    r={active ? 5 : 3}
-                    fill="white"
-                    stroke="#ef4444"
-                    strokeWidth={
-                      active ? 2.5 : 2
-                    }
-                  />
-                </g>
-              );
-            }
-          )}
-
-          {normalizedData.map(
-            (item, index) => (
-              <text
-                key={`label-${item.month}-${index}`}
-                x={getX(index)}
-                y={height - 19}
-                textAnchor="middle"
-                fontSize="10"
-                fontWeight="800"
-                fill={
-                  hoveredIndex === index
-                    ? "#0f172a"
-                    : "#94a3b8"
-                }
-              >
-                {item.month}
-              </text>
-            )
-          )}
-
-          {hovered &&
-            hoveredX !== null && (
+            return (
               <g
-                pointerEvents="none"
-                transform={`translate(${
-                  hoveredX > width - 230
-                    ? hoveredX - 218
-                    : hoveredX + 14
-                }, ${paddingTop + 8})`}
+                key={`points-${index}`}
+                className="cursor-crosshair"
+                onMouseEnter={() => setHoveredIndex(index)}
               >
                 <rect
-                  width="204"
-                  height="132"
-                  rx="14"
-                  fill="white"
-                  stroke="#e2e8f0"
-                  strokeWidth="1"
-                  filter="url(#movementPointShadow)"
+                  x={x - 32}
+                  y={top}
+                  width="64"
+                  height={chartHeight}
+                  fill="transparent"
                 />
 
-                <text
-                  x="15"
-                  y="23"
-                  fontSize="10"
-                  fontWeight="900"
-                  fill="#0f172a"
-                >
-                  {hovered.month}
-                </text>
+                {active && (
+                  <line
+                    x1={x}
+                    y1={top}
+                    x2={x}
+                    y2={top + chartHeight}
+                    stroke={labelColor}
+                    strokeDasharray="4 5"
+                  />
+                )}
 
-                <line
-                  x1="15"
-                  y1="34"
-                  x2="189"
-                  y2="34"
-                  stroke="#f1f5f9"
-                />
-
-                <circle
-                  cx="20"
-                  cy="52"
-                  r="4"
-                  fill="#10b981"
-                />
-
-                <text
-                  x="31"
-                  y="56"
-                  fontSize="9"
-                  fontWeight="700"
-                  fill="#64748b"
-                >
-                  Barang Masuk
-                </text>
-
-                <text
-                  x="188"
-                  y="56"
-                  textAnchor="end"
-                  fontSize="10"
-                  fontWeight="900"
-                  fill="#047857"
-                >
-                  {formatNumber(
-                    hovered.stockIn
-                  )}
-                </text>
-
-                <circle
-                  cx="20"
-                  cy="78"
-                  r="4"
-                  fill="#3b82f6"
-                />
-
-                <text
-                  x="31"
-                  y="82"
-                  fontSize="9"
-                  fontWeight="700"
-                  fill="#64748b"
-                >
-                  Barang Keluar
-                </text>
-
-                <text
-                  x="188"
-                  y="82"
-                  textAnchor="end"
-                  fontSize="10"
-                  fontWeight="900"
-                  fill="#1d4ed8"
-                >
-                  {formatNumber(
-                    hovered.stockOut
-                  )}
-                </text>
-
-                <circle
-                  cx="20"
-                  cy="104"
-                  r="4"
-                  fill="#ef4444"
-                />
-
-                <text
-                  x="31"
-                  y="108"
-                  fontSize="9"
-                  fontWeight="700"
-                  fill="#64748b"
-                >
-                  Waste
-                </text>
-
-                <text
-                  x="188"
-                  y="108"
-                  textAnchor="end"
-                  fontSize="10"
-                  fontWeight="900"
-                  fill="#dc2626"
-                >
-                  {formatNumber(
-                    hovered.waste
-                  )}
-                </text>
+                {[
+                  { value: item.stockIn, color: "#10b981" },
+                  { value: item.stockOut, color: "#3b82f6" },
+                  { value: item.waste, color: "#ef4444" },
+                ].map((point, i) => (
+                  <circle
+                    key={i}
+                    cx={x}
+                    cy={getY(point.value)}
+                    r={active ? 6 : 4}
+                    fill={dark ? "#17263a" : "#ffffff"}
+                    stroke={point.color}
+                    strokeWidth={active ? 3 : 2.5}
+                    filter={active ? "url(#movementShadow)" : undefined}
+                  />
+                ))}
               </g>
-            )}
+            );
+          })}
+
+          {normalized.map((item, index) => (
+            <text
+              key={`label-${index}`}
+              x={getX(index)}
+              y={height - 16}
+              textAnchor="middle"
+              fontSize="10"
+              fontWeight="800"
+              fill={hoveredIndex === index ? tooltipText : labelColor}
+            >
+              {item.month}
+            </text>
+          ))}
+
+          {hovered && hoveredX !== null && (
+            <g
+              pointerEvents="none"
+              transform={`translate(${
+                hoveredX > width - 230
+                  ? hoveredX - 218
+                  : hoveredX + 14
+              }, ${top + 8})`}
+            >
+              <rect
+                width="204"
+                height="132"
+                rx="13"
+                fill={tooltipBg}
+                stroke={tooltipBorder}
+                strokeWidth="1"
+                filter="url(#movementShadow)"
+              />
+
+              <text
+                x="14"
+                y="22"
+                fontSize="10"
+                fontWeight="900"
+                fill={tooltipText}
+              >
+                {hovered.month}
+              </text>
+
+              <line
+                x1="14"
+                y1="32"
+                x2="190"
+                y2="32"
+                stroke={tooltipBorder}
+              />
+
+              {[
+                { label: "Barang Masuk", value: hovered.stockIn, color: "#10b981" },
+                { label: "Barang Keluar", value: hovered.stockOut, color: "#3b82f6" },
+                { label: "Waste", value: hovered.waste, color: "#ef4444" },
+              ].map((item, index) => (
+                <g key={item.label}>
+                  <circle cx="19" cy={51 + index * 26} r="4" fill={item.color} />
+                  <text
+                    x="30"
+                    y={55 + index * 26}
+                    fontSize="9"
+                    fontWeight="700"
+                    fill={tooltipMuted}
+                  >
+                    {item.label}
+                  </text>
+                  <text
+                    x="188"
+                    y={55 + index * 26}
+                    textAnchor="end"
+                    fontSize="10"
+                    fontWeight="900"
+                    fill={item.color}
+                  >
+                    {formatNumber(item.value)}
+                  </text>
+                </g>
+              ))}
+            </g>
+          )}
         </svg>
       </div>
 
-      {normalizedData.length > 0 && (
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 px-4 py-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[9px] font-black uppercase tracking-[0.12em] text-emerald-700">
-                Periode Terakhir
-              </span>
-
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            </div>
-
-            <div className="mt-1 text-sm font-black text-emerald-900">
-              {formatNumber(
-                normalizedData[
-                  normalizedData.length - 1
-                ].stockIn
-              )}{" "}
-              masuk
-            </div>
+      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {[
+          {
+            label: "Periode Terakhir",
+            value: normalized[normalized.length - 1].stockIn,
+            suffix: "masuk",
+            color: dark ? "text-emerald-200" : "text-emerald-800",
+            box: dark ? "border-emerald-400/20 bg-emerald-400/[.07]" : "border-emerald-100 bg-emerald-50/70",
+          },
+          {
+            label: "Barang Keluar",
+            value: normalized[normalized.length - 1].stockOut,
+            suffix: "keluar",
+            color: dark ? "text-blue-200" : "text-blue-800",
+            box: dark ? "border-blue-400/20 bg-blue-400/[.07]" : "border-blue-100 bg-blue-50/70",
+          },
+          {
+            label: "Waste",
+            value: normalized[normalized.length - 1].waste,
+            suffix: "waste",
+            color: dark ? "text-red-200" : "text-red-800",
+            box: dark ? "border-red-400/20 bg-red-400/[.07]" : "border-red-100 bg-red-50/70",
+          },
+        ].map((item) => (
+          <div key={item.label} className={`rounded-xl border px-3 py-3 ${item.box}`}>
+            <p className={`text-[9px] font-bold uppercase tracking-wider ${dark ? "text-slate-400" : "text-slate-500"}`}>
+              {item.label}
+            </p>
+            <p className={`mt-1 text-sm font-black ${item.color}`}>
+              {formatNumber(item.value)} {item.suffix}
+            </p>
           </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-          <div className="rounded-2xl border border-blue-100 bg-blue-50/60 px-4 py-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[9px] font-black uppercase tracking-[0.12em] text-blue-700">
-                Barang Keluar
-              </span>
+// ============================================================
+// PURCHASE CHART
+// ============================================================
 
-              <span className="h-2 w-2 rounded-full bg-blue-500" />
-            </div>
+function PurchaseChart({
+  data,
+  dark,
+}: {
+  data: { month: string; total: number; count: number }[];
+  dark: boolean;
+}) {
+  const items = data.slice(-7);
+  const max = Math.max(1, ...items.map((item) => cleanNumber(item.total)));
 
-            <div className="mt-1 text-sm font-black text-blue-900">
-              {formatNumber(
-                normalizedData[
-                  normalizedData.length - 1
-                ].stockOut
-              )}{" "}
-              keluar
-            </div>
+  return (
+    <div>
+      <div className={`flex h-[190px] items-end gap-2 overflow-hidden rounded-b-lg border-b border-l px-2 pb-2 pt-3 ${
+        dark ? "border-[#34465c]" : "border-slate-300/20"
+      }`}>
+        {items.length ? (
+          items.map((item, index) => {
+            const percentage = cleanNumber(item.total) / max * 100;
+
+            return (
+              <div
+                key={`${item.month}-${index}`}
+                className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2"
+              >
+                <div className="flex h-full w-full items-end justify-center">
+                  <div
+                    title={`${item.month}: ${formatCurrency(item.total)} · ${formatNumber(item.count)} transaksi`}
+                    className="relative w-[min(30px,78%)] rounded-t-lg bg-gradient-to-t from-emerald-700 via-emerald-500 to-teal-300 shadow-[0_0_14px_rgba(16,185,129,.15)] transition-all duration-300 group-hover:brightness-110"
+                    style={{
+                      height: `${Math.max(3, percentage)}%`,
+                    }}
+                  />
+                </div>
+
+                <span className={`max-w-full truncate text-[8px] font-semibold ${
+                  dark ? "text-slate-400" : "text-slate-500"
+                }`}>
+                  {item.month}
+                </span>
+              </div>
+            );
+          })
+        ) : (
+          <div className={`w-full pb-16 text-center text-[10px] ${
+            dark ? "text-slate-500" : "text-slate-400"
+          }`}>
+            Belum ada data pembelian
           </div>
+        )}
+      </div>
 
-          <div className="rounded-2xl border border-red-100 bg-red-50/60 px-4 py-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[9px] font-black uppercase tracking-[0.12em] text-red-700">
-                Waste
-              </span>
-
-              <span className="h-2 w-2 rounded-full bg-red-500" />
-            </div>
-
-            <div className="mt-1 text-sm font-black text-red-900">
-              {formatNumber(
-                normalizedData[
-                  normalizedData.length - 1
-                ].waste
-              )}{" "}
-              waste
-            </div>
-          </div>
+      {items.length > 0 && (
+        <div className={`mt-3 flex items-center justify-between text-[9px] ${
+          dark ? "text-slate-400" : "text-slate-500"
+        }`}>
+          <span>Periode pembelian</span>
+          <span>{formatNumber(items.reduce((sum, item) => sum + item.count, 0))} transaksi</span>
         </div>
       )}
     </div>
@@ -1452,38 +1042,26 @@ function MovementChart({
 }
 
 // ============================================================
-// MAIN
+// MAIN DASHBOARD
 // ============================================================
 
 export default function OutletDashboardPage() {
-  const [data, setData] =
-    useState<DashboardData | null>(null);
+  const dark = useDashboardTheme();
+  const theme = getTheme(dark);
 
-  const [user, setUser] =
-    useState<UserData | null>(null);
-
-  const [onlineUsers, setOnlineUsers] =
-    useState<OnlineUser[]>([]);
-
-  const [onlineLoading, setOnlineLoading] =
-    useState(false);
-
-  const [loading, setLoading] =
-    useState(true);
-
-  const [refreshing, setRefreshing] =
-    useState(false);
-
-  const [error, setError] =
-    useState("");
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [user, setUser] = useState<UserData | null>(null);
+  const [onlineUsers, setOnlineUsers] = useState<OnlineUser[]>([]);
+  const [onlineLoading, setOnlineLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState("");
 
   // ==========================================================
   // LOAD DASHBOARD
   // ==========================================================
 
-  async function loadDashboard(
-    showRefresh = false
-  ) {
+  async function loadDashboard(showRefresh = false) {
     try {
       if (showRefresh) {
         setRefreshing(true);
@@ -1493,37 +1071,25 @@ export default function OutletDashboardPage() {
 
       setError("");
 
-      const response = await fetch(
-        "/api/outlet/dashboard",
-        {
-          cache: "no-store",
-        }
-      );
+      const response = await fetch("/api/outlet/dashboard", {
+        cache: "no-store",
+      });
 
-      const json =
-        await response.json();
+      const json = await response.json();
 
-      if (
-        !response.ok ||
-        !json.success
-      ) {
+      if (!response.ok || !json.success) {
         throw new Error(
-          json.message ||
-            "Gagal memuat dashboard outlet."
+          json.message || "Gagal memuat dashboard outlet."
         );
       }
 
       setData(json.data || null);
       setUser(json.user || null);
     } catch (err: any) {
-      console.error(
-        "OUTLET DASHBOARD ERROR:",
-        err
-      );
+      console.error("OUTLET DASHBOARD ERROR:", err);
 
       setError(
-        err?.message ||
-          "Terjadi kesalahan saat memuat dashboard."
+        err?.message || "Terjadi kesalahan saat memuat dashboard."
       );
     } finally {
       setLoading(false);
@@ -1539,23 +1105,15 @@ export default function OutletDashboardPage() {
     try {
       setOnlineLoading(true);
 
-      const response = await fetch(
-        "/api/me/online-users",
-        {
-          cache: "no-store",
-        }
-      );
+      const response = await fetch("/api/me/online-users", {
+        cache: "no-store",
+      });
 
-      if (!response.ok) {
-        return;
-      }
+      if (!response.ok) return;
 
-      const json =
-        await response.json();
+      const json = await response.json();
 
-      if (!json?.success) {
-        return;
-      }
+      if (!json?.success) return;
 
       const users =
         json.users ??
@@ -1567,10 +1125,7 @@ export default function OutletDashboardPage() {
         setOnlineUsers(users);
       }
     } catch (err) {
-      console.error(
-        "OUTLET ONLINE USERS ERROR:",
-        err
-      );
+      console.error("OUTLET ONLINE USERS ERROR:", err);
     } finally {
       setOnlineLoading(false);
     }
@@ -1584,14 +1139,11 @@ export default function OutletDashboardPage() {
     loadDashboard();
     loadOnlineUsers();
 
-    const interval =
-      window.setInterval(() => {
-        loadOnlineUsers();
-      }, 15000);
+    const interval = window.setInterval(() => {
+      loadOnlineUsers();
+    }, 15000);
 
-    return () => {
-      window.clearInterval(interval);
-    };
+    return () => window.clearInterval(interval);
   }, []);
 
   // ==========================================================
@@ -1599,139 +1151,119 @@ export default function OutletDashboardPage() {
   // ==========================================================
 
   const today = useMemo(() => {
-    return new Date().toLocaleDateString(
-      "id-ID",
-      {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-      }
-    );
+    return new Date().toLocaleDateString("id-ID", {
+      weekday: "long",
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    });
   }, []);
 
   // ==========================================================
   // NORMALIZED DATA
   // ==========================================================
 
-  const recentPurchases =
-    Array.isArray(data?.recentPurchase)
-      ? data.recentPurchase
-      : [];
+  const recentPurchases = Array.isArray(data?.recentPurchase)
+    ? data.recentPurchase
+    : [];
 
-  const totalPurchase =
-    cleanNumber(data?.totalPurchase);
+  const totalPurchase = cleanNumber(data?.totalPurchase);
+  const totalDraft = cleanNumber(data?.totalDraft);
+  const totalApproved = cleanNumber(data?.totalApproved);
+  const totalReceived = cleanNumber(data?.totalReceived);
+  const totalReceipt = cleanNumber(data?.totalReceipt);
+  const totalStock = cleanNumber(data?.totalStock);
+  const lowStock = cleanNumber(data?.lowStock);
 
-  const totalDraft =
-    cleanNumber(data?.totalDraft);
+  const totalStockValue = cleanNumber(
+    data?.totalStockValue ??
+      data?.stockHealth?.totalStockValue
+  );
 
-  const totalApproved =
-    cleanNumber(data?.totalApproved);
+  const movementTrend = Array.isArray(
+    data?.charts?.stockMovementTrend
+  )
+    ? data.charts.stockMovementTrend
+    : [];
 
-  const totalReceived =
-    cleanNumber(data?.totalReceived);
+  const movementSummary = data?.charts?.stockMovementSummary;
 
-  const totalReceipt =
-    cleanNumber(data?.totalReceipt);
+  const stockIn = cleanNumber(
+    movementSummary?.stockIn ??
+      movementTrend.reduce(
+        (sum, item) => sum + cleanNumber(item.stockIn),
+        0
+      )
+  );
 
-  const totalStock =
-    cleanNumber(data?.totalStock);
+  const stockOut = cleanNumber(
+    movementSummary?.stockOut ??
+      movementTrend.reduce(
+        (sum, item) => sum + cleanNumber(item.stockOut),
+        0
+      )
+  );
 
-  const lowStock =
-    cleanNumber(data?.lowStock);
+  const waste = cleanNumber(
+    movementSummary?.waste ??
+      movementTrend.reduce(
+        (sum, item) => sum + cleanNumber(item.waste),
+        0
+      )
+  );
 
-  // ==========================================================
-  // NILAI PERSEDIAAN
-  // ==========================================================
-
-  const totalStockValue =
-    cleanNumber(
-      data?.totalStockValue ??
-        data?.stockHealth?.totalStockValue
-    );
-
-  // ==========================================================
-  // MOVEMENT
-  // ==========================================================
-
-  const movementTrend =
-    Array.isArray(
-      data?.charts?.stockMovementTrend
-    )
-      ? data.charts.stockMovementTrend
-      : [];
-
-  const movementSummary =
-    data?.charts?.stockMovementSummary;
-
-  const stockIn =
-    cleanNumber(
-      movementSummary?.stockIn ??
-        movementTrend.reduce(
-          (sum, item) =>
-            sum + cleanNumber(item.stockIn),
-          0
-        )
-    );
-
-  const stockOut =
-    cleanNumber(
-      movementSummary?.stockOut ??
-        movementTrend.reduce(
-          (sum, item) =>
-            sum + cleanNumber(item.stockOut),
-          0
-        )
-    );
-
-  const waste =
-    cleanNumber(
-      movementSummary?.waste ??
-        movementTrend.reduce(
-          (sum, item) =>
-            sum + cleanNumber(item.waste),
-          0
-        )
-    );
-
-  const netMovement =
-    cleanNumber(
-      movementSummary?.net ??
-        stockIn -
-          stockOut -
-          waste
-    );
+  const netMovement = cleanNumber(
+    movementSummary?.net ?? stockIn - stockOut - waste
+  );
 
   // ==========================================================
   // USER
   // ==========================================================
 
-  const outletName =
-    user?.outlet?.name ||
-    "Outlet";
+  const outletName = user?.outlet?.name || "Outlet";
+  const outletCode = user?.outlet?.code || "-";
+  const displayName = user?.fullname || user?.username || "User";
 
-  const outletCode =
-    user?.outlet?.code ||
-    "-";
-
-  const displayName =
-    user?.fullname ||
-    user?.username ||
-    "User";
-
-  const currentOnlineUser =
-    user?.id
-      ? onlineUsers.find(
-          (onlineUser) =>
-            String(onlineUser.id) ===
-            String(user.id)
-        )
-      : undefined;
+  const currentOnlineUser = user?.id
+    ? onlineUsers.find(
+        (onlineUser) =>
+          String(onlineUser.id) === String(user.id)
+      )
+    : undefined;
 
   const currentUserPhoto =
-    user?.photo ||
-    currentOnlineUser?.photo ||
-    null;
+    user?.photo || currentOnlineUser?.photo || null;
+
+  // ==========================================================
+  // ANALYTICS
+  // ==========================================================
+
+  const purchaseChart = Array.isArray(data?.charts?.purchaseTrend)
+    ? data.charts.purchaseTrend
+    : [];
+
+  const transferChart = Array.isArray(data?.charts?.transferTrend)
+    ? data.charts.transferTrend
+    : [];
+
+  const stockHealthPercent = data?.stockHealth?.totalItem
+    ? Math.max(
+        0,
+        Math.min(
+          100,
+          Math.round(
+            (cleanNumber(data.stockHealth.healthyItem) /
+              Math.max(1, cleanNumber(data.stockHealth.totalItem))) *
+              100
+          )
+        )
+      )
+    : Math.max(0, Math.min(100, 100 - lowStock * 8));
+
+  const purchaseCompletion =
+    totalPurchase > 0
+      ? Math.min(100, (totalReceived / totalPurchase) * 100)
+      : 0;
 
   // ==========================================================
   // LOADING
@@ -1739,24 +1271,22 @@ export default function OutletDashboardPage() {
 
   if (loading && !data) {
     return (
-      <div className="min-h-screen bg-[#f5f7f6]">
-        <div className="mx-auto max-w-[1700px] px-4 py-5 sm:px-6 lg:px-8">
-          <div className="h-[420px] animate-pulse rounded-[32px] bg-slate-200" />
+      <div className={`min-h-screen p-4 transition-colors duration-300 ${theme.page}`}>
+        <div className="mx-auto max-w-[1840px]">
+          <div className={`h-16 animate-pulse rounded-2xl ${dark ? "bg-[#17263a]" : "bg-slate-200"}`} />
 
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
-            {Array.from({ length: 7 }).map(
-              (_, index) => (
-                <div
-                  key={index}
-                  className="h-[165px] animate-pulse rounded-[24px] bg-slate-200"
-                />
-              )
-            )}
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className={`h-[125px] animate-pulse rounded-2xl ${dark ? "bg-[#17263a]" : "bg-slate-200"}`}
+              />
+            ))}
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3">
-            <div className="h-[530px] animate-pulse rounded-[26px] bg-slate-200 xl:col-span-2" />
-            <div className="h-[530px] animate-pulse rounded-[26px] bg-slate-200" />
+          <div className="mt-5 grid gap-4 xl:grid-cols-3">
+            <div className={`h-[480px] animate-pulse rounded-2xl xl:col-span-2 ${dark ? "bg-[#17263a]" : "bg-slate-200"}`} />
+            <div className={`h-[480px] animate-pulse rounded-2xl ${dark ? "bg-[#17263a]" : "bg-slate-200"}`} />
           </div>
         </div>
       </div>
@@ -1769,1843 +1299,1060 @@ export default function OutletDashboardPage() {
 
   if (error && !data) {
     return (
-      <div className="min-h-screen bg-[#f5f7f6] px-4 py-8">
-        <div className="mx-auto max-w-2xl">
-          <div className="overflow-hidden rounded-[28px] border border-red-200 bg-white shadow-xl">
-            <div className="bg-[#071c17] p-8 text-white">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/20 text-red-300">
-                <CircleAlert size={28} />
-              </div>
-
-              <h1 className="mt-5 text-2xl font-black">
-                Dashboard tidak dapat dimuat
-              </h1>
-
-              <p className="mt-2 text-sm text-white/60">
-                {error}
-              </p>
+      <div className={`min-h-screen px-4 py-12 ${theme.page}`}>
+        <div className="mx-auto max-w-xl">
+          <Panel dark={dark}>
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/10 text-red-500">
+              <CircleAlert size={28} />
             </div>
 
-            <div className="p-6">
-              <button
-                type="button"
-                onClick={() =>
-                  loadDashboard(true)
-                }
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition hover:bg-emerald-800"
-              >
-                <RefreshCw size={17} />
-                Coba Lagi
-              </button>
-            </div>
-          </div>
+            <h1 className={`mt-5 text-xl font-black ${theme.heading}`}>
+              Dashboard tidak dapat dimuat
+            </h1>
+
+            <p className={`mt-2 text-sm ${theme.muted}`}>
+              {error}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => loadDashboard(true)}
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
+            >
+              <RefreshCw size={16} />
+              Coba Lagi
+            </button>
+          </Panel>
         </div>
       </div>
     );
   }
 
   // ==========================================================
-  // MAIN
+  // DASHBOARD
   // ==========================================================
 
   return (
-    <div className="min-h-screen bg-[#f5f7f6] text-slate-900">
-      <div className="mx-auto max-w-[1700px] px-4 py-5 sm:px-6 lg:px-8">
-
-        {/* ====================================================
-            HERO
-        ==================================================== */}
-
-        <section className="relative overflow-hidden rounded-[32px] bg-[#071c17] shadow-[0_25px_70px_rgba(7,28,23,0.18)]">
-
-          {/* DECORATIVE GLOW */}
-
-          <div className="pointer-events-none absolute -right-24 -top-32 h-[430px] w-[430px] rounded-full bg-emerald-400/20 blur-3xl" />
-
-          <div className="pointer-events-none absolute -bottom-48 left-[35%] h-[500px] w-[500px] rounded-full bg-teal-400/10 blur-3xl" />
-
-          <div className="pointer-events-none absolute right-[38%] top-10 h-28 w-28 rounded-full bg-lime-300/10 blur-3xl" />
-
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.07),transparent_28%)]" />
-
-          <div className="relative p-6 sm:p-8 lg:p-10">
-
-            <div className="flex flex-col gap-8 xl:flex-row xl:items-start xl:justify-between">
-
-              {/* ==================================================
-                  HERO LEFT
-              ================================================== */}
-
-              <div className="max-w-3xl">
-
-                <div className="flex flex-wrap items-center gap-2">
-
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-emerald-200 backdrop-blur">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                    Outlet Dashboard
-                  </span>
-
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold text-white/60">
-                    {outletCode}
-                  </span>
-
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-bold text-emerald-300">
-                    <Sparkles size={11} />
-                    LIVE
-                  </span>
-
-                </div>
-
-                <div className="mt-5 flex items-center gap-4">
-
-                  <ProfileAvatar
-                    name={displayName}
-                    photo={currentUserPhoto}
-                    size="lg"
-                    online
-                    dark
-                  />
-
-                  <div className="min-w-0">
-
-                    <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-4xl">
-                      PT. MITRA GARAM BOGATAMA
-                    </h1>
-
-                    <div className="mt-1 text-lg font-bold text-emerald-300 sm:text-xl">
-                      Selamat datang
-                      <span className="mx-2 text-white/30">
-                        -
-                      </span>
-                      {displayName}
-                      <span className="ml-2 text-white/30">
-                        -
-                      </span>
-                    </div>
-
-                  </div>
-
-                </div>
-
-                <p className="mt-4 max-w-2xl text-sm leading-6 text-white/55 sm:text-base">
-                  Pantau pembelian, penerimaan,
-                  pergerakan barang, persediaan,
-                  nilai persediaan, waste dan
-                  aktivitas outlet dari satu pusat
-                  kontrol.
-                </p>
-
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-
-                  <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-white/70 backdrop-blur">
-                    <CalendarDays
-                      size={15}
-                      className="text-emerald-300"
-                    />
-                    {today}
-                  </div>
-
-                  <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-white/70 backdrop-blur">
-                    <Warehouse
-                      size={15}
-                      className="text-emerald-300"
-                    />
-                    {outletName}
-                  </div>
-
-                </div>
-
-              </div>
-
-              {/* ==================================================
-                  HERO RIGHT — ACTIVE USERS
-              ================================================== */}
-
-              <div className="w-full xl:max-w-[640px]">
-
-                <div className="overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.07] shadow-2xl backdrop-blur-xl">
-
-                  {/* TOP BAR */}
-
-                  <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] px-4 py-3.5 sm:px-5">
-
-                    <div className="flex min-w-0 items-center gap-3">
-
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-300/10 bg-emerald-400/10 text-emerald-300">
-                        <CalendarDays
-                          size={17}
-                          strokeWidth={1.8}
-                        />
-                      </div>
-
-                      <div className="min-w-0">
-
-                        <div className="text-[8px] font-black uppercase tracking-[0.20em] text-white/35">
-                          Hari Ini
-                        </div>
-
-                        <div className="mt-0.5 truncate text-[10px] font-bold text-white/90 sm:text-[11px]">
-                          {today}
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-2">
-
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/10 bg-emerald-400/10 px-2.5 py-1.5 text-[8px] font-black uppercase tracking-[0.12em] text-emerald-300">
-
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
-
-                        {onlineLoading
-                          ? "SYNC"
-                          : `${onlineUsers.length} ONLINE`}
-
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          loadOnlineUsers()
-                        }
-                        disabled={onlineLoading}
-                        aria-label="Refresh user online"
-                        title="Refresh user online"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/45 transition hover:border-emerald-300/20 hover:bg-emerald-400/10 hover:text-emerald-300 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <RefreshCw
-                          size={14}
-                          className={
-                            onlineLoading
-                              ? "animate-spin"
-                              : ""
-                          }
-                        />
-                      </button>
-
-                    </div>
-
-                  </div>
-
-                  {/* ACTIVE USERS */}
-
-                  <div className="px-4 py-3.5 sm:px-5">
-
-                    <div className="mb-2.5 flex items-center justify-between">
-
-                      <div className="flex items-center gap-2">
-
-                        <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-300">
-                          <Users size={12} />
-                        </div>
-
-                        <div className="text-[8px] font-black uppercase tracking-[0.16em] text-white/45">
-                          Active Users
-                        </div>
-
-                      </div>
-
-                      <div className="text-[8px] font-black uppercase tracking-[0.14em] text-emerald-300/70">
-                        LIVE
-                      </div>
-
-                    </div>
-
-                    {onlineUsers.length > 0 ? (
-                      <>
-                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-
-                          {onlineUsers
-                            .slice(0, 2)
-                            .map(
-                              (
-                                onlineUser,
-                                index
-                              ) => {
-
-                                const name =
-                                  onlineUser.fullname ||
-                                  onlineUser.name ||
-                                  onlineUser.username ||
-                                  "User";
-
-                                const roleLabel =
-                                  formatUserRole(
-                                    onlineUser.role
-                                  );
-
-                                const onlineOutlet =
-                                  onlineUser.outlet?.name ||
-                                  onlineUser.outletName ||
-                                  onlineUser.outlet?.code ||
-                                  onlineUser.outletCode ||
-                                  (onlineUser.id &&
-                                  user?.id &&
-                                  String(
-                                    onlineUser.id
-                                  ) ===
-                                    String(
-                                      user.id
-                                    )
-                                    ? outletName
-                                    : "");
-
-                                const detail =
-                                  onlineOutlet
-                                    ? `${roleLabel} • ${onlineOutlet}`
-                                    : roleLabel;
-
-                                return (
-                                  <div
-                                    key={
-                                      onlineUser.id ??
-                                      `${name}-${index}`
-                                    }
-                                    className="flex min-w-0 items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.035] px-3 py-2.5 transition hover:border-emerald-300/15 hover:bg-white/[0.055]"
-                                  >
-
-                                    <ProfileAvatar
-                                      name={name}
-                                      photo={
-                                        onlineUser.photo
-                                      }
-                                      size="sm"
-                                      online
-                                      dark
-                                    />
-
-                                    <div className="min-w-0 flex-1">
-
-                                      <div className="truncate text-[10px] font-black text-white/90">
-                                        {name}
-                                      </div>
-
-                                      <div className="mt-0.5 truncate text-[8px] font-medium text-white/35">
-                                        {detail}
-                                      </div>
-
-                                    </div>
-
-                                    <div className="flex shrink-0 items-center gap-1.5 text-[7px] font-bold uppercase tracking-[0.10em] text-emerald-300/70">
-
-                                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_7px_rgba(52,211,211,0.55)]" />
-
-                                      Active
-
-                                    </div>
-
-                                  </div>
-                                );
-                              }
-                            )}
-
-                        </div>
-
-                        {onlineUsers.length > 2 && (
-                          <div className="mt-2 text-center text-[8px] font-semibold text-white/30">
-                            +{onlineUsers.length - 2} user
-                            lainnya sedang aktif
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      <div className="rounded-xl border border-white/[0.07] bg-black/10 px-3 py-3 text-center">
-
-                        <div className="text-[9px] font-bold text-white/40">
-                          Belum ada user online
-                        </div>
-
-                        <div className="mt-0.5 text-[8px] text-white/20">
-                          Menunggu aktivitas pengguna...
-                        </div>
-
-                      </div>
-                    )}
-
-                    {/* SYSTEM STATUS */}
-
-                    <div className="mt-2.5 grid grid-cols-2 gap-2">
-
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.035] px-3 py-2">
-
-                        <div className="flex items-center justify-between">
-
-                          <span className="text-[7px] font-black uppercase tracking-[0.12em] text-white/30">
-                            ERP Core
-                          </span>
-
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,211,0.55)]" />
-
-                        </div>
-
-                        <div className="mt-1 text-[9px] font-black text-white/75">
-                          Operational
-                        </div>
-
-                      </div>
-
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.035] px-3 py-2">
-
-                        <div className="flex items-center justify-between">
-
-                          <span className="text-[7px] font-black uppercase tracking-[0.12em] text-white/30">
-                            Monitoring
-                          </span>
-
-                          <Activity
-                            size={10}
-                            className="text-emerald-300"
-                          />
-
-                        </div>
-
-                        <div className="mt-1 text-[9px] font-black text-white/75">
-                          Active
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            {/* ==================================================
-                HERO INVENTORY CONTROL
-                NILAI PERSEDIAAN — COMPACT
-            ================================================== */}
-
-            <div className="mt-7 border-t border-white/[0.07] pt-5">
-
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-
-                {/* LABEL */}
-
-                <div className="flex items-center gap-3">
-
-                  <span className="text-[9px] font-black uppercase tracking-[0.18em] text-emerald-300/55">
-                    Inventory Control
-                  </span>
-
-                  <span className="h-1 w-1 rounded-full bg-white/20" />
-
-                  <span className="text-[10px] font-medium text-white/30">
-                    {outletName}
-                  </span>
-
-                </div>
-
-                {/* HORIZONTAL METRICS */}
-
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-
-                  {/* NILAI PERSEDIAAN */}
-
-                  <Link
-                    href="/outlet/stock"
-                    className="group inline-flex items-center gap-2 transition"
-                  >
-                    <CircleDollarSign
-                      size={13}
-                      strokeWidth={2}
-                      className="text-emerald-300/65 transition group-hover:text-emerald-300"
-                    />
-
-                    <span className="text-[8px] font-black uppercase tracking-[0.12em] text-white/30">
-                      Nilai Persediaan
-                    </span>
-
-                    <span className="text-sm font-black tracking-tight text-emerald-300">
-                      {formatCurrency(
-                        totalStockValue
-                      )}
-                    </span>
-                  </Link>
-
-                  <span className="hidden h-4 w-px bg-white/10 sm:block" />
-
-                  {/* ACTIVITY */}
-
-                  <Link
-                    href="/outlet/stock"
-                    className="group inline-flex items-center gap-2 transition"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.55)]" />
-
-                    <span className="text-[8px] font-black uppercase tracking-[0.12em] text-white/30">
-                      Activity
-                    </span>
-
-                    <span className="text-xs font-black text-emerald-300">
-                      Active
-                    </span>
-                  </Link>
-
-                  <span className="hidden h-4 w-px bg-white/10 sm:block" />
-
-                  {/* STOCK ALERT */}
-
-                  <Link
-                    href="/outlet/stock"
-                    className="group inline-flex items-center gap-2 transition"
-                  >
-                    <AlertTriangle
-                      size={13}
-                      strokeWidth={2}
-                      className={
-                        lowStock > 0
-                          ? "text-amber-300"
-                          : "text-emerald-300/65"
-                      }
-                    />
-
-                    <span className="text-[8px] font-black uppercase tracking-[0.12em] text-white/30">
-                      Stock Alert
-                    </span>
-
-                    <span
-                      className={`text-sm font-black tracking-tight ${
-                        lowStock > 0
-                          ? "text-amber-300"
-                          : "text-emerald-300"
-                      }`}
-                    >
-                      {formatNumber(lowStock)}
-                    </span>
-
-                    <span className="text-[8px] font-medium text-white/25">
-                      item
-                    </span>
-                  </Link>
-
-                  <span className="hidden h-4 w-px bg-white/10 sm:block" />
-
-                  {/* ACTIVE USERS */}
-
-                  <div className="inline-flex items-center gap-2">
-
-                    <Users
-                      size={13}
-                      strokeWidth={2}
-                      className="text-emerald-300/60"
-                    />
-
-                    <span className="text-[8px] font-black uppercase tracking-[0.12em] text-white/30">
-                      Active Users
-                    </span>
-
-                    <span className="text-sm font-black tracking-tight text-white">
-                      {onlineLoading
-                        ? "..."
-                        : onlineUsers.length}
-                    </span>
-
-                    <span className="text-[8px] font-medium text-white/25">
-                      online
-                    </span>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* ====================================================
-            KPI
-        ==================================================== */}
-
-        <section className="mt-5">
-
-          <div className="mb-4 flex items-end justify-between">
+    <main
+      data-dashboard-theme={dark ? "dark" : "light"}
+      className={`relative min-h-screen overflow-x-hidden transition-colors duration-300 ${theme.page}`}
+    >
+      <div
+        className={`pointer-events-none fixed inset-0 ${
+          dark
+            ? "bg-[radial-gradient(ellipse_at_48%_26%,rgba(16,185,129,.12),transparent_42%),radial-gradient(ellipse_at_5%_45%,rgba(45,212,191,.07),transparent_30%)]"
+            : "bg-[radial-gradient(ellipse_at_48%_0%,rgba(16,185,129,.07),transparent_45%)]"
+        }`}
+      />
+
+      <div className="relative mx-auto max-w-[1840px] px-3 pb-7 pt-3 sm:px-5 lg:px-7">
+
+        {/* HEADER */}
+
+        <header
+          className={`mb-5 flex min-h-[52px] flex-wrap items-center justify-between gap-3 border-b px-1 pb-3 ${theme.header}`}
+        >
+          <Link
+            href="/dashboard"
+            className="flex shrink-0 items-center gap-2.5"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/10 text-[10px] font-black tracking-tight text-emerald-500 shadow-[0_0_18px_rgba(16,185,129,.12)]">
+              MGB
+            </span>
 
             <div>
-
-              <div className="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-700">
-                Executive Overview
-              </div>
-
-              <h2 className="mt-1 text-xl font-black tracking-tight text-slate-900">
-                Ringkasan Outlet
-              </h2>
-
+              <p className={`text-[10px] font-black uppercase tracking-[.16em] ${theme.heading}`}>
+                PT. Mitra Garam Bogatama
+              </p>
+              <p className={`text-[8px] ${theme.muted}`}>
+                Outlet Management System
+              </p>
             </div>
+          </Link>
+
+          <nav
+            aria-label="Navigasi outlet"
+            className="order-3 flex w-full items-center gap-2 overflow-x-auto py-1 sm:order-none sm:w-auto sm:flex-1 sm:justify-center"
+          >
+            {[
+              { label: "Dashboard", href: "/outlet/dashboard", icon: LayoutDashboard },
+              { label: "Barang Masuk", href: "/outlet/barang-masuk", icon: Warehouse },
+              { label: "Stock", href: "/outlet/stock", icon: Boxes },
+              { label: "Purchase", href: "/outlet/purchase", icon: ShoppingCart },
+              { label: "Petty Cash", href: "/petty-cash", icon: Wallet },
+            ].map((item, index) => {
+              const Icon = item.icon;
+              const active = index === 0;
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-label={item.label}
+                  aria-current={active ? "page" : undefined}
+                  className={`group relative inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[10px] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
+                    active
+                      ? dark
+                        ? "border-emerald-400/40 bg-gradient-to-br from-emerald-400/20 to-teal-400/10 text-emerald-100 shadow-[0_5px_18px_rgba(16,185,129,.12)]"
+                        : "border-emerald-300 bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-800 shadow-[0_5px_18px_rgba(16,185,129,.10)]"
+                      : dark
+                        ? "border-[#2B5B4D] bg-[#0D2821]/80 text-slate-300 shadow-sm hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-[#14392F] hover:text-emerald-100 hover:shadow-[0_7px_18px_rgba(0,0,0,.2)]"
+                        : "border-slate-200 bg-white text-slate-600 shadow-sm hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50/70 hover:text-emerald-800 hover:shadow-[0_7px_18px_rgba(15,23,42,.08)]"
+                  }`}
+                >
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                      active
+                        ? dark
+                          ? "bg-emerald-300/15 text-emerald-200"
+                          : "bg-emerald-100 text-emerald-700"
+                        : dark
+                          ? "bg-[#183D32] text-slate-400 group-hover:bg-emerald-400/10 group-hover:text-emerald-200"
+                          : "bg-slate-100 text-slate-500 group-hover:bg-emerald-100 group-hover:text-emerald-700"
+                    }`}
+                  >
+                    <Icon size={15} strokeWidth={2.2} />
+                  </span>
+                  <span>{item.label}</span>
+                  {active && (
+                    <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,.65)]" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <span
+              className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[9px] font-bold sm:flex ${
+                dark
+                  ? "border-amber-300/20 bg-amber-300/10 text-amber-200"
+                  : "border-amber-200 bg-amber-50 text-amber-700"
+              }`}
+            >
+              <AlertTriangle size={12} />
+              Alerts {formatNumber(lowStock)}
+            </span>
 
             <button
               type="button"
-              onClick={() =>
-                loadDashboard(true)
-              }
-              disabled={refreshing}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-600 shadow-sm transition hover:border-emerald-200 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+              onClick={loadOnlineUsers}
+              disabled={onlineLoading}
+              title="Refresh user online"
+              className={`rounded-lg p-2 transition ${
+                dark
+                  ? "text-slate-400 hover:bg-[#24364b] hover:text-emerald-200"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+              }`}
             >
-              <RefreshCw
-                size={14}
-                className={
-                  refreshing
-                    ? "animate-spin"
-                    : ""
-                }
-              />
-
-              Refresh
+              <Users className={`h-4 w-4 ${onlineLoading ? "animate-pulse" : ""}`} />
             </button>
 
+            <button
+              type="button"
+              onClick={() => loadDashboard(true)}
+              disabled={refreshing}
+              title="Refresh dashboard"
+              className={`rounded-lg p-2 transition ${
+                dark
+                  ? "text-slate-400 hover:bg-[#24364b] hover:text-emerald-200"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+              }`}
+            >
+              <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
+            </button>
+
+            <ProfileAvatar
+              name={displayName}
+              photo={currentUserPhoto}
+            />
           </div>
+        </header>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+        {/* FOUR COLUMN COMMAND DASHBOARD */}
 
-            <KpiCard
-              title="Purchase Order"
-              value={formatNumber(totalPurchase)}
-              subtitle="Total purchase"
-              icon={ShoppingCart}
-              href="/outlet/purchase"
-              tone="emerald"
+        <section className="grid items-stretch gap-3 xl:grid-cols-[minmax(205px,.94fr)_minmax(380px,1.55fr)_minmax(205px,.82fr)_minmax(180px,.68fr)]">
+
+          {/* LEFT METRICS */}
+
+          <div className="grid content-start gap-3 sm:grid-cols-2 xl:grid-cols-1">
+            <MetricCard
+              title="Inventory Value"
+              value={formatCurrency(totalStockValue)}
+              subtitle={outletName}
+              icon={CircleDollarSign}
+              color="emerald"
+              dark={dark}
+              highlighted
             />
 
-            <KpiCard
-              title="Draft"
-              value={formatNumber(totalDraft)}
-              subtitle="Belum diproses"
-              icon={FileText}
-              href="/outlet/purchase"
-              tone="amber"
-            />
-
-            <KpiCard
-              title="Approved"
-              value={formatNumber(totalApproved)}
-              subtitle="Purchase approved"
-              icon={CheckCircle2}
-              href="/outlet/purchase"
-              tone="blue"
-            />
-
-            <KpiCard
-              title="Received"
-              value={formatNumber(totalReceived)}
-              subtitle="Sudah diterima"
-              icon={PackageCheck}
-              href="/outlet/barang-masuk"
-              tone="emerald"
-            />
-
-            <KpiCard
-              title="Receipt"
-              value={formatNumber(totalReceipt)}
-              subtitle="Dokumen penerimaan"
-              icon={ClipboardList}
-              href="/outlet/barang-masuk"
-              tone="purple"
-            />
-
-            <KpiCard
-              title="Stock"
+            <MetricCard
+              title="Total Stock"
               value={formatNumber(totalStock)}
-              subtitle="Total persediaan"
+              subtitle="Unit stok tersedia"
               icon={Boxes}
-              href="/outlet/stock"
-              tone="slate"
+              color="teal"
+              dark={dark}
+              variant={1}
             />
 
-            <KpiCard
-              title="Low Stock"
-              value={formatNumber(lowStock)}
-              subtitle={
-                lowStock > 0
-                  ? "Perlu perhatian"
-                  : "Stock aman"
-              }
-              icon={AlertTriangle}
-              href="/outlet/stock"
-              tone={
-                lowStock > 0
-                  ? "red"
-                  : "emerald"
-              }
-            />
-
-          </div>
-
-        </section>
-
-        {/* ====================================================
-            MOVEMENT ANALYTICS
-        ==================================================== */}
-
-        <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3">
-
-          <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.05)] xl:col-span-2">
-
-            <div className="border-b border-slate-100 px-6 py-5 sm:px-7">
-
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-
-                <div>
-
-                  <div className="flex items-center gap-2">
-
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                      <Activity size={16} />
-                    </span>
-
-                    <div className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">
-                      Inventory Analytics
-                    </div>
-
-                  </div>
-
-                  <h3 className="mt-2 text-xl font-black tracking-tight text-slate-900">
-                    Pergerakan Barang Outlet
-                  </h3>
-
-                  <p className="mt-1 text-xs text-slate-400">
-                    Monitoring barang masuk,
-                    barang keluar dan waste
-                    selama 6 bulan terakhir.
-                  </p>
-
-                </div>
-
-                <div className="flex items-center gap-4 text-[10px] font-bold text-slate-500">
-
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                    Barang Masuk
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
-                    Barang Keluar
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-                    Waste
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <div className="p-5 sm:p-7">
-
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-
-                <MovementSummaryCard
-                  title="Barang Masuk"
-                  value={stockIn}
-                  subtitle="Total 6 bulan"
-                  icon={ArrowDownToLine}
-                  variant="in"
-                />
-
-                <MovementSummaryCard
-                  title="Barang Keluar"
-                  value={stockOut}
-                  subtitle="Total 6 bulan"
-                  icon={ArrowUpFromLine}
-                  variant="out"
-                />
-
-                <MovementSummaryCard
-                  title="Waste"
-                  value={waste}
-                  subtitle="Total 6 bulan"
-                  icon={Trash2}
-                  variant="waste"
-                />
-
-                <MovementSummaryCard
-                  title="Net Movement"
-                  value={netMovement}
-                  subtitle="Masuk - keluar - waste"
-                  icon={Layers3}
-                  variant="net"
-                />
-
-              </div>
-
-              <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-100 bg-white">
-
-                {movementTrend.length === 0 ? (
-                  <div className="flex min-h-[350px] flex-col items-center justify-center text-center">
-
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-                      <BarChart3 size={24} />
-                    </div>
-
-                    <div className="mt-4 text-sm font-black text-slate-600">
-                      Belum ada data
-                      pergerakan barang
-                    </div>
-
-                    <div className="mt-1 max-w-sm text-xs text-slate-400">
-                      Data akan muncul setelah
-                      terdapat transaksi barang
-                      masuk atau barang keluar.
-                    </div>
-
-                  </div>
-                ) : (
-                  <MovementChart
-                    data={movementTrend}
-                  />
-                )}
-
-              </div>
-
-              <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-white p-4 sm:flex-row sm:items-center">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
-                  <TrendingUp size={18} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <div className="text-xs font-black text-emerald-900">
-                    Inventory Flow
-                  </div>
-
-                  <p className="mt-1 text-[11px] leading-5 text-emerald-800/65">
-                    Pergerakan dihitung dari
-                    penerimaan barang outlet
-                    dan transaksi stock out
-                    yang berstatus approved.
-                    Waste dipisahkan agar
-                    tidak tercampur dengan
-                    barang keluar bersih.
-                  </p>
-
-                </div>
-
-                <div
-                  className={`shrink-0 rounded-xl px-3 py-2 text-right ${
-                    netMovement >= 0
-                      ? "bg-emerald-100 text-emerald-800"
-                      : "bg-red-100 text-red-800"
-                  }`}
-                >
-
-                  <div className="text-[9px] font-black uppercase tracking-wider">
-                    Net
-                  </div>
-
-                  <div className="text-sm font-black">
-                    {netMovement >= 0
-                      ? "+"
-                      : ""}
-                    {formatNumber(
-                      netMovement
-                    )}
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* ==================================================
-              OPERATIONAL STATUS
-          ================================================== */}
-
-          <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
-
-            <div className="border-b border-slate-100 px-6 py-5">
-
-              <div className="flex items-center justify-between">
-
-                <div>
-
-                  <div className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">
-                    Operational Status
-                  </div>
-
-                  <h3 className="mt-1 text-lg font-black text-slate-900">
-                    Kondisi Outlet
-                  </h3>
-
-                </div>
-
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 text-slate-400">
-                  <BarChart3 size={19} />
-                </div>
-
-              </div>
-
-            </div>
-
-            <div className="space-y-3 p-5">
-
-              <div className="group flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition hover:border-emerald-100 hover:bg-emerald-50/40">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                  <Boxes size={18} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <div className="flex items-center justify-between gap-2">
-
-                    <span className="text-xs font-bold text-slate-700">
-                      Persediaan
-                    </span>
-
-                    {lowStock > 0 ? (
-                      <span className="text-[10px] font-black text-red-600">
-                        Perlu cek
-                      </span>
-                    ) : (
-                      <span className="text-[10px] font-black text-emerald-600">
-                        Aman
-                      </span>
-                    )}
-
-                  </div>
-
-                  <div className="mt-1 text-[11px] text-slate-500">
-                    {formatNumber(totalStock)} unit stock
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div className="group flex items-center gap-4 rounded-2xl border border-purple-100 bg-purple-50/40 p-4 transition hover:border-purple-200 hover:bg-purple-50/70">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-purple-700 shadow-sm">
-                  <CircleDollarSign size={18} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <div className="flex items-center justify-between gap-2">
-
-                    <span className="text-xs font-bold text-slate-700">
-                      Nilai Persediaan
-                    </span>
-
-                    <span className="text-[10px] font-black text-purple-600">
-                      Valuasi
-                    </span>
-
-                  </div>
-
-                  <div className="mt-1 text-sm font-black tracking-tight text-slate-800">
-                    {formatCurrency(
-                      totalStockValue
-                    )}
-                  </div>
-
-                  <div className="mt-0.5 text-[10px] text-slate-400">
-                    Estimasi nilai seluruh stock outlet
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div className="group flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition hover:border-red-100 hover:bg-red-50/40">
-
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                    lowStock > 0
-                      ? "bg-red-50 text-red-600"
-                      : "bg-emerald-50 text-emerald-700"
-                  }`}
-                >
-                  <AlertTriangle size={18} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <div className="flex items-center justify-between gap-2">
-
-                    <span className="text-xs font-bold text-slate-700">
-                      Low Stock
-                    </span>
-
-                    <span
-                      className={`text-[10px] font-black ${
-                        lowStock > 0
-                          ? "text-red-600"
-                          : "text-emerald-600"
-                      }`}
-                    >
-                      {formatNumber(lowStock)}
-                    </span>
-
-                  </div>
-
-                  <div className="mt-1 text-[11px] text-slate-500">
-                    {lowStock > 0
-                      ? "Ada item yang perlu diperhatikan"
-                      : "Tidak ada item low stock"}
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div className="group flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition hover:border-purple-100 hover:bg-purple-50/40">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700">
-                  <ClipboardList size={18} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <div className="flex items-center justify-between gap-2">
-
-                    <span className="text-xs font-bold text-slate-700">
-                      Receipt
-                    </span>
-
-                    <span className="text-[10px] font-black text-purple-600">
-                      {formatNumber(totalReceipt)}
-                    </span>
-
-                  </div>
-
-                  <div className="mt-1 text-[11px] text-slate-500">
-                    Dokumen penerimaan barang
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div className="group flex items-center gap-4 rounded-2xl border border-red-100 bg-red-50/50 p-4 transition hover:border-red-200 hover:bg-red-50">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-red-600 shadow-sm">
-                  <Trash2 size={18} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <div className="flex items-center justify-between gap-2">
-
-                    <span className="text-xs font-black text-red-900">
-                      Waste
-                    </span>
-
-                    <span className="text-[10px] font-black text-red-600">
-                      {formatNumber(waste)}
-                    </span>
-
-                  </div>
-
-                  <div className="mt-1 text-[11px] text-red-800/55">
-                    Waste tercatat 6 bulan
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div className="flex items-center gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4">
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
-                  <UserCheck size={18} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-
-                  <div className="text-xs font-black text-emerald-900">
-                    Outlet Aktif
-                  </div>
-
-                  <div className="mt-1 truncate text-[11px] text-emerald-800/60">
-                    {outletName} • {outletCode}
-                  </div>
-
-                </div>
-
-                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500" />
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* ====================================================
-            QUICK MENU
-        ==================================================== */}
-
-        <section className="mt-5">
-
-          <div className="mb-4">
-
-            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">
-              Quick Access
-            </div>
-
-            <h2 className="mt-1 text-xl font-black tracking-tight text-slate-900">
-              Menu Cepat
-            </h2>
-
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-
-            <QuickMenu
-              number="01"
-              href="/outlet/purchase"
-              title="Purchase Order"
-              description="Kelola purchase outlet"
+            <MetricCard
+              title="Purchase Orders"
+              value={formatNumber(totalPurchase)}
+              subtitle={`${formatNumber(totalReceived)} received`}
               icon={ShoppingCart}
+              color="emerald"
+              dark={dark}
+              variant={2}
             />
 
-            <QuickMenu
-              number="02"
-              href="/outlet/barang-masuk"
-              title="Barang Masuk"
-              description="Penerimaan barang outlet"
-              icon={PackageCheck}
+            <MetricCard
+              title="Operational Efficiency"
+              value={`${stockHealthPercent}%`}
+              subtitle={`${formatNumber(lowStock)} low stock items`}
+              icon={Activity}
+              color="teal"
+              dark={dark}
+              variant={3}
             />
-
-            <QuickMenu
-              number="03"
-              href="/outlet/stock"
-              title="Stock Outlet"
-              description="Pantau persediaan outlet"
-              icon={Boxes}
-            />
-
-            <QuickMenu
-              number="04"
-              href="/outlet/stock-opname"
-              title="Stock Opname"
-              description="Pengecekan stock fisik"
-              icon={ClipboardList}
-            />
-
-            <QuickMenu
-              number="05"
-              href="/outlet/purchase"
-              title="Purchase Pending"
-              description="Purchase yang belum selesai"
-              icon={Clock3}
-            />
-
-            <QuickMenu
-              number="06"
-              href="/outlet/stock"
-              title="Stock Alert"
-              description="Item yang perlu diperhatikan"
-              icon={AlertTriangle}
-            />
-
           </div>
 
-        </section>
+          {/* CENTER MOVEMENT ANALYTICS */}
 
-        {/* ====================================================
-            RECENT PURCHASE + ATTENTION
-        ==================================================== */}
-
-        <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3">
-
-          <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.05)] xl:col-span-2">
-
-            <div className="border-b border-slate-100 px-6 py-5">
-
-              <div className="flex items-center justify-between">
-
-                <div>
-
-                  <div className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">
-                    Recent Activity
-                  </div>
-
-                  <h3 className="mt-1 text-lg font-black text-slate-900">
-                    Purchase Terbaru
-                  </h3>
-
-                </div>
-
-                <Link
-                  href="/outlet/purchase"
-                  className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50 hover:text-emerald-900"
-                >
-                  Lihat semua
-                  <ArrowRight size={14} />
-                </Link>
-
-              </div>
-
-            </div>
-
-            {recentPurchases.length === 0 ? (
-              <div className="flex min-h-[270px] flex-col items-center justify-center px-6 text-center">
-
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-                  <ShoppingCart size={24} />
-                </div>
-
-                <div className="mt-4 text-sm font-black text-slate-700">
-                  Belum ada purchase
-                </div>
-
-                <p className="mt-1 max-w-sm text-xs text-slate-400">
-                  Data purchase terbaru akan
-                  muncul di sini.
+          <Panel dark={dark} className="flex min-h-[490px] min-w-0 flex-col">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className={`text-[9px] font-black uppercase tracking-[.15em] ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
+                  Production Analytics
                 </p>
 
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
+                <h1 className={`mt-1 text-lg font-bold tracking-tight ${theme.heading}`}>
+                  Inventory Movement
+                </h1>
 
-                <table className="w-full min-w-[760px]">
-
-                  <thead>
-                    <tr className="border-b border-slate-100 bg-slate-50/60">
-
-                      <th className="px-6 py-3 text-left text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">
-                        Purchase
-                      </th>
-
-                      <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">
-                        Supplier
-                      </th>
-
-                      <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">
-                        Tanggal
-                      </th>
-
-                      <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">
-                        Status
-                      </th>
-
-                      <th className="px-6 py-3 text-right text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">
-                        Total
-                      </th>
-
-                    </tr>
-                  </thead>
-
-                  <tbody>
-
-                    {recentPurchases.map(
-                      (purchase, index) => (
-                        <tr
-                          key={purchase.id}
-                          className={`group transition hover:bg-emerald-50/40 ${
-                            index !==
-                            recentPurchases.length - 1
-                              ? "border-b border-slate-100"
-                              : ""
-                          }`}
-                        >
-
-                          <td className="px-6 py-4">
-
-                            <Link
-                              href={`/outlet/purchase/${purchase.id}`}
-                              className="flex items-center gap-3"
-                            >
-
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500 transition group-hover:bg-emerald-100 group-hover:text-emerald-700">
-                                <FileText size={16} />
-                              </div>
-
-                              <div className="min-w-0">
-
-                                <div className="truncate text-xs font-black text-slate-800">
-                                  {purchase.number}
-                                </div>
-
-                                <div className="mt-0.5 text-[10px] font-medium text-slate-400">
-                                  ID #{purchase.id}
-                                </div>
-
-                              </div>
-
-                            </Link>
-
-                          </td>
-
-                          <td className="px-4 py-4">
-
-                            <div className="max-w-[180px]">
-
-                              <div className="truncate text-xs font-bold text-slate-700">
-                                {purchase.supplier?.name || "-"}
-                              </div>
-
-                              <div className="mt-0.5 text-[10px] text-slate-400">
-                                {purchase.supplier?.code || "-"}
-                              </div>
-
-                            </div>
-
-                          </td>
-
-                          <td className="px-4 py-4">
-
-                            <div className="text-xs font-semibold text-slate-600">
-                              {formatDate(
-                                purchase.purchaseDate
-                              )}
-                            </div>
-
-                          </td>
-
-                          <td className="px-4 py-4">
-
-                            <StatusBadge
-                              status={purchase.status}
-                            />
-
-                          </td>
-
-                          <td className="px-6 py-4 text-right">
-
-                            <div className="text-xs font-black text-slate-800">
-                              {formatCurrency(
-                                purchase.total
-                              )}
-                            </div>
-
-                          </td>
-
-                        </tr>
-                      )
-                    )}
-
-                  </tbody>
-
-                </table>
-
-              </div>
-            )}
-
-          </div>
-
-          {/* ==================================================
-              ATTENTION
-          ================================================== */}
-
-          <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
-
-            <div className="border-b border-slate-100 px-6 py-5">
-
-              <div className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">
-                Attention Center
+                <p className={`mt-1 text-[10px] ${theme.muted}`}>
+                  Pergerakan barang masuk, keluar, dan waste
+                </p>
               </div>
 
-              <h3 className="mt-1 text-lg font-black text-slate-900">
-                Perlu Perhatian
-              </h3>
+              <div className="flex items-center gap-2">
+                <span className={`hidden rounded-lg border px-2 py-1 text-[9px] font-bold sm:inline-flex ${
+                  dark
+                    ? "border-[#34465c] bg-[#111d2e] text-emerald-200"
+                    : "border-slate-200 bg-slate-50 text-slate-600"
+                }`}>
+                  {outletCode}
+                </span>
 
+                <button
+                  type="button"
+                  onClick={() => loadDashboard(true)}
+                  title="Refresh"
+                  className={`rounded-lg p-2 transition ${
+                    dark
+                      ? "text-slate-400 hover:bg-[#24364b] hover:text-emerald-200"
+                      : "text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+                  }`}
+                >
+                  <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
+                </button>
+              </div>
             </div>
 
-            <div className="space-y-3 p-5">
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className={`rounded-full border px-3 py-1.5 text-[9px] font-semibold ${
+                dark
+                  ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-800"
+              }`}>
+                Outlet Inventory
+              </span>
 
-              <Link
-                href="/outlet/stock"
-                className={`group block rounded-2xl border p-4 transition ${
-                  lowStock > 0
-                    ? "border-red-100 bg-red-50/60 hover:border-red-200"
-                    : "border-emerald-100 bg-emerald-50/60 hover:border-emerald-200"
-                }`}
-              >
+              <span className={`rounded-full border px-3 py-1.5 text-[9px] ${
+                dark
+                  ? "border-[#34465c] text-slate-400"
+                  : "border-slate-200 text-slate-500"
+              }`}>
+                {today}
+              </span>
 
-                <div className="flex items-center gap-3">
-
-                  <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl bg-white ${
-                      lowStock > 0
-                        ? "text-red-600"
-                        : "text-emerald-600"
-                    }`}
-                  >
-                    <AlertTriangle size={18} />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-
-                    <div
-                      className={`text-xs font-black ${
-                        lowStock > 0
-                          ? "text-red-900"
-                          : "text-emerald-900"
-                      }`}
-                    >
-                      {lowStock > 0
-                        ? `${formatNumber(
-                            lowStock
-                          )} item low stock`
-                        : "Stock dalam kondisi aman"}
-                    </div>
-
-                    <div
-                      className={`mt-1 text-[10px] ${
-                        lowStock > 0
-                          ? "text-red-800/60"
-                          : "text-emerald-800/60"
-                      }`}
-                    >
-                      {lowStock > 0
-                        ? "Klik untuk melihat detail"
-                        : "Tidak ada alert stock"}
-                    </div>
-
-                  </div>
-
-                  <ChevronRight
-                    size={16}
-                    className="text-slate-400 transition group-hover:translate-x-1"
-                  />
-
-                </div>
-
-              </Link>
-
-              <Link
-                href="/outlet/purchase"
-                className="group block rounded-2xl border border-amber-100 bg-amber-50/60 p-4 transition hover:border-amber-200"
-              >
-
-                <div className="flex items-center gap-3">
-
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-amber-600">
-                    <Clock3 size={18} />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-
-                    <div className="text-xs font-black text-amber-900">
-                      {formatNumber(totalDraft)} purchase draft
-                    </div>
-
-                    <div className="mt-1 text-[10px] text-amber-800/60">
-                      Masih menunggu proses
-                    </div>
-
-                  </div>
-
-                  <ChevronRight
-                    size={16}
-                    className="text-amber-500 transition group-hover:translate-x-1"
-                  />
-
-                </div>
-
-              </Link>
-
-              <Link
-                href="/outlet/barang-masuk"
-                className="group block rounded-2xl border border-blue-100 bg-blue-50/60 p-4 transition hover:border-blue-200"
-              >
-
-                <div className="flex items-center gap-3">
-
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-blue-600">
-                    <Truck size={18} />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-
-                    <div className="text-xs font-black text-blue-900">
-                      {formatNumber(totalReceived)} received
-                    </div>
-
-                    <div className="mt-1 text-[10px] text-blue-800/60">
-                      Total purchase yang sudah diterima
-                    </div>
-
-                  </div>
-
-                  <ChevronRight
-                    size={16}
-                    className="text-blue-500 transition group-hover:translate-x-1"
-                  />
-
-                </div>
-
-              </Link>
-
-              <Link
-                href="/outlet/stock"
-                className="group block rounded-2xl border border-red-100 bg-red-50/60 p-4 transition hover:border-red-200"
-              >
-
-                <div className="flex items-center gap-3">
-
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-red-600">
-                    <Trash2 size={18} />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-
-                    <div className="text-xs font-black text-red-900">
-                      {formatNumber(waste)} waste
-                    </div>
-
-                    <div className="mt-1 text-[10px] text-red-800/60">
-                      Total waste 6 bulan
-                    </div>
-
-                  </div>
-
-                  <ChevronRight
-                    size={16}
-                    className="text-red-500 transition group-hover:translate-x-1"
-                  />
-
-                </div>
-
-              </Link>
-
-              <Link
-                href="/outlet/stock"
-                className="group block rounded-2xl border border-purple-100 bg-purple-50/60 p-4 transition hover:border-purple-200"
-              >
-
-                <div className="flex items-center gap-3">
-
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-purple-600 shadow-sm">
-                    <CircleDollarSign size={18} />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-
-                    <div className="text-xs font-black text-purple-900">
-                      {formatCurrency(
-                        totalStockValue
-                      )}
-                    </div>
-
-                    <div className="mt-1 text-[10px] text-purple-800/60">
-                      Nilai persediaan outlet
-                    </div>
-
-                  </div>
-
-                  <ChevronRight
-                    size={16}
-                    className="text-purple-500 transition group-hover:translate-x-1"
-                  />
-
-                </div>
-
-              </Link>
-
+              <span className={`ml-auto text-[9px] ${theme.muted}`}>
+                {movementTrend.length} data point
+              </span>
             </div>
 
-          </div>
+            <div className="mt-4 min-w-0 flex-1">
+              <MovementChart
+                data={movementTrend}
+                dark={dark}
+              />
+            </div>
 
-        </section>
-
-        {/* ====================================================
-            ONLINE USERS
-        ==================================================== */}
-
-        <section className="relative mt-5 overflow-hidden rounded-[28px] border border-[#24483e] bg-[#071c17] shadow-[0_20px_60px_rgba(7,28,23,0.16)]">
-
-          <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-emerald-400/[0.05] blur-3xl" />
-
-          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-40 rounded-full bg-teal-400/[0.04] blur-3xl" />
-
-          <div className="relative">
-
-            {/* HEADER */}
-
-            <div className="border-b border-white/[0.07] px-6 py-5 sm:px-7">
-
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
-                <div>
-
-                  <div className="flex items-center gap-2">
-
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#39d98a] shadow-[0_0_10px_rgba(57,217,138,0.7)]" />
-
-                    <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#75b9a4]">
-                      Live Monitoring
-                    </span>
-
-                  </div>
-
-                  <h3 className="mt-1.5 text-xl font-black tracking-tight text-white">
-                    Active Users
-                  </h3>
-
-                  <p className="mt-1 text-[11px] font-medium text-white/35">
-                    Pengguna yang sedang aktif di MGB ERP
+            <div className={`mt-4 grid grid-cols-2 gap-3 border-t pt-4 sm:grid-cols-4 ${theme.line}`}>
+              {[
+                {
+                  label: "Stock In",
+                  value: stockIn,
+                  color: dark ? "text-emerald-200" : "text-emerald-700",
+                },
+                {
+                  label: "Stock Out",
+                  value: stockOut,
+                  color: dark ? "text-blue-200" : "text-blue-700",
+                },
+                {
+                  label: "Waste",
+                  value: waste,
+                  color: dark ? "text-rose-200" : "text-rose-700",
+                },
+                {
+                  label: "Net Movement",
+                  value: netMovement,
+                  color: theme.heading,
+                },
+              ].map((item) => (
+                <div key={item.label}>
+                  <p className={`text-[8px] font-semibold ${theme.muted}`}>
+                    {item.label}
                   </p>
-
+                  <p className={`mt-1 text-[16px] font-black ${item.color}`}>
+                    {formatNumber(item.value)}
+                  </p>
                 </div>
+              ))}
+            </div>
+          </Panel>
 
-                <div className="flex items-center gap-3">
+          {/* PURCHASE ANALYTICS */}
 
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#39d98a]/20 bg-[#39d98a]/10 px-3.5 py-2">
+          <Panel dark={dark} className="flex min-h-[490px] min-w-0 flex-col">
+            <div className="flex items-center justify-between">
+              <p className={`text-[9px] font-black uppercase tracking-[.13em] ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
+                Supply Chain Status
+              </p>
 
-                    <span className="relative flex h-2.5 w-2.5">
-
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#39d98a] opacity-50" />
-
-                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#39d98a]" />
-
-                    </span>
-
-                    <span className="text-[10px] font-black uppercase tracking-[0.12em] text-[#7ee2b5]">
-                      {onlineLoading
-                        ? "..."
-                        : `${onlineUsers.length} ONLINE`}
-                    </span>
-
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={loadOnlineUsers}
-                    disabled={onlineLoading}
-                    title="Refresh user online"
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] text-white/40 transition hover:border-[#39d98a]/20 hover:bg-[#39d98a]/10 hover:text-[#72dcae] disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <RefreshCw
-                      size={14}
-                      className={
-                        onlineLoading
-                          ? "animate-spin"
-                          : ""
-                      }
-                    />
-                  </button>
-
-                </div>
-
-              </div>
-
+              <span className={`rounded-md border px-2 py-1 text-[8px] font-black ${
+                dark
+                  ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-700"
+              }`}>
+                LIVE
+              </span>
             </div>
 
-            {/* ACTIVE USER LIST */}
+            <div className="mt-4">
+              <h2 className={`text-sm font-bold ${theme.heading}`}>
+                Purchase Analytics
+              </h2>
+              <p className={`mt-1 text-[9px] ${theme.muted}`}>
+                Nilai pembelian per periode
+              </p>
+            </div>
 
-            {onlineUsers.length === 0 ? (
+            <div className="mt-4">
+              <PurchaseChart
+                data={purchaseChart}
+                dark={dark}
+              />
+            </div>
 
-              <div className="p-6 sm:p-7">
-
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.025] px-5 py-8 text-center">
-
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.06] bg-white/[0.04] text-white/20">
-                    <Users size={21} />
-                  </div>
-
-                  <div className="mt-3 text-sm font-black text-white/55">
-                    Belum ada user online
-                  </div>
-
-                  <div className="mt-1 text-[11px] text-white/25">
-                    Sistem akan memperbarui status secara otomatis.
-                  </div>
-
-                </div>
-
-              </div>
-
-            ) : (
-
-              <div className="p-4 sm:p-5">
-
-                <div className="mb-3 flex items-center justify-between px-1">
-
-                  <div className="text-[9px] font-black uppercase tracking-[0.16em] text-white/25">
-                    Pengguna Aktif
-                  </div>
-
-                  <div className="flex items-center gap-1.5 text-[9px] font-bold text-[#5fc999]">
-
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#39d98a]" />
-
-                    LIVE
-
-                  </div>
-
-                </div>
-
-                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
-
-                  {onlineUsers.map(
-                    (onlineUser, index) => {
-
-                      const name =
-                        onlineUser.fullname ||
-                        onlineUser.name ||
-                        onlineUser.username ||
-                        "User";
-
-                      const role =
-                        formatUserRole(
-                          onlineUser.role
-                        );
-
-                      const lastSeen =
-                        onlineUser.lastSeen ||
-                        onlineUser.updatedAt;
-
-                      return (
-                        <div
-                          key={
-                            onlineUser.id ??
-                            `${name}-${index}`
-                          }
-                          className="
-                            group
-                            relative
-                            overflow-hidden
-                            rounded-[18px]
-                            border
-                            border-white/[0.06]
-                            bg-white/[0.035]
-                            px-4
-                            py-3.5
-                            transition-all
-                            duration-200
-                            hover:border-[#39d98a]/20
-                            hover:bg-white/[0.055]
-                          "
-                        >
-
-                          <div className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#39d98a] transition-all duration-300 group-hover:w-full" />
-
-                          <div className="flex items-center gap-3">
-
-                            <ProfileAvatar
-                              name={name}
-                              photo={
-                                onlineUser.photo
-                              }
-                              size="md"
-                              online
-                              dark
-                            />
-
-                            <div className="min-w-0 flex-1">
-
-                              <div className="truncate text-xs font-black text-white/90">
-                                {name}
-                              </div>
-
-                              <div className="mt-0.5 truncate text-[10px] font-medium text-white/35">
-                                {role}
-                              </div>
-
-                            </div>
-
-                            <div className="shrink-0 text-right">
-
-                              <div className="flex items-center justify-end gap-1.5">
-
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#39d98a] shadow-[0_0_7px_rgba(57,217,138,0.55)]" />
-
-                                <span className="text-[9px] font-black text-[#65d39f]">
-                                  Online
-                                </span>
-
-                              </div>
-
-                              <div className="mt-1 text-[9px] font-medium text-white/25">
-                                {lastSeen
-                                  ? formatDateTime(
-                                      lastSeen
-                                    )
-                                  : "Baru saja"}
-                              </div>
-
-                            </div>
-
-                          </div>
-
-                        </div>
-                      );
-                    }
-                  )}
-
-                </div>
-
-              </div>
-
-            )}
-
-          </div>
-
-        </section>
-
-        {/* ====================================================
-            FOOTER
-        ==================================================== */}
-
-        <footer className="mt-6 pb-5">
-
-          <div className="flex flex-col gap-3 rounded-[24px] border border-slate-200 bg-white px-5 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-
-            <div className="flex items-center gap-3">
-
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#071c17] text-emerald-300">
-                <Warehouse size={17} />
+            <div className={`mt-4 grid grid-cols-2 gap-3 border-b pb-4 ${theme.line}`}>
+              <div>
+                <p className={`text-[9px] ${theme.muted}`}>
+                  Total Purchase
+                </p>
+                <p className={`mt-1 text-lg font-black ${dark ? "text-emerald-200" : "text-emerald-700"}`}>
+                  {formatNumber(totalPurchase)}
+                </p>
               </div>
 
               <div>
+                <p className={`text-[9px] ${theme.muted}`}>
+                  Received
+                </p>
+                <p className={`mt-1 text-lg font-black ${dark ? "text-teal-200" : "text-teal-700"}`}>
+                  {formatNumber(totalReceived)}
+                </p>
+              </div>
+            </div>
 
-                <div className="text-xs font-black text-slate-800">
-                  MGB ERP • Outlet
-                </div>
-
-                <div className="mt-0.5 text-[10px] font-medium text-slate-400">
-                  {outletName} ({outletCode})
-                </div>
-
+            <div className="mt-auto pt-4">
+              <div className="flex items-center justify-between">
+                <p className={`text-[9px] font-bold uppercase tracking-wider ${theme.muted}`}>
+                  Purchase Completion
+                </p>
+                <p className={`text-[10px] font-black ${dark ? "text-emerald-200" : "text-emerald-700"}`}>
+                  {purchaseCompletion.toFixed(1)}%
+                </p>
               </div>
 
+              <div className={`mt-2 h-2 overflow-hidden rounded-full ${dark ? "bg-[#29394d]" : "bg-slate-100"}`}>
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-500"
+                  style={{ width: `${purchaseCompletion}%` }}
+                />
+              </div>
+
+              <div className={`mt-3 flex flex-wrap justify-between gap-2 text-[8px] ${theme.muted}`}>
+                <span>Draft {formatNumber(totalDraft)}</span>
+                <span>Approved {formatNumber(totalApproved)}</span>
+                <span>Receipt {formatNumber(totalReceipt)}</span>
+              </div>
             </div>
+          </Panel>
 
-            <div className="flex items-center gap-2 text-[10px] font-semibold text-slate-400">
+          {/* RIGHT UTILITY RAIL */}
 
-              <span>
-                Operational Dashboard
-              </span>
+          <div className="grid content-start gap-3">
 
-              <span className="h-1 w-1 rounded-full bg-slate-300" />
+            {/* ALERTS */}
 
-              <span>
-                Live Monitoring
-              </span>
+            <section className={`rounded-[19px] border p-4 transition-colors ${
+              dark
+                ? "border-amber-400/20 bg-[linear-gradient(145deg,#382d20,#242333)] shadow-[0_0_22px_rgba(245,158,11,.06)]"
+                : "border-amber-200 bg-gradient-to-br from-amber-50 to-white shadow-[0_6px_24px_rgba(245,158,11,.06)]"
+            }`}>
+              <div className="flex items-center justify-between">
+                <p className={`text-[9px] font-black uppercase tracking-[.13em] ${
+                  dark ? "text-amber-200" : "text-amber-800"
+                }`}>
+                  System Alerts
+                </p>
+                <AlertTriangle className={dark ? "text-amber-300" : "text-amber-600"} size={17} />
+              </div>
 
-              <span className="h-1 w-1 rounded-full bg-slate-300" />
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <div>
+                  <p className={`text-[29px] font-black leading-none ${dark ? "text-orange-300" : "text-orange-600"}`}>
+                    {formatNumber(lowStock)}
+                  </p>
+                  <p className={`mt-1 text-[9px] ${dark ? "text-orange-200/70" : "text-orange-700"}`}>
+                    Low Stock
+                  </p>
+                </div>
 
-              <span>
-                Inventory Analytics
-              </span>
+                <div className={`border-l pl-3 ${dark ? "border-[#51433b]" : "border-amber-200"}`}>
+                  <p className={`text-[29px] font-black leading-none ${dark ? "text-amber-200" : "text-amber-700"}`}>
+                    {formatNumber(totalDraft)}
+                  </p>
+                  <p className={`mt-1 text-[9px] ${dark ? "text-amber-200/70" : "text-amber-700"}`}>
+                    Pending PO
+                  </p>
+                </div>
+              </div>
 
-            </div>
+              <p className={`mt-3 border-t pt-2 text-[8px] ${
+                dark ? "border-[#51433b] text-amber-100/50" : "border-amber-200 text-amber-700/70"
+              }`}>
+                Perlu perhatian operasional
+              </p>
+            </section>
 
+            {/* KPI */}
+
+            <Panel dark={dark}>
+              <p className={`text-[9px] font-black uppercase tracking-[.13em] ${theme.secondary}`}>
+                Key Performance Indicators
+              </p>
+
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <div>
+                  <p className={`text-[8px] ${theme.muted}`}>
+                    Stock Health
+                  </p>
+                  <p className={`mt-1 text-[27px] font-black leading-none ${theme.heading}`}>
+                    {stockHealthPercent}%
+                  </p>
+                  <p className={`mt-1 text-[8px] ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
+                    Healthy Items
+                  </p>
+                </div>
+
+                <div className={`border-l pl-3 ${theme.line}`}>
+                  <p className={`text-[8px] ${theme.muted}`}>
+                    Active Users
+                  </p>
+                  <p className={`mt-1 text-[27px] font-black leading-none ${theme.heading}`}>
+                    {onlineUsers.length}
+                  </p>
+                  <p className={`mt-1 text-[8px] ${dark ? "text-teal-300" : "text-teal-700"}`}>
+                    Online Now
+                  </p>
+                </div>
+              </div>
+            </Panel>
+
+            {/* TASK QUEUE */}
+
+            <Panel dark={dark}>
+              <div className="flex items-center justify-between">
+                <p className={`text-[9px] font-black uppercase tracking-[.13em] ${theme.secondary}`}>
+                  Task Queue
+                </p>
+                <ClipboardList size={16} className={dark ? "text-emerald-200" : "text-emerald-700"} />
+              </div>
+
+              <div className="mt-4 space-y-4">
+                {[
+                  {
+                    label: "Purchase Draft",
+                    count: totalDraft,
+                    color: dark ? "text-amber-200" : "text-amber-700",
+                    border: "border-amber-400",
+                  },
+                  {
+                    label: "Approved Purchase",
+                    count: totalApproved,
+                    color: dark ? "text-teal-200" : "text-teal-700",
+                    border: "border-teal-400",
+                  },
+                  {
+                    label: "Goods Received",
+                    count: totalReceipt,
+                    color: dark ? "text-emerald-200" : "text-emerald-700",
+                    border: "border-emerald-400",
+                  },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-center gap-2">
+                    <span className={`h-2.5 w-2.5 rounded-[3px] border-2 ${item.border}`} />
+
+                    <div className="min-w-0 flex-1">
+                      <p className={`text-[9px] font-semibold ${theme.secondary}`}>
+                        {item.label}
+                      </p>
+                      <p className={`text-[8px] ${theme.muted}`}>
+                        Status proses procurement
+                      </p>
+                    </div>
+
+                    <span className={`text-[12px] font-black ${item.color}`}>
+                      {formatNumber(item.count)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+
+            {/* ONLINE TEAM */}
+
+            <Panel dark={dark}>
+              <div className="flex items-center justify-between">
+                <p className={`text-[9px] font-black uppercase tracking-[.13em] ${theme.secondary}`}>
+                  Online Team
+                </p>
+
+                <span className={`flex items-center gap-1 text-[8px] font-bold ${
+                  dark ? "text-emerald-200" : "text-emerald-700"
+                }`}>
+                  <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  LIVE
+                </span>
+              </div>
+
+              <div className="mt-4 flex items-center -space-x-2">
+                {onlineUsers.slice(0, 5).map((onlineUser, index) => {
+                  const name =
+                    onlineUser.fullname ||
+                    onlineUser.name ||
+                    onlineUser.username ||
+                    "User";
+
+                  return (
+                    <div
+                      key={onlineUser.id ?? `${name}-${index}`}
+                      title={name}
+                    >
+                      <ProfileAvatar
+                        name={name}
+                        photo={onlineUser.photo}
+                        online
+                      />
+                    </div>
+                  );
+                })}
+
+                {onlineUsers.length > 5 && (
+                  <span className={`ml-3 text-[9px] font-bold ${theme.muted}`}>
+                    +{onlineUsers.length - 5}
+                  </span>
+                )}
+              </div>
+
+              <p className={`mt-3 text-[8px] ${theme.muted}`}>
+                {onlineLoading
+                  ? "Memperbarui status pengguna..."
+                  : `${onlineUsers.length} pengguna aktif di sistem`}
+              </p>
+            </Panel>
           </div>
+        </section>
 
+        {/* LOWER OPERATIONAL AREA */}
+
+        <section className="mt-4 grid gap-3 xl:grid-cols-[1.35fr_.85fr]">
+
+          {/* RECENT PURCHASE */}
+
+          <Panel dark={dark} className="min-w-0">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className={`text-[9px] font-black uppercase tracking-[.13em] ${theme.muted}`}>
+                  Procurement Activity
+                </p>
+                <h2 className={`mt-1 text-sm font-bold ${theme.heading}`}>
+                  Recent Purchase Orders
+                </h2>
+              </div>
+
+              <Link
+                href="/purchase"
+                className={`text-[9px] font-bold transition ${
+                  dark
+                    ? "text-emerald-300 hover:text-emerald-100"
+                    : "text-emerald-700 hover:text-emerald-900"
+                }`}
+              >
+                View All <ChevronRight className="inline h-3 w-3" />
+              </Link>
+            </div>
+
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left">
+                <thead>
+                  <tr className={`border-b text-[8px] uppercase tracking-wider ${
+                    dark
+                      ? "border-[#34465c] text-slate-400"
+                      : "border-slate-200 text-slate-500"
+                  }`}>
+                    <th className="pb-3 font-bold">Document</th>
+                    <th className="pb-3 font-bold">Supplier</th>
+                    <th className="pb-3 font-bold">Date</th>
+                    <th className="pb-3 text-right font-bold">Amount</th>
+                    <th className="pb-3 text-right font-bold">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {recentPurchases.slice(0, 5).map((purchase) => (
+                    <tr
+                      key={purchase.id}
+                      className={`border-b transition last:border-0 ${
+                        dark
+                          ? "border-[#26384b] hover:bg-[#1d3045]"
+                          : "border-slate-100 hover:bg-emerald-50/50"
+                      }`}
+                    >
+                      <td className="py-3 pr-3">
+                        <p className={`text-[10px] font-bold ${theme.heading}`}>
+                          {purchase.number}
+                        </p>
+                      </td>
+
+                      <td className="py-3 pr-3">
+                        <p className={`max-w-[150px] truncate text-[9px] font-semibold ${theme.secondary}`}>
+                          {purchase.supplier?.name || "-"}
+                        </p>
+                        <p className={`text-[8px] ${theme.muted}`}>
+                          {purchase.supplier?.code || ""}
+                        </p>
+                      </td>
+
+                      <td className={`py-3 text-[9px] ${theme.secondary}`}>
+                        {formatDate(purchase.purchaseDate)}
+                      </td>
+
+                      <td className={`py-3 text-right text-[10px] font-bold ${
+                        dark ? "text-emerald-200" : "text-emerald-800"
+                      }`}>
+                        {formatCurrency(purchase.total)}
+                      </td>
+
+                      <td className="py-3 text-right">
+                        <span
+                          className={`inline-flex rounded-full border px-2 py-1 text-[8px] font-bold uppercase ${getStatusStyle(purchase.status, dark)}`}
+                        >
+                          {purchase.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              {!recentPurchases.length && (
+                <div className={`py-10 text-center text-[10px] ${theme.muted}`}>
+                  Belum ada purchase order.
+                </div>
+              )}
+            </div>
+          </Panel>
+
+          {/* INVENTORY CONTROL */}
+
+          <Panel dark={dark}>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className={`text-[9px] font-black uppercase tracking-[.13em] ${theme.muted}`}>
+                  Inventory Control
+                </p>
+                <h2 className={`mt-1 text-sm font-bold ${theme.heading}`}>
+                  Stock & Transfer Status
+                </h2>
+              </div>
+
+              <Warehouse
+                size={19}
+                className={dark ? "text-emerald-300" : "text-emerald-700"}
+              />
+            </div>
+
+            <div className="mt-5">
+              <div className="flex items-center justify-between">
+                <span className={`text-[9px] font-semibold ${theme.secondary}`}>
+                  Healthy Stock
+                </span>
+                <span className={`text-[10px] font-black ${
+                  dark ? "text-emerald-200" : "text-emerald-700"
+                }`}>
+                  {stockHealthPercent}%
+                </span>
+              </div>
+
+              <div className={`mt-2 h-2.5 overflow-hidden rounded-full ${
+                dark ? "bg-[#29394d]" : "bg-slate-100"
+              }`}>
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-teal-300 transition-all duration-700"
+                  style={{ width: `${stockHealthPercent}%` }}
+                />
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className={`rounded-xl border p-3 ${
+                dark
+                  ? "border-amber-400/15 bg-amber-400/[.07]"
+                  : "border-amber-100 bg-amber-50"
+              }`}>
+                <p className={`text-[8px] font-semibold ${dark ? "text-amber-200/70" : "text-amber-800"}`}>
+                  Low Stock
+                </p>
+                <p className={`mt-1 text-xl font-black ${
+                  dark ? "text-amber-200" : "text-amber-700"
+                }`}>
+                  {formatNumber(lowStock)}
+                </p>
+              </div>
+
+              <div className={`rounded-xl border p-3 ${
+                dark
+                  ? "border-emerald-400/15 bg-emerald-400/[.07]"
+                  : "border-emerald-100 bg-emerald-50"
+              }`}>
+                <p className={`text-[8px] font-semibold ${dark ? "text-emerald-200/70" : "text-emerald-800"}`}>
+                  Total Stock
+                </p>
+                <p className={`mt-1 text-xl font-black ${
+                  dark ? "text-emerald-200" : "text-emerald-800"
+                }`}>
+                  {formatNumber(totalStock)}
+                </p>
+              </div>
+            </div>
+
+            {transferChart.length > 0 && (
+              <div className={`mt-5 border-t pt-4 ${theme.line}`}>
+                <p className={`mb-3 text-[8px] font-black uppercase tracking-wider ${theme.muted}`}>
+                  Transfer Trend
+                </p>
+
+                <div className="space-y-3">
+                  {transferChart.slice(-3).map((item, index) => (
+                    <div key={`${item.month}-${index}`}>
+                      <p className={`mb-2 text-[9px] font-bold ${theme.heading}`}>
+                        {item.month}
+                      </p>
+
+                      <div className="grid grid-cols-3 gap-2">
+                        <div>
+                          <p className={`text-[8px] ${theme.muted}`}>
+                            Sent
+                          </p>
+                          <p className={`mt-0.5 text-[10px] font-bold ${
+                            dark ? "text-emerald-200" : "text-emerald-700"
+                          }`}>
+                            {formatNumber(item.sent)}
+                          </p>
+                        </div>
+
+                        <div>
+                          <p className={`text-[8px] ${theme.muted}`}>
+                            Partial
+                          </p>
+                          <p className={`mt-0.5 text-[10px] font-bold ${
+                            dark ? "text-amber-200" : "text-amber-700"
+                          }`}>
+                            {formatNumber(item.partial)}
+                          </p>
+                        </div>
+
+                        <div>
+                          <p className={`text-[8px] ${theme.muted}`}>
+                            Received
+                          </p>
+                          <p className={`mt-0.5 text-[10px] font-bold ${
+                            dark ? "text-teal-200" : "text-teal-700"
+                          }`}>
+                            {formatNumber(item.received)}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </Panel>
+        </section>
+
+        {/* FOOTER */}
+
+        <footer
+          className={`mt-6 flex flex-wrap items-center justify-between gap-2 border-t py-4 text-[8px] ${
+            dark
+              ? "border-[#26384b] text-slate-500"
+              : "border-slate-200 text-slate-500"
+          }`}
+        >
+          <span className="font-bold uppercase tracking-[.16em]">
+            PT. Mitra Garam Bogatama · MGB ERP
+          </span>
+
+          <span className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            {outletName} ({outletCode}) · Operational Dashboard · {today}
+          </span>
         </footer>
-
       </div>
-    </div>
+
+
+      {/* ======================================================
+          DARK MODE SAFETY NET
+          GLOBAL DARK OVERRIDE
+          Mencegah background putih pada seluruh dashboard.
+          Tidak mengubah tampilan Light Mode.
+      ====================================================== */}
+
+<style jsx global>{`
+  /* ==========================================
+     GLOBAL DARK MODE - PAGE ROOT
+  ========================================== */
+
+  html:has([data-dashboard-theme="dark"]),
+  body:has([data-dashboard-theme="dark"]) {
+    background: #071B17 !important;
+    color: #f1f5f9 !important;
+    color-scheme: dark !important;
+  }
+
+  body:has([data-dashboard-theme="dark"]) > * {
+    background-color: #071B17;
+  }
+
+  [data-dashboard-theme="dark"] {
+    background-color: #071B17 !important;
+    color: #f1f5f9 !important;
+    color-scheme: dark !important;
+    isolation: isolate;
+    min-height: 100vh;
+  }
+
+  /* ==========================================
+     LIGHT BACKGROUND OVERRIDE
+  ========================================== */
+
+  [data-dashboard-theme="dark"] .bg-white,
+  [data-dashboard-theme="dark"] .bg-slate-50,
+  [data-dashboard-theme="dark"] .bg-slate-100,
+  [data-dashboard-theme="dark"] .bg-gray-50,
+  [data-dashboard-theme="dark"] .bg-gray-100,
+  [data-dashboard-theme="dark"] .bg-neutral-50,
+  [data-dashboard-theme="dark"] .bg-neutral-100,
+  [data-dashboard-theme="dark"] .bg-zinc-50,
+  [data-dashboard-theme="dark"] .bg-zinc-100 {
+    background-color: #111d2e !important;
+    background-image: none;
+  }
+
+  /* Transparan putih */
+  [data-dashboard-theme="dark"] [class*="bg-white/"],
+  [data-dashboard-theme="dark"] [class*="bg-white\\/"] {
+    background-color: rgb(17 29 46 / 85%) !important;
+  }
+
+  /* ==========================================
+     GRADIENT OVERRIDE
+  ========================================== */
+
+  [data-dashboard-theme="dark"] .from-white,
+  [data-dashboard-theme="dark"] .from-slate-50,
+  [data-dashboard-theme="dark"] .from-slate-100,
+  [data-dashboard-theme="dark"] .from-gray-50,
+  [data-dashboard-theme="dark"] .from-gray-100,
+  [data-dashboard-theme="dark"] .from-neutral-50,
+  [data-dashboard-theme="dark"] .from-zinc-50 {
+    --tw-gradient-from: #17263a var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgb(23 38 58 / 0%) var(--tw-gradient-to-position) !important;
+  }
+
+  [data-dashboard-theme="dark"] .via-white,
+  [data-dashboard-theme="dark"] .via-slate-50,
+  [data-dashboard-theme="dark"] .via-gray-50 {
+    --tw-gradient-via: #142338 var(--tw-gradient-via-position) !important;
+  }
+
+  [data-dashboard-theme="dark"] .to-white,
+  [data-dashboard-theme="dark"] .to-slate-50,
+  [data-dashboard-theme="dark"] .to-slate-100,
+  [data-dashboard-theme="dark"] .to-gray-50,
+  [data-dashboard-theme="dark"] .to-gray-100,
+  [data-dashboard-theme="dark"] .to-neutral-50,
+  [data-dashboard-theme="dark"] .to-zinc-50 {
+    --tw-gradient-to: #101b2b var(--tw-gradient-to-position) !important;
+  }
+
+  /* ==========================================
+     BORDER
+  ========================================== */
+
+  [data-dashboard-theme="dark"] .border-white,
+  [data-dashboard-theme="dark"] .border-slate-50,
+  [data-dashboard-theme="dark"] .border-slate-100,
+  [data-dashboard-theme="dark"] .border-slate-200,
+  [data-dashboard-theme="dark"] .border-slate-300,
+  [data-dashboard-theme="dark"] .border-gray-100,
+  [data-dashboard-theme="dark"] .border-gray-200,
+  [data-dashboard-theme="dark"] .border-neutral-100,
+  [data-dashboard-theme="dark"] .border-zinc-100 {
+    border-color: #26384b !important;
+  }
+
+  /* ==========================================
+     TEXT
+  ========================================== */
+
+  [data-dashboard-theme="dark"] .text-slate-900,
+  [data-dashboard-theme="dark"] .text-gray-900,
+  [data-dashboard-theme="dark"] .text-neutral-900,
+  [data-dashboard-theme="dark"] .text-zinc-900 {
+    color: #f1f5f9 !important;
+  }
+
+  [data-dashboard-theme="dark"] .text-slate-800,
+  [data-dashboard-theme="dark"] .text-gray-800,
+  [data-dashboard-theme="dark"] .text-neutral-800 {
+    color: #e2e8f0 !important;
+  }
+
+  [data-dashboard-theme="dark"] .text-slate-700,
+  [data-dashboard-theme="dark"] .text-slate-600,
+  [data-dashboard-theme="dark"] .text-gray-700,
+  [data-dashboard-theme="dark"] .text-gray-600 {
+    color: #cbd5e1 !important;
+  }
+
+  [data-dashboard-theme="dark"] .text-slate-500,
+  [data-dashboard-theme="dark"] .text-slate-400,
+  [data-dashboard-theme="dark"] .text-gray-500,
+  [data-dashboard-theme="dark"] .text-gray-400 {
+    color: #94a3b8 !important;
+  }
+
+  /* ==========================================
+     TABLE
+  ========================================== */
+
+  [data-dashboard-theme="dark"] table {
+    color: #e2e8f0 !important;
+    background-color: transparent !important;
+  }
+
+  [data-dashboard-theme="dark"] table thead,
+  [data-dashboard-theme="dark"] table tbody,
+  [data-dashboard-theme="dark"] table tr {
+    background-color: transparent !important;
+  }
+
+  [data-dashboard-theme="dark"] table th,
+  [data-dashboard-theme="dark"] table td {
+    border-color: #26384b !important;
+  }
+
+  [data-dashboard-theme="dark"] table tbody tr:hover {
+    background-color: #1d3045 !important;
+  }
+
+  /* ==========================================
+     FORM ELEMENTS
+  ========================================== */
+
+  [data-dashboard-theme="dark"] input,
+  [data-dashboard-theme="dark"] select,
+  [data-dashboard-theme="dark"] textarea {
+    color-scheme: dark;
+    background-color: #111d2e !important;
+    color: #f1f5f9 !important;
+    border-color: #34465c !important;
+  }
+
+  [data-dashboard-theme="dark"] input::placeholder,
+  [data-dashboard-theme="dark"] textarea::placeholder {
+    color: #64748b !important;
+  }
+
+  /* ==========================================
+     SCROLLBAR
+  ========================================== */
+
+  [data-dashboard-theme="dark"] * {
+    scrollbar-color: #34465c #0d1928;
+  }
+
+  [data-dashboard-theme="dark"] *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  [data-dashboard-theme="dark"] *::-webkit-scrollbar-track {
+    background: #0d1928;
+  }
+
+  [data-dashboard-theme="dark"] *::-webkit-scrollbar-thumb {
+    background: #34465c;
+    border-radius: 20px;
+  }
+
+  [data-dashboard-theme="dark"] *::-webkit-scrollbar-thumb:hover {
+    background: #4b647f;
+  }
+
+  /* ==========================================
+     MEDIA
+  ========================================== */
+
+  [data-dashboard-theme="dark"] img {
+    background-color: transparent;
+  }
+
+  /* ==========================================
+     SELECTION
+  ========================================== */
+
+  [data-dashboard-theme="dark"] ::selection {
+    background-color: rgba(16, 185, 129, 0.3);
+    color: #ffffff;
+  }
+`}</style>
+</main>
   );
 }

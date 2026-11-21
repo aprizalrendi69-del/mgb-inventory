@@ -295,6 +295,7 @@ type RequiredBom = {
   barangName: string;
   baseUnit: string;
   unitCostBase: number;
+  conversionRate: number;
 };
 
 type AyceInput = {
@@ -2192,6 +2193,9 @@ export async function POST(
                   unitCostBase:
                     existing?.unitCostBase ??
                     unitCostBase,
+
+                  conversionRate:
+                    rate,
                 }
               );
             }
@@ -2784,6 +2788,9 @@ export async function POST(
                 : Number(
                     requirement.unitCostBase ||
                       0
+                  ) *
+                  Number(
+                    requirement.conversionRate || 1
                   );
 
             await tx.stockCard.create(

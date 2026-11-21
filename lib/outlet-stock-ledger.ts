@@ -126,7 +126,7 @@ export async function changeOutletStock(
       reference: args.reference,
       description:
         `Outlet ${args.outletId}: ${args.description} ` +
-        `[${Math.abs(args.deltaBaseQty)} ${baseUnit}]`,
+        `[${Math.abs(deltaStockUnit)} ${mainUnit}; ekuivalen ${Math.abs(args.deltaBaseQty)} ${baseUnit}]`,
     },
   });
 

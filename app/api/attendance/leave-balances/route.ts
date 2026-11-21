@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { canManageEmployees, employeeScope, getEmployeeActor } from "@/lib/employee-auth";
 
 // Use local calendar keys consistently with the date-only schedule/request values used by this app.
 const dateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -30,19 +31,26 @@ export async function GET(req: Request) {
   }
 
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
     const start = new Date(year, 0, 1);
     const nextYear = new Date(year + 1, 0, 1);
     const end = new Date(year, 11, 31, 23, 59, 59, 999);
 
-    const [employees, schedules, attendance, requests, balances] = await Promise.all([
-      prisma.employee.findMany({ where: { active: true }, select: { id: true, nik: true, name: true, position: true, department: true }, orderBy: { name: "asc" } }),
-      prisma.employeeWorkSchedule.findMany({ where: { workDate: { gte: start, lt: nextYear } }, select: { employeeId: true, workDate: true, shiftName: true, workHours: true } }),
-      prisma.attendance.findMany({ where: { date: { gte: start, lt: nextYear }, checkIn: { not: null } }, select: { employeeId: true, date: true, checkIn: true } }),
+    const employees = await prisma.employee.findMany({
+      where: { active: true, ...employeeScope(actor) },
+      select: { id: true, nik: true, name: true, position: true, department: true, userId: true, outletId: true },
+      orderBy: { name: "asc" },
+    });
+    const employeeIds = employees.map((employee) => employee.id);
+    const [schedules, attendance, requests, balances] = await Promise.all([
+      prisma.employeeWorkSchedule.findMany({ where: { employeeId: { in: employeeIds }, workDate: { gte: start, lt: nextYear } }, select: { employeeId: true, workDate: true, shiftName: true, workHours: true } }),
+      prisma.attendance.findMany({ where: { employeeId: { in: employeeIds }, date: { gte: start, lt: nextYear }, checkIn: { not: null } }, select: { employeeId: true, date: true, checkIn: true } }),
       prisma.attendanceRequest.findMany({
-        where: { status: "APPROVED", type: { in: ["CUTI", "PH"] }, startDate: { lte: end }, endDate: { gte: start } },
+        where: { employeeId: { in: employeeIds }, status: "APPROVED", type: { in: ["CUTI", "PH"] }, startDate: { lte: end }, endDate: { gte: start } },
         select: { employeeId: true, type: true, startDate: true, endDate: true },
       }),
-      prisma.employeeLeaveBalance.findMany({ where: { year }, select: { employeeId: true, entitlement: true, phAdjustment: true } }),
+      prisma.employeeLeaveBalance.findMany({ where: { employeeId: { in: employeeIds }, year }, select: { employeeId: true, entitlement: true, phAdjustment: true } }),
     ]);
 
     const scheduleMap = new Map<string, (typeof schedules)[number]>();
@@ -99,6 +107,9 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
+    if (!canManageEmployees(actor)) return NextResponse.json({ success: false, message: "Anda tidak memiliki akses mengubah saldo cuti." }, { status: 403 });
     const body = await req.json();
     const employeeId = Number(body?.employeeId);
     const year = Number(body?.year);
@@ -107,7 +118,7 @@ export async function POST(req: Request) {
     if (!Number.isSafeInteger(employeeId) || employeeId < 1 || !Number.isInteger(year) || year < 2000 || year > 2100 || !Number.isFinite(entitlement) || entitlement < 0 || entitlement > 366 || !Number.isFinite(phAdjustment) || phAdjustment < -366 || phAdjustment > 366) {
       return NextResponse.json({ success: false, message: "Karyawan, tahun, atau jatah cuti tidak valid." }, { status: 400 });
     }
-    const employee = await prisma.employee.findFirst({ where: { id: employeeId, active: true }, select: { id: true } });
+    const employee = await prisma.employee.findFirst({ where: { id: employeeId, active: true, ...employeeScope(actor) }, select: { id: true } });
     if (!employee) return NextResponse.json({ success: false, message: "Karyawan tidak ditemukan atau nonaktif." }, { status: 404 });
 
     const data = await prisma.employeeLeaveBalance.upsert({

@@ -762,8 +762,15 @@ export default function OutletStockOpnameApprovalPage() {
     );
   }
 
+  function canEditOpname(opname: StockOpname | null) {
+    if (!opname) return false;
+    const status = String(opname.status || "").toUpperCase();
+    return status === "COUNTING" ||
+      (isAdminPusat && status === "APPROVED");
+  }
+
   function startEdit(opname: StockOpname) {
-    if (!isWaitingApproval(opname)) {
+    if (!canEditOpname(opname)) {
       return;
     }
 
@@ -851,7 +858,7 @@ export default function OutletStockOpnameApprovalPage() {
   async function handleSaveEdit() {
     if (
       !selected ||
-      !isWaitingApproval(selected) ||
+      !canEditOpname(selected) ||
       savingEdit
     ) {
       return;
@@ -909,7 +916,9 @@ export default function OutletStockOpnameApprovalPage() {
       window.confirm(
         `Simpan perubahan Stock Opname ${selected.code}?\n\n` +
           `Perubahan qty fisik akan menggantikan hasil hitungan sebelumnya.\n` +
-          `Status tetap Menunggu Approval sampai Admin melakukan approval.`
+          (String(selected.status).toUpperCase() === "APPROVED"
+            ? `Karena dokumen sudah APPROVED, stok outlet berjalan juga akan dikoreksi sebesar selisih perubahan dan riwayat stok dicatat.`
+            : `Status tetap Menunggu Approval sampai Admin melakukan approval.`)
       );
 
     if (!confirmed) {
@@ -1003,7 +1012,9 @@ export default function OutletStockOpnameApprovalPage() {
 
       alert(
         json.message ||
-          "Perubahan Stock Opname berhasil disimpan. Status tetap Menunggu Approval."
+          (String(updated.status).toUpperCase() === "APPROVED"
+            ? "Qty Stock Opname APPROVED berhasil diperbarui dan stok outlet telah disesuaikan."
+            : "Perubahan Stock Opname berhasil disimpan. Status tetap Menunggu Approval.")
       );
 
       await loadData();
@@ -3304,7 +3315,7 @@ export default function OutletStockOpnameApprovalPage() {
                           <td className="px-5 py-3 text-right font-semibold">
 
                             {editing &&
-                            isWaitingApproval(
+                            canEditOpname(
                               selected
                             ) ? (
                               <input
@@ -3371,7 +3382,7 @@ export default function OutletStockOpnameApprovalPage() {
                           <td className="px-5 py-3 text-gray-500">
 
                             {editing &&
-                            isWaitingApproval(
+                            canEditOpname(
                               selected
                             ) ? (
                               <input
@@ -3511,7 +3522,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                 {/* EDIT */}
 
-                {isWaitingApproval(
+                {canEditOpname(
                   selected
                 ) &&
                   !editing && (
@@ -3546,7 +3557,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                 {/* SAVE / CANCEL */}
 
-                {isWaitingApproval(
+                {canEditOpname(
                   selected
                 ) &&
                   editing && (

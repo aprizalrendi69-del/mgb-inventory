@@ -95,6 +95,18 @@ export async function GET() {
         // =====================================================
         customerId: true,
 
+        employee: {
+          select: {
+            id: true,
+            nik: true,
+            name: true,
+            position: true,
+            department: true,
+            outletId: true,
+            workLocationType: true,
+          },
+        },
+
         customer: {
           select: {
             id: true,
@@ -156,6 +168,9 @@ export async function GET() {
         // Outlet user
         outletId: user.outletId,
         outlet: user.outlet,
+
+        // Employee identity
+        employee: user.employee,
 
         // Customer user
         customerId: user.customerId,

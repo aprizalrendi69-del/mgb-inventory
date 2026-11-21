@@ -714,7 +714,8 @@ export default function OutletStockPage() {
    * Karena barang yang pernah transaksi lalu stock menjadi 0
    * tetap harus tampil sebagai barang aktif/transaksional.
    *
-   * History diambil SATU KALI untuk seluruh outlet,
+   * History diambil satu kali untuk outlet yang dipilih
+   * (atau seluruh outlet jika filter "Semua Outlet" aktif),
    * kemudian barangId-nya dibuat Set.
    */
 
@@ -794,13 +795,39 @@ export default function OutletStockPage() {
         );
       }
 
-      for (const row of result.data) {
-        const barangId =
-          Number(row?.barangId || 0);
+      const requestedOutletId = targetOutlet
+        ? Number(targetOutlet)
+        : null;
 
-        if (barangId > 0) {
-          activeIds.add(barangId);
+      for (const row of result.data) {
+        const barangId = Number(row?.barangId || 0);
+
+        if (barangId <= 0) {
+          continue;
         }
+
+        /*
+         * outletId pada StockCard adalah outlet pemilik movement.
+         * Beberapa serializer hanya mengirim relasi outlet, sehingga
+         * keduanya diperiksa. Jika response tidak mengirim identitas
+         * outlet pada row, hasil tetap dipercaya karena request sudah
+         * dibatasi dengan outletId di server.
+         */
+        const rowOutletId = Number(
+          row?.outletId ??
+            row?.outlet?.id ??
+            0
+        );
+
+        if (
+          requestedOutletId !== null &&
+          rowOutletId > 0 &&
+          rowOutletId !== requestedOutletId
+        ) {
+          continue;
+        }
+
+        activeIds.add(barangId);
       }
     } catch (error) {
       console.error(
@@ -1960,287 +1987,134 @@ export default function OutletStockPage() {
 
       /*
        * =====================================================
-       * HISTORY MODAL — ONLY REQUIRED BUSINESS MOVEMENTS
+       * HISTORY MODAL — SELURUH STOCK CARD OUTLET
        * =====================================================
        *
-       * Modal TIDAK lagi meminta seluruh audit trail.
+       * Tampilkan semua movement yang tercatat pada history
+       * StockCard untuk barang dan outlet yang sedang dibuka.
        *
-       * Yang dibaca hanya:
-       *   1. BARANG MASUK  -> semua source
-       *   2. BARANG KELUAR -> semua source
-       *   3. STOCK OPNAME  -> hanya APPROVED
+       * Tidak membatasi type/source agar transaksi berikut tetap
+       * terbaca selama memang tercatat di StockCard:
+       * - barang masuk / receipt / transfer masuk
+       * - barang keluar / pemakaian
+       * - manufacture consume dan output
+       * - POS
+       * - waste
+       * - adjustment dan movement lainnya
        *
-       * Dengan pemisahan request berdasarkan direction/type,
-       * API hanya mengembalikan data yang memang dibutuhkan
-       * modal sehingga transaksi POS, manufacture, adjustment,
-       * waste, draft/pending, purchase order, dan aktivitas
-       * informational lainnya tidak ikut dibaca sebagai history.
-       *
-       * Semua request tetap dibatasi:
-       *   outletId + barangId
-       *
-       * Jadi data history tetap konsisten dengan stock outlet
-       * dan barang yang sedang dibuka.
+       * Request dibatasi dengan outletId + barangId. Jika response
+       * menyertakan outletId, dilakukan validasi ulang di frontend
+       * agar movement outlet lain tidak ikut tampil.
        */
 
       async function fetchHistory(
         extraParams: Record<string, string>
       ): Promise<HistoryResponse> {
-        const params =
-          new URLSearchParams();
+        const params = new URLSearchParams();
 
-        params.set(
-          "outletId",
-          targetOutletId
-        );
+        params.set("outletId", targetOutletId);
+        params.set("barangId", String(stock.barangId));
+        params.set("scope", "ALL");
+        params.set("includeAll", "true");
+        params.set("includeAllSources", "true");
+        params.set("includeAllTypes", "true");
+        params.set("direction", "ALL");
+        params.set("limit", "10000");
 
-        params.set(
-          "barangId",
-          String(stock.barangId)
-        );
-
-        /*
-         * Scope tetap outlet karena history modal
-         * hanya untuk barang pada outlet yang dipilih.
-         */
-        params.set(
-          "scope",
-          "ALL"
-        );
-
-        /*
-         * Semua source tetap diizinkan.
-         * Pembatasan dilakukan pada direction/type/status,
-         * bukan pada source tertentu.
-         */
-        params.set(
-          "includeAllSources",
-          "true"
-        );
-
-        /*
-         * Jangan meminta seluruh type.
-         * Type hanya ditambahkan oleh caller yang memang
-         * membutuhkan Stock Opname.
-         */
-        params.set(
-          "includeAll",
-          "false"
-        );
-
-        for (
-          const [key, value]
-          of Object.entries(
-            extraParams
-          )
-        ) {
+        for (const [key, value] of Object.entries(extraParams)) {
           params.set(key, value);
         }
 
         const res = await fetch(
           `/api/outlet/stock/history?${params.toString()}`,
-          {
-            cache: "no-store",
-          }
+          { cache: "no-store" }
         );
 
-        const result: HistoryResponse =
-          await res.json();
+        const result: HistoryResponse = await res.json();
 
-        if (
-          !res.ok ||
-          !result.success
-        ) {
+        if (!res.ok || !result?.success || !Array.isArray(result?.data)) {
           throw new Error(
-            result.message ||
-              "Gagal mengambil history stock"
+            result?.message || "Gagal mengambil seluruh history StockCard outlet"
           );
         }
 
         return result;
       }
 
-      /*
-       * =====================================================
-       * 1. BARANG MASUK
-       * =====================================================
-       *
-       * Semua source yang menghasilkan movement IN.
-       */
-      const incomingResult =
-        await fetchHistory({
-          direction: "IN",
-          limit: "1000",
-        });
+      const historyResult = await fetchHistory({});
+      const requestedOutletId = Number(targetOutletId);
 
-      /*
-       * =====================================================
-       * 2. BARANG KELUAR
-       * =====================================================
-       *
-       * Semua source yang menghasilkan movement OUT.
-       */
-      const outgoingResult =
-        await fetchHistory({
-          direction: "OUT",
-          limit: "1000",
-        });
+      const filteredRows = historyResult.data.filter((row) => {
+        if (Number(row?.barangId || 0) !== Number(stock.barangId)) {
+          return false;
+        }
 
-      /*
-       * =====================================================
-       * 3. STOCK OPNAME APPROVED
-       * =====================================================
-       *
-       * Stock opname yang belum APPROVED tidak masuk
-       * history final karena belum menjadi hasil stock
-       * yang sah.
-       *
-       * Type dibatasi STOCK_OPNAME dan status APPROVED.
-       */
-      const opnameResult =
-        await fetchHistory({
-          type: "STOCK_OPNAME",
-          status: "APPROVED",
-          limit: "1000",
-        });
+        const rowOutletId = Number(
+          row?.outletId ??
+            row?.outlet?.id ??
+            0
+        );
 
-      const incomingRows =
-        Array.isArray(
-          incomingResult.data
-        )
-          ? incomingResult.data
-          : [];
+        // Jika outletId tersedia, pastikan benar-benar milik outlet terpilih.
+        // Jika kosong, gunakan filter outlet dari endpoint sebagai sumber utama.
+        if (
+          requestedOutletId > 0 &&
+          rowOutletId > 0 &&
+          rowOutletId !== requestedOutletId
+        ) {
+          return false;
+        }
 
-      const outgoingRows =
-        Array.isArray(
-          outgoingResult.data
-        )
-          ? outgoingResult.data
-          : [];
+        return true;
+      });
 
-      const opnameRows =
-        Array.isArray(
-          opnameResult.data
-        )
-          ? opnameResult.data.filter(
-              (row) =>
-                String(
-                  row?.type || ""
-                )
-                  .trim()
-                  .toUpperCase() ===
-                  "STOCK_OPNAME" &&
-                String(
-                  row?.status || ""
-                )
-                  .trim()
-                  .toUpperCase() ===
-                  "APPROVED"
-            )
-          : [];
+      const rowMap = new Map<string, HistoryRow>();
 
-      /*
-       * Gabungkan hanya tiga kelompok yang diizinkan.
-       *
-       * Deduplicate berdasarkan id supaya apabila API
-       * mengembalikan row yang sama pada lebih dari satu
-       * query, row tidak tampil dua kali.
-       */
-      const rowMap =
-        new Map<
-          string,
-          HistoryRow
-        >();
-
-      for (
-        const row of [
-          ...incomingRows,
-          ...outgoingRows,
-          ...opnameRows,
-        ]
-      ) {
-        const key =
-          String(
-            row?.id ??
-              `${row?.date}-${row?.type}-${row?.number}-${row?.barangId}-${row?.qty}`
-          );
+      for (const row of filteredRows) {
+        const key = String(
+          row?.id ??
+            `${row?.date}-${row?.type}-${row?.number}-${row?.barangId}-${row?.qty}`
+        );
 
         if (!rowMap.has(key)) {
-          rowMap.set(
-            key,
-            row
-          );
+          rowMap.set(key, row);
         }
       }
 
-      const sortedRows =
-        Array.from(
-          rowMap.values()
-        ).sort((a, b) => {
-          const dateA =
-            new Date(
-              a.date
-            ).getTime();
+      const sortedRows = Array.from(rowMap.values()).sort((a, b) => {
+        const dateA = new Date(a.date).getTime();
+        const dateB = new Date(b.date).getTime();
+        return dateB - dateA;
+      });
 
-          const dateB =
-            new Date(
-              b.date
-            ).getTime();
-
-          return (
-            dateB - dateA
-          );
-        });
-
-      /*
-       * Summary dihitung dari hasil tiga kelompok final,
-       * bukan dari summary API yang masih bisa mengandung
-       * transaksi lain.
-       */
-      const stockIn =
-        sortedRows.reduce(
-          (total, row) =>
-            total +
-            (
-              row.direction ===
-              "IN"
-                ? Number(
-                    row.qty || 0
-                  )
-                : 0
-            ),
-          0
-        );
-
-      const stockOut =
-        sortedRows.reduce(
-          (total, row) =>
-            total +
-            (
-              row.direction ===
-              "OUT"
-                ? Number(
-                    row.qty || 0
-                  )
-                : 0
-            ),
-          0
-        );
-
-      const informational =
-        sortedRows.filter(
-          (row) =>
-            row.direction ===
-            "INFO"
-        ).length;
-
-      setHistoryData(
-        sortedRows
+      const stockIn = sortedRows.reduce(
+        (total, row) =>
+          total +
+          (String(row.direction || "").toUpperCase() === "IN"
+            ? Number(row.qty || 0)
+            : 0),
+        0
       );
 
+      const stockOut = sortedRows.reduce(
+        (total, row) =>
+          total +
+          (String(row.direction || "").toUpperCase() === "OUT"
+            ? Number(row.qty || 0)
+            : 0),
+        0
+      );
+
+      const informational = sortedRows.filter(
+        (row) =>
+          String(row.direction || "").toUpperCase() !== "IN" &&
+          String(row.direction || "").toUpperCase() !== "OUT"
+      ).length;
+
+      setHistoryData(sortedRows);
+
       setHistorySummary({
-        total:
-          sortedRows.length,
+        total: sortedRows.length,
         stockIn,
         stockOut,
         informational,
@@ -2255,7 +2129,7 @@ export default function OutletStockPage() {
 
       setHistoryError(
         error?.message ||
-          "Gagal mengambil history stock masuk, stock keluar, dan stock opname approved"
+          "Gagal mengambil seluruh history StockCard outlet"
       );
     } finally {
       setHistoryLoading(false);
@@ -4534,9 +4408,9 @@ export default function OutletStockPage() {
                     </p>
 
                     <p className="mt-1 max-w-md text-xs leading-5 text-gray-400">
-                      Mengambil hanya barang masuk semua sumber,
-                      barang keluar semua sumber, dan stock opname
-                      yang sudah APPROVED agar data history konsisten.
+                      Mengambil seluruh transaksi StockCard outlet,
+                      termasuk barang masuk, pemakaian, manufacture,
+                      POS, waste, adjustment, dan movement lainnya.
                     </p>
 
                   </div>
@@ -5119,8 +4993,7 @@ export default function OutletStockPage() {
                 <span className="hidden h-3 w-px bg-gray-300 md:block" />
 
                 <span>
-                  Hanya barang masuk semua sumber, barang keluar semua sumber,
-                  dan stock opname APPROVED yang ditampilkan.
+                  Semua transaksi yang tercatat pada StockCard outlet ditampilkan.
                 </span>
 
               </div>

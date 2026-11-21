@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   CheckCircle2, Clock3, Package, Plus, RefreshCw, Search, Send, Truck, X,
   ArrowRight, MapPin, FileText, Layers3, Sparkles, Trash2, Eye, Receipt,
-  CalendarDays, Building2, CircleDollarSign, Info, AlertTriangle,
+  CalendarDays, Building2, CircleDollarSign, Info, AlertTriangle, FileDown,
 } from "lucide-react";
 
 // =====================================================
@@ -121,6 +121,50 @@ function getLocalDateInputValue() {
     String(now.getMonth() + 1).padStart(2, "0"),
     String(now.getDate()).padStart(2, "0"),
   ].join("-");
+}
+
+function getMonthRange(monthValue: string) {
+  const [yearText, monthText] = monthValue.split("-");
+  const year = Number(yearText);
+  const month = Number(monthText);
+  if (!year || !month || month < 1 || month > 12) return getCurrentMonthRange();
+
+  return {
+    from: `${year}-${String(month).padStart(2, "0")}-01`,
+    to: `${year}-${String(new Date(year, month, 0).getDate()).padStart(2, "0")}`,
+  };
+}
+
+function getCurrentMonthValue() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function getMonthOptions() {
+  const now = new Date();
+  return Array.from({ length: 36 }, (_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth() - index, 1);
+    const value = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    const label = new Intl.DateTimeFormat("id-ID", {
+      month: "long",
+      year: "numeric",
+    }).format(date);
+    return { value, label };
+  });
+}
+
+function getCurrentMonthRange() {
+  return getMonthRange(getCurrentMonthValue());
+}
+
+/**
+ * Ambil bagian tanggal lokal dari nilai ISO/date API.
+ * Perbandingan YYYY-MM-DD secara leksikografis aman untuk format ini.
+ */
+function getTransferDateKey(value: string) {
+  if (!value) return "";
+  const match = String(value).match(/^\d{4}-\d{2}-\d{2}/);
+  return match ? match[0] : "";
 }
 
 function formatDate(value: string) {
@@ -329,6 +373,7 @@ export default function OutletTransferPage() {
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
 
   const [loading, setLoading] = useState(true);
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [saving, setSaving] = useState(false);
   const [receivingId, setReceivingId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
@@ -336,6 +381,10 @@ export default function OutletTransferPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [outletFilter, setOutletFilter] = useState<number | "ALL">("ALL");
+
+  // Filter tanggal default otomatis mengikuti bulan berjalan; dropdown dapat memilih bulan lain.
+  const [selectedMonth, setSelectedMonth] = useState(getCurrentMonthValue);
+  const [dateRange, setDateRange] = useState(getCurrentMonthRange);
 
   const [showCreate, setShowCreate] = useState(false);
   const [showDetail, setShowDetail] = useState(false);
@@ -511,14 +560,19 @@ export default function OutletTransferPage() {
       const matchesStatus =
         statusFilter === "ALL" || transfer.status === statusFilter;
 
+      const transferDateKey = getTransferDateKey(transfer.transferDate);
+      const matchesDate =
+        (!dateRange.from || (transferDateKey && transferDateKey >= dateRange.from)) &&
+        (!dateRange.to || (transferDateKey && transferDateKey <= dateRange.to));
+
       const matchesOutlet =
         currentUser?.role !== "ADMIN" ||
         outletFilter === "ALL" ||
         transfer.sourceOutletId === Number(outletFilter);
 
-      return matchesSearch && matchesStatus && matchesOutlet;
+      return matchesSearch && matchesStatus && matchesOutlet && matchesDate;
     });
-  }, [transfers, search, statusFilter, outletFilter, currentUser]);
+  }, [transfers, search, statusFilter, outletFilter, currentUser, dateRange]);
 
   const summary = useMemo(
     () => ({
@@ -532,6 +586,189 @@ export default function OutletTransferPage() {
     }),
     [filteredTransfers]
   );
+
+
+  // ===================================================
+  // EXPORT PDF - MENGIKUTI FILTER YANG SEDANG AKTIF
+  // ===================================================
+
+  async function downloadTransferPdf() {
+    if (exportingPdf || filteredTransfers.length === 0) return;
+
+    try {
+      setExportingPdf(true);
+      const [{ jsPDF }, autoTableModule] = await Promise.all([
+        import("jspdf"),
+        import("jspdf-autotable"),
+      ]);
+      const autoTable = autoTableModule.default;
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 12;
+      const generatedAt = new Date().toLocaleString("id-ID", {
+        day: "2-digit", month: "long", year: "numeric",
+        hour: "2-digit", minute: "2-digit",
+      });
+      const periodLabel = dateRange.from || dateRange.to
+        ? `${dateRange.from || "Awal"} s/d ${dateRange.to || "Sekarang"}`
+        : "Semua tanggal";
+      const outletLabel = currentUser?.role === "ADMIN"
+        ? (outletFilter === "ALL"
+          ? "Semua Outlet Asal"
+          : outlets.find((x) => x.id === Number(outletFilter))?.name || "Outlet terpilih")
+        : sourceOutlet?.name || "Outlet aktif";
+
+      const detailRows: (string | number)[][] = [];
+      filteredTransfers.forEach((transfer) => {
+        const destination = transfer.destinationOutlet || transfer.outlet;
+        if (!transfer.items.length) {
+          detailRows.push([
+            transfer.number, formatDate(transfer.transferDate),
+            transfer.sourceOutlet?.name || "-", destination?.name || "-",
+            "-", "-", 0, 0, 0, "-", "-", getStatusLabel(transfer.status),
+          ]);
+          return;
+        }
+        transfer.items.forEach((item) => {
+          const price = getItemPrice(item);
+          const remaining = Math.max(0, Number(item.qty || 0) - Number(item.receivedQty || 0));
+          const lineTotal = getItemTotal(item);
+          detailRows.push([
+            transfer.number, formatDate(transfer.transferDate),
+            transfer.sourceOutlet?.name || "-", destination?.name || "-",
+            item.barang.code || "-", item.barang.name || "-",
+            formatNumber(Number(item.qty || 0)),
+            formatNumber(Number(item.receivedQty || 0)),
+            formatNumber(remaining),
+            price === null ? "-" : formatCurrency(price),
+            lineTotal === null ? "-" : formatCurrency(lineTotal),
+            getStatusLabel(transfer.status),
+          ]);
+        });
+      });
+
+      const totalQty = filteredTransfers.reduce((sum, x) => sum + Number(x.totalQty || 0), 0);
+      const totalReceived = filteredTransfers.reduce((sum, x) => sum + Number(x.totalReceived || 0), 0);
+      const totalRemaining = filteredTransfers.reduce((sum, x) => sum + getTransferRemainingQty(x), 0);
+      const knownValues = filteredTransfers.map(getTransferValue);
+      const totalValue = knownValues.every((x) => x !== null)
+        ? knownValues.reduce((sum, x) => sum + Number(x || 0), 0)
+        : null;
+
+      doc.setProperties({
+        title: "Laporan Transfer Outlet",
+        subject: `Laporan transfer ${periodLabel}`,
+        author: "MGB Inventory",
+        creator: "MGB Inventory",
+      });
+      doc.setFillColor(24, 53, 45);
+      doc.rect(0, 0, pageWidth, 39, "F");
+      doc.setFillColor(73, 127, 112);
+      doc.rect(0, 36, pageWidth, 3, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(17);
+      doc.text("MGB INVENTORY", margin, 14);
+      doc.setFontSize(11);
+      doc.text("LAPORAN TRANSFER OUTLET", margin, 22);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(220, 235, 229);
+      doc.text(`Periode: ${periodLabel}   |   ${outletLabel}`, margin, 30);
+      doc.text(`Dicetak: ${generatedAt}`, pageWidth - margin, 30, { align: "right" });
+
+      const cardY = 46;
+      const cardGap = 4;
+      const cardW = (pageWidth - margin * 2 - cardGap * 3) / 4;
+      const cards = [
+        { label: "TOTAL TRANSAKSI", value: String(filteredTransfers.length) },
+        { label: "TOTAL QTY TRANSFER", value: formatNumber(totalQty) },
+        { label: "TOTAL QTY DITERIMA", value: formatNumber(totalReceived) },
+        { label: "SISA QTY", value: formatNumber(totalRemaining) },
+      ];
+      cards.forEach((card, index) => {
+        const x = margin + index * (cardW + cardGap);
+        doc.setFillColor(246, 249, 247);
+        doc.roundedRect(x, cardY, cardW, 19, 2, 2, "F");
+        doc.setDrawColor(220, 231, 225);
+        doc.roundedRect(x, cardY, cardW, 19, 2, 2, "S");
+        doc.setTextColor(100, 116, 110);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7);
+        doc.text(card.label, x + 4, cardY + 6);
+        doc.setTextColor(24, 53, 45);
+        doc.setFontSize(13);
+        doc.text(card.value, x + 4, cardY + 14.5);
+      });
+      doc.setTextColor(70, 82, 76);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      doc.text(
+        `Status: ${summary.sent} Dikirim  |  ${summary.partial} Sebagian  |  ${summary.received} Diterima`,
+        margin, 72
+      );
+      doc.text(
+        `Total nilai transfer: ${totalValue === null ? "Tidak tersedia (sebagian harga belum ada)" : formatCurrency(totalValue)}`,
+        pageWidth - margin, 72, { align: "right" }
+      );
+
+      autoTable(doc, {
+        startY: 77,
+        margin: { left: margin, right: margin, top: 13, bottom: 16 },
+        head: [[
+          "No. Transfer", "Tanggal", "Outlet Asal", "Outlet Tujuan",
+          "Kode", "Nama Barang", "Qty Transfer", "Qty Diterima",
+          "Sisa", "Harga Satuan", "Total Nilai", "Status",
+        ]],
+        body: detailRows,
+        theme: "grid",
+        styles: {
+          font: "helvetica", fontSize: 7, cellPadding: 2.2,
+          textColor: [51, 65, 60], lineColor: [226, 232, 229],
+          lineWidth: 0.15, overflow: "linebreak", valign: "middle",
+        },
+        headStyles: {
+          fillColor: [24, 53, 45], textColor: [255, 255, 255],
+          fontStyle: "bold", fontSize: 7, cellPadding: 3,
+        },
+        alternateRowStyles: { fillColor: [246, 249, 247] },
+        columnStyles: {
+          0: { cellWidth: 25, fontStyle: "bold" },
+          1: { cellWidth: 23 }, 2: { cellWidth: 27 }, 3: { cellWidth: 27 },
+          4: { cellWidth: 17 }, 5: { cellWidth: 37 },
+          6: { halign: "right", cellWidth: 17 },
+          7: { halign: "right", cellWidth: 17 },
+          8: { halign: "right", cellWidth: 14 },
+          9: { halign: "right", cellWidth: 24 },
+          10: { halign: "right", cellWidth: 25 },
+          11: { cellWidth: 20, fontStyle: "bold" },
+        },
+        didDrawPage: () => {
+          const pageNumber = doc.getNumberOfPages();
+          doc.setDrawColor(220, 228, 223);
+          doc.line(margin, pageHeight - 11, pageWidth - margin, pageHeight - 11);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          doc.setTextColor(120, 133, 126);
+          doc.text("MGB INVENTORY  •  Dokumen Internal & Rahasia", margin, pageHeight - 6);
+          doc.text(`Halaman ${pageNumber}`, pageWidth - margin, pageHeight - 6, { align: "right" });
+        },
+      });
+
+      const safeOutlet = outletLabel.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
+      const safePeriod = (selectedMonth === "CUSTOM"
+        ? `${dateRange.from || "all"}-${dateRange.to || "all"}`
+        : selectedMonth).replace(/[^a-z0-9-]/gi, "");
+      doc.save(`Laporan-Transfer-Outlet-${safeOutlet}-${safePeriod}.pdf`);
+    } catch (error) {
+      console.error("Gagal membuat PDF transfer:", error);
+      alert("PDF gagal dibuat. Pastikan jspdf dan jspdf-autotable sudah terpasang.");
+    } finally {
+      setExportingPdf(false);
+    }
+  }
+
 
   const createTotalQty = selectedItems.reduce(
     (sum, item) => sum + Number(item.qty || 0),
@@ -971,7 +1208,20 @@ export default function OutletTransferPage() {
                 </div>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={downloadTransferPdf}
+                  disabled={exportingPdf || loading || filteredTransfers.length === 0}
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-sm font-extrabold text-emerald-800 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {exportingPdf ? (
+                    <RefreshCw size={16} className="animate-spin" />
+                  ) : (
+                    <FileDown size={16} />
+                  )}
+                  {exportingPdf ? "Menyiapkan PDF..." : "Download PDF"}
+                </button>
                 <button
                   type="button"
                   onClick={loadData}
@@ -1079,52 +1329,166 @@ export default function OutletTransferPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 xl:flex-row">
-            <div className="relative flex-1">
-              <Search
-                size={17}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-              />
+          <div className="mb-3 flex flex-col gap-3">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
+              <div className="min-w-0 flex-1">
+                <label className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  Pencarian
+                </label>
+                <div className="relative">
+                  <Search
+                    size={17}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
 
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari nomor transfer atau outlet..."
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm outline-none focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-50"
-              />
+                  <input
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Cari nomor transfer atau outlet..."
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm outline-none focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-50"
+                  />
+                </div>
+              </div>
+
+              {currentUser?.role === "ADMIN" && (
+                <div className="lg:w-56">
+                  <label className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                    Outlet Asal
+                  </label>
+                  <select
+                    value={outletFilter}
+                    onChange={(e) =>
+                      setOutletFilter(
+                        e.target.value === "ALL" ? "ALL" : Number(e.target.value)
+                      )
+                    }
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400"
+                  >
+                    <option value="ALL">Semua Outlet</option>
+                    {outlets.map((outlet) => (
+                      <option key={outlet.id} value={outlet.id}>
+                        {outlet.code} - {outlet.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div className="lg:w-48">
+                <label className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  Status
+                </label>
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400"
+                >
+                  <option value="ALL">Semua Status</option>
+                  <option value="SENT">Dikirim</option>
+                  <option value="PARTIAL">Sebagian</option>
+                  <option value="RECEIVED">Diterima</option>
+                </select>
+              </div>
             </div>
 
-            {currentUser?.role === "ADMIN" && (
-              <select
-                value={outletFilter}
-                onChange={(e) =>
-                  setOutletFilter(
-                    e.target.value === "ALL" ? "ALL" : Number(e.target.value)
-                  )
-                }
-                className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400"
-              >
-                <option value="ALL">Semua Outlet</option>
+            <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-3">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-extrabold text-slate-800">
+                    Periode Transfer
+                  </div>
+                  <div className="mt-0.5 text-[10px] text-slate-500">
+                    Otomatis bulan berjalan, atau tentukan tanggal awal dan akhir secara manual.
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label="Pilih bulan transfer"
+                    value={selectedMonth}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setSelectedMonth(value);
+                      if (value === "CUSTOM") return;
+                      setDateRange(getMonthRange(value));
+                    }}
+                    className="h-9 min-w-[170px] rounded-lg border border-emerald-200 bg-white px-3 text-[11px] font-extrabold capitalize text-emerald-900 outline-none focus:border-emerald-400"
+                  >
+                    {getMonthOptions().map((month) => (
+                      <option key={month.value} value={month.value} className="capitalize">
+                        {month.label}
+                      </option>
+                    ))}
+                    <option value="CUSTOM">Rentang manual</option>
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedMonth(getCurrentMonthValue());
+                      setDateRange(getCurrentMonthRange());
+                    }}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-emerald-200 bg-white px-3 text-[11px] font-extrabold text-emerald-800 transition hover:bg-emerald-100"
+                  >
+                    <CalendarDays size={14} />
+                    Bulan berjalan
+                  </button>
+                </div>
+              </div>
 
-                {outlets.map((outlet) => (
-                  <option key={outlet.id} value={outlet.id}>
-                    {outlet.code} - {outlet.name}
-                  </option>
-                ))}
-              </select>
-            )}
-
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400"
-            >
-              <option value="ALL">Semua Status</option>
-              <option value="SENT">Dikirim</option>
-              <option value="PARTIAL">Sebagian</option>
-              <option value="RECEIVED">Diterima</option>
-            </select>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
+                <div>
+                  <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Dari tanggal
+                  </label>
+                  <input
+                    type="date"
+                    value={dateRange.from}
+                    max={dateRange.to || undefined}
+                    onChange={(e) => {
+                      setSelectedMonth("CUSTOM");
+                      setDateRange((prev) => ({ ...prev, from: e.target.value }));
+                    }}
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
+                  />
+                </div>
+                <div className="hidden pb-3 text-xs font-bold text-slate-400 sm:block">
+                  SAMPAI
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Sampai tanggal
+                  </label>
+                  <input
+                    type="date"
+                    value={dateRange.to}
+                    min={dateRange.from || undefined}
+                    onChange={(e) => {
+                      setSelectedMonth("CUSTOM");
+                      setDateRange((prev) => ({ ...prev, to: e.target.value }));
+                    }}
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
+                  />
+                </div>
+              </div>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[10px] font-medium text-slate-500">
+                  {dateRange.from && dateRange.to
+                    ? `Menampilkan ${dateRange.from} sampai ${dateRange.to}`
+                    : "Tanggal awal atau akhir yang kosong tidak membatasi periode."}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedMonth("CUSTOM");
+                    setDateRange({ from: "", to: "" });
+                  }}
+                  className="text-[10px] font-bold text-slate-500 underline decoration-dotted underline-offset-2 hover:text-emerald-700"
+                >
+                  Semua tanggal
+                </button>
+              </div>
+            </div>
           </div>
+
         </div>
 
         {/* TRANSFER TABLE */}
@@ -1177,6 +1541,8 @@ export default function OutletTransferPage() {
                   setSearch("");
                   setStatusFilter("ALL");
                   setOutletFilter("ALL");
+                  setSelectedMonth(getCurrentMonthValue());
+                  setDateRange(getCurrentMonthRange());
                 }}
                 className="mt-4 text-xs font-bold text-emerald-700"
               >

@@ -410,13 +410,13 @@ export async function GET(request: NextRequest) {
       await prisma.stockMutation.findMany({
         where: {
           outletId: null,
-          createdAt: {
+          trxDate: {
             lt: dateFrom,
           },
         },
         orderBy: [
           {
-            createdAt: "desc",
+            trxDate: "desc",
           },
           {
             id: "desc",
@@ -431,7 +431,7 @@ export async function GET(request: NextRequest) {
           stockAfter: true,
           reference: true,
           description: true,
-          createdAt: true,
+          trxDate: true,
         },
       });
 
@@ -440,7 +440,7 @@ export async function GET(request: NextRequest) {
       {
         id: number;
         stockAfter: number;
-        createdAt: Date;
+        trxDate: Date;
       }
     >();
 
@@ -449,7 +449,7 @@ export async function GET(request: NextRequest) {
         previousMutationByBarang.set(mutation.barangId, {
           id: mutation.id,
           stockAfter: toNumber(mutation.stockAfter),
-          createdAt: mutation.createdAt,
+          trxDate: mutation.trxDate,
         });
       }
     }
@@ -469,7 +469,7 @@ export async function GET(request: NextRequest) {
       await prisma.stockMutation.findMany({
         where: {
           outletId: null,
-          createdAt: {
+          trxDate: {
             gte: dateFrom,
             lte: dateTo,
           },
@@ -480,7 +480,7 @@ export async function GET(request: NextRequest) {
         },
         orderBy: [
           {
-            createdAt: "asc",
+            trxDate: "asc",
           },
           {
             id: "asc",
@@ -502,7 +502,7 @@ export async function GET(request: NextRequest) {
       await prisma.stockMutation.findMany({
         where: {
           outletId: null,
-          createdAt: {
+          trxDate: {
             lte: dateTo,
           },
           barang: {
@@ -512,7 +512,7 @@ export async function GET(request: NextRequest) {
         },
         orderBy: [
           {
-            createdAt: "desc",
+            trxDate: "desc",
           },
           {
             id: "desc",
@@ -522,7 +522,7 @@ export async function GET(request: NextRequest) {
           id: true,
           barangId: true,
           stockAfter: true,
-          createdAt: true,
+          trxDate: true,
         },
       });
 
@@ -531,7 +531,7 @@ export async function GET(request: NextRequest) {
       {
         id: number;
         stockAfter: number;
-        createdAt: Date;
+        trxDate: Date;
       }
     >();
 
@@ -540,7 +540,7 @@ export async function GET(request: NextRequest) {
         latestMutationByBarang.set(mutation.barangId, {
           id: mutation.id,
           stockAfter: toNumber(mutation.stockAfter),
-          createdAt: mutation.createdAt,
+          trxDate: mutation.trxDate,
         });
       }
     }
@@ -682,7 +682,7 @@ export async function GET(request: NextRequest) {
       group.transactions.push({
         id: mutation.id,
 
-        date: mutation.createdAt.toISOString(),
+        date: mutation.trxDate.toISOString(),
 
         direction,
 

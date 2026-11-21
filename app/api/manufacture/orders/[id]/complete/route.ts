@@ -409,21 +409,7 @@ function baseToStockUnit(
  *
  *   cost tetap.
  */
-function stockUnitCostToBaseCost(
-  costPerUnit: number,
-  conversionRate: number,
-): number {
-  if (
-    conversionRate <= 0
-  ) {
-    return 0;
-  }
 
-  return roundMoney(
-    costPerUnit /
-      conversionRate,
-  );
-}
 
 /*
  * ============================================================
@@ -680,6 +666,38 @@ export async function POST(
       return fail(
         "ID order tidak valid.",
       );
+    }
+
+    /*
+     * ========================================================
+     * ACTUAL PRODUCTION INPUT
+     * ========================================================
+     * producedQty = hasil jadi aktual (BASE UNIT output)
+     * materials = [{ itemId, actualQty }] dalam BASE UNIT bahan.
+     */
+    const body = await req.json().catch(() => ({}));
+    const requestedProducedQty = normalizeBaseQty(
+      finiteNumber(body?.producedQty),
+    );
+    const actualMaterialsInput = Array.isArray(body?.materials)
+      ? body.materials
+      : [];
+
+    if (!Number.isFinite(requestedProducedQty) || requestedProducedQty <= 0) {
+      return fail("Hasil produksi aktual harus lebih besar dari 0.");
+    }
+
+    const actualMaterialMap = new Map<number, number>();
+    for (const entry of actualMaterialsInput) {
+      const itemId = Number(entry?.itemId);
+      const actualQty = normalizeBaseQty(finiteNumber(entry?.actualQty));
+      if (!Number.isInteger(itemId) || itemId <= 0 || !Number.isFinite(actualQty) || actualQty <= 0) {
+        return fail("Setiap bahan harus memiliki pemakaian aktual lebih besar dari 0.");
+      }
+      if (actualMaterialMap.has(itemId)) {
+        return fail("Data pemakaian aktual mengandung bahan duplikat.");
+      }
+      actualMaterialMap.set(itemId, actualQty);
     }
 
     /*
@@ -980,11 +998,8 @@ export async function POST(
            * ==================================================
            */
 
-          const qtyProduced =
-            normalizeBaseQty(
-              plannedBatchQty *
-                outputQtyBom,
-            );
+          // Hasil aktual dari operational menjadi jumlah output yang masuk stok.
+          const qtyProduced = requestedProducedQty;
 
           if (
             qtyProduced <= 0
@@ -1030,6 +1045,19 @@ export async function POST(
             throw new Error(
               "Manufacture Order belum memiliki bahan produksi.",
             );
+          }
+
+          if (actualMaterialMap.size !== order.items.length) {
+            throw new Error(
+              "Pemakaian aktual semua bahan wajib diisi sebelum produksi diselesaikan.",
+            );
+          }
+          for (const item of order.items) {
+            if (!actualMaterialMap.has(item.id)) {
+              throw new Error(
+                `Pemakaian aktual ${item.barang?.name || item.barangId} belum diisi.`,
+              );
+            }
           }
 
           /*
@@ -1227,6 +1255,7 @@ export async function POST(
             stockBeforeBase: number;
 
             qtyOut: number;
+            qtyOutUnit: number;
 
             stockAfterBase: number;
             stockAfterUnit: number;
@@ -1236,8 +1265,7 @@ export async function POST(
             conversionRate: number;
 
             unitPrice: number;
-            baseUnitPrice: number;
-          }> = [];
+                }> = [];
 
           for (
             const item of order.items
@@ -1256,9 +1284,7 @@ export async function POST(
 
             const qty =
               normalizeBaseQty(
-                finiteNumber(
-                  item.plannedQty,
-                ),
+                finiteNumber(actualMaterialMap.get(item.id)),
               );
 
             if (
@@ -1540,13 +1566,6 @@ export async function POST(
                   ) ||
                   0,
               );
-
-            const baseUnitPrice =
-              stockUnitCostToBaseCost(
-                unitPrice,
-                conversionRate,
-              );
-
             materialChecks.push({
               itemId:
                 item.id,
@@ -1569,6 +1588,12 @@ export async function POST(
               qtyOut:
                 qty,
 
+              qtyOutUnit:
+                baseToStockUnit(
+                  qty,
+                  conversionRate,
+                ),
+
               stockAfterBase:
                 afterBase,
 
@@ -1582,8 +1607,6 @@ export async function POST(
               conversionRate,
 
               unitPrice,
-
-              baseUnitPrice,
             });
           }
 
@@ -1652,8 +1675,8 @@ export async function POST(
              * STOCK CARD
              * ------------------------------------------------
              *
-             * Semua quantity transaksi manufacture
-             * dicatat dalam BASE UNIT.
+             * StockCard mengikuti saldo OutletStock:
+             * quantity dan balance dicatat dalam UNIT barang.
              */
 
             await tx.stockCard.create(
@@ -1689,22 +1712,22 @@ export async function POST(
                     0,
 
                   qtyOut:
-                    material.qtyOut,
+                    material.qtyOutUnit,
 
                   balance:
-                    material.stockAfterBase,
+                    material.stockAfterUnit,
 
                   unitPrice:
-                    material.baseUnitPrice,
+                    material.unitPrice,
 
                   totalValue:
                     roundMoney(
-                      material.qtyOut *
-                        material.baseUnitPrice,
+                      material.qtyOutUnit *
+                        material.unitPrice,
                     ),
 
                   note:
-                    `Konsumsi Manufacture ${order.number} • Outlet ${order.outlet.name} • ${material.qtyOut} ${material.baseUnit} • Stock ${material.stockBeforeUnit} ${material.unit} → ${material.stockAfterUnit} ${material.unit}`,
+                    `Konsumsi Manufacture ${order.number} • Outlet ${order.outlet.name} • ${material.qtyOutUnit} ${material.unit} (ekuivalen ${material.qtyOut} ${material.baseUnit}) • Stock ${material.stockBeforeUnit} ${material.unit} → ${material.stockAfterUnit} ${material.unit}`,
                 },
               },
             );
@@ -1714,7 +1737,8 @@ export async function POST(
              * STOCK MUTATION
              * ------------------------------------------------
              *
-             * qty / before / after = BASE UNIT.
+             * qty / before / after = UNIT BARANG.
+             * StockMutation mengikuti kontrak OutletStock dan ledger.
              */
 
             await tx.stockMutation.create({
@@ -1729,13 +1753,13 @@ export async function POST(
                   "MANUFACTURE_CONSUME",
 
                 qty:
-                  material.qtyOut,
+                  material.qtyOutUnit,
 
                 stockBefore:
-                  material.stockBeforeBase,
+                  material.stockBeforeUnit,
 
                 stockAfter:
-                  material.stockAfterBase,
+                  material.stockAfterUnit,
 
                 reference:
                   order.number,
@@ -1744,7 +1768,7 @@ export async function POST(
                   transactionDate,
 
                 description:
-                  `Konsumsi bahan Manufacture ${order.number} • Outlet ${order.outlet.name} • ${material.qtyOut} ${material.baseUnit} • Stock ${material.stockBeforeUnit} ${material.unit} → ${material.stockAfterUnit} ${material.unit}`,
+                  `Konsumsi bahan Manufacture ${order.number} • Outlet ${order.outlet.name} • ${material.qtyOutUnit} ${material.unit} (ekuivalen ${material.qtyOut} ${material.baseUnit}) • Stock ${material.stockBeforeUnit} ${material.unit} → ${material.stockAfterUnit} ${material.unit}`,
               },
             });
           }
@@ -1809,6 +1833,12 @@ export async function POST(
               outputConversionRate,
             );
 
+          const qtyProducedUnit =
+            baseToStockUnit(
+              qtyProduced,
+              outputConversionRate,
+            );
+
           /*
            * ------------------------------------------------
            * UPDATE OUTPUT OUTLET STOCK
@@ -1852,14 +1882,7 @@ export async function POST(
                 ) ||
                 0,
             );
-
-          const outputBaseUnitPrice =
-            stockUnitCostToBaseCost(
-              outputUnitPrice,
-              outputConversionRate,
-            );
-
-          /*
+/*
            * ------------------------------------------------
            * STOCK CARD OUTPUT
            * ------------------------------------------------
@@ -1895,25 +1918,25 @@ export async function POST(
                   `OUTLET:${order.outlet.code}`,
 
                 qtyIn:
-                  qtyProduced,
+                  qtyProducedUnit,
 
                 qtyOut:
                   0,
 
                 balance:
-                  afterOutputBase,
+                  afterOutputUnit,
 
                 unitPrice:
-                  outputBaseUnitPrice,
+                  outputUnitPrice,
 
                 totalValue:
                   roundMoney(
-                    qtyProduced *
-                      outputBaseUnitPrice,
+                    qtyProducedUnit *
+                      outputUnitPrice,
                   ),
 
                 note:
-                  `Hasil Manufacture ${order.number} • Outlet ${order.outlet.name} • ${qtyProduced} ${outputBaseUnit} • ${plannedBatchQty} batch × ${outputQtyBom} ${outputBaseUnit} • Stock ${beforeOutputUnit} ${outputUnit} → ${afterOutputUnit} ${outputUnit}`,
+                  `Hasil aktual Manufacture ${order.number} • Outlet ${order.outlet.name} • ${qtyProducedUnit} ${outputUnit} (ekuivalen ${qtyProduced} ${outputBaseUnit}) • Standar BOM ${plannedBatchQty} batch × ${outputQtyBom} ${outputBaseUnit} • Stock ${beforeOutputUnit} ${outputUnit} → ${afterOutputUnit} ${outputUnit}`,
               },
             },
           );
@@ -1938,13 +1961,13 @@ export async function POST(
                 "MANUFACTURE_OUTPUT",
 
               qty:
-                qtyProduced,
+                qtyProducedUnit,
 
               stockBefore:
-                beforeOutputBase,
+                beforeOutputUnit,
 
               stockAfter:
-                afterOutputBase,
+                afterOutputUnit,
 
               reference:
                 order.number,
@@ -1953,7 +1976,7 @@ export async function POST(
                 transactionDate,
 
               description:
-                `Output Manufacture ${order.number} • Outlet ${order.outlet.name} • ${qtyProduced} ${outputBaseUnit} • ${plannedBatchQty} batch × ${outputQtyBom} ${outputBaseUnit} • Stock ${beforeOutputUnit} ${outputUnit} → ${afterOutputUnit} ${outputUnit}`,
+                `Output aktual Manufacture ${order.number} • Outlet ${order.outlet.name} • ${qtyProducedUnit} ${outputUnit} (ekuivalen ${qtyProduced} ${outputBaseUnit}) • Standar BOM ${plannedBatchQty} batch × ${outputQtyBom} ${outputBaseUnit} • Stock ${beforeOutputUnit} ${outputUnit} → ${afterOutputUnit} ${outputUnit}`,
             },
           });
 
@@ -2080,6 +2103,12 @@ export async function POST(
               produced:
                 qtyProduced,
 
+              standardProduced:
+                normalizeBaseQty(plannedBatchQty * outputQtyBom),
+
+              outputVariance:
+                normalizeBaseQty(qtyProduced - plannedBatchQty * outputQtyBom),
+
               producedUnit:
                 outputBaseUnit,
 
@@ -2122,6 +2151,12 @@ export async function POST(
 
                   qtyOut:
                     material.qtyOut,
+
+                  plannedQty:
+                    normalizeBaseQty(finiteNumber(order.items.find((item) => item.id === material.itemId)?.plannedQty)),
+
+                  varianceQty:
+                    normalizeBaseQty(material.qtyOut - finiteNumber(order.items.find((item) => item.id === material.itemId)?.plannedQty)),
 
                   stockAfter:
                     material.stockAfterUnit,

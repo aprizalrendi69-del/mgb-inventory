@@ -412,11 +412,98 @@ function validateTransferItems(
 // status       = RECEIVED
 // =====================================================
 
-function buildPurchaseItems(
-  purchaseItems: any[]
+// =====================================================
+// HARGA TRANSAKSI TERAKHIR DI OUTLET TUJUAN
+//
+// Jika harga pada dokumen sumber masih 0, gunakan harga transaksi
+// masuk terakhir untuk barang yang sama di outlet tujuan.
+// StockCard OUTLET_TRANSFER_IN menyimpan warehouse dengan format
+// OUTLET:{kode outlet} dan unitPrice sebagai harga transaksi.
+//
+// Fallback hanya digunakan jika outlet belum memiliki transaksi
+// masuk berharga: OutletStock.averageCost, Inventory.averageCost,
+// Inventory.lastPurchase, lalu Barang.purchasePrice.
+// =====================================================
+
+async function getLatestOutletStoredPrice(
+  outletId: number,
+  outletCode: string,
+  barangId: number,
+  excludeReferenceId?: number,
+  db: any = prisma,
 ) {
-  return purchaseItems.map(
-    (item) => {
+  const stockCardWhere: any = {
+    barangId,
+    warehouse: `OUTLET:${outletCode}`,
+    qtyIn: { gt: 0 },
+    unitPrice: { gt: 0 },
+  };
+
+  if (excludeReferenceId) {
+    stockCardWhere.NOT = { referenceId: excludeReferenceId };
+  }
+
+  const latestCard = await db.stockCard.findFirst({
+    where: stockCardWhere,
+    orderBy: [
+      { trxDate: "desc" },
+      { id: "desc" },
+    ],
+    select: {
+      unitPrice: true,
+      trxDate: true,
+      trxNumber: true,
+    },
+  });
+
+  if (Number(latestCard?.unitPrice ?? 0) > 0) {
+    return roundMoney(Number(latestCard.unitPrice));
+  }
+
+  const outletStock = await db.outletStock.findUnique({
+    where: {
+      outletId_barangId: {
+        outletId,
+        barangId,
+      },
+    },
+    select: { averageCost: true },
+  });
+
+  if (Number(outletStock?.averageCost ?? 0) > 0) {
+    return roundMoney(Number(outletStock.averageCost));
+  }
+
+  const inventory = await db.inventory.findUnique({
+    where: { barangId },
+    select: {
+      averageCost: true,
+      lastPurchase: true,
+    },
+  });
+
+  if (Number(inventory?.averageCost ?? 0) > 0) {
+    return roundMoney(Number(inventory.averageCost));
+  }
+
+  if (Number(inventory?.lastPurchase ?? 0) > 0) {
+    return roundMoney(Number(inventory.lastPurchase));
+  }
+
+  const barang = await db.barang.findUnique({
+    where: { id: barangId },
+    select: { purchasePrice: true },
+  });
+
+  return roundMoney(Number(barang?.purchasePrice ?? 0));
+}
+
+async function buildPurchaseItems(
+  purchaseItems: any[],
+  outlet: { id: number; code: string }
+) {
+  const builtItems = await Promise.all(
+    purchaseItems.map(async (item) => {
       const qty = roundQty(
         Number(item.qty ?? 0)
       );
@@ -427,27 +514,21 @@ function buildPurchaseItems(
         )
       );
 
-      const price = roundMoney(
+      const storedPrice = roundMoney(
         Number(item.price ?? 0)
       );
 
-      const storedSubtotal =
-        Number(item.subtotal ?? 0);
+      const price = storedPrice > 0
+        ? storedPrice
+        : await getLatestOutletStoredPrice(
+            outlet.id,
+            outlet.code,
+            item.barangId,
+          );
 
-      const calculatedSubtotal =
-        roundMoney(
-          qty * price
-        );
-
-      const subtotal =
-        Number.isFinite(
-          storedSubtotal
-        ) &&
-        storedSubtotal >= 0
-          ? roundMoney(
-              storedSubtotal
-            )
-          : calculatedSubtotal;
+      // Harga hasil fallback harus ikut menjadi dasar subtotal.
+      // Jangan memakai subtotal lama karena dapat masih bernilai 0.
+      const subtotal = roundMoney(qty * price);
 
       // =================================================
       // REMAINING
@@ -524,8 +605,10 @@ function buildPurchaseItems(
 
         isPartial,
       };
-    }
+    })
   );
+
+  return builtItems;
 }
 
 // =====================================================
@@ -534,11 +617,13 @@ function buildPurchaseItems(
 // ITEM VOID TETAP DIKIRIM KE FRONTEND.
 // =====================================================
 
-function buildTransferItems(
-  transferItems: any[]
+async function buildTransferItems(
+  transferItems: any[],
+  outlet: { id: number; code: string },
+  transferId: number
 ) {
-  return transferItems.map(
-    (item) => {
+  const builtItems = await Promise.all(
+    transferItems.map(async (item) => {
       const qty = roundQty(
         Number(item.qty ?? 0)
       );
@@ -549,13 +634,22 @@ function buildTransferItems(
         )
       );
 
-      const price = roundMoney(
-        Number(
-          item.barang
-            ?.purchasePrice ??
-            0
-        )
+      const storedPrice = roundMoney(
+        Number(item.unitPrice ?? 0)
       );
+
+      // Jika transfer dikirim tanpa harga (unitPrice = 0), gunakan
+      // harga transaksi masuk terakhir milik OUTLET TUJUAN untuk
+      // barang yang sama. Kartu dari dokumen transfer ini sendiri
+      // dikecualikan agar tidak membaca nilai yang sedang dihitung.
+      const price = storedPrice > 0
+        ? storedPrice
+        : await getLatestOutletStoredPrice(
+            outlet.id,
+            outlet.code,
+            item.barangId,
+            transferId,
+          );
 
       const subtotal = roundMoney(
         qty * price
@@ -644,8 +738,10 @@ function buildTransferItems(
           receivedQty > 0 &&
           receivedQty < qty,
       };
-    }
+    })
   );
+
+  return builtItems;
 }
 
 // =====================================================
@@ -942,9 +1038,9 @@ export async function GET(
     // BUILD PURCHASE RESPONSE
     // =====================================================
 
-    function createPurchaseResponse(
-      purchase: any
-    ) {
+async function createPurchaseResponse(
+  purchase: any
+) {
       if (!purchase.outlet) {
         return {
           error: jsonError(
@@ -990,8 +1086,12 @@ export async function GET(
       }
 
       const items =
-        buildPurchaseItems(
-          purchase.items
+        await buildPurchaseItems(
+          purchase.items,
+          {
+            id: purchase.outlet.id,
+            code: purchase.outlet.code,
+          }
         );
 
       // =================================================
@@ -1557,9 +1657,9 @@ export async function GET(
     // BUILD TRANSFER RESPONSE
     // =====================================================
 
-    function createTransferResponse(
-      transfer: any
-    ) {
+async function createTransferResponse(
+  transfer: any
+) {
       if (!transfer.outlet) {
         return {
           error: jsonError(
@@ -1607,8 +1707,13 @@ export async function GET(
       }
 
       const items =
-        buildTransferItems(
-          transfer.items
+        await buildTransferItems(
+          transfer.items,
+          {
+            id: transfer.outlet.id,
+            code: transfer.outlet.code,
+          },
+          transfer.id
         );
 
       // =================================================
@@ -2012,10 +2117,10 @@ export async function GET(
         );
       }
 
-      const result =
-        createPurchaseResponse(
-          purchase
-        );
+const result =
+  await createPurchaseResponse(
+    purchase
+  );
 
       if (result.error) {
         return result.error;
@@ -2047,10 +2152,10 @@ export async function GET(
         );
       }
 
-      const result =
-        createTransferResponse(
-          transfer
-        );
+const result =
+  await createTransferResponse(
+    transfer
+  );
 
       if (result.error) {
         return result.error;
@@ -2083,10 +2188,10 @@ export async function GET(
         );
 
       if (purchase) {
-        const result =
-          createPurchaseResponse(
-            purchase
-          );
+const result =
+  createPurchaseResponse(
+    purchase
+  );
 
         if (result.error) {
           return result.error;
@@ -2108,10 +2213,10 @@ export async function GET(
         );
 
       if (transfer) {
-        const result =
-          createTransferResponse(
-            transfer
-          );
+const result =
+  await createTransferResponse(
+    transfer
+  );
 
         if (result.error) {
           return result.error;
@@ -2153,6 +2258,362 @@ export async function GET(
       {
         status: 500,
       }
+    );
+  }
+}
+// =====================================================
+// PATCH HARGA ITEM BARANG MASUK
+//
+// Hanya ADMIN (Admin Pusat) yang dapat mengubah harga.
+// Harga disimpan ke sumber transaksi aslinya agar dibaca
+// kembali oleh detail dan laporan yang menggunakan sumber itu.
+// Qty, saldo stok, dan status penerimaan tidak diubah.
+// =====================================================
+
+export async function PATCH(
+  request: NextRequest,
+  context: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  try {
+    const user = await getCurrentUser();
+
+    if (!user) {
+      return jsonError("Tidak login", 401);
+    }
+
+    if (!user.active) {
+      return jsonError("User tidak aktif", 403);
+    }
+
+    const role = String(user.role || "").trim().toUpperCase();
+    if (role !== "ADMIN") {
+      return jsonError(
+        "Hanya Admin Pusat yang dapat mengubah harga barang masuk.",
+        403
+      );
+    }
+
+    const params = await context.params;
+    const parsed = parseSourceKey(String(params?.id || ""));
+    if (!parsed) {
+      return jsonError("ID barang masuk tidak valid", 400);
+    }
+
+    const body = await request.json().catch(() => null);
+    const itemId = Number(body?.itemId);
+    const rawPrice = body?.price;
+    const price = Number(rawPrice);
+
+    if (!Number.isInteger(itemId) || itemId <= 0) {
+      return jsonError("ID item penerimaan tidak valid", 400);
+    }
+
+    if (
+      rawPrice === null ||
+      rawPrice === undefined ||
+      String(rawPrice).trim() === "" ||
+      !Number.isFinite(price) ||
+      price < 0
+    ) {
+      return jsonError("Harga harus berupa angka nol atau lebih", 400);
+    }
+
+    const normalizedPrice = roundMoney(price);
+
+    const result = await prisma.$transaction(async (tx) => {
+      // Harga 0 pada input berarti gunakan harga transaksi terakhir
+      // yang sudah tersimpan di outlet tujuan. Nilai efektif ini kemudian
+      // disimpan ke item sumber agar laporan ikut membaca harga yang sama.
+      const resolvePriceForOutlet = async (
+        outletId: number,
+        barangId: number,
+        excludeReferenceId?: number,
+      ) => {
+        const outlet = await tx.outlet.findUnique({
+          where: { id: outletId },
+          select: { id: true, code: true },
+        });
+        if (!outlet) {
+          throw new Error("Outlet tujuan tidak ditemukan.");
+        }
+        if (normalizedPrice > 0) return normalizedPrice;
+        return await getLatestOutletStoredPrice(
+          outlet.id,
+          outlet.code,
+          barangId,
+          excludeReferenceId,
+          tx,
+        );
+      };
+      // -------------------------------------------------
+      // PURCHASE SUPPLIER
+      // -------------------------------------------------
+      const updatePurchasePrice = async (purchaseId: number) => {
+        const item = await tx.outletPurchaseItem.findFirst({
+          where: {
+            id: itemId,
+            purchaseId,
+          },
+          include: {
+            purchase: {
+              select: {
+                id: true,
+                status: true,
+                outletId: true,
+              },
+            },
+          },
+        });
+
+        if (!item) return null;
+        if (Number(item.receivedQty || 0) <= 0) {
+          throw new Error("Harga hanya dapat diubah untuk item yang sudah diterima.");
+        }
+
+        const effectivePrice = await resolvePriceForOutlet(
+          item.purchase.outletId,
+          item.barangId,
+        );
+
+        const receipt = await tx.outletReceipt.findFirst({
+          where: { purchaseId },
+          orderBy: { receiptDate: "desc" },
+          select: { id: true, number: true },
+        });
+
+        if (!receipt) {
+          throw new Error("Dokumen Receipt untuk Purchase ini tidak ditemukan.");
+        }
+
+        const purchaseSubtotal = roundMoney(
+          Number(item.qty || 0) * effectivePrice
+        );
+        const receiptItems = await tx.outletReceiptItem.findMany({
+          where: {
+            receiptId: receipt.id,
+            barangId: item.barangId,
+          },
+          orderBy: { id: "asc" },
+        });
+        const matchedReceiptItem =
+          receiptItems.find(
+            (receiptItem) =>
+              Math.abs(
+                Number(receiptItem.qty || 0) -
+                Number(item.receivedQty || 0)
+              ) <= 0.000001
+          ) ?? receiptItems[0];
+
+        if (!matchedReceiptItem) {
+          throw new Error("Receipt Item untuk barang ini tidak ditemukan.");
+        }
+
+        await tx.outletPurchaseItem.update({
+          where: { id: item.id },
+          data: {
+            price: effectivePrice,
+            subtotal: purchaseSubtotal,
+          },
+        });
+
+        const receiptSubtotal = roundMoney(
+          Number(matchedReceiptItem.qty || 0) * effectivePrice
+        );
+        await tx.outletReceiptItem.update({
+          where: { id: matchedReceiptItem.id },
+          data: {
+            price: effectivePrice,
+            subtotal: receiptSubtotal,
+          },
+        });
+
+        // Sinkronkan total PO supaya laporan yang membaca total
+        // transaksi tidak tetap menggunakan nilai sebelum koreksi.
+        const allPurchaseItems = await tx.outletPurchaseItem.findMany({
+          where: { purchaseId },
+          select: { subtotal: true },
+        });
+        const purchaseTotal = roundMoney(
+          allPurchaseItems.reduce(
+            (sum, current) => sum + Number(current.subtotal || 0),
+            0
+          )
+        );
+        await tx.outletPurchase.update({
+          where: { id: purchaseId },
+          data: { total: purchaseTotal },
+        });
+
+        return {
+          price: effectivePrice,
+          subtotal: receiptSubtotal,
+          source: "PURCHASE" as const,
+          receiptNumber: receipt.number,
+        };
+      };
+
+      if (parsed.source === "PURCHASE") {
+        const updated = await updatePurchasePrice(parsed.id);
+        if (!updated) throw new Error("Item Purchase tidak ditemukan.");
+        return updated;
+      }
+
+      if (parsed.source === "NUMERIC") {
+        const purchaseItem = await tx.outletPurchaseItem.findFirst({
+          where: { id: itemId, purchaseId: parsed.id },
+          select: { id: true },
+        });
+        if (purchaseItem) {
+          return await updatePurchasePrice(parsed.id);
+        }
+      }
+
+      // -------------------------------------------------
+      // TRANSFER GUDANG -> OUTLET / ANTAR OUTLET
+      // -------------------------------------------------
+      const transferId = parsed.id;
+      const transferItem = await tx.outletTransferItem.findFirst({
+        where: {
+          id: itemId,
+          transferId,
+        },
+        include: {
+          transfer: {
+            select: {
+              id: true,
+              number: true,
+              status: true,
+              outletId: true,
+              sourceOutletId: true,
+              remarks: true,
+            },
+          },
+        },
+      });
+
+      if (!transferItem) {
+        throw new Error("Item transfer tidak ditemukan.");
+      }
+      if (transferItem.voided) {
+        throw new Error("Harga item VOID tidak dapat diubah.");
+      }
+      if (Number(transferItem.receivedQty || 0) <= 0) {
+        throw new Error("Harga hanya dapat diubah untuk item yang sudah diterima.");
+      }
+
+      const effectivePrice = await resolvePriceForOutlet(
+        transferItem.transfer.outletId,
+        transferItem.barangId,
+        transferId,
+      );
+
+      await tx.outletTransferItem.update({
+        where: { id: transferItem.id },
+        data: { unitPrice: effectivePrice },
+      });
+
+      const transferSubtotal = roundMoney(
+        Number(transferItem.receivedQty || 0) * effectivePrice
+      );
+
+      // StockCard penerimaan outlet: hanya nilai harga yang diperbarui.
+      const inboundCards = await tx.stockCard.findMany({
+        where: {
+          referenceId: transferId,
+          barangId: transferItem.barangId,
+          qtyIn: { gt: 0 },
+          trxType: "OUTLET_TRANSFER_IN",
+        },
+        select: { id: true, qtyIn: true },
+      });
+      for (const card of inboundCards) {
+        await tx.stockCard.update({
+          where: { id: card.id },
+          data: {
+            unitPrice: effectivePrice,
+            totalValue: roundMoney(Number(card.qtyIn || 0) * effectivePrice),
+          },
+        });
+      }
+
+      // Untuk kiriman Gudang Pusat, transfer juga mereferensikan
+      // dokumen Delivery melalui remarks. Sinkronkan sumber DeliveryItem
+      // dan StockCard gudang agar laporan yang membaca Delivery ikut benar.
+      let deliveryNumber: string | null = null;
+      const remarks = String(transferItem.transfer.remarks || "").trim();
+      const deliveryMatch = remarks.match(/Pengiriman dari gudang\s*-\s*(.+)$/i);
+      if (!transferItem.transfer.sourceOutletId && deliveryMatch?.[1]) {
+        deliveryNumber = deliveryMatch[1].trim();
+      }
+
+      if (deliveryNumber) {
+        const delivery = await tx.delivery.findFirst({
+          where: {
+            number: deliveryNumber,
+            outletId: transferItem.transfer.outletId,
+          },
+          select: { id: true },
+        });
+
+        if (delivery) {
+          const deliveryItems = await tx.deliveryItem.findMany({
+            where: {
+              deliveryId: delivery.id,
+              barangId: transferItem.barangId,
+            },
+            select: { id: true, qty: true },
+          });
+
+          for (const deliveryItem of deliveryItems) {
+            await tx.deliveryItem.update({
+              where: { id: deliveryItem.id },
+              data: {
+                price: effectivePrice,
+                subtotal: roundMoney(Number(deliveryItem.qty || 0) * effectivePrice),
+              },
+            });
+          }
+
+          const outboundCards = await tx.stockCard.findMany({
+            where: {
+              referenceId: delivery.id,
+              barangId: transferItem.barangId,
+              qtyOut: { gt: 0 },
+            },
+            select: { id: true, qtyOut: true },
+          });
+          for (const card of outboundCards) {
+            await tx.stockCard.update({
+              where: { id: card.id },
+              data: {
+                unitPrice: effectivePrice,
+                totalValue: roundMoney(Number(card.qtyOut || 0) * effectivePrice),
+              },
+            });
+          }
+        }
+      }
+
+      return {
+        price: effectivePrice,
+        subtotal: transferSubtotal,
+        source: "TRANSFER" as const,
+        transferNumber: transferItem.transfer.number,
+      };
+    });
+
+    return NextResponse.json({
+      success: true,
+      message: "Harga barang masuk berhasil diperbarui. Jika harga yang dikirim 0, sistem menggunakan harga transaksi terakhir outlet tujuan.",
+      ...result,
+    });
+  } catch (error: any) {
+    console.error("PATCH HARGA BARANG MASUK ERROR:", error);
+    return jsonError(
+      error?.message || "Gagal menyimpan harga barang masuk.",
+      400
     );
   }
 }

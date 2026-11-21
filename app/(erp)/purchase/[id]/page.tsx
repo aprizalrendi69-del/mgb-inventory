@@ -1215,7 +1215,7 @@ return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/35 dark:te
     return "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/35 dark:text-red-300 dark:border-red-800/60";
 
   default:
-    return "bg-[#F7FAF9] dark:bg-[#121D19] text-gray-200 border-[#D5E3DE] dark:border-[#29483F]";
+    return "bg-[#F7FAF9] dark:bg-[#121D19] text-gray-700 dark:text-gray-200 border-[#D5E3DE] dark:border-[#29483F]";
 }
 
 }
@@ -2066,7 +2066,7 @@ isInitialTempoModal
 
 if (loading) {
 return (
-<div className={`${isDarkMode ? "dark" : ""} dark-theme-scope min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.10),transparent_30%),#0B1210]`}>
+<div className={`${isDarkMode ? "dark" : ""} dark-theme-scope min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.13),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.05),transparent_28%),#F4F8F6] dark:bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.14),transparent_30%),#0B1210]`}>
 <div className="flex min-h-screen items-center justify-center p-6">
 <div className="w-full max-w-sm rounded-[28px] border border-[#D5E3DE] dark:border-[#29483F] bg-[white] dark:bg-[#101815] p-8 text-center shadow-[0_20px_60px_rgba(24,53,45,0.08)]">
 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E3F0EB] dark:bg-[#19332B]">
@@ -2100,7 +2100,7 @@ className="animate-spin text-[#3E806D] dark:text-[#5FA18E]"
 
 if (!purchase) {
 return (
-<div className={`${isDarkMode ? "dark" : ""} dark-theme-scope min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.10),transparent_30%),#0B1210] p-6 md:p-8`}>
+<div className={`${isDarkMode ? "dark" : ""} dark-theme-scope min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.13),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.05),transparent_28%),#F4F8F6] dark:bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.14),transparent_30%),#0B1210] p-6 md:p-8`}>
 <div className="flex min-h-[70vh] items-center justify-center">
 <div className="w-full max-w-lg rounded-[30px] border border-[#D5E3DE] dark:border-[#29483F] bg-[white] dark:bg-[#101815] p-10 text-center shadow-[0_20px_60px_rgba(24,53,45,0.08)]">
 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF2EF] dark:bg-[#182722] text-gray-400">
@@ -2194,7 +2194,7 @@ purchase.status
 );
 
 return (
-<div className={`${isDarkMode ? "dark" : ""} dark-theme-scope min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.10),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.05),transparent_25%),#0B1210]`}>
+<div className={`${isDarkMode ? "dark" : ""} dark-theme-scope min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.13),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.05),transparent_28%),#F4F8F6] dark:bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.14),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.08),transparent_25%),#0B1210]`}>
 
   <div className="h-1 w-full bg-gradient-to-r from-[#183A31] via-[#5FA18E] to-[#8EB8A9]" />
 
@@ -2204,7 +2204,7 @@ return (
       <button
         type="button"
         onClick={() => router.push("/purchase")}
-        className="inline-flex items-center gap-2 rounded-xl border border-[#D5E3DE] dark:border-[#29483F] bg-[#14221E] px-4 py-2.5 text-sm font-bold text-[#24483E] dark:text-[#D9E9E3] shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition hover:border-[#5FA18E] hover:bg-[#1A2D27] hover:text-white"
+        className="inline-flex items-center gap-2 rounded-xl border border-[#D5E3DE] dark:border-[#29483F] bg-white dark:bg-[#14221E] px-4 py-2.5 text-sm font-bold text-[#24483E] dark:text-[#D9E9E3] shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition hover:border-[#5FA18E] hover:bg-[#1A2D27] hover:text-white"
       >
         <ArrowLeft size={17} />
         Kembali
@@ -2228,7 +2228,7 @@ return (
 
             <div className="flex min-w-0 items-center gap-4">
 
-              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#142820] text-white shadow-xl shadow-[#E8F2EE]/15">
+              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#2E6656] dark:bg-[#142820] text-white shadow-xl shadow-[#E8F2EE]/15">
                 <ShoppingCartIcon />
 
                 <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#101815] bg-[#5FA18E]">
@@ -2498,7 +2498,7 @@ return (
     ===================================================== */}
 
     {isDraft && (
-      <div className="mb-6 overflow-hidden rounded-[24px] border border-amber-800/60 bg-gradient-to-r from-amber-50 to-[#101815] shadow-sm">
+      <div className="mb-6 overflow-hidden rounded-[24px] border border-amber-800/60 bg-gradient-to-r from-amber-50 to-white dark:to-[#101815] shadow-sm">
 
         <div className="flex items-start gap-4 p-5">
 
@@ -2658,7 +2658,7 @@ return (
     ===================================================== */}
 
     {isTempoPaid && (
-      <div className="mb-6 overflow-hidden rounded-[24px] border border-emerald-800/60 bg-gradient-to-r from-emerald-50 to-[#101815]">
+      <div className="mb-6 overflow-hidden rounded-[24px] border border-emerald-800/60 bg-gradient-to-r from-emerald-50 to-white dark:to-[#101815]">
 
         <div className="flex items-start gap-4 p-5">
 
@@ -2890,7 +2890,7 @@ return (
                       className={`mt-1 text-[10px] font-medium uppercase tracking-wider ${
                         active
                           ? "text-[#3E806D] dark:text-[#5FA18E]"
-                          : "text-gray-300"
+                          : "text-gray-600 dark:text-gray-300"
                       }`}
                     >
                       {step.name}
@@ -3049,7 +3049,7 @@ return (
 
     <div className="mb-6 overflow-hidden rounded-[28px] border border-[#D5E3DE] dark:border-[#29483F] bg-[white] dark:bg-[#101815] shadow-[0_12px_40px_rgba(24,53,45,0.05)]">
 
-      <div className="relative overflow-hidden border-b border-[#DCE8E3] dark:border-[#243A33] bg-gradient-to-r from-[#101815] via-white to-[#182722] px-5 py-6 md:px-7">
+      <div className="relative overflow-hidden border-b border-[#DCE8E3] dark:border-[#243A33] bg-gradient-to-r from-[#EAF3EF] via-white to-[#DDE9E4] dark:from-[#101815] dark:via-[#182722] dark:to-[#182722] px-5 py-6 md:px-7">
 
         <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#5FA18E]/6 blur-3xl" />
 
@@ -3309,7 +3309,7 @@ return (
 
                     <td className="px-5 py-5 align-middle">
 
-                      <span className="inline-flex rounded-lg border border-[#2B4039] bg-[#F7FAF9] dark:bg-[#121D19] px-3 py-1.5 font-mono text-xs font-bold text-gray-300">
+                      <span className="inline-flex rounded-lg border border-[#2B4039] bg-[#F7FAF9] dark:bg-[#121D19] px-3 py-1.5 font-mono text-xs font-bold text-gray-600 dark:text-gray-300">
                         {itemCode}
                       </span>
 
@@ -3317,7 +3317,7 @@ return (
 
                     <td className="px-5 py-5 text-center align-middle">
 
-                      <span className="inline-flex rounded-lg bg-[#EAF2EF] dark:bg-[#182722] px-3 py-1.5 text-xs font-bold text-gray-300">
+                      <span className="inline-flex rounded-lg bg-[#EAF2EF] dark:bg-[#182722] px-3 py-1.5 text-xs font-bold text-gray-600 dark:text-gray-300">
                         {itemUnit}
                       </span>
 
@@ -3515,7 +3515,7 @@ return (
                     />
                   </div>
 
-                  <p className="mt-4 font-bold text-gray-300">
+                  <p className="mt-4 font-bold text-gray-600 dark:text-gray-300">
                     Tidak ada item Purchase
                   </p>
 
@@ -3728,7 +3728,7 @@ return (
               type="button"
               onClick={() => setShowApproveModal(false)}
               disabled={approving}
-              className="rounded-2xl border border-[#D8E4DF] bg-[white] dark:bg-[#101815] px-4 py-3 text-sm font-bold text-gray-300 transition hover:bg-[#F6F9F7] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-2xl border border-[#D8E4DF] bg-[white] dark:bg-[#101815] px-4 py-3 text-sm font-bold text-gray-600 dark:text-gray-300 transition hover:bg-[#F6F9F7] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Batal
             </button>
@@ -3766,7 +3766,7 @@ return (
 
       <div className="relative flex max-h-[94vh] w-full max-w-xl flex-col overflow-hidden rounded-[30px] border border-[#D5E3DE] dark:border-[#29483F] bg-[white] dark:bg-[#101815] shadow-[0_30px_100px_rgba(0,0,0,0.25)]">
 
-        <div className="relative overflow-hidden bg-[#E8F2EE] px-6 py-6 text-white">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#2E6656] via-[#214D40] to-[#18352D] dark:from-[#193A30] dark:via-[#163329] dark:to-[#10251F] px-6 py-6 text-white">
 
           <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#5FA18E]/30 blur-3xl" />
 
@@ -3933,7 +3933,7 @@ return (
             )}
 
             {isInitialTempoModal && (
-              <div className="rounded-[22px] border border-blue-800/60 bg-gradient-to-r from-blue-50 to-[#101815] p-5">
+              <div className="rounded-[22px] border border-blue-800/60 bg-gradient-to-r from-blue-50 to-white dark:to-[#101815] p-5">
 
                 <div className="flex items-start gap-3">
 
@@ -3974,7 +3974,7 @@ return (
                       Total Purchase
                     </p>
 
-                    <p className="mt-1 text-sm font-semibold text-gray-300">
+                    <p className="mt-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
                       Nilai transaksi
                     </p>
                   </div>
@@ -4122,7 +4122,7 @@ return (
                   disabled={
                     processingPayment
                   }
-                  className="w-full rounded-xl border border-[#D0DED8] dark:border-[#30473F] bg-[white] dark:bg-[#101815] py-3.5 pl-12 pr-4 text-base font-bold text-[#18352D] dark:text-[#E8F2EE] outline-none transition placeholder:text-gray-300 focus:border-[#5FA18E] focus:ring-4 focus:ring-[#5FA18E]/10 disabled:cursor-not-allowed disabled:bg-[#EAF2EF] dark:bg-[#182722]"
+                  className="w-full rounded-xl border border-[#D0DED8] dark:border-[#30473F] bg-[white] dark:bg-[#101815] py-3.5 pl-12 pr-4 text-base font-bold text-[#18352D] dark:text-[#E8F2EE] outline-none transition placeholder:text-gray-600 dark:text-gray-300 focus:border-[#5FA18E] focus:ring-4 focus:ring-[#5FA18E]/10 disabled:cursor-not-allowed disabled:bg-[#EAF2EF] dark:bg-[#182722]"
                 />
 
               </div>
@@ -4221,7 +4221,7 @@ return (
                   disabled={
                     processingPayment
                   }
-                  className="w-full rounded-xl border border-[#D0DED8] dark:border-[#30473F] bg-[white] dark:bg-[#101815] px-4 py-3.5 text-sm font-semibold text-[#18352D] dark:text-[#E8F2EE] outline-none transition placeholder:font-normal placeholder:text-gray-300 focus:border-[#5FA18E] focus:ring-4 focus:ring-[#5FA18E]/10 disabled:cursor-not-allowed disabled:bg-[#EAF2EF] dark:bg-[#182722]"
+                  className="w-full rounded-xl border border-[#D0DED8] dark:border-[#30473F] bg-[white] dark:bg-[#101815] px-4 py-3.5 text-sm font-semibold text-[#18352D] dark:text-[#E8F2EE] outline-none transition placeholder:font-normal placeholder:text-gray-600 dark:text-gray-300 focus:border-[#5FA18E] focus:ring-4 focus:ring-[#5FA18E]/10 disabled:cursor-not-allowed disabled:bg-[#EAF2EF] dark:bg-[#182722]"
                 />
 
               </PaymentField>
@@ -4256,7 +4256,7 @@ return (
                 disabled={
                   processingPayment
                 }
-                className="w-full resize-none rounded-xl border border-[#D0DED8] dark:border-[#30473F] bg-[white] dark:bg-[#101815] px-4 py-3.5 text-sm text-[#18352D] dark:text-[#E8F2EE] outline-none transition placeholder:text-gray-300 focus:border-[#5FA18E] focus:ring-4 focus:ring-[#5FA18E]/10 disabled:cursor-not-allowed disabled:bg-[#EAF2EF] dark:bg-[#182722]"
+                className="w-full resize-none rounded-xl border border-[#D0DED8] dark:border-[#30473F] bg-[white] dark:bg-[#101815] px-4 py-3.5 text-sm text-[#18352D] dark:text-[#E8F2EE] outline-none transition placeholder:text-gray-600 dark:text-gray-300 focus:border-[#5FA18E] focus:ring-4 focus:ring-[#5FA18E]/10 disabled:cursor-not-allowed disabled:bg-[#EAF2EF] dark:bg-[#182722]"
               />
 
             </PaymentField>
@@ -4322,7 +4322,7 @@ return (
               disabled={
                 processingPayment
               }
-              className="inline-flex items-center justify-center rounded-xl border border-[#D0DED8] dark:border-[#30473F] bg-[white] dark:bg-[#101815] px-5 py-3 text-sm font-bold text-gray-200 transition hover:bg-[#EAF2EF] dark:bg-[#182722] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center rounded-xl border border-[#D0DED8] dark:border-[#30473F] bg-[white] dark:bg-[#101815] px-5 py-3 text-sm font-bold text-gray-700 dark:text-gray-200 transition hover:bg-[#EAF2EF] dark:bg-[#182722] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Batal
             </button>
@@ -4489,19 +4489,19 @@ tone:
 }) {
 const styles = {
 blue: {
-card: "border-blue-800/60 bg-gradient-to-br from-blue-50 to-[#101815]",
+card: "border-blue-800/60 bg-gradient-to-br from-blue-50 to-white dark:to-[#101815]",
 label: "text-blue-600",
 value: "text-blue-100",
 icon: "bg-blue-100 text-blue-300",
 },
 green: {
-card: "border-emerald-800/60 bg-gradient-to-br from-emerald-50 to-[#101815]",
+card: "border-emerald-800/60 bg-gradient-to-br from-emerald-50 to-white dark:to-[#101815]",
 label: "text-emerald-600",
 value: "text-emerald-100",
 icon: "bg-emerald-900/50 text-emerald-300",
 },
 orange: {
-card: "border-orange-800/60 bg-gradient-to-br from-orange-50 to-[#101815]",
+card: "border-orange-800/60 bg-gradient-to-br from-orange-50 to-white dark:to-[#101815]",
 label: "text-orange-300",
 value: "text-orange-100",
 icon: "bg-orange-900/50 text-orange-300",
@@ -4567,7 +4567,7 @@ children: ReactNode;
 return (
 <div className="overflow-hidden rounded-[26px] border border-[#D5E3DE] dark:border-[#29483F] bg-[white] dark:bg-[#101815] shadow-[0_10px_35px_rgba(24,53,45,0.04)]">
 
-  <div className="flex items-center gap-3 border-b border-[#DCE8E3] dark:border-[#243A33] bg-[#111B18] px-5 py-5 md:px-6">
+  <div className="flex items-center gap-3 border-b border-[#DCE8E3] dark:border-[#243A33] bg-[#EAF3EF] dark:bg-[#111B18] px-5 py-5 md:px-6">
 
     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F0EB] dark:bg-[#19332B] text-[#3E806D] dark:text-[#5FA18E]">
       {icon}
@@ -4622,7 +4622,7 @@ return (
     className={`min-w-0 text-sm ${
       strong
         ? "font-bold text-[#18352D] dark:text-[#E8F2EE]"
-        : "text-gray-300"
+        : "text-gray-600 dark:text-gray-300"
     } ${
       highlight
         ? "text-base font-black text-[#3E806D] dark:text-[#5FA18E]"

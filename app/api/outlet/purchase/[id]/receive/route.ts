@@ -734,6 +734,7 @@ export async function POST(
 
             await tx.stockMutation.create({
               data: {
+                trxDate: purchase.purchaseDate,
                 outletId:
                   purchase.outletId,
 

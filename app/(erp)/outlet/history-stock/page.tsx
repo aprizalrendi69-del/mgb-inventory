@@ -105,6 +105,7 @@ export default function OutletHistoryStockPage() {
   const [role, setRole] = useState("");
 
   const [loading, setLoading] = useState(true);
+  const [initialized, setInitialized] = useState(false);
   const [exporting, setExporting] = useState(false);
 
   const [search, setSearch] = useState("");
@@ -115,7 +116,136 @@ export default function OutletHistoryStockPage() {
   const [transactionType, setTransactionType] = useState("");
   const [userId, setUserId] = useState("");
 
+  const isAdminPusat = role === "ADMIN";
+
+  /**
+   * Ambil identitas dan daftar outlet terlebih dahulu.
+   * Admin pusat tidak boleh memanggil endpoint history tanpa outletId,
+   * karena hal tersebut dapat menarik seluruh riwayat dari semua outlet.
+   */
+  useEffect(() => {
+    let cancelled = false;
+
+    async function initializePage() {
+      try {
+        setLoading(true);
+
+        const meResponse = await fetch("/api/me", {
+          cache: "no-store",
+        });
+        const meText = await meResponse.text();
+
+        let meJson: any;
+        try {
+          meJson = JSON.parse(meText);
+        } catch {
+          throw new Error(`Data pengguna tidak valid (${meResponse.status})`);
+        }
+
+        if (!meResponse.ok) {
+          throw new Error(meJson?.message || "Gagal mengambil data pengguna");
+        }
+
+        const rawRole = String(
+          meJson?.role ??
+            meJson?.user?.role ??
+            meJson?.data?.role ??
+            ""
+        )
+          .trim()
+          .toUpperCase();
+
+        const normalizedRole =
+          rawRole === "ADMIN_PUSAT" || rawRole === "ADMIN"
+            ? "ADMIN"
+            : rawRole === "ADMIN_OUTLET"
+            ? "OUTLET_ADMIN"
+            : rawRole;
+
+        if (cancelled) return;
+
+        setRole(normalizedRole);
+
+        if (normalizedRole === "ADMIN") {
+          // Hanya mengambil master outlet, bukan transaksi/history.
+          const outletResponse = await fetch("/api/outlet", {
+            cache: "no-store",
+          });
+          const outletText = await outletResponse.text();
+
+          let outletJson: any;
+          try {
+            outletJson = JSON.parse(outletText);
+          } catch {
+            throw new Error(
+              `Data daftar outlet tidak valid (${outletResponse.status})`
+            );
+          }
+
+          if (!outletResponse.ok) {
+            throw new Error(
+              outletJson?.message || "Gagal mengambil daftar outlet"
+            );
+          }
+
+          const outletRows = Array.isArray(outletJson)
+            ? outletJson
+            : Array.isArray(outletJson?.outlets)
+            ? outletJson.outlets
+            : Array.isArray(outletJson?.data)
+            ? outletJson.data
+            : Array.isArray(outletJson?.data?.outlets)
+            ? outletJson.data.outlets
+            : [];
+
+          const normalizedOutlets = outletRows
+            .map((item: any) => ({
+              id: Number(item?.id),
+              code: String(item?.code ?? item?.kode ?? ""),
+              name: String(item?.name ?? item?.nama ?? ""),
+            }))
+            .filter(
+              (item: Outlet) =>
+                Number.isInteger(item.id) && item.id > 0
+            );
+
+          if (cancelled) return;
+
+          setOutlets(normalizedOutlets);
+          setData([]);
+          setLoading(false);
+          setInitialized(true);
+          return;
+        }
+
+        // Admin outlet tetap langsung memuat history outlet miliknya.
+        setInitialized(true);
+      } catch (error: any) {
+        if (cancelled) return;
+
+        console.error("INITIALIZE HISTORY STOCK OUTLET ERROR:", error);
+        setData([]);
+        setOutlets([]);
+        setLoading(false);
+        alert(error?.message || "Gagal menyiapkan halaman history stok outlet");
+      }
+    }
+
+    initializePage();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   async function loadData() {
+    // Admin pusat wajib memilih satu outlet sebelum history diminta.
+    if (isAdminPusat && !outletId) {
+      setData([]);
+      setLoading(false);
+      return;
+    }
+
     try {
       setLoading(true);
 
@@ -158,15 +288,22 @@ export default function OutletHistoryStockPage() {
         );
       }
 
-      setRole(json.role || "");
+      if (json.role) {
+        const responseRole = String(json.role).toUpperCase();
+        setRole(
+          responseRole === "ADMIN_PUSAT" || responseRole === "ADMIN"
+            ? "ADMIN"
+            : responseRole === "ADMIN_OUTLET"
+            ? "OUTLET_ADMIN"
+            : responseRole
+        );
+      }
 
-      setOutlets(
-        Array.isArray(json.outlets)
-          ? json.outlets
-          : json.currentOutlet
-          ? [json.currentOutlet]
-          : []
-      );
+      if (Array.isArray(json.outlets) && json.outlets.length > 0) {
+        setOutlets(json.outlets);
+      } else if (json.currentOutlet) {
+        setOutlets([json.currentOutlet]);
+      }
 
       setData(
         Array.isArray(json.transactions)
@@ -191,8 +328,19 @@ export default function OutletHistoryStockPage() {
   }
 
   useEffect(() => {
+    if (!initialized) return;
+
+    if (isAdminPusat && !outletId) {
+      setData([]);
+      setLoading(false);
+      return;
+    }
+
     loadData();
-  }, [outletId, dateFrom, dateTo]);
+    // loadData intentionally runs only when outlet/date selection changes.
+  }, [initialized, role, outletId, dateFrom, dateTo]);
+
+  const needsOutletSelection = isAdminPusat && !outletId;
 
   /*
    * ============================================================
@@ -1251,6 +1399,7 @@ export default function OutletHistoryStockPage() {
                   onClick={exportPdf}
                   disabled={
                     loading ||
+                    needsOutletSelection ||
                     exporting ||
                     filteredData.length === 0
                   }
@@ -1273,7 +1422,7 @@ export default function OutletHistoryStockPage() {
                 <button
                   type="button"
                   onClick={loadData}
-                  disabled={loading}
+                  disabled={loading || needsOutletSelection}
                   className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#D3E2DB] bg-white px-5 py-3 text-sm font-bold text-[#35564C] shadow-sm transition hover:border-[#497F70] hover:bg-[#F4F8F6] hover:text-[#315F52] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RefreshCw
@@ -1778,11 +1927,9 @@ export default function OutletHistoryStockPage() {
                 </h2>
 
                 <p className="text-xs text-gray-400">
-                  Menampilkan{" "}
-                  {filteredData.length.toLocaleString(
-                    "id-ID"
-                  )}{" "}
-                  transaksi masuk dan keluar
+                  {needsOutletSelection
+                    ? "Pilih outlet untuk menampilkan history"
+                    : `Menampilkan ${filteredData.length.toLocaleString("id-ID")} transaksi masuk dan keluar`}
                 </p>
 
               </div>
@@ -1879,7 +2026,30 @@ export default function OutletHistoryStockPage() {
 
                 {/* LOADING */}
 
-                {loading ? (
+                {needsOutletSelection ? (
+
+                  <tr>
+                    <td
+                      colSpan={tableColSpan}
+                      className="px-5 py-20 text-center"
+                    >
+                      <div className="flex flex-col items-center justify-center">
+                        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70]">
+                          <Building2 size={25} />
+                        </div>
+                        <p className="font-bold text-[#35564C]">
+                          Pilih outlet terlebih dahulu
+                        </p>
+                        <p className="mt-1 max-w-lg text-sm leading-6 text-gray-400">
+                          History akan dimuat setelah Anda memilih satu outlet.
+                          Dengan begitu, halaman Admin Pusat tidak menarik
+                          transaksi seluruh outlet sekaligus.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+
+                ) : loading ? (
 
                   <tr>
 

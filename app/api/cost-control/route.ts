@@ -156,6 +156,7 @@ const COST_CATEGORIES = [
   "CLEANING SUPPLY",
   "GUEST SUPPLY",
   "PACKAGING",
+  "EQUIPMENT",
 ] as const;
 
 type CostCategory =
@@ -271,6 +272,13 @@ function catKey(
     return "PACKAGING";
   }
 
+  if (
+    n.includes("EQUIP") ||
+    n.includes("PERALATAN")
+  ) {
+    return "EQUIPMENT";
+  }
+
   return null;
 }
 
@@ -298,6 +306,7 @@ const BENCHMARKS: Record<string, any> = {
       "CLEANING SUPPLY": [0, 0, 0],
       "GUEST SUPPLY": [0, 0, 0],
       PACKAGING: [0, 0, 0],
+      EQUIPMENT: [0, 0, 0],
     },
 
     sales: {
@@ -316,6 +325,7 @@ const BENCHMARKS: Record<string, any> = {
       "CLEANING SUPPLY": [0.5, 0.7, 1],
       "GUEST SUPPLY": [0.5, 0.7, 1],
       PACKAGING: [0.5, 0.7, 1],
+      EQUIPMENT: [0, 0, 0],
     },
   },
 
@@ -336,6 +346,7 @@ const BENCHMARKS: Record<string, any> = {
       "CLEANING SUPPLY": [0, 0, 0],
       "GUEST SUPPLY": [0, 0, 0],
       PACKAGING: [0, 0, 0],
+      EQUIPMENT: [0, 0, 0],
     },
 
     sales: {
@@ -354,6 +365,7 @@ const BENCHMARKS: Record<string, any> = {
       "CLEANING SUPPLY": [0.5, 0.7, 1],
       "GUEST SUPPLY": [0.5, 0.7, 1],
       PACKAGING: [0.5, 0.7, 1],
+      EQUIPMENT: [0, 0, 0],
     },
   },
 };
@@ -377,7 +389,8 @@ function outletKey(name: string) {
     return "SHUKAGRILL";
   }
 
-  return "GANGNAM";
+  // Jangan menerapkan benchmark Gangnam ke outlet yang belum dipetakan.
+  return "UNKNOWN";
 }
 
 /*
@@ -410,6 +423,14 @@ function num(value: any) {
   return Number.isFinite(result)
     ? result
     : 0;
+}
+
+/*
+ * Samakan pembulatan nilai per item dengan API Laporan Barang Masuk.
+ * Laporan membulatkan subtotal setiap item sebelum menjumlahkannya.
+ */
+function roundMoney(value: number) {
+  return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
 function createCategoryMap() {
@@ -1004,16 +1025,30 @@ export async function GET(
         await prisma.outletReceipt.findMany(
           {
             where: {
-              outletId:
-                outlet.id,
-
-              receiptDate: {
-                gte: monthStart,
-                lt: monthEnd,
+              outletId: outlet.id,
+              purchase: {
+                is: {
+                  // Samakan dengan API Laporan Barang Masuk:
+                  // pembelian CANCELLED tidak dihitung.
+                  status: {
+                    not: "CANCELLED",
+                  },
+                  // Periode pembelian mengikuti tanggal OutletPurchase,
+                  // bukan tanggal PO dibuat atau tanggal penerimaan.
+                  purchaseDate: {
+                    gte: monthStart,
+                    lt: monthEnd,
+                  },
+                },
               },
             },
 
             include: {
+              purchase: {
+                select: {
+                  purchaseDate: true,
+                },
+              },
               items: {
                 include: {
                   barang: true,
@@ -1045,12 +1080,6 @@ export async function GET(
                 lt: monthEnd,
               },
 
-              status: {
-                in: [
-                  "PARTIAL",
-                  "RECEIVED",
-                ],
-              },
             },
 
             include: {
@@ -1067,6 +1096,215 @@ export async function GET(
             },
           }
         );
+
+      /*
+       * =====================================================
+       * DELIVERY GUDANG -> OUTLET
+       * =====================================================
+       * Hanya delivery DELIVERED dengan Surat Jalan yang
+       * sudah memiliki receiveDate. Tanggal periode tetap
+       * memakai deliveryDate agar konsisten dengan tanggal
+       * transaksi pada Laporan Barang Masuk.
+       */
+
+      const deliveries =
+        await prisma.delivery.findMany({
+          where: {
+            outletId: outlet.id,
+            status: "DELIVERED",
+            deliveryDate: {
+              gte: monthStart,
+              lt: monthEnd,
+            },
+            suratJalan: {
+              is: {
+                receiveDate: {
+                  not: null,
+                },
+              },
+            },
+          },
+          include: {
+            suratJalan: {
+              select: {
+                number: true,
+                receiveDate: true,
+              },
+            },
+            items: {
+              where: {
+                voided: false,
+              },
+              include: {
+                barang: true,
+              },
+            },
+          },
+          orderBy: {
+            deliveryDate: "asc",
+          },
+        });
+
+      // Simpan harga historis per item Delivery agar seluruh
+      // perhitungan mingguan/bulanan memakai nilai transaksi
+      // yang sama dan tidak membaca harga master outlet.
+      const deliveryPriceMap = new Map<number, number>();
+
+      for (const delivery of deliveries) {
+        for (const item of delivery.items || []) {
+          let historicalPrice = 0;
+
+          const stockCard = await prisma.stockCard.findFirst({
+            where: {
+              barangId: item.barangId,
+              referenceId: delivery.id,
+              qtyOut: { gt: 0 },
+              unitPrice: { gt: 0 },
+            },
+            orderBy: [
+              { trxDate: "desc" },
+              { id: "desc" },
+            ],
+            select: { unitPrice: true },
+          });
+
+          historicalPrice = num(stockCard?.unitPrice);
+
+          if (historicalPrice <= 0 && delivery.suratJalan?.number) {
+            const suratJalanCard = await prisma.stockCard.findFirst({
+              where: {
+                barangId: item.barangId,
+                trxNumber: delivery.suratJalan.number,
+                qtyOut: { gt: 0 },
+                unitPrice: { gt: 0 },
+              },
+              orderBy: [
+                { trxDate: "desc" },
+                { id: "desc" },
+              ],
+              select: { unitPrice: true },
+            });
+            historicalPrice = num(suratJalanCard?.unitPrice);
+          }
+
+          // Harga pada DeliveryItem adalah harga penerimaan yang dapat
+          // diedit Admin Pusat. Jadikan nilai transaksi ini prioritas utama
+          // agar Cost Control tidak tertimpa StockCard lama yang masih nol
+          // atau menyimpan harga sebelum koreksi.
+          const editedReceiptPrice = num(item.price);
+          if (editedReceiptPrice > 0) {
+            historicalPrice = editedReceiptPrice;
+          }
+
+          if (historicalPrice <= 0) {
+            const inventory = await prisma.inventory.findUnique({
+              where: { barangId: item.barangId },
+              select: { averageCost: true, lastPurchase: true },
+            });
+            historicalPrice =
+              num(inventory?.averageCost) ||
+              num(inventory?.lastPurchase) ||
+              num(item.barang?.purchasePrice);
+          }
+
+          deliveryPriceMap.set(item.id, historicalPrice);
+        }
+      }
+
+      // Harga fallback transfer mengikuti urutan harga historis
+      // yang digunakan laporan Barang Masuk.
+      const transferPriceMap = new Map<number, number>();
+
+      for (const transfer of transfers) {
+        for (const item of transfer.items || []) {
+          if (item.voided === true) continue;
+
+          let historicalPrice = num(item.unitPrice);
+
+          if (historicalPrice <= 0 && transfer.sourceOutletId) {
+            const sourceStock = await prisma.outletStock.findUnique({
+              where: {
+                outletId_barangId: {
+                  outletId: transfer.sourceOutletId,
+                  barangId: item.barangId,
+                },
+              },
+              select: { averageCost: true },
+            });
+            historicalPrice = num(sourceStock?.averageCost);
+          }
+
+          // Untuk transfer gudang lama yang belum menyimpan unitPrice,
+          // ikuti referensi Delivery/Surat Jalan pada remarks seperti
+          // helper historical cost di laporan Barang Masuk.
+          if (historicalPrice <= 0 && !transfer.sourceOutletId) {
+            const match = String(transfer.remarks ?? "").trim().match(
+              /Pengiriman dari gudang\s*-\s*(.+)$/i
+            );
+            if (match?.[1]) {
+              const linkedDelivery = await prisma.delivery.findFirst({
+                where: {
+                  number: match[1].trim(),
+                  outletId: transfer.outletId,
+                },
+                select: {
+                  id: true,
+                  suratJalan: {
+                    select: { number: true },
+                  },
+                },
+              });
+
+              if (linkedDelivery) {
+                const linkedCard = await prisma.stockCard.findFirst({
+                  where: {
+                    barangId: item.barangId,
+                    referenceId: linkedDelivery.id,
+                    qtyOut: { gt: 0 },
+                    unitPrice: { gt: 0 },
+                  },
+                  orderBy: [
+                    { trxDate: "desc" },
+                    { id: "desc" },
+                  ],
+                  select: { unitPrice: true },
+                });
+                historicalPrice = num(linkedCard?.unitPrice);
+
+                if (historicalPrice <= 0 && linkedDelivery.suratJalan?.number) {
+                  const sjCard = await prisma.stockCard.findFirst({
+                    where: {
+                      barangId: item.barangId,
+                      trxNumber: linkedDelivery.suratJalan.number,
+                      qtyOut: { gt: 0 },
+                      unitPrice: { gt: 0 },
+                    },
+                    orderBy: [
+                      { trxDate: "desc" },
+                      { id: "desc" },
+                    ],
+                    select: { unitPrice: true },
+                  });
+                  historicalPrice = num(sjCard?.unitPrice);
+                }
+              }
+            }
+          }
+
+          if (historicalPrice <= 0) {
+            const inventory = await prisma.inventory.findUnique({
+              where: { barangId: item.barangId },
+              select: { averageCost: true, lastPurchase: true },
+            });
+            historicalPrice =
+              num(inventory?.averageCost) ||
+              num(inventory?.lastPurchase) ||
+              num(item.barang?.purchasePrice);
+          }
+
+          transferPriceMap.set(item.id, historicalPrice);
+        }
+      }
 
       /*
        * =====================================================
@@ -1178,10 +1416,11 @@ export async function GET(
 
         for (const receipt of
           receipts) {
-          const receiptDate =
-            new Date(
-              receipt.receiptDate
-            );
+          // Laporan Barang Masuk menampilkan tanggal transaksi
+          // berdasarkan OutletPurchase.purchaseDate.
+          const receiptDate = new Date(
+            receipt.purchase?.purchaseDate ?? receipt.receiptDate
+          );
 
           if (
             receiptDate <
@@ -1194,49 +1433,37 @@ export async function GET(
 
           for (const item of
             receipt.items || []) {
-            const barangId =
-              Number(
-                item.barangId
-              );
-
-            const master =
-              masterMap.get(
-                barangId
-              );
-
-            const barang =
-              master?.barang ??
-              item.barang;
-
+            // Kategori mengikuti barang pada OutletReceiptItem,
+            // sama seperti API Laporan Barang Masuk.
             const category =
               catKey(
-                barang?.category
+                item.barang?.category
               );
 
             if (!category) {
               continue;
             }
 
-            const subtotal =
-              num(
-                item.subtotal
-              );
+            /*
+             * HARUS IDENTIK DENGAN LAPORAN BARANG MASUK:
+             * - Hanya qty penerimaan yang positif.
+             * - Nilai = qty x OutletReceiptItem.price.
+             * - Tidak memakai subtotal lama sebagai fallback.
+             *
+             * Laporan Barang Masuk menghitung ulang subtotal dari qty
+             * dan harga item yang tersimpan. Karena itu Cost Control
+             * tidak boleh memakai subtotal historis yang bisa berbeda.
+             */
+            // OutletReceipt adalah transaksi penerimaan yang sudah dibuat.
+            // Ikuti laporan Barang Masuk: qty item penerimaan > 0 dan
+            // subtotal dihitung ulang dari qty x OutletReceiptItem.price.
+            const qty = num(item.qty);
+            if (qty <= 0) {
+              continue;
+            }
 
-            const qty =
-              num(
-                item.qty
-              );
-
-            const price =
-              itemPrice(
-                barangId,
-                barang
-              );
-
-            const amount =
-              subtotal > 0
-                ? subtotal
-                : qty * price;
+            const receiptPrice = num(item.price);
+            const amount = roundMoney(qty * receiptPrice);
 
             addAmount(
               result,
@@ -1273,14 +1500,13 @@ export async function GET(
                 item.barangId
               );
 
-            const receivedQty =
-              num(
-                item.receivedQty
-              );
+            if (item.voided === true) {
+              continue;
+            }
 
-            if (
-              receivedQty <= 0
-            ) {
+            const receivedQty = num(item.receivedQty);
+
+            if (receivedQty <= 0) {
               continue;
             }
 
@@ -1302,18 +1528,56 @@ export async function GET(
               continue;
             }
 
-            const price =
-              itemPrice(
-                barangId,
-                barang
-              );
+            // OutletTransferItem.unitPrice adalah harga penerimaan
+            // yang dapat dikoreksi Admin Pusat. Selalu prioritaskan nilai
+            // transaksi ini dibanding fallback harga historis/master.
+            const editedReceiptPrice = num(item.unitPrice);
+            const price = editedReceiptPrice > 0
+              ? editedReceiptPrice
+              : num(transferPriceMap.get(item.id));
 
+            // Laporan Barang Masuk membulatkan subtotal setiap item.
             addAmount(
               result,
               category,
-              receivedQty *
-                price
+              roundMoney(receivedQty * price)
             );
+          }
+        }
+
+        /*
+         * DELIVERY GUDANG -> OUTLET
+         * Hanya item non-void pada delivery DELIVERED yang
+         * memiliki tanggal penerimaan Surat Jalan.
+         */
+        for (const delivery of deliveries) {
+          const deliveryDate = new Date(delivery.deliveryDate);
+
+          if (
+            deliveryDate < periodStart ||
+            deliveryDate >= periodEnd ||
+            !delivery.suratJalan?.receiveDate
+          ) {
+            continue;
+          }
+
+          for (const item of delivery.items || []) {
+            if (item.voided === true) continue;
+
+            const qty = num(item.qty);
+            if (qty <= 0) continue;
+
+            const master = masterMap.get(Number(item.barangId));
+            const barang = master?.barang ?? item.barang;
+            const category = catKey(barang?.category);
+            if (!category) continue;
+
+            // deliveryPriceMap sudah memprioritaskan DeliveryItem.price
+            // (harga penerimaan hasil edit Admin Pusat), baru StockCard dan
+            // fallback historis untuk transaksi lama.
+            const price = num(deliveryPriceMap.get(item.id));
+            // Samakan pembulatan subtotal per item dengan Laporan Barang Masuk.
+            addAmount(result, category, roundMoney(qty * price));
           }
         }
 

@@ -1,18 +1,31 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+/**
+ * Ringkasan Barang Masuk Pusat.
+ *
+ * Kolom `tanggal` adalah tanggal transaksi sumber (tanggal PO).
+ * `receivedAt` adalah tanggal penerimaan/pencatatan aktual.
+ * Keduanya sengaja dipisahkan agar tanggal input terlambat tidak
+ * menggeser transaksi ke periode laporan yang salah.
+ */
 export async function GET() {
   try {
     const receipts = await prisma.receipt.findMany({
       orderBy: {
-        createdAt: "desc",
+        purchase: {
+          purchaseDate: "desc",
+        },
       },
-
       include: {
         supplier: true,
-
-        purchase: true,
-
+        purchase: {
+          select: {
+            id: true,
+            number: true,
+            purchaseDate: true,
+          },
+        },
         items: {
           include: {
             barang: true,
@@ -23,36 +36,30 @@ export async function GET() {
 
     const data = receipts.map((receipt, index) => {
       const jumlahItem = receipt.items.reduce(
-        (total, item) => total + item.qty,
-        0
+        (total, item) => total + Number(item.qty ?? 0),
+        0,
       );
 
       return {
         id: receipt.id,
-
+        number: receipt.number,
         no: index + 1,
 
-        tanggal: receipt.receiptDate,
+        // Tanggal barang masuk mengikuti tanggal PO.
+        tanggal: receipt.purchase.purchaseDate,
+        transactionDate: receipt.purchase.purchaseDate,
+
+        // Tanggal tim benar-benar melakukan penerimaan.
+        receivedAt: receipt.receiptDate,
 
         noPO: receipt.purchase?.number ?? "-",
-
         supplier: receipt.supplier?.name ?? "-",
-
-        // ==========================================
-        // NOMOR INVOICE SUPPLIER
-        // ==========================================
-        // Receipt menggunakan field `invoiceNumber`
-        // bukan `supplierInvoiceNo`.
-        supplierInvoiceNo:
-          receipt.invoiceNumber ?? "-",
-
+        supplierInvoiceNo: receipt.invoiceNumber ?? "-",
         jumlahItem,
 
         items: receipt.items.map((item) => ({
           barang: item.barang.name,
-
           qty: item.qty,
-
           harga: item.price,
         })),
       };
@@ -70,9 +77,7 @@ export async function GET() {
         success: false,
         message: "Gagal mengambil barang masuk",
       },
-      {
-        status: 500,
-      }
+      { status: 500 },
     );
   }
 }

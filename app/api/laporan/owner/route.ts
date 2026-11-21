@@ -475,8 +475,8 @@ export async function GET(request: NextRequest) {
 
       // Mutasi stok outlet
       prisma.stockMutation.findMany({
-        where: { createdAt: range },
-        orderBy: { createdAt: "desc" },
+        where: { trxDate: range },
+        orderBy: { trxDate: "desc" },
         include: {
           outlet: { select: outletSelect },
           barang: { select: barangSelect },

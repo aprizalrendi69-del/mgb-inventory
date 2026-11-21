@@ -34,7 +34,8 @@ model User {
   sessions                Session[]
   stockWastes             StockWaste[]
   outlet                  Outlet?                  @relation(fields: [outletId], references: [id])
-  cuttingProcesses CuttingProcess[]
+  employee                Employee?
+  cuttingProcesses        CuttingProcess[]
 
   customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
 
@@ -42,14 +43,14 @@ model User {
   outletTransferCommentMentions OutletTransferCommentMention[]
   payableReminderLogs           PayableReminderLog[]
   whatsappPhone                 String?
-  hostedCallRooms               CallRoom[]          @relation("CallRoomHost")
+  hostedCallRooms               CallRoom[]                     @relation("CallRoomHost")
   callParticipants              CallParticipant[]
-  sentCallSignals               CallSignal[]         @relation("CallSignalSender")
-  notificationEvents             NotificationEvent[]
+  sentCallSignals               CallSignal[]                   @relation("CallSignalSender")
+  notificationEvents            NotificationEvent[]
   // Relasi untuk fitur postingan tim
-  statusPosts                    StatusPost[]    @relation("StatusPostAuthor")
-  statusLikes                    StatusLike[]    @relation("StatusLikeUser")
-  statusComments                 StatusComment[] @relation("StatusCommentAuthor")
+  statusPosts                   StatusPost[]                   @relation("StatusPostAuthor")
+  statusLikes                   StatusLike[]                   @relation("StatusLikeUser")
+  statusComments                StatusComment[]                @relation("StatusCommentAuthor")
 }
 
 model Outlet {
@@ -79,13 +80,14 @@ model Outlet {
   purchasePayables  PurchasePayable[]
   stockOpnames      StockOpname[]
   users             User[]
+  employees         Employee[]
   recipes           Recipe[]
   manufactureOrders ManufactureOrder[]
   stockMutations    StockMutation[]
   outletAdjustments OutletAdjustment[]
   inventoryMonthly  OutletInventoryMonthly[]
   financialEntries  FinancialManualEntry[]
-  cuttingProcesses CuttingProcess[]
+  cuttingProcesses  CuttingProcess[]
 }
 
 model OutletStockOut {
@@ -249,8 +251,8 @@ model Barang {
   stockWastes           StockWaste[]
   outletAdjustmentItems OutletAdjustmentItem[]
   inventoryMonthly      OutletInventoryMonthly[]
-  cuttingInputs CuttingProcess[] @relation("CuttingInputBarang")
-  cuttingLines  CuttingProcessLine[]
+  cuttingInputs         CuttingProcess[]         @relation("CuttingInputBarang")
+  cuttingLines          CuttingProcessLine[]
 
   @@index([source])
   @@index([sourceOutletId])
@@ -366,7 +368,7 @@ model PurchaseCommentMention {
   commentId Int
   userId    Int
   createdAt DateTime  @default(now())
-  hiddenAt DateTime?
+  hiddenAt  DateTime?
   readAt    DateTime?
 
   comment PurchaseComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
@@ -402,7 +404,7 @@ model OutletTransferCommentMention {
   commentId Int
   userId    Int
   createdAt DateTime  @default(now())
-  hiddenAt DateTime?
+  hiddenAt  DateTime?
   readAt    DateTime?
 
   comment OutletTransferComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
@@ -872,22 +874,38 @@ model History {
 }
 
 model Employee {
-  id                 Int                    @id @default(autoincrement())
-  nik                String                 @unique
-  name               String
-  gender             String?
-  position           String
-  department         String?
-  phone              String?
-  address            String?
-  photo              String?
-  active             Boolean                @default(true)
-  createdAt          DateTime               @default(now())
-  updatedAt          DateTime               @updatedAt
+  id               Int    @id @default(autoincrement())
+  userId           Int?   @unique
+  outletId         Int?
+  workLocationType String @default("PUSAT")
+
+  nik        String   @unique
+  name       String
+  gender     String?
+  position   String
+  department String?
+  phone      String?
+  address    String?
+  photo      String?
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Satu User maksimal terhubung dengan satu Employee.
+  // Employee tetap boleh tidak mempunyai akun ERP.
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // Penempatan kerja karyawan.
+  outlet Outlet? @relation(fields: [outletId], references: [id], onDelete: SetNull)
+
   attendances        Attendance[]
   workSchedules      EmployeeWorkSchedule[]
   attendanceRequests AttendanceRequest[]
   leaveBalances      EmployeeLeaveBalance[]
+
+  @@index([outletId, active])
+  @@index([name])
+  @@index([workLocationType, active])
 }
 
 model Attendance {
@@ -961,7 +979,7 @@ model BatchStock {
 }
 
 model StockMutation {
-  id          Int      @id @default(autoincrement())
+  id          Int     @id @default(autoincrement())
   outletId    Int?
   barangId    Int
   type        String
@@ -970,16 +988,20 @@ model StockMutation {
   stockAfter  Float
   reference   String?
   description String?
-  createdAt   DateTime @default(now())
-  outlet      Outlet?  @relation(fields: [outletId], references: [id], onDelete: SetNull)
-  barang      Barang   @relation(fields: [barangId], references: [id])
+
+  trxDate   DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  outlet Outlet? @relation(fields: [outletId], references: [id], onDelete: SetNull)
+  barang Barang  @relation(fields: [barangId], references: [id])
 
   @@index([outletId])
   @@index([barangId])
+  @@index([trxDate])
 }
 
 model NotificationEvent {
-  id               Int      @id @default(autoincrement())
+  id               Int       @id @default(autoincrement())
   userId           Int
   actorId          Int?
   type             String
@@ -988,10 +1010,10 @@ model NotificationEvent {
   link             String?
   outletPurchaseId Int?
   transferId       Int?
-  createdAt        DateTime @default(now())
-  hiddenAt DateTime?
+  createdAt        DateTime  @default(now())
+  hiddenAt         DateTime?
   readAt           DateTime?
-  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, readAt, createdAt])
   @@index([outletPurchaseId])
@@ -1068,24 +1090,24 @@ model MasterHarga {
 }
 
 model PurchasePayable {
-  id               Int             @id @default(autoincrement())
-  purchaseId       Int?            @unique
-  outletPurchaseId Int?            @unique
+  id               Int                  @id @default(autoincrement())
+  purchaseId       Int?                 @unique
+  outletPurchaseId Int?                 @unique
   supplierId       Int
   outletId         Int?
   invoiceNumber    String
   invoiceDate      DateTime
   dueDate          DateTime?
-  amount           Float           @default(0)
-  paidAmount       Float           @default(0)
-  outstanding      Float           @default(0)
-  status           String          @default("OUTSTANDING")
-  createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
-  outlet           Outlet?         @relation(fields: [outletId], references: [id])
-  supplier         Supplier        @relation(fields: [supplierId], references: [id])
-  outletPurchase   OutletPurchase? @relation(fields: [outletPurchaseId], references: [id])
-  purchase         Purchase?       @relation(fields: [purchaseId], references: [id])
+  amount           Float                @default(0)
+  paidAmount       Float                @default(0)
+  outstanding      Float                @default(0)
+  status           String               @default("OUTSTANDING")
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  outlet           Outlet?              @relation(fields: [outletId], references: [id])
+  supplier         Supplier             @relation(fields: [supplierId], references: [id])
+  outletPurchase   OutletPurchase?      @relation(fields: [outletPurchaseId], references: [id])
+  purchase         Purchase?            @relation(fields: [purchaseId], references: [id])
   payments         Payment[]
   reminderLogs     PayableReminderLog[]
 
@@ -1097,13 +1119,13 @@ model PurchasePayable {
 }
 
 model EmployeeLeaveBalance {
-  id          Int      @id @default(autoincrement())
-  employeeId  Int
-  year        Int
-  entitlement Float    @default(12)
-  phAdjustment Float   @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           Int      @id @default(autoincrement())
+  employeeId   Int
+  year         Int
+  entitlement  Float    @default(12)
+  phAdjustment Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
 
@@ -1407,14 +1429,16 @@ model CuttingProcess {
   saleableQty   Float    @default(0)
   unitCostPerKg Float    @default(0)
   byproductQty  Float    @default(0)
+  shrinkageQty  Float    @default(0)
+  trimmingQty   Float    @default(0)
   processDate   DateTime @default(now())
   note          String?
   createdBy     Int?
   createdAt     DateTime @default(now())
 
-  outlet      Outlet   @relation(fields: [outletId], references: [id])
-  inputBarang Barang  @relation("CuttingInputBarang", fields: [inputBarangId], references: [id])
-  creator     User?   @relation(fields: [createdBy], references: [id])
+  outlet      Outlet               @relation(fields: [outletId], references: [id])
+  inputBarang Barang               @relation("CuttingInputBarang", fields: [inputBarangId], references: [id])
+  creator     User?                @relation(fields: [createdBy], references: [id])
   lines       CuttingProcessLine[]
 
   @@index([outletId, processDate])
@@ -1422,13 +1446,13 @@ model CuttingProcess {
 }
 
 model CuttingProcessLine {
-  id              Int      @id @default(autoincrement())
+  id              Int    @id @default(autoincrement())
   processId       Int
   barangId        Int
   outputType      String
   qty             Float
-  unitCostPerBase Float    @default(0)
-  totalCost       Float    @default(0)
+  unitCostPerBase Float  @default(0)
+  totalCost       Float  @default(0)
 
   process CuttingProcess @relation(fields: [processId], references: [id], onDelete: Cascade)
   barang  Barang         @relation(fields: [barangId], references: [id])
@@ -1438,15 +1462,15 @@ model CuttingProcessLine {
 }
 
 model StatusPost {
-  id        Int            @id @default(autoincrement())
+  id        Int             @id @default(autoincrement())
   authorId  Int
-  content   String         @default("")
+  content   String          @default("")
   imageUrl  String?
-  theme     String         @default("emerald")
-  createdAt DateTime       @default(now())
+  theme     String          @default("emerald")
+  createdAt DateTime        @default(now())
   // Dipertahankan untuk kompatibilitas database lama; postingan feed tidak kedaluwarsa.
   expiresAt DateTime
-  author    User           @relation("StatusPostAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  author    User            @relation("StatusPostAuthor", fields: [authorId], references: [id], onDelete: Cascade)
   likes     StatusLike[]
   comments  StatusComment[]
 
@@ -1518,6 +1542,7 @@ enum HistoryType {
   STOCK_OUT
   ADJUSTMENT
   PURCHASE
+  PURCHASE_CANCEL
   RECEIPT
   DELIVERY
   STOCK_OPNAME
@@ -1592,7 +1617,6 @@ enum DeliveryRequestStatus {
   CANCELLED
 }
 
-
 /// Log pengingat pembayaran hutang. Tabel ini hanya menyimpan metadata notifikasi;
 /// tidak mengubah nominal, pembayaran, atau status PurchasePayable.
 model PayableReminderLog {
@@ -1606,7 +1630,7 @@ model PayableReminderLog {
   invoiceNumber  String
   outstanding    Float           @default(0)
   message        String
-  hiddenAt DateTime?
+  hiddenAt       DateTime?
   readAt         DateTime?
   whatsappStatus String          @default("PENDING")
   whatsappSentAt DateTime?
@@ -1622,7 +1646,6 @@ model PayableReminderLog {
   @@index([userId, hiddenAt, createdAt])
 }
 
-
 model CallRoom {
   id             Int               @id @default(autoincrement())
   roomCode       String            @unique
@@ -1637,20 +1660,22 @@ model CallRoom {
   host           User              @relation("CallRoomHost", fields: [hostId], references: [id], onDelete: Cascade)
   participants   CallParticipant[]
   signals        CallSignal[]
+
   @@index([status, createdAt])
   @@index([conversationId])
 }
 
 model CallParticipant {
-  id         Int      @id @default(autoincrement())
-  roomId     Int
-  userId     Int
-  status     String   @default("RINGING")
-  joinedAt   DateTime?
-  leftAt     DateTime?
-  createdAt  DateTime @default(now())
-  room       CallRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        Int       @id @default(autoincrement())
+  roomId    Int
+  userId    Int
+  status    String    @default("RINGING")
+  joinedAt  DateTime?
+  leftAt    DateTime?
+  createdAt DateTime  @default(now())
+  room      CallRoom  @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([roomId, userId])
   @@index([userId, status])
   @@index([roomId, status])
@@ -1666,10 +1691,10 @@ model CallSignal {
   createdAt  DateTime @default(now())
   room       CallRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
   sender     User     @relation("CallSignalSender", fields: [fromUserId], references: [id], onDelete: Cascade)
+
   @@index([roomId, id])
   @@index([toUserId, id])
 }
-
 
 model FinancialManualEntry {
   id          Int      @id @default(autoincrement())

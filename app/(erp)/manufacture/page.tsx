@@ -94,6 +94,7 @@ type Recipe = {
 };
 
 type OrderItem = {
+  id?: number;
   plannedQty: number;
   actualQty: number;
   barang?: Barang | null;
@@ -326,6 +327,11 @@ function formatDate(value?: string | null) {
   });
 }
 
+const ORDER_MONTH_OPTIONS = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+];
+
 /* =========================================================
  * PAGE
  * ========================================================= */
@@ -379,6 +385,9 @@ export default function ManufacturePage() {
   const [exportingPdf, setExportingPdf] =
     useState(false);
 
+  const [exportingRecipeId, setExportingRecipeId] =
+    useState<number | null>(null);
+
   const [savingRecipe, setSavingRecipe] =
     useState(false);
 
@@ -391,7 +400,19 @@ export default function ManufacturePage() {
       number: string;
       outletId: string;
       outletName: string;
+      outputUnit: string;
+      standardProducedQty: number;
       producedQty: string;
+      materials: Array<{
+        itemId: number;
+        barangId: number | null;
+        itemType: "STOCK" | "UTILITY";
+        name: string;
+        plannedQty: number;
+        actualQty: string;
+        availableQty: number;
+        unit: string;
+      }>;
     } | null>(null);
 
   const [completingOrder, setCompletingOrder] =
@@ -411,6 +432,28 @@ export default function ManufacturePage() {
 
   const [orderStatusFilter, setOrderStatusFilter] =
     useState("ALL");
+
+  // Dokumen produksi otomatis dibatasi ke bulan berjalan.
+  const [orderDateFrom, setOrderDateFrom] = useState(() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+  });
+  const [orderDateTo, setOrderDateTo] = useState(() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()).padStart(2, "0")}`;
+  });
+  const [selectedOrderMonth, setSelectedOrderMonth] = useState<number | null>(() => new Date().getMonth());
+  const [selectedOrderYear, setSelectedOrderYear] = useState(() => new Date().getFullYear());
+
+  function applyOrderMonth(monthIndex: number, year = selectedOrderYear) {
+    if (!Number.isInteger(monthIndex) || monthIndex < 0 || monthIndex > 11) return;
+    const month = String(monthIndex + 1).padStart(2, "0");
+    const lastDay = new Date(year, monthIndex + 1, 0).getDate();
+    setSelectedOrderMonth(monthIndex);
+    setSelectedOrderYear(year);
+    setOrderDateFrom(`${year}-${month}-01`);
+    setOrderDateTo(`${year}-${month}-${String(lastDay).padStart(2, "0")}`);
+  }
 
   const [recipe, setRecipe] =
     useState<RecipeForm>({
@@ -961,6 +1004,43 @@ export default function ManufacturePage() {
     );
   }
 
+  // Validasi realisasi bahan pada modal selesai. Hanya komponen STOCK
+  // yang dibandingkan dengan OutletStock; UTILITY tidak mengurangi stok.
+  const completionMaterialChecks = (completeDialog?.materials ?? []).map((material) => {
+    const parsed = Number(String(material.actualQty).trim().replace(",", "."));
+    const actualQty = Number.isFinite(parsed) ? normalizeQty(parsed, 4) : 0;
+    const isStock = material.itemType === "STOCK" && material.barangId != null;
+    const availableQty = isStock ? getOutletStock(material.barangId as number) : Infinity;
+    return {
+      itemId: material.itemId,
+      actualQty,
+      isStock,
+      availableQty,
+      missing: actualQty <= 0 || (material.itemType === "STOCK" && material.barangId == null),
+      invalidStockReference: material.itemType === "STOCK" && material.barangId == null,
+      insufficient: isStock && actualQty > availableQty,
+      remainingQty: isStock ? normalizeQty(availableQty - actualQty, 4) : 0,
+    };
+  });
+  const completionStockLoaded = Boolean(
+    completeDialog &&
+    loadedStockOutletId === String(completeDialog.outletId) &&
+    !loadingOutletStock
+  );
+  const completionHasMissingQty = completionMaterialChecks.some((item) => item.missing);
+  const completionHasStockShortage = completionMaterialChecks.some((item) => item.insufficient);
+  const completionProducedQty = normalizeQty(
+    String(completeDialog?.producedQty ?? "").trim().replace(",", "."),
+    4
+  );
+  const canConfirmCompletion = Boolean(
+    completeDialog &&
+    completionStockLoaded &&
+    completionProducedQty > 0 &&
+    !completionHasMissingQty &&
+    !completionHasStockShortage
+  );
+
   /* =========================================================
    * COMPUTED DATA
    * ========================================================= */
@@ -1184,6 +1264,10 @@ export default function ManufacturePage() {
 
       return scopedOrders.filter(
         (item) => {
+          const productionDate = String(item.productionDate ?? "").slice(0, 10);
+          if (orderDateFrom && productionDate < orderDateFrom) return false;
+          if (orderDateTo && productionDate > orderDateTo) return false;
+
           const status =
             normalizeStatus(
               item.status
@@ -1220,6 +1304,8 @@ export default function ManufacturePage() {
       scopedOrders,
       orderSearch,
       orderStatusFilter,
+      orderDateFrom,
+      orderDateTo,
     ]);
 
   const filteredRecipes =
@@ -2078,6 +2164,12 @@ export default function ManufacturePage() {
       return;
     }
 
+    if (loadedStockOutletId !== String(targetOutletId) || loadingOutletStock) {
+      toast("Sedang memuat ketersediaan stok outlet. Silakan coba lagi sebentar.");
+      if (!loadingOutletStock) void loadOutletStock(String(targetOutletId));
+      return;
+    }
+
     const targetRecipe = recipes.find(
       (recipe) =>
         (target.recipe?.id != null &&
@@ -2095,55 +2187,8 @@ export default function ManufacturePage() {
       return;
     }
 
-    // Konversi saldo OutletStock ke base unit sebelum dibandingkan
-    // dengan plannedQty order yang juga tersimpan dalam base unit.
-    const stockByBarangId = new Map<number, number>();
-    outletStocks
-      .filter((stock) => Number(stock.outletId) === Number(targetOutletId))
-      .forEach((stock) => {
-        const orderItem = (target.items || []).find(
-          (item) => Number(item.barang?.id) === Number(stock.barangId)
-        );
-        stockByBarangId.set(
-          Number(stock.barangId),
-          normalizeQty(
-            getStockInBaseUnit(stock.stock, orderItem?.barang),
-            4
-          )
-        );
-      });
-
-    const shortages = (target.items || [])
-      .filter((item) => Number(item.barang?.id) > 0)
-      .map((item) => {
-        const barangId = Number(item.barang?.id);
-        const required = normalizeQty(item.plannedQty, 4);
-        const available = normalizeQty(
-          stockByBarangId.get(barangId) ?? 0,
-          4
-        );
-        return {
-          name: item.barang?.name || item.name || `Barang #${barangId}`,
-          unit: getStockUnitLabel(item.barang) || item.unit || "",
-          required,
-          available,
-          shortage: normalizeQty(Math.max(0, required - available), 4),
-        };
-      })
-      .filter((item) => item.shortage > 0);
-
-    if (shortages.length) {
-      const detail = shortages
-        .map(
-          (item) =>
-            `• ${item.name}: kurang ${formatNumber(item.shortage)} ${item.unit} (butuh ${formatNumber(item.required)}, tersedia ${formatNumber(item.available)})`
-        )
-        .join("\\n");
-      toast.error(`Stok komponen belum mencukupi.\\n${detail}`, {
-        duration: 7000,
-      });
-      return;
-    }
+    // Stok tidak dicek memakai angka BOM di sini. Pemakaian aktual
+    // dimasukkan operator pada dialog dan divalidasi server terhadap stok outlet.
 
     const defaultProducedQty = normalizeQty(
       normalizeQty(target.plannedQty, 8) *
@@ -2161,7 +2206,25 @@ export default function ManufacturePage() {
       number: target.number,
       outletId: String(targetOutletId),
       outletName,
+      outputUnit: getOrderOutputUnit(target),
+      standardProducedQty: defaultProducedQty,
+      // Isi otomatis dengan angka standar, tetapi tetap editable oleh operator.
       producedQty: String(defaultProducedQty),
+      materials: (target.items || []).map((item) => {
+        const itemType = item.itemType === "UTILITY" ? "UTILITY" : "STOCK";
+        const barangId = item.barang?.id ? Number(item.barang.id) : null;
+        return {
+          itemId: Number(item.id || 0),
+          barangId,
+          itemType,
+          name: item.barang?.name || item.name || "Bahan produksi",
+          plannedQty: normalizeQty(item.plannedQty, 4),
+          // Pemakaian aktual diawali angka standar BOM; operator boleh mengubahnya.
+          actualQty: String(normalizeQty(item.plannedQty, 4)),
+          availableQty: itemType === "STOCK" && barangId ? getOutletStock(barangId) : 0,
+          unit: item.barang?.baseUnit || item.barang?.unit || item.unit || "",
+        };
+      }),
     });
   }
 
@@ -2174,7 +2237,39 @@ export default function ManufacturePage() {
     const producedQty = normalizeQty(parsedQty, 4);
 
     if (!Number.isFinite(parsedQty) || parsedQty <= 0 || producedQty <= 0) {
-      toast.error("Qty hasil produksi harus lebih besar dari 0");
+      toast.error("Qty hasil produksi aktual harus lebih besar dari 0");
+      return;
+    }
+
+    const materials = completeDialog.materials.map((item) => ({
+      itemId: Number(item.itemId),
+      actualQty: normalizeQty(String(item.actualQty).trim().replace(",", "."), 4),
+    }));
+    if (materials.some((item) => !Number.isInteger(item.itemId) || item.itemId <= 0 || !Number.isFinite(item.actualQty) || item.actualQty <= 0)) {
+      toast.error("Isi pemakaian aktual semua bahan dengan angka lebih besar dari 0");
+      return;
+    }
+
+    if (loadedStockOutletId !== String(completeDialog.outletId) || loadingOutletStock) {
+      toast.error("Ketersediaan stok belum berhasil dimuat. Refresh stok outlet terlebih dahulu.");
+      return;
+    }
+
+    const invalidStockReference = completeDialog.materials.find(
+      (material) => material.itemType === "STOCK" && material.barangId == null
+    );
+    if (invalidStockReference) {
+      toast.error(`Referensi Master Barang untuk ${invalidStockReference.name} tidak ditemukan. Periksa kembali BOM.`);
+      return;
+    }
+
+    const stockShortage = completeDialog.materials.find((material) => {
+      if (material.itemType !== "STOCK" || material.barangId == null) return false;
+      const actual = materials.find((entry) => entry.itemId === material.itemId)?.actualQty ?? 0;
+      return actual > getOutletStock(material.barangId);
+    });
+    if (stockShortage) {
+      toast.error(`Stok ${stockShortage.name} tidak mencukupi. Tersedia ${formatNumber(getOutletStock(stockShortage.barangId as number))} ${stockShortage.unit}.`);
       return;
     }
 
@@ -2187,6 +2282,7 @@ export default function ManufacturePage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             producedQty,
+            materials,
             outletId: Number(completeDialog.outletId),
           }),
         }
@@ -2427,12 +2523,18 @@ export default function ManufacturePage() {
 
   const completedOrderRows = useMemo(
     () => scopedOrders
-      .filter((item) => normalizeStatus(item.status) === "COMPLETED")
+      .filter((item) => {
+        if (normalizeStatus(item.status) !== "COMPLETED") return false;
+        const productionDate = String(item.productionDate ?? "").slice(0, 10);
+        if (orderDateFrom && productionDate < orderDateFrom) return false;
+        if (orderDateTo && productionDate > orderDateTo) return false;
+        return true;
+      })
       .sort((a, b) => {
         const dateDiff = new Date(b.productionDate).getTime() - new Date(a.productionDate).getTime();
         return (Number.isFinite(dateDiff) ? dateDiff : 0) || String(b.number).localeCompare(String(a.number));
       }),
-    [scopedOrders]
+    [scopedOrders, orderDateFrom, orderDateTo]
   );
 
   function getOrderOutputUnit(item: Order) {
@@ -2691,12 +2793,202 @@ export default function ManufacturePage() {
     }
   }
 
+  async function downloadRecipeReceipt(selectedRecipe: Recipe) {
+    if (!selectedRecipe) return;
+
+    setExportingRecipeId(selectedRecipe.id);
+    try {
+      const jsPDFModule: any = await import("jspdf");
+      const autoTableModule: any = await import("jspdf-autotable");
+      const JsPDF = jsPDFModule.default;
+      const autoTable = autoTableModule.default || autoTableModule.autoTable;
+
+      const items = Array.isArray(selectedRecipe.items) ? selectedRecipe.items : [];
+      const outletName =
+        outlets.find((item) => Number(item.id) === Number(selectedOutletId))?.name ||
+        user?.outlet?.name ||
+        "Semua Outlet";
+      const outputBarang = selectedRecipe.outputBarang;
+      const outputUnit = getBarangBaseUnit(outputBarang) || getBarangPurchaseUnit(outputBarang) || "";
+      const generatedAt = new Date().toLocaleString("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Asia/Jakarta",
+      });
+
+      // Struk thermal 80 mm. Tinggi dihitung mengikuti jumlah komponen
+      // agar seluruh bahan tetap berada dalam satu dokumen yang utuh.
+      const pageWidth = 80;
+      const estimatedHeight = Math.max(150, 112 + items.length * 12);
+      const doc: any = new JsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: [pageWidth, estimatedHeight],
+        compress: true,
+      });
+
+      const centerX = pageWidth / 2;
+      const left = 5;
+      const right = pageWidth - 5;
+      const line = (y: number) => {
+        doc.setDrawColor(190, 204, 196);
+        doc.setLineWidth(0.2);
+        doc.setLineDashPattern([1, 1], 0);
+        doc.line(left, y, right, y);
+        doc.setLineDashPattern([], 0);
+      };
+
+      doc.setFillColor(18, 48, 39);
+      doc.roundedRect(3, 3, pageWidth - 6, 27, 2, 2, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text("MGB INVENTORY", centerX, 11, { align: "center" });
+      doc.setFontSize(7);
+      doc.setFont("helvetica", "normal");
+      doc.text("PT. MITRA GARAM BOGATAMA", centerX, 16, { align: "center" });
+      doc.setTextColor(211, 231, 220);
+      doc.setFontSize(6);
+      doc.text("BILL OF MATERIALS  •  RECIPE", centerX, 23, { align: "center" });
+
+      let y = 37;
+      doc.setTextColor(35, 58, 48);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9);
+      doc.text("STRUK BOM / RESEP", centerX, y, { align: "center" });
+      y += 6;
+      line(y);
+      y += 6;
+
+      const labelValue = (label: string, value: string, valueBold = false) => {
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7);
+        doc.setTextColor(111, 127, 117);
+        doc.text(label, left, y);
+        doc.setFont("helvetica", valueBold ? "bold" : "normal");
+        doc.setFontSize(7);
+        doc.setTextColor(39, 62, 51);
+        const lines = doc.splitTextToSize(value || "-", 43);
+        doc.text(lines, right, y, { align: "right" });
+        y += Math.max(5, lines.length * 3.3);
+      };
+
+      labelValue("KODE BOM", selectedRecipe.code || "-", true);
+      labelValue("NAMA RESEP", selectedRecipe.name || "-", true);
+      labelValue("OUTLET", outletName);
+      labelValue("DICETAK", `${generatedAt} WIB`);
+      y += 1;
+      line(y);
+      y += 6;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7);
+      doc.setTextColor(57, 103, 81);
+      doc.text("PRODUK HASIL", left, y);
+      y += 5;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      doc.setTextColor(35, 58, 48);
+      const outputNameLines = doc.splitTextToSize(outputBarang?.name || "-", 68);
+      doc.text(outputNameLines, left, y);
+      y += outputNameLines.length * 3.8 + 1;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7);
+      doc.setTextColor(78, 96, 85);
+      doc.text(
+        `Hasil per batch: ${formatNumber(selectedRecipe.outputQty)} ${outputUnit}`.trim(),
+        left,
+        y
+      );
+      y += 6;
+      line(y);
+      y += 5;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7);
+      doc.setTextColor(35, 58, 48);
+      doc.text(`DAFTAR KOMPONEN (${items.length})`, left, y);
+      y += 2;
+
+      const rows = items.map((item, index) => {
+        const isUtility = item.itemType === "UTILITY";
+        const name = isUtility
+          ? item.name || "Utility"
+          : item.barang?.name || item.name || "Barang tidak ditemukan";
+        const code = !isUtility && item.barang?.code ? item.barang.code : isUtility ? "UTILITY / NON-STOCK" : "STOCK";
+        const unit = item.unit || getBarangBaseUnit(item.barang) || getBarangPurchaseUnit(item.barang);
+        return [
+          `${index + 1}. ${name}\n${code}`,
+          `${formatNumber(item.qty)} ${unit}`.trim(),
+        ];
+      });
+
+      autoTable(doc, {
+        startY: y,
+        head: [["BAHAN / UTILITY", "QTY / BATCH"]],
+        body: rows.length ? rows : [["Belum ada komponen", "-"]],
+        theme: "plain",
+        tableWidth: pageWidth - 10,
+        margin: { left, right: 5 },
+        styles: {
+          font: "helvetica",
+          fontSize: 6.5,
+          cellPadding: { top: 2.5, right: 1, bottom: 2.5, left: 1 },
+          textColor: [47, 66, 55],
+          lineColor: [220, 229, 222],
+          lineWidth: 0.15,
+          overflow: "linebreak",
+          valign: "middle",
+        },
+        headStyles: {
+          fillColor: [232, 242, 236],
+          textColor: [42, 91, 68],
+          fontStyle: "bold",
+          fontSize: 6,
+        },
+        columnStyles: {
+          0: { cellWidth: 48 },
+          1: { cellWidth: 22, halign: "right", fontStyle: "bold" },
+        },
+        alternateRowStyles: { fillColor: [248, 251, 249] },
+      });
+
+      y = (doc.lastAutoTable?.finalY || y + 10) + 7;
+      line(y);
+      y += 6;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(6.5);
+      doc.setTextColor(47, 83, 64);
+      doc.text("CATATAN", centerX, y, { align: "center" });
+      y += 4;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(6);
+      doc.setTextColor(112, 126, 116);
+      doc.text("Qty bahan merupakan kebutuhan untuk 1 batch resep.", centerX, y, { align: "center" });
+      y += 4;
+      doc.text("Dokumen internal • MGB ERP", centerX, y, { align: "center" });
+      y += 4;
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(44, 87, 65);
+      doc.text("TERIMA KASIH", centerX, y, { align: "center" });
+
+      const safeCode = String(selectedRecipe.code || "BOM").replace(/[^a-zA-Z0-9-_]/g, "-");
+      doc.save(`MGB-Struk-BOM-${safeCode}.pdf`);
+      toast.success("Struk BOM / resep berhasil diunduh");
+    } catch (error) {
+      console.error("DOWNLOAD RECIPE RECEIPT ERROR:", error);
+      toast.error("Gagal membuat struk BOM. Pastikan jspdf dan jspdf-autotable sudah terpasang.");
+    } finally {
+      setExportingRecipeId(null);
+    }
+  }
+
   /* =========================================================
    * RENDER
    * ========================================================= */
 
   return (
-    <div className="mgb-manufacture-page min-h-screen bg-[#F5F7F6] text-[#23382F] transition-colors duration-300 dark:bg-[#0B1220] dark:text-slate-100 dark:bg-slate-800 dark:text-slate-200">
+    <div className="mgb-manufacture-page min-h-screen bg-[#F5F7F6] text-[#23382F] transition-colors duration-300 dark:bg-[#0B1220] dark:text-slate-100">
       <style jsx global>{`
         .dark .mgb-manufacture-page { background-color: #0b1220 !important; color: #e5edf5 !important; color-scheme: dark; }
         .dark .mgb-manufacture-page [class*="bg-white"],
@@ -2733,6 +3025,15 @@ export default function ManufacturePage() {
         .dark .mgb-manufacture-page button:focus-visible,
         .dark .mgb-manufacture-page input:focus-visible,
         .dark .mgb-manufacture-page select:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 2px; }
+        .dark .mgb-manufacture-page [class*="shadow-"] { --tw-shadow-color: rgb(0 0 0 / 0.22); }
+        .dark .mgb-manufacture-page [class*="from-white"],
+        .dark .mgb-manufacture-page [class*="to-white"],
+        .dark .mgb-manufacture-page [class*="from-[#FB"],
+        .dark .mgb-manufacture-page [class*="to-[#F"] { --tw-gradient-from: #151f2e var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(21 31 46 / 0) var(--tw-gradient-to-position) !important; }
+        .dark .mgb-manufacture-page [class*="hover:bg-[#F"]:hover { background-color: #243247 !important; }
+        .dark .mgb-manufacture-page input::placeholder,
+        .dark .mgb-manufacture-page textarea::placeholder { color: #94a3b8 !important; }
+        .dark .mgb-manufacture-page label { color: inherit; }
       `}</style>
       {/* TOP ACCENT */}
       <div className="h-1 w-full bg-gradient-to-r from-[#2F6657] via-[#5F927E] to-[#C89A52]" />
@@ -3178,6 +3479,95 @@ export default function ManufacturePage() {
                   </div>
                 </div>
               </div>
+
+              <div className="mt-4 space-y-3 rounded-2xl border border-[#DCE7E2] bg-[#FAFCFB] p-3 dark:border-slate-700 dark:bg-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#52675D] dark:text-slate-200">
+                    <CalendarDays size={15} />
+                    Filter bulan dokumen
+                  </div>
+                  <label className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#84918B] dark:text-slate-300">
+                    Tahun
+                    <select
+                      value={selectedOrderYear}
+                      onChange={(e) => {
+                        const nextYear = Number(e.target.value);
+                        setSelectedOrderYear(nextYear);
+                        if (selectedOrderMonth !== null) applyOrderMonth(selectedOrderMonth, nextYear);
+                      }}
+                      className="rounded-xl border border-[#DCE7E2] bg-white px-3 py-2 text-xs font-bold text-[#405B50] outline-none focus:border-[#5B8D78] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    >
+                      {Array.from({ length: 12 }, (_, index) => new Date().getFullYear() - 10 + index).map((year) => (
+                        <option key={year} value={year}>{year}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12">
+                  {ORDER_MONTH_OPTIONS.map((month, index) => {
+                    const active = selectedOrderMonth === index;
+                    return (
+                      <button
+                        key={month}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => applyOrderMonth(index)}
+                        className={`rounded-xl border px-2 py-2.5 text-[11px] font-bold transition ${
+                          active
+                            ? "border-[#315C4E] bg-[#315C4E] text-white shadow-sm"
+                            : "border-[#DCE7E2] bg-white text-[#52675D] hover:border-[#8EAA9C] hover:bg-[#EFF6F1] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                        }`}
+                      >
+                        {month}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-col gap-3 border-t border-[#E3EBE6] pt-3 sm:flex-row sm:items-end dark:border-slate-700">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#52675D] dark:text-slate-200">
+                    <CalendarDays size={15} />
+                    Rentang tanggal otomatis
+                  </div>
+                  <label className="flex flex-1 flex-col gap-1 text-[10px] font-bold uppercase tracking-wider text-[#84918B] dark:text-slate-300">
+                    Dari tanggal
+                    <input
+                      type="date"
+                      value={orderDateFrom}
+                      max={orderDateTo || undefined}
+                      onChange={(e) => {
+                        setSelectedOrderMonth(null);
+                        setOrderDateFrom(e.target.value);
+                      }}
+                      className="w-full rounded-xl border border-[#DCE7E2] bg-white px-3 py-2 text-xs font-semibold text-[#405B50] outline-none focus:border-[#5B8D78] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                  </label>
+                  <label className="flex flex-1 flex-col gap-1 text-[10px] font-bold uppercase tracking-wider text-[#84918B] dark:text-slate-300">
+                    Sampai tanggal
+                    <input
+                      type="date"
+                      value={orderDateTo}
+                      min={orderDateFrom || undefined}
+                      onChange={(e) => {
+                        setSelectedOrderMonth(null);
+                        setOrderDateTo(e.target.value);
+                      }}
+                      className="w-full rounded-xl border border-[#DCE7E2] bg-white px-3 py-2 text-xs font-semibold text-[#405B50] outline-none focus:border-[#5B8D78] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const now = new Date();
+                      applyOrderMonth(now.getMonth(), now.getFullYear());
+                    }}
+                    className="rounded-xl border border-[#D4E2DA] bg-white px-3 py-2.5 text-xs font-bold text-[#315C4E] transition hover:bg-[#EFF6F1] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                  >
+                    Bulan berjalan
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE7E2] bg-gradient-to-r from-white to-[#F4F8F5] p-4 shadow-sm dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
@@ -3243,58 +3633,6 @@ export default function ManufacturePage() {
                           status ===
                           "CANCELLED";
 
-                        const orderOutletId = Number(item.outletId ?? 0);
-                        const stockIsForOrderOutlet =
-                          orderOutletId > 0 &&
-                          Number(loadedStockOutletId) === orderOutletId &&
-                          !loadingOutletStock;
-
-                        const orderStockShortages = stockIsForOrderOutlet
-                          ? (item.items || [])
-                              .filter((orderItem) => Number(orderItem.barang?.id) > 0)
-                              .map((orderItem) => {
-                                const barangId = Number(orderItem.barang?.id);
-                                // Kebutuhan Manufacture tersimpan dalam base unit.
-                                // OutletStock.stock tersimpan dalam unit barang,
-                                // sehingga saldo wajib dikonversi sebelum dibandingkan.
-                                const required = normalizeQty(
-                                  Number(orderItem.plannedQty || 0),
-                                  4
-                                );
-                                const stockRecord = outletStocks.find(
-                                  (stock) =>
-                                    Number(stock.outletId) === orderOutletId &&
-                                    Number(stock.barangId) === barangId
-                                );
-                                const available = normalizeQty(
-                                  getStockInBaseUnit(
-                                    stockRecord?.stock ?? 0,
-                                    orderItem.barang
-                                  ),
-                                  4
-                                );
-                                const shortage = normalizeQty(
-                                  Math.max(0, required - available),
-                                  4
-                                );
-
-                                return {
-                                  name: orderItem.barang?.name || orderItem.name || `Barang #${barangId}`,
-                                  unit: getStockUnitLabel(orderItem.barang) || orderItem.unit || "",
-                                  required,
-                                  available,
-                                  shortage,
-                                };
-                              })
-                              // UI menampilkan kuantitas sampai 4 desimal.
-                              // Gunakan presisi yang sama untuk validasi agar
-                              // residu floating-point tidak menampilkan "kurang 0".
-                              .filter((shortage) => shortage.shortage > 0)
-                          : [];
-
-                        const orderStockReady =
-                          stockIsForOrderOutlet && orderStockShortages.length === 0;
-
                         return (
                           <tr
                             key={
@@ -3328,53 +3666,33 @@ export default function ManufacturePage() {
                                     Manufacture
                                     Order
                                   </div>
-                                  {!completed && !cancelled && (
-                                    <div
-                                      className={`mt-2 max-w-[340px] rounded-xl border px-2.5 py-2 ${
-                                        !stockIsForOrderOutlet
-                                          ? "border-[#DCE7E2] bg-[#F7F9F8]"
-                                          : orderStockReady
-                                            ? "border-[#CDE5D6] bg-[#F0FAF3]"
-                                            : "border-[#F1D5B5] bg-[#FFF8ED]"
-                                      }`}
-                                    >
-                                      <div className={`flex items-center gap-1.5 text-[10px] font-black ${
-                                        !stockIsForOrderOutlet
-                                          ? "text-[#6F8178]"
-                                          : orderStockReady
-                                            ? "text-[#28734D]"
-                                            : "text-[#A45D16]"
-                                      }`}>
-                                        {stockIsForOrderOutlet ? (
-                                          orderStockReady ? <CheckCircle2 size={12} /> : <AlertCircle size={12} />
-                                        ) : (
-                                          <Clock3 size={12} />
-                                        )}
-                                        {!stockIsForOrderOutlet
-                                          ? "Periksa stok outlet"
-                                          : orderStockReady
-                                            ? "Komponen mencukupi • siap diselesaikan"
-                                            : `Stok komponen kurang • ${orderStockShortages.length} item`}
-                                      </div>
-                                      {stockIsForOrderOutlet && orderStockShortages.length > 0 && (
-                                        <div className="mt-1.5 space-y-1">
-                                          {orderStockShortages.slice(0, 3).map((shortage, shortageIndex) => (
-                                            <div key={`${item.id}-${shortageIndex}`} className="text-[10px] leading-4 text-[#8A571F] dark:text-slate-200">
-                                              <span className="font-bold">{shortage.name}</span>
-                                              {" — kurang "}
-                                              <span className="font-black">{formatNumber(shortage.shortage)} {shortage.unit}</span>
-                                              <span className="text-[#A0784C] dark:text-slate-200"> (butuh {formatNumber(shortage.required)}, ada {formatNumber(shortage.available)})</span>
-                                            </div>
-                                          ))}
-                                          {orderStockShortages.length > 3 && (
-                                            <div className="text-[10px] font-bold text-[#A0784C] dark:text-slate-200">
-                                              +{orderStockShortages.length - 3} komponen lainnya
-                                            </div>
-                                          )}
+                                  {!completed && !cancelled && (() => {
+                                    const stockItems = (item.items || []).filter((part) => part.itemType !== "UTILITY" && part.barang?.id);
+                                    const outletKey = String(item.outletId ?? selectedOutletId);
+                                    const stockIsReady = loadedStockOutletId === outletKey && !loadingOutletStock;
+                                    const shortages = stockItems.filter((part) => getOutletStock(Number(part.barang?.id)) < normalizeQty(part.plannedQty, 4));
+                                    return (
+                                      <div className="mt-2 max-w-[360px] rounded-xl border border-[#DCE7E2] bg-[#F7F9F8] px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800">
+                                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                          <div className="flex items-center gap-1.5 text-[10px] font-black text-[#6F8178] dark:text-slate-300">
+                                            <Boxes size={12} /> Ketersediaan stok bahan
+                                          </div>
+                                          <span className={`rounded-md px-1.5 py-0.5 text-[9px] font-black ${!stockIsReady ? "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-200" : shortages.length ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"}`}>
+                                            {!stockIsReady ? (loadingOutletStock ? "Memuat stok…" : "Stok belum dimuat") : shortages.length ? `${shortages.length} kurang` : "Standar tersedia"}
+                                          </span>
                                         </div>
-                                      )}
-                                    </div>
-                                  )}
+                                        <p className="mt-1 text-[10px] leading-4 text-[#84938B] dark:text-slate-400">
+                                          {!stockIsReady ? "Ketersediaan stok sedang diperbarui." : stockItems.length === 0 ? "Tidak ada komponen stok pada BOM." : `${stockItems.length - shortages.length}/${stockItems.length} bahan memenuhi kebutuhan standar BOM.`}
+                                        </p>
+                                        {stockIsReady && shortages.length > 0 && (
+                                          <p className="mt-1 text-[10px] leading-4 font-semibold text-amber-700 dark:text-amber-300">
+                                            Kurang: {shortages.slice(0, 2).map((part) => `${part.barang?.name}: ${formatNumber(Math.max(0, normalizeQty(part.plannedQty, 4) - getOutletStock(Number(part.barang?.id))))} ${getBarangBaseUnit(part.barang)}`).join(" • ")}{shortages.length > 2 ? ` • +${shortages.length - 2} bahan` : ""}
+                                          </p>
+                                        )}
+                                        <p className="mt-1 text-[10px] leading-4 text-[#84938B] dark:text-slate-400">Stok final tetap dicek berdasarkan qty aktual di modal.</p>
+                                      </div>
+                                    );
+                                  })()}
                                 </div>
                               </div>
                             </td>
@@ -3509,8 +3827,7 @@ export default function ManufacturePage() {
                                         item.id
                                       )
                                     }
-                                    disabled={stockIsForOrderOutlet && !orderStockReady}
-                                    title={stockIsForOrderOutlet && !orderStockReady ? "Stok komponen belum mencukupi" : "Selesaikan order"}
+                                    title="Masukkan pemakaian dan hasil produksi aktual"
                                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#3E7462] px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#315F51] hover:shadow-md disabled:cursor-not-allowed disabled:bg-[#AAB9B1] disabled:shadow-none dark:hover:bg-slate-700 dark:disabled:bg-slate-600"
                                   >
                                     <CheckCircle2
@@ -3764,6 +4081,8 @@ export default function ManufacturePage() {
                       }
                       onEdit={openEditRecipe}
                       onDelete={deleteRecipe}
+                      onDownloadReceipt={downloadRecipeReceipt}
+                      exportingReceipt={exportingRecipeId === item.id}
                       canEdit={!isStaffOutlet}
                       canDelete={isAdmin}
                     />
@@ -4970,7 +5289,7 @@ export default function ManufacturePage() {
       )}
       {completeDialog && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#10251D]/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#10251D]/65 p-3 backdrop-blur-sm sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="complete-manufacture-title"
@@ -4980,8 +5299,8 @@ export default function ManufacturePage() {
             }
           }}
         >
-          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-[#DCE7E2] bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-            <div className="flex items-start justify-between gap-4 border-b border-[#E8EFEB] bg-[#F8FBF9] p-5 dark:border-slate-700 dark:bg-slate-800">
+          <div className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#DCE7E2] bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[calc(100dvh-2.5rem)]">
+            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#E8EFEB] bg-[#F8FBF9] p-5 dark:border-slate-700 dark:bg-slate-800">
               <div className="flex items-start gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E2F0E8] text-[#28634F] dark:bg-slate-800 dark:text-slate-200">
                   <CheckCircle2 size={21} />
@@ -5006,10 +5325,13 @@ export default function ManufacturePage() {
               </button>
             </div>
 
-            <div className="space-y-4 p-5">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-5">
               <label className="block">
                 <span className="mb-2 block text-xs font-black text-[#52685D] dark:text-slate-200">
-                  Kuantitas hasil produksi
+                  Hasil produksi aktual
+                </span>
+                <span className="mb-2 block text-[11px] text-[#84938B] dark:text-slate-400">
+                  Standar Recipe/BOM: {formatNumber(completeDialog.standardProducedQty)} {completeDialog.outputUnit}
                 </span>
                 <input
                   autoFocus
@@ -5033,12 +5355,64 @@ export default function ManufacturePage() {
                   placeholder="Masukkan jumlah"
                 />
               </label>
+              <div className="space-y-3 rounded-2xl border border-[#DCE7E2] bg-[#F8FBF9] p-4 dark:border-slate-700 dark:bg-slate-800">
+                <div>
+                  <p className="text-xs font-black text-[#29473B] dark:text-slate-100">Pemakaian bahan aktual</p>
+                  <p className="mt-1 text-[11px] leading-5 text-[#7D8B84] dark:text-slate-300">Angka rencana dari BOM ditampilkan sebagai acuan. Ubah sesuai berat bahan yang benar-benar digunakan.</p>
+                </div>
+                {completeDialog.materials.map((material, index) => {
+                  const check = completionMaterialChecks[index];
+                  const isStock = material.itemType === "STOCK" && material.barangId != null;
+                  return (
+                    <label key={`${material.itemId}-${index}`} className="block rounded-xl border border-[#E4ECE7] bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                      <span className="mb-2 flex flex-wrap items-start justify-between gap-2 text-xs font-bold text-[#52685D] dark:text-slate-200">
+                        <span>{material.name}{!isStock && <span className="ml-1.5 rounded bg-amber-50 px-1.5 py-0.5 text-[9px] font-black text-amber-700 dark:bg-amber-950 dark:text-amber-200">UTILITY</span>}</span>
+                        <span className="font-medium text-[#84938B] dark:text-slate-400">Standar: {formatNumber(material.plannedQty)} {material.unit}</span>
+                      </span>
+                      {isStock && (
+                        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[10px]">
+                          <span className="text-[#718178] dark:text-slate-300">Stok tersedia: <strong className="text-[#29473B] dark:text-slate-100">{formatNumber(material.availableQty)} {material.unit}</strong></span>
+                          {!completionStockLoaded ? (
+                            <span className="font-bold text-slate-500">Memuat stok…</span>
+                          ) : check?.insufficient ? (
+                            <span className="font-bold text-red-600 dark:text-red-300">Kurang {formatNumber(Math.abs(check.remainingQty))} {material.unit}</span>
+                          ) : check?.actualQty > 0 ? (
+                            <span className="font-bold text-emerald-700 dark:text-emerald-300">Stok mencukupi</span>
+                          ) : (
+                            <span className="font-semibold text-[#84938B] dark:text-slate-400">Isi pemakaian aktual</span>
+                          )}
+                        </div>
+                      )}
+                      <div className="relative">
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={material.actualQty}
+                          onChange={(event) => setCompleteDialog((current) => current ? ({
+                            ...current,
+                            materials: current.materials.map((entry, entryIndex) => entryIndex === index ? { ...entry, actualQty: event.target.value } : entry),
+                          }) : current)}
+                          className={`w-full rounded-xl border bg-white px-4 py-3 pr-16 text-sm font-black text-[#29473B] outline-none transition focus:border-[#5B8D78] focus:ring-4 focus:ring-[#5B8D78]/10 dark:bg-slate-900 dark:text-slate-100 ${check?.insufficient ? "border-red-400 dark:border-red-500" : "border-[#DCE7E2] dark:border-slate-600"}`}
+                          placeholder="Pemakaian aktual"
+                        />
+                        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-[#819087] dark:text-slate-400">{material.unit}</span>
+                      </div>
+                      {check?.insufficient && (
+                        <p className="mt-1.5 text-[10px] font-semibold text-red-600 dark:text-red-300">Pemakaian aktual melebihi stok tersedia.</p>
+                      )}
+                    </label>
+                  );
+                })}
+              </div>
+              <div className={`rounded-xl border px-3 py-2.5 text-xs leading-5 ${!completionStockLoaded ? "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300" : completionHasStockShortage ? "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200" : completionHasMissingQty || completionProducedQty <= 0 ? "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200" : "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200"}`}>
+                {!completionStockLoaded ? "Ketersediaan stok outlet belum siap. Tombol konfirmasi akan aktif setelah stok berhasil dimuat." : completionHasStockShortage ? "Stok tidak mencukupi untuk pemakaian aktual yang dimasukkan. Kurangi qty atau tambahkan stok sebelum konfirmasi." : completionHasMissingQty ? "Lengkapi pemakaian aktual seluruh komponen terlebih dahulu." : completionProducedQty <= 0 ? "Masukkan hasil produksi aktual lebih besar dari 0." : "Stok mencukupi. Produksi siap dikonfirmasi."}
+              </div>
               <p className="text-xs leading-5 text-[#7D8B84] dark:text-slate-200">
-                Setelah dikonfirmasi, stok bahan baku akan berkurang dan stok produk hasil akan bertambah pada outlet ini.
+                Setelah dikonfirmasi, stok bahan baku berkurang sesuai pemakaian aktual dan stok produk hasil bertambah sesuai hasil aktual. Standar Recipe/BOM tidak diubah.
               </p>
             </div>
 
-            <div className="flex justify-end gap-2 border-t border-[#E8EFEB] bg-[#FAFCFB] p-4 dark:border-slate-700 dark:bg-slate-800">
+            <div className="flex shrink-0 justify-end gap-2 border-t border-[#E8EFEB] bg-[#FAFCFB] p-4 dark:border-slate-700 dark:bg-slate-800">
               <button
                 type="button"
                 onClick={() => setCompleteDialog(null)}
@@ -5050,8 +5424,9 @@ export default function ManufacturePage() {
               <button
                 type="button"
                 onClick={() => void confirmComplete()}
-                disabled={completingOrder}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3E7462] px-4 py-2.5 text-xs font-black text-white shadow-sm transition hover:bg-[#315F51] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-slate-700"
+                disabled={completingOrder || !canConfirmCompletion}
+                title={!completionStockLoaded ? "Menunggu data stok outlet" : completionHasStockShortage ? "Stok bahan tidak mencukupi" : completionHasMissingQty ? "Lengkapi pemakaian aktual semua bahan" : completionProducedQty <= 0 ? "Masukkan hasil produksi aktual" : "Konfirmasi produksi"}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3E7462] px-4 py-2.5 text-xs font-black text-white shadow-sm transition hover:bg-[#315F51] disabled:cursor-not-allowed disabled:bg-[#AAB9B1] disabled:opacity-70 dark:hover:bg-slate-700 dark:disabled:bg-slate-600"
               >
                 {completingOrder ? (
                   <>
@@ -5083,6 +5458,8 @@ function RecipeCard({
   getOutletStock,
   onEdit,
   onDelete,
+  onDownloadReceipt,
+  exportingReceipt,
   canEdit,
   canDelete,
 }: {
@@ -5097,6 +5474,8 @@ function RecipeCard({
   onDelete: (
     id: number
   ) => void;
+  onDownloadReceipt: (recipe: Recipe) => void;
+  exportingReceipt: boolean;
   canEdit: boolean;
   canDelete: boolean;
 }) {
@@ -5125,6 +5504,16 @@ function RecipeCard({
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onDownloadReceipt(recipe)}
+              disabled={exportingReceipt}
+              title="Download struk BOM / resep"
+              className="flex items-center gap-1.5 rounded-lg border border-[#CFE1D7] bg-[#EDF6F0] px-2.5 py-2 text-[11px] font-bold text-[#356B54] shadow-sm transition hover:border-[#AFCDBB] hover:bg-[#E1F0E6] disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-slate-700"
+            >
+              {exportingReceipt ? <Loader2 size={12} className="animate-spin" /> : <FileDown size={12} />}
+              {exportingReceipt ? "PDF..." : "Struk BOM"}
+            </button>
             {canEdit && (
               <button
                 type="button"

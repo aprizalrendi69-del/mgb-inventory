@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
-import { toBaseQty, baseToMainQty } from "@/lib/base-unit";
+import { toBaseQty, baseToMainQty, getConversionRate } from "@/lib/base-unit";
 import { changeOutletStock } from "@/lib/outlet-stock-ledger";
 
 export const dynamic = "force-dynamic";
@@ -1985,7 +1985,7 @@ export async function POST(
                   averageCost,
 
                 note:
-                  `Manufacture ${number} - konsumsi ${qtyOutBase} ${requirement.unit}`,
+                  `Manufacture ${number} - konsumsi ${qtyOut} ${requirement.barang.unit} (ekuivalen ${qtyOutBase} ${requirement.unit})`,
               },
             });
 
@@ -2069,6 +2069,34 @@ export async function POST(
           }
 
           /*
+           * OUTPUT RECIPE QTY disimpan dalam BASE UNIT.
+           * OutletStock.stock wajib disimpan dalam Barang.unit.
+           * Konversi dilakukan satu kali sebelum saldo diperbarui.
+           */
+          const outputConversionRate =
+            getConversionRate(recipe.outputBarang);
+
+          const producedQtyUnit =
+            baseToMainQty(
+              producedQty,
+              recipe.outputBarang,
+            );
+
+          if (
+            !Number.isFinite(producedQtyUnit) ||
+            producedQtyUnit <= 0 ||
+            !Number.isFinite(outputConversionRate) ||
+            outputConversionRate <= 0
+          ) {
+            throw new Error(
+              `Konversi hasil produksi "${recipe.outputBarang.name}" tidak valid`,
+            );
+          }
+
+          const outputProductionUnitCostPerUnit =
+            outputProductionUnitCost * outputConversionRate;
+
+          /*
            * LOAD OUTPUT STOCK
            */
 
@@ -2094,6 +2122,9 @@ export async function POST(
                 },
               },
             );
+
+          const outputStockBefore =
+            Number(existingOutputStock?.stock ?? 0);
 
           let outputStock:
             | {
@@ -2151,7 +2182,7 @@ export async function POST(
             const newStock =
               normalizeStock(
                 oldStock +
-                  producedQty,
+                  producedQtyUnit,
               );
 
             const oldValue =
@@ -2159,8 +2190,8 @@ export async function POST(
               oldAverageCost;
 
             const productionValue =
-              producedQty *
-              outputProductionUnitCost;
+              producedQtyUnit *
+              outputProductionUnitCostPerUnit;
 
             const newAverageCost =
               newStock > 0
@@ -2218,7 +2249,7 @@ export async function POST(
                       outputBarangId,
 
                     stock:
-                      producedQty,
+                      producedQtyUnit,
 
                     minimumStock:
                       Number(
@@ -2230,9 +2261,9 @@ export async function POST(
 
                     averageCost:
                       Number.isFinite(
-                        outputProductionUnitCost,
+                        outputProductionUnitCostPerUnit,
                       )
-                        ? outputProductionUnitCost
+                        ? outputProductionUnitCostPerUnit
                         : 0,
                   },
 
@@ -2279,7 +2310,7 @@ export async function POST(
                 `OUTLET:${outlet.code}`,
 
               qtyIn:
-                producedQty,
+                producedQtyUnit,
 
               qtyOut: 0,
 
@@ -2290,11 +2321,26 @@ export async function POST(
                 outputStock.averageCost,
 
               totalValue:
-                producedQty *
+                producedQtyUnit *
                 outputStock.averageCost,
 
               note:
-                `Manufacture ${number} - hasil produksi`,
+                `Manufacture ${number} - hasil produksi ${producedQtyUnit} ${recipe.outputBarang.unit} (${producedQty} ${recipe.outputBarang.baseUnit || recipe.outputBarang.unit})`,
+            },
+          });
+
+          await tx.stockMutation.create({
+            data: {
+              outletId,
+              barangId: outputBarangId,
+              type: "MANUFACTURE_OUTPUT",
+              qty: producedQtyUnit,
+              stockBefore: outputStockBefore,
+              stockAfter: outputStock.stock,
+              reference: number,
+              createdAt: now,
+              description:
+                `Output Manufacture ${number} • ${producedQtyUnit} ${recipe.outputBarang.unit} (ekuivalen ${producedQty} ${recipe.outputBarang.baseUnit || recipe.outputBarang.unit}) • Stock ${outputStockBefore} → ${outputStock.stock} ${recipe.outputBarang.unit}`,
             },
           });
 
@@ -2354,6 +2400,9 @@ export async function POST(
             outputUnitCost:
               outputProductionUnitCost,
 
+            outputUnitCostPerUnit:
+              outputProductionUnitCostPerUnit,
+
             stockResults,
 
             outputStock: {
@@ -2382,6 +2431,9 @@ export async function POST(
 
               qtyIn:
                 producedQty,
+
+              qtyInUnit:
+                producedQtyUnit,
 
               stockAfter:
                 outputStock.stock,

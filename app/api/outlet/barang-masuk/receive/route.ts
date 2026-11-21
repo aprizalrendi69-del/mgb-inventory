@@ -793,6 +793,7 @@ export async function POST(req: NextRequest) {
         // qty / before / after memakai unit utama Barang yang sama dengan OutletStock.
         await tx.stockMutation.create({
           data: {
+            trxDate: currentPurchase.purchaseDate,
             outletId: currentPurchase.outletId,
             barangId: item.barangId,
             type: "OUTLET_RECEIPT",

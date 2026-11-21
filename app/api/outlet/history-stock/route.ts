@@ -787,12 +787,12 @@ export async function GET(
         {};
 
       if (dateFrom) {
-        mutationWhere.createdAt.gte =
+        mutationWhere.trxDate.gte =
           dateFrom;
       }
 
       if (dateTo) {
-        mutationWhere.createdAt.lte =
+        mutationWhere.trxDate.lte =
           dateTo;
       }
     }
@@ -816,7 +816,7 @@ export async function GET(
           },
 
           orderBy: {
-            createdAt: "desc",
+            trxDate: "desc",
           },
         }
       );
@@ -892,7 +892,7 @@ export async function GET(
           direction,
 
           trxDate:
-            mutation.createdAt,
+            mutation.trxDate,
 
           trxNumber:
             mutation.reference ||

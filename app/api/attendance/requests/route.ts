@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { canManageEmployees, employeeScope, getEmployeeActor } from "@/lib/employee-auth";
 
 // Kode jenis pengajuan yang didukung API.
 // I = Izin, S = Sakit.
@@ -42,6 +43,8 @@ function normalizeType(value: unknown): string {
 
 export async function GET(req: Request) {
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
     const { searchParams } = new URL(req.url);
     const requestedType = searchParams.get("type");
     const status = searchParams.get("status")?.trim().toUpperCase();
@@ -85,6 +88,7 @@ export async function GET(req: Request) {
         ...(type && type !== "SEMUA" ? { type } : {}),
         ...(status && status !== "SEMUA" ? { status } : {}),
         ...(employeeId !== undefined ? { employeeId } : {}),
+        employee: employeeScope(actor),
       },
       include: {
         employee: {
@@ -113,7 +117,10 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
     const body = await req.json();
+    const selfOnly = ["STAFF_OUTLET", "KASIR"].includes(actor.role);
     const employeeId = Number(body?.employeeId);
     const type = normalizeType(body?.type);
     const reason = String(body?.reason ?? "").trim().slice(0, 2000);
@@ -125,8 +132,7 @@ export async function POST(req: Request) {
         : Number(body.requestedHours);
 
     if (
-      !Number.isSafeInteger(employeeId) ||
-      employeeId < 1 ||
+      (!selfOnly && (!Number.isSafeInteger(employeeId) || employeeId < 1)) ||
       !allowedTypes.has(type) ||
       !startValue ||
       !endValue ||
@@ -185,8 +191,10 @@ export async function POST(req: Request) {
       );
     }
 
+    const effectiveEmployeeId = selfOnly ? actor.employeeId : employeeId;
+    if (!effectiveEmployeeId) return NextResponse.json({ success: false, message: "Akun login belum terhubung ke Master Karyawan." }, { status: 400 });
     const employee = await prisma.employee.findFirst({
-      where: { id: employeeId, active: true },
+      where: { id: effectiveEmployeeId, active: true, ...employeeScope(actor) },
       select: { id: true },
     });
 
@@ -199,7 +207,7 @@ export async function POST(req: Request) {
 
     const data = await prisma.attendanceRequest.create({
       data: {
-        employeeId,
+        employeeId: effectiveEmployeeId,
         type,
         startDate,
         endDate,
@@ -233,6 +241,9 @@ export async function POST(req: Request) {
 
 export async function PATCH(req: Request) {
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
+    if (!canManageEmployees(actor)) return NextResponse.json({ success: false, message: "Anda tidak memiliki akses memproses pengajuan." }, { status: 403 });
     const body = await req.json();
     const id = Number(body?.id);
     const status = String(body?.status ?? "").trim().toUpperCase();
@@ -247,6 +258,12 @@ export async function PATCH(req: Request) {
         { status: 400 },
       );
     }
+
+    const scopedRequest = await prisma.attendanceRequest.findFirst({
+      where: { id, employee: employeeScope(actor) },
+      select: { id: true },
+    });
+    if (!scopedRequest) return NextResponse.json({ success: false, message: "Pengajuan tidak ditemukan atau di luar akses outlet Anda." }, { status: 404 });
 
     // Perubahan status atomik mencegah dua reviewer memproses pengajuan yang sama.
     const updated = await prisma.attendanceRequest.updateMany({
@@ -310,6 +327,9 @@ export async function PATCH(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
+    if (!canManageEmployees(actor)) return NextResponse.json({ success: false, message: "Anda tidak memiliki akses menghapus pengajuan." }, { status: 403 });
     const body = await req.json();
     const id = Number(body?.id);
 
@@ -320,8 +340,8 @@ export async function DELETE(req: Request) {
       );
     }
 
-    const existing = await prisma.attendanceRequest.findUnique({
-      where: { id },
+    const existing = await prisma.attendanceRequest.findFirst({
+      where: { id, employee: employeeScope(actor) },
       select: { id: true, type: true, status: true },
     });
 

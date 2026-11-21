@@ -2442,10 +2442,14 @@ export default function GlobalChat() {
                       );
 
                       const personPhoto =
-                        person.photo ||
-                        personProfile?.photo ||
-                        conversation.lastMessage?.senderPhoto ||
-                        null;
+                      person.photo ||
+                      personProfile?.photo ||
+                      (
+                      conversation.lastMessage?.senderId === person.id
+                      ? conversation.lastMessage.senderPhoto
+                      : null
+                      ) ||
+                      null;
 
                       const last = conversation.lastMessage;
 

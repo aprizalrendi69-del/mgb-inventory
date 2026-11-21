@@ -830,28 +830,28 @@ export async function GET(
     const currentMutations = await prisma.stockMutation.findMany({
       where: {
         outletId,
-        createdAt: { gte: start, lt: end },
+        trxDate: { gte: start, lt: end },
       },
       select: {
         barangId: true,
         type: true,
         qty: true,
         reference: true,
-        createdAt: true,
+        trxDate: true,
       },
     });
 
     const previousMutations = await prisma.stockMutation.findMany({
       where: {
         outletId,
-        createdAt: { gte: previousStart, lt: previousEnd },
+        trxDate: { gte: previousStart, lt: previousEnd },
       },
       select: {
         barangId: true,
         type: true,
         qty: true,
         reference: true,
-        createdAt: true,
+        trxDate: true,
       },
     });
 
@@ -907,8 +907,8 @@ export async function GET(
         unitPrice: 0,
         totalValue: 0,
         trxType: type,
-        trxDate: mutation.createdAt,
-        trxNumber: mutation.reference ?? `MUTATION-${mutation.barangId}-${mutation.createdAt.getTime()}`,
+        trxDate: mutation.trxDate,
+        trxNumber: mutation.reference ?? `MUTATION-${mutation.barangId}-${mutation.trxDate.getTime()}`,
       });
     }
 
@@ -930,7 +930,7 @@ export async function GET(
         unitPrice: 0,
         totalValue: 0,
         trxType: type,
-        trxNumber: mutation.reference ?? `MUTATION-${mutation.barangId}-${mutation.createdAt.getTime()}`,
+        trxNumber: mutation.reference ?? `MUTATION-${mutation.barangId}-${mutation.trxDate.getTime()}`,
       });
     }
 

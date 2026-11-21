@@ -32,7 +32,13 @@ export function getConversionRate(item: UnitInfo): number {
 
   const rate = Number(item.conversionRate);
 
-  return Number.isFinite(rate) && rate > 0 ? rate : 1;
+  if (!Number.isFinite(rate) || rate <= 0) {
+    throw new Error(
+      `Conversion rate untuk ${main} ke ${base} harus lebih besar dari 0.`,
+    );
+  }
+
+  return rate;
 }
 
 /**

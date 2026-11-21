@@ -10,6 +10,7 @@ import {
   ChevronRight,
   CircleDollarSign,
   Clock3,
+  FileDown,
   Package,
   RefreshCw,
   Search,
@@ -245,9 +246,21 @@ export default function WasteOutletPage() {
    * =======================================================
    */
 
-  const [month, setMonth] = useState(
-    getCurrentMonth()
-  );
+  // Saat halaman dibuka, periode otomatis mengikuti bulan berjalan.
+  const [month, setMonth] = useState<string>(() => getCurrentMonth());
+
+  // Sediakan pilihan bulan dari 60 bulan sebelumnya hingga 11 bulan ke depan.
+  const monthOptions = useMemo(() => {
+    const currentMonth = getCurrentMonth();
+
+    return Array.from({ length: 72 }, (_, index) => {
+      const value = changeMonth(currentMonth, 11 - index);
+      return {
+        value,
+        label: formatMonth(value),
+      };
+    });
+  }, []);
 
   const [wastes, setWastes] = useState<
     WasteItem[]
@@ -260,6 +273,9 @@ export default function WasteOutletPage() {
     useState(true);
 
   const [refreshing, setRefreshing] =
+    useState(false);
+
+  const [exportingPdf, setExportingPdf] =
     useState(false);
 
   const [error, setError] =
@@ -656,10 +672,6 @@ export default function WasteOutletPage() {
    */
 
   function previousMonth() {
-    if (isOutletAdmin) {
-      return;
-    }
-
     setMonth(
       changeMonth(
         month,
@@ -669,16 +681,263 @@ export default function WasteOutletPage() {
   }
 
   function nextMonth() {
-    if (isOutletAdmin) {
-      return;
-    }
-
     setMonth(
       changeMonth(
         month,
         1
       )
     );
+  }
+
+  async function exportWastePdf() {
+    if (exportingPdf) return;
+
+    if (filteredWastes.length === 0) {
+      setError("Tidak ada data waste pada filter yang dipilih untuk dibuat PDF.");
+      return;
+    }
+
+    try {
+      setExportingPdf(true);
+      setError("");
+
+      // Dynamic import agar library PDF hanya dimuat saat dibutuhkan.
+      const [{ jsPDF }, autoTableModule] = await Promise.all([
+        import("jspdf"),
+        import("jspdf-autotable"),
+      ]);
+
+      const doc = new jsPDF({
+        orientation: "landscape",
+        unit: "mm",
+        format: "a4",
+        compress: true,
+      });
+
+      const autoTable = autoTableModule.default;
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 9;
+      const reportOutlet = isOutletAdmin
+        ? currentOutlet?.name || "Outlet Anda"
+        : selectedOutlet === "ALL"
+          ? "Semua Outlet"
+          : outletOptions.find((outlet) => String(outlet.id) === selectedOutlet)?.name || "Outlet Terpilih";
+
+      const pdfNumber = (value: number) =>
+        new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(Number(value || 0));
+      const pdfCurrency = (value: number) =>
+        new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          maximumFractionDigits: 0,
+        }).format(Number(value || 0));
+      const pdfDate = (value: string) => {
+        if (!value) return "-";
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+          ? "-"
+          : date.toLocaleDateString("id-ID", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+            });
+      };
+
+      const totalQtyProcessed = filteredWastes.reduce(
+        (total, item) => total + Number(item.qtyProcessed || 0),
+        0
+      );
+      const totalNetQty = filteredWastes.reduce(
+        (total, item) => total + Number(item.netQty || 0),
+        0
+      );
+
+      // Header dan footer dibuat konsisten di setiap halaman.
+      const drawPageHeader = (pageNumber: number) => {
+        doc.setFillColor(24, 53, 45);
+        doc.rect(0, 0, pageWidth, 25, "F");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(15);
+        doc.text("MGB INVENTORY", margin, 10);
+
+        doc.setFontSize(9);
+        doc.setFont("helvetica", "normal");
+        doc.text("WASTE OUTLET REPORT", margin, 16);
+
+        doc.setFontSize(8);
+        doc.text(`Periode: ${formatMonth(month)}`, pageWidth - margin, 10, {
+          align: "right",
+        });
+        doc.text(`Outlet: ${reportOutlet}`, pageWidth - margin, 16, {
+          align: "right",
+        });
+
+        doc.setDrawColor(73, 127, 112);
+        doc.setLineWidth(0.6);
+        doc.line(margin, 25, pageWidth - margin, 25);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7);
+        doc.setTextColor(100, 116, 139);
+        doc.text(
+          `Dicetak: ${new Date().toLocaleString("id-ID")}  |  Halaman ${pageNumber}`,
+          pageWidth - margin,
+          pageHeight - 5,
+          { align: "right" }
+        );
+        doc.text("PT. MITRA GARAM BOGATAMA  •  INTERNAL & CONFIDENTIAL", margin, pageHeight - 5);
+      };
+
+      // Informasi ringkas pada halaman pertama.
+      doc.setFillColor(248, 250, 249);
+      doc.roundedRect(margin, 29, pageWidth - margin * 2, 17, 2, 2, "F");
+
+      const cards = [
+        { label: "TOTAL TRANSAKSI", value: pdfNumber(filteredWastes.length), color: [24, 53, 45] as [number, number, number] },
+        { label: "QTY WASTE", value: pdfNumber(filteredTotals.qty), color: [180, 112, 20] as [number, number, number] },
+        { label: "NILAI WASTE", value: pdfCurrency(filteredTotals.value), color: [185, 28, 28] as [number, number, number] },
+      ];
+      const cardWidth = (pageWidth - margin * 2) / cards.length;
+
+      cards.forEach((card, index) => {
+        const x = margin + index * cardWidth + 4;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(6.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text(card.label, x, 35);
+        doc.setFontSize(10);
+        doc.setTextColor(card.color[0], card.color[1], card.color[2]);
+        doc.text(card.value, x, 41);
+      });
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7);
+      doc.setTextColor(71, 85, 105);
+      const filterDescription = [
+        `Periode ${formatMonth(month)}`,
+        `Outlet ${reportOutlet}`,
+        search.trim() ? `Pencarian "${search.trim()}"` : "Tanpa pencarian",
+        `${filteredWastes.length} transaksi`,
+      ].join("   |   ");
+      doc.text(filterDescription, margin, 51);
+
+      const bodyRows = filteredWastes.map((item, index) => [
+        String(index + 1),
+        pdfDate(item.trxDate),
+        item.number || `WASTE-${item.id}`,
+        item.outlet?.name || "-",
+        item.barang?.code || "-",
+        item.barang?.name || "-",
+        item.barang?.category || "-",
+        pdfNumber(item.qtyProcessed),
+        pdfNumber(item.wasteQty),
+        pdfNumber(item.netQty),
+        pdfCurrency(item.unitCost),
+        pdfCurrency(Number(item.wasteQty || 0) * Number(item.unitCost || 0)),
+        item.user?.fullname || item.user?.username || "-",
+        String(item.status || "-").toUpperCase(),
+        item.note || "-",
+      ]);
+
+      bodyRows.push([
+        "TOTAL", "", "", "", "", "", "",
+        pdfNumber(totalQtyProcessed),
+        pdfNumber(filteredTotals.qty),
+        pdfNumber(totalNetQty),
+        "",
+        pdfCurrency(filteredTotals.value),
+        "", "", "",
+      ]);
+
+      autoTable(doc, {
+        startY: 55,
+        margin: { top: 29, left: margin, right: margin, bottom: 12 },
+        head: [[
+          "No", "Tanggal", "Nomor", "Outlet", "Kode Barang", "Nama Barang",
+          "Kategori", "Qty Proses", "Waste Qty", "Net Qty", "Unit Cost",
+          "Nilai Waste", "User", "Status", "Keterangan",
+        ]],
+        body: bodyRows,
+        theme: "grid",
+        tableWidth: "auto",
+        styles: {
+          font: "helvetica",
+          fontSize: 5.7,
+          cellPadding: 1.55,
+          overflow: "linebreak",
+          textColor: [51, 65, 85],
+          lineColor: [226, 232, 240],
+          lineWidth: 0.15,
+          valign: "middle",
+        },
+        headStyles: {
+          fillColor: [24, 53, 45],
+          textColor: [255, 255, 255],
+          fontStyle: "bold",
+          fontSize: 5.8,
+          halign: "center",
+          cellPadding: 2.1,
+        },
+        alternateRowStyles: {
+          fillColor: [248, 250, 249],
+        },
+        columnStyles: {
+          0: { cellWidth: 7, halign: "center" },
+          1: { cellWidth: 16 },
+          2: { cellWidth: 21 },
+          3: { cellWidth: 22 },
+          4: { cellWidth: 16 },
+          5: { cellWidth: 29 },
+          6: { cellWidth: 17 },
+          7: { cellWidth: 14, halign: "right" },
+          8: { cellWidth: 14, halign: "right" },
+          9: { cellWidth: 14, halign: "right" },
+          10: { cellWidth: 20, halign: "right" },
+          11: { cellWidth: 21, halign: "right" },
+          12: { cellWidth: 21 },
+          13: { cellWidth: 15, halign: "center" },
+          14: { cellWidth: 25 },
+        },
+        didParseCell: (data: any) => {
+          if (data.section === "body" && data.row.index === bodyRows.length - 1) {
+            data.cell.styles.fillColor = [234, 243, 239];
+            data.cell.styles.textColor = [24, 53, 45];
+            data.cell.styles.fontStyle = "bold";
+            data.cell.styles.lineWidth = 0.3;
+          }
+          if (data.section === "body" && data.column.index === 8 && data.row.index !== bodyRows.length - 1) {
+            data.cell.styles.textColor = [180, 112, 20];
+            data.cell.styles.fontStyle = "bold";
+          }
+          if (data.section === "body" && data.column.index === 11 && data.row.index !== bodyRows.length - 1) {
+            data.cell.styles.textColor = [185, 28, 28];
+            data.cell.styles.fontStyle = "bold";
+          }
+        },
+        didDrawPage: (data: any) => {
+          drawPageHeader(data.pageNumber);
+        },
+      });
+
+      const safeMonth = month.replace(/[^0-9-]/g, "");
+      const safeOutlet = reportOutlet
+        .replace(/[^a-z0-9]+/gi, "-")
+        .replace(/^-|-$/g, "")
+        .toLowerCase();
+      doc.save(`Waste-Outlet-${safeOutlet}-${safeMonth}.pdf`);
+    } catch (err) {
+      console.error("EXPORT WASTE PDF ERROR:", err);
+      setError(
+        err instanceof Error
+          ? `Gagal membuat PDF: ${err.message}`
+          : "Gagal membuat PDF Waste Outlet."
+      );
+    } finally {
+      setExportingPdf(false);
+    }
   }
 
   function resetSearch() {
@@ -726,29 +985,30 @@ export default function WasteOutletPage() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              fetchWaste(true)
-            }
-            disabled={
-              refreshing
-            }
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <RefreshCw
-              size={16}
-              className={
-                refreshing
-                  ? "animate-spin"
-                  : ""
-              }
-            />
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={exportWastePdf}
+              disabled={exportingPdf || loading || filteredWastes.length === 0}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <FileDown size={16} />
+              {exportingPdf ? "Menyiapkan PDF..." : "Download PDF"}
+            </button>
 
-            {refreshing
-              ? "Memuat..."
-              : "Refresh"}
-          </button>
+            <button
+              type="button"
+              onClick={() => fetchWaste(true)}
+              disabled={refreshing}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <RefreshCw
+                size={16}
+                className={refreshing ? "animate-spin" : ""}
+              />
+              {refreshing ? "Memuat..." : "Refresh"}
+            </button>
+          </div>
 
         </div>
 
@@ -857,71 +1117,53 @@ export default function WasteOutletPage() {
             }
           >
 
-            {!isOutletAdmin && (
-              <div className="w-full xl:w-[220px]">
+            <div className="w-full xl:w-[280px]">
 
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Periode
-                </label>
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Filter Bulan
+              </label>
 
-                <div className="flex h-10 items-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+              <div className="flex h-10 items-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100">
 
-                  <button
-                    type="button"
-                    onClick={
-                      previousMonth
-                    }
-                    className="flex h-full w-10 items-center justify-center border-r border-slate-200 text-slate-500 transition hover:bg-white hover:text-emerald-600"
-                    title="Bulan sebelumnya"
+                <button
+                  type="button"
+                  onClick={previousMonth}
+                  className="flex h-full w-10 shrink-0 items-center justify-center border-r border-slate-200 text-slate-500 transition hover:bg-white hover:text-emerald-600"
+                  title="Bulan sebelumnya"
+                >
+                  <ChevronLeft size={17} />
+                </button>
+
+                <div className="relative flex min-w-0 flex-1 items-center px-3">
+                  <CalendarDays
+                    size={16}
+                    className="mr-2 shrink-0 text-emerald-600"
+                  />
+                  <select
+                    value={month}
+                    onChange={(event) => setMonth(event.target.value)}
+                    className="h-full min-w-0 w-full cursor-pointer appearance-none bg-transparent text-sm font-semibold text-slate-700 outline-none"
+                    aria-label="Pilih bulan waste"
                   >
-                    <ChevronLeft
-                      size={17}
-                    />
-                  </button>
-
-                  <div className="relative flex flex-1 items-center justify-center">
-
-                    <CalendarDays
-                      size={15}
-                      className="mr-2 text-emerald-600"
-                    />
-
-                    <input
-                      type="month"
-                      value={
-                        month
-                      }
-                      onChange={(
-                        event
-                      ) =>
-                        setMonth(
-                          event
-                            .target
-                            .value
-                        )
-                      }
-                      className="w-full bg-transparent text-center text-sm font-semibold text-slate-700 outline-none"
-                    />
-
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={
-                      nextMonth
-                    }
-                    className="flex h-full w-10 items-center justify-center border-l border-slate-200 text-slate-500 transition hover:bg-white hover:text-emerald-600"
-                    title="Bulan berikutnya"
-                  >
-                    <ChevronRight
-                      size={17}
-                    />
-                  </button>
-
+                    {monthOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
+                <button
+                  type="button"
+                  onClick={nextMonth}
+                  className="flex h-full w-10 shrink-0 items-center justify-center border-l border-slate-200 text-slate-500 transition hover:bg-white hover:text-emerald-600"
+                  title="Bulan berikutnya"
+                >
+                  <ChevronRight size={17} />
+                </button>
+
               </div>
-            )}
+            </div>
 
             {!isOutletAdmin && (
               <div className="w-full xl:w-[260px]">

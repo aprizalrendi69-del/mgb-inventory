@@ -1160,12 +1160,22 @@ export async function GET(
             items:
               transfer.items.map(
                 (item) => {
+                  // Harga transfer yang diinput pada halaman Transfer Antar Outlet
+                  // disimpan di OutletTransferItem.unitPrice.
+                  // Gunakan harga dokumen sebagai sumber utama, lalu fallback
+                  // ke purchasePrice hanya untuk dokumen transfer lama yang
+                  // belum memiliki unitPrice.
+                  const transferUnitPrice =
+                    Number(item.unitPrice ?? 0);
+
                   const price =
-                    Number(
-                      item.barang
-                        ?.purchasePrice ??
-                        0
-                    );
+                    transferUnitPrice > 0
+                      ? transferUnitPrice
+                      : Number(
+                          item.barang
+                            ?.purchasePrice ??
+                            0
+                        );
 
                   const qty =
                     Number(

@@ -472,6 +472,9 @@ export async function POST(
               barangId:
                 barang.id,
 
+              trxDate:
+                currentDelivery.deliveryDate,
+
               trxType:
                 "DELIVERY",
 
@@ -508,6 +511,9 @@ export async function POST(
 
           await tx.stockMutation.create({
             data: {
+              trxDate:
+                currentDelivery.deliveryDate,
+
               barangId:
                 barang.id,
 

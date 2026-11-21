@@ -1077,7 +1077,7 @@ export async function POST(req: NextRequest) {
               item.barangId,
 
             trxDate:
-              receiptDate,
+              purchase.purchaseDate,
 
             trxType:
               "RECEIPT",
@@ -1119,6 +1119,7 @@ export async function POST(req: NextRequest) {
 
         await tx.stockMutation.create({
           data: {
+            trxDate: purchase.purchaseDate,
             barangId:
               item.barangId,
 

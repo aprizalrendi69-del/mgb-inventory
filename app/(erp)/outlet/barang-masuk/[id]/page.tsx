@@ -206,6 +206,12 @@ export default function OutletBarangMasukDetailPage() {
   const [receivedQty, setReceivedQty] =
     useState<Record<number, number>>({});
 
+  // Harga penerimaan hanya dapat diubah Admin Pusat setelah item diterima.
+  const [priceDrafts, setPriceDrafts] =
+    useState<Record<number, string>>({});
+  const [savingPriceId, setSavingPriceId] =
+    useState<number | null>(null);
+
   const [invoiceNumber, setInvoiceNumber] =
     useState("");
 
@@ -1304,6 +1310,14 @@ export default function OutletBarangMasukDetailPage() {
       };
 
       setData(normalizedDetail);
+      setPriceDrafts(
+        Object.fromEntries(
+          normalizedItems.map((item: Item) => [
+            item.id,
+            String(Number(item.price || 0)),
+          ])
+        )
+      );
 
       const initialReceived: Record<
         number,
@@ -1731,6 +1745,117 @@ export default function OutletBarangMasukDetailPage() {
       : isTransfer
       ? true
       : false);
+
+  // =====================================================
+  // EDIT HARGA PENERIMAAN (ADMIN PUSAT)
+  // =====================================================
+
+  const handlePriceDraftChange = (
+    itemId: number,
+    value: string
+  ) => {
+    setPriceDrafts((prev) => ({
+      ...prev,
+      [itemId]: value,
+    }));
+  };
+
+  const saveItemPrice = async (item: Item) => {
+    if (role !== "ADMIN") {
+      showFeedback(
+        "error",
+        "Akses Ditolak",
+        "Hanya Admin Pusat yang dapat mengubah harga penerimaan."
+      );
+      return;
+    }
+
+    if (isItemVoided(item) || Number(item.receivedQty || 0) <= 0) {
+      showFeedback(
+        "error",
+        "Item Belum Diterima",
+        "Harga hanya dapat diubah untuk item yang sudah diterima dan tidak VOID."
+      );
+      return;
+    }
+
+    const rawPrice = String(priceDrafts[item.id] ?? "").trim();
+    const price = Number(rawPrice);
+
+    if (rawPrice === "" || !Number.isFinite(price) || price < 0) {
+      showFeedback(
+        "error",
+        "Harga Tidak Valid",
+        "Masukkan harga berupa angka nol atau lebih."
+      );
+      return;
+    }
+
+    try {
+      setSavingPriceId(item.id);
+
+      const response = await fetch(
+        `/api/outlet/barang-masuk/${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            itemId: item.id,
+            price,
+          }),
+        }
+      );
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || result?.success === false) {
+        throw new Error(
+          result?.message || "Gagal menyimpan harga penerimaan."
+        );
+      }
+
+      const savedPrice = Number(result?.price ?? price);
+      const savedSubtotal = Number(
+        result?.subtotal ?? Number(item.receivedQty || 0) * savedPrice
+      );
+
+      setData((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          items: prev.items.map((current) =>
+            current.id === item.id
+              ? {
+                  ...current,
+                  price: savedPrice,
+                  subtotal: savedSubtotal,
+                }
+              : current
+          ),
+        };
+      });
+      setPriceDrafts((prev) => ({
+        ...prev,
+        [item.id]: String(savedPrice),
+      }));
+
+      showFeedback(
+        "success",
+        "Harga Berhasil Disimpan",
+        "Harga penerimaan telah diperbarui pada sumber transaksi dan nilai laporan terkait."
+      );
+    } catch (error) {
+      showFeedback(
+        "error",
+        "Gagal Menyimpan Harga",
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat menyimpan harga."
+      );
+    } finally {
+      setSavingPriceId(null);
+    }
+  };
 
   // =====================================================
   // QTY CHANGE
@@ -2562,7 +2687,7 @@ export default function OutletBarangMasukDetailPage() {
 
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                  Tanggal
+                  Tanggal Transaksi
                 </p>
 
                 <p className="mt-0.5 text-sm font-bold text-[#18352D]">
@@ -3899,11 +4024,44 @@ export default function OutletBarangMasukDetailPage() {
                                 : "px-5 py-5 text-right align-top text-gray-600"
                             }
                           >
-                            {formatCurrency(
-                              Number(
-                                item.price ||
-                                  0
-                              )
+                            {role === "ADMIN" &&
+                            !isVoided &&
+                            Number(item.receivedQty || 0) > 0 ? (
+                              <div className="ml-auto flex w-52 flex-col items-end gap-2">
+                                <div className="relative w-full">
+                                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#789187]">
+                                    Rp
+                                  </span>
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    step="1"
+                                    inputMode="numeric"
+                                    value={priceDrafts[item.id] ?? String(Number(item.price || 0))}
+                                    onChange={(event) =>
+                                      handlePriceDraftChange(item.id, event.target.value)
+                                    }
+                                    disabled={savingPriceId === item.id}
+                                    aria-label={`Harga ${item.barang.name}`}
+                                    className="w-full rounded-xl border border-[#CFE0D8] bg-white py-2.5 pl-9 pr-3 text-right text-xs font-extrabold text-[#18352D] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 disabled:bg-gray-100"
+                                  />
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => saveItemPrice(item)}
+                                  disabled={savingPriceId === item.id}
+                                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#18352D] px-3 py-2 text-[10px] font-extrabold text-white shadow-sm transition hover:bg-[#497F70] disabled:cursor-not-allowed disabled:opacity-60"
+                                >
+                                  {savingPriceId === item.id ? (
+                                    <Loader2 size={12} className="animate-spin" />
+                                  ) : (
+                                    <Check size={12} />
+                                  )}
+                                  {savingPriceId === item.id ? "Menyimpan..." : "Simpan Harga"}
+                                </button>
+                              </div>
+                            ) : (
+                              formatCurrency(Number(item.price || 0))
                             )}
                           </td>
 

@@ -431,6 +431,152 @@ function extractMasterBarangIds(
   return result;
 }
 
+
+type StockHistoryRow = {
+  date?: string | Date;
+  direction?: string;
+  type?: string;
+  status?: string | null;
+  source?: string;
+  outletId?: number | string | null;
+  barangId?: number | string;
+  qty?: number | string;
+  baseQty?: number | string;
+};
+
+type StockHistoryResponse = {
+  success?: boolean;
+  data?: StockHistoryRow[];
+  meta?: { hasMore?: boolean };
+  message?: string;
+};
+
+/*
+ * Ambil seluruh pengurangan stock aktual dari histori outlet.
+ * Endpoint history mengembalikan qty dalam BASE UNIT.
+ *
+ * API sudah membatasi source yang memang mengubah stock:
+ * - POS_OUT
+ * - MANUFACTURE_CONSUME
+ * - OutletStockOut APPROVED
+ * - OutletAdjustmentItem APPROVED (OUT)
+ * - StockOpnameItem APPROVED (difference < 0)
+ *
+ * POS VOID/CANCELLED sudah dikecualikan oleh API.
+ */
+async function loadApprovedUsageForOutlet(
+  outletId: number,
+  period: string
+): Promise<{
+  outletId: number;
+  values: NumberMap;
+  ok: boolean;
+  truncated: boolean;
+}> {
+  try {
+    const params = new URLSearchParams();
+    params.set("outletId", String(outletId));
+    params.set("limit", "10000");
+    params.set("scope", "ALL");
+    params.set("includeAll", "true");
+    params.set("includeAllSources", "true");
+    params.set("includeAllTypes", "true");
+    params.set("direction", "ALL");
+
+    const response = await fetch(
+      `/api/outlet/stock/history?${params.toString()}`,
+      {
+        cache: "no-store",
+        credentials: "include",
+      }
+    );
+
+    const json = (await response.json()) as StockHistoryResponse;
+
+    if (!response.ok || json?.success === false) {
+      throw new Error(
+        json?.message || `HTTP ${response.status}`
+      );
+    }
+
+    const [year, month] = period.split("-").map(Number);
+    const start = new Date(year, month - 1, 1);
+    const end = new Date(year, month, 1);
+    const values: NumberMap = {};
+
+    for (const row of Array.isArray(json?.data) ? json.data : []) {
+      const rowOutletId = Number(row?.outletId ?? outletId);
+      const barangId = Number(row?.barangId);
+      const qty = numberValue(row?.baseQty ?? row?.qty);
+      const date = row?.date ? new Date(row.date) : null;
+      const direction = String(row?.direction ?? "").toUpperCase();
+      const source = String(row?.source ?? "");
+      const type = String(row?.type ?? "").toUpperCase();
+
+      if (
+        rowOutletId !== outletId ||
+        !Number.isInteger(barangId) ||
+        barangId <= 0 ||
+        qty === null ||
+        qty <= 0 ||
+        !date ||
+        !Number.isFinite(date.getTime()) ||
+        date < start ||
+        date >= end
+      ) {
+        continue;
+      }
+
+      /*
+       * Hitung semua movement OUT yang benar-benar tercatat
+       * di ledger outlet. Jangan mensyaratkan status APPROVED
+       * untuk POS / manufacture karena status transaksi tersebut
+       * bukan selalu bernama APPROVED. Validasi status source
+       * dilakukan di API history.
+       */
+      const isOutboundMovement =
+        direction === "OUT" &&
+        (
+          source === "StockCard" ||
+          source === "OutletStockOut" ||
+          source === "OutletAdjustmentItem" ||
+          source === "StockOpnameItem" ||
+          type === "POS_OUT" ||
+          type === "MANUFACTURE_CONSUME" ||
+          type === "STOCK_OUT" ||
+          type === "OUTLET_ADJUSTMENT" ||
+          type === "STOCK_OPNAME"
+        );
+
+      if (!isOutboundMovement) {
+        continue;
+      }
+
+      const key = `${outletId}-${barangId}`;
+      values[key] = (values[key] || 0) + qty;
+    }
+
+    return {
+      outletId,
+      values,
+      ok: true,
+      truncated: Boolean(json?.meta?.hasMore),
+    };
+  } catch (error) {
+    console.error(
+      `LOAD APPROVED STOCK USAGE OUTLET ${outletId} ERROR:`,
+      error
+    );
+
+    return {
+      outletId,
+      values: {},
+      ok: false,
+      truncated: false,
+    };
+  }
+}
+
 export default function OutletStockReportPage() {
   const [user, setUser] =
     useState<User | null>(null);
@@ -1473,16 +1619,76 @@ export default function OutletStockReportPage() {
               )
             );
 
-          const masterMap =
-            await loadMasterBarangIds(
-              outletIds
-            );
+          const [masterMap, usageResponses] =
+            await Promise.all([
+              loadMasterBarangIds(outletIds),
+              Promise.all(
+                outletIds.map((outletId) =>
+                  loadApprovedUsageForOutlet(
+                    outletId,
+                    period
+                  )
+                )
+              ),
+            ]);
 
           if (
             sequence !==
             requestSequence.current
           ) {
             return;
+          }
+
+          /*
+           * Data pemakaian aktual digabung dengan map dari API utama.
+           * Nilai API utama dipertahankan jika memang sudah tersedia.
+           * Jika endpoint history lengkap (tidak terpotong), barang tanpa
+           * transaksi OUT diberi nilai 0 agar tidak jatuh ke estimasi.
+           */
+          const actualUsageMap: NumberMap = {
+            ...(mergedMeta.pemakaian || {}),
+            ...(mergedMeta.usage || {}),
+          };
+
+          for (const response of usageResponses) {
+            /*
+             * Jangan memakai hasil parsial jika history melewati
+             * batas limit. Lebih aman fallback daripada menampilkan
+             * angka pemakaian yang terpotong.
+             */
+            if (!response.ok || response.truncated) {
+              continue;
+            }
+
+            /*
+             * Nilai history menimpa map lama karena map lama dapat
+             * berisi estimasi opening + incoming - ending.
+             * Barang tanpa transaksi OUT diberi nilai 0 eksplisit.
+             */
+            for (const item of outletFiltered) {
+              if (Number(item.outletId) !== response.outletId) {
+                continue;
+              }
+
+              const barangId = Number(item.barangId);
+              if (!Number.isInteger(barangId) || barangId <= 0) {
+                continue;
+              }
+
+              const key = `${response.outletId}-${barangId}`;
+              actualUsageMap[key] = response.values[key] ?? 0;
+            }
+
+            for (const [key, value] of Object.entries(response.values)) {
+              actualUsageMap[key] = value;
+            }
+          }
+
+          if (Object.keys(actualUsageMap).length > 0) {
+            setApiMeta((current) => ({
+              ...current,
+              pemakaian: actualUsageMap,
+            }));
           }
 
           /*
@@ -1974,8 +2180,26 @@ export default function OutletStockReportPage() {
     item: OutletStock
   ) {
     /*
-     * API authoritative value.
+     * History ledger adalah sumber utama pemakaian aktual.
+     * Letakkan sebelum field item karena beberapa endpoint
+     * stock-awal mengirim nilai estimasi pada item.pemakaian.
      */
+    const mapped =
+      getMapValue(
+        apiMeta.pemakaian,
+        Number(item.outletId),
+        Number(item.barangId)
+      ) ??
+      getMapValue(
+        apiMeta.usage,
+        Number(item.outletId),
+        Number(item.barangId)
+      );
+
+    if (mapped !== null) {
+      return mapped;
+    }
+
     const direct =
       firstNumber(
         item.pemakaian,
@@ -1984,33 +2208,8 @@ export default function OutletStockReportPage() {
         item.consumption
       );
 
-    if (
-      direct !==
-      null
-    ) {
+    if (direct !== null) {
       return direct;
-    }
-
-    const map =
-      apiMeta.pemakaian ||
-      apiMeta.usage;
-
-    const mapped =
-      getMapValue(
-        map,
-        Number(
-          item.outletId
-        ),
-        Number(
-          item.barangId
-        )
-      );
-
-    if (
-      mapped !==
-      null
-    ) {
-      return mapped;
     }
 
     /*

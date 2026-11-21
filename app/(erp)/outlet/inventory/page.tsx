@@ -721,11 +721,6 @@ export default function OutletInventoryPage() {
   const [category, setCategory] =
     useState("ALL");
 
-  const [page, setPage] =
-    useState(1);
-
-  const [pageSize, setPageSize] =
-    useState(25);
 
   const [showInfo, setShowInfo] =
     useState(false);
@@ -995,7 +990,6 @@ export default function OutletInventoryPage() {
             DEFAULT_SUMMARY,
         );
 
-        setPage(1);
       } catch (err) {
         console.error(err);
 
@@ -1069,89 +1063,63 @@ export default function OutletInventoryPage() {
     );
   };
 
+  // Hanya barang yang memiliki pergerakan StockCard pada periode terpilih.
+  // Opening stock saja bukan transaksi pada bulan berjalan.
+  const transactionRows =
+    useMemo(
+      () =>
+        rows.filter((row) => {
+          const incoming = Number(row.incomingQty) || 0;
+          const outgoing = Number(row.outgoingQty) || 0;
+
+          return incoming > 0 || outgoing > 0;
+        }),
+      [rows],
+    );
+
   const categories =
     useMemo(() => {
       const categorySet =
         new Set<string>();
 
-      for (const row of rows) {
-        if (
-          row.category &&
-          row.category !== "-"
-        ) {
-          categorySet.add(
-            row.category,
-          );
+      for (const row of transactionRows) {
+        if (row.category && row.category !== "-") {
+          categorySet.add(row.category);
         }
       }
 
-      return Array.from(
-        categorySet,
-      ).sort((a, b) =>
+      return Array.from(categorySet).sort((a, b) =>
         a.localeCompare(b, "id"),
       );
-    }, [rows]);
+    }, [transactionRows]);
 
   const filteredRows =
     useMemo(() => {
-      const keyword =
-        search
-          .trim()
-          .toLowerCase();
+      const keyword = search.trim().toLowerCase();
 
-      return rows.filter(
-        (row) => {
-          const matchesSearch =
-            !keyword ||
-            row.code
-              .toLowerCase()
-              .includes(keyword) ||
-            row.name
-              .toLowerCase()
-              .includes(keyword) ||
-            row.category
-              .toLowerCase()
-              .includes(keyword);
+      return transactionRows.filter((row) => {
+        const code = String(row.code || "").toLowerCase();
+        const name = String(row.name || "").toLowerCase();
+        const rowCategory = String(row.category || "").toLowerCase();
 
-          const matchesCategory =
-            category === "ALL" ||
-            row.category === category;
+        const matchesSearch =
+          !keyword ||
+          code.includes(keyword) ||
+          name.includes(keyword) ||
+          rowCategory.includes(keyword);
 
-          return (
-            matchesSearch &&
-            matchesCategory
-          );
-        },
-      );
-    }, [
-      rows,
-      search,
-      category,
-    ]);
+        const matchesCategory =
+          category === "ALL" || row.category === category;
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(
-      filteredRows.length /
-        pageSize,
-    ),
-  );
+        return matchesSearch && matchesCategory;
+      });
+    }, [transactionRows, search, category]);
 
-  const visibleRows =
-    filteredRows.slice(
-      (page - 1) *
-        pageSize,
-      page * pageSize,
-    );
+  const transactionLowStockCount =
+    transactionRows.filter((row) => row.stockStatus === "LOW STOCK").length;
 
-  useEffect(() => {
-    if (page > totalPages) {
-      setPage(totalPages);
-    }
-  }, [
-    page,
-    totalPages,
-  ]);
+  const transactionEmptyStockCount =
+    transactionRows.filter((row) => row.stockStatus === "HABIS").length;
 
   const filteredSummary =
     useMemo(() => {
@@ -2591,11 +2559,7 @@ export default function OutletInventoryPage() {
                 </h1>
 
                 <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  Monitoring inventory outlet
-                  berdasarkan opening stock,
-                  movement, ending stock, cost
-                  pemakaian, dan perubahan cost
-                  antar periode.
+                  Monitoring pergerakan inventory outlet. Hanya barang dengan transaksi masuk atau keluar pada periode terpilih yang ditampilkan.
                 </p>
 
                 <div className="mt-6 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -2793,8 +2757,7 @@ export default function OutletInventoryPage() {
                   </div>
 
                   <div className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
-                    Atur periode, outlet, pencarian,
-                    dan kategori.
+                    Pilih periode, outlet, pencarian, dan kategori. Daftar hanya memuat barang yang memiliki transaksi.
                   </div>
                 </div>
               </div>
@@ -2914,8 +2877,7 @@ export default function OutletInventoryPage() {
                     setSearch(
                       event.target.value,
                     );
-                    setPage(1);
-                  }}
+                              }}
                   placeholder="Kode, nama, atau kategori..."
                   className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-3 text-sm outline-none transition placeholder:text-slate-400 hover:border-emerald-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-600 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30"
                 />
@@ -2934,8 +2896,7 @@ export default function OutletInventoryPage() {
                     setCategory(
                       event.target.value,
                     );
-                    setPage(1);
-                  }}
+                              }}
                   className="h-12 w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 pr-10 text-sm font-bold text-slate-700 outline-none transition hover:border-emerald-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30"
                 >
                   <option value="ALL">
@@ -3258,13 +3219,11 @@ export default function OutletInventoryPage() {
         {/* ================================================= */}
 
         {!loading &&
-          (summary.lowStockCount > 0 ||
-            summary.emptyStockCount >
-              0) && (
+          (transactionLowStockCount > 0 ||
+            transactionEmptyStockCount > 0) && (
             <section className="mt-5 grid gap-3 sm:grid-cols-2">
 
-              {summary.lowStockCount >
-                0 && (
+              {transactionLowStockCount > 0 && (
                 <div className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/60 dark:bg-amber-950/30">
                   <div className="rounded-xl bg-white p-2.5 text-amber-600 shadow-sm dark:bg-slate-900 dark:text-amber-300">
                     <IconWarning />
@@ -3272,7 +3231,7 @@ export default function OutletInventoryPage() {
 
                   <div>
                     <div className="text-sm font-black text-amber-800 dark:text-amber-200">
-                      {summary.lowStockCount}{" "}
+                      {transactionLowStockCount}{" "}
                       barang low stock
                     </div>
 
@@ -3284,8 +3243,7 @@ export default function OutletInventoryPage() {
                 </div>
               )}
 
-              {summary.emptyStockCount >
-                0 && (
+              {transactionEmptyStockCount > 0 && (
                 <div className="flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 dark:border-red-900/60 dark:bg-red-950/30">
                   <div className="rounded-xl bg-white p-2.5 text-red-600 shadow-sm dark:bg-slate-900 dark:text-red-300">
                     <svg
@@ -3308,7 +3266,7 @@ export default function OutletInventoryPage() {
 
                   <div>
                     <div className="text-sm font-black text-red-800 dark:text-red-200">
-                      {summary.emptyStockCount}{" "}
+                      {transactionEmptyStockCount}{" "}
                       barang habis
                     </div>
 
@@ -3354,7 +3312,7 @@ export default function OutletInventoryPage() {
                 </div>
 
                 <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
-                  {filteredRows.length} item ditampilkan
+                  {filteredRows.length} barang bertransaksi
                   · {formatMonthLabel(month)}
                   {selectedOutlet
                     ? ` · ${selectedOutlet.name}`
@@ -3362,38 +3320,6 @@ export default function OutletInventoryPage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3">
-
-                <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
-                  Baris
-                </span>
-
-                <select
-                  value={pageSize}
-                  onChange={(event) => {
-                    setPageSize(
-                      Number(
-                        event.target.value,
-                      ),
-                    );
-                    setPage(1);
-                  }}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-                >
-                  <option value={25}>
-                    25
-                  </option>
-
-                  <option value={50}>
-                    50
-                  </option>
-
-                  <option value={100}>
-                    100
-                  </option>
-                </select>
-
-              </div>
             </div>
           </div>
 
@@ -3442,9 +3368,7 @@ export default function OutletInventoryPage() {
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-slate-400 dark:text-slate-500">
-                  Tidak ada barang yang ditemukan
-                  untuk periode, outlet, atau filter
-                  yang dipilih.
+                  Tidak ada barang dengan transaksi masuk atau keluar pada periode dan filter yang dipilih.
                 </p>
 
                 {(search ||
@@ -3455,8 +3379,7 @@ export default function OutletInventoryPage() {
                     onClick={() => {
                       setSearch("");
                       setCategory("ALL");
-                      setPage(1);
-                    }}
+                                  }}
                     className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-black text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300"
                   >
                     Reset Filter
@@ -3546,13 +3469,9 @@ export default function OutletInventoryPage() {
 
                   <tbody>
 
-                    {visibleRows.map(
+                    {filteredRows.map(
                       (row, index) => {
-                        const rowNumber =
-                          (page - 1) *
-                            pageSize +
-                          index +
-                          1;
+                        const rowNumber = index + 1;
 
                         return (
                           <tr
@@ -3785,79 +3704,12 @@ export default function OutletInventoryPage() {
                 </table>
               </div>
 
-              <div className="flex flex-col gap-3 border-t border-slate-100 px-5 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-
+              <div className="flex flex-col gap-2 border-t border-slate-100 px-5 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
                 <div className="text-xs text-slate-400 dark:text-slate-500">
-                  Menampilkan{" "}
-                  <span className="font-black text-slate-600 dark:text-slate-300">
-                    {filteredRows.length ===
-                    0
-                      ? 0
-                      : (page - 1) *
-                          pageSize +
-                        1}
-                  </span>{" "}
-                  sampai{" "}
-                  <span className="font-black text-slate-600 dark:text-slate-300">
-                    {Math.min(
-                      page *
-                        pageSize,
-                      filteredRows.length,
-                    )}
-                  </span>{" "}
-                  dari{" "}
-                  <span className="font-black text-slate-600 dark:text-slate-300">
-                    {filteredRows.length}
-                  </span>{" "}
-                  barang
+                  Seluruh <span className="font-black text-slate-700 dark:text-slate-200">{filteredRows.length}</span> barang dengan transaksi ditampilkan tanpa pagination.
                 </div>
-
-                <div className="flex items-center gap-1">
-
-                  <button
-                    type="button"
-                    disabled={
-                      page <= 1
-                    }
-                    onClick={() =>
-                      setPage(
-                        (value) =>
-                          Math.max(
-                            1,
-                            value - 1,
-                          ),
-                      )
-                    }
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-                  >
-                    Sebelumnya
-                  </button>
-
-                  <span className="min-w-[80px] px-3 text-center text-xs font-black text-slate-500 dark:text-slate-400">
-                    {page} /{" "}
-                    {totalPages}
-                  </span>
-
-                  <button
-                    type="button"
-                    disabled={
-                      page >=
-                      totalPages
-                    }
-                    onClick={() =>
-                      setPage(
-                        (value) =>
-                          Math.min(
-                            totalPages,
-                            value + 1,
-                          ),
-                      )
-                    }
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-                  >
-                    Berikutnya
-                  </button>
-
+                <div className="inline-flex w-fit items-center rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-[10px] font-black tracking-wide text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300">
+                  FULL TRANSACTION VIEW
                 </div>
               </div>
             </>

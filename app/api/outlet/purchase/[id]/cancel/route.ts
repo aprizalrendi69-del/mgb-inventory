@@ -1319,6 +1319,7 @@ export async function POST(
             baseUnit: string;
             conversionRate: number;
             reversedBaseQty: number;
+            reversedQtyUnit: number;
             stockBefore: number;
             stockAfter: number;
             receiptNumbers: string[];
@@ -1457,16 +1458,18 @@ export async function POST(
             ===============================================
             */
 
+            const reversedQtyUnit = transactionQty;
+
             const rawStockAfter =
               stockBefore -
-              baseQty;
+              reversedQtyUnit;
 
             if (
               rawStockAfter <
               -0.000001
             ) {
               throw new Error(
-                `Stock outlet barang "${barang.name}" tidak mencukupi untuk reversal. Stock saat ini ${stockBefore} ${conversion.baseUnit}, sedangkan reversal membutuhkan ${baseQty} ${conversion.baseUnit}. Cancellation dibatalkan dan tidak ada perubahan data.`
+                `Stock outlet barang "${barang.name}" tidak mencukupi untuk reversal. Stock saat ini ${stockBefore} ${conversion.unit}, sedangkan reversal membutuhkan ${reversedQtyUnit} ${conversion.unit}. Cancellation dibatalkan dan tidak ada perubahan data.`
               );
             }
 
@@ -1505,6 +1508,8 @@ export async function POST(
 
               reversedBaseQty:
                 baseQty,
+
+              reversedQtyUnit,
 
               stockBefore,
 
@@ -1579,8 +1584,7 @@ export async function POST(
             }
 
             if (
-              latestStock <
-              item.reversedBaseQty -
+              latestStock < item.reversedQtyUnit -
                 0.000001
             ) {
               throw new Error(
@@ -1592,8 +1596,7 @@ export async function POST(
               safeRoundQty(
                 Math.max(
                   0,
-                  latestStock -
-                    item.reversedBaseQty
+                  latestStock - item.reversedQtyUnit
                 )
               );
 
@@ -1643,8 +1646,7 @@ export async function POST(
                   type:
                     "OUTLET_RECEIPT_CANCEL",
 
-                  qty:
-                    item.reversedBaseQty,
+                  qty: item.reversedQtyUnit,
 
                   stockBefore:
                     latestStock,

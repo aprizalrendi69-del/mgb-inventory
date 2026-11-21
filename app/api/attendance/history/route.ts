@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { employeeScope, getEmployeeActor } from "@/lib/employee-auth";
 
 function parseDateOnly(value: string, endOfDay = false): Date {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -15,6 +16,8 @@ function parseDateOnly(value: string, endOfDay = false): Date {
 
 export async function GET(req: Request) {
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
     const { searchParams } = new URL(req.url);
     const employeeParam = searchParams.get("employeeId");
     const startParam = searchParams.get("start");
@@ -41,6 +44,7 @@ export async function GET(req: Request) {
     const data = await prisma.attendance.findMany({
       where: {
         ...(employeeId !== undefined ? { employeeId } : {}),
+        employee: employeeScope(actor),
         ...(start && endExclusive ? { date: { gte: start, lt: endExclusive } } : {}),
       },
       include: { employee: { select: { id: true, nik: true, name: true, department: true, position: true } } },

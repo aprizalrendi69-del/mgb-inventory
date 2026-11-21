@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { canManageEmployees, employeeScope, getEmployeeActor } from "@/lib/employee-auth";
 
 /**
  * Parse a date-only value as UTC midnight so the calendar date stays stable
@@ -36,6 +37,8 @@ const isOff = (value: unknown) => String(value ?? "").trim().toUpperCase() === "
 
 export async function GET(req: Request) {
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
     const { searchParams } = new URL(req.url);
     const start = searchParams.get("start");
     const end = searchParams.get("end");
@@ -79,6 +82,7 @@ export async function GET(req: Request) {
       where: {
         ...(startDate && endDate ? { workDate: { gte: startDate, lte: endDate } } : {}),
         ...(employeeId !== undefined ? { employeeId } : {}),
+        employee: employeeScope(actor),
       },
       include: {
         employee: {
@@ -103,6 +107,9 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const actor = await getEmployeeActor();
+    if (!actor) return NextResponse.json({ success: false, message: "Sesi login tidak valid." }, { status: 401 });
+    if (!canManageEmployees(actor)) return NextResponse.json({ success: false, message: "Anda tidak memiliki akses mengatur jadwal." }, { status: 403 });
     const body = await req.json();
     const rows: unknown[] = Array.isArray(body?.schedules) ? body.schedules : [body];
 
@@ -191,7 +198,7 @@ export async function POST(req: Request) {
 
     const employeeIds = [...new Set(normalized.map((row) => row.employeeId))];
     const employees = await prisma.employee.findMany({
-      where: { id: { in: employeeIds }, active: true },
+      where: { id: { in: employeeIds }, active: true, ...employeeScope(actor) },
       select: { id: true },
     });
 
@@ -219,6 +226,7 @@ export async function POST(req: Request) {
             endTime: row.endTime,
             workHours: row.workHours,
             note: row.note,
+            createdBy: actor.id,
           },
           update: {
             shiftName: row.shiftName,

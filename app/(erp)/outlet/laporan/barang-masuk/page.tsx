@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   useEffect,
   useMemo,
   useState,
@@ -9,7 +10,6 @@ import {
 import {
   AlertCircle,
   ArrowDownToLine,
-  ArrowRight,
   Building2,
   CalendarDays,
   CircleDollarSign,
@@ -22,12 +22,7 @@ import {
   Truck,
   Users,
   X,
-  Hash,
-  Receipt,
-  Clock3,
   Boxes,
-  MapPin,
-  Warehouse,
 } from "lucide-react";
 
 import jsPDF from "jspdf";
@@ -158,6 +153,22 @@ type ReportResponse = {
 HELPERS
 ============================================================
 */
+
+function getCurrentMonthValue() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function getMonthDateRange(month: string) {
+  const [year, monthNumber] = month.split("-").map(Number);
+  if (!year || !monthNumber) return { from: "", to: "" };
+
+  const lastDay = new Date(year, monthNumber, 0).getDate();
+  return {
+    from: `${year}-${String(monthNumber).padStart(2, "0")}-01`,
+    to: `${year}-${String(monthNumber).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`,
+  };
+}
 
 function formatNumber(value: number) {
   return new Intl.NumberFormat("id-ID", {
@@ -332,8 +343,8 @@ export default function LaporanBarangMasukOutletPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
+  const [selectedMonth, setSelectedMonth] = useState(getCurrentMonthValue);
+  const { from: dateFrom, to: dateTo } = getMonthDateRange(selectedMonth);
 
   const [selectedOutlet, setSelectedOutlet] =
     useState("ALL");
@@ -348,9 +359,6 @@ export default function LaporanBarangMasukOutletPage() {
     useState<StatusFilter>("ALL");
 
   const [search, setSearch] = useState("");
-
-  const [selectedRow, setSelectedRow] =
-    useState<ReportRow | null>(null);
 
   const [exporting, setExporting] = useState(false);
 
@@ -395,13 +403,8 @@ export default function LaporanBarangMasukOutletPage() {
 
       const params = new URLSearchParams();
 
-      if (dateFrom) {
-        params.set("dateFrom", dateFrom);
-      }
-
-      if (dateTo) {
-        params.set("dateTo", dateTo);
-      }
+      params.set("dateFrom", dateFrom);
+      params.set("dateTo", dateTo);
 
       const isOutletAdmin =
         currentRole === "OUTLET_ADMIN" ||
@@ -486,18 +489,13 @@ export default function LaporanBarangMasukOutletPage() {
   }
 
   function resetFilter() {
-    setDateFrom("");
-    setDateTo("");
+    setSelectedMonth(getCurrentMonthValue());
     setSelectedOutlet("ALL");
     setSelectedSupplier("ALL");
     setSelectedSource("ALL");
     setSelectedStatus("ALL");
     setSearch("");
-    setSelectedRow(null);
-
-    setTimeout(() => {
-      window.location.reload();
-    }, 0);
+    window.location.reload();
   }
 
   /*
@@ -608,76 +606,6 @@ export default function LaporanBarangMasukOutletPage() {
 
   /*
   ==========================================================
-  INVOICE SUPPLIER TABLE DATA
-  ==========================================================
-  */
-
-  const supplierInvoiceRows = useMemo(() => {
-    return filteredData
-      .filter(
-        (row) =>
-          row.source ===
-            "PURCHASE_SUPPLIER" &&
-          Boolean(
-            row.invoiceNumber?.trim(),
-          ),
-      )
-      .sort((a, b) => {
-        const dateA = new Date(
-          a.date,
-        ).getTime();
-
-        const dateB = new Date(
-          b.date,
-        ).getTime();
-
-        return dateB - dateA;
-      });
-  }, [filteredData]);
-
-  const supplierInvoiceSummary =
-    useMemo(() => {
-      return {
-        count: supplierInvoiceRows.length,
-
-        totalItem:
-          supplierInvoiceRows.reduce(
-            (sum, row) =>
-              sum +
-              Number(row.totalItem || 0),
-            0,
-          ),
-
-        totalQty:
-          supplierInvoiceRows.reduce(
-            (sum, row) =>
-              sum +
-              Number(row.totalQty || 0),
-            0,
-          ),
-
-        totalReceived:
-          supplierInvoiceRows.reduce(
-            (sum, row) =>
-              sum +
-              Number(
-                row.totalReceivedQty || 0,
-              ),
-            0,
-          ),
-
-        totalValue:
-          supplierInvoiceRows.reduce(
-            (sum, row) =>
-              sum +
-              Number(row.totalValue || 0),
-            0,
-          ),
-      };
-    }, [supplierInvoiceRows]);
-
-  /*
-  ==========================================================
   SUMMARY
   ==========================================================
   */
@@ -769,36 +697,6 @@ export default function LaporanBarangMasukOutletPage() {
         ).length,
     };
   }, [filteredData]);
-
-  /*
-  ==========================================================
-  DETAIL ESCAPE
-  ==========================================================
-  */
-
-  useEffect(() => {
-    if (!selectedRow) return;
-
-    function handleKeyDown(
-      event: KeyboardEvent,
-    ) {
-      if (event.key === "Escape") {
-        setSelectedRow(null);
-      }
-    }
-
-    window.addEventListener(
-      "keydown",
-      handleKeyDown,
-    );
-
-    return () => {
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown,
-      );
-    };
-  }, [selectedRow]);
 
   /*
   ==========================================================
@@ -1044,7 +942,7 @@ export default function LaporanBarangMasukOutletPage() {
         );
 
         doc.text(
-          "LAPORAN BARANG MASUK OUTLET",
+          "LAPORAN BARANG MASUK PO, TRANSFER, DAN GUDANG",
           pageWidth / 2,
           11,
           {
@@ -1570,8 +1468,7 @@ export default function LaporanBarangMasukOutletPage() {
   }
 
   const hasActiveFilter =
-    !!dateFrom ||
-    !!dateTo ||
+    selectedMonth !== getCurrentMonthValue() ||
     selectedOutlet !== "ALL" ||
     selectedSupplier !== "ALL" ||
     selectedSource !== "ALL" ||
@@ -1627,7 +1524,7 @@ export default function LaporanBarangMasukOutletPage() {
                   </div>
 
                   <h1 className="text-2xl font-bold tracking-tight text-slate-950 md:text-3xl">
-                    Laporan Barang Masuk
+                    Laporan Barang Masuk Outlet
                   </h1>
 
                   <p className="mt-1.5 max-w-3xl text-sm leading-6 text-slate-500">
@@ -1827,8 +1724,8 @@ export default function LaporanBarangMasukOutletPage() {
               </div>
 
               <p className="mt-1 pl-10 text-xs text-slate-500">
-                Atur periode, outlet, supplier, sumber,
-                dan status untuk melihat transaksi yang lebih spesifik.
+                Pilih bulan transaksi, outlet, supplier, sumber,
+                dan status untuk melihat data yang lebih spesifik.
               </p>
 
             </div>
@@ -1849,39 +1746,25 @@ export default function LaporanBarangMasukOutletPage() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
 
             <FilterField
-              label="Tanggal Dari"
-              icon={
-                <CalendarDays size={15} />
-              }
+              label="Bulan Laporan"
+              icon={<CalendarDays size={15} />}
             >
-              <input
-                type="date"
-                value={dateFrom}
-                onChange={(event) =>
-                  setDateFrom(
-                    event.target.value,
-                  )
-                }
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
-              />
-            </FilterField>
-
-            <FilterField
-              label="Tanggal Sampai"
-              icon={
-                <CalendarDays size={15} />
-              }
-            >
-              <input
-                type="date"
-                value={dateTo}
-                onChange={(event) =>
-                  setDateTo(
-                    event.target.value,
-                  )
-                }
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
-              />
+              <select
+                value={selectedMonth}
+                onChange={(event) => setSelectedMonth(event.target.value)}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+              >
+                {Array.from({ length: 24 }, (_, index) => {
+                  const now = new Date();
+                  const monthDate = new Date(now.getFullYear(), now.getMonth() - index, 1);
+                  const value = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, "0")}`;
+                  const label = new Intl.DateTimeFormat("id-ID", {
+                    month: "long",
+                    year: "numeric",
+                  }).format(monthDate);
+                  return <option key={value} value={value}>{label}</option>;
+                })}
+              </select>
             </FilterField>
 
             {!isOutletAdmin ? (
@@ -2142,7 +2025,7 @@ export default function LaporanBarangMasukOutletPage() {
 
           <div className="overflow-x-auto">
 
-            <table className="min-w-[1250px] w-full border-collapse">
+            <table className="min-w-[1180px] w-full border-collapse">
 
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/80 text-left text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
@@ -2156,7 +2039,7 @@ export default function LaporanBarangMasukOutletPage() {
                   </th>
 
                   <th className="px-4 py-3">
-                    Tanggal
+                    Tanggal Transaksi
                   </th>
 
                   <th className="px-4 py-3">
@@ -2191,10 +2074,6 @@ export default function LaporanBarangMasukOutletPage() {
                     Status
                   </th>
 
-                  <th className="px-4 py-3 text-center">
-                    Detail
-                  </th>
-
                 </tr>
               </thead>
 
@@ -2203,7 +2082,7 @@ export default function LaporanBarangMasukOutletPage() {
                 {loading ? (
                   <tr>
                     <td
-                      colSpan={12}
+                      colSpan={11}
                       className="py-24 text-center"
                     >
                       <div className="flex flex-col items-center gap-3 text-slate-500">
@@ -2224,7 +2103,7 @@ export default function LaporanBarangMasukOutletPage() {
                   0 ? (
                   <tr>
                     <td
-                      colSpan={12}
+                      colSpan={11}
                       className="py-24 text-center"
                     >
                       <div className="flex flex-col items-center">
@@ -2247,157 +2126,138 @@ export default function LaporanBarangMasukOutletPage() {
                     </td>
                   </tr>
                 ) : (
-                  filteredData.map(
-                    (row, index) => (
-                      <tr
-                        key={row.id}
-                        className="group transition hover:bg-slate-50/80"
-                      >
-
+                  filteredData.map((row, index) => (
+                    <Fragment key={row.id}>
+                      <tr className="group transition hover:bg-emerald-50/30">
                         <td className="px-4 py-4 text-center text-xs font-semibold text-slate-400">
                           {index + 1}
                         </td>
 
-                        <td className="px-4 py-4">
-                          <div className="flex items-center gap-3">
-
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500 transition group-hover:bg-slate-900 group-hover:text-white">
-                              <FileText size={15} />
+                        <td className="min-w-[250px] px-4 py-4">
+                          <div className="flex items-start gap-3">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                              <FileText size={17} />
                             </div>
-
                             <div className="min-w-0">
-                              <div className="font-semibold text-slate-800">
-                                {
-                                  row.documentNumber
-                                }
-                              </div>
-
+                              <div className="font-bold text-slate-900">{row.documentNumber}</div>
                               {row.invoiceNumber && (
-                                <div className="mt-1 text-[10px] text-slate-400">
-                                  Invoice:{" "}
-                                  {
-                                    row.invoiceNumber
-                                  }
+                                <div className="mt-1 text-[10px] text-slate-500">
+                                  Invoice: <span className="font-semibold text-slate-600">{row.invoiceNumber}</span>
                                 </div>
                               )}
-
                               {row.suratJalanNumber && (
                                 <div className="mt-1 text-[10px] text-slate-400">
-                                  SJ:{" "}
-                                  {
-                                    row.suratJalanNumber
-                                  }
+                                  Surat jalan: {row.suratJalanNumber}
+                                </div>
+                              )}
+                              {row.supplier && (
+                                <div className="mt-1 text-[10px] font-medium text-emerald-700">
+                                  {row.supplier.code} · {row.supplier.name}
                                 </div>
                               )}
                             </div>
-
                           </div>
                         </td>
 
                         <td className="whitespace-nowrap px-4 py-4 text-xs font-medium text-slate-600">
-                          {formatDate(
-                            row.date,
-                          )}
+                          {formatDate(row.date)}
                         </td>
 
                         <td className="px-4 py-4">
-                          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 shadow-sm">
-                            <SourceIcon
-                              source={
-                                row.source
-                              }
-                            />
-
-                            {getSourceLabel(
-                              row.source,
-                            )}
+                          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700">
+                            <SourceIcon source={row.source} />
+                            {getSourceLabel(row.source)}
                           </div>
                         </td>
 
                         <td className="max-w-[230px] px-4 py-4">
-                          <div className="truncate text-xs font-medium text-slate-700">
-                            {getSourceName(
-                              row,
-                            )}
-                          </div>
+                          <div className="truncate text-xs font-medium text-slate-700">{getSourceName(row)}</div>
                         </td>
 
                         <td className="px-4 py-4">
                           {row.outlet ? (
-                            <div>
-                              <div className="text-xs font-bold text-slate-700">
-                                {
-                                  row.outlet.code
-                                }
-                              </div>
-
-                              <div className="mt-0.5 text-[10px] text-slate-400">
-                                {
-                                  row.outlet.name
-                                }
-                              </div>
-                            </div>
-                          ) : (
-                            "-"
-                          )}
+                            <>
+                              <div className="text-xs font-bold text-slate-700">{row.outlet.code}</div>
+                              <div className="mt-0.5 text-[10px] text-slate-400">{row.outlet.name}</div>
+                            </>
+                          ) : "-"}
                         </td>
 
-                        <td className="px-4 py-4 text-right text-xs font-bold text-slate-700">
-                          {formatNumber(
-                            row.totalItem,
-                          )}
-                        </td>
-
-                        <td className="px-4 py-4 text-right text-xs font-bold text-slate-700">
-                          {formatNumber(
-                            row.totalQty,
-                          )}
-                        </td>
-
-                        <td className="px-4 py-4 text-right text-xs font-bold text-emerald-700">
-                          {formatNumber(
-                            row.totalReceivedQty,
-                          )}
-                        </td>
-
-                        <td className="px-4 py-4 text-right text-xs font-bold text-slate-800">
-                          {formatCurrency(
-                            row.totalValue,
-                          )}
-                        </td>
-
+                        <td className="px-4 py-4 text-right text-xs font-bold text-slate-700">{formatNumber(row.totalItem)}</td>
+                        <td className="px-4 py-4 text-right text-xs font-bold text-slate-700">{formatNumber(row.totalQty)}</td>
+                        <td className="px-4 py-4 text-right text-xs font-bold text-emerald-700">{formatNumber(row.totalReceivedQty)}</td>
+                        <td className="px-4 py-4 text-right text-xs font-bold text-slate-800">{formatCurrency(row.totalValue)}</td>
                         <td className="px-4 py-4">
-                          <span
-                            className={`inline-flex rounded-lg border px-2.5 py-1 text-[10px] font-bold ${getStatusClass(
-                              row.status,
-                            )}`}
-                          >
-                            {getStatusLabel(
-                              row.status,
-                            )}
+                          <span className={`inline-flex rounded-lg border px-2.5 py-1 text-[10px] font-bold ${getStatusClass(row.status)}`}>
+                            {getStatusLabel(row.status)}
                           </span>
                         </td>
-
-                        <td className="px-4 py-4 text-center">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setSelectedRow(
-                                row,
-                              )
-                            }
-                            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 shadow-sm transition hover:border-slate-300 hover:bg-slate-900 hover:text-white"
-                          >
-                            Detail
-                            <ArrowRight
-                              size={14}
-                            />
-                          </button>
-                        </td>
-
                       </tr>
-                    ),
-                  )
+
+                      <tr className="border-b border-slate-200 bg-slate-50/70">
+                        <td colSpan={11} className="px-4 pb-5 pt-0">
+                          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                            <div className="flex flex-col gap-2 border-b border-slate-100 bg-gradient-to-r from-emerald-50/70 via-white to-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                              <div className="flex items-center gap-2">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                                  <Boxes size={15} />
+                                </div>
+                                <div>
+                                  <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-emerald-700">Rincian barang</div>
+                                  <div className="mt-0.5 text-xs font-bold text-slate-800">{formatNumber(row.items.length)} jenis barang dalam dokumen</div>
+                                </div>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate-500">
+                                <span>Dokumen: <b className="text-slate-700">{row.documentNumber}</b></span>
+                                {row.supplier && <span>Supplier: <b className="text-slate-700">{row.supplier.name}</b></span>}
+                                {row.remarks && <span className="max-w-[360px] truncate">Catatan: <b className="text-slate-700">{row.remarks}</b></span>}
+                              </div>
+                            </div>
+
+                            {row.items.length === 0 ? (
+                              <div className="px-4 py-8 text-center text-xs text-slate-400">Tidak ada detail barang pada dokumen ini.</div>
+                            ) : (
+                              <div className="overflow-x-auto">
+                                <table className="min-w-[850px] w-full">
+                                  <thead>
+                                    <tr className="bg-slate-50 text-left text-[9px] font-bold uppercase tracking-[0.12em] text-slate-400">
+                                      <th className="px-4 py-3">Barang</th>
+                                      <th className="px-4 py-3 text-right">Qty Dokumen</th>
+                                      <th className="px-4 py-3 text-right">Qty Diterima</th>
+                                      <th className="px-4 py-3">Satuan</th>
+                                      <th className="px-4 py-3 text-right">Harga</th>
+                                      <th className="px-4 py-3 text-right">Subtotal</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-100">
+                                    {row.items.map((item, itemIndex) => (
+                                      <tr key={`${row.id}-${item.barangId}-${itemIndex}`} className="transition hover:bg-emerald-50/30">
+                                        <td className="px-4 py-3">
+                                          <div className="flex items-center gap-3">
+                                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500"><Package size={14} /></div>
+                                            <div className="min-w-0">
+                                              <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{item.code || "-"}</div>
+                                              <div className="mt-0.5 text-xs font-semibold text-slate-800">{item.name}</div>
+                                              {(item.brand || item.category) && <div className="mt-0.5 text-[10px] text-slate-400">{[item.brand, item.category].filter(Boolean).join(" · ")}</div>}
+                                            </div>
+                                          </div>
+                                        </td>
+                                        <td className="px-4 py-3 text-right text-xs font-semibold tabular-nums text-slate-700">{formatNumber(item.qty)}</td>
+                                        <td className="px-4 py-3 text-right text-xs font-bold tabular-nums text-emerald-700">{formatNumber(item.receivedQty)}</td>
+                                        <td className="px-4 py-3 text-xs text-slate-600">{item.unit || "-"}</td>
+                                        <td className="px-4 py-3 text-right text-xs text-slate-600">{formatCurrency(item.price)}</td>
+                                        <td className="px-4 py-3 text-right text-xs font-bold text-slate-900">{formatCurrency(item.subtotal)}</td>
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    </Fragment>
+                  ))
                 )}
 
               </tbody>
@@ -2464,429 +2324,6 @@ export default function LaporanBarangMasukOutletPage() {
 
         </section>
 
-        {/* ==================================================
-            INVOICE SUPPLIER TABLE
-        ================================================== */}
-
-        <section className="overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,0.05)]">
-
-          <div className="relative overflow-hidden border-b border-slate-100">
-
-            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-emerald-100/50 blur-3xl" />
-
-            <div className="relative flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
-
-              <div className="flex items-start gap-3">
-
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
-                  <Receipt size={19} />
-                </div>
-
-                <div>
-
-                  <div className="flex items-center gap-2">
-
-                    <h2 className="font-bold text-slate-900">
-                      Invoice Supplier
-                    </h2>
-
-                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-700">
-                      Purchase Supplier
-                    </span>
-
-                  </div>
-
-                  <p className="mt-1 text-xs leading-5 text-slate-500">
-                    Daftar invoice supplier dari transaksi
-                    Purchase Supplier sesuai filter laporan.
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-                  <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                    Invoice
-                  </div>
-
-                  <div className="mt-0.5 text-sm font-bold text-slate-900">
-                    {formatNumber(
-                      supplierInvoiceSummary.count,
-                    )}
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-                  <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                    Qty
-                  </div>
-
-                  <div className="mt-0.5 text-sm font-bold text-slate-900">
-                    {formatNumber(
-                      supplierInvoiceSummary.totalQty,
-                    )}
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-                  <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                    Nilai
-                  </div>
-
-                  <div className="mt-0.5 text-sm font-bold text-slate-900">
-                    {formatCurrency(
-                      supplierInvoiceSummary.totalValue,
-                    )}
-                  </div>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <div className="overflow-x-auto">
-
-            <table className="min-w-[1350px] w-full border-collapse">
-
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80 text-left text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
-
-                  <th className="w-12 px-4 py-3 text-center">
-                    #
-                  </th>
-
-                  <th className="px-4 py-3">
-                    Invoice Supplier
-                  </th>
-
-                  <th className="px-4 py-3">
-                    Dokumen Purchase
-                  </th>
-
-                  <th className="px-4 py-3">
-                    Tanggal
-                  </th>
-
-                  <th className="px-4 py-3">
-                    Supplier
-                  </th>
-
-                  <th className="px-4 py-3">
-                    Outlet Tujuan
-                  </th>
-
-                  <th className="px-4 py-3 text-right">
-                    Item
-                  </th>
-
-                  <th className="px-4 py-3 text-right">
-                    Qty
-                  </th>
-
-                  <th className="px-4 py-3 text-right">
-                    Diterima
-                  </th>
-
-                  <th className="px-4 py-3 text-right">
-                    Nilai
-                  </th>
-
-                  <th className="px-4 py-3">
-                    Status
-                  </th>
-
-                  <th className="px-4 py-3 text-center">
-                    Detail
-                  </th>
-
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-slate-100">
-
-                {loading ? (
-                  <tr>
-                    <td
-                      colSpan={12}
-                      className="py-20 text-center"
-                    >
-                      <div className="flex flex-col items-center gap-3 text-slate-500">
-
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100">
-                          <Loader2
-                            size={23}
-                            className="animate-spin"
-                          />
-                        </div>
-
-                        <span className="text-sm font-medium">
-                          Memuat invoice supplier...
-                        </span>
-
-                      </div>
-                    </td>
-                  </tr>
-                ) : supplierInvoiceRows.length ===
-                  0 ? (
-                  <tr>
-                    <td
-                      colSpan={12}
-                      className="py-20 text-center"
-                    >
-                      <div className="flex flex-col items-center">
-
-                        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-                          <Receipt size={24} />
-                        </div>
-
-                        <div className="font-semibold text-slate-700">
-                          Tidak ada Invoice Supplier
-                        </div>
-
-                        <div className="mt-1 max-w-md text-xs leading-5 text-slate-400">
-                          Tidak ditemukan invoice supplier
-                          pada transaksi yang sesuai dengan
-                          filter saat ini.
-                        </div>
-
-                      </div>
-                    </td>
-                  </tr>
-                ) : (
-                  supplierInvoiceRows.map(
-                    (row, index) => (
-                      <tr
-                        key={`invoice-${row.id}`}
-                        className="group transition hover:bg-emerald-50/30"
-                      >
-
-                        <td className="px-4 py-4 text-center text-xs font-semibold text-slate-400">
-                          {index + 1}
-                        </td>
-
-                        <td className="px-4 py-4">
-
-                          <div className="flex items-center gap-3">
-
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-600 group-hover:text-white">
-                              <Receipt size={16} />
-                            </div>
-
-                            <div className="min-w-0">
-
-                              <div className="font-bold text-slate-900">
-                                {
-                                  row.invoiceNumber
-                                }
-                              </div>
-
-                              <div className="mt-1 text-[10px] text-slate-400">
-                                Invoice Supplier
-                              </div>
-
-                            </div>
-
-                          </div>
-
-                        </td>
-
-                        <td className="px-4 py-4">
-
-                          <div className="font-semibold text-slate-700">
-                            {
-                              row.documentNumber
-                            }
-                          </div>
-
-                          {row.suratJalanNumber && (
-                            <div className="mt-1 text-[10px] text-slate-400">
-                              SJ:{" "}
-                              {
-                                row.suratJalanNumber
-                              }
-                            </div>
-                          )}
-
-                        </td>
-
-                        <td className="whitespace-nowrap px-4 py-4 text-xs font-medium text-slate-600">
-                          {formatDate(
-                            row.date,
-                          )}
-                        </td>
-
-                        <td className="px-4 py-4">
-
-                          {row.supplier ? (
-                            <div>
-                              <div className="text-xs font-bold text-slate-700">
-                                {
-                                  row.supplier.code
-                                }
-                              </div>
-
-                              <div className="mt-0.5 max-w-[230px] truncate text-[10px] text-slate-400">
-                                {
-                                  row.supplier.name
-                                }
-                              </div>
-                            </div>
-                          ) : (
-                            "-"
-                          )}
-
-                        </td>
-
-                        <td className="px-4 py-4">
-
-                          {row.outlet ? (
-                            <div>
-                              <div className="text-xs font-bold text-slate-700">
-                                {
-                                  row.outlet.code
-                                }
-                              </div>
-
-                              <div className="mt-0.5 max-w-[180px] truncate text-[10px] text-slate-400">
-                                {
-                                  row.outlet.name
-                                }
-                              </div>
-                            </div>
-                          ) : (
-                            "-"
-                          )}
-
-                        </td>
-
-                        <td className="px-4 py-4 text-right text-xs font-bold text-slate-700">
-                          {formatNumber(
-                            row.totalItem,
-                          )}
-                        </td>
-
-                        <td className="px-4 py-4 text-right text-xs font-bold text-slate-800">
-                          {formatNumber(
-                            row.totalQty,
-                          )}
-                        </td>
-
-                        <td className="px-4 py-4 text-right text-xs font-bold text-emerald-700">
-                          {formatNumber(
-                            row.totalReceivedQty,
-                          )}
-                        </td>
-
-                        <td className="px-4 py-4 text-right">
-
-                          <div className="text-xs font-bold text-slate-900">
-                            {formatCurrency(
-                              row.totalValue,
-                            )}
-                          </div>
-
-                        </td>
-
-                        <td className="px-4 py-4">
-
-                          <span
-                            className={`inline-flex rounded-lg border px-2.5 py-1 text-[10px] font-bold ${getStatusClass(
-                              row.status,
-                            )}`}
-                          >
-                            {getStatusLabel(
-                              row.status,
-                            )}
-                          </span>
-
-                        </td>
-
-                        <td className="px-4 py-4 text-center">
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setSelectedRow(
-                                row,
-                              )
-                            }
-                            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-600 hover:text-white"
-                          >
-                            Detail
-                            <ArrowRight
-                              size={14}
-                            />
-                          </button>
-
-                        </td>
-
-                      </tr>
-                    ),
-                  )
-                )}
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-          {!loading &&
-            supplierInvoiceRows.length >
-              0 && (
-              <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/60 px-5 py-4 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
-
-                <div>
-                  Menampilkan{" "}
-                  <span className="font-bold text-slate-700">
-                    {formatNumber(
-                      supplierInvoiceSummary.count,
-                    )}
-                  </span>{" "}
-                  invoice supplier
-                </div>
-
-                <div className="flex flex-wrap gap-5">
-
-                  <span>
-                    Qty:{" "}
-                    <b className="text-slate-800">
-                      {formatNumber(
-                        supplierInvoiceSummary.totalQty,
-                      )}
-                    </b>
-                  </span>
-
-                  <span>
-                    Diterima:{" "}
-                    <b className="text-emerald-700">
-                      {formatNumber(
-                        supplierInvoiceSummary.totalReceived,
-                      )}
-                    </b>
-                  </span>
-
-                  <span>
-                    Nilai:{" "}
-                    <b className="text-slate-900">
-                      {formatCurrency(
-                        supplierInvoiceSummary.totalValue,
-                      )}
-                    </b>
-                  </span>
-
-                </div>
-
-              </div>
-            )}
-
-        </section>
-
         {/* SECURITY INFO */}
 
         {isOutletAdmin && (
@@ -2902,665 +2339,6 @@ export default function LaporanBarangMasukOutletPage() {
           </div>
         )}
 
-      </div>
-
-      {/* ====================================================
-          DETAIL DRAWER
-      ==================================================== */}
-
-      {selectedRow && (
-        <div
-          className="fixed inset-0 z-[100] flex justify-end"
-          role="dialog"
-          aria-modal="true"
-        >
-
-          <button
-            type="button"
-            aria-label="Tutup detail"
-            onClick={() =>
-              setSelectedRow(null)
-            }
-            className="absolute inset-0 cursor-default bg-slate-950/40 backdrop-blur-[3px]"
-          />
-
-          <aside className="relative flex h-full w-full max-w-[720px] flex-col bg-[#f8fafc] shadow-2xl">
-
-            <div className="relative overflow-hidden border-b border-slate-200 bg-white">
-
-              <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-blue-100/60 blur-3xl" />
-
-              <div className="relative p-5">
-
-                <div className="flex items-start justify-between gap-4">
-
-                  <div className="flex min-w-0 items-start gap-3">
-
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-white shadow-lg">
-                      <FileText size={19} />
-                    </div>
-
-                    <div className="min-w-0">
-
-                      <div className="flex flex-wrap items-center gap-2">
-
-                        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600">
-                          Detail Transaksi
-                        </span>
-
-                        <span className="h-1 w-1 rounded-full bg-slate-300" />
-
-                        <span
-                          className={`rounded-lg border px-2 py-1 text-[10px] font-bold ${getStatusClass(
-                            selectedRow.status,
-                          )}`}
-                        >
-                          {getStatusLabel(
-                            selectedRow.status,
-                          )}
-                        </span>
-
-                      </div>
-
-                      <h2 className="mt-1 truncate text-xl font-bold tracking-tight text-slate-950">
-                        {
-                          selectedRow.documentNumber
-                        }
-                      </h2>
-
-                      <div className="mt-1 flex items-center gap-2 text-xs text-slate-400">
-                        <CalendarDays size={13} />
-                        {formatDate(
-                          selectedRow.date,
-                        )}
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelectedRow(null)
-                    }
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition hover:bg-slate-100 hover:text-slate-900"
-                  >
-                    <X size={17} />
-                  </button>
-
-                </div>
-
-                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
-
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-600 shadow-sm">
-                    <SourceIcon
-                      source={
-                        selectedRow.source
-                      }
-                    />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      Sumber Barang
-                    </div>
-
-                    <div className="mt-0.5 truncate text-sm font-bold text-slate-800">
-                      {getSourceLabel(
-                        selectedRow.source,
-                      )}
-                    </div>
-
-                  </div>
-
-                  <ArrowRight
-                    size={17}
-                    className="text-slate-300"
-                  />
-
-                  <div className="min-w-0 flex-1 text-right">
-
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      Outlet Tujuan
-                    </div>
-
-                    <div className="mt-0.5 truncate text-sm font-bold text-slate-800">
-                      {getOutletName(
-                        selectedRow,
-                      )}
-                    </div>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </div>
-
-            <div className="flex-1 overflow-y-auto">
-
-              <div className="space-y-4 p-5">
-
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-
-                  <DetailMetric
-                    icon={<Boxes size={16} />}
-                    label="Item"
-                    value={formatNumber(
-                      selectedRow.totalItem,
-                    )}
-                  />
-
-                  <DetailMetric
-                    icon={
-                      <Package size={16} />
-                    }
-                    label="Qty"
-                    value={formatNumber(
-                      selectedRow.totalQty,
-                    )}
-                  />
-
-                  <DetailMetric
-                    icon={
-                      <ArrowDownToLine size={16} />
-                    }
-                    label="Diterima"
-                    value={formatNumber(
-                      selectedRow.totalReceivedQty,
-                    )}
-                    valueClass="text-emerald-700"
-                  />
-
-                  <DetailMetric
-                    icon={
-                      <CircleDollarSign size={16} />
-                    }
-                    label="Nilai"
-                    value={formatCurrency(
-                      selectedRow.totalValue,
-                    )}
-                  />
-
-                </div>
-
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-                  <div className="border-b border-slate-100 px-4 py-3">
-                    <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                      Informasi Transaksi
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 divide-y divide-slate-100 md:grid-cols-2 md:divide-x md:divide-y-0">
-
-                    <div className="space-y-4 p-4">
-
-                      <InfoRow
-                        icon={<Hash size={15} />}
-                        label="Nomor Dokumen"
-                        value={
-                          selectedRow.documentNumber
-                        }
-                      />
-
-                      <InfoRow
-                        icon={
-                          <CalendarDays size={15} />
-                        }
-                        label="Tanggal Transaksi"
-                        value={formatDate(
-                          selectedRow.date,
-                        )}
-                      />
-
-                      <InfoRow
-                        icon={
-                          <Warehouse size={15} />
-                        }
-                        label="Sumber"
-                        value={getSourceName(
-                          selectedRow,
-                        )}
-                      />
-
-                    </div>
-
-                    <div className="space-y-4 p-4">
-
-                      <InfoRow
-                        icon={
-                          <Building2 size={15} />
-                        }
-                        label="Outlet Tujuan"
-                        value={getOutletName(
-                          selectedRow,
-                        )}
-                      />
-
-                      <InfoRow
-                        icon={
-                          <Receipt size={15} />
-                        }
-                        label={
-                          selectedRow.source ===
-                          "PURCHASE_SUPPLIER"
-                            ? "Invoice Supplier"
-                            : "Invoice"
-                        }
-                        value={
-                          selectedRow.invoiceNumber ||
-                          "-"
-                        }
-                      />
-
-                      <InfoRow
-                        icon={<Truck size={15} />}
-                        label="Surat Jalan"
-                        value={
-                          selectedRow.suratJalanNumber ||
-                          "-"
-                        }
-                      />
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-
-                    <div className="flex items-center gap-2">
-
-                      <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                        <Clock3 size={15} />
-                      </div>
-
-                      <div>
-
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          Diterima
-                        </div>
-
-                        <div className="mt-0.5 text-xs font-bold text-slate-700">
-                          {formatDateTime(
-                            selectedRow.receivedAt,
-                          )}
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-
-                    <div className="flex items-center gap-2">
-
-                      <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                        <MapPin size={15} />
-                      </div>
-
-                      <div className="min-w-0">
-
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          Outlet
-                        </div>
-
-                        <div className="mt-0.5 truncate text-xs font-bold text-slate-700">
-                          {
-                            selectedRow.outlet
-                              ?.name ??
-                            "-"
-                          }
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-                {selectedRow.source ===
-                  "PURCHASE_SUPPLIER" && (
-                  <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4 shadow-sm">
-
-                    <div className="flex items-center gap-3">
-
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
-                        <Users size={16} />
-                      </div>
-
-                      <div className="min-w-0">
-
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">
-                          Supplier
-                        </div>
-
-                        <div className="mt-0.5 truncate text-sm font-bold text-slate-800">
-                          {selectedRow.supplier
-                            ? `${selectedRow.supplier.code} - ${selectedRow.supplier.name}`
-                            : "-"}
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-                )}
-
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-                  <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-
-                    <div>
-
-                      <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                        Detail Barang
-                      </div>
-
-                      <div className="mt-1 text-sm font-bold text-slate-800">
-                        {formatNumber(
-                          selectedRow.items.length,
-                        )}{" "}
-                        jenis barang
-                      </div>
-
-                    </div>
-
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-                      <Boxes size={15} />
-                    </div>
-
-                  </div>
-
-                  {selectedRow.items.length ===
-                  0 ? (
-                    <div className="p-8 text-center text-xs text-slate-400">
-                      Tidak ada detail barang.
-                    </div>
-                  ) : (
-                    <div className="divide-y divide-slate-100">
-
-                      {selectedRow.items.map(
-                        (item) => (
-                          <div
-                            key={`${selectedRow.id}-${item.barangId}`}
-                            className="p-4 transition hover:bg-slate-50"
-                          >
-
-                            <div className="flex items-start gap-3">
-
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-                                <Package size={17} />
-                              </div>
-
-                              <div className="min-w-0 flex-1">
-
-                                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-
-                                  <div className="min-w-0">
-
-                                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                                      {item.code}
-                                    </div>
-
-                                    <div className="mt-0.5 font-semibold text-slate-800">
-                                      {item.name}
-                                    </div>
-
-                                    {(item.brand ||
-                                      item.category) && (
-                                      <div className="mt-1 text-[10px] text-slate-400">
-                                        {item.brand}
-
-                                        {item.brand &&
-                                          item.category &&
-                                          " • "}
-
-                                        {item.category}
-                                      </div>
-                                    )}
-
-                                  </div>
-
-                                  <div className="text-left sm:text-right">
-
-                                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                                      Subtotal
-                                    </div>
-
-                                    <div className="mt-0.5 text-sm font-bold text-slate-900">
-                                      {formatCurrency(
-                                        item.subtotal,
-                                      )}
-                                    </div>
-
-                                  </div>
-
-                                </div>
-
-                                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-
-                                  <MiniItemStat
-                                    label="Qty"
-                                    value={formatNumber(
-                                      item.qty,
-                                    )}
-                                  />
-
-                                  <MiniItemStat
-                                    label="Diterima"
-                                    value={formatNumber(
-                                      item.receivedQty,
-                                    )}
-                                    valueClass="text-emerald-700"
-                                  />
-
-                                  <MiniItemStat
-                                    label="Satuan"
-                                    value={
-                                      item.unit ||
-                                      "-"
-                                    }
-                                  />
-
-                                  <MiniItemStat
-                                    label="Harga"
-                                    value={formatCurrency(
-                                      item.price,
-                                    )}
-                                  />
-
-                                </div>
-
-                              </div>
-
-                            </div>
-
-                          </div>
-                        ),
-                      )}
-
-                    </div>
-                  )}
-
-                </div>
-
-                {selectedRow.remarks && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-
-                    <div className="flex items-start gap-3">
-
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                        <FileText size={15} />
-                      </div>
-
-                      <div>
-
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          Catatan
-                        </div>
-
-                        <div className="mt-1 text-xs leading-5 text-slate-600">
-                          {
-                            selectedRow.remarks
-                          }
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-                )}
-
-              </div>
-
-            </div>
-
-            <div className="border-t border-slate-200 bg-white p-4">
-
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedRow(null)
-                }
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
-              >
-                Tutup Detail
-              </button>
-
-            </div>
-
-          </aside>
-
-        </div>
-      )}
-
-    </div>
-  );
-}
-
-/*
-============================================================
-DETAIL METRIC
-============================================================
-*/
-
-function DetailMetric({
-  icon,
-  label,
-  value,
-  valueClass = "text-slate-900",
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  valueClass?: string;
-}) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-
-      <div className="flex items-center gap-2">
-
-        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-          {icon}
-        </div>
-
-        <div className="min-w-0">
-
-          <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-            {label}
-          </div>
-
-          <div
-            className={`mt-0.5 truncate text-sm font-bold ${valueClass}`}
-          >
-            {value}
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  );
-}
-
-/*
-============================================================
-INFO ROW
-============================================================
-*/
-
-function InfoRow({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="flex items-start gap-3">
-
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
-        {icon}
-      </div>
-
-      <div className="min-w-0 flex-1">
-
-        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-          {label}
-        </div>
-
-        <div className="mt-1 break-words text-xs font-semibold text-slate-700">
-          {value}
-        </div>
-
-      </div>
-
-    </div>
-  );
-}
-
-/*
-============================================================
-MINI ITEM STAT
-============================================================
-*/
-
-function MiniItemStat({
-  label,
-  value,
-  valueClass = "text-slate-700",
-}: {
-  label: string;
-  value: string;
-  valueClass?: string;
-}) {
-  return (
-    <div className="rounded-xl bg-slate-50 px-3 py-2">
-
-      <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-        {label}
-      </div>
-
-      <div
-        className={`mt-0.5 text-xs font-bold ${valueClass}`}
-      >
-        {value}
       </div>
 
     </div>

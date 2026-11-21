@@ -84,6 +84,11 @@ export async function GET(req: NextRequest) {
             name: true,
           },
         },
+        barang: {
+          select: {
+            unit: true,
+          },
+        },
       },
     });
 
@@ -96,6 +101,11 @@ export async function GET(req: NextRequest) {
       outletCode: string;
       outletName: string;
       value: number;
+      stockItemCount: number;
+      stockedItemCount: number;
+      zeroStockItemCount: number;
+      totalStockQty: number;
+      stockByUnit: Record<string, number>;
     };
 
     const outletInventoryMap =
@@ -116,6 +126,12 @@ export async function GET(req: NextRequest) {
 
       if (existing) {
         existing.value += value;
+        existing.stockItemCount += 1;
+        existing.totalStockQty += stock;
+        const unit = item.barang?.unit || "Unit";
+        existing.stockByUnit[unit] = (existing.stockByUnit[unit] || 0) + stock;
+        if (stock > 0) existing.stockedItemCount += 1;
+        else existing.zeroStockItemCount += 1;
       } else {
         outletInventoryMap.set(item.outlet.id, {
           outletId: item.outlet.id,
@@ -129,14 +145,22 @@ export async function GET(req: NextRequest) {
             `Outlet ${item.outlet.id}`,
 
           value,
+          stockItemCount: 1,
+          stockedItemCount: stock > 0 ? 1 : 0,
+          zeroStockItemCount: stock > 0 ? 0 : 1,
+          totalStockQty: stock,
+          stockByUnit: { [item.barang?.unit || "Unit"]: stock },
         });
       }
     }
 
     const nilaiPersediaanOutletBreakdown =
-      Array.from(
-        outletInventoryMap.values()
-      ).sort((a, b) =>
+      Array.from(outletInventoryMap.values())
+      .map((outlet) => ({
+        ...outlet,
+        stockByUnit: Object.entries(outlet.stockByUnit).map(([unit, qty]) => ({ unit, qty })),
+      }))
+      .sort((a, b) =>
         a.outletName.localeCompare(
           b.outletName,
           "id"

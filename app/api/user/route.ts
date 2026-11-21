@@ -89,6 +89,16 @@ const userSelect = {
     },
   },
 
+  employee: {
+    select: {
+      id: true,
+      nik: true,
+      name: true,
+      position: true,
+      workLocationType: true,
+    },
+  },
+
   customer: {
     select: {
       id: true,

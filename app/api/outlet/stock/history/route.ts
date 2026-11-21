@@ -86,13 +86,12 @@ import { cookies } from "next/headers";
  *    -> transaksi supplier -> outlet yang sudah received
  *
  * 2. StockCard MANUFACTURE_OUTPUT.unitPrice
- *    -> cost base unit
- *    -> dikonversi menjadi harga per Barang.unit
+ *    -> cost per Barang.unit untuk transaksi baru
+ *    -> legacy StockCard Base Unit dikonversi hanya jika terdeteksi
  *
  * 3. OutletAdjustmentItem.price
  *    -> adjustment IN APPROVED
- *    -> dianggap cost base unit
- *    -> dikonversi menjadi harga per Barang.unit
+ *    -> cost per Barang.unit, sama dengan averageCost outlet
  *
  * 4. OutletBarang.harga
  *    -> fallback harga master outlet
@@ -191,8 +190,8 @@ import { cookies } from "next/headers";
  *
  * SATUAN
  *
- * Stock movement internal:
- *   BASE UNIT
+ * Saldo dan movement outlet:
+ *   Barang.unit (UNIT UTAMA)
  *
  * Barang:
  *   unit            = satuan transaksi
@@ -203,17 +202,14 @@ import { cookies } from "next/headers";
  *
  * 1 Dus = 24 PCS
  *
- * StockCard:
- *   qtyOut = 48
+ * StockCard / OutletAdjustmentItem / StockOpnameItem:
+ *   qty = 2 Dus (Barang.unit)
  *
  * History:
  *   baseQty        = 48 PCS
  *   transactionQty = 2 Dus
  *
- * OutletAdjustmentItem.qty:
- *   SUDAH BASE UNIT
- *
- * Jangan dikalikan conversionRate lagi.
+ * Konversi dilakukan satu kali untuk tampilan ekuivalen Base Unit.
  *
  * =========================================================
  */
@@ -1814,6 +1810,27 @@ export async function GET(
           continue;
         }
 
+        /*
+         * POS yang sudah VOID / CANCELLED tidak boleh dihitung
+         * sebagai pemakaian aktual. StockCard lama dapat tetap
+         * tersimpan sebagai jejak audit setelah transaksi dibatalkan.
+         */
+        const saleStatus = String(
+          sale.status || ""
+        )
+          .trim()
+          .toUpperCase();
+
+        if (
+          sale.voidedAt ||
+          saleStatus === "VOID" ||
+          saleStatus === "VOIDED" ||
+          saleStatus === "CANCELLED" ||
+          saleStatus === "CANCELED"
+        ) {
+          continue;
+        }
+
         const qtyOut =
           Number(
             card.qtyOut
@@ -1827,6 +1844,9 @@ export async function GET(
 
         const barang =
           card.barang as BarangUnitInfo;
+
+        const baseQty =
+          toBaseQty(qtyOut, barang);
 
         history.push({
           id:
@@ -1851,15 +1871,10 @@ export async function GET(
             card.barangId,
 
           qty:
-            qtyOut,
+            baseQty,
 
           transactionQty:
-            roundQty(
-              fromBaseQty(
-                qtyOut,
-                barang
-              )
-            ),
+            roundQty(qtyOut),
 
           transactionUnit:
             getTransactionUnit(
@@ -1942,6 +1957,20 @@ export async function GET(
             continue;
           }
 
+          const legacyBaseStockCard =
+            String(card.note ?? "").includes(" • Stock ") &&
+            !String(card.note ?? "").includes("(ekuivalen ");
+
+          const baseQty =
+            legacyBaseStockCard
+              ? qtyOut
+              : toBaseQty(qtyOut, barang);
+
+          const transactionQty =
+            legacyBaseStockCard
+              ? fromBaseQty(qtyOut, barang)
+              : qtyOut;
+
           history.push({
             id:
               `STOCKCARD-MANUFACTURE-CONSUME-${card.id}`,
@@ -1965,15 +1994,10 @@ export async function GET(
               card.barangId,
 
             qty:
-              qtyOut,
+              baseQty,
 
             transactionQty:
-              roundQty(
-                fromBaseQty(
-                  qtyOut,
-                  barang
-                )
-              ),
+              roundQty(transactionQty),
 
             transactionUnit:
               getTransactionUnit(
@@ -2022,6 +2046,20 @@ export async function GET(
             continue;
           }
 
+          const legacyBaseStockCard =
+            String(card.note ?? "").includes(" • Stock ") &&
+            !String(card.note ?? "").includes("(ekuivalen ");
+
+          const baseQty =
+            legacyBaseStockCard
+              ? qtyIn
+              : toBaseQty(qtyIn, barang);
+
+          const transactionQty =
+            legacyBaseStockCard
+              ? fromBaseQty(qtyIn, barang)
+              : qtyIn;
+
           history.push({
             id:
               `STOCKCARD-MANUFACTURE-OUTPUT-${card.id}`,
@@ -2045,15 +2083,10 @@ export async function GET(
               card.barangId,
 
             qty:
-              qtyIn,
+              baseQty,
 
             transactionQty:
-              roundQty(
-                fromBaseQty(
-                  qtyIn,
-                  barang
-                )
-              ),
+              roundQty(transactionQty),
 
             transactionUnit:
               getTransactionUnit(
@@ -2077,22 +2110,18 @@ export async function GET(
               "StockCard",
 
             /*
-             * StockCard unitPrice adalah cost BASE UNIT.
-             * Nanti dikonversi ke Barang.unit ketika
-             * menentukan lastPurchasePrice.
+             * StockCard baru menyimpan unitPrice per Barang.unit.
+             * Hanya StockCard legacy dari complete manufacture lama
+             * yang masih menyimpan cost per Base Unit.
              */
             price:
-              isValidPrice(
-                Number(
-                  card.unitPrice
-                )
-              )
-                ? baseUnitPriceToTransactionUnitPrice(
-                    Number(
-                      card.unitPrice
-                    ),
-                    barang
-                  )
+              isValidPrice(Number(card.unitPrice))
+                ? legacyBaseStockCard
+                  ? baseUnitPriceToTransactionUnitPrice(
+                      Number(card.unitPrice),
+                      barang
+                    )
+                  : Number(card.unitPrice)
                 : null,
           });
         }
@@ -2411,23 +2440,22 @@ export async function GET(
         continue;
       }
 
-      /*
-       * QTY SUDAH BASE UNIT.
-       */
-      const baseQty =
+      const transactionQty =
         Number(item.qty);
 
       if (
-        !Number.isFinite(
-          baseQty
-        ) ||
-        baseQty <= 0
+        !Number.isFinite(transactionQty) ||
+        transactionQty <= 0
       ) {
         continue;
       }
 
       const barang =
         item.barang as BarangUnitInfo;
+
+      // Adjustment menyimpan qty dalam Barang.unit.
+      const baseQty =
+        toBaseQty(transactionQty, barang);
 
       const adjustmentType =
         String(
@@ -2454,12 +2482,6 @@ export async function GET(
         "IN"
           ? "IN"
           : "OUT";
-
-      const transactionQty =
-        fromBaseQty(
-          baseQty,
-          barang
-        );
 
       const reason =
         item.adjustment
@@ -2490,8 +2512,8 @@ export async function GET(
       /*
        * Adjustment IN mempunyai price.
        *
-       * qty dan price disimpan sebagai BASE UNIT.
-       * Jadi price dikonversi menjadi Barang.unit.
+       * qty dan price adjustment menggunakan Barang.unit,
+       * sama dengan OutletStock.stock dan averageCost.
        *
        * Adjustment OUT tidak dijadikan sumber
        * last purchase price.
@@ -2502,10 +2524,7 @@ export async function GET(
         isValidPrice(
           Number(item.price)
         )
-          ? baseUnitPriceToTransactionUnitPrice(
-              Number(item.price),
-              barang
-            )
+          ? Number(item.price)
           : null;
 
       history.push({
@@ -2718,27 +2737,20 @@ export async function GET(
         );
 
       /*
-       * StockOpnameItem umumnya menggunakan
-       * BASE UNIT.
-       *
-       * Jadi difference juga BASE UNIT.
+       * systemQty, physicalQty, dan difference mengikuti
+       * OutletStock.stock, yaitu Barang.unit.
        */
+      const transactionQty =
+        Math.abs(difference);
+
       const baseQty =
-        Math.abs(
-          difference
-        );
+        toBaseQty(transactionQty, barang);
 
       const direction:
         HistoryDirection =
         difference > 0
           ? "IN"
           : "OUT";
-
-      const transactionQty =
-        fromBaseQty(
-          baseQty,
-          barang
-        );
 
       history.push({
         id:
@@ -2774,12 +2786,10 @@ export async function GET(
           baseQty,
 
         transactionQty:
-          roundQty(
-            transactionQty
-          ),
+          roundQty(transactionQty),
 
         transactionUnit:
-          baseUnit,
+          getTransactionUnit(barang),
 
         /*
          * Opname:
@@ -2799,8 +2809,8 @@ export async function GET(
           (
             direction ===
             "IN"
-              ? `Stock opname menambah ${baseQty} ${baseUnit}: sistem ${systemQty} ${baseUnit}, fisik ${physicalQty} ${baseUnit}`
-              : `Stock opname mengurangi ${baseQty} ${baseUnit}: sistem ${systemQty} ${baseUnit}, fisik ${physicalQty} ${baseUnit}`
+              ? `Stock opname menambah ${transactionQty} ${getTransactionUnit(barang)} (ekuivalen ${baseQty} ${baseUnit}): sistem ${systemQty} ${getTransactionUnit(barang)}, fisik ${physicalQty} ${getTransactionUnit(barang)}`
+              : `Stock opname mengurangi ${transactionQty} ${getTransactionUnit(barang)} (ekuivalen ${baseQty} ${baseUnit}): sistem ${systemQty} ${getTransactionUnit(barang)}, fisik ${physicalQty} ${getTransactionUnit(barang)}`
           ),
 
         source:
@@ -3111,8 +3121,7 @@ export async function GET(
     // - APPROVED
     // - type IN
     //
-    // price dianggap BASE UNIT.
-    // Konversi menjadi Barang.unit.
+    // price menggunakan Barang.unit, sama dengan averageCost outlet.
     // =====================================================
 
     const priceAdjustmentWhere: any =
@@ -3211,26 +3220,9 @@ export async function GET(
         continue;
       }
 
-      const barang =
-        item.barang as BarangUnitInfo;
-
-      const basePrice =
+      const transactionPrice =
         Number(
           item.price
-        );
-
-      if (
-        !isValidPrice(
-          basePrice
-        )
-      ) {
-        continue;
-      }
-
-      const transactionPrice =
-        baseUnitPriceToTransactionUnitPrice(
-          basePrice,
-          barang
         );
 
       if (
@@ -3268,8 +3260,8 @@ export async function GET(
     //
     // Hanya ManufactureOrder outlet yang dipakai.
     //
-    // unitPrice StockCard dianggap BASE UNIT.
-    // Konversi menjadi Barang.unit.
+    // unitPrice StockCard baru sudah per Barang.unit.
+    // Legacy complete manufacture dikenali dari format note lama.
     // =====================================================
 
     if (
@@ -3295,6 +3287,7 @@ export async function GET(
               trxNumber: true,
               unitPrice: true,
               qtyIn: true,
+              note: true,
 
               barang: {
                 select: {
@@ -3391,10 +3384,14 @@ export async function GET(
           const barang =
             card.barang as BarangUnitInfo;
 
-          const basePrice =
+          const stockCardPrice =
             Number(
               card.unitPrice
             );
+
+          const legacyBaseStockCard =
+            String(card.note ?? "").includes(" • Stock ") &&
+            !String(card.note ?? "").includes("(ekuivalen ");
 
           const qtyIn =
             Number(
@@ -3409,17 +3406,19 @@ export async function GET(
 
           if (
             !isValidPrice(
-              basePrice
+              stockCardPrice
             )
           ) {
             continue;
           }
 
           const transactionPrice =
-            baseUnitPriceToTransactionUnitPrice(
-              basePrice,
-              barang
-            );
+            legacyBaseStockCard
+              ? baseUnitPriceToTransactionUnitPrice(
+                  stockCardPrice,
+                  barang
+                )
+              : stockCardPrice;
 
           if (
             !isValidPrice(
@@ -4183,21 +4182,21 @@ export async function GET(
           ],
 
           note:
-            "OutletTransferItem tidak mempunyai field harga sehingga tidak ditebak. Harga terakhir tetap berasal dari incoming transaction berharga terbaru. Harga StockCard MANUFACTURE_OUTPUT dan OutletAdjustmentItem dikonversi dari BASE_UNIT menjadi Barang.unit.",
+            "OutletTransferItem tidak mempunyai field harga sehingga tidak ditebak. Harga terakhir tetap berasal dari incoming transaction berharga terbaru. StockCard MANUFACTURE_OUTPUT dan OutletAdjustmentItem untuk data baru sudah menggunakan harga per Barang.unit; StockCard legacy Base Unit dikonversi secara kompatibel.",
         },
 
         unitSystem: {
           stockStorageUnit:
-            "BASE_UNIT",
+            "BARANG_UNIT",
 
           stockCardUnit:
-            "BASE_UNIT",
+            "BARANG_UNIT",
 
           outletAdjustmentUnit:
-            "BASE_UNIT",
+            "BARANG_UNIT",
 
           stockOpnameUnit:
-            "BASE_UNIT",
+            "BARANG_UNIT",
 
           transactionUnit:
             "BARANG_UNIT",
@@ -4279,10 +4278,10 @@ export async function GET(
             "StockCard pusat tidak dimasukkan apabila tidak memiliki transaksi POS/Manufacture outlet yang sesuai.",
 
           adjustment:
-            "OutletAdjustmentItem hanya APPROVED. Qty sudah BASE UNIT dan tidak dikalikan conversionRate. Harga adjustment IN dikonversi dari BASE UNIT ke Barang.unit.",
+            "OutletAdjustmentItem hanya APPROVED. Qty dan harga menggunakan Barang.unit; qty dikonversi ke Base Unit hanya untuk nilai ekuivalen laporan.",
 
           opname:
-            "StockOpnameItem hanya APPROVED dan hanya difference != 0 yang dianggap sebagai stock movement.",
+            "StockOpnameItem hanya APPROVED. systemQty, physicalQty, dan difference menggunakan Barang.unit; movement hanya dicatat jika difference != 0.",
 
           delivery:
             "DeliveryItem tidak dimasukkan karena history ini khusus perubahan stock outlet.",
@@ -4295,7 +4294,7 @@ export async function GET(
           "SERVER_SIDE",
 
         note:
-          "History Stock Outlet hanya mengembalikan transaksi yang benar-benar menyebabkan perubahan stock. Barang masuk dan barang keluar dipisahkan melalui direction IN/OUT. Purchase Order tidak dianggap stock movement. Stock opname hanya APPROVED dengan difference != 0. Harga terakhir mengambil incoming transaction berharga terbaru dari sumber yang tersedia, kemudian fallback ke OutletBarang.harga dan Barang.purchasePrice.",
+          "History Stock Outlet mengembalikan transaksi yang benar-benar menyebabkan perubahan stock. POS yang VOID/CANCELLED dikecualikan. Barang masuk dan barang keluar dipisahkan melalui direction IN/OUT. Purchase Order tidak dianggap stock movement. Stock opname hanya APPROVED dengan difference != 0. Harga terakhir mengambil incoming transaction berharga terbaru dari sumber yang tersedia, kemudian fallback ke OutletBarang.harga dan Barang.purchasePrice.",
       },
     });
   } catch (

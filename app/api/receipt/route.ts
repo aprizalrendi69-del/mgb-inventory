@@ -419,7 +419,7 @@ export async function POST(req: NextRequest) {
         await tx.stockCard.create({
           data: {
             barangId: item.barangId,
-            trxDate: receiptDate,
+            trxDate: purchase.purchaseDate,
             trxType: "RECEIPT",
             trxNumber: receipt.number,
             referenceId: receipt.id,
@@ -443,6 +443,7 @@ export async function POST(req: NextRequest) {
 
         await tx.stockMutation.create({
           data: {
+            trxDate: purchase.purchaseDate,
             barangId: item.barangId,
             outletId: null,
             type: "RECEIPT",

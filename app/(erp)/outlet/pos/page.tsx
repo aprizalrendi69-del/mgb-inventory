@@ -1898,7 +1898,239 @@ export default function PosOutletPage() {
 
   function printReceipt() {
     setPrintTarget("receipt");
-    window.setTimeout(() => window.print(), 50);
+    window.setTimeout(() => window.print(), 80);
+  }
+
+  function downloadReceiptPdf() {
+    if (!receiptSale) return;
+
+    const sale = receiptSale;
+    const items = Array.isArray(sale.items) ? sale.items : [];
+    const receiptSubtotal = Math.max(
+      0,
+      Number(sale.total || 0) -
+        Number(sale.serviceCharge || 0) -
+        Number(sale.ppn || 0) +
+        Number(sale.discount || 0)
+    );
+    const isGangnamReceipt = isGangnam;
+    const outletName =
+      sale.outlet?.name || selectedOutlet?.name || currentOutlet?.name || "Outlet";
+    const date = new Date(sale.saleDate);
+    const dateText = Number.isNaN(date.getTime())
+      ? "-"
+      : date.toLocaleString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+    const safeName = String(sale.number || sale.id)
+      .replace(/[^a-zA-Z0-9_-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+    const itemRows = items.map((item) => [
+      String(item.menu?.name || item.barang?.name || "Item"),
+      `${Number(item.qty || 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} x ${money(item.unitPrice)}`,
+      money(item.subtotal),
+    ]);
+
+    const estimatedRowsHeight = items.reduce((sum, item) => {
+      const name = String(item.menu?.name || item.barang?.name || "Item");
+      const wrappedLines = Math.max(1, Math.ceil(name.length / 25));
+      return sum + Math.max(7, wrappedLines * 3.5 + 3);
+    }, 0);
+    const pageHeight = Math.max(
+      145,
+      Math.min(600, 116 + estimatedRowsHeight + (receiptMeta.ayce ? 15 : 0))
+    );
+
+    const doc = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: [80, pageHeight],
+      compress: true,
+    });
+
+    const pageWidth = 80;
+    const margin = 5;
+    const contentWidth = pageWidth - margin * 2;
+    const center = pageWidth / 2;
+    const fmt = (value: number) =>
+      `Rp ${Math.round(Number(value || 0)).toLocaleString("id-ID")}`;
+    const putPair = (label: string, value: string, y: number, bold = false) => {
+      doc.setFont("helvetica", bold ? "bold" : "normal");
+      doc.setFontSize(bold ? 9 : 7.5);
+      doc.text(label, margin, y);
+      doc.text(value, pageWidth - margin, y, { align: "right" });
+    };
+
+    let y = 9;
+    doc.setTextColor(177, 42, 48);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7);
+    doc.text("강남", center, y, { align: "center" });
+    y += 6;
+
+    doc.setTextColor(24, 30, 32);
+    doc.setFontSize(17);
+    doc.text(isGangnamReceipt ? "Gangnam BBQ" : "MGB POS", center, y, {
+      align: "center",
+    });
+    y += 4;
+
+    doc.setTextColor(95, 105, 108);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(6);
+    doc.text(
+      isGangnamReceipt ? "KOREAN GRILL RESTAURANT" : "OUTLET CASHIER",
+      center,
+      y,
+      { align: "center" }
+    );
+    y += 4;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7);
+    doc.text(outletName, center, y, { align: "center" });
+    y += 5;
+
+    doc.setDrawColor(35, 45, 48);
+    doc.setLineWidth(0.45);
+    doc.line(margin, y, pageWidth - margin, y);
+    y += 5;
+
+    doc.setTextColor(30, 38, 40);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8);
+    doc.text("PAYMENT RECEIPT", center, y, { align: "center" });
+    y += 5;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7);
+    doc.text(`No. ${sale.number || "-"}`, margin, y);
+    y += 4;
+    doc.text(dateText, margin, y);
+    y += 4;
+    doc.text(`Kasir: ${receiptMeta.cashierName || sale.cashierName || cashier || "-"}`, margin, y);
+    y += 4;
+    if (sale.customerName) {
+      doc.text(`Pelanggan: ${String(sale.customerName)}`, margin, y);
+      y += 4;
+    }
+    if (receiptMeta.ayce) {
+      doc.setFont("helvetica", "bold");
+      doc.text("AYCE • CLOSE BILL", margin, y);
+      y += 4;
+      doc.setFont("helvetica", "normal");
+      doc.text(`Meja: ${receiptMeta.tableName || "-"}   Pax: ${receiptMeta.pax || 0}`, margin, y);
+      y += 4;
+      doc.text(`Paket: ${receiptMeta.packageName || "-"} • ${receiptMeta.durationMinutes || 0} menit`, margin, y);
+      y += 4;
+    }
+
+    doc.setDrawColor(190, 198, 194);
+    doc.setLineWidth(0.25);
+    doc.setLineDashPattern([1, 1], 0);
+    doc.line(margin, y, pageWidth - margin, y);
+    doc.setLineDashPattern([], 0);
+    y += 3;
+
+    autoTable(doc, {
+      startY: y,
+      head: [["ITEM", "QTY / HARGA", "JUMLAH"]],
+      body: itemRows.length ? itemRows : [["Tidak ada item", "-", fmt(0)]],
+      theme: "plain",
+      margin: { left: margin, right: margin },
+      tableWidth: contentWidth,
+      styles: {
+        font: "helvetica",
+        fontSize: 6.5,
+        textColor: [35, 43, 45],
+        cellPadding: { top: 1.6, right: 0.5, bottom: 1.6, left: 0.5 },
+        overflow: "linebreak",
+        valign: "middle",
+        lineWidth: 0,
+      },
+      headStyles: {
+        fontStyle: "bold",
+        fontSize: 5.8,
+        textColor: [105, 112, 114],
+        fillColor: [255, 255, 255],
+        lineWidth: 0,
+      },
+      columnStyles: {
+        0: { cellWidth: 29, halign: "left" },
+        1: { cellWidth: 23, halign: "left", fontSize: 5.8 },
+        2: { cellWidth: 18, halign: "right", fontStyle: "bold" },
+      },
+      didDrawPage: () => {},
+    });
+
+    y = (doc as any).lastAutoTable.finalY + 4;
+    doc.setDrawColor(190, 198, 194);
+    doc.setLineDashPattern([1, 1], 0);
+    doc.line(margin, y, pageWidth - margin, y);
+    doc.setLineDashPattern([], 0);
+    y += 5;
+
+    putPair("Subtotal", fmt(receiptSubtotal), y);
+    y += 4;
+    putPair("Diskon", `- ${fmt(sale.discount || 0)}`, y);
+    y += 4;
+    putPair("Service (5%)", fmt(sale.serviceCharge || 0), y);
+    y += 4;
+    putPair("PPN (10%)", fmt(sale.ppn || 0), y);
+    y += 5;
+
+    doc.setFillColor(245, 247, 246);
+    doc.roundedRect(margin, y - 3, contentWidth, 13, 1.5, 1.5, "F");
+    doc.setTextColor(24, 30, 32);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9);
+    doc.text("TOTAL", margin + 2, y + 2);
+    doc.setFontSize(10);
+    doc.text(fmt(sale.total), pageWidth - margin - 2, y + 2, { align: "right" });
+    y += 15;
+
+    putPair("Metode", String(sale.paymentMethod || "CASH"), y);
+    y += 4;
+    putPair("Bayar", fmt(sale.paidAmount), y);
+    y += 4;
+    putPair("Kembalian", fmt(sale.changeAmount), y, true);
+    y += 6;
+
+    if (sale.note) {
+      const noteLines = doc.splitTextToSize(`Catatan: ${String(sale.note)}`, contentWidth);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(6.5);
+      doc.text(noteLines, margin, y);
+      y += noteLines.length * 3 + 3;
+    }
+
+    doc.setDrawColor(190, 198, 194);
+    doc.setLineDashPattern([1, 1], 0);
+    doc.line(margin, y, pageWidth - margin, y);
+    doc.setLineDashPattern([], 0);
+    y += 6;
+    doc.setTextColor(95, 105, 108);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7);
+    doc.text("TERIMA KASIH", center, y, { align: "center" });
+    y += 4;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(5.8);
+    doc.text(
+      receiptMeta.ayce
+        ? "Session AYCE telah ditutup. Sampai jumpa kembali!"
+        : "Terima kasih telah berkunjung. Sampai jumpa kembali!",
+      center,
+      y,
+      { align: "center", maxWidth: contentWidth }
+    );
+
+    doc.save(`Receipt-${safeName || "TRANSAKSI"}-80mm.pdf`);
   }
 
   function printSalesReport() {
@@ -7970,241 +8202,209 @@ export default function PosOutletPage() {
       )}
 
       {/* =====================================================
-          RECEIPT
+          RECEIPT — 80 MM THERMAL
       ====================================================== */}
-      {receiptOpen &&
-        receiptSale && (
-          <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/85 p-3 backdrop-blur-md">
-            <div className="w-full max-w-md overflow-hidden rounded-[26px] bg-white text-black shadow-[0_30px_100px_rgba(0,0,0,0.6)]">
-              <div className="flex items-center justify-between border-b p-4">
-                <div>
-                  <div className="text-[8px] font-bold uppercase tracking-[0.2em] text-emerald-600">
-                    Receipt
-                  </div>
+      {receiptOpen && receiptSale && (
+        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-[#080d0c]/90 p-3 backdrop-blur-md">
+          <div className="flex max-h-[94vh] w-full max-w-[430px] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#111a18] shadow-[0_30px_100px_rgba(0,0,0,0.65)]">
+            <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4 text-white">
+              <div>
+                <div className="text-[8px] font-black uppercase tracking-[0.24em] text-emerald-400">
+                  Payment completed
+                </div>
+                <div className="mt-1 text-sm font-black tracking-wide">
+                  STRUK PEMBAYARAN
+                </div>
+                <div className="mt-1 text-[9px] text-slate-400">
+                  Thermal receipt · 80 mm
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReceiptOpen(false)}
+                aria-label="Tutup struk"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-300 transition hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
 
-                  <div className="text-sm font-black">
-                    NOTA TRANSAKSI
+            <div className="min-h-0 overflow-y-auto bg-[#e9eeeb] px-3 py-5 sm:px-5">
+              <div
+                id="pos-receipt"
+                className="receipt-paper mx-auto w-full max-w-[80mm] bg-white px-[6mm] py-[7mm] text-[#202927] shadow-[0_8px_28px_rgba(15,23,42,0.16)]"
+              >
+                <div className="text-center">
+                  {isGangnam && (
+                    <div className="text-[10px] font-black tracking-[0.42em] text-[#b52e36]">
+                      강남
+                    </div>
+                  )}
+                  <div className="mt-1 text-[23px] font-black leading-none tracking-[-0.055em]">
+                    {isGangnam ? "Gangnam BBQ" : "MGB POS"}
+                  </div>
+                  <div className="mt-1.5 text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#737d79]">
+                    {isGangnam ? "Korean Grill Restaurant" : "Outlet Cashier"}
+                  </div>
+                  <div className="mt-2 text-[10px] font-semibold text-[#4d5955]">
+                    {receiptSale.outlet?.name || selectedOutlet?.name || "Outlet"}
+                  </div>
+                  <div className="mx-auto mt-4 h-px w-full border-t border-dashed border-[#9ca7a2]" />
+                  <div className="mt-3 text-[9px] font-black uppercase tracking-[0.2em] text-[#69736f]">
+                    Payment Receipt
+                  </div>
+                  <div className="mt-1 text-[12px] font-black tracking-wide">
+                    {receiptSale.number}
+                  </div>
+                  <div className="mt-1 text-[9px] text-[#69736f]">
+                    {new Date(receiptSale.saleDate).toLocaleString("id-ID", {
+                      day: "2-digit",
+                      month: "long",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    setReceiptOpen(
-                      false
-                    )
-                  }
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div
-                id="pos-receipt"
-                className="max-h-[65vh] overflow-auto p-6 text-sm"
-              >
-                <div className="text-center">
-                  <div className="text-xl font-black">
-                    {isGangnam
-                      ? "Gangnam BBQ"
-                      : "MGB POS"}
-                  </div>
-
-                  <div className="mt-1 text-[10px] text-slate-500">
-                    {receiptSale
-                      .outlet
-                      ?.name ||
-                      selectedOutlet?.name ||
-                      "Outlet"}
-                  </div>
-
-                  <div className="mt-3 border-b border-dashed pb-3 text-[9px]">
-                    {receiptSale.number}
-                  </div>
-
+                <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 border-y border-dashed border-[#c6ceca] py-3 text-[9px]">
+                  <span className="text-[#77817d]">Kasir</span>
+                  <b className="text-right">{receiptMeta.cashierName || receiptSale.cashierName || cashier || "-"}</b>
+                  {receiptSale.customerName && (
+                    <>
+                      <span className="text-[#77817d]">Pelanggan</span>
+                      <b className="text-right">{receiptSale.customerName}</b>
+                    </>
+                  )}
                   {receiptMeta.ayce && (
-                    <div className="mt-3 rounded-xl bg-red-50 p-3 text-left text-[9px]">
-                      <div className="font-black uppercase tracking-wider text-red-600">AYCE • CLOSE BILL</div>
-                      <div className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1 text-slate-600">
-                        <span>Meja <b>{receiptMeta.tableName}</b></span>
-                        <span>Pax <b>{receiptMeta.pax}</b></span>
-                        <span>Paket <b>{receiptMeta.packageName}</b></span>
-                        <span>Durasi <b>{receiptMeta.durationMinutes} min</b></span>
+                    <>
+                      <span className="col-span-2 mt-1 rounded-md bg-[#fff1f0] px-2 py-1.5 text-[8px] font-black uppercase tracking-[0.16em] text-[#b52e36]">
+                        AYCE · Close Bill
+                      </span>
+                      <span className="text-[#77817d]">Meja / Pax</span>
+                      <b className="text-right">{receiptMeta.tableName} / {receiptMeta.pax}</b>
+                      <span className="text-[#77817d]">Paket</span>
+                      <b className="text-right">{receiptMeta.packageName}</b>
+                      <span className="text-[#77817d]">Durasi</span>
+                      <b className="text-right">{receiptMeta.durationMinutes} menit</b>
+                    </>
+                  )}
+                </div>
+
+                <div className="mt-4">
+                  <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto] gap-2 text-[8px] font-black uppercase tracking-[0.13em] text-[#77817d]">
+                    <span>Item / Qty × Harga</span>
+                    <span>Jumlah</span>
+                  </div>
+                  <div className="space-y-3">
+                    {(receiptSale.items || []).map((item) => (
+                      <div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+                        <div className="min-w-0">
+                          <div className="break-words text-[11px] font-extrabold leading-snug">
+                            {item.menu?.name || item.barang?.name || "Item"}
+                          </div>
+                          <div className="mt-0.5 text-[9px] text-[#77817d]">
+                            {Number(item.qty || 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} × {money(item.unitPrice)}
+                          </div>
+                        </div>
+                        <div className="whitespace-nowrap pt-0.5 text-right text-[10px] font-black">
+                          {money(item.subtotal)}
+                        </div>
                       </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 border-t border-dashed border-[#aeb9b4] pt-3 text-[9px]">
+                  <div className="flex justify-between py-1">
+                    <span className="text-[#69736f]">Subtotal</span>
+                    <b>{money(Math.max(0, Number(receiptSale.total || 0) - Number(receiptSale.serviceCharge || 0) - Number(receiptSale.ppn || 0) + Number(receiptSale.discount || 0)))}</b>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-[#69736f]">Diskon</span>
+                    <b>- {money(receiptSale.discount || 0)}</b>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-[#69736f]">Service (5%)</span>
+                    <b>{money(receiptSale.serviceCharge || 0)}</b>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-[#69736f]">PPN (10%)</span>
+                    <b>{money(receiptSale.ppn || 0)}</b>
+                  </div>
+                  <div className="mt-2 rounded-lg bg-[#f0f4f1] px-3 py-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[9px] font-black uppercase tracking-[0.16em]">Total</span>
+                      <b className="text-[15px] font-black tracking-tight">{money(receiptSale.total)}</b>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex justify-between py-1">
+                    <span className="text-[#69736f]">Metode pembayaran</span>
+                    <b>{receiptSale.paymentMethod || "CASH"}</b>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-[#69736f]">Bayar</span>
+                    <b>{money(receiptSale.paidAmount)}</b>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-[#69736f]">Kembalian</span>
+                    <b className="text-[#18744f]">{money(receiptSale.changeAmount)}</b>
+                  </div>
+                </div>
+
+                {receiptSale.note && (
+                  <div className="mt-3 border-t border-dashed border-[#c6ceca] pt-3 text-[9px]">
+                    <span className="font-black">Catatan: </span>
+                    <span className="break-words">{receiptSale.note}</span>
+                  </div>
+                )}
+
+                <div className="mt-5 border-t border-dashed border-[#aeb9b4] pt-4 text-center">
+                  <div className="text-[10px] font-black uppercase tracking-[0.22em]">
+                    Terima Kasih
+                  </div>
+                  <div className="mt-1 text-[8px] leading-relaxed text-[#77817d]">
+                    {receiptMeta.ayce
+                      ? "Session AYCE telah ditutup. Sampai jumpa kembali!"
+                      : "Terima kasih telah berkunjung. Sampai jumpa kembali!"}
+                  </div>
+                  {isGangnam && (
+                    <div className="mt-2 text-[7px] font-bold uppercase tracking-[0.2em] text-[#b52e36]">
+                      Korean Grill · Good Food, Good Moment
                     </div>
                   )}
                 </div>
-
-                <div className="mt-5 space-y-3">
-                  {(
-                    receiptSale.items ||
-                    []
-                  ).map(
-                    (item) => (
-                      <div
-                        key={
-                          item.id
-                        }
-                        className="flex justify-between gap-3"
-                      >
-                        <div className="min-w-0">
-                          <div className="font-bold">
-                            {item.menu
-                              ?.name ||
-                              item.barang
-                                ?.name ||
-                              "Item"}
-                          </div>
-
-                          <div className="text-[9px] text-slate-500">
-                            {
-                              item.qty
-                            }{" "}
-                            x{" "}
-                            {money(
-                              item.unitPrice
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="font-bold">
-                          {money(
-                            item.subtotal
-                          )}
-                        </div>
-                      </div>
-                    )
-                  )}
-                </div>
-
-                <div className="mt-5 space-y-1.5 border-t border-dashed pt-4 text-[10px]">
-                  <div className="flex justify-between">
-                    <span>
-                      Diskon
-                    </span>
-
-                    <b>
-                      -{" "}
-                      {money(
-                        receiptSale.discount ||
-                          0
-                      )}
-                    </b>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>
-                      Service (5%)
-                    </span>
-
-                    <b>
-                      {money(
-                        receiptSale.serviceCharge ||
-                          0
-                      )}
-                    </b>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>
-                      PPN (10%)
-                    </span>
-
-                    <b>
-                      {money(
-                        receiptSale.ppn ||
-                          0
-                      )}
-                    </b>
-                  </div>
-
-                  <div className="mt-2 flex justify-between border-t pt-2 text-base">
-                    <b>TOTAL</b>
-                    <b>
-                      {money(
-                        receiptSale.total
-                      )}
-                    </b>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>
-                      Bayar
-                    </span>
-
-                    <b>
-                      {money(
-                        receiptSale.paidAmount
-                      )}
-                    </b>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>
-                      Kembalian
-                    </span>
-
-                    <b className="text-emerald-600">
-                      {money(
-                        receiptSale.changeAmount
-                      )}
-                    </b>
-                  </div>
-                </div>
-
-                {receiptSale.customerName && (
-                  <div className="mt-5 rounded-lg bg-slate-50 p-3 text-[9px]">
-                    Pelanggan:{" "}
-                    <b>
-                      {
-                        receiptSale.customerName
-                      }
-                    </b>
-                  </div>
-                )}
-
-                {receiptSale.note && (
-                  <div className="mt-2 rounded-lg bg-slate-50 p-3 text-[9px]">
-                    Catatan:{" "}
-                    {
-                      receiptSale.note
-                    }
-                  </div>
-                )}
-
-                <div className="mt-6 text-center text-[9px] text-slate-400">
-                  {receiptMeta.ayce ? "Terima kasih. Session AYCE telah ditutup." : "Terima kasih telah berbelanja."}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 border-t bg-slate-50 p-4">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setReceiptOpen(
-                      false
-                    )
-                  }
-                  className="rounded-xl border border-slate-200 bg-white py-3 text-[9px] font-black uppercase"
-                >
-                  Tutup
-                </button>
-
-                <button
-                  type="button"
-                  onClick={
-                    printReceipt
-                  }
-                  className="rounded-xl bg-emerald-500 py-3 text-[9px] font-black uppercase text-white"
-                >
-                  <Printer className="mr-1.5 inline h-4 w-4" />
-                  Print
-                </button>
               </div>
             </div>
+
+            <div className="grid shrink-0 grid-cols-3 gap-2 border-t border-white/10 bg-[#111a18] p-4">
+              <button
+                type="button"
+                onClick={() => setReceiptOpen(false)}
+                className="rounded-xl border border-white/10 bg-white/[0.04] py-3 text-[9px] font-black uppercase tracking-wider text-slate-300 transition hover:bg-white/10"
+              >
+                Tutup
+              </button>
+              <button
+                type="button"
+                onClick={downloadReceiptPdf}
+                className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 py-3 text-[9px] font-black uppercase tracking-wider text-emerald-300 transition hover:bg-emerald-400/20"
+              >
+                <Download className="mr-1 inline h-3.5 w-3.5" />
+                PDF 80mm
+              </button>
+              <button
+                type="button"
+                onClick={printReceipt}
+                className="rounded-xl bg-emerald-500 py-3 text-[9px] font-black uppercase tracking-wider text-white shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-400"
+              >
+                <Printer className="mr-1 inline h-3.5 w-3.5" />
+                Print
+              </button>
+            </div>
           </div>
-        )}
+        </div>
+      )}
 
       {/* =====================================================
           PRINT STYLE
@@ -8222,17 +8422,31 @@ export default function PosOutletPage() {
             visibility: visible !important;
           }
 
-          #pos-receipt {
+          .print-receipt #pos-receipt {
+            page: receipt;
             position: absolute !important;
             left: 0 !important;
             top: 0 !important;
             width: 80mm !important;
+            max-width: 80mm !important;
+            box-sizing: border-box !important;
             margin: 0 !important;
             padding: 5mm !important;
             background: white !important;
             color: black !important;
             overflow: visible !important;
             max-height: none !important;
+            box-shadow: none !important;
+          }
+
+          .print-receipt button,
+          .print-receipt [data-receipt-no-print] {
+            display: none !important;
+          }
+
+          @page receipt {
+            size: 80mm auto;
+            margin: 0;
           }
 
           .print-receipt #pos-sales-report {
