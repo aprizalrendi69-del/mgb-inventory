@@ -543,6 +543,9 @@ export default function PettyCashPage() {
   const [topUpAmount, setTopUpAmount] =
     useState("");
 
+  const [topUpAccountId, setTopUpAccountId] =
+    useState<number | "">("");
+
   const [topUpDate, setTopUpDate] =
     useState(getTodayInput());
 
@@ -830,7 +833,9 @@ export default function PettyCashPage() {
     isOutletRole(user?.role);
 
   const canTopUp =
-    isCentralAdmin || isOutletAdmin;
+    isCentralAdmin ||
+    isOutletAdmin ||
+    user?.role === "FINANCE";
 
   const canCreateTransaction =
     Boolean(user);
@@ -1213,6 +1218,10 @@ export default function PettyCashPage() {
     }
 
     setTopUpAmount("");
+    const preferredTopUpAccount = accounts.find(
+      (account) => account.isActive && account.outletId === (isOutletAdmin ? user?.outletId ?? null : selectedLocationId)
+    ) ?? accounts.find((account) => account.isActive);
+    setTopUpAccountId(preferredTopUpAccount?.id ?? "");
     setTopUpDate(
       getTodayInput()
     );
@@ -1365,6 +1374,18 @@ export default function PettyCashPage() {
       return;
     }
 
+    const selectedTopUpAccount = accounts.find(
+      (account) => account.id === Number(topUpAccountId) && account.isActive
+    );
+    if (!selectedTopUpAccount) {
+      alert("Silakan pilih rekening tujuan Top Up yang aktif.");
+      return;
+    }
+    if (isOutletAdmin && selectedTopUpAccount.outletId !== user?.outletId) {
+      alert("Anda hanya dapat Top Up ke rekening outlet sendiri.");
+      return;
+    }
+
     const amount =
       parseRupiah(
         topUpAmount
@@ -1435,8 +1456,9 @@ export default function PettyCashPage() {
               description:
                 topUpDescription.trim() ||
                 null,
-              outletId:
-                isOutletAdmin ? user?.outletId : selectedLocationId,
+              accountId: selectedTopUpAccount.id,
+              outletId: selectedTopUpAccount.outletId,
+              // Tujuan saldo ditentukan oleh rekening yang dipilih.
               // Semua transaksi Top Up langsung diposting tanpa approval.
               status: "APPROVED",
             }),
@@ -4162,41 +4184,36 @@ function exportPettyCashPDF() {
 
             <div className="max-h-[70vh] space-y-5 overflow-y-auto p-6">
 
-              {/* LOCATION */}
+              {/* DESTINATION ACCOUNT */}
 
               <div>
-
                 <label className="mb-2 block text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#657B8A]">
-                  Rekening / Lokasi
+                  Rekening / Lokasi Tujuan
                 </label>
-
-                <div className="flex items-center gap-3 rounded-xl border border-[#D2E1E9] bg-[#F5F9FC] px-3.5 py-3">
-
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#006BBA] shadow-sm">
-
-                    {selectedLocationId ===
-                    null ? (
-                      <Landmark size={15} />
-                    ) : (
-                      <Building2 size={15} />
-                    )}
-
-                  </div>
-
-                  <div>
-
-                    <div className="text-[10px] font-extrabold text-[#315A78]">
-                      {userLocationLabel}
+                <select
+                  value={topUpAccountId}
+                  onChange={(e) => setTopUpAccountId(e.target.value ? Number(e.target.value) : "")}
+                  disabled={savingTopUp}
+                  className="h-12 w-full rounded-xl border border-[#D2E1E9] bg-white px-3.5 text-[11px] font-bold text-[#315A78] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10 disabled:opacity-60"
+                >
+                  <option value="">Pilih rekening tujuan</option>
+                  {accounts.filter((account) => account.isActive && (!isOutletAdmin || account.outletId === user?.outletId)).map((account) => (
+                    <option key={account.id} value={account.id}>
+                      {account.outletId === null ? "Pusat" : account.outlet?.name || outlets.find((outlet) => outlet.id === account.outletId)?.name || `Outlet ${account.outletId}`} — {account.name} ({account.code})
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1.5 text-[8px] text-[#8B9EA9]">
+                  Saldo hanya ditambahkan ke rekening tujuan yang dipilih. Rekening lain tidak berubah.
+                </p>
+                {topUpAccountId !== "" && (() => {
+                  const account = accounts.find((item) => item.id === Number(topUpAccountId));
+                  return account ? (
+                    <div className="mt-2 rounded-lg bg-[#F5F9FC] px-3 py-2 text-[9px] text-[#657B8A]">
+                      Saldo saat ini: <span className="font-extrabold text-[#315A78]">Rp {formatRupiah(account.currentBalance)}</span>
                     </div>
-
-                    <div className="mt-0.5 text-[8px] text-[#8B9EA9]">
-                      Saldo akan ditambahkan ke rekening ini
-                    </div>
-
-                  </div>
-
-                </div>
-
+                  ) : null;
+                })()}
               </div>
 
               {/* AMOUNT */}
@@ -4427,7 +4444,8 @@ function exportPettyCashPDF() {
                 type="button"
                 disabled={
                   savingTopUp ||
-                  !topUpAmount
+                  !topUpAmount ||
+                  !topUpAccountId
                 }
                 onClick={
                   submitTopUp

@@ -41,6 +41,7 @@ type NormalizedReport = {
   id: string;
   source: SourceType;
   documentNumber: string;
+  receiptNumber: string | null;
   date: string;
   outletId: number | null;
   outlet: NormalizedOutlet | null;
@@ -204,21 +205,17 @@ async function getInventoryHistoricalPrice(
 HARGA DELIVERY GUDANG -> OUTLET
 ============================================================
 
-PRIORITAS SUMBER HARGA:
+PRIORITAS:
 
-1. DeliveryItem.price (harga yang diedit Admin Pusat
-   melalui halaman detail Barang Masuk).
+1. DeliveryItem.price.
 2. StockCard.unitPrice berdasarkan Delivery ID.
 3. StockCard.unitPrice berdasarkan Surat Jalan.
 4. Inventory.averageCost.
 5. Inventory.lastPurchase.
 6. Barang.purchasePrice.
 
-PENTING:
-PATCH halaman detail Barang Masuk menyimpan harga ke
-DeliveryItem.price dan menyinkronkan StockCard. Karena itu
-DeliveryItem.price harus menjadi sumber utama agar laporan
-selalu membaca harga hasil edit, bukan nilai StockCard lama.
+DeliveryItem.price menjadi sumber utama harga hasil edit
+Admin Pusat.
 
 Tidak menggunakan sellingPrice.
 ============================================================
@@ -230,8 +227,6 @@ async function getDeliveryHistoricalPrice(
   barangId: number,
   deliveryItemPrice: number,
 ) {
-  // Prioritas pertama: harga yang disimpan langsung pada
-  // DeliveryItem oleh fitur edit harga Barang Masuk.
   if (deliveryItemPrice > 0) {
     return roundMoney(deliveryItemPrice);
   }
@@ -294,14 +289,20 @@ HISTORICAL COST TRANSFER GUDANG -> OUTLET
 PRIORITAS:
 
 1. OutletTransferItem.unitPrice.
-2. StockCard berdasarkan Delivery ID.
-3. StockCard berdasarkan Surat Jalan.
-4. Inventory.averageCost.
-5. Inventory.lastPurchase.
-6. Barang.purchasePrice.
+2. DeliveryItem.price berdasarkan nomor Delivery.
+3. DeliveryItem.price berdasarkan remarks.
+4. StockCard berdasarkan Delivery ID.
+5. StockCard berdasarkan Surat Jalan.
+6. Inventory.averageCost.
+7. Inventory.lastPurchase.
+8. Barang.purchasePrice.
 
-unitPrice adalah harga historis yang tersimpan pada
-saat transfer dibuat.
+FORMAT NOMOR YANG DIDUKUNG:
+
+TRF-DO-DR-XXXX
+TRF-DO-XXXX
+
+Nomor TRF- ditelusuri kembali ke nomor Delivery asal.
 
 Tidak menggunakan sellingPrice.
 ============================================================
@@ -309,6 +310,7 @@ Tidak menggunakan sellingPrice.
 
 async function getWarehouseHistoricalPrice(
   transfer: {
+    number: string;
     outletId: number;
     remarks: string | null;
   },
@@ -317,37 +319,131 @@ async function getWarehouseHistoricalPrice(
   let deliveryId: number | null = null;
   let suratJalanNumber: string | null = null;
 
-  const remarks = String(transfer.remarks ?? "").trim();
+  /*
+  ----------------------------------------------------------
+  1. NOMOR DELIVERY DARI NOMOR TRANSFER
+  ----------------------------------------------------------
+  */
+
+  const transferNumber = String(
+    transfer.number ?? "",
+  ).trim();
+
+  const deliveryNumberFromTransfer =
+    transferNumber.replace(/^TRF-/i, "").trim();
+
+  /*
+  ----------------------------------------------------------
+  2. NOMOR DELIVERY DARI REMARKS
+  ----------------------------------------------------------
+  */
+
+  const remarks = String(
+    transfer.remarks ?? "",
+  ).trim();
 
   const deliveryNumberMatch = remarks.match(
     /Pengiriman dari gudang\s*-\s*(.+)$/i,
   );
 
-  if (deliveryNumberMatch?.[1]) {
-    const deliveryNumber = deliveryNumberMatch[1].trim();
+  const deliveryNumberFromRemarks =
+    deliveryNumberMatch?.[1]?.trim() ?? "";
 
+  /*
+  ----------------------------------------------------------
+  3. SUSUN NOMOR DELIVERY YANG AKAN DICARI
+  ----------------------------------------------------------
+  */
+
+  const deliveryNumbers = Array.from(
+    new Set(
+      [
+        deliveryNumberFromTransfer,
+        deliveryNumberFromRemarks,
+      ].filter(
+        (value) =>
+          value &&
+          /^(DO-DR|DO-)/i.test(value),
+      ),
+    ),
+  );
+
+  /*
+  ----------------------------------------------------------
+  4. CARI DELIVERY ITEM PRICE
+  ----------------------------------------------------------
+
+  Cari berdasarkan:
+
+  - Delivery.number
+  - Delivery.outletId
+  - DeliveryItem.barangId
+
+  Harga yang ditemukan adalah harga asli pada
+  dokumen Delivery, bukan harga master barang.
+  ----------------------------------------------------------
+  */
+
+  for (const deliveryNumber of deliveryNumbers) {
     const delivery = await prisma.delivery.findFirst({
       where: {
         number: deliveryNumber,
         outletId: transfer.outletId,
       },
+
       select: {
         id: true,
+
         suratJalan: {
           select: {
             number: true,
           },
         },
+
+        items: {
+          where: {
+            barangId,
+            voided: false,
+          },
+
+          select: {
+            price: true,
+          },
+        },
       },
     });
 
-    if (delivery) {
-      deliveryId = delivery.id;
-      suratJalanNumber = delivery.suratJalan?.number ?? null;
+    if (!delivery) {
+      continue;
     }
+
+    deliveryId = delivery.id;
+
+    suratJalanNumber =
+      delivery.suratJalan?.number ?? null;
+
+    const deliveryItem = delivery.items.find(
+      (item) => numberValue(item.price) > 0,
+    );
+
+    if (deliveryItem) {
+      return roundMoney(
+        numberValue(deliveryItem.price),
+      );
+    }
+
+    // Delivery ditemukan tetapi harga item kosong.
+    // Tetap lanjutkan fallback StockCard.
+    break;
   }
 
-  if (deliveryId) {
+  /*
+  ----------------------------------------------------------
+  5. FALLBACK STOCKCARD BERDASARKAN DELIVERY ID
+  ----------------------------------------------------------
+  */
+
+  if (deliveryId !== null) {
     const stockCard = await prisma.stockCard.findFirst({
       where: {
         barangId,
@@ -359,6 +455,7 @@ async function getWarehouseHistoricalPrice(
           gt: 0,
         },
       },
+
       orderBy: [
         { trxDate: "desc" },
         { id: "desc" },
@@ -366,9 +463,17 @@ async function getWarehouseHistoricalPrice(
     });
 
     if (numberValue(stockCard?.unitPrice) > 0) {
-      return roundMoney(numberValue(stockCard?.unitPrice));
+      return roundMoney(
+        numberValue(stockCard.unitPrice),
+      );
     }
   }
+
+  /*
+  ----------------------------------------------------------
+  6. FALLBACK STOCKCARD BERDASARKAN SURAT JALAN
+  ----------------------------------------------------------
+  */
 
   if (suratJalanNumber) {
     const stockCard = await prisma.stockCard.findFirst({
@@ -382,6 +487,7 @@ async function getWarehouseHistoricalPrice(
           gt: 0,
         },
       },
+
       orderBy: [
         { trxDate: "desc" },
         { id: "desc" },
@@ -389,9 +495,17 @@ async function getWarehouseHistoricalPrice(
     });
 
     if (numberValue(stockCard?.unitPrice) > 0) {
-      return roundMoney(numberValue(stockCard.unitPrice));
+      return roundMoney(
+        numberValue(stockCard.unitPrice),
+      );
     }
   }
+
+  /*
+  ----------------------------------------------------------
+  7. FALLBACK INVENTORY / MASTER BARANG
+  ----------------------------------------------------------
+  */
 
   return getInventoryHistoricalPrice(barangId);
 }
@@ -679,10 +793,10 @@ export async function GET(request: NextRequest) {
               : {}),
 
             purchase: {
-              // Pembelian yang dibatalkan tidak boleh masuk laporan.
               status: {
                 not: "CANCELLED",
               },
+
               ...(dateFrom || dateTo
                 ? {
                     purchaseDate: {
@@ -753,10 +867,6 @@ export async function GET(request: NextRequest) {
               const qty = numberValue(item.qty);
               const price = numberValue(item.price);
 
-              // Selalu hitung ulang dari harga satuan terbaru.
-              // OutletReceiptItem.price diperbarui oleh PATCH pada
-              // halaman detail Barang Masuk, sehingga subtotal lama
-              // tidak boleh mengalahkan harga hasil edit.
               const subtotal = roundMoney(qty * price);
 
               return {
@@ -802,7 +912,14 @@ export async function GET(request: NextRequest) {
         result.push({
           id: `PURCHASE-${receipt.id}`,
           source: "PURCHASE_SUPPLIER",
-          documentNumber: receipt.number,
+
+          // Nomor dokumen utama menggunakan nomor OutletPurchase.
+          documentNumber:
+            receipt.purchase?.number ?? receipt.number,
+
+          // Nomor receipt tetap disimpan terpisah.
+          receiptNumber: receipt.number ?? null,
+
           date: transactionDate.toISOString(),
           outletId: receipt.outletId,
           outlet: receipt.outlet,
@@ -836,7 +953,7 @@ export async function GET(request: NextRequest) {
     Delivery.deliveryDate
 
     HARGA:
-    Historical StockCard.
+    DeliveryItem.price, lalu StockCard.
     ========================================================
     */
 
@@ -981,7 +1098,11 @@ export async function GET(request: NextRequest) {
         result.push({
           id: `DELIVERY-${delivery.id}`,
           source: "WAREHOUSE_TO_OUTLET",
+
+          // Nomor dokumen utama menggunakan nomor Delivery.
           documentNumber: delivery.number,
+          receiptNumber: null,
+
           date: delivery.deliveryDate.toISOString(),
           outletId: delivery.outletId,
           outlet: delivery.outlet,
@@ -989,8 +1110,7 @@ export async function GET(request: NextRequest) {
           sourceOutlet: null,
           supplier: null,
           invoiceNumber: null,
-          suratJalanNumber:
-            delivery.suratJalan.number,
+          suratJalanNumber: delivery.suratJalan.number,
           status: "DELIVERED",
           remarks: delivery.remarks,
           receivedAt:
@@ -1017,12 +1137,11 @@ export async function GET(request: NextRequest) {
     - receivedQty > 0
     - voided = false
 
-    HARGA UTAMA:
-    OutletTransferItem.unitPrice
-
-    Ini merupakan perbaikan utama agar harga transfer
-    tidak lagi hilang karena API sebelumnya tidak
-    membaca field unitPrice.
+    HARGA:
+    1. OutletTransferItem.unitPrice
+    2. DeliveryItem.price untuk transfer gudang lama
+    3. StockCard
+    4. Harga fallback
     ========================================================
     */
 
@@ -1084,6 +1203,7 @@ export async function GET(request: NextRequest) {
               where: {
                 voided: false,
               },
+
               include: {
                 barang: {
                   select: {
@@ -1156,35 +1276,14 @@ export async function GET(request: NextRequest) {
 
           if (receivedQty <= 0) continue;
 
-          /*
-          ====================================================
-          PERBAIKAN UTAMA HARGA TRANSFER
-          ====================================================
-
-          Baca OutletTransferItem.unitPrice terlebih dahulu.
-
-          Field ini memang tersedia di schema.prisma:
-
-          model OutletTransferItem {
-            unitPrice Float @default(0)
-          }
-
-          Harga ini merupakan harga yang disimpan
-          pada item transfer.
-
-          Jangan menggantinya dengan sellingPrice.
-          ====================================================
-          */
-
           const storedUnitPrice = numberValue(item.unitPrice);
 
           let price = 0;
 
           if (storedUnitPrice > 0) {
             /*
-            --------------------------------------------------
-            PRIORITAS 1: HISTORICAL UNIT PRICE
-            --------------------------------------------------
+            PRIORITAS 1:
+            HARGA HISTORIS YANG TERSIMPAN
             */
 
             price = roundMoney(storedUnitPrice);
@@ -1192,13 +1291,19 @@ export async function GET(request: NextRequest) {
             normalizedSource === "WAREHOUSE_TO_OUTLET"
           ) {
             /*
-            --------------------------------------------------
-            PRIORITAS 2: HISTORICAL STOCK CARD GUDANG
-            --------------------------------------------------
+            PRIORITAS 2:
+            TELUSURI DELIVERY ASAL.
+
+            Mendukung:
+            TRF-DO-DR-XXXX
+            TRF-DO-XXXX
+
+            Juga mencoba nomor Delivery dari remarks.
             */
 
             price = await getWarehouseHistoricalPrice(
               {
+                number: transfer.number,
                 outletId: transfer.outletId,
                 remarks: transfer.remarks,
               },
@@ -1206,9 +1311,8 @@ export async function GET(request: NextRequest) {
             );
           } else {
             /*
-            --------------------------------------------------
-            PRIORITAS 2: OUTLET STOCK AVERAGE COST
-            --------------------------------------------------
+            PRIORITAS 2:
+            OUTLET STOCK AVERAGE COST
             */
 
             price = await getOutletTransferPrice(
@@ -1218,22 +1322,13 @@ export async function GET(request: NextRequest) {
           }
 
           /*
-          ----------------------------------------------------
           QTY LAPORAN = QTY YANG BENAR-BENAR DITERIMA
-          ----------------------------------------------------
           */
 
           const qty = receivedQty;
 
           /*
-          ----------------------------------------------------
-          SUBTOTAL
-          ----------------------------------------------------
-
-          Jangan menggunakan subtotal pengiriman lama.
-
-          Gunakan qty diterima dikali harga satuan.
-          ----------------------------------------------------
+          SUBTOTAL = QTY DITERIMA x HARGA SATUAN
           */
 
           const subtotal = roundMoney(qty * price);
@@ -1330,33 +1425,22 @@ export async function GET(request: NextRequest) {
         result.push({
           id: `TRANSFER-${transfer.id}`,
           source: normalizedSource,
-          documentNumber: transfer.number,
 
-          /*
-          DATE = TANGGAL TRANSAKSI TRANSFER
-          */
+          // Transfer tetap menggunakan nomor OutletTransfer.
+          documentNumber: transfer.number,
+          receiptNumber: null,
 
           date: transfer.transferDate.toISOString(),
-
           outletId: transfer.outletId,
           outlet: transfer.outlet,
-
           sourceOutletId: transfer.sourceOutletId,
           sourceOutlet: transfer.sourceOutlet,
-
           supplier: null,
           invoiceNumber: null,
           suratJalanNumber: null,
-
           status: normalizedStatus,
           remarks: transfer.remarks,
-
-          /*
-          OutletTransfer belum mempunyai receivedAt khusus.
-          */
-
           receivedAt: null,
-
           items,
           totalItem: items.length,
           totalQty,
@@ -1398,9 +1482,6 @@ export async function GET(request: NextRequest) {
     /*
     ========================================================
     15. GLOBAL SORT
-    ========================================================
-
-    Urut berdasarkan TANGGAL TRANSAKSI.
     ========================================================
     */
 
@@ -1506,12 +1587,14 @@ export async function GET(request: NextRequest) {
           "Tanggal/waktu penerimaan barang",
 
         priceMeaning:
-          "Harga penerimaan yang disimpan pada item transaksi hasil edit Admin Pusat; subtotal dihitung ulang dari qty x harga satuan",
+          "Harga penerimaan dari item transaksi asli; subtotal dihitung ulang dari qty x harga satuan",
 
         pricePriority: [
           "PURCHASE_SUPPLIER: OutletReceiptItem.price",
           "WAREHOUSE_TO_OUTLET (Delivery): DeliveryItem.price",
-          "WAREHOUSE_TO_OUTLET / OUTLET_TO_OUTLET (Transfer): OutletTransferItem.unitPrice",
+          "WAREHOUSE_TO_OUTLET (Transfer baru): OutletTransferItem.unitPrice",
+          "WAREHOUSE_TO_OUTLET (Transfer lama): DeliveryItem.price berdasarkan nomor TRF-DO-DR atau TRF-DO",
+          "WAREHOUSE_TO_OUTLET (Transfer lama): DeliveryItem.price berdasarkan remarks",
           "StockCard.unitPrice",
           "OutletStock.averageCost",
           "Inventory.averageCost",

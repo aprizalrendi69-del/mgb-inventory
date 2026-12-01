@@ -11,9 +11,9 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-
 import {
   Activity,
+  ArrowUpRight,
   Bookmark,
   Camera,
   Check,
@@ -26,14 +26,11 @@ import {
   Loader2,
   MessageCircle,
   MoreHorizontal,
-  Moon,
   Plus,
   RefreshCw,
   Search,
   Send,
-  Settings2,
   Sparkles,
-  Sun,
   Trash2,
   UserRound,
   Users,
@@ -41,8 +38,10 @@ import {
 } from "lucide-react";
 
 /* =========================================================
-   MGB COMMUNITY — PREMIUM SOCIAL EXPERIENCE
-   Theme: Forest Green / Emerald
+   MGB CORPORATE COMMUNITY
+   Premium Social Experience
+   Forest Green / Emerald / Warm Grey / Gold
+   Automatic browser color scheme
 ========================================================= */
 
 type Person = {
@@ -124,26 +123,32 @@ const THEMES: ThemeItem[] = [
 
 const UI = {
   light: {
-    page: "bg-[#f4f7f4] text-[#20342a]",
-    surface: "bg-white border-[#e6ece7]",
-    muted: "text-[#84958a]",
+    page: "bg-[#f5f7f4] text-[#20352a]",
+    surface: "border-[#e8ede7] bg-white",
+    muted: "text-[#849489]",
     subtle: "bg-[#f5f8f5]",
-    hover: "hover:bg-[#edf4ee]",
-    border: "border-[#e6ece7]",
-    accent: "text-[#23835b]",
-    accentBg: "bg-[#23835b]",
-    input: "bg-[#f4f7f4]",
+    hover: "hover:bg-[#eef4ef]",
+    border: "border-[#e8ede7]",
+    accent: "text-[#247b50]",
+    accentBg: "bg-[#247b50]",
+    input: "bg-[#f3f6f2]",
+    card: "shadow-[0_5px_25px_rgba(25,65,40,0.035)]",
+    divider: "border-[#edf0eb]",
+    soft: "bg-[#edf5ee]",
   },
   dark: {
-    page: "bg-[#0c1711] text-[#eaf3ec]",
-    surface: "bg-[#142219] border-[#273a2d]",
-    muted: "text-[#82968a]",
+    page: "bg-[#0a1510] text-[#e9f1eb]",
+    surface: "border-[#273a2e] bg-[#142219]",
+    muted: "text-[#8a9b8e]",
     subtle: "bg-[#192b20]",
-    hover: "hover:bg-[#203529]",
-    border: "border-[#273a2d]",
-    accent: "text-[#62c991]",
-    accentBg: "bg-[#268456]",
+    hover: "hover:bg-[#22372a]",
+    border: "border-[#273a2e]",
+    accent: "text-[#70d49a]",
+    accentBg: "bg-[#277e50]",
     input: "bg-[#192b20]",
+    card: "shadow-[0_8px_30px_rgba(0,0,0,0.12)]",
+    divider: "border-[#273a2e]",
+    soft: "bg-[#20372a]",
   },
 };
 
@@ -159,7 +164,6 @@ function initials(name?: string) {
 
 function timeAgo(value: string) {
   const date = new Date(value);
-
   if (Number.isNaN(date.getTime())) return "";
 
   const diff = Math.max(0, Date.now() - date.getTime());
@@ -169,11 +173,9 @@ function timeAgo(value: string) {
   if (minutes < 60) return `${minutes} menit lalu`;
 
   const hours = Math.floor(minutes / 60);
-
   if (hours < 24) return `${hours} jam lalu`;
 
   const days = Math.floor(hours / 24);
-
   if (days < 7) return `${days} hari lalu`;
 
   return date.toLocaleDateString("id-ID", {
@@ -221,7 +223,7 @@ function Avatar({
     <div
       className={`relative shrink-0 rounded-full ${
         ring
-          ? "bg-gradient-to-tr from-amber-400 via-rose-500 to-emerald-500 p-[2.5px]"
+          ? "bg-gradient-to-tr from-[#d6a94d] via-[#e6bd6a] to-[#39865b] p-[2.5px]"
           : "bg-[#e5f0e7] dark:bg-[#294735]"
       } ${dimensions} ${className}`}
     >
@@ -263,12 +265,13 @@ function IconButton({
     <button
       type="button"
       title={title}
+      aria-label={title}
       onClick={onClick}
       disabled={disabled}
       className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-200 active:scale-90 disabled:opacity-40 ${
         active
-          ? "bg-[#e6f3e9] text-[#23835b] dark:bg-[#24432f] dark:text-[#75d69c]"
-          : "text-[#718478] hover:bg-[#edf4ee] hover:text-[#23835b] dark:text-[#9aafa0] dark:hover:bg-[#263d2d] dark:hover:text-[#80dda3]"
+          ? "bg-[#e7f2e9] text-[#247b50] dark:bg-[#24432f] dark:text-[#75d69c]"
+          : "text-[#829187] hover:bg-[#edf4ee] hover:text-[#247b50] dark:text-[#9aafa0] dark:hover:bg-[#263d2d] dark:hover:text-[#80dda3]"
       } ${className}`}
     >
       {children}
@@ -286,11 +289,13 @@ function SectionHeading({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-4 flex items-center justify-between gap-3">
+    <div className="mb-5 flex items-center justify-between gap-3">
       <div>
-        <h2 className="text-[15px] font-bold tracking-tight">{title}</h2>
+        <h2 className="text-[15px] font-extrabold tracking-tight">
+          {title}
+        </h2>
         {subtitle && (
-          <p className="mt-0.5 text-xs text-[#87978b]">{subtitle}</p>
+          <p className="mt-1 text-[11px] text-[#89988d]">{subtitle}</p>
         )}
       </div>
       {action}
@@ -306,9 +311,10 @@ export default function StatusPage() {
   const [statuses, setStatuses] = useState<StatusItem[]>([]);
   const [currentUser, setCurrentUser] = useState<Person | null>(null);
 
+  // Theme mengikuti sistem operasi/browser secara otomatis.
   const [darkMode, setDarkMode] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
 
+  const [searchQuery, setSearchQuery] = useState("");
   const [storyIndex, setStoryIndex] = useState<number | null>(null);
   const [likesFor, setLikesFor] = useState<StatusItem | null>(null);
 
@@ -319,7 +325,6 @@ export default function StatusPage() {
   const [composerOpen, setComposerOpen] = useState(false);
   const [content, setContent] = useState("");
   const [theme, setTheme] = useState("emerald");
-
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 
@@ -328,22 +333,47 @@ export default function StatusPage() {
   const [sendingComment, setSendingComment] = useState<number | null>(null);
   const [deletingStatus, setDeletingStatus] = useState<number | null>(null);
 
-  const [commentDrafts, setCommentDrafts] = useState<Record<number, string>>(
-    {}
-  );
-
+  const [commentDrafts, setCommentDrafts] = useState<
+    Record<number, string>
+  >({});
   const [expandedComments, setExpandedComments] = useState<number[]>([]);
+
   const [error, setError] = useState("");
   const [composerError, setComposerError] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-
   const requestInFlight = useRef(false);
   const mountedRef = useRef(true);
   const deletedStatusIdsRef = useRef<Set<number>>(new Set());
 
   const t = darkMode ? UI.dark : UI.light;
+
+  /* -------------------------------------------------------
+     AUTOMATIC SYSTEM THEME
+  ------------------------------------------------------- */
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const applyTheme = (isDark: boolean) => {
+      setDarkMode(isDark);
+      document.documentElement.classList.toggle("dark", isDark);
+      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+    };
+
+    applyTheme(media.matches);
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      applyTheme(event.matches);
+    };
+
+    media.addEventListener("change", handleChange);
+
+    return () => {
+      media.removeEventListener("change", handleChange);
+    };
+  }, []);
 
   /* -------------------------------------------------------
      LOAD DATA
@@ -388,7 +418,9 @@ export default function StatusPage() {
     } catch (err) {
       if (mountedRef.current) {
         setError(
-          err instanceof Error ? err.message : "Gagal memuat postingan."
+          err instanceof Error
+            ? err.message
+            : "Gagal memuat postingan."
         );
       }
     } finally {
@@ -403,7 +435,6 @@ export default function StatusPage() {
 
   useEffect(() => {
     mountedRef.current = true;
-
     void loadStatuses();
 
     const interval = window.setInterval(() => {
@@ -423,40 +454,12 @@ export default function StatusPage() {
     return () => {
       mountedRef.current = false;
       window.clearInterval(interval);
-      document.removeEventListener("visibilitychange", handleVisibility);
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibility
+      );
     };
   }, [loadStatuses]);
-
-  /* -------------------------------------------------------
-     THEME
-  ------------------------------------------------------- */
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem("mgb-community-theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
-
-    const enabled = saved ? saved === "dark" : prefersDark;
-
-    setDarkMode(enabled);
-    document.documentElement.classList.toggle("dark", enabled);
-  }, []);
-
-  const toggleTheme = () => {
-    setDarkMode((current) => {
-      const next = !current;
-
-      document.documentElement.classList.toggle("dark", next);
-
-      window.localStorage.setItem(
-        "mgb-community-theme",
-        next ? "dark" : "light"
-      );
-
-      return next;
-    });
-  };
 
   /* -------------------------------------------------------
      PHOTO PREVIEW
@@ -507,14 +510,12 @@ export default function StatusPage() {
 
   const closeComposer = () => {
     if (saving) return;
-
     setComposerOpen(false);
     resetComposer();
   };
 
   const handlePhoto = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] || null;
-
     if (!file) return;
 
     const allowedTypes = [
@@ -613,7 +614,6 @@ export default function StatusPage() {
 
       setComposerOpen(false);
       resetComposer();
-
       await loadStatuses(true);
     } catch (err) {
       setComposerError(
@@ -800,6 +800,12 @@ export default function StatusPage() {
 
     const statusId = status.id;
 
+    const confirmed = window.confirm(
+      "Apakah Anda yakin ingin menghapus postingan ini?"
+    );
+
+    if (!confirmed) return;
+
     setDeletingStatus(statusId);
     setError("");
 
@@ -872,9 +878,7 @@ export default function StatusPage() {
   }, [statuses]);
 
   const activeStory =
-    storyIndex === null
-      ? null
-      : stories[storyIndex] || null;
+    storyIndex === null ? null : stories[storyIndex] || null;
 
   const filteredStatuses = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -902,183 +906,96 @@ export default function StatusPage() {
     0
   );
 
+  const goTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   /* =========================================================
      RENDER
   ========================================================= */
 
   return (
     <div
-      className={`min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${t.page}`}
+      className={`min-h-screen w-full overflow-x-hidden pb-20 transition-colors duration-300 lg:pb-0 ${t.page}`}
     >
       {/* =====================================================
-          DESKTOP SIDEBAR
-      ===================================================== */}
-
-      <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden w-[82px] flex-col border-r px-3 py-7 transition-all duration-300 2xl:w-[248px] 2xl:px-5 lg:flex ${t.surface}`}
-      >
-        {/* Logo */}
-
-        <div className="mb-11 flex items-center justify-center gap-3 2xl:justify-start 2xl:px-2">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#287b50] to-[#145d39] text-white shadow-lg shadow-emerald-900/15">
-            <Sparkles size={22} />
-          </div>
-
-          <div className="hidden min-w-0 2xl:block">
-            <p className="text-[19px] font-black tracking-tight">
-              MGB
-            </p>
-            <p className="-mt-1 text-[9px] font-bold tracking-[0.25em] text-[#8a9c8f]">
-              COMMUNITY
-            </p>
-          </div>
-        </div>
-
-        {/* Navigation */}
-
-        <nav className="flex flex-1 flex-col gap-2">
-          {[
-            {
-              label: "Beranda",
-              icon: Home,
-              action: () =>
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                }),
-              active: true,
-            },
-            {
-              label: "Jelajahi",
-              icon: Compass,
-              action: () =>
-                document
-                  .getElementById("community-feed")
-                  ?.scrollIntoView({ behavior: "smooth" }),
-            },
-            {
-              label: "Komunitas",
-              icon: Users,
-              action: () =>
-                document
-                  .getElementById("community-stories")
-                  ?.scrollIntoView({ behavior: "smooth" }),
-            },
-            {
-              label: "Aktivitas",
-              icon: Activity,
-              action: () =>
-                document
-                  .getElementById("community-feed")
-                  ?.scrollIntoView({ behavior: "smooth" }),
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <button
-                key={item.label}
-                onClick={item.action}
-                title={item.label}
-                className={`group flex h-[52px] items-center justify-center gap-4 rounded-xl px-3 transition-all 2xl:justify-start 2xl:px-4 ${
-                  item.active
-                    ? "bg-[#e9f4eb] font-bold text-[#247b4d] dark:bg-[#24432f] dark:text-[#85d9a1]"
-                    : "text-[#728479] hover:bg-[#f0f5f0] dark:text-[#a1b3a5] dark:hover:bg-[#203529]"
-                }`}
-              >
-                <Icon
-                  size={22}
-                  strokeWidth={item.active ? 2.4 : 1.9}
-                />
-                <span className="hidden text-[14px] 2xl:block">
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
-
-          <button
-            onClick={openComposer}
-            className="mt-3 flex h-[52px] items-center justify-center gap-4 rounded-xl bg-gradient-to-r from-[#287e50] to-[#1c6b42] px-3 font-semibold text-white shadow-lg shadow-emerald-900/15 transition hover:brightness-110 active:scale-[0.98] 2xl:justify-start 2xl:px-4"
-          >
-            <Plus size={23} />
-            <span className="hidden text-sm 2xl:block">
-              Buat Postingan
-            </span>
-          </button>
-        </nav>
-
-        {/* Bottom profile */}
-
-        <div className="mt-5 border-t border-[#e6ece7] pt-5 dark:border-[#273a2d]">
-          <div className="flex items-center justify-center gap-3 rounded-xl px-2 py-3 2xl:justify-start">
-            <Avatar person={currentUser} size="md" />
-
-            <div className="hidden min-w-0 flex-1 2xl:block">
-              <p className="truncate text-xs font-bold">
-                {currentUser?.fullname || "Pengguna MGB"}
-              </p>
-              <p className="mt-0.5 truncate text-[10px] text-[#8a9c8f]">
-                {currentUser?.role || "Member"}
-              </p>
-            </div>
-
-            <button
-              onClick={toggleTheme}
-              title="Ganti tema"
-              className="hidden text-[#829489] transition hover:text-[#268452] 2xl:block"
-            >
-              {darkMode ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      {/* =====================================================
-          TOP HEADER
+          TOP NAVIGATION — NO LEFT SIDEBAR
       ===================================================== */}
 
       <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-2xl lg:ml-[82px] 2xl:ml-[248px] ${t.surface} bg-white/95 dark:bg-[#142219]/95`}
+        className={`sticky top-0 z-50 border-b backdrop-blur-2xl ${t.border} ${
+          darkMode ? "bg-[#101d15]/95" : "bg-white/95"
+        }`}
       >
-        <div className="mx-auto flex h-[70px] max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-7">
-          <div className="flex min-w-0 items-center gap-3 lg:hidden">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#287b50] to-[#145d39] text-white">
-              <Sparkles size={20} />
+        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
+          {/* Brand */}
+
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex shrink-0 items-center gap-3 text-left"
+          >
+            <div className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-[15px] bg-gradient-to-br from-[#32865a] via-[#23764b] to-[#123e2b] text-white shadow-lg shadow-emerald-950/15">
+              <div className="absolute -right-3 -top-3 h-8 w-8 rounded-full border border-white/20" />
+              <Sparkles size={21} strokeWidth={1.8} />
             </div>
 
-            <div className="min-w-0">
-              <p className="text-lg font-black tracking-tight">
+            <div>
+              <p className="text-[19px] font-black leading-none tracking-tight">
                 MGB
               </p>
-              <p className="-mt-1 text-[8px] font-bold tracking-[0.23em] text-[#829489]">
-                COMMUNITY
+              <p className="mt-1 text-[8px] font-bold tracking-[0.28em] text-[#8b9a8e]">
+                CORPORATE COMMUNITY
               </p>
             </div>
-          </div>
+          </button>
 
-          <div className="hidden lg:block">
-            <h1 className="text-lg font-extrabold tracking-tight">
-              Community
-            </h1>
-            <p className="text-[11px] text-[#8a9c8f]">
-              Ruang berbagi cerita dan inspirasi tim MGB
-            </p>
-          </div>
+          {/* Desktop Navigation */}
 
-          <div className="hidden w-full max-w-[390px] lg:block">
+          <nav className="hidden items-center gap-1 xl:flex">
+            {[
+              { label: "Beranda", icon: Home, target: "top" },
+              { label: "Stories", icon: Compass, target: "community-stories" },
+              { label: "Community", icon: Users, target: "community-feed" },
+              { label: "Aktivitas", icon: Activity, target: "community-feed" },
+            ].map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <button
+                  key={item.label}
+                  onClick={() =>
+                    item.target === "top"
+                      ? window.scrollTo({ top: 0, behavior: "smooth" })
+                      : goTo(item.target)
+                  }
+                  className={`flex h-10 items-center gap-2 rounded-xl px-4 text-[12px] font-semibold transition ${
+                    index === 0
+                      ? "bg-[#eaf3eb] text-[#287b4d] dark:bg-[#24432f] dark:text-[#8cdaa6]"
+                      : "text-[#829187] hover:bg-[#f0f5f0] hover:text-[#287b4d] dark:hover:bg-[#203529]"
+                  }`}
+                >
+                  <Icon size={16} />
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Search */}
+
+          <div className="hidden max-w-[320px] flex-1 lg:block">
             <div
-              className={`flex h-11 items-center gap-3 rounded-xl border border-transparent px-4 transition focus-within:border-[#7eb995] ${t.input}`}
+              className={`flex h-10 items-center gap-3 rounded-xl border border-transparent px-4 transition focus-within:border-[#8cba99] ${t.input}`}
             >
-              <Search size={18} className="shrink-0 text-[#8a9c8f]" />
-
+              <Search size={17} className="shrink-0 text-[#91a096]" />
               <input
                 value={searchQuery}
-                onChange={(event) =>
-                  setSearchQuery(event.target.value)
-                }
+                onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Cari postingan, anggota, outlet..."
-                className="w-full bg-transparent text-[13px] outline-none placeholder:text-[#91a096]"
+                className="w-full bg-transparent text-[12px] outline-none placeholder:text-[#91a096]"
               />
 
               {searchQuery && (
@@ -1092,33 +1009,30 @@ export default function StatusPage() {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          {/* Actions */}
+
+          <div className="flex shrink-0 items-center gap-2">
             <IconButton
               title="Muat ulang"
               onClick={() => void loadStatuses(true)}
+              className="hidden sm:grid"
             >
               <RefreshCw
-                size={19}
+                size={18}
                 className={refreshing ? "animate-spin" : ""}
               />
             </IconButton>
 
-            <IconButton
-              title={darkMode ? "Light mode" : "Dark mode"}
-              onClick={toggleTheme}
-            >
-              {darkMode ? <Sun size={19} /> : <Moon size={19} />}
-            </IconButton>
-
             <button
               onClick={openComposer}
-              className="ml-1 flex h-10 items-center gap-2 rounded-xl bg-[#247b4d] px-4 text-xs font-bold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-[#1b6940] active:scale-95"
+              className="flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-[#287d50] to-[#1b6941] px-4 text-[11px] font-bold text-white shadow-lg shadow-emerald-950/10 transition hover:brightness-110 active:scale-95 sm:px-5"
             >
               <Plus size={17} />
-              <span className="hidden sm:inline">Buat</span>
+              <span className="hidden sm:inline">Buat postingan</span>
+              <span className="sm:hidden">Buat</span>
             </button>
 
-            <div className="ml-1 hidden sm:block">
+            <div className="hidden sm:block">
               <Avatar person={currentUser} size="sm" />
             </div>
           </div>
@@ -1129,13 +1043,16 @@ export default function StatusPage() {
           MAIN LAYOUT
       ===================================================== */}
 
-      <main className="mx-auto grid w-full max-w-[1480px] grid-cols-1 gap-8 px-0 pb-24 pt-6 sm:px-5 lg:ml-[82px] lg:w-[calc(100%-82px)] lg:px-7 lg:pt-8 2xl:ml-[248px] 2xl:w-[calc(100%-248px)] 2xl:grid-cols-[minmax(0,740px)_minmax(260px,330px)] 2xl:justify-center 2xl:gap-12 2xl:px-10">
+      <main
+        id="top"
+        className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-8 px-0 pb-10 pt-6 sm:px-5 sm:pt-8 lg:px-9 2xl:grid-cols-[minmax(0,790px)_minmax(280px,320px)] 2xl:gap-10 2xl:px-12"
+      >
         {/* =================================================
             FEED COLUMN
         ================================================= */}
 
-        <div className="mx-auto min-w-0 w-full max-w-[740px]">
-          {/* Mobile search */}
+        <div className="mx-auto min-w-0 w-full max-w-[790px]">
+          {/* Mobile Search */}
 
           <div className="mb-5 px-4 lg:hidden">
             <div
@@ -1144,19 +1061,26 @@ export default function StatusPage() {
               <Search size={17} className="text-[#8a9c8f]" />
               <input
                 value={searchQuery}
-                onChange={(event) =>
-                  setSearchQuery(event.target.value)
-                }
+                onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Cari di MGB Community..."
                 className="w-full bg-transparent text-sm outline-none placeholder:text-[#91a096]"
               />
+
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="text-[#8a9c8f]"
+                >
+                  <X size={15} />
+                </button>
+              )}
             </div>
           </div>
 
           {/* Error */}
 
           {error && (
-            <div className="mx-4 mb-5 flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200">
+            <div className="mx-4 mb-5 flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200 sm:mx-0">
               <span>{error}</span>
               <button
                 onClick={() => setError("")}
@@ -1168,45 +1092,62 @@ export default function StatusPage() {
           )}
 
           {/* =================================================
-              WELCOME BANNER
+              HERO BANNER
           ================================================= */}
 
-          <section className="relative mx-3 mb-6 overflow-hidden rounded-[25px] bg-gradient-to-br from-[#16452e] via-[#1d6540] to-[#2b8655] p-6 text-white shadow-xl shadow-emerald-950/10 sm:mx-0 sm:p-8">
-            <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border-[35px] border-white/[0.05]" />
-            <div className="pointer-events-none absolute -bottom-24 right-24 h-56 w-56 rounded-full bg-emerald-300/10 blur-3xl" />
+          <section className="relative mx-3 mb-7 min-h-[270px] overflow-hidden rounded-[27px] bg-gradient-to-br from-[#123c29] via-[#1c6540] to-[#32865a] p-6 text-white shadow-[0_18px_50px_rgba(18,65,40,0.16)] sm:mx-0 sm:min-h-[290px] sm:p-9">
+            {/* Decorative elements */}
 
-            <div className="relative z-10 flex items-center justify-between gap-5">
-              <div className="max-w-[430px]">
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-wide text-emerald-100 backdrop-blur-md">
-                  <Sparkles size={12} />
-                  MGB PEOPLE & COMMUNITY
-                </div>
+            <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border-[1px] border-white/10" />
+            <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full border-[1px] border-white/10" />
+            <div className="pointer-events-none absolute -bottom-36 right-24 h-80 w-80 rounded-full bg-emerald-300/10 blur-3xl" />
 
-                <h2 className="text-[25px] font-black leading-tight tracking-tight sm:text-[32px]">
-                  Cerita kita,
-                  <br />
-                  inspirasi bersama.
-                </h2>
+            <div className="pointer-events-none absolute bottom-0 right-0 hidden h-full w-[42%] items-center justify-center sm:flex">
+              <div className="relative grid h-48 w-48 place-items-center rounded-[55px] border border-white/15 bg-white/[0.06] shadow-2xl backdrop-blur-xl">
+                <div className="absolute inset-4 rounded-[40px] border border-white/10" />
+                <div className="absolute inset-8 rounded-[30px] border border-white/10" />
+                <Sparkles
+                  size={76}
+                  strokeWidth={0.8}
+                  className="text-[#d5bd7d]"
+                />
+                <div className="absolute -right-5 top-7 h-10 w-10 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-xl" />
+                <div className="absolute -bottom-4 left-1 h-8 w-8 rounded-full bg-[#d8b66b]/80 shadow-lg" />
+              </div>
+            </div>
 
-                <p className="mt-2 max-w-[350px] text-xs leading-6 text-emerald-50/75 sm:text-sm">
-                  Bagikan momen, apresiasi rekan kerja, dan
-                  inspirasi dari seluruh keluarga besar MGB.
-                </p>
-
-                <button
-                  onClick={openComposer}
-                  className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-xs font-bold text-[#236a43] shadow-lg transition hover:bg-emerald-50 active:scale-95"
-                >
-                  <Plus size={16} />
-                  Bagikan cerita
-                </button>
+            <div className="relative z-10 max-w-[480px]">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[9px] font-bold tracking-[0.16em] text-[#e5d5a8] backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e2c477]" />
+                MGB PEOPLE & CULTURE
               </div>
 
-              <div className="hidden shrink-0 sm:block">
-                <div className="grid h-24 w-24 place-items-center rounded-[30px] border border-white/15 bg-white/10 shadow-inner backdrop-blur-xl">
-                  <Users size={43} strokeWidth={1.3} />
-                </div>
-              </div>
+              <h1 className="text-[29px] font-black leading-[1.15] tracking-tight sm:text-[39px]">
+                One family.
+                <br />
+                <span className="text-[#d7c28b]">
+                  One community.
+                </span>
+              </h1>
+
+              <p className="mt-3 max-w-[370px] text-[11px] leading-6 text-white/75 sm:text-[13px]">
+                Ruang untuk terhubung, berbagi cerita, memberikan apresiasi,
+                dan tumbuh bersama seluruh keluarga besar MGB.
+              </p>
+
+              <button
+                onClick={openComposer}
+                className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-[#e5d19b] px-5 text-[11px] font-extrabold text-[#29452f] shadow-lg transition hover:bg-[#f0dfb1] active:scale-95"
+              >
+                <Plus size={17} />
+                Bagikan cerita
+                <ArrowUpRight size={15} />
+              </button>
+            </div>
+
+            <div className="absolute bottom-5 right-6 hidden items-center gap-2 text-[9px] font-bold tracking-[0.18em] text-white/45 sm:flex">
+              <span className="h-px w-7 bg-white/30" />
+              GROW TOGETHER
             </div>
           </section>
 
@@ -1216,36 +1157,34 @@ export default function StatusPage() {
 
           <section
             id="community-stories"
-            className={`mx-3 mb-6 rounded-[22px] border p-5 sm:mx-0 sm:p-6 ${t.surface}`}
+            className={`mx-3 mb-6 rounded-[23px] border p-5 sm:mx-0 sm:p-6 ${t.surface} ${t.card}`}
           >
             <SectionHeading
               title="Stories"
-              subtitle="Lihat momen terbaru dari tim MGB"
+              subtitle="Momen terbaru dari keluarga besar MGB"
               action={
-                <span className="rounded-full bg-[#edf5ee] px-3 py-1 text-[10px] font-bold text-[#39835b] dark:bg-[#24432f] dark:text-[#9ae0b1]">
+                <span className="rounded-full bg-[#edf5ee] px-3 py-1.5 text-[9px] font-bold text-[#39835b] dark:bg-[#24432f] dark:text-[#9ae0b1]">
                   {stories.length} anggota
                 </span>
               }
             />
 
             <div className="flex gap-5 overflow-x-auto pb-2 pt-1 [scrollbar-width:thin]">
-              {/* Add story */}
+              {/* Add Story */}
 
               <button
                 onClick={openComposer}
-                className="group flex w-[72px] shrink-0 flex-col items-center gap-2"
+                className="group flex w-[76px] shrink-0 flex-col items-center gap-2"
               >
                 <div className="relative rounded-full border-2 border-dashed border-[#b8cbbd] p-[3px] transition group-hover:border-[#2d8a58] dark:border-[#476451]">
-                  <Avatar
-                    person={currentUser}
-                    size="lg"
-                  />
+                  <Avatar person={currentUser} size="lg" />
+
                   <span className="absolute bottom-0 right-0 grid h-6 w-6 place-items-center rounded-full border-[2px] border-white bg-[#25834f] text-white shadow-md dark:border-[#142219]">
                     <Plus size={13} />
                   </span>
                 </div>
 
-                <span className="max-w-full truncate text-[10px] font-semibold">
+                <span className="max-w-full truncate text-[10px] font-bold">
                   Cerita Anda
                 </span>
               </button>
@@ -1254,14 +1193,11 @@ export default function StatusPage() {
                 <button
                   key={story.id}
                   onClick={() => setStoryIndex(index)}
-                  className="group flex w-[72px] shrink-0 flex-col items-center gap-2"
+                  className="group flex w-[76px] shrink-0 flex-col items-center gap-2"
                 >
-                  <div className="rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-emerald-500 p-[2.5px] transition duration-300 group-hover:scale-105">
+                  <div className="rounded-full bg-gradient-to-tr from-[#d6a94d] via-[#e6bd6a] to-[#39865b] p-[2.5px] transition duration-300 group-hover:scale-105">
                     <div className="rounded-full border-[3px] border-white bg-white p-[1px] dark:border-[#142219] dark:bg-[#142219]">
-                      <Avatar
-                        person={story.author}
-                        size="lg"
-                      />
+                      <Avatar person={story.author} size="lg" />
                     </div>
                   </div>
 
@@ -1286,14 +1222,14 @@ export default function StatusPage() {
           ================================================= */}
 
           <section
-            className={`mx-3 mb-6 rounded-[22px] border p-4 sm:mx-0 sm:p-5 ${t.surface}`}
+            className={`mx-3 mb-8 rounded-[23px] border p-4 sm:mx-0 sm:p-5 ${t.surface} ${t.card}`}
           >
             <div className="flex items-center gap-3">
               <Avatar person={currentUser} size="md" />
 
               <button
                 onClick={openComposer}
-                className={`flex h-11 min-w-0 flex-1 items-center rounded-xl px-4 text-left text-xs transition hover:ring-1 hover:ring-[#8bc5a0] sm:text-sm ${t.input} ${t.muted}`}
+                className={`flex h-12 min-w-0 flex-1 items-center rounded-xl px-4 text-left text-xs transition hover:ring-1 hover:ring-[#8bc5a0] sm:text-sm ${t.input} ${t.muted}`}
               >
                 Apa yang ingin kamu bagikan hari ini?
               </button>
@@ -1301,35 +1237,36 @@ export default function StatusPage() {
               <IconButton
                 onClick={openComposer}
                 title="Tambahkan foto"
+                className="hidden sm:grid"
               >
                 <ImagePlus size={21} />
               </IconButton>
             </div>
 
-            <div className="mt-4 flex items-center gap-2 border-t border-[#edf0ed] pt-3 dark:border-[#273a2d]">
+            <div className={`mt-4 flex items-center gap-2 border-t pt-3 ${t.divider}`}>
               <button
                 onClick={openComposer}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[11px] font-semibold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529] sm:text-[11px]"
               >
                 <ImagePlus size={17} />
                 Foto
               </button>
 
-              <div className="h-5 w-px bg-[#e6ece7] dark:bg-[#273a2d]" />
+              <div className={`h-5 w-px ${t.border} border-l`} />
 
               <button
                 onClick={openComposer}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[11px] font-semibold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529] sm:text-[11px]"
               >
                 <Sparkles size={17} />
                 Cerita
               </button>
 
-              <div className="h-5 w-px bg-[#e6ece7] dark:bg-[#273a2d]" />
+              <div className={`h-5 w-px ${t.border} border-l`} />
 
               <button
                 onClick={openComposer}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[11px] font-semibold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529] sm:text-[11px]"
               >
                 <Users size={17} />
                 Komunitas
@@ -1343,26 +1280,30 @@ export default function StatusPage() {
 
           <div
             id="community-feed"
-            className="mb-4 flex items-center justify-between px-4 sm:px-1"
+            className="mb-5 flex scroll-mt-24 items-center justify-between px-4 sm:px-1"
           >
             <div>
-              <h2 className="text-lg font-black tracking-tight">
-                Community Feed
-              </h2>
-              <p className="mt-1 text-[11px] text-[#87978b]">
-                Cerita terbaru dari seluruh keluarga MGB
+              <div className="flex items-center gap-2">
+                <span className="h-5 w-1 rounded-full bg-[#32865a]" />
+                <h2 className="text-[19px] font-black tracking-tight">
+                  Community Feed
+                </h2>
+              </div>
+
+              <p className="mt-1.5 pl-3 text-[10px] text-[#87978b]">
+                Cerita dan aktivitas terbaru dari seluruh tim MGB
               </p>
             </div>
 
             <button
               onClick={() => void loadStatuses(true)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold text-[#34865a] transition hover:bg-[#e9f3eb] dark:hover:bg-[#203529]"
+              className="flex items-center gap-2 rounded-xl border border-[#e5ebe5] px-3 py-2.5 text-[10px] font-bold text-[#34865a] transition hover:bg-[#e9f3eb] dark:border-[#273a2e] dark:hover:bg-[#203529]"
             >
               <RefreshCw
-                size={14}
+                size={13}
                 className={refreshing ? "animate-spin" : ""}
               />
-              Refresh
+              <span className="hidden sm:inline">Refresh</span>
             </button>
           </div>
 
@@ -1372,7 +1313,7 @@ export default function StatusPage() {
 
           {loading ? (
             <div
-              className={`mx-3 flex min-h-[300px] flex-col items-center justify-center rounded-[22px] border sm:mx-0 ${t.surface}`}
+              className={`mx-3 flex min-h-[300px] flex-col items-center justify-center rounded-[23px] border sm:mx-0 ${t.surface}`}
             >
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#e9f4eb] dark:bg-[#24432f]">
                 <Loader2
@@ -1380,16 +1321,18 @@ export default function StatusPage() {
                   className="animate-spin text-[#328356]"
                 />
               </div>
+
               <p className="mt-4 text-sm font-bold">
                 Menyiapkan community...
               </p>
+
               <p className="mt-1 text-xs text-[#87978b]">
                 Memuat cerita terbaru dari tim MGB
               </p>
             </div>
           ) : filteredStatuses.length === 0 ? (
             <div
-              className={`mx-3 rounded-[22px] border px-6 py-20 text-center sm:mx-0 ${t.surface}`}
+              className={`mx-3 rounded-[23px] border px-6 py-20 text-center sm:mx-0 ${t.surface}`}
             >
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-[22px] bg-[#e9f4eb] text-[#36865a] dark:bg-[#24432f] dark:text-[#91d9a7]">
                 {searchQuery ? (
@@ -1413,9 +1356,7 @@ export default function StatusPage() {
 
               <button
                 onClick={() =>
-                  searchQuery
-                    ? setSearchQuery("")
-                    : openComposer()
+                  searchQuery ? setSearchQuery("") : openComposer()
                 }
                 className="mt-5 rounded-xl bg-[#287c4d] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#1d693e]"
               >
@@ -1436,18 +1377,12 @@ export default function StatusPage() {
                 return (
                   <article
                     key={status.id}
-                    className={`group overflow-hidden rounded-none border-y transition-all duration-300 sm:rounded-[22px] sm:border ${
-                      t.surface
-                    }`}
+                    className={`group overflow-hidden rounded-none border-y transition-all duration-300 sm:rounded-[23px] sm:border ${t.surface} ${t.card}`}
                   >
                     {/* POST HEADER */}
 
                     <div className="flex items-center gap-3 px-4 py-4 sm:px-5">
-                      <Avatar
-                        person={status.author}
-                        size="md"
-                        ring
-                      />
+                      <Avatar person={status.author} size="md" ring />
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -1465,34 +1400,28 @@ export default function StatusPage() {
                         <p className="mt-1 truncate text-[10px] text-[#87978b]">
                           {status.author.outlet?.name ||
                             status.author.role ||
-                            "Tim MGB"}{" "}
-                          <span className="mx-1">·</span>
+                            "Tim MGB"}
+                          <span className="mx-1.5">·</span>
                           {timeAgo(status.createdAt)}
                         </p>
                       </div>
 
                       {canDelete && (
-                        <div className="relative">
-                          <button
-                            onClick={() =>
-                              void deleteStatus(status)
-                            }
-                            disabled={
-                              deletingStatus === status.id
-                            }
-                            title="Hapus postingan"
-                            className="grid h-9 w-9 place-items-center rounded-full text-[#829489] transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30"
-                          >
-                            {deletingStatus === status.id ? (
-                              <Loader2
-                                size={17}
-                                className="animate-spin"
-                              />
-                            ) : (
-                              <MoreHorizontal size={21} />
-                            )}
-                          </button>
-                        </div>
+                        <button
+                          onClick={() => void deleteStatus(status)}
+                          disabled={deletingStatus === status.id}
+                          title="Hapus postingan"
+                          className="grid h-9 w-9 place-items-center rounded-full text-[#829489] transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30"
+                        >
+                          {deletingStatus === status.id ? (
+                            <Loader2
+                              size={17}
+                              className="animate-spin"
+                            />
+                          ) : (
+                            <MoreHorizontal size={21} />
+                          )}
+                        </button>
                       )}
                     </div>
 
@@ -1519,16 +1448,18 @@ export default function StatusPage() {
                       </div>
                     ) : status.content ? (
                       <div
-                        className={`mx-3 mb-3 flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${getTheme(status.theme).className} p-8 text-center text-white sm:min-h-[360px]`}
+                        className={`mx-3 mb-3 flex min-h-[300px] items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-br ${getTheme(status.theme).className} p-8 text-center text-white sm:min-h-[360px]`}
                       >
                         <div className="max-w-[500px]">
                           <Sparkles
                             size={24}
                             className="mx-auto mb-5 opacity-70"
                           />
+
                           <p className="whitespace-pre-wrap break-words text-xl font-extrabold leading-relaxed sm:text-[27px]">
                             {status.content}
                           </p>
+
                           <p className="mt-7 text-[9px] font-bold tracking-[0.3em] opacity-60">
                             MGB COMMUNITY
                           </p>
@@ -1542,9 +1473,7 @@ export default function StatusPage() {
                       <div className="flex items-center gap-1">
                         <button
                           disabled={busyLike === status.id}
-                          onClick={() =>
-                            void toggleLike(status)
-                          }
+                          onClick={() => void toggleLike(status)}
                           aria-label="Suka"
                           className={`flex h-10 items-center gap-2 rounded-xl px-2 transition active:scale-90 ${
                             status.likedByMe
@@ -1564,19 +1493,18 @@ export default function StatusPage() {
                         </button>
 
                         <button
-                          onClick={() =>
-                            toggleComments(status.id)
-                          }
+                          onClick={() => toggleComments(status.id)}
                           aria-label="Komentar"
                           className="flex h-10 items-center gap-2 rounded-xl px-2 text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
                         >
-                          <MessageCircle size={22} strokeWidth={1.9} />
+                          <MessageCircle
+                            size={22}
+                            strokeWidth={1.9}
+                          />
                         </button>
 
                         <button
-                          onClick={() =>
-                            toggleComments(status.id)
-                          }
+                          onClick={() => toggleComments(status.id)}
                           aria-label="Kirim komentar"
                           className="flex h-10 items-center gap-2 rounded-xl px-2 text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
                         >
@@ -1585,10 +1513,15 @@ export default function StatusPage() {
                       </div>
 
                       <button
+                        type="button"
                         title="Simpan"
+                        aria-label="Simpan"
                         className="grid h-10 w-10 place-items-center rounded-xl text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
                       >
-                        <Bookmark size={21} strokeWidth={1.9} />
+                        <Bookmark
+                          size={21}
+                          strokeWidth={1.9}
+                        />
                       </button>
                     </div>
 
@@ -1613,9 +1546,7 @@ export default function StatusPage() {
 
                       {status.commentCount > 0 && (
                         <button
-                          onClick={() =>
-                            toggleComments(status.id)
-                          }
+                          onClick={() => toggleComments(status.id)}
                           className="mt-2 text-[11px] text-[#87978b] transition hover:text-[#328356]"
                         >
                           {commentsOpen
@@ -1638,7 +1569,14 @@ export default function StatusPage() {
                     {/* COMMENTS */}
 
                     {commentsOpen && (
-                      <div className="border-t border-[#edf0ed] bg-[#fafcf9] px-4 py-5 dark:border-[#273a2d] dark:bg-[#101d15] sm:px-5">
+                      <div
+                        className={`border-t ${t.divider} px-4 py-5 sm:px-5`}
+                        style={{
+                          background: darkMode
+                            ? "#101d15"
+                            : "#fafcf9",
+                        }}
+                      >
                         <div className="mb-4 flex items-center justify-between">
                           <h4 className="text-xs font-extrabold">
                             Percakapan
@@ -1661,7 +1599,13 @@ export default function StatusPage() {
                               />
 
                               <div className="min-w-0 flex-1">
-                                <div className="rounded-2xl rounded-tl-sm bg-white px-3 py-2.5 dark:bg-[#1c3023]">
+                                <div
+                                  className={`rounded-2xl rounded-tl-sm px-3 py-2.5 ${
+                                    darkMode
+                                      ? "bg-[#1c3023]"
+                                      : "bg-white"
+                                  }`}
+                                >
                                   <p className="text-[11px] font-extrabold">
                                     {comment.author.fullname}
                                   </p>
@@ -1696,12 +1640,9 @@ export default function StatusPage() {
                             event.preventDefault();
                             void sendComment(status);
                           }}
-                          className="mt-5 flex items-center gap-2 border-t border-[#e9eee9] pt-4 dark:border-[#273a2d]"
+                          className={`mt-5 flex items-center gap-2 border-t pt-4 ${t.divider}`}
                         >
-                          <Avatar
-                            person={currentUser}
-                            size="sm"
-                          />
+                          <Avatar person={currentUser} size="sm" />
 
                           <div
                             className={`flex h-10 min-w-0 flex-1 items-center rounded-xl px-3 ${t.input}`}
@@ -1748,54 +1689,59 @@ export default function StatusPage() {
             </div>
           )}
 
-          <div className="py-10 text-center">
-            <div className="mx-auto mb-3 grid h-9 w-9 place-items-center rounded-xl bg-[#e9f4eb] text-[#39865a] dark:bg-[#24432f] dark:text-[#91d9a7]">
-              <Check size={17} />
+          {/* END OF FEED */}
+
+          {!loading && filteredStatuses.length > 0 && (
+            <div className="py-10 text-center">
+              <div className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-2xl border border-[#e4eae3] bg-white text-[#39865a] dark:border-[#273a2e] dark:bg-[#142219] dark:text-[#91d9a7]">
+                <Check size={17} />
+              </div>
+
+              <p className="text-[11px] font-bold text-[#7c9282]">
+                Kamu sudah melihat postingan terbaru
+              </p>
+
+              <p className="mt-1 text-[9px] tracking-wide text-[#a0ada3]">
+                MGB COMMUNITY · GROW TOGETHER
+              </p>
             </div>
-
-            <p className="text-[11px] font-bold text-[#7c9282]">
-              Kamu sudah melihat postingan terbaru
-            </p>
-
-            <p className="mt-1 text-[9px] tracking-wide text-[#a0ada3]">
-              MGB COMMUNITY · GROW TOGETHER
-            </p>
-          </div>
+          )}
         </div>
 
         {/* =================================================
-            RIGHT SIDEBAR
+            RIGHT SIDEBAR — COMMUNITY INSIGHTS
         ================================================= */}
 
         <aside className="hidden 2xl:block">
-          <div className="sticky top-[94px] space-y-5">
-            {/* PROFILE CARD */}
+          <div className="sticky top-[100px] space-y-5">
+            {/* PROFILE */}
 
             <section
-              className={`overflow-hidden rounded-[22px] border ${t.surface}`}
+              className={`overflow-hidden rounded-[23px] border ${t.surface} ${t.card}`}
             >
-              <div className="h-20 bg-gradient-to-r from-[#17452e] via-[#287d4f] to-[#4ba36b]" />
+              <div className="relative h-[105px] overflow-hidden bg-gradient-to-r from-[#16452e] via-[#287d4f] to-[#4ba36b]">
+                <div className="absolute -right-8 -top-16 h-48 w-48 rounded-full border border-white/15" />
+                <div className="absolute right-8 top-4 h-28 w-28 rounded-full border border-white/15" />
+                <Sparkles
+                  size={29}
+                  className="absolute right-7 top-7 text-[#e2c477]"
+                />
+
+                <span className="absolute bottom-4 left-5 text-[9px] font-bold tracking-[0.2em] text-white/65">
+                  MEMBER PROFILE
+                </span>
+              </div>
 
               <div className="px-5 pb-5">
                 <div className="-mt-9 flex items-end justify-between">
                   <div className="rounded-full border-[4px] border-white dark:border-[#142219]">
-                    <Avatar
-                      person={currentUser}
-                      size="xl"
-                    />
+                    <Avatar person={currentUser} size="xl" />
                   </div>
 
-                  <button
-                    onClick={toggleTheme}
-                    className="mb-2 grid h-9 w-9 place-items-center rounded-xl bg-[#edf4ee] text-[#328356] transition hover:bg-[#dceee0] dark:bg-[#24432f] dark:text-[#91d9a7]"
-                    title="Ganti tema"
-                  >
-                    {darkMode ? (
-                      <Sun size={17} />
-                    ) : (
-                      <Moon size={17} />
-                    )}
-                  </button>
+                  <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#edf5ee] px-3 py-1.5 text-[9px] font-bold text-[#39835b] dark:bg-[#24432f] dark:text-[#9ae0b1]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#38a66b]" />
+                    MGB Member
+                  </span>
                 </div>
 
                 <h3 className="mt-3 truncate text-sm font-extrabold">
@@ -1808,18 +1754,26 @@ export default function StatusPage() {
                     : currentUser?.role || "Member MGB"}
                 </p>
 
+                {currentUser?.outlet?.name && (
+                  <p className="mt-1 text-[10px] text-[#87978b]">
+                    {currentUser.outlet.name}
+                  </p>
+                )}
+
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#f0f5f0] p-3 dark:bg-[#1c3023]">
-                    <p className="text-lg font-black">
-                      {statuses.length}
+                  <div className={`rounded-2xl p-3.5 ${t.subtle}`}>
+                    <p className="text-xl font-black">
+                      {statuses.filter(
+                        (item) => item.author.id === currentUser?.id
+                      ).length}
                     </p>
                     <p className="mt-1 text-[9px] font-semibold text-[#87978b]">
-                      Postingan
+                      Postingan saya
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-[#f0f5f0] p-3 dark:bg-[#1c3023]">
-                    <p className="text-lg font-black">
+                  <div className={`rounded-2xl p-3.5 ${t.subtle}`}>
+                    <p className="text-xl font-black">
                       {formatNumber(totalLikes)}
                     </p>
                     <p className="mt-1 text-[9px] font-semibold text-[#87978b]">
@@ -1833,14 +1787,14 @@ export default function StatusPage() {
             {/* PEOPLE */}
 
             <section
-              className={`rounded-[22px] border p-5 ${t.surface}`}
+              className={`rounded-[23px] border p-5 ${t.surface} ${t.card}`}
             >
               <SectionHeading
                 title="Anggota komunitas"
                 subtitle="Kenali rekan satu tim"
                 action={
                   <span className="text-[10px] font-bold text-[#328356]">
-                    {otherMembers.length} anggota
+                    {otherMembers.length}
                   </span>
                 }
               />
@@ -1851,15 +1805,13 @@ export default function StatusPage() {
                     key={story.author.id}
                     className="flex items-center gap-3"
                   >
-                    <Avatar
-                      person={story.author}
-                      size="sm"
-                    />
+                    <Avatar person={story.author} size="sm" />
 
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[11px] font-extrabold">
                         {story.author.fullname}
                       </p>
+
                       <p className="mt-1 truncate text-[9px] text-[#87978b]">
                         {story.author.outlet?.name ||
                           story.author.role ||
@@ -1891,33 +1843,35 @@ export default function StatusPage() {
               </div>
             </section>
 
-            {/* COMMUNITY INFO */}
+            {/* COMMUNITY BRAND CARD */}
 
             <section
-              className={`rounded-[22px] border p-5 ${t.surface}`}
+              className={`relative overflow-hidden rounded-[23px] border p-5 ${t.surface} ${t.card}`}
             >
-              <div className="flex items-center gap-2">
-                <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#e9f4eb] text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
-                  <Sparkles size={18} />
+              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#d9b86b]/10 blur-2xl" />
+
+              <div className="relative flex items-center gap-3">
+                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-[#287b50] to-[#145d39] text-white shadow-lg">
+                  <Sparkles size={20} />
                 </div>
 
                 <div>
                   <p className="text-xs font-extrabold">
                     MGB Community
                   </p>
-                  <p className="text-[9px] text-[#87978b]">
+                  <p className="mt-1 text-[9px] text-[#87978b]">
                     Together we grow
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 border-t border-[#edf0ed] pt-4 text-[10px] leading-6 text-[#87978b] dark:border-[#273a2d]">
+              <p className="relative mt-4 border-t pt-4 text-[10px] leading-6 text-[#87978b] dark:border-[#273a2e]">
                 Ruang digital untuk berbagi informasi, momen,
-                pengalaman, dan inspirasi seluruh keluarga
-                besar PT. MITRA GARAM BOGATAMA.
-              </div>
+                pengalaman, dan inspirasi seluruh keluarga besar
+                PT. MITRA GARAM BOGATAMA.
+              </p>
 
-              <div className="mt-3 flex items-center gap-2 text-[9px] text-[#87978b]">
+              <div className="mt-4 flex items-center gap-2 text-[9px] text-[#87978b]">
                 <span className="h-2 w-2 rounded-full bg-[#36a66b]" />
                 Sinkronisasi otomatis aktif
               </div>
@@ -1929,7 +1883,7 @@ export default function StatusPage() {
                 </p>
               )}
 
-              <p className="mt-5 border-t border-[#edf0ed] pt-4 text-[9px] tracking-wide text-[#9aa99e] dark:border-[#273a2d]">
+              <p className="mt-5 border-t pt-4 text-[9px] tracking-wide text-[#9aa99e] dark:border-[#273a2e]">
                 © {new Date().getFullYear()} MGB COMMUNITY
               </p>
             </section>
@@ -1942,26 +1896,24 @@ export default function StatusPage() {
       ===================================================== */}
 
       <nav
-        className={`fixed inset-x-0 bottom-0 z-40 flex h-[68px] items-center justify-around border-t px-3 backdrop-blur-2xl lg:hidden ${t.surface} bg-white/95 dark:bg-[#142219]/95`}
+        className={`fixed inset-x-0 bottom-0 z-40 flex h-[68px] items-center justify-around border-t px-3 backdrop-blur-2xl lg:hidden ${
+          t.surface
+        } ${
+          darkMode ? "bg-[#142219]/95" : "bg-white/95"
+        }`}
       >
         {[
           {
             label: "Beranda",
             icon: Home,
             action: () =>
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              }),
+              window.scrollTo({ top: 0, behavior: "smooth" }),
             active: true,
           },
           {
             label: "Cari",
             icon: Search,
-            action: () =>
-              document
-                .getElementById("community-feed")
-                ?.scrollIntoView({ behavior: "smooth" }),
+            action: () => goTo("community-feed"),
           },
           {
             label: "Buat",
@@ -1971,19 +1923,12 @@ export default function StatusPage() {
           {
             label: "Stories",
             icon: Compass,
-            action: () =>
-              document
-                .getElementById("community-stories")
-                ?.scrollIntoView({ behavior: "smooth" }),
+            action: () => goTo("community-stories"),
           },
           {
             label: "Profil",
             icon: UserRound,
-            action: () =>
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              }),
+            action: () => window.scrollTo({ top: 0, behavior: "smooth" }),
           },
         ].map((item) => {
           const Icon = item.icon;
@@ -2026,7 +1971,7 @@ export default function StatusPage() {
           onClick={() => setStoryIndex(null)}
         >
           <div
-            className="relative flex h-full w-full max-w-[490px] flex-col overflow-hidden bg-[#101a13] sm:h-[min(92vh,850px)] sm:rounded-[22px] sm:border sm:border-white/10"
+            className="relative flex h-full w-full max-w-[490px] flex-col overflow-hidden bg-[#101a13] sm:h-[min(92vh,850px)] sm:rounded-[25px] sm:border sm:border-white/10"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Progress */}
@@ -2047,10 +1992,7 @@ export default function StatusPage() {
             {/* User */}
 
             <div className="absolute left-4 right-4 top-8 z-30 flex items-center gap-3 text-white">
-              <Avatar
-                person={activeStory.author}
-                size="sm"
-              />
+              <Avatar person={activeStory.author} size="sm" />
 
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-bold">
@@ -2070,7 +2012,7 @@ export default function StatusPage() {
               </button>
             </div>
 
-            {/* Story content */}
+            {/* Story Content */}
 
             <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-[#1c3023] to-black">
               {activeStory.imageUrl ? (
@@ -2110,9 +2052,7 @@ export default function StatusPage() {
                     )
                   )
                 }
-                disabled={
-                  (storyIndex ?? 0) >= stories.length - 1
-                }
+                disabled={(storyIndex ?? 0) >= stories.length - 1}
                 className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/35 text-white backdrop-blur-md disabled:opacity-20"
               >
                 <ChevronRight size={23} />
@@ -2144,22 +2084,23 @@ export default function StatusPage() {
           }}
         >
           <section
-            className={`w-full max-w-[430px] overflow-hidden rounded-[22px] border shadow-2xl ${t.surface}`}
+            className={`w-full max-w-[430px] overflow-hidden rounded-[24px] border shadow-2xl ${t.surface}`}
           >
-            <header className="flex items-center justify-between border-b border-[#e6ece7] px-5 py-4 dark:border-[#273a2d]">
+            <header
+              className={`flex items-center justify-between border-b px-5 py-4 ${t.border}`}
+            >
               <div>
                 <h3 className="text-sm font-extrabold">
                   Disukai oleh
                 </h3>
+
                 <p className="mt-1 text-[10px] text-[#87978b]">
                   {formatNumber(likesFor.likeCount)} orang menyukai
                   postingan ini
                 </p>
               </div>
 
-              <IconButton
-                onClick={() => setLikesFor(null)}
-              >
+              <IconButton onClick={() => setLikesFor(null)}>
                 <X size={19} />
               </IconButton>
             </header>
@@ -2205,9 +2146,8 @@ export default function StatusPage() {
                   </p>
 
                   <p className="mx-auto mt-2 max-w-[270px] text-[11px] leading-6 text-[#87978b]">
-                    API /api/status perlu mengirim properti
-                    likedUsers berisi data pengguna yang memberi
-                    like.
+                    API /api/status perlu mengirim properti likedUsers
+                    berisi data pengguna yang memberi like.
                   </p>
                 </div>
               )}
@@ -2234,15 +2174,28 @@ export default function StatusPage() {
         >
           <form
             onSubmit={createStatus}
-            className={`max-h-[94vh] w-full max-w-[590px] overflow-y-auto rounded-[24px] border shadow-2xl ${t.surface}`}
+            className={`max-h-[94vh] w-full max-w-[590px] overflow-y-auto rounded-[25px] border shadow-2xl ${t.surface}`}
           >
-            {/* Modal header */}
+            {/* Header */}
 
-            <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#e6ece7] bg-white/95 px-5 py-4 backdrop-blur-xl dark:border-[#273a2d] dark:bg-[#142219]/95 sm:px-6">
+            <header
+              className={`sticky top-0 z-20 flex items-center justify-between border-b px-5 py-4 backdrop-blur-xl sm:px-6 ${
+                darkMode
+                  ? "border-[#273a2e] bg-[#142219]/95"
+                  : "border-[#e6ece7] bg-white/95"
+              }`}
+            >
               <div>
-                <h2 className="text-[15px] font-extrabold">
-                  Buat postingan
-                </h2>
+                <div className="flex items-center gap-2">
+                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#e9f4eb] text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                    <Sparkles size={16} />
+                  </span>
+
+                  <h2 className="text-[15px] font-extrabold">
+                    Buat postingan
+                  </h2>
+                </div>
+
                 <p className="mt-1 text-[10px] text-[#87978b]">
                   Bagikan momen bersama keluarga MGB
                 </p>
@@ -2260,10 +2213,7 @@ export default function StatusPage() {
               {/* Author */}
 
               <div className="flex items-center gap-3">
-                <Avatar
-                  person={currentUser}
-                  size="md"
-                />
+                <Avatar person={currentUser} size="md" />
 
                 <div className="min-w-0">
                   <p className="text-xs font-extrabold">
@@ -2303,7 +2253,7 @@ export default function StatusPage() {
 
               {/* Themes */}
 
-              <div className="rounded-2xl border border-[#e6ece7] p-4 dark:border-[#273a2d]">
+              <div className={`rounded-2xl border p-4 ${t.border}`}>
                 <div className="mb-3 flex items-center gap-2">
                   <Sparkles
                     size={15}
@@ -2342,7 +2292,7 @@ export default function StatusPage() {
                 </p>
               </div>
 
-              {/* Image upload */}
+              {/* Image Upload */}
 
               <input
                 ref={fileInputRef}
@@ -2353,7 +2303,9 @@ export default function StatusPage() {
               />
 
               {photoPreview ? (
-                <div className="relative overflow-hidden rounded-2xl border border-[#e6ece7] bg-[#f0f5f0] dark:border-[#273a2d] dark:bg-[#0c1711]">
+                <div
+                  className={`relative overflow-hidden rounded-2xl border bg-[#f0f5f0] dark:bg-[#0c1711] ${t.border}`}
+                >
                   <img
                     src={photoPreview}
                     alt="Pratinjau postingan"
@@ -2422,7 +2374,9 @@ export default function StatusPage() {
 
               {/* Footer */}
 
-              <div className="flex items-center justify-between gap-3 border-t border-[#e6ece7] pt-5 dark:border-[#273a2d]">
+              <div
+                className={`flex items-center justify-between gap-3 border-t pt-5 ${t.divider}`}
+              >
                 <button
                   type="button"
                   onClick={closeComposer}

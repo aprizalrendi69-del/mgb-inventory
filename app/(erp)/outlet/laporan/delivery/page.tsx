@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import {
   Search,
@@ -90,6 +91,7 @@ type Delivery = {
 type ItemStatusFilter = "ALL" | "ACTIVE" | "VOID";
 
 export default function OutletDeliveryReportPage() {
+  const searchParams = useSearchParams();
   const [data, setData] = useState<Delivery[]>([]);
   const [outlet, setOutlet] = useState<Outlet | null>(null);
 
@@ -124,6 +126,15 @@ export default function OutletDeliveryReportPage() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
+
+  // Global Search membuka DO tertentu berdasarkan ID, lalu memfilter nomor DO
+  // setelah daftar dokumen outlet selesai dimuat.
+  useEffect(() => {
+    const deliveryId = Number(searchParams.get("deliveryId") || 0);
+    if (!deliveryId || !data.length) return;
+    const target = data.find((item) => item.id === deliveryId);
+    if (target) setSearch(target.number);
+  }, [searchParams, data]);
 
   // =====================================================
   // NOTIFICATION

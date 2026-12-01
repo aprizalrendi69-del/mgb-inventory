@@ -161,10 +161,8 @@ type PriceChangeInfo = {
   number?: string | null;
 };
 
-function displayPurchaseQty(value: number, unit?: string | null) {
-  if (/^(kg|kilogram)$/i.test(String(unit ?? "").trim())) {
-    return Math.round((value + Number.EPSILON) * 100) / 100;
-  }
+function displayPurchaseQty(value: number, _unit?: string | null) {
+  // Display the stored quantity without rounding decimal places.
   return value;
 }
 

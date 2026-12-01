@@ -4,7 +4,6 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
@@ -277,9 +276,12 @@ function isCentralRole(role: string) {
 
   return [
     "ADMIN",
+    "ADMIN_PUSAT",
     "MANAGER",
+    "MANAGER_PUSAT",
     "PURCHASING",
     "GUDANG",
+    "ADMINISTRATOR",
   ].includes(normalized);
 }
 
@@ -725,9 +727,6 @@ export default function OutletInventoryPage() {
   const [showInfo, setShowInfo] =
     useState(false);
 
-  const autoSelectDone =
-    useRef(false);
-
   /*
    * =======================================================
    * USER / SESSION
@@ -787,82 +786,102 @@ export default function OutletInventoryPage() {
       selectedOutletId: string,
       silent = false,
     ) => {
-      try {
-        if (silent) {
-          setRefreshing(true);
-        } else {
-          setLoading(true);
-        }
+      let shouldShowLoading = false;
 
+      try {
         setError("");
 
         let currentUser = user;
+        if (!currentUser) currentUser = await loadCurrentUser();
+        if (!currentUser) return;
 
-        if (!currentUser) {
-          currentUser =
-            await loadCurrentUser();
+        const currentRole = normalizeRole(currentUser.role);
+        const locked = isLockedOutletRole(currentRole);
+        const userCanSelect = isCentralRole(currentRole) || !locked;
+
+        setCanSelectOutlet(userCanSelect);
+
+        if (locked) {
+          if (!currentUser.outletId) {
+            throw new Error("Akun ini belum terhubung dengan outlet.");
+          }
+          selectedOutletId = String(currentUser.outletId);
+          setOutletId(selectedOutletId);
         }
 
-        if (!currentUser) {
+        // Pengguna pusat hanya mengambil daftar outlet pada saat halaman dibuka.
+        // Data inventory tidak diminta sampai pengguna memilih outlet.
+        if (userCanSelect && !selectedOutletId) {
+          setLoading(false);
+          setRefreshing(false);
+          setOutletId("");
+          setSelectedOutlet(null);
+          setRows([]);
+          setSummary(DEFAULT_SUMMARY);
+
+          const params = new URLSearchParams();
+          params.set("month", selectedMonth);
+
+          const response = await fetch(
+            `/api/outlet/inventory?${params.toString()}`,
+            { method: "GET", cache: "no-store" },
+          );
+
+          if (response.status === 401) {
+            router.push("/login");
+            return;
+          }
+
+          const result = (await response.json()) as ApiResponse & {
+            data?: InventoryRow[] | { outlets?: Outlet[]; items?: Outlet[] };
+            result?: { outlets?: Outlet[] };
+          };
+
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || "Gagal mengambil daftar outlet.");
+          }
+
+          const nestedData = result.data as unknown;
+          const nestedOutlets =
+            nestedData && typeof nestedData === "object" && !Array.isArray(nestedData)
+              ? (nestedData as { outlets?: Outlet[]; items?: Outlet[] }).outlets ??
+                (nestedData as { outlets?: Outlet[]; items?: Outlet[] }).items
+              : undefined;
+
+          const availableOutlets = Array.isArray(result.outlets)
+            ? result.outlets
+            : Array.isArray(nestedOutlets)
+              ? nestedOutlets
+              : Array.isArray(result.result?.outlets)
+                ? result.result.outlets
+                : [];
+
+          setOutlets(
+            availableOutlets
+              .filter((item) => item && item.id != null)
+              .map((item) => ({
+                id: Number(item.id),
+                code: String(item.code ?? ""),
+                name: String(item.name ?? ""),
+              })),
+          );
+
+          const apiRole = normalizeRole(result.role);
+          if (apiRole && !currentUser.role) setRole(apiRole);
           return;
         }
 
-        const currentRole =
-          normalizeRole(
-            currentUser.role,
-          );
+        shouldShowLoading = !silent;
+        if (silent) setRefreshing(true);
+        else setLoading(true);
 
-        const locked =
-          isLockedOutletRole(
-            currentRole,
-          );
-
-        const centralUser =
-          isCentralRole(currentRole);
-
-        const userCanSelect =
-          centralUser ||
-          !locked;
-
-        setCanSelectOutlet(
-          userCanSelect,
-        );
-
-        if (
-          locked &&
-          currentUser.outletId
-        ) {
-          selectedOutletId =
-            String(
-              currentUser.outletId,
-            );
-
-          setOutletId(
-            selectedOutletId,
-          );
-        }
-
-        const params =
-          new URLSearchParams();
-
-        params.set(
-          "month",
-          selectedMonth,
-        );
-
-        if (selectedOutletId) {
-          params.set(
-            "outletId",
-            selectedOutletId,
-          );
-        }
+        const params = new URLSearchParams();
+        params.set("month", selectedMonth);
+        params.set("outletId", selectedOutletId);
 
         const response = await fetch(
           `/api/outlet/inventory?${params.toString()}`,
-          {
-            method: "GET",
-            cache: "no-store",
-          },
+          { method: "GET", cache: "no-store" },
         );
 
         if (response.status === 401) {
@@ -870,178 +889,82 @@ export default function OutletInventoryPage() {
           return;
         }
 
-        const result =
-          (await response.json()) as ApiResponse;
+        const result = (await response.json()) as ApiResponse;
 
-        if (
-          !response.ok ||
-          !result.success
-        ) {
-          throw new Error(
-            result.message ||
-              "Gagal mengambil data Inventory Outlet.",
-          );
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Gagal mengambil data Inventory Outlet.");
         }
 
-        const availableOutlets =
-          result.outlets ?? [];
+        if (Array.isArray(result.outlets)) setOutlets(result.outlets);
 
-        setOutlets(
-          availableOutlets,
-        );
-
-        if (
-          userCanSelect &&
-          !selectedOutletId &&
-          availableOutlets.length > 0
-        ) {
-          const firstOutlet =
-            availableOutlets[0];
-
-          setOutletId(
-            String(firstOutlet.id),
-          );
-
-          setSelectedOutlet(
-            firstOutlet,
-          );
-
-          if (
-            !autoSelectDone.current
-          ) {
-            autoSelectDone.current =
-              true;
-
-            await loadData(
-              selectedMonth,
-              String(firstOutlet.id),
-              silent,
-            );
-
-            return;
-          }
-        }
-
-        if (
-          locked &&
-          currentUser.outletId
-        ) {
+        if (locked && currentUser.outletId) {
           const sessionOutlet =
-            availableOutlets.find(
-              (item) =>
-                item.id ===
-                currentUser?.outletId,
-            );
-
-          if (sessionOutlet) {
-            setSelectedOutlet(
-              sessionOutlet,
-            );
-          } else if (
-            result.outlet
-          ) {
-            setSelectedOutlet(
-              result.outlet,
-            );
-          }
-        } else if (
-          selectedOutletId
-        ) {
+            result.outlets?.find(
+              (item) => Number(item.id) === Number(currentUser?.outletId),
+            ) ??
+            result.outlet ??
+            currentUser.outlet ??
+            null;
+          setSelectedOutlet(sessionOutlet);
+        } else {
           const chosenOutlet =
-            availableOutlets.find(
-              (item) =>
-                String(item.id) ===
-                String(
-                  selectedOutletId,
-                ),
-            );
-
-          if (chosenOutlet) {
-            setSelectedOutlet(
-              chosenOutlet,
-            );
-          } else if (
-            result.outlet
-          ) {
-            setSelectedOutlet(
-              result.outlet,
-            );
-          }
+            result.outlets?.find(
+              (item) => String(item.id) === String(selectedOutletId),
+            ) ??
+            result.outlet ??
+            outlets.find((item) => String(item.id) === String(selectedOutletId)) ??
+            null;
+          setSelectedOutlet(chosenOutlet);
         }
 
-        const apiRole =
-          normalizeRole(
-            result.role,
-          );
+        const apiRole = normalizeRole(result.role);
+        if (apiRole && !currentUser.role) setRole(apiRole);
 
-        if (
-          apiRole &&
-          !currentUser.role
-        ) {
-          setRole(apiRole);
-        }
-
-        setRows(
-          result.data ?? [],
-        );
-
-        setSummary(
-          result.summary ??
-            DEFAULT_SUMMARY,
-        );
-
+        setRows(result.data ?? []);
+        setSummary(result.summary ?? DEFAULT_SUMMARY);
       } catch (err) {
         console.error(err);
-
         setError(
           err instanceof Error
             ? err.message
             : "Gagal mengambil data Inventory Outlet.",
         );
+        if (selectedOutletId) {
+          setRows([]);
+          setSummary(DEFAULT_SUMMARY);
+        }
       } finally {
-        setLoading(false);
+        if (shouldShowLoading) setLoading(false);
         setRefreshing(false);
       }
     },
-    [
-      user,
-      loadCurrentUser,
-      router,
-    ],
+    [user, loadCurrentUser, router, outlets],
   );
 
   useEffect(() => {
-    loadData(
-      month,
-      outletId,
-    );
+    loadData(month, "");
+    // Bootstrap session dan daftar outlet; inventory menunggu pilihan manual.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleOutletChange = (
     value: string,
   ) => {
-    if (!canSelectOutlet) {
-      return;
-    }
+    if (!canSelectOutlet) return;
 
     setOutletId(value);
-
     const nextOutlet =
-      outlets.find(
-        (item) =>
-          String(item.id) ===
-          String(value),
-      ) ?? null;
+      outlets.find((item) => String(item.id) === String(value)) ?? null;
 
-    setSelectedOutlet(
-      nextOutlet,
-    );
+    setSelectedOutlet(nextOutlet);
+    setRows([]);
+    setSummary(DEFAULT_SUMMARY);
 
-    loadData(
-      month,
-      value,
-    );
+    if (value) {
+      loadData(month, value);
+    } else {
+      setLoading(false);
+    }
   };
 
   const handleMonthChange = (
@@ -1049,18 +972,14 @@ export default function OutletInventoryPage() {
   ) => {
     setMonth(value);
 
-    loadData(
-      value,
-      outletId,
-    );
+    if (outletId) {
+      loadData(value, outletId);
+    }
   };
 
   const handleRefresh = () => {
-    loadData(
-      month,
-      outletId,
-      true,
-    );
+    if (!outletId) return;
+    loadData(month, outletId, true);
   };
 
   // Hanya barang yang memiliki pergerakan StockCard pada periode terpilih.
@@ -2675,7 +2594,8 @@ export default function OutletInventoryPage() {
                   onClick={handleRefresh}
                   disabled={
                     loading ||
-                    refreshing
+                    refreshing ||
+                    !outletId
                   }
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
@@ -2698,6 +2618,7 @@ export default function OutletInventoryPage() {
                   onClick={exportPDF}
                   disabled={
                     loading ||
+                    !outletId ||
                     !filteredRows.length
                   }
                   title="Download PDF Inventory Outlet"
@@ -2718,6 +2639,7 @@ export default function OutletInventoryPage() {
                   onClick={exportCSV}
                   disabled={
                     loading ||
+                    !outletId ||
                     !filteredRows.length
                   }
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300"
@@ -2807,12 +2729,11 @@ export default function OutletInventoryPage() {
                       : "border-slate-200 bg-white text-slate-700 hover:border-emerald-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                   }`}
                 >
-                  {outlets.length ===
-                    0 && (
-                    <option value="">
-                      Loading outlet...
-                    </option>
-                  )}
+                  <option value="">
+                    {outlets.length === 0
+                      ? "Daftar outlet belum tersedia"
+                      : "Pilih outlet terlebih dahulu"}
+                  </option>
 
                   {outlets.map(
                     (outlet) => (
@@ -2838,7 +2759,9 @@ export default function OutletInventoryPage() {
 
               <div className="mt-2 text-[10px] text-slate-400 dark:text-slate-500">
                 {canSelectOutlet
-                  ? `${outlets.length} outlet tersedia untuk user pusat.`
+                  ? outlets.length > 0
+                    ? `${outlets.length} outlet tersedia. Pilih salah satu untuk memuat inventory.`
+                    : "Daftar outlet kosong dari API. Periksa respons /api/outlet/inventory."
                   : "Outlet mengikuti outlet yang tersimpan pada session user."}
               </div>
             </div>
@@ -3351,6 +3274,20 @@ export default function OutletInventoryPage() {
                   bulanan
                 </div>
 
+              </div>
+            </div>
+          ) : canSelectOutlet && !outletId ? (
+            <div className="flex min-h-[480px] items-center justify-center px-6">
+              <div className="max-w-md text-center">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[24px] border border-emerald-100 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300">
+                  <IconBuilding />
+                </div>
+                <h3 className="mt-5 text-xl font-black text-slate-800 dark:text-slate-100">
+                  Pilih Outlet Terlebih Dahulu
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-400 dark:text-slate-500">
+                  Pilih outlet pada filter di atas. Data inventory akan dimuat setelah outlet dipilih.
+                </p>
               </div>
             </div>
           ) : filteredRows.length ===

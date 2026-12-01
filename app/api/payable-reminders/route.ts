@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ALLOWED_ROLES = ["ADMIN", "MANAGER", "PURCHASING"] as const;
+const ALLOWED_ROLES = ["ADMIN", "MANAGER", "PURCHASING", "FINANCE"] as const;
 const REMINDER_DAYS = new Map<number, string>([
   [7, "H-7"],
   [3, "H-3"],

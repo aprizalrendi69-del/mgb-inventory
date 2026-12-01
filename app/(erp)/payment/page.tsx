@@ -985,6 +985,7 @@ export default function PaymentPage() {
       role === "ADMIN" ||
       role === "MANAGER" ||
       role === "PURCHASING" ||
+      role === "FINANCE" ||
       role === "ADMIN_PUSAT" ||
       role === "PUSAT_ADMIN" ||
       role === "SUPER_ADMIN" ||

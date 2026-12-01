@@ -385,10 +385,13 @@ export async function POST(req: NextRequest) {
           status: "SENT",
           remarks,
           items: {
-            create: finalItems.map((item) => ({
+            // Simpan harga yang benar-benar dipakai pada dokumen transfer.
+            // Prioritas: harga yang diinput saat transfer, lalu averageCost stok
+            // outlet asal, lalu purchasePrice master barang.
+            create: finalItems.map((item, index) => ({
               barangId: item.barangId,
               qty: item.qty,
-              unitPrice: item.unitPrice ?? 0,
+              unitPrice: stockData[index]?.averageCost ?? 0,
               receivedQty: 0,
             })),
           },

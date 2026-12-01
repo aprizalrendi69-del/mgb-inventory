@@ -2880,6 +2880,13 @@ export async function POST(
 
     }
 
+    if (isTopUp && accountId === null) {
+      return NextResponse.json(
+        { success: false, message: "Rekening tujuan Top Up wajib dipilih" },
+        { status: 400 }
+      );
+    }
+
     let account:
 
       | any
@@ -3005,11 +3012,23 @@ export async function POST(
       }
 
       /*
+      Untuk Top Up ADMIN / MANAGER / FINANCE, rekening tujuan
+      menjadi sumber kebenaran lokasi. Jangan gunakan lokasi tab aktif.
+      OUTLET_ADMIN tetap dikunci ke outlet dari session.
+      */
+      if (isTopUp && user.role !== Role.OUTLET_ADMIN) {
+        outletId = account.outletId;
+      }
 
-      ACCOUNT HARUS SAMA
+      if (isTopUp && user.role === Role.OUTLET_ADMIN && account.outletId !== Number(user.outletId)) {
+        return NextResponse.json(
+          { success: false, message: "OUTLET_ADMIN hanya dapat Top Up ke rekening outlet miliknya sendiri" },
+          { status: 403 }
+        );
+      }
 
-      DENGAN LOKASI TRANSAKSI
-
+      /*
+      ACCOUNT HARUS SAMA DENGAN LOKASI TRANSAKSI
       */
 
       if (

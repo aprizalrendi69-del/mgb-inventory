@@ -59,7 +59,7 @@ const fail = (message: string, status = 400) =>
   NextResponse.json({ success: false, message }, { status });
 
 const allowed = (user: any) =>
-  ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"].includes(
+  ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "FINANCE"].includes(
     String(user?.role).toUpperCase()
   );
 

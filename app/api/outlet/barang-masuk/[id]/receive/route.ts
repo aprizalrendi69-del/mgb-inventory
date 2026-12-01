@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
@@ -197,18 +198,13 @@ type ReceiveItemInput = {
 //
 // RECEIVE TIDAK BOLEH membuat tanggal transaksi baru.
 //
-// Contoh:
+// trxDate StockMutation harus menggunakan
+// currentTransactionDate.
 //
-// Delivery Date     = 25 Agustus 2026
-// Release           = 26 Agustus 2026
-// Receive           = 27 Agustus 2026
+// createdAt tetap menggunakan default Prisma
+// untuk mencatat waktu aktual penerimaan.
 //
-// Maka tanggal transaksi transfer tetap:
-//
-// 25 Agustus 2026
-//
-// Waktu aktual RECEIVE tetap dapat tercatat melalui
-// createdAt / timestamp audit apabila tersedia di schema.
+// transferDate tidak boleh diubah saat RECEIVE.
 // =====================================================
 
 export async function POST(
@@ -551,7 +547,7 @@ export async function POST(
 
     // ===================================================
     // 14. TRANSACTION
-    // ===================================================
+    // =====================================================
 
     const result =
       await prisma.$transaction(
@@ -573,15 +569,7 @@ export async function POST(
                   status: true,
                   outletId: true,
 
-                  // =========================================
-                  // TANGGAL TRANSAKSI
-                  // =========================================
-                  //
-                  // Tetap menggunakan tanggal yang dibuat
-                  // saat RELEASE.
-                  //
-                  // =========================================
-
+                  // TANGGAL TRANSAKSI SUMBER
                   transferDate: true,
                 },
               }
@@ -789,11 +777,6 @@ export async function POST(
                 voidReason:
                   item.voidReason,
               });
-
-              // Jangan:
-              // - update receivedQty
-              // - update stock
-              // - create mutation
 
               continue;
             }
@@ -1108,23 +1091,22 @@ export async function POST(
             // ===============================================
 
             const stockAfter =
-              stockBefore +
-              qtyToAdd;
+              roundQty(
+                stockBefore +
+                  qtyToAdd
+              );
 
             // ===============================================
             // STOCK MUTATION
             //
-            // HANYA QTY BARU.
+            // trxDate:
+            // tanggal transaksi sumber dari Delivery.
             //
-            // Tanggal transaksi sumber adalah:
+            // createdAt:
+            // tetap menggunakan default @default(now())
+            // untuk waktu aktual mutasi dibuat.
             //
-            // currentTransactionDate
-            //
-            // Namun StockMutation schema pada file ini
-            // tidak memiliki field tanggal transaksi yang
-            // dapat diisi secara eksplisit.
-            //
-            // Jangan membuat tanggal baru di sini.
+            // HANYA QTY BARU YANG DICATAT.
             // ===============================================
 
             if (
@@ -1133,6 +1115,9 @@ export async function POST(
               await tx.stockMutation.create(
                 {
                   data: {
+                    trxDate:
+                      currentTransactionDate,
+
                     outletId:
                       currentTransfer.outletId,
 
@@ -1286,10 +1271,6 @@ export async function POST(
           for (
             const item of finalItems
           ) {
-            // ===============================================
-            // VOID
-            // ===============================================
-
             if (
               item.voided === true
             ) {
@@ -1388,16 +1369,9 @@ export async function POST(
 
           // =================================================
           // UPDATE TRANSFER
-          // =================================================
-          //
-          // PENTING:
           //
           // Hanya status yang berubah.
-          //
           // transferDate TIDAK DIUBAH.
-          //
-          // Jadi partial receive berikutnya tetap memakai
-          // tanggal transaksi Delivery yang sama.
           //
           // =================================================
 
@@ -1458,10 +1432,6 @@ export async function POST(
 
             finalStatus,
 
-            // ===============================================
-            // TANGGAL TRANSAKSI
-            // ===============================================
-
             transactionDate:
               currentTransactionDate,
 
@@ -1516,10 +1486,6 @@ export async function POST(
 
         outlet:
           transfer.outlet.name,
-
-        // ===============================================
-        // TANGGAL TRANSAKSI
-        // ===============================================
 
         transactionDate:
           result.transactionDate,
@@ -1592,7 +1558,7 @@ export async function POST(
       "Tidak ada barang baru",
       "Status penerimaan",
       "Anda tidak boleh menerima",
-      "Barang ",
+      "Selisih qty penerimaan",
       "belum memiliki tanggal transaksi",
     ];
 

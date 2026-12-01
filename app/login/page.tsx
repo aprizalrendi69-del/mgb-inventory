@@ -188,6 +188,9 @@ export default function LoginPage() {
         case "ADMIN_OUTLET":
           destination = "/outlet/dashboard";
           break;
+        case "FINANCE":
+          destination = "/finance/dashboard";
+          break;
         default:
           destination = "/dashboard";
       }

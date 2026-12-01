@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -33,6 +34,7 @@ import {
   Warehouse,
   Weight,
   AlertTriangle,
+  X,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { jsPDF } from "jspdf";
@@ -199,10 +201,6 @@ async function readJson(response: Response): Promise<any> {
 
 /**
  * Mengambil array dari struktur response API.
- * Mendukung:
- * { success: true, data: [] }
- * { success: true, data: { outlets: [] } }
- * { success: true, outlets: [] }
  */
 function extractArray<T>(
   json: any,
@@ -244,6 +242,9 @@ export default function CuttingProcessPage() {
   const [barangs, setBarangs] = useState<Barang[]>([]);
   const [history, setHistory] = useState<Process[]>([]);
   const [stocks, setStocks] = useState<OutletStock[]>([]);
+  const [selectedHistoryMonth, setSelectedHistoryMonth] = useState(
+    today().slice(0, 7),
+  );
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -305,45 +306,28 @@ export default function CuttingProcessPage() {
         readJson(barangRes),
       ]);
 
-      // -------------------------------------------------
-      // VALIDASI API CUTTING
-      // -------------------------------------------------
-
       if (!meRes.ok || meJson.success === false) {
         const detail = String(meJson.detail || "").trim();
         const message = String(
           meJson.message || "Gagal mengambil data Cutting Process.",
         );
+
         throw new Error(
           `${message} (HTTP ${meRes.status})${detail ? `: ${detail}` : ""}`,
         );
       }
 
-      // -------------------------------------------------
-      // VALIDASI API OUTLET
-      // -------------------------------------------------
-
       if (!outletRes.ok || outletJson.success === false) {
         throw new Error(
-          outletJson.message ||
-            "Gagal mengambil daftar outlet.",
+          outletJson.message || "Gagal mengambil daftar outlet.",
         );
       }
-
-      // -------------------------------------------------
-      // VALIDASI API BARANG
-      // -------------------------------------------------
 
       if (!barangRes.ok || barangJson.success === false) {
         throw new Error(
-          barangJson.message ||
-            "Gagal mengambil daftar barang.",
+          barangJson.message || "Gagal mengambil daftar barang.",
         );
       }
-
-      // -------------------------------------------------
-      // USER SESSION
-      // -------------------------------------------------
 
       const current = meJson.user as Me | undefined;
 
@@ -354,10 +338,6 @@ export default function CuttingProcessPage() {
       }
 
       setMe(current);
-
-      // -------------------------------------------------
-      // NORMALISASI OUTLET
-      // -------------------------------------------------
 
       const rawOutlets = extractArray<Outlet>(
         outletJson,
@@ -390,10 +370,6 @@ export default function CuttingProcessPage() {
 
       setOutlets(normalizedOutlets);
 
-      // -------------------------------------------------
-      // NORMALISASI BARANG
-      // -------------------------------------------------
-
       const rawBarangs = extractArray<Barang>(
         barangJson,
         ["barangs", "items"],
@@ -412,10 +388,6 @@ export default function CuttingProcessPage() {
 
       setBarangs(normalizedBarangs);
 
-      // -------------------------------------------------
-      // HISTORI CUTTING
-      // -------------------------------------------------
-
       const historyData = Array.isArray(meJson.data)
         ? meJson.data
         : Array.isArray(meJson.history)
@@ -423,10 +395,6 @@ export default function CuttingProcessPage() {
           : [];
 
       setHistory(historyData);
-
-      // -------------------------------------------------
-      // OUTLET STOCK
-      // -------------------------------------------------
 
       const stockData =
         meJson.stocks ??
@@ -446,10 +414,6 @@ export default function CuttingProcessPage() {
           "Histori berhasil dimuat, tetapi stok outlet gagal dimuat.",
         );
       }
-
-      // -------------------------------------------------
-      // OUTLET SESSION
-      // -------------------------------------------------
 
       if (current.outletId) {
         const sessionOutletId = String(current.outletId);
@@ -506,13 +470,6 @@ export default function CuttingProcessPage() {
   // INITIAL LOAD
   // =====================================================
 
-  /**
-   * PENTING:
-   * Sebelumnya load() sudah dibuat dengan useCallback,
-   * tetapi tidak pernah dipanggil ketika halaman dibuka.
-   *
-   * Akibatnya loading awal dapat terus berjalan.
-   */
   useEffect(() => {
     void load();
   }, [load]);
@@ -529,29 +486,54 @@ export default function CuttingProcessPage() {
 
     try {
       const width = 80;
+
       const pageHeights = items.map((item) => {
         const lines = item.lines || [];
         const note = String(item.note || "");
-        const noteLineCount = note ? Math.max(1, Math.ceil(note.length / 38)) : 0;
+        const noteLineCount = note
+          ? Math.max(1, Math.ceil(note.length / 38))
+          : 0;
+
         const outputLineCount = lines.reduce((total, line) => {
-          const name = String(line.barang?.name || outputLabel(line.outputType));
+          const name = String(
+            line.barang?.name || outputLabel(line.outputType),
+          );
+
           return total + Math.max(1, Math.ceil(name.length / 34));
         }, 0);
-        return Math.max(210, 205 + outputLineCount * 8 + lines.length * 4 + noteLineCount * 4);
+
+        return Math.max(
+          210,
+          205 +
+            outputLineCount * 8 +
+            lines.length * 4 +
+            noteLineCount * 4,
+        );
       });
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: [width, pageHeights[0]], compress: true });
+
+      const doc = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: [width, pageHeights[0]],
+        compress: true,
+      });
 
       items.forEach((item, index) => {
-        if (index > 0) doc.addPage([width, pageHeights[index]], "portrait");
+        if (index > 0) {
+          doc.addPage([width, pageHeights[index]], "portrait");
+        }
+
         const margin = 5;
         const contentWidth = width - margin * 2;
         const lines = item.lines || [];
         const note = String(item.note || "");
+
         const green = [35, 83, 59] as [number, number, number];
         const ink = [35, 39, 36] as [number, number, number];
         const muted = [112, 119, 113] as [number, number, number];
         const rule = [190, 197, 191] as [number, number, number];
         const amber = [143, 96, 42] as [number, number, number];
+
         const inputQtyValue = number(item.inputQty);
         const mainTotal = number(item.saleableQty);
         const shrinkage = number(item.shrinkageQty);
@@ -559,15 +541,28 @@ export default function CuttingProcessPage() {
         const lossTotal = shrinkage + trimming;
         const allocated = mainTotal + lossTotal;
         const inputCost = inputQtyValue * number(item.inputUnitCost);
-        const yieldRate = inputQtyValue > 0 ? (mainTotal / inputQtyValue) * 100 : 0;
+        const yieldRate =
+          inputQtyValue > 0
+            ? (mainTotal / inputQtyValue) * 100
+            : 0;
+
         let y = 8;
 
-        const text = (value: string, x: number, yPos: number, size = 8, style: "normal" | "bold" = "normal", color: [number, number, number] = ink, options: Record<string, unknown> = {}) => {
+        const text = (
+          value: string,
+          x: number,
+          yPos: number,
+          size = 8,
+          style: "normal" | "bold" = "normal",
+          color: [number, number, number] = ink,
+          options: Record<string, unknown> = {},
+        ) => {
           doc.setFont("helvetica", style);
           doc.setFontSize(size);
           doc.setTextColor(...color);
           doc.text(value, x, yPos, options as any);
         };
+
         const separator = (yPos: number, dashed = false) => {
           doc.setDrawColor(...rule);
           doc.setLineWidth(0.25);
@@ -575,129 +570,335 @@ export default function CuttingProcessPage() {
           doc.line(margin, yPos, width - margin, yPos);
           doc.setLineDashPattern([], 0);
         };
-        const pair = (label: string, value: string, yPos: number, valueSize = 8) => {
+
+        const pair = (
+          label: string,
+          value: string,
+          yPos: number,
+          valueSize = 8,
+        ) => {
           text(label, margin, yPos, 7, "normal", muted);
-          text(value, width - margin, yPos, valueSize, "bold", ink, { align: "right" });
+          text(
+            value,
+            width - margin,
+            yPos,
+            valueSize,
+            "bold",
+            ink,
+            { align: "right" },
+          );
         };
-        const section = (label: string, yPos: number, color = green) => text(label, margin, yPos, 7, "bold", color);
+
+        const section = (
+          label: string,
+          yPos: number,
+          color = green,
+        ) => text(label, margin, yPos, 7, "bold", color);
+
         const fmtQty = (value: number) => `${qty(value)} kg`;
 
-        text("MGB INVENTORY", width / 2, y, 14, "bold", green, { align: "center" });
+        text("MGB INVENTORY", width / 2, y, 14, "bold", green, {
+          align: "center",
+        });
         y += 5;
-        text("CENTRAL KITCHEN  •  MANUFACTURING", width / 2, y, 6.5, "bold", muted, { align: "center" });
+
+        text(
+          "CENTRAL KITCHEN  •  MANUFACTURING",
+          width / 2,
+          y,
+          6.5,
+          "bold",
+          muted,
+          { align: "center" },
+        );
         y += 4;
-        text("BUKTI PROSES CUTTING", width / 2, y, 9, "bold", ink, { align: "center" });
+
+        text("BUKTI PROSES CUTTING", width / 2, y, 9, "bold", ink, {
+          align: "center",
+        });
         y += 4;
+
         separator(y, true);
         y += 5;
 
         text("NO. TRANSAKSI", margin, y, 6.5, "bold", muted);
         y += 4;
+
         text(item.number || "-", margin, y, 10, "bold", green);
         y += 6;
+
         pair("Tanggal", dateFormat(item.processDate), y);
         y += 4;
-        const outletLines = doc.splitTextToSize(String(item.outlet?.name || "-"), contentWidth - 19);
+
+        const outletLines = doc.splitTextToSize(
+          String(item.outlet?.name || "-"),
+          contentWidth - 19,
+        );
+
         text("Outlet", margin, y, 7, "normal", muted);
+
         doc.setFont("helvetica", "bold");
         doc.setFontSize(7.5);
         doc.setTextColor(...ink);
-        doc.text(outletLines, width - margin, y, { align: "right" });
+        doc.text(outletLines, width - margin, y, {
+          align: "right",
+        });
+
         y += Math.max(4, outletLines.length * 3.5);
+
         pair("Status", "SELESAI / POSTED", y);
         y += 5;
+
         separator(y);
         y += 5;
 
         section("BAHAN BAKU", y);
         y += 4;
-        const inputNameLines = doc.splitTextToSize(String(item.inputBarang?.name || "Bahan baku"), contentWidth);
+
+        const inputNameLines = doc.splitTextToSize(
+          String(item.inputBarang?.name || "Bahan baku"),
+          contentWidth,
+        );
+
         doc.setFont("helvetica", "bold");
         doc.setFontSize(8);
         doc.setTextColor(...ink);
         doc.text(inputNameLines, margin, y);
+
         y += inputNameLines.length * 3.8 + 1;
+
         pair("Jumlah masuk", fmtQty(inputQtyValue), y);
         y += 4;
+
         pair("Nilai bahan", money(inputCost), y);
         y += 5;
+
         separator(y, true);
         y += 5;
 
         section("HASIL PRODUKSI", y);
         y += 5;
+
         autoTable(doc, {
           startY: y,
           margin: { left: margin, right: margin },
           tableWidth: contentWidth,
           head: [["PRODUK / KATEGORI", "QTY", "TOTAL"]],
-          body: lines.length ? lines.map((line) => [`${String(line.barang?.name || outputLabel(line.outputType))}\n${outputLabel(line.outputType)}`, fmtQty(number(line.qty)), money(number(line.totalCost))]) : [["Tidak ada rincian hasil", "-", "-"]],
+          body: lines.length
+            ? lines.map((line) => [
+                `${String(
+                  line.barang?.name || outputLabel(line.outputType),
+                )}\n${outputLabel(line.outputType)}`,
+                fmtQty(number(line.qty)),
+                money(number(line.totalCost)),
+              ])
+            : [["Tidak ada rincian hasil", "-", "-"]],
           theme: "plain",
-          styles: { font: "helvetica", fontSize: 6.6, cellPadding: { top: 2, right: 0.7, bottom: 2, left: 0.7 }, textColor: ink, lineColor: rule, lineWidth: 0.15, overflow: "linebreak", valign: "middle" },
-          headStyles: { fillColor: [239, 244, 240], textColor: green, fontStyle: "bold", fontSize: 6 },
-          columnStyles: { 0: { cellWidth: 33 }, 1: { cellWidth: 15, halign: "right" }, 2: { cellWidth: 17, halign: "right" } },
-          didParseCell: (data: any) => { if (data.section === "body" && data.column.index === 0) data.cell.styles.fontStyle = "bold"; },
+          styles: {
+            font: "helvetica",
+            fontSize: 6.6,
+            cellPadding: {
+              top: 2,
+              right: 0.7,
+              bottom: 2,
+              left: 0.7,
+            },
+            textColor: ink,
+            lineColor: rule,
+            lineWidth: 0.15,
+            overflow: "linebreak",
+            valign: "middle",
+          },
+          headStyles: {
+            fillColor: [239, 244, 240],
+            textColor: green,
+            fontStyle: "bold",
+            fontSize: 6,
+          },
+          columnStyles: {
+            0: { cellWidth: 33 },
+            1: { cellWidth: 15, halign: "right" },
+            2: { cellWidth: 17, halign: "right" },
+          },
+          didParseCell: (data: any) => {
+            if (
+              data.section === "body" &&
+              data.column.index === 0
+            ) {
+              data.cell.styles.fontStyle = "bold";
+            }
+          },
         });
+
         y = (doc as any).lastAutoTable.finalY + 5;
+
         pair("Total hasil utama", fmtQty(mainTotal), y);
         y += 5;
+
         separator(y, true);
         y += 5;
 
         section("KEHILANGAN / SUSUT", y, amber);
         y += 5;
+
         pair("Penyusutan", fmtQty(shrinkage), y);
         y += 4;
+
         pair("Trimming", fmtQty(trimming), y);
         y += 4;
+
         pair("Total kehilangan", fmtQty(lossTotal), y);
         y += 5;
+
         separator(y);
         y += 5;
 
         doc.setFillColor(239, 244, 240);
-        doc.roundedRect(margin, y - 1, contentWidth, 35, 1.5, 1.5, "F");
+        doc.roundedRect(
+          margin,
+          y - 1,
+          contentWidth,
+          35,
+          1.5,
+          1.5,
+          "F",
+        );
+
         text("RINGKASAN PRODUKSI", margin + 3, y + 4, 7, "bold", green);
+
         text("Yield", margin + 3, y + 10, 7, "normal", muted);
-        text(`${qty(yieldRate)}%`, width - margin - 3, y + 10, 8, "bold", ink, { align: "right" });
-        text("Rekonsiliasi berat", margin + 3, y + 16, 7, "normal", muted);
-        text(fmtQty(allocated), width - margin - 3, y + 16, 8, "bold", ink, { align: "right" });
-        text("HPP hasil / kg", margin + 3, y + 22, 7, "normal", muted);
-        text(money(number(item.unitCostPerKg)), width - margin - 3, y + 22, 8, "bold", green, { align: "right" });
-        text("Nilai bahan baku", margin + 3, y + 28, 7, "normal", muted);
-        text(money(inputCost), width - margin - 3, y + 28, 8, "bold", ink, { align: "right" });
+        text(
+          `${qty(yieldRate)}%`,
+          width - margin - 3,
+          y + 10,
+          8,
+          "bold",
+          ink,
+          { align: "right" },
+        );
+
+        text(
+          "Rekonsiliasi berat",
+          margin + 3,
+          y + 16,
+          7,
+          "normal",
+          muted,
+        );
+        text(
+          fmtQty(allocated),
+          width - margin - 3,
+          y + 16,
+          8,
+          "bold",
+          ink,
+          { align: "right" },
+        );
+
+        text(
+          "HPP hasil / kg",
+          margin + 3,
+          y + 22,
+          7,
+          "normal",
+          muted,
+        );
+        text(
+          money(number(item.unitCostPerKg)),
+          width - margin - 3,
+          y + 22,
+          8,
+          "bold",
+          green,
+          { align: "right" },
+        );
+
+        text(
+          "Nilai bahan baku",
+          margin + 3,
+          y + 28,
+          7,
+          "normal",
+          muted,
+        );
+        text(
+          money(inputCost),
+          width - margin - 3,
+          y + 28,
+          8,
+          "bold",
+          ink,
+          { align: "right" },
+        );
+
         y += 40;
 
         if (note) {
           separator(y, true);
           y += 5;
+
           section("CATATAN", y);
           y += 4;
+
           const noteLines = doc.splitTextToSize(note, contentWidth);
+
           doc.setFont("helvetica", "normal");
           doc.setFontSize(7);
           doc.setTextColor(...ink);
           doc.text(noteLines, margin, y);
+
           y += noteLines.length * 3.5 + 4;
         }
 
         separator(y, true);
         y += 6;
-        text("Terima kasih", width / 2, y, 8, "bold", green, { align: "center" });
-        y += 4;
-        text("Dokumen internal • MGB Inventory", width / 2, y, 6, "normal", muted, { align: "center" });
-        y += 4;
-        text("Simpan struk ini sebagai bukti proses produksi", width / 2, y, 5.5, "normal", muted, { align: "center" });
 
+        text("Terima kasih", width / 2, y, 8, "bold", green, {
+          align: "center",
+        });
+        y += 4;
+
+        text(
+          "Dokumen internal • MGB Inventory",
+          width / 2,
+          y,
+          6,
+          "normal",
+          muted,
+          { align: "center" },
+        );
+        y += 4;
+
+        text(
+          "Simpan struk ini sebagai bukti proses produksi",
+          width / 2,
+          y,
+          5.5,
+          "normal",
+          muted,
+          { align: "center" },
+        );
       });
-      const safeName = (items.length === 1 ? String(items[0].number || "CUTTING") : "CUTTING-HISTORY")
+
+      const safeName = (
+        items.length === 1
+          ? String(items[0].number || "CUTTING")
+          : "CUTTING-HISTORY"
+      )
         .replace(/[^a-zA-Z0-9_-]+/g, "-")
         .replace(/^-+|-+$/g, "");
+
       doc.save(`Struk-Cutting-80mm-${safeName || "MGB"}.pdf`);
-      toast.success(`${items.length} struk ukuran 80 mm berhasil diunduh sebagai PDF.`);
+
+      toast.success(
+        `${items.length} struk ukuran 80 mm berhasil diunduh sebagai PDF.`,
+      );
     } catch (error) {
       console.error("DOWNLOAD CUTTING PDF:", error);
-      toast.error("Gagal membuat PDF. Pastikan jspdf dan jspdf-autotable sudah terpasang.");
+
+      toast.error(
+        "Gagal membuat PDF. Pastikan jspdf dan jspdf-autotable sudah terpasang.",
+      );
     }
   }, []);
 
@@ -709,6 +910,46 @@ export default function CuttingProcessPage() {
     "OUTLET_ADMIN",
     "STAFF_OUTLET",
   ].includes(String(me?.role).toUpperCase());
+
+  const historyMonthOptions = useMemo(() => {
+    const months = new Set<string>([today().slice(0, 7)]);
+
+    history.forEach((item) => {
+      const month = String(item.processDate || "").slice(0, 7);
+
+      if (/^\\d{4}-\\d{2}$/.test(month)) {
+        months.add(month);
+      }
+    });
+
+    return Array.from(months)
+      .sort((a, b) => b.localeCompare(a))
+      .map((value) => {
+        const [year, month] = value.split("-").map(Number);
+        const label = new Date(year, month - 1, 1).toLocaleDateString(
+          "id-ID",
+          { month: "long", year: "numeric" },
+        );
+
+        return { value, label };
+      });
+  }, [history]);
+
+  const filteredHistory = useMemo(
+    () =>
+      history
+        .filter(
+          (item) =>
+            String(item.processDate || "").slice(0, 7) ===
+            selectedHistoryMonth,
+        )
+        .sort(
+          (a, b) =>
+            new Date(b.processDate).getTime() -
+            new Date(a.processDate).getTime(),
+        ),
+    [history, selectedHistoryMonth],
+  );
 
   const outletStocks = useMemo(
     () =>
@@ -743,13 +984,17 @@ export default function CuttingProcessPage() {
 
   const inputRequested = number(inputQty);
   const manisRequested = number(hasil1Qty);
-  const pedasRequested = number(hasil2Qty);
+
+  // Hasil Cutting 2 hanya dihitung jika barangnya dipilih.
+  const pedasRequested = hasil2BarangId
+    ? number(hasil2Qty)
+    : 0;
+
   const shrinkageRequested = number(shrinkageQty);
 
   const saleableQty =
     manisRequested + pedasRequested;
 
-  // Trimming merupakan sisa otomatis.
   const rawTrimmingQty =
     inputRequested -
     saleableQty -
@@ -787,11 +1032,6 @@ export default function CuttingProcessPage() {
    * base unit (KG).
    *
    * JANGAN dibagi conversionRate lagi.
-   *
-   * Contoh:
-   * Qty input       = 10 KG
-   * Average cost    = Rp 50.000/KG
-   * Total bahan     = Rp 500.000
    */
   const inputAverageCostPerKg = selectedInputStock
     ? number(selectedInputStock.averageCost)
@@ -879,25 +1119,34 @@ export default function CuttingProcessPage() {
 
     if (saving) return;
 
+    // Hasil 1 wajib, Hasil 2 tidak wajib.
     if (
       !outletId ||
       !inputBarangId ||
       !hasil1BarangId ||
-      !hasil2BarangId ||
       !inputQty ||
-      !hasil1Qty ||
-      !hasil2Qty
+      !hasil1Qty
     ) {
       toast.error(
-        "Lengkapi outlet, barang, dan seluruh qty hasil cutting.",
+        "Lengkapi outlet, bahan baku, Hasil Cutting 1, dan qty-nya.",
+      );
+      return;
+    }
+
+    // Jika Hasil 2 dipilih, qty Hasil 2 wajib diisi.
+    if (hasil2BarangId && !hasil2Qty) {
+      toast.error(
+        "Qty Hasil Cutting 2 wajib diisi jika barang hasil 2 dipilih.",
       );
       return;
     }
 
     if (
-      hasil1BarangId === hasil2BarangId ||
+      (hasil2BarangId &&
+        hasil1BarangId === hasil2BarangId) ||
       inputBarangId === hasil1BarangId ||
-      inputBarangId === hasil2BarangId
+      (hasil2BarangId &&
+        inputBarangId === hasil2BarangId)
     ) {
       toast.error(
         "Barang bahan baku dan hasil cutting harus berbeda.",
@@ -914,11 +1163,11 @@ export default function CuttingProcessPage() {
       ].every(Number.isFinite) ||
       inputRequested <= 0 ||
       manisRequested <= 0 ||
-      pedasRequested <= 0 ||
+      (hasil2BarangId && pedasRequested <= 0) ||
       shrinkageRequested < 0
     ) {
       toast.error(
-        "Qty input dan hasil utama harus valid.",
+        "Qty input dan hasil cutting harus valid. Qty Hasil 2 hanya wajib jika barangnya dipilih.",
       );
       return;
     }
@@ -965,11 +1214,21 @@ export default function CuttingProcessPage() {
             outletId: Number(outletId),
             inputBarangId: Number(inputBarangId),
             manisBarangId: Number(hasil1BarangId),
-            pedasBarangId: Number(hasil2BarangId),
+
+            // Hasil 2 opsional.
+            // Jika tidak dipilih, kirim null dan qty 0.
+            pedasBarangId: hasil2BarangId
+              ? Number(hasil2BarangId)
+              : null,
+
             inputQty: inputRequested,
             manisQty: manisRequested,
-            pedasQty: pedasRequested,
+            pedasQty: hasil2BarangId
+              ? pedasRequested
+              : 0,
+
             shrinkageQty: shrinkageRequested,
+
             // Trimming dihitung ulang oleh API.
             // Tidak mengirim byproductQty.
             processDate,
@@ -1242,10 +1501,12 @@ export default function CuttingProcessPage() {
 
                           if (value === hasil1BarangId) {
                             setHasil1BarangId("");
+                            setHasil1Qty("");
                           }
 
                           if (value === hasil2BarangId) {
                             setHasil2BarangId("");
+                            setHasil2Qty("");
                           }
                         }}
                         required
@@ -1345,13 +1606,13 @@ export default function CuttingProcessPage() {
                 <FormSection
                   number="03"
                   title="Hasil Utama Cutting"
-                  description="Hanya kedua hasil utama ini yang akan menambah stok CK."
+                  description="Hasil Cutting 1 wajib. Hasil Cutting 2 opsional. Hanya hasil yang dipilih yang menambah stok CK."
                   icon={<Boxes size={17} />}
                 >
                   <div className="grid gap-3 lg:grid-cols-2">
                     <OutputInput
                       title="Hasil Cutting 1"
-                      subtitle="Produk utama 01"
+                      subtitle="Produk utama 01 · Wajib"
                       options={hasil1Options}
                       value={hasil1BarangId}
                       onChange={setHasil1BarangId}
@@ -1362,13 +1623,20 @@ export default function CuttingProcessPage() {
 
                     <OutputInput
                       title="Hasil Cutting 2"
-                      subtitle="Produk utama 02"
+                      subtitle="Produk utama 02 · Opsional"
                       options={hasil2Options}
                       value={hasil2BarangId}
-                      onChange={setHasil2BarangId}
+                      onChange={(value) => {
+                        setHasil2BarangId(value);
+
+                        if (!value) {
+                          setHasil2Qty("");
+                        }
+                      }}
                       qtyValue={hasil2Qty}
                       onQtyChange={setHasil2Qty}
                       placeholder="Pilih barang hasil 2..."
+                      optional
                     />
                   </div>
                 </FormSection>
@@ -1706,9 +1974,10 @@ export default function CuttingProcessPage() {
                 </button>
 
                 <p className="text-center text-[10px] leading-relaxed text-[#98A59D] dark:text-slate-300">
-                  Posting mengurangi bahan baku dan menambahkan hanya
-                  dua hasil utama ke OutletStock CK. Penyusutan dan
-                  trimming hanya masuk histori kehilangan.
+                  Posting mengurangi bahan baku dan menambahkan hasil
+                  utama yang dipilih ke OutletStock CK. Hasil Cutting 2
+                  opsional. Penyusutan dan trimming hanya masuk histori
+                  kehilangan.
                 </p>
               </div>
             </form>
@@ -1811,17 +2080,44 @@ export default function CuttingProcessPage() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={!history.length}
-                    onClick={() =>
-                      downloadTransactions(history)
-                    }
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#285C4A] px-3 py-2.5 text-[10px] font-extrabold text-white transition hover:bg-[#39785D] disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <Printer size={14} />
-                    Unduh Semua PDF
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="relative">
+                      <CalendarDays
+                        size={14}
+                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#789282]"
+                      />
+                      <select
+                        value={selectedHistoryMonth}
+                        onChange={(event) =>
+                          setSelectedHistoryMonth(event.target.value)
+                        }
+                        aria-label="Pilih bulan histori cutting"
+                        className="min-w-[170px] appearance-none rounded-xl border border-[#DCE8E0] dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 pl-9 pr-9 text-[10px] font-bold text-[#42634F] dark:text-slate-100 outline-none transition focus:border-[#6D9A82] focus:ring-4 focus:ring-[#6D9A82]/10"
+                      >
+                        {historyMonthOptions.map((month) => (
+                          <option key={month.value} value={month.value}>
+                            {month.label}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                        size={14}
+                        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#789282]"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={!filteredHistory.length}
+                      onClick={() =>
+                        downloadTransactions(filteredHistory)
+                      }
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#285C4A] px-3 py-2.5 text-[10px] font-extrabold text-white transition hover:bg-[#39785D] disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <Printer size={14} />
+                      Unduh PDF Bulan Terpilih
+                    </button>
+                  </div>
                 </div>
 
                 <div className="p-4">
@@ -1847,17 +2143,48 @@ export default function CuttingProcessPage() {
                         di sini.
                       </p>
                     </div>
+                  ) : filteredHistory.length === 0 ? (
+                    <div className="py-12 text-center">
+                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1F6F2] dark:bg-slate-800 text-[#8AA594]">
+                        <CalendarDays size={25} />
+                      </div>
+
+                      <p className="mt-3 text-sm font-bold text-[#587366] dark:text-slate-100">
+                        Belum Ada Cutting pada Bulan Ini
+                      </p>
+
+                      <p className="mt-1 text-[10px] text-[#A0AAA4] dark:text-slate-300">
+                        Tidak ada transaksi cutting pada{" "}
+                        {historyMonthOptions.find(
+                          (month) => month.value === selectedHistoryMonth,
+                        )?.label || selectedHistoryMonth}.
+                        Pilih bulan lain untuk melihat histori.
+                      </p>
+                    </div>
                   ) : (
-                    <div className="max-h-[900px] space-y-3 overflow-y-auto pr-1">
-                      {history.map((item) => (
-                        <HistoryCard
-                          key={item.id}
-                          item={item}
-                          onDownload={() =>
-                            downloadTransactions([item])
-                          }
-                        />
-                      ))}
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <p className="text-[10px] font-semibold text-[#82958A] dark:text-slate-300">
+                          Menampilkan {filteredHistory.length} transaksi
+                        </p>
+                        <p className="text-[10px] font-bold capitalize text-[#54745F] dark:text-emerald-300">
+                          {historyMonthOptions.find(
+                            (month) => month.value === selectedHistoryMonth,
+                          )?.label || selectedHistoryMonth}
+                        </p>
+                      </div>
+
+                      <div className="max-h-[900px] space-y-3 overflow-y-auto pr-1">
+                        {filteredHistory.map((item) => (
+                          <HistoryCard
+                            key={item.id}
+                            item={item}
+                            onDownload={() =>
+                              downloadTransactions([item])
+                            }
+                          />
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1935,6 +2262,7 @@ function OutputInput({
   qtyValue,
   onQtyChange,
   placeholder,
+  optional = false,
 }: {
   title: string;
   subtitle: string;
@@ -1944,6 +2272,7 @@ function OutputInput({
   qtyValue: string;
   onQtyChange: (value: string) => void;
   placeholder: string;
+  optional?: boolean;
 }) {
   return (
     <div className="rounded-2xl border border-[#E6ECE7] dark:border-slate-700 bg-white dark:bg-slate-900 p-4 transition hover:border-[#A9CBB3]">
@@ -1952,7 +2281,7 @@ function OutputInput({
           <Beef size={19} />
         </div>
 
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="text-sm font-extrabold text-[#365B45] dark:text-slate-100">
             {title}
           </p>
@@ -1961,6 +2290,12 @@ function OutputInput({
             {subtitle}
           </p>
         </div>
+
+        {optional && (
+          <span className="shrink-0 rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[9px] font-bold text-slate-500 dark:text-slate-300">
+            OPSIONAL
+          </span>
+        )}
       </div>
 
       <div className="space-y-3">
@@ -1971,12 +2306,27 @@ function OutputInput({
           options={options}
           value={value}
           onChange={onChange}
-          required
+          required={!optional}
         />
+
+        {optional && value && (
+          <button
+            type="button"
+            onClick={() => {
+              onChange("");
+              onQtyChange("");
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-3 py-2 text-[10px] font-bold text-red-600 dark:text-red-300 transition hover:bg-red-100 dark:hover:bg-red-950"
+          >
+            <X size={13} />
+            Hapus pilihan Hasil 2
+          </button>
+        )}
 
         <Field label="Hasil (KG)">
           <input
-            required
+            required={!!value}
+            disabled={optional && !value}
             min="0.001"
             step="0.001"
             type="number"
@@ -1984,10 +2334,17 @@ function OutputInput({
             onChange={(event) =>
               onQtyChange(event.target.value)
             }
-            placeholder="0.000"
+            placeholder={optional && !value ? "Pilih barang terlebih dahulu" : "0.000"}
             className={inputClass}
           />
         </Field>
+
+        {optional && !value && (
+          <p className="text-[10px] leading-relaxed text-[#96A39A] dark:text-slate-400">
+            Tidak perlu memilih barang atau mengisi qty jika proses
+            cutting hanya menghasilkan satu produk utama.
+          </p>
+        )}
       </div>
     </div>
   );

@@ -73,7 +73,9 @@ import { prisma } from "@/lib/prisma";
 
 const ALLOWED_ROLES = [
   "ADMIN",
+  "ADMIN_PUSAT",
   "MANAGER",
+  "MANAGER_PUSAT",
   "OUTLET_ADMIN",
 ];
 
@@ -471,29 +473,48 @@ export async function GET(
     }
 
     const requestedOutletId =
-      searchParams.get(
-        "outletId",
-      );
+      searchParams.get("outletId");
 
     /*
      * =======================================================
-     * OUTLET
+     * OUTLET LIST
      * =======================================================
-     */
-
-    let outletId: number | null =
-      null;
-
-    /*
-     * OUTLET_ADMIN:
-     * SELALU pakai outlet dari session.
      *
-     * Tidak boleh percaya outletId dari URL.
+     * Daftar outlet harus dikirim walaupun admin belum
+     * memilih outlet. Jangan memilih outlet otomatis.
      */
-    if (
-      user.role ===
-      "OUTLET_ADMIN"
-    ) {
+
+    const isOutletAdmin =
+      user.role === "OUTLET_ADMIN";
+
+    const outlets = await prisma.outlet.findMany({
+      where: isOutletAdmin
+        ? {
+            active: true,
+            id: user.outletId ?? -1,
+          }
+        : {
+            active: true,
+          },
+      orderBy: {
+        name: "asc",
+      },
+      select: {
+        id: true,
+        code: true,
+        name: true,
+      },
+    });
+
+    /*
+     * =======================================================
+     * RESOLVE OUTLET
+     * =======================================================
+     */
+
+    let outletId: number | null = null;
+
+    if (isOutletAdmin) {
       if (!user.outletId) {
         return NextResponse.json(
           {
@@ -501,81 +522,39 @@ export async function GET(
             message:
               "User Outlet Admin belum memiliki outlet.",
           },
-          {
-            status: 400,
-          },
+          { status: 400 },
         );
       }
 
-      outletId =
-        user.outletId;
-    } else {
-      /*
-       * ADMIN / MANAGER
-       */
+      outletId = user.outletId;
+    } else if (requestedOutletId) {
+      const parsedOutletId = Number(requestedOutletId);
 
-      if (requestedOutletId) {
-        const parsed =
-          Number(
-            requestedOutletId,
-          );
-
-        if (
-          Number.isInteger(
-            parsed,
-          ) &&
-          parsed > 0
-        ) {
-          outletId = parsed;
-        }
-      }
-
-      /*
-       * Jika belum memilih outlet,
-       * otomatis gunakan outlet aktif pertama.
-       */
-      if (!outletId) {
-        const firstOutlet =
-          await prisma.outlet.findFirst(
-            {
-              where: {
-                active: true,
-              },
-              orderBy: {
-                name: "asc",
-              },
-              select: {
-                id: true,
-              },
-            },
-          );
-
-        outletId =
-          firstOutlet?.id ??
-          null;
+      if (
+        Number.isInteger(parsedOutletId) &&
+        parsedOutletId > 0
+      ) {
+        outletId = parsedOutletId;
       }
     }
 
     /*
-     * Tidak ada outlet.
+     * Admin / Manager belum memilih outlet:
+     * kembalikan daftar outlet dan response inventory kosong.
+     *
+     * Tidak menjalankan query transaksi, perhitungan,
+     * ataupun penyimpanan snapshot sebelum outlet dipilih.
      */
     if (!outletId) {
       return NextResponse.json({
         success: true,
         outlet: null,
-        outlets: [],
+        outlets,
         period: {
           year,
           month,
-          value: periodValue(
-            year,
-            month,
-          ),
-          isCurrent:
-            isCurrentPeriod(
-              year,
-              month,
-            ),
+          value: periodValue(year, month),
+          isCurrent: isCurrentPeriod(year, month),
         },
         data: [],
         summary: {
@@ -588,6 +567,20 @@ export async function GET(
           emptyStockCount: 0,
         },
       });
+    }
+
+    /*
+     * Pastikan outlet yang diminta memang outlet aktif
+     * yang boleh dipilih oleh user.
+     */
+    if (!outlets.some((item) => item.id === outletId)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Outlet tidak ditemukan atau tidak memiliki akses.",
+        },
+        { status: 404 },
+      );
     }
 
     /*
@@ -622,48 +615,6 @@ export async function GET(
           status: 404,
         },
       );
-    }
-
-    /*
-     * =======================================================
-     * OUTLET LIST
-     * =======================================================
-     */
-
-    let outlets: Array<{
-      id: number;
-      code: string;
-      name: string;
-    }> = [];
-
-    if (
-      user.role ===
-      "OUTLET_ADMIN"
-    ) {
-      outlets = [
-        {
-          id: outlet.id,
-          code: outlet.code,
-          name: outlet.name,
-        },
-      ];
-    } else {
-      outlets =
-        await prisma.outlet.findMany(
-          {
-            where: {
-              active: true,
-            },
-            orderBy: {
-              name: "asc",
-            },
-            select: {
-              id: true,
-              code: true,
-              name: true,
-            },
-          },
-        );
     }
 
     /*

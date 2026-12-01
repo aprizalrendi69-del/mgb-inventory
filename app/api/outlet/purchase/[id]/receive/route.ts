@@ -17,10 +17,10 @@ function roundMoney(value: number) {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-function roundQty(value: number, unit?: string | null) {
-  const precision = /^(kg|kilogram)$/i.test(String(unit ?? "").trim()) ? 2 : 6;
-  const factor = 10 ** precision;
-  return Math.round((value + Number.EPSILON) * factor) / factor;
+function roundQty(value: number, _unit?: string | null) {
+  // Keep the exact decimal quantity from the purchase item.
+  // Quantity precision must not be rounded based on the unit.
+  return value;
 }
 
 function addDays(date: Date, days: number) {

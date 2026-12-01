@@ -151,6 +151,7 @@ export async function POST(
     if (
       user.role !== Role.ADMIN &&
       user.role !== Role.MANAGER &&
+      user.role !== Role.FINANCE &&
       user.role !== Role.OUTLET_ADMIN
     ) {
       return NextResponse.json(
@@ -383,6 +384,13 @@ export async function POST(
       );
     }
 
+    if (requestedAccountId === null) {
+      return NextResponse.json(
+        { success: false, message: "Rekening tujuan Top Up wajib dipilih" },
+        { status: 400 }
+      );
+    }
+
     // ===================================================
     // TRANSACTION
     // ===================================================
@@ -498,13 +506,11 @@ export async function POST(
             // -------------------------------------------
 
             if (
-              account.outletId !==
-              requestedOutletId
+              user.role === Role.OUTLET_ADMIN &&
+              account.outletId !== Number(user.outletId)
             ) {
               throw new Error(
-                account.outletId === null
-                  ? "Akun Petty Cash Pusat tidak sesuai dengan outlet transaksi"
-                  : "Akun Petty Cash Outlet tidak sesuai dengan outlet transaksi"
+                "OUTLET_ADMIN hanya dapat menggunakan rekening Petty Cash outlet miliknya sendiri"
               );
             }
 
@@ -568,6 +574,15 @@ export async function POST(
                 "OUTLET_ADMIN hanya dapat menggunakan akun Petty Cash outlet miliknya sendiri"
               );
             }
+          }
+
+          // ADMIN / MANAGER / FINANCE mengikuti rekening tujuan
+          // yang dipilih, bukan lokasi rekening yang sedang dibuka.
+          if (user.role !== Role.OUTLET_ADMIN) {
+            requestedOutletId = account.outletId;
+            outletName = account.outletId === null
+              ? "Pusat"
+              : (await tx.outlet.findUnique({ where: { id: account.outletId }, select: { name: true } }))?.name || "Outlet";
           }
 
           // =============================================

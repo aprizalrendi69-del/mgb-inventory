@@ -171,6 +171,15 @@ export default function OutletAdjustmentPage() {
   const [statusFilter, setStatusFilter] =
     useState("ALL");
 
+  // Default riwayat otomatis menampilkan bulan berjalan.
+  const [monthFilter, setMonthFilter] =
+    useState(() => {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(
+        now.getMonth() + 1
+      ).padStart(2, "0")}`;
+    });
+
   const [openForm, setOpenForm] =
     useState(false);
 
@@ -862,6 +871,51 @@ export default function OutletAdjustmentPage() {
     }
   }
 
+  // Gunakan bulan dari tanggal transaksi, bukan tanggal saat data dimuat.
+  function getAdjustmentMonth(value: string) {
+    if (!value) return "";
+
+    // Tanggal YYYY-MM-DD sudah merepresentasikan tanggal kalender.
+    const dateOnlyMatch = String(value).match(
+      /^(\d{4})-(\d{2})/
+    );
+
+    if (dateOnlyMatch) {
+      return `${dateOnlyMatch[1]}-${dateOnlyMatch[2]}`;
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    return `${date.getFullYear()}-${String(
+      date.getMonth() + 1
+    ).padStart(2, "0")}`;
+  }
+
+  const monthOptions = useMemo(() => {
+    const months = new Set<string>([monthFilter]);
+
+    data.forEach((row) => {
+      const month = getAdjustmentMonth(row.adjustmentDate);
+      if (month) months.add(month);
+    });
+
+    return Array.from(months)
+      .filter(Boolean)
+      .sort((a, b) => b.localeCompare(a));
+  }, [data, monthFilter]);
+
+  function formatMonthLabel(value: string) {
+    const [year, month] = value.split("-").map(Number);
+    const date = new Date(year, month - 1, 1);
+
+    return date.toLocaleDateString("id-ID", {
+      month: "long",
+      year: "numeric",
+    });
+  }
+
   const filteredData =
     useMemo(() => {
       const keyword =
@@ -915,9 +969,15 @@ export default function OutletAdjustmentPage() {
             ).toUpperCase() ===
               statusFilter;
 
+          const matchesMonth =
+            monthFilter === "ALL" ||
+            getAdjustmentMonth(row.adjustmentDate) ===
+              monthFilter;
+
           return (
             matchesSearch &&
-            matchesStatus
+            matchesStatus &&
+            matchesMonth
           );
         }
       );
@@ -925,10 +985,11 @@ export default function OutletAdjustmentPage() {
       data,
       search,
       statusFilter,
+      monthFilter,
     ]);
 
   const draftCount =
-    data.filter(
+    filteredData.filter(
       (row) =>
         String(
           row.status
@@ -937,7 +998,7 @@ export default function OutletAdjustmentPage() {
     ).length;
 
   const approvedCount =
-    data.filter(
+    filteredData.filter(
       (row) =>
         String(
           row.status
@@ -946,7 +1007,7 @@ export default function OutletAdjustmentPage() {
     ).length;
 
   const rejectedCount =
-    data.filter(
+    filteredData.filter(
       (row) =>
         String(
           row.status
@@ -955,7 +1016,7 @@ export default function OutletAdjustmentPage() {
     ).length;
 
   const totalItems =
-    data.reduce(
+    filteredData.reduce(
       (total, row) =>
         total +
         row.items.length,
@@ -1239,12 +1300,48 @@ export default function OutletAdjustmentPage() {
 
                 <p className="mt-0.5 text-xs text-slate-400">
                   {filteredData.length} transaksi ditampilkan
+                  {monthFilter !== "ALL" &&
+                    ` • ${formatMonthLabel(monthFilter)}`}
                   {totalItems > 0 &&
                     ` • ${totalItems} detail barang`}
                 </p>
               </div>
 
-              <div className="flex flex-col gap-2 sm:flex-row">
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <div className="relative">
+                  <CalendarDays
+                    size={15}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+                  <select
+                    value={monthFilter}
+                    onChange={(event) =>
+                      setMonthFilter(event.target.value)
+                    }
+                    aria-label="Filter bulan adjustment"
+                    className="h-10 min-w-[190px] appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-9 text-sm font-semibold capitalize text-slate-700 outline-none transition focus:border-slate-400 focus:bg-white focus:ring-4 focus:ring-slate-100"
+                  >
+                    <option value="ALL">Semua Bulan</option>
+                    {monthOptions.map((month) => (
+                      <option key={month} value={month}>
+                        {formatMonthLabel(month)}
+                        {month === (() => {
+                          const now = new Date();
+                          return `${now.getFullYear()}-${String(
+                            now.getMonth() + 1
+                          ).padStart(2, "0")}`;
+                        })()
+                          ? " (Bulan Berjalan)"
+                          : ""}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={14}
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+                </div>
+
                 <div className="relative min-w-[280px]">
                   <Search
                     size={16}

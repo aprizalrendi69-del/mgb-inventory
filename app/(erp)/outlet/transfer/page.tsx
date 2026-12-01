@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   CheckCircle2, Clock3, Package, Plus, RefreshCw, Search, Send, Truck, X,
   ArrowRight, MapPin, FileText, Layers3, Sparkles, Trash2, Eye, Receipt,
-  CalendarDays, Building2, CircleDollarSign, Info, AlertTriangle, FileDown,
+  CalendarDays, Building2, CircleDollarSign, Info, AlertTriangle, FileDown, Printer,
 } from "lucide-react";
 
 // =====================================================
@@ -587,6 +587,215 @@ export default function OutletTransferPage() {
     [filteredTransfers]
   );
 
+
+  // ===================================================
+  // THERMAL RECEIPT 80 MM
+  // ===================================================
+
+  async function downloadThermalReceipts(targetTransfers: Transfer[], mode: "single" | "bulk") {
+    if (exportingPdf || targetTransfers.length === 0) return;
+
+    try {
+      setExportingPdf(true);
+      const [{ jsPDF }, autoTableModule] = await Promise.all([
+        import("jspdf"),
+        import("jspdf-autotable"),
+      ]);
+      const autoTable = autoTableModule.default;
+      const generatedAt = new Date().toLocaleString("id-ID", {
+        day: "2-digit", month: "long", year: "numeric",
+        hour: "2-digit", minute: "2-digit",
+      });
+      const safeName = (value: string) => value
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
+
+      let doc: any = null;
+
+      targetTransfers.forEach((transfer, index) => {
+        const destination = transfer.destinationOutlet || transfer.outlet;
+        const remarksText = String(transfer.remarks || "-");
+        const estimatedRemarkLines = Math.max(1, Math.ceil(remarksText.length / 42));
+        const estimatedItemHeight = transfer.items.reduce((sum, item) => {
+          const nameLines = Math.max(1, Math.ceil(String(item.barang?.name || "").length / 36));
+          return sum + nameLines * 3.5 + 5.5;
+        }, 0);
+        const pageHeight = Math.max(225, Math.ceil(205 + estimatedItemHeight + estimatedRemarkLines * 4));
+
+        if (!doc) {
+          doc = new jsPDF({ orientation: "portrait", unit: "mm", format: [80, pageHeight], compress: true });
+        } else {
+          doc.addPage([80, pageHeight], "portrait");
+        }
+
+        const pdf = doc!;
+        const width = 80;
+        const center = width / 2;
+        const left = 5;
+        const right = 75;
+        const money = (value: number | null) => value === null ? "-" : formatCurrency(value);
+        const statusColor: [number, number, number] = transfer.status === "RECEIVED"
+          ? [22, 101, 52] : transfer.status === "PARTIAL" ? [180, 83, 9] : [29, 78, 216];
+
+        pdf.setFillColor(24, 53, 45);
+        pdf.rect(0, 0, width, 29, "F");
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(13);
+        pdf.text("MGB INVENTORY", center, 10, { align: "center" });
+        pdf.setFontSize(7);
+        pdf.setFont("helvetica", "normal");
+        pdf.text("STRUK TRANSFER OUTLET", center, 16, { align: "center" });
+        pdf.setTextColor(208, 229, 219);
+        pdf.setFontSize(6);
+        pdf.text("DOKUMEN PERPINDAHAN BARANG ANTAR OUTLET", center, 22, { align: "center" });
+
+        pdf.setTextColor(24, 53, 45);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(8);
+        pdf.text(String(transfer.number || "-"), center, 36, { align: "center" });
+        pdf.setDrawColor(24, 53, 45);
+        pdf.setLineWidth(0.35);
+        pdf.line(left, 40, right, 40);
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(6.5);
+        pdf.setTextColor(75, 85, 80);
+        pdf.text("TANGGAL", left, 46);
+        pdf.text(formatDate(transfer.transferDate), right, 46, { align: "right" });
+        pdf.text("DICETAK", left, 51);
+        pdf.text(generatedAt, right, 51, { align: "right" });
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setTextColor(24, 53, 45);
+        pdf.text("ASAL", left, 60);
+        pdf.text("TUJUAN", left, 73);
+        pdf.setFont("helvetica", "normal");
+        pdf.setTextColor(51, 65, 60);
+        const sourceName = transfer.sourceOutlet?.name || "-";
+        const destinationName = destination?.name || "-";
+        pdf.text(pdf.splitTextToSize(sourceName, 65), left, 64);
+        pdf.text(pdf.splitTextToSize(destinationName, 65), left, 77);
+
+        pdf.setDrawColor(205, 216, 210);
+        pdf.setLineDashPattern([1, 1], 0);
+        pdf.line(left, 83, right, 83);
+        pdf.setLineDashPattern([], 0);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(7);
+        pdf.setTextColor(24, 53, 45);
+        pdf.text("RINCIAN BARANG", left, 89);
+
+        const rows = transfer.items.length ? transfer.items.map((item, itemIndex) => {
+          const price = getItemPrice(item);
+          const total = getItemTotal(item);
+          return [
+            `${itemIndex + 1}. ${item.barang.name}\n${item.barang.code} · ${item.barang.unit}`,
+            formatNumber(item.qty),
+            money(price),
+            money(total),
+          ];
+        }) : [["Tidak ada rincian barang", "0", "-", "-"]];
+
+        autoTable(pdf, {
+          startY: 93,
+          margin: { left, right: 5, top: 4, bottom: 4 },
+          head: [["BARANG", "QTY", "HARGA", "TOTAL"]],
+          body: rows,
+          theme: "plain",
+          styles: {
+            font: "helvetica", fontSize: 5.6, cellPadding: 1.35,
+            textColor: [51, 65, 60], overflow: "linebreak", valign: "middle",
+            lineColor: [220, 228, 223], lineWidth: 0.12,
+          },
+          headStyles: {
+            fillColor: [24, 53, 45], textColor: [255, 255, 255],
+            fontStyle: "bold", fontSize: 5.3, cellPadding: 1.8,
+          },
+          columnStyles: {
+            0: { cellWidth: 31 },
+            1: { cellWidth: 8, halign: "right" },
+            2: { cellWidth: 13, halign: "right" },
+            3: { cellWidth: 13, halign: "right", fontStyle: "bold" },
+          },
+          didDrawPage: () => {},
+        });
+
+        const finalY = (pdf as any).lastAutoTable?.finalY || 100;
+        let y = finalY + 5;
+        pdf.setDrawColor(24, 53, 45);
+        pdf.setLineWidth(0.3);
+        pdf.line(left, y, right, y);
+        y += 6;
+        const totalValue = getTransferValue(transfer);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(7);
+        pdf.setTextColor(24, 53, 45);
+        pdf.text("TOTAL NILAI", left, y);
+        pdf.setFontSize(8);
+        pdf.text(money(totalValue), right, y, { align: "right" });
+        y += 7;
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(6.2);
+        pdf.setTextColor(75, 85, 80);
+        pdf.text(`Qty transfer : ${formatNumber(transfer.totalQty)}`, left, y); y += 4.5;
+        pdf.text(`Qty diterima : ${formatNumber(transfer.totalReceived)}`, left, y); y += 4.5;
+        pdf.text(`Sisa barang  : ${formatNumber(getTransferRemainingQty(transfer))}`, left, y); y += 6;
+
+        pdf.setFillColor(245, 248, 246);
+        pdf.roundedRect(left, y - 3.5, 70, 10, 1.5, 1.5, "F");
+        pdf.setTextColor(...statusColor);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(7);
+        pdf.text(`STATUS: ${getStatusLabel(transfer.status)}`, center, y + 2.5, { align: "center" });
+        y += 13;
+
+        pdf.setTextColor(75, 85, 80);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(6);
+        pdf.text("KETERANGAN", left, y); y += 4;
+        pdf.setFont("helvetica", "normal");
+        const remarkLines = pdf.splitTextToSize(remarksText, 69);
+        pdf.text(remarkLines, left, y);
+        y += remarkLines.length * 3.2 + 7;
+
+        pdf.setDrawColor(175, 190, 181);
+        pdf.setLineWidth(0.2);
+        pdf.line(left, y + 10, 35, y + 10);
+        pdf.line(45, y + 10, right, y + 10);
+        pdf.setFontSize(5.8);
+        pdf.setTextColor(90, 105, 96);
+        pdf.text("PENGIRIM", 20, y + 14, { align: "center" });
+        pdf.text("PENERIMA", 60, y + 14, { align: "center" });
+        pdf.setFontSize(5.2);
+        pdf.text("Tanda tangan / nama jelas", 20, y + 18, { align: "center" });
+        pdf.text("Tanda tangan / nama jelas", 60, y + 18, { align: "center" });
+        y += 24;
+
+        pdf.setDrawColor(205, 216, 210);
+        pdf.setLineDashPattern([1, 1], 0);
+        pdf.line(left, y, right, y);
+        pdf.setLineDashPattern([], 0);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(5.5);
+        pdf.setTextColor(125, 137, 130);
+        pdf.text("MGB INVENTORY · Dokumen internal", center, y + 5, { align: "center" });
+        pdf.text(`${index + 1} / ${targetTransfers.length}`, center, y + 9, { align: "center" });
+      });
+
+      if (!doc) return;
+      const fileName = mode === "single"
+        ? `Struk-Transfer-${safeName(targetTransfers[0].number)}-80mm.pdf`
+        : `Semua-Struk-Transfer-${safeName(selectedMonth === "CUSTOM" ? `${dateRange.from || "semua"}-${dateRange.to || "tanggal"}` : selectedMonth)}.pdf`;
+      doc.save(fileName);
+    } catch (error) {
+      console.error("Gagal membuat struk thermal:", error);
+      alert("Struk thermal gagal dibuat. Pastikan jspdf dan jspdf-autotable sudah terpasang.");
+    } finally {
+      setExportingPdf(false);
+    }
+  }
 
   // ===================================================
   // EXPORT PDF - MENGIKUTI FILTER YANG SEDANG AKTIF
@@ -1209,6 +1418,17 @@ export default function OutletTransferPage() {
               </div>
 
               <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => downloadThermalReceipts(filteredTransfers, "bulk")}
+                  disabled={exportingPdf || loading || filteredTransfers.length === 0}
+                  title="Gabungkan semua struk sesuai filter aktif menjadi satu PDF thermal 80 mm"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-4 text-sm font-extrabold text-white shadow-lg shadow-slate-200 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {exportingPdf ? <RefreshCw size={16} className="animate-spin" /> : <Printer size={16} />}
+                  Download Semua Struk
+                  <span className="rounded-md bg-white/15 px-1.5 py-0.5 text-[10px]">80 MM</span>
+                </button>
                 <button
                   type="button"
                   onClick={downloadTransferPdf}
@@ -1976,6 +2196,15 @@ export default function OutletTransferPage() {
               </div>
 
               <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => downloadThermalReceipts([detailTransfer], "single")}
+                  disabled={exportingPdf}
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-900 px-4 text-xs font-extrabold text-white shadow-lg shadow-emerald-100 transition hover:from-emerald-800 hover:to-emerald-950 disabled:opacity-50"
+                >
+                  {exportingPdf ? <RefreshCw size={15} className="animate-spin" /> : <Printer size={15} />}
+                  Cetak / Download Struk 80 mm
+                </button>
                 {detailTransfer.status === "SENT" &&
                   Number(detailTransfer.totalReceived || 0) === 0 && (
                     <button

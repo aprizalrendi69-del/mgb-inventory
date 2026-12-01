@@ -972,6 +972,14 @@ export default function UserPage() {
           icon: ShieldCheck,
         };
 
+      case "FINANCE":
+        return {
+          label: "FINANCE",
+          className:
+            "border-emerald-100 bg-emerald-50 text-emerald-700",
+          icon: ShieldCheck,
+        };
+
       case "PURCHASING":
         return {
           label: "PURCHASING",
@@ -1892,6 +1900,10 @@ export default function UserPage() {
 
                   <option value="MANAGER">
                     MANAGER
+                  </option>
+
+                  <option value="FINANCE">
+                    FINANCE
                   </option>
 
                   <option value="PURCHASING">

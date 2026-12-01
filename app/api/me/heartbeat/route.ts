@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
@@ -234,6 +233,17 @@ export async function POST() {
 
     if (updatedUser.count === 0) {
       return unauthorizedResponse();
+    }
+
+    // Presence untuk Live Monitoring ADMIN PUSAT.
+    const presenceModel = (prisma as any).userPresence;
+    if (presenceModel?.upsert) {
+      const now = new Date();
+      await presenceModel.upsert({
+        where: { userId: user.id },
+        create: { userId: user.id, lastHeartbeat: now, lastActivity: now },
+        update: { lastHeartbeat: now },
+      });
     }
 
     // -------------------------------------------------

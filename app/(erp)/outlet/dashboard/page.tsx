@@ -230,39 +230,81 @@ function useDashboardTheme() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    const updateTheme = () => {
-      const root = document.documentElement;
-      const body = document.body;
+    const root = document.documentElement;
+    const body = document.body;
+    const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
-      const isDark =
-        root.classList.contains("dark") ||
-        body.classList.contains("dark") ||
-        root.getAttribute("data-theme") === "dark" ||
-        body.getAttribute("data-theme") === "dark" ||
-        root.getAttribute("data-mode") === "dark" ||
-        body.getAttribute("data-mode") === "dark" ||
-        root.style.colorScheme === "dark" ||
-        body.style.colorScheme === "dark" ||
-        getComputedStyle(root).colorScheme === "dark";
+    const updateTheme = (systemPreferenceChanged = false) => {
+      const rootTheme = (
+        root.getAttribute("data-theme") ||
+        root.getAttribute("data-mode") ||
+        body.getAttribute("data-theme") ||
+        body.getAttribute("data-mode") ||
+        ""
+      ).toLowerCase();
 
-      setDark(isDark);
+      // Explicit data-theme/data-mode is treated as an intentional app override.
+      // Otherwise the browser/OS preference is the source of truth. Do not use
+      // the .dark/.light class here: theme classes can remain stale after the
+      // browser appearance changes and prevent the page from switching back.
+      const explicitTheme =
+        rootTheme === "dark"
+          ? true
+          : rootTheme === "light"
+            ? false
+            : null;
+
+      const inlineColorScheme =
+        root.style.colorScheme || body.style.colorScheme || "";
+
+      const explicitInlineTheme =
+        inlineColorScheme === "dark"
+          ? true
+          : inlineColorScheme === "light"
+            ? false
+            : null;
+
+      const nextDark =
+        explicitTheme !== null
+          ? explicitTheme
+          : explicitInlineTheme !== null
+            ? explicitInlineTheme
+            : colorScheme.matches;
+
+      setDark((current) => (current === nextDark ? current : nextDark));
     };
 
     updateTheme();
 
-    const observer = new MutationObserver(updateTheme);
-
-    observer.observe(document.documentElement, {
+    const observer = new MutationObserver(() => updateTheme());
+    observer.observe(root, {
       attributes: true,
-      attributeFilter: ["class", "data-theme", "data-mode", "style"],
+      attributeFilter: ["data-theme", "data-mode", "style"],
+    });
+    observer.observe(body, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-mode", "style"],
     });
 
-    observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ["class", "data-theme", "data-mode", "style"],
-    });
+    // React immediately when the browser switches either direction:
+    // dark -> light and light -> dark, without requiring a page refresh.
+    const handleColorSchemeChange = () => updateTheme(true);
 
-    return () => observer.disconnect();
+    if (typeof colorScheme.addEventListener === "function") {
+      colorScheme.addEventListener("change", handleColorSchemeChange);
+    } else {
+      colorScheme.addListener(handleColorSchemeChange);
+    }
+
+    return () => {
+      observer.disconnect();
+
+      if (typeof colorScheme.removeEventListener === "function") {
+        colorScheme.removeEventListener("change", handleColorSchemeChange);
+      } else {
+        colorScheme.removeListener(handleColorSchemeChange);
+      }
+    };
   }, []);
 
   return dark;
@@ -433,36 +475,36 @@ function MetricCard({
 }) {
   const palette = {
     emerald: {
-      border: dark ? "border-emerald-400/35" : "border-emerald-200",
+      border: dark ? "border-[#438A70]" : "border-emerald-200",
       icon: dark
         ? "bg-emerald-300/10 text-emerald-200"
         : "bg-emerald-50 text-emerald-700",
       value: dark ? "text-emerald-200" : "text-emerald-800",
-      line: "#6EE7B7",
+      line: dark ? "#FFD84D" : "#6EE7B7",
     },
     teal: {
-      border: dark ? "border-teal-300/25" : "border-teal-200",
+      border: dark ? "border-[#438A70]" : "border-teal-200",
       icon: dark
         ? "bg-teal-300/10 text-teal-200"
         : "bg-teal-50 text-teal-700",
       value: dark ? "text-teal-200" : "text-teal-800",
-      line: "#5EEAD4",
+      line: dark ? "#60A5FA" : "#5EEAD4",
     },
     blue: {
-      border: dark ? "border-blue-300/25" : "border-blue-200",
+      border: dark ? "border-[#438A70]" : "border-blue-200",
       icon: dark
         ? "bg-blue-300/10 text-blue-200"
         : "bg-blue-50 text-blue-700",
       value: dark ? "text-blue-200" : "text-blue-800",
-      line: "#93C5FD",
+      line: dark ? "#38BDF8" : "#93C5FD",
     },
     amber: {
-      border: dark ? "border-amber-300/25" : "border-amber-200",
+      border: dark ? "border-[#438A70]" : "border-amber-200",
       icon: dark
         ? "bg-amber-300/10 text-amber-200"
         : "bg-amber-50 text-amber-700",
       value: dark ? "text-amber-200" : "text-amber-800",
-      line: "#FCD34D",
+      line: dark ? "#FBBF24" : "#FCD34D",
     },
   };
 
@@ -627,8 +669,11 @@ function MovementChart({
     ].join(" ");
   };
 
-  const gridColor = dark ? "#304258" : "#e2e8f0";
-  const labelColor = dark ? "#94a3b8" : "#64748b";
+  const gridColor = dark ? "#31594E" : "#e2e8f0";
+  const labelColor = dark ? "#A7C4B8" : "#64748b";
+  const stockInColor = dark ? "#4ADEB5" : "#10b981";
+  const stockOutColor = dark ? "#F6C66A" : "#3b82f6";
+  const wasteColor = dark ? "#FB8295" : "#ef4444";
   const tooltipBg = dark ? "#111d2e" : "#ffffff";
   const tooltipBorder = dark ? "#34465c" : "#e2e8f0";
   const tooltipText = dark ? "#f1f5f9" : "#0f172a";
@@ -654,9 +699,9 @@ function MovementChart({
 
         <div className="flex flex-wrap gap-3">
           {[
-            { label: "Masuk", color: "#10b981" },
-            { label: "Keluar", color: "#3b82f6" },
-            { label: "Waste", color: "#ef4444" },
+            { label: "Masuk", color: stockInColor },
+            { label: "Keluar", color: stockOutColor },
+            { label: "Waste", color: wasteColor },
           ].map((item) => (
             <span
               key={item.label}
@@ -689,13 +734,13 @@ function MovementChart({
         >
           <defs>
             <linearGradient id="movementInGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#10b981" stopOpacity={dark ? "0.25" : "0.20"} />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+              <stop offset="0%" stopColor={stockInColor} stopOpacity={dark ? "0.28" : "0.20"} />
+              <stop offset="100%" stopColor={stockInColor} stopOpacity="0" />
             </linearGradient>
 
             <linearGradient id="movementOutGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3b82f6" stopOpacity={dark ? "0.20" : "0.15"} />
-              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+              <stop offset="0%" stopColor={stockOutColor} stopOpacity={dark ? "0.24" : "0.15"} />
+              <stop offset="100%" stopColor={stockOutColor} stopOpacity="0" />
             </linearGradient>
 
             <filter id="movementGlow">
@@ -759,7 +804,7 @@ function MovementChart({
           <path
             d={smoothPath("stockIn")}
             fill="none"
-            stroke="#10b981"
+            stroke={stockInColor}
             strokeWidth="8"
             strokeLinecap="round"
             opacity=".13"
@@ -769,7 +814,7 @@ function MovementChart({
           <path
             d={smoothPath("stockOut")}
             fill="none"
-            stroke="#3b82f6"
+            stroke={stockOutColor}
             strokeWidth="8"
             strokeLinecap="round"
             opacity=".12"
@@ -779,7 +824,7 @@ function MovementChart({
           <path
             d={smoothPath("waste")}
             fill="none"
-            stroke="#ef4444"
+            stroke={wasteColor}
             strokeWidth="2.5"
             strokeDasharray="7 6"
             strokeLinecap="round"
@@ -788,7 +833,7 @@ function MovementChart({
           <path
             d={smoothPath("stockIn")}
             fill="none"
-            stroke="#10b981"
+            stroke={stockInColor}
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -797,7 +842,7 @@ function MovementChart({
           <path
             d={smoothPath("stockOut")}
             fill="none"
-            stroke="#3b82f6"
+            stroke={stockOutColor}
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -833,16 +878,16 @@ function MovementChart({
                 )}
 
                 {[
-                  { value: item.stockIn, color: "#10b981" },
-                  { value: item.stockOut, color: "#3b82f6" },
-                  { value: item.waste, color: "#ef4444" },
+                  { value: item.stockIn, color: stockInColor },
+                  { value: item.stockOut, color: stockOutColor },
+                  { value: item.waste, color: wasteColor },
                 ].map((point, i) => (
                   <circle
                     key={i}
                     cx={x}
                     cy={getY(point.value)}
                     r={active ? 6 : 4}
-                    fill={dark ? "#17263a" : "#ffffff"}
+                    fill={dark ? "#0D2821" : "#ffffff"}
                     stroke={point.color}
                     strokeWidth={active ? 3 : 2.5}
                     filter={active ? "url(#movementShadow)" : undefined}
@@ -904,9 +949,9 @@ function MovementChart({
               />
 
               {[
-                { label: "Barang Masuk", value: hovered.stockIn, color: "#10b981" },
-                { label: "Barang Keluar", value: hovered.stockOut, color: "#3b82f6" },
-                { label: "Waste", value: hovered.waste, color: "#ef4444" },
+                { label: "Barang Masuk", value: hovered.stockIn, color: stockInColor },
+                { label: "Barang Keluar", value: hovered.stockOut, color: stockOutColor },
+                { label: "Waste", value: hovered.waste, color: wasteColor },
               ].map((item, index) => (
                 <g key={item.label}>
                   <circle cx="19" cy={51 + index * 26} r="4" fill={item.color} />
@@ -949,8 +994,8 @@ function MovementChart({
             label: "Barang Keluar",
             value: normalized[normalized.length - 1].stockOut,
             suffix: "keluar",
-            color: dark ? "text-blue-200" : "text-blue-800",
-            box: dark ? "border-blue-400/20 bg-blue-400/[.07]" : "border-blue-100 bg-blue-50/70",
+            color: dark ? "text-amber-200" : "text-blue-800",
+            box: dark ? "border-amber-300/25 bg-amber-300/[.08]" : "border-blue-100 bg-blue-50/70",
           },
           {
             label: "Waste",

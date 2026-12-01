@@ -620,8 +620,91 @@ async function buildPurchaseItems(
 async function buildTransferItems(
   transferItems: any[],
   outlet: { id: number; code: string },
-  transferId: number
+  transfer: {
+    id: number;
+    number?: string | null;
+    sourceOutletId?: number | null;
+    remarks?: string | null;
+  }
 ) {
+  // =====================================================
+  // HARGA TRANSFER DELIVERY ORDER PUSAT
+  //
+  // Nomor transfer DO pusat dapat berbentuk:
+  // - TRF-DO-DR-...
+  // - TRF-DO-...
+  //
+  // OutletTransferItem.unitPrice pada dokumen lama dapat 0,
+  // sedangkan harga resmi tersimpan pada DeliveryItem.price.
+  // Untuk transfer pusat, harga DeliveryItem harus menjadi
+  // sumber utama agar sama dengan detail Surat Jalan Pusat.
+  // Transfer antar outlet TIDAK menggunakan jalur ini.
+  // =====================================================
+  const transferNumber = String(transfer.number ?? "").trim();
+  const transferRemarks = String(transfer.remarks ?? "").trim();
+
+  // Ada dua format remarks yang pernah dibuat oleh alur pengiriman pusat:
+  // 1. "Pengiriman {nomor Delivery} dari gudang"
+  //    (format yang dibuat api/delivery/create-transfer-by-number)
+  // 2. "Pengiriman dari gudang - {nomor Delivery}"
+  //    (format lama/alternatif).
+  //
+  // Keduanya harus dikenali agar harga Barang Masuk Outlet selalu
+  // mengambil DeliveryItem.price yang sama dengan Surat Jalan.
+  const deliveryNumberFromRemarks =
+    transferRemarks.match(
+      /^pengiriman\s+(.+?)\s+dari\s+gudang(?:\s+pusat)?$/i
+    )?.[1] ??
+    transferRemarks.match(
+      /^pengiriman\s+dari\s+gudang(?:\s+pusat)?\s*-\s*(.+)$/i
+    )?.[1];
+
+  const isCentralDeliveryTransfer =
+    !transfer.sourceOutletId &&
+    (
+      /^TRF-DO-DR-/i.test(transferNumber) ||
+      /^TRF-DO-/i.test(transferNumber) ||
+      Boolean(deliveryNumberFromRemarks)
+    );
+
+  let sourceDeliveryItems: any[] = [];
+
+  if (isCentralDeliveryTransfer) {
+    // Remarks menjadi sumber utama karena transfer yang dibuat oleh
+    // create-transfer-by-number menyimpan nomor Delivery di tengah kalimat.
+    // Nomor transfer hanya menjadi fallback untuk format TRF-DO lama.
+    const deliveryNumber = String(
+      deliveryNumberFromRemarks ??
+        (
+          /^TRF-DO(?:-DR)?-/i.test(transferNumber)
+            ? transferNumber.replace(/^TRF-/i, "")
+            : ""
+        )
+    ).trim();
+
+    if (deliveryNumber) {
+      const sourceDelivery = await prisma.delivery.findFirst({
+        where: { number: deliveryNumber },
+        select: {
+          id: true,
+          number: true,
+          items: {
+            where: { voided: false },
+            select: {
+              id: true,
+              barangId: true,
+              qty: true,
+              price: true,
+              subtotal: true,
+            },
+          },
+        },
+      });
+
+      sourceDeliveryItems = sourceDelivery?.items ?? [];
+    }
+  }
+
   const builtItems = await Promise.all(
     transferItems.map(async (item) => {
       const qty = roundQty(
@@ -638,18 +721,46 @@ async function buildTransferItems(
         Number(item.unitPrice ?? 0)
       );
 
-      // Jika transfer dikirim tanpa harga (unitPrice = 0), gunakan
-      // harga transaksi masuk terakhir milik OUTLET TUJUAN untuk
-      // barang yang sama. Kartu dari dokumen transfer ini sendiri
-      // dikecualikan agar tidak membaca nilai yang sedang dihitung.
-      const price = storedPrice > 0
-        ? storedPrice
-        : await getLatestOutletStoredPrice(
-            outlet.id,
-            outlet.code,
-            item.barangId,
-            transferId,
-          );
+      // Harga resmi Delivery Order pusat harus mengalahkan
+      // OutletTransferItem.unitPrice dan fallback biaya outlet.
+      // Cocokkan berdasarkan barangId agar tidak tertukar antar item.
+      // Prioritaskan pasangan barang + qty agar item barang yang sama
+      // pada Delivery tidak tertukar bila tercatat lebih dari satu baris.
+      const sourceDeliveryItem =
+        sourceDeliveryItems.find(
+          (deliveryItem) =>
+            Number(deliveryItem.barangId) === Number(item.barangId) &&
+            Math.abs(
+              roundQty(Number(deliveryItem.qty ?? 0)) -
+              roundQty(Number(item.qty ?? 0))
+            ) <= 0.000001
+        ) ??
+        sourceDeliveryItems.find(
+          (deliveryItem) =>
+            Number(deliveryItem.barangId) === Number(item.barangId)
+        );
+
+      const deliveryPrice = roundMoney(
+        Number(sourceDeliveryItem?.price ?? 0)
+      );
+
+      // DeliveryItem.price hanya dipakai sebagai sumber utama jika
+      // nilainya benar-benar tersedia (> 0). Pada data transfer lama,
+      // DeliveryItem.price dapat 0 meskipun master barang memiliki harga.
+      // Jika harga Delivery 0/tidak ditemukan, lanjutkan ke harga transfer,
+      // lalu histori biaya outlet dan fallback purchasePrice barang.
+      // Transfer antar outlet tetap memakai unitPrice transfer.
+      const price =
+        isCentralDeliveryTransfer && deliveryPrice > 0
+          ? deliveryPrice
+          : storedPrice > 0
+            ? storedPrice
+            : await getLatestOutletStoredPrice(
+                outlet.id,
+                outlet.code,
+                item.barangId,
+                transfer.id,
+              );
 
       const subtotal = roundMoney(
         qty * price
@@ -1713,7 +1824,12 @@ async function createTransferResponse(
             id: transfer.outlet.id,
             code: transfer.outlet.code,
           },
-          transfer.id
+          {
+            id: transfer.id,
+            number: transfer.number,
+            sourceOutletId: transfer.sourceOutletId,
+            remarks: transfer.remarks,
+          }
         );
 
       // =================================================
@@ -2543,7 +2659,19 @@ export async function PATCH(
       // dan StockCard gudang agar laporan yang membaca Delivery ikut benar.
       let deliveryNumber: string | null = null;
       const remarks = String(transferItem.transfer.remarks || "").trim();
-      const deliveryMatch = remarks.match(/Pengiriman dari gudang\s*-\s*(.+)$/i);
+
+      // Dukung format aktual dari create-transfer-by-number:
+      // "Pengiriman {nomor Delivery} dari gudang",
+      // sekaligus format lama:
+      // "Pengiriman dari gudang - {nomor Delivery}".
+      const deliveryMatch =
+        remarks.match(
+          /^Pengiriman\\s+(.+?)\\s+dari\\s+gudang(?:\\s+pusat)?$/i
+        ) ??
+        remarks.match(
+          /^Pengiriman\\s+dari\\s+gudang(?:\\s+pusat)?\\s*-\\s*(.+)$/i
+        );
+
       if (!transferItem.transfer.sourceOutletId && deliveryMatch?.[1]) {
         deliveryNumber = deliveryMatch[1].trim();
       }

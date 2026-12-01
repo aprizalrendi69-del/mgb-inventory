@@ -1492,6 +1492,16 @@ export async function POST(
     const hasPayable =
       payableId !== null;
 
+    if (String(user.role) === "FINANCE" && !hasPayable) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "User FINANCE hanya dapat memproses pembayaran atas dokumen hutang yang sudah terbentuk.",
+        },
+        { status: 403 }
+      );
+    }
+
 
     /*
     ========================================================

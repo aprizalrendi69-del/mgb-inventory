@@ -395,9 +395,8 @@ export default function Header({ onMenuClick }: HeaderProps) {
   const [userRole, setUserRole] = useState<string | null>(null);
   const [userRoleLoading, setUserRoleLoading] = useState(true);
   const [isUserOnline, setIsUserOnline] = useState(false);
-
-  const [profilePhotoUrl, setProfilePhotoUrl] = useState<string | null>(null);
-  const [profileDisplayName, setProfileDisplayName] = useState("User");
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const currentUserIdRef = useRef<string | null>(null);
 
   const [companyBrand, setCompanyBrand] = useState<{
     name: string;
@@ -440,11 +439,117 @@ export default function Header({ onMenuClick }: HeaderProps) {
   const [filterOpen, setFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
+  // GLOBAL DOCUMENT SEARCH
+  const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
+  const [globalSearchQuery, setGlobalSearchQuery] = useState("");
+  const [globalSearchResults, setGlobalSearchResults] = useState<
+    Array<{
+      id: string;
+      title: string;
+      subtitle: string;
+      category: string;
+      href: string;
+      date?: string | null;
+    }>
+  >([]);
+  const [globalSearchLoading, setGlobalSearchLoading] = useState(false);
+  const [globalSearchError, setGlobalSearchError] = useState("");
+  const globalSearchRef = useRef<HTMLDivElement | null>(null);
+  const globalSearchInputRef = useRef<HTMLInputElement | null>(null);
+
+
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
   const [customStartDate, setCustomStartDate] = useState("");
   const [customEndDate, setCustomEndDate] = useState("");
 
   const [currentDateTime, setCurrentDateTime] = useState<Date | null>(null);
+
+
+  // =========================================================
+  // GLOBAL SEARCH
+  // =========================================================
+
+  useEffect(() => {
+    if (!globalSearchOpen) return;
+    const timer = window.setTimeout(() => globalSearchInputRef.current?.focus(), 80);
+    return () => window.clearTimeout(timer);
+  }, [globalSearchOpen]);
+
+  useEffect(() => {
+    const query = globalSearchQuery.trim();
+    if (!globalSearchOpen || query.length < 2) {
+      setGlobalSearchResults([]);
+      setGlobalSearchLoading(false);
+      setGlobalSearchError("");
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setGlobalSearchLoading(true);
+      setGlobalSearchError("");
+      try {
+        const response = await fetch(
+          `/api/global-search?q=${encodeURIComponent(query)}`,
+          {
+            method: "GET",
+            credentials: "include",
+            cache: "no-store",
+            headers: { Accept: "application/json" },
+            signal: controller.signal,
+          }
+        );
+        const payload = await response.json();
+        if (!response.ok || payload?.success !== true) {
+          throw new Error(payload?.message || "Pencarian gagal.");
+        }
+        setGlobalSearchResults(Array.isArray(payload.data) ? payload.data : []);
+      } catch (error) {
+        if ((error as Error)?.name !== "AbortError") {
+          setGlobalSearchError("Pencarian gagal dimuat. Coba lagi.");
+          setGlobalSearchResults([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) setGlobalSearchLoading(false);
+      }
+    }, 280);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [globalSearchQuery, globalSearchOpen]);
+
+  useEffect(() => {
+    if (!globalSearchOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        globalSearchRef.current &&
+        !globalSearchRef.current.contains(event.target as Node)
+      ) {
+        setGlobalSearchOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setGlobalSearchOpen(false);
+        setGlobalSearchQuery("");
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [globalSearchOpen]);
+
+  const openGlobalSearchResult = (href: string) => {
+    setGlobalSearchOpen(false);
+    setGlobalSearchQuery("");
+    setGlobalSearchResults([]);
+    router.push(href);
+  };
 
   // =========================================================
   // COMPANY BRAND
@@ -557,43 +662,23 @@ export default function Header({ onMenuClick }: HeaderProps) {
           .trim()
           .toUpperCase();
 
-        const photoCandidate =
-          user?.avatarUrl ??
-          user?.avatar ??
-          user?.profileImageUrl ??
-          user?.profileImage ??
-          user?.photoUrl ??
-          user?.photo ??
-          user?.imageUrl ??
-          user?.image ??
-          user?.picture ??
-          null;
-
-        const photo =
-          typeof photoCandidate === "string" && photoCandidate.trim()
-            ? photoCandidate.trim()
+        const currentId =
+          user?.id !== null && user?.id !== undefined
+            ? String(user.id).trim()
             : null;
-
-        const displayName = String(
-          user?.fullname ??
-            user?.fullName ??
-            user?.name ??
-            user?.username ??
-            "User"
-        ).trim();
 
         if (!cancelled) {
           setUserRole(role || null);
-          setProfilePhotoUrl(photo);
-          setProfileDisplayName(displayName || "User");
+          currentUserIdRef.current = currentId || null;
+          setCurrentUserId(currentId || null);
         }
       } catch (error) {
         console.error("[Header] Gagal mengambil data user:", error);
 
         if (!cancelled) {
           setUserRole(null);
-          setProfilePhotoUrl(null);
-          setProfileDisplayName("User");
+          currentUserIdRef.current = null;
+          setCurrentUserId(null);
         }
       } finally {
         if (!cancelled) setUserRoleLoading(false);
@@ -733,9 +818,42 @@ export default function Header({ onMenuClick }: HeaderProps) {
           throw new Error("Format respons /api/chat/users tidak sesuai");
         }
 
-        const currentlyOnline = payload.users.filter(
-          (user) => user && user.online === true
-        );
+        const apiCurrentUserId =
+          payload.currentUser?.id !== null &&
+          payload.currentUser?.id !== undefined
+            ? String(payload.currentUser.id).trim()
+            : "";
+
+        const ownId =
+          apiCurrentUserId || currentUserIdRef.current || currentUserId || "";
+
+        const ownUsername = String(
+          payload.currentUser?.username ?? ""
+        )
+          .trim()
+          .toLowerCase();
+
+        const currentlyOnline = payload.users.filter((user) => {
+          if (!user || user.online !== true) return false;
+
+          const onlineUserId = String(user.id ?? "").trim();
+          const onlineUsername = String(user.username ?? "")
+            .trim()
+            .toLowerCase();
+
+          if (ownId && onlineUserId && onlineUserId === ownId) return false;
+
+          if (
+            !ownId &&
+            ownUsername &&
+            onlineUsername &&
+            onlineUsername === ownUsername
+          ) {
+            return false;
+          }
+
+          return true;
+        });
 
         if (!cancelled) setOnlineUsers(currentlyOnline);
       } catch (error) {
@@ -785,6 +903,17 @@ export default function Header({ onMenuClick }: HeaderProps) {
   // =========================================================
 
   const isStaffOutlet = userRole === "STAFF_OUTLET";
+
+  useEffect(() => {
+    if (!isStaffOutlet) return;
+    setGlobalSearchOpen(false);
+    setGlobalSearchQuery("");
+    setGlobalSearchResults([]);
+    setNotificationOpen(false);
+    setFilterOpen(false);
+    setPushNotification(null);
+    setIslandAlertExpanded(false);
+  }, [isStaffOutlet]);
 
   const isStaffOutletAtManufacture =
     isStaffOutlet && pathname === "/manufacture";
@@ -1452,8 +1581,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
         );
       }
 
-      // Jangan langsung memuat ulang setelah DELETE: respons GET yang terlambat
-      // dapat mengisi kembali daftar dan membuat tombol Bersihkan terlihat gagal.
       setNotifications([]);
       setStatusActivities([]);
       setStatusUnreadIds(new Set());
@@ -1682,9 +1809,120 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 </div>
               </div>
             </div>
+          {/* GLOBAL SEARCH — tidak tersedia untuk STAFF_OUTLET */}
+          {!userRoleLoading && !isStaffOutlet && (
+          <div
+            ref={globalSearchRef}
+            className="relative z-[120] shrink-0"
+          >
+            <div
+              className={[
+                "relative flex h-10 items-center overflow-visible rounded-2xl",
+                "border border-white/50 bg-white/45 shadow-[0_5px_24px_rgba(15,23,42,0.07)]",
+                "backdrop-blur-2xl transition-[width,background,box-shadow] duration-300",
+                "dark:border-white/10 dark:bg-slate-900/45",
+                globalSearchOpen
+                  ? "w-[min(56vw,360px)] sm:w-[min(34vw,420px)]"
+                  : "w-10",
+              ].join(" ")}
+            >
+              <button
+                type="button"
+                aria-label={globalSearchOpen ? "Tutup pencarian global" : "Buka pencarian global"}
+                title="Cari dokumen"
+                onClick={() => {
+                  if (globalSearchOpen) {
+                    setGlobalSearchOpen(false);
+                    setGlobalSearchQuery("");
+                    setGlobalSearchResults([]);
+                  } else {
+                    setGlobalSearchOpen(true);
+                  }
+                }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-emerald-700 transition-colors hover:bg-emerald-500/10 dark:text-emerald-400"
+              >
+                {globalSearchOpen ? <X size={18} /> : <Search size={19} strokeWidth={2.4} />}
+              </button>
+
+              <div
+                className={[
+                  "min-w-0 flex-1 transition-all duration-300",
+                  globalSearchOpen ? "mr-3 opacity-100" : "pointer-events-none w-0 opacity-0",
+                ].join(" ")}
+              >
+                <input
+                  ref={globalSearchInputRef}
+                  value={globalSearchQuery}
+                  onChange={(event) => setGlobalSearchQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" && globalSearchResults[0]) {
+                      openGlobalSearchResult(globalSearchResults[0].href);
+                    }
+                  }}
+                  placeholder="Cari kode atau nama dokumen..."
+                  aria-label="Pencarian global dokumen"
+                  tabIndex={globalSearchOpen ? 0 : -1}
+                  className="h-9 w-full min-w-0 bg-transparent text-[12px] font-semibold text-slate-800 outline-none placeholder:font-medium placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-slate-500"
+                />
+              </div>
+            </div>
+
+            {globalSearchOpen && globalSearchQuery.trim().length >= 2 && (
+              <div className="absolute left-0 top-[calc(100%+10px)] z-[300] max-h-[min(68vh,520px)] w-[min(86vw,420px)] overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-[0_22px_70px_rgba(15,23,42,0.18)] backdrop-blur-2xl dark:border-slate-700/80 dark:bg-[#101a2b]/95">
+                <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-700/70">
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-slate-700 dark:text-slate-200">Hasil pencarian</p>
+                    <p className="mt-0.5 text-[10px] text-slate-400">Dokumen dan data di MGB ERP</p>
+                  </div>
+                  {globalSearchLoading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-500/25 border-t-emerald-600" />}
+                </div>
+
+                <div className="max-h-[420px] overflow-y-auto p-2">
+                  {globalSearchLoading && globalSearchResults.length === 0 ? (
+                    <div className="px-4 py-8 text-center text-xs text-slate-400">Sedang mencari data...</div>
+                  ) : globalSearchError ? (
+                    <div className="px-4 py-8 text-center text-xs text-rose-500">{globalSearchError}</div>
+                  ) : globalSearchResults.length === 0 ? (
+                    <div className="px-4 py-8 text-center">
+                      <Search size={22} className="mx-auto mb-2 text-slate-300 dark:text-slate-600" />
+                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Tidak ada hasil yang cocok</p>
+                      <p className="mt-1 text-[10px] text-slate-400">Coba kode dokumen atau kata kunci lain.</p>
+                    </div>
+                  ) : (
+                    globalSearchResults.map((result) => (
+                      <button
+                        type="button"
+                        key={result.id}
+                        onClick={() => openGlobalSearchResult(result.href)}
+                        className="group flex w-full items-start gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                      >
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                          <Search size={15} />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[12px] font-bold text-slate-800 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-300">{result.title}</span>
+                          <span className="mt-1 block truncate text-[10px] text-slate-500 dark:text-slate-400">{result.subtitle}</span>
+                          <span className="mt-1.5 inline-flex rounded-md bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">{result.category}</span>
+                        </span>
+                        <ChevronRight size={15} className="mt-2 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-600" />
+                      </button>
+                    ))
+                  )}
+                </div>
+                {globalSearchResults.length > 0 && (
+                  <div className="border-t border-slate-100 px-4 py-2 text-[9px] text-slate-400 dark:border-slate-700/70">
+                    Menampilkan maksimal 30 hasil · Tekan Enter untuk membuka hasil pertama
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+          )}
+
           </div>
 
-          {/* CENTER — DYNAMIC ISLAND */}
+          {/* CENTER — DYNAMIC ISLAND / NOTIFICATION CENTER */}
+          {!userRoleLoading && !isStaffOutlet && (
           <div
             ref={notificationRef}
             className="absolute left-1/2 top-1/2 z-[80] -translate-x-1/2 -translate-y-1/2"
@@ -1825,7 +2063,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 onClick={(event) => event.stopPropagation()}
                 className={[
                   "absolute left-1/2 top-[calc(100%+15px)] z-[90]",
-                  "flex max-h-[min(780px,calc(100dvh-100px))]",
+                  "flex max-h-[min(680px,calc(100dvh-90px))]",
                   "w-[min(540px,calc(100vw-20px))] -translate-x-1/2",
                   "flex-col overflow-hidden rounded-[28px]",
                   "border border-slate-200/90 bg-[#F8FAFC] text-slate-800",
@@ -1836,7 +2074,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 ].join(" ")}
               >
                 {/* PANEL HEADER */}
-                <div className="relative overflow-hidden border-b border-slate-200/80 bg-white px-5 pb-5 pt-5 dark:border-slate-700/80 dark:bg-[#14212D] sm:px-6">
+                <div className="relative shrink-0 overflow-hidden border-b border-slate-200/80 bg-white px-5 pb-5 pt-5 dark:border-slate-700/80 dark:bg-[#14212D] sm:px-6">
                   <div className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-emerald-300/20 blur-3xl dark:bg-emerald-400/10" />
                   <div className="pointer-events-none absolute -bottom-16 left-20 h-32 w-32 rounded-full bg-cyan-200/30 blur-3xl dark:bg-cyan-400/5" />
 
@@ -1876,10 +2114,10 @@ export default function Header({ onMenuClick }: HeaderProps) {
                       <X size={17} />
                     </button>
                   </div>
-                  </div>
+                </div>
 
                 {/* SEARCH & FILTER AREA */}
-                <div className="border-b border-slate-200/80 bg-white/90 px-5 py-4 dark:border-slate-700/80 dark:bg-[#111D29] sm:px-6">
+                <div className="shrink-0 border-b border-slate-200/80 bg-white/90 px-5 py-4 dark:border-slate-700/80 dark:bg-[#111D29] sm:px-6">
                   <div className="group flex h-11 items-center gap-2.5 rounded-[14px] border border-slate-200 bg-slate-50 px-3.5 transition-all focus-within:border-emerald-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-500/10 dark:border-slate-700 dark:bg-[#0D1721] dark:focus-within:border-emerald-500/60 dark:focus-within:bg-[#101D29] dark:focus-within:ring-emerald-500/10">
                     <Search
                       size={16}
@@ -2009,15 +2247,16 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
                 {/* ERROR MESSAGE */}
                 {notificationError && (
-                  <div className="mx-5 mt-3 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-[10px] leading-relaxed text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300 sm:mx-6">
+                  <div className="mx-5 mt-3 flex shrink-0 items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-[10px] leading-relaxed text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300 sm:mx-6">
                     <X size={14} className="mt-0.5 shrink-0" />
                     <span>{notificationError}</span>
                   </div>
                 )}
 
                 {/* NOTIFICATION LIST */}
-                <div className="min-h-0 flex-1 overflow-y-auto bg-[#F8FAFC] px-5 py-4 dark:bg-[#101923] sm:px-6">
-                  <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[#F8FAFC] px-5 py-4 dark:bg-[#101923] sm:px-6">
+                  {/* BAGIAN INI TETAP DIAM */}
+                  <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-700 dark:text-slate-200">
                         Aktivitas terbaru
@@ -2033,7 +2272,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                   </div>
 
                   {notificationLoading ? (
-                    <div className="flex flex-col items-center justify-center py-14">
+                    <div className="flex min-h-0 flex-1 flex-col items-center justify-center py-14">
                       <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-500/10">
                         <RotateCcw
                           size={21}
@@ -2049,7 +2288,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                     </div>
                   ) : filteredNotifications.length === 0 &&
                     statusActivities.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center rounded-[22px] border border-dashed border-slate-300 bg-white/70 px-5 py-12 text-center dark:border-slate-700 dark:bg-slate-900/30">
+                    <div className="flex min-h-0 flex-1 flex-col items-center justify-center rounded-[22px] border border-dashed border-slate-300 bg-white/70 px-5 py-12 text-center dark:border-slate-700 dark:bg-slate-900/30">
                       <div className="relative flex h-[68px] w-[68px] items-center justify-center rounded-[23px] border border-slate-200 bg-gradient-to-br from-white to-slate-100 text-slate-400 shadow-sm dark:border-slate-700 dark:from-slate-800 dark:to-slate-900 dark:text-slate-500">
                         <Bell size={27} strokeWidth={1.7} />
                         <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-emerald-100 text-emerald-700 dark:border-slate-900 dark:bg-emerald-500/20 dark:text-emerald-300">
@@ -2075,168 +2314,171 @@ export default function Header({ onMenuClick }: HeaderProps) {
                       )}
                     </div>
                   ) : (
-                    <div className="space-y-2.5">
-                      {filteredNotifications.map((item) => {
-                        const isUnread = item.read !== true && !item.readAt;
-                        const transferLabel = getTransferLabel(item);
-                        const purchaseLabel = getPurchaseLabel(item);
+                    /* HANYA DAFTAR KARTU YANG BISA DI-SCROLL */
+                    <div className="min-h-0 max-h-[300px] flex-1 overflow-y-auto overscroll-contain pr-1">
+                      <div className="space-y-2.5 pb-1">
+                        {filteredNotifications.map((item) => {
+                          const isUnread = item.read !== true && !item.readAt;
+                          const transferLabel = getTransferLabel(item);
+                          const purchaseLabel = getPurchaseLabel(item);
 
-                        return (
-                          <button
-                            key={`notification-${item.id}`}
-                            type="button"
-                            onClick={() => void openNotification(item)}
-                            className={[
-                              "group relative flex w-full items-start gap-3 overflow-hidden rounded-[18px] border p-3.5 text-left",
-                              "transition-all duration-200 hover:-translate-y-[1px]",
-                              "hover:border-emerald-300 hover:shadow-[0_8px_22px_rgba(15,118,110,0.08)]",
-                              "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50",
-                              isUnread
-                                ? "border-emerald-200/90 bg-gradient-to-r from-emerald-50/90 to-white dark:border-emerald-500/25 dark:from-emerald-500/[0.09] dark:to-[#172431]"
-                                : "border-slate-200/80 bg-white hover:bg-slate-50 dark:border-slate-700/80 dark:bg-[#172431] dark:hover:bg-[#1B2B3A]",
-                            ].join(" ")}
-                          >
-                            {isUnread && (
-                              <span className="absolute bottom-3 left-0 top-3 w-[3px] rounded-r-full bg-emerald-500" />
-                            )}
-
-                            <div
+                          return (
+                            <button
+                              key={`notification-${item.id}`}
+                              type="button"
+                              onClick={() => void openNotification(item)}
                               className={[
-                                "flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border",
-                                isDeliveryNotification(item)
-                                  ? "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-300"
-                                  : isTransferNotification(item)
-                                    ? "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300"
-                                    : "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300",
+                                "group relative flex w-full items-start gap-3 overflow-hidden rounded-[18px] border p-3.5 text-left",
+                                "transition-all duration-200 hover:-translate-y-[1px]",
+                                "hover:border-emerald-300 hover:shadow-[0_8px_22px_rgba(15,118,110,0.08)]",
+                                "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50",
+                                isUnread
+                                  ? "border-emerald-200/90 bg-gradient-to-r from-emerald-50/90 to-white dark:border-emerald-500/25 dark:from-emerald-500/[0.09] dark:to-[#172431]"
+                                  : "border-slate-200/80 bg-white hover:bg-slate-50 dark:border-slate-700/80 dark:bg-[#172431] dark:hover:bg-[#1B2B3A]",
                               ].join(" ")}
                             >
-                              {isDeliveryNotification(item) ? (
-                                <PackageCheck size={19} />
-                              ) : isTransferNotification(item) ? (
-                                <RotateCcw size={18} />
-                              ) : (
-                                <Bell size={18} />
+                              {isUnread && (
+                                <span className="absolute bottom-3 left-0 top-3 w-[3px] rounded-r-full bg-emerald-500" />
                               )}
+
+                              <div
+                                className={[
+                                  "flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border",
+                                  isDeliveryNotification(item)
+                                    ? "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-300"
+                                    : isTransferNotification(item)
+                                      ? "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300"
+                                      : "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300",
+                                ].join(" ")}
+                              >
+                                {isDeliveryNotification(item) ? (
+                                  <PackageCheck size={19} />
+                                ) : isTransferNotification(item) ? (
+                                  <RotateCcw size={18} />
+                                ) : (
+                                  <Bell size={18} />
+                                )}
+                              </div>
+
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-start justify-between gap-2">
+                                  <p className="min-w-0 flex-1 text-[11px] font-black leading-relaxed text-slate-800 dark:text-slate-100">
+                                    {item.title || "Pemberitahuan"}
+                                  </p>
+                                  {isUnread ? (
+                                    <span className="mt-1 flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-1 text-[8px] font-black uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                      Baru
+                                    </span>
+                                  ) : (
+                                    <span className="mt-1 shrink-0 text-[8px] font-semibold text-slate-400">
+                                      Dibaca
+                                    </span>
+                                  )}
+                                </div>
+
+                                <p className="mt-1.5 line-clamp-2 text-[10px] leading-[1.7] text-slate-500 dark:text-slate-400">
+                                  {item.message || item.description || "-"}
+                                </p>
+
+                                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                                  <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[9px] font-bold text-emerald-700 dark:text-emerald-400">
+                                    <Users size={11} className="shrink-0" />
+                                    <span className="truncate">
+                                      {getNotificationActor(item)}
+                                    </span>
+                                  </span>
+                                  <span className="inline-flex shrink-0 items-center gap-1 text-[9px] font-medium text-slate-400">
+                                    <Clock size={10} />
+                                    {formatRelativeTime(item.createdAt)}
+                                  </span>
+                                </div>
+
+                                {(transferLabel || purchaseLabel) && (
+                                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                                    {transferLabel && (
+                                      <span className="inline-flex items-center rounded-lg border border-violet-100 bg-violet-50 px-2 py-1 text-[8px] font-bold text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300">
+                                        {transferLabel}
+                                      </span>
+                                    )}
+                                    {purchaseLabel && (
+                                      <span className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 text-[8px] font-bold text-slate-600 dark:border-slate-600 dark:bg-slate-700/70 dark:text-slate-300">
+                                        {purchaseLabel}
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+
+                              <ChevronRight
+                                size={16}
+                                className="mt-3 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:text-slate-600 dark:group-hover:text-emerald-400"
+                              />
+                            </button>
+                          );
+                        })}
+
+                        {/* STATUS ACTIVITIES */}
+                        {statusActivities.map((activity) => (
+                          <button
+                            key={activity.id}
+                            type="button"
+                            onClick={() => {
+                              setStatusUnreadIds((previous) => {
+                                const next = new Set(previous);
+                                next.delete(activity.id);
+                                return next;
+                              });
+
+                              setNotificationOpen(false);
+                              router.push(`/status?post=${activity.postId}`);
+                            }}
+                            className={[
+                              "group flex w-full items-start gap-3 rounded-[18px] border p-3.5 text-left",
+                              "border-violet-200/80 bg-gradient-to-r from-violet-50/80 to-white",
+                              "transition-all duration-200 hover:-translate-y-[1px] hover:border-violet-300 hover:shadow-[0_8px_22px_rgba(124,58,237,0.07)]",
+                              "dark:border-violet-500/20 dark:from-violet-500/[0.08] dark:to-[#172431] dark:hover:border-violet-500/40",
+                            ].join(" ")}
+                          >
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-violet-200 bg-violet-100 text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/15 dark:text-violet-300">
+                              <MessageCircle size={18} />
                             </div>
 
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-start justify-between gap-2">
-                                <p className="min-w-0 flex-1 text-[11px] font-black leading-relaxed text-slate-800 dark:text-slate-100">
-                                  {item.title || "Pemberitahuan"}
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-[11px] font-black text-slate-800 dark:text-slate-100">
+                                  {activity.title}
                                 </p>
-                                {isUnread ? (
-                                  <span className="mt-1 flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-1 text-[8px] font-black uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                {statusUnreadIds.has(activity.id) && (
+                                  <span className="rounded-full bg-violet-100 px-2 py-1 text-[8px] font-black uppercase tracking-wider text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                                     Baru
-                                  </span>
-                                ) : (
-                                  <span className="mt-1 shrink-0 text-[8px] font-semibold text-slate-400">
-                                    Dibaca
                                   </span>
                                 )}
                               </div>
 
                               <p className="mt-1.5 line-clamp-2 text-[10px] leading-[1.7] text-slate-500 dark:text-slate-400">
-                                {item.message || item.description || "-"}
+                                {activity.actor}: {activity.message}
                               </p>
 
-                              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                                <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[9px] font-bold text-emerald-700 dark:text-emerald-400">
-                                  <Users size={11} className="shrink-0" />
-                                  <span className="truncate">
-                                    {getNotificationActor(item)}
-                                  </span>
-                                </span>
-                                <span className="inline-flex shrink-0 items-center gap-1 text-[9px] font-medium text-slate-400">
-                                  <Clock size={10} />
-                                  {formatRelativeTime(item.createdAt)}
-                                </span>
-                              </div>
-
-                              {(transferLabel || purchaseLabel) && (
-                                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                                  {transferLabel && (
-                                    <span className="inline-flex items-center rounded-lg border border-violet-100 bg-violet-50 px-2 py-1 text-[8px] font-bold text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300">
-                                      {transferLabel}
-                                    </span>
-                                  )}
-                                  {purchaseLabel && (
-                                    <span className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 text-[8px] font-bold text-slate-600 dark:border-slate-600 dark:bg-slate-700/70 dark:text-slate-300">
-                                      {purchaseLabel}
-                                    </span>
-                                  )}
-                                </div>
-                              )}
+                              <p className="mt-3 inline-flex items-center gap-1 text-[9px] font-medium text-slate-400">
+                                <Clock size={10} />
+                                {formatRelativeTime(activity.createdAt)}
+                              </p>
                             </div>
 
                             <ChevronRight
                               size={16}
-                              className="mt-3 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:text-slate-600 dark:group-hover:text-emerald-400"
+                              className="mt-3 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-violet-600 dark:text-slate-600 dark:group-hover:text-violet-400"
                             />
                           </button>
-                        );
-                      })}
-
-                      {/* STATUS ACTIVITIES */}
-                      {statusActivities.map((activity) => (
-                        <button
-                          key={activity.id}
-                          type="button"
-                          onClick={() => {
-                            setStatusUnreadIds((previous) => {
-                              const next = new Set(previous);
-                              next.delete(activity.id);
-                              return next;
-                            });
-
-                            setNotificationOpen(false);
-                            router.push(`/status?post=${activity.postId}`);
-                          }}
-                          className={[
-                            "group flex w-full items-start gap-3 rounded-[18px] border p-3.5 text-left",
-                            "border-violet-200/80 bg-gradient-to-r from-violet-50/80 to-white",
-                            "transition-all duration-200 hover:-translate-y-[1px] hover:border-violet-300 hover:shadow-[0_8px_22px_rgba(124,58,237,0.07)]",
-                            "dark:border-violet-500/20 dark:from-violet-500/[0.08] dark:to-[#172431] dark:hover:border-violet-500/40",
-                          ].join(" ")}
-                        >
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-violet-200 bg-violet-100 text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/15 dark:text-violet-300">
-                            <MessageCircle size={18} />
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <p className="text-[11px] font-black text-slate-800 dark:text-slate-100">
-                                {activity.title}
-                              </p>
-                              {statusUnreadIds.has(activity.id) && (
-                                <span className="rounded-full bg-violet-100 px-2 py-1 text-[8px] font-black uppercase tracking-wider text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
-                                  Baru
-                                </span>
-                              )}
-                            </div>
-
-                            <p className="mt-1.5 line-clamp-2 text-[10px] leading-[1.7] text-slate-500 dark:text-slate-400">
-                              {activity.actor}: {activity.message}
-                            </p>
-
-                            <p className="mt-3 inline-flex items-center gap-1 text-[9px] font-medium text-slate-400">
-                              <Clock size={10} />
-                              {formatRelativeTime(activity.createdAt)}
-                            </p>
-                          </div>
-
-                          <ChevronRight
-                            size={16}
-                            className="mt-3 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-violet-600 dark:text-slate-600 dark:group-hover:text-violet-400"
-                          />
-                        </button>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
 
                 {/* PANEL FOOTER */}
-                <div className="flex items-center justify-between gap-3 border-t border-slate-200/80 bg-white px-5 py-3.5 dark:border-slate-700/80 dark:bg-[#14212D] sm:px-6">
+                <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200/80 bg-white px-5 py-3.5 dark:border-slate-700/80 dark:bg-[#14212D] sm:px-6">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                       <Clock size={13} />
@@ -2267,6 +2509,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               </div>
             )}
           </div>
+          )}
 
           {/* RIGHT SIDE */}
           <div className="flex min-w-0 shrink-0 items-center gap-2">
@@ -2370,24 +2613,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 )}
               </div>
             </div>
-
-            {/* PROFILE PHOTO */}
-            {isUserOnline && profilePhotoUrl && (
-              <div
-                className="relative hidden h-10 w-10 shrink-0 rounded-full bg-white p-[2px] shadow-[0_0_18px_rgba(16,185,129,0.2)] ring-2 ring-emerald-500 ring-offset-2 ring-offset-white transition-all duration-300 sm:flex dark:bg-slate-900 dark:ring-offset-slate-950"
-                title={`${profileDisplayName} — Online`}
-                aria-label={`${profileDisplayName} sedang online`}
-              >
-                <img
-                  src={profilePhotoUrl}
-                  alt={`Foto profil ${profileDisplayName}`}
-                  className="h-full w-full rounded-full object-cover"
-                  referrerPolicy="no-referrer"
-                  onError={() => setProfilePhotoUrl(null)}
-                />
-                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 dark:border-slate-950" />
-              </div>
-            )}
 
             {/* LOGIN STATUS */}
             <div

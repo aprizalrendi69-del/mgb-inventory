@@ -6,11 +6,6 @@ export async function GET() {
     const today = new Date();
 
     const batches = await prisma.batchStock.findMany({
-      where: {
-        qty: {
-          gt: 0,
-        },
-      },
       include: {
         barang: true,
       },
@@ -21,25 +16,31 @@ export async function GET() {
 
     const data = batches.map((batch) => {
 
-      const sisaHari = Math.ceil(
-        (
-          batch.expiredDate.getTime() -
-          today.getTime()
-        ) / (1000 * 60 * 60 * 24)
-      );
+      // expiredDate nullable pada schema. Batch lama/koreksi transfer
+      // yang belum memiliki tanggal tetap ditampilkan dan tidak boleh
+      // membuat seluruh endpoint gagal.
+      const hasExpiredDate =
+        batch.expiredDate instanceof Date &&
+        !Number.isNaN(batch.expiredDate.getTime());
+
+      const sisaHari = hasExpiredDate
+        ? Math.ceil(
+            (batch.expiredDate!.getTime() - today.getTime()) /
+              (1000 * 60 * 60 * 24)
+          )
+        : 0;
 
       let status = "AMAN";
 
-      if (sisaHari < 0) {
-
+      if (!hasExpiredDate) {
+        // WARNING menandai batch yang perlu dilengkapi tanggal expired.
+        status = "WARNING";
+      } else if (sisaHari < 0) {
         status = "EXPIRED";
-
       } else if (
         sisaHari <= (batch.barang.expiredWarning ?? 30)
       ) {
-
         status = "WARNING";
-
       }
 
       return {
@@ -56,7 +57,7 @@ export async function GET() {
 
         qty: batch.qty,
 
-        expiredDate: batch.expiredDate,
+        expiredDate: hasExpiredDate ? batch.expiredDate!.toISOString() : "",
 
         sisaHari,
 

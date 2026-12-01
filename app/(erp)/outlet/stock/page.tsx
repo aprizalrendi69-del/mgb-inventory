@@ -144,6 +144,26 @@ type Stock = {
   lastReceivedDate?: string | null;
   lastReceivedSource?: string | null;
 
+  // Harga resmi dari GET /api/outlet/stock.
+  // latestPurchasePrice sudah memakai prioritas receipt outlet
+  // lalu fallback OutletBarang.harga.
+  price?: {
+    latestPurchasePrice: number | null;
+    latestPurchasePriceFormatted: string | null;
+    latestTransactionDate: string | null;
+    latestReceiptNumber: string | null;
+    latestSupplierId: number | null;
+    latestSupplier: {
+      id: number;
+      code: string | null;
+      name: string;
+    } | null;
+    source: "OutletReceiptItem.price" | "OutletBarang.harga" | "NO_PRICE";
+    hasTransaction: boolean;
+    masterPurchasePrice: number;
+    masterPurchasePriceFormatted: string | null;
+  };
+
   displayQty?: number;
   displayUnit?: string;
 
@@ -292,6 +312,12 @@ type HistoryResponse = {
 
 export default function OutletStockPage() {
   const [data, setData] = useState<Stock[]>([]);
+
+  // Nilai total resmi dari API Dashboard Outlet untuk memastikan
+  // KPI halaman Stock Outlet sama persis dengan Dashboard.
+  // null berarti gunakan kalkulasi lokal sebagai fallback.
+  const [dashboardStockValue, setDashboardStockValue] =
+    useState<number | null>(null);
 
   const [outlets, setOutlets] =
     useState<Outlet[]>([]);
@@ -701,389 +727,16 @@ export default function OutletStockPage() {
   }
 
   // =====================================================
-  // LOAD ALL ACTIVE TRANSACTION IDS
+  // HARGA TERAKHIR
   // =====================================================
   /*
-   * Barang dianggap AKTIF apabila barang tersebut mempunyai
-   * minimal satu history/transaksi pada outlet yang sedang
-   * ditampilkan.
-   *
-   * Jadi bukan berdasarkan:
-   *   stock > 0
-   *
-   * Karena barang yang pernah transaksi lalu stock menjadi 0
-   * tetap harus tampil sebagai barang aktif/transaksional.
-   *
-   * History diambil satu kali untuk outlet yang dipilih
-   * (atau seluruh outlet jika filter "Semua Outlet" aktif),
-   * kemudian barangId-nya dibuat Set.
+   * Harga tidak lagi dihitung dari Stock History. History memuat
+   * banyak jenis movement (transfer, delivery, adjustment, dll.)
+   * yang dapat membawa averageCost atau snapshot harga berbeda.
+   * Sumber harga tunggal mengikuti GET /api/outlet/stock:
+   * OutletReceiptItem.price terbaru per outlet + barang, lalu
+   * fallback OutletBarang.harga.
    */
-
-  async function loadActiveTransactionBarangIds(
-    targetOutlet: string
-  ): Promise<Set<number>> {
-    const activeIds = new Set<number>();
-
-    try {
-      const params =
-        new URLSearchParams();
-
-      if (targetOutlet) {
-        params.set(
-          "outletId",
-          targetOutlet
-        );
-      }
-
-      params.set(
-        "scope",
-        "ALL"
-      );
-
-      params.set(
-        "includeAll",
-        "true"
-      );
-
-      params.set(
-        "includeAllSources",
-        "true"
-      );
-
-      params.set(
-        "includeAllTypes",
-        "true"
-      );
-
-      params.set(
-        "direction",
-        "ALL"
-      );
-
-      /*
-       * Ambil cukup besar karena ini dipakai untuk
-       * menentukan barang aktif pada outlet.
-       */
-      params.set(
-        "limit",
-        "10000"
-      );
-
-      const res = await fetch(
-        `/api/outlet/stock/history?${params.toString()}`,
-        {
-          cache: "no-store",
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error(
-          "Gagal mengambil daftar transaksi stock outlet"
-        );
-      }
-
-      const result: HistoryResponse =
-        await res.json();
-
-      if (
-        !result?.success ||
-        !Array.isArray(result?.data)
-      ) {
-        throw new Error(
-          result?.message ||
-            "Response history stock tidak valid"
-        );
-      }
-
-      const requestedOutletId = targetOutlet
-        ? Number(targetOutlet)
-        : null;
-
-      for (const row of result.data) {
-        const barangId = Number(row?.barangId || 0);
-
-        if (barangId <= 0) {
-          continue;
-        }
-
-        /*
-         * outletId pada StockCard adalah outlet pemilik movement.
-         * Beberapa serializer hanya mengirim relasi outlet, sehingga
-         * keduanya diperiksa. Jika response tidak mengirim identitas
-         * outlet pada row, hasil tetap dipercaya karena request sudah
-         * dibatasi dengan outletId di server.
-         */
-        const rowOutletId = Number(
-          row?.outletId ??
-            row?.outlet?.id ??
-            0
-        );
-
-        if (
-          requestedOutletId !== null &&
-          rowOutletId > 0 &&
-          rowOutletId !== requestedOutletId
-        ) {
-          continue;
-        }
-
-        activeIds.add(barangId);
-      }
-    } catch (error) {
-      console.error(
-        "LOAD ACTIVE TRANSACTION BARANG ERROR:",
-        error
-      );
-
-      /*
-       * Jangan diam-diam menganggap semua barang aktif.
-       * Jika audit history gagal, loadStock akan menampilkan
-       * error sehingga user tidak melihat data yang misleading.
-       */
-      throw error;
-    }
-
-    return activeIds;
-  }
-
-  // =====================================================
-  // LAST RECEIVED TRANSACTION PRICE
-  // =====================================================
-  /*
-   * Harga yang ditampilkan di tabel bukan lagi semata-mata
-   * Barang.purchasePrice.
-   *
-   * Prioritas:
-   *   1. Harga transaksi IN terakhir yang sudah committed/received
-   *      dari SEMUA source history.
-   *   2. Jika transaksi tersebut tidak membawa field harga,
-   *      lanjut mencari transaksi IN berikutnya yang memiliki harga.
-   *   3. Jika tidak ada harga transaksi sama sekali, caller
-   *      menggunakan harga master Barang sebagai fallback.
-   *
-   * History API sengaja dibaca dengan includeAllSources=true
-   * agar Purchase/Receipt, transfer, delivery, manufacture,
-   * adjustment, dan source lain yang memang mengirim harga
-   * tidak terlewat hanya karena source tertentu difilter.
-   */
-
-  function readTransactionPrice(
-    row: HistoryRow
-  ): number {
-    const candidateRow =
-      row as HistoryRow & Record<string, unknown>;
-
-    const candidates: unknown[] = [
-      candidateRow.transactionUnitPrice,
-      candidateRow.unitPrice,
-      candidateRow.price,
-      candidateRow.purchasePrice,
-      candidateRow.costPrice,
-      candidateRow.averageCost,
-      candidateRow.hargaBeli,
-      candidateRow.harga,
-      candidateRow.transactionPrice,
-      (candidateRow as any).itemPrice,
-      (candidateRow as any).receiptPrice,
-      (candidateRow as any).cost,
-      (candidateRow as any).unitCost,
-      (candidateRow as any).purchase?.price,
-      (candidateRow as any).receiptItem?.price,
-      (candidateRow as any).purchaseItem?.price,
-      (candidateRow as any).transferItem?.price,
-      (candidateRow as any).deliveryItem?.price,
-      (candidateRow as any).manufactureItem?.price,
-      (candidateRow as any).item?.price,
-    ];
-
-    for (const candidate of candidates) {
-      if (
-        candidate === null ||
-        candidate === undefined ||
-        candidate === ""
-      ) {
-        continue;
-      }
-
-      const value = Number(candidate);
-
-      if (
-        Number.isFinite(value) &&
-        value > 0
-      ) {
-        return value;
-      }
-    }
-
-    return 0;
-  }
-
-  function isCommittedReceivedMovement(
-    row: HistoryRow
-  ): boolean {
-    const direction = String(
-      row?.direction || ""
-    )
-      .trim()
-      .toUpperCase();
-
-    if (direction !== "IN") {
-      return false;
-    }
-
-    const status = String(
-      row?.status || ""
-    )
-      .trim()
-      .toUpperCase();
-
-    /*
-     * Jika status eksplisit masih draft/pending/cancelled/rejected,
-     * jangan pernah dipakai sebagai harga terakhir.
-     * Status kosong dianggap committed karena row tersebut sudah
-     * menjadi movement IN pada history stock.
-     */
-    if (
-      [
-        "DRAFT",
-        "PENDING",
-        "WAITING",
-        "WAITING_APPROVAL",
-        "CANCELLED",
-        "CANCELED",
-        "REJECTED",
-        "VOID",
-      ].includes(status)
-    ) {
-      return false;
-    }
-
-    return true;
-  }
-
-  async function loadLatestReceivedTransactionPrices(
-    targetOutlet: string
-  ): Promise<Map<number, {
-    price: number;
-    date: string;
-    source: string;
-  }>> {
-    const latest = new Map<
-      number,
-      {
-        price: number;
-        date: string;
-        source: string;
-      }
-    >();
-
-    const params =
-      new URLSearchParams();
-
-    if (targetOutlet) {
-      params.set(
-        "outletId",
-        targetOutlet
-      );
-    }
-
-    params.set(
-      "scope",
-      "ALL"
-    );
-    params.set(
-      "includeAll",
-      "true"
-    );
-    params.set(
-      "includeAllSources",
-      "true"
-    );
-    params.set(
-      "includeAllTypes",
-      "true"
-    );
-    params.set(
-      "direction",
-      "IN"
-    );
-    params.set(
-      "limit",
-      "10000"
-    );
-
-    const res = await fetch(
-      `/api/outlet/stock/history?${params.toString()}`,
-      {
-        cache: "no-store",
-      }
-    );
-
-    const result: HistoryResponse =
-      await res.json();
-
-    if (
-      !res.ok ||
-      !result?.success ||
-      !Array.isArray(result?.data)
-    ) {
-      throw new Error(
-        result?.message ||
-          "Gagal mengambil harga transaksi received outlet"
-      );
-    }
-
-    for (const row of result.data) {
-      if (!isCommittedReceivedMovement(row)) {
-        continue;
-      }
-
-      const barangId = Number(
-        row?.barangId || 0
-      );
-
-      if (barangId <= 0) {
-        continue;
-      }
-
-      const price =
-        readTransactionPrice(row);
-
-      /*
-       * Tidak semua source mempunyai harga.
-       * Contoh transfer/delivery bisa hanya membawa qty.
-       * Row tanpa harga dilewati agar tidak menimpa harga
-       * transaksi terakhir yang valid.
-       */
-      if (price <= 0) {
-        continue;
-      }
-
-      const date = String(
-        row?.date || ""
-      );
-      const existing =
-        latest.get(barangId);
-
-      if (
-        !existing ||
-        new Date(date).getTime() >
-          new Date(existing.date).getTime()
-      ) {
-        latest.set(barangId, {
-          price,
-          date,
-          source: String(
-            row?.source ||
-              row?.type ||
-              "SYSTEM"
-          ),
-        });
-      }
-    }
-
-    return latest;
-  }
 
   // =====================================================
   // LOAD STOCK
@@ -1095,6 +748,7 @@ export default function OutletStockPage() {
     try {
       setLoading(true);
       setError("");
+      setDashboardStockValue(null);
 
       let targetOutlet = selectedOutlet;
 
@@ -1132,6 +786,39 @@ export default function OutletStockPage() {
           result.message ||
             "Gagal mengambil stock outlet"
         );
+      }
+
+      // Untuk ADMIN OUTLET, ambil angka valuasi langsung dari API
+      // Dashboard Outlet. Endpoint dashboard dan endpoint stock
+      // memakai outlet serta basis OutletStock yang sama.
+      // Jika endpoint dashboard tidak tersedia/ditolak, halaman tetap
+      // berjalan dengan kalkulasi fallback dari response stock.
+      if (isOutletAdmin(currentUser)) {
+        try {
+          const dashboardRes = await fetch(
+            "/api/outlet/dashboard",
+            { cache: "no-store" }
+          );
+
+          if (dashboardRes.ok) {
+            const dashboardResult = await dashboardRes.json();
+            const dashboardValue = Number(
+              dashboardResult?.data?.totalStockValue
+            );
+
+            if (
+              dashboardResult?.success === true &&
+              Number.isFinite(dashboardValue)
+            ) {
+              setDashboardStockValue(dashboardValue);
+            }
+          }
+        } catch (dashboardError) {
+          console.warn(
+            "LOAD OUTLET DASHBOARD STOCK VALUE ERROR:",
+            dashboardError
+          );
+        }
       }
 
       const stockRows = (
@@ -1182,62 +869,43 @@ export default function OutletStockPage() {
 
       /*
        * ===================================================
-       * 2. Ambil seluruh barang yang pernah bertransaksi
+       * 2. Gunakan seluruh baris OutletStock
        * ===================================================
+       *
+       * Jangan menyaring barang berdasarkan riwayat transaksi.
+       * Dashboard menghitung seluruh OutletStock untuk outlet ini.
+       * Jika halaman Stock hanya menampilkan barang yang pernah
+       * bertransaksi, total nilai Stock akan berbeda dari Dashboard.
        */
-
-      const activeBarangIds =
-        await loadActiveTransactionBarangIds(
-          targetOutlet
-        );
 
       /*
        * ===================================================
-       * 3. Ambil harga transaksi IN terakhir
+       * 3. Gunakan harga resmi dari API stock
        * ===================================================
        *
-       * Harga dicari dari history yang sudah menjadi movement
-       * IN/received dan mencakup SEMUA source.
+       * API mengirim price.latestPurchasePrice yang sudah dihitung
+       * berdasarkan OutletReceiptItem.price terbaru untuk kombinasi
+       * outlet + barang, dengan fallback OutletBarang.harga.
+       * Jangan mengambil harga dari Stock History karena history
+       * juga berisi transfer, delivery, adjustment, averageCost, dll.
        */
-      let latestReceivedPrices =
-        new Map<number, {
-          price: number;
-          date: string;
-          source: string;
-        }>();
-
-      try {
-        latestReceivedPrices =
-          await loadLatestReceivedTransactionPrices(
-            targetOutlet
-          );
-      } catch (priceError) {
-        /*
-         * Kegagalan lookup harga tidak boleh menghilangkan
-         * stock yang valid. Tabel tetap memakai harga master
-         * sebagai fallback.
-         */
-        console.error(
-          "LOAD LATEST RECEIVED PRICE ERROR:",
-          priceError
-        );
-      }
-
       const stockRowsWithLatestPrice =
         stockRows.map((row) => {
-          const latest =
-            latestReceivedPrices.get(
-              Number(row.barangId)
-            );
+          const apiPrice = row.price;
+          const latestPrice =
+            apiPrice?.latestPurchasePrice !== null &&
+            apiPrice?.latestPurchasePrice !== undefined &&
+            Number.isFinite(Number(apiPrice.latestPurchasePrice))
+              ? Number(apiPrice.latestPurchasePrice)
+              : 0;
 
           return {
             ...row,
-            lastReceivedPrice:
-              latest?.price || 0,
+            lastReceivedPrice: latestPrice > 0 ? latestPrice : 0,
             lastReceivedDate:
-              latest?.date || null,
+              apiPrice?.latestTransactionDate || null,
             lastReceivedSource:
-              latest?.source || null,
+              apiPrice?.source || "NO_PRICE",
           };
         });
 
@@ -1250,15 +918,10 @@ export default function OutletStockPage() {
        * pada outlet tersebut yang ditampilkan.
        */
 
-      const activeStockRows =
-        stockRowsWithLatestPrice.filter(
-          (item) =>
-            activeBarangIds.has(
-              Number(item.barangId)
-            )
-        );
-
-      setData(activeStockRows);
+      // Seluruh OutletStock ditampilkan agar total qty dan nilai
+      // stock pada halaman ini memakai basis data yang sama dengan
+      // Dashboard Outlet.
+      setData(stockRowsWithLatestPrice);
     } catch (error: any) {
       console.error(
         "LOAD OUTLET STOCK ERROR:",
@@ -1266,6 +929,7 @@ export default function OutletStockPage() {
       );
 
       setData([]);
+      setDashboardStockValue(null);
 
       setError(
         error?.message ||
@@ -1836,15 +1500,15 @@ export default function OutletStockPage() {
   // =====================================================
 
   const totalStock = useMemo(() => {
-    return filteredData.reduce(
+    return data.reduce(
       (total, item) =>
         total + Number(item.stock || 0),
       0
     );
-  }, [filteredData]);
+  }, [data]);
 
   const totalConvertedStock = useMemo(() => {
-    return filteredData.reduce(
+    return data.reduce(
       (total, item) =>
         total +
         Number(
@@ -1852,27 +1516,39 @@ export default function OutletStockPage() {
         ),
       0
     );
-  }, [filteredData]);
+  }, [data]);
 
   const totalStockValue = useMemo(() => {
-    return filteredData.reduce(
-      (total, item) => {
-        const stock = Number(
-          item.stock || 0
-        );
+    // KPI memakai angka API Dashboard agar tidak terjadi selisih
+    // akibat perhitungan ulang di sisi frontend.
+    if (
+      dashboardStockValue !== null &&
+      Number.isFinite(dashboardStockValue)
+    ) {
+      return dashboardStockValue;
+    }
 
-        const purchasePrice = Number(
-          item.barang?.purchasePrice || 0
+    // Fallback untuk role pusat atau ketika API Dashboard gagal.
+    return data.reduce(
+      (total, item) => {
+        const stock = Number(item.stock || 0);
+        const latestPrice = Number(
+          item.lastReceivedPrice ??
+            item.price?.latestPurchasePrice ??
+            0
         );
 
         return (
           total +
-          stock * purchasePrice
+          stock *
+            (Number.isFinite(latestPrice) && latestPrice > 0
+              ? latestPrice
+              : 0)
         );
       },
       0
     );
-  }, [filteredData]);
+  }, [data, dashboardStockValue]);
 
   const totalWithOpname = useMemo(() => {
     return filteredData.filter(
@@ -2429,7 +2105,7 @@ export default function OutletStockPage() {
               <p className="mt-1 text-xs leading-5 text-[#56766B]">
                 {outletLocked
                   ? "Akun Admin Outlet hanya dapat melihat stock dari outlet yang terhubung dengan akun."
-                  : "Stock utama menggunakan satuan Master Barang. Harga terakhir dihitung berdasarkan purchase price Master Barang."}
+                  : "Stock utama menggunakan satuan Master Barang. Harga terakhir mengikuti transaksi Barang Masuk outlet terbaru (OutletReceiptItem.price), dengan fallback OutletBarang.harga."}
               </p>
 
               {userOutlet && (
@@ -3396,19 +3072,15 @@ export default function OutletStockPage() {
                       );
 
                     /*
-                     * Harga transaksi received terakhir adalah
-                     * prioritas. Jika source history tidak membawa
-                     * harga atau memang belum ada transaksi berharga,
-                     * fallback ke harga master Barang yang terhubung
-                     * dengan outlet.
+                     * Gunakan harga yang sama persis dengan API stock.
+                     * Jika API menyatakan NO_PRICE, tampilkan 0 dan
+                     * jangan menggantinya dengan Barang.purchasePrice.
                      */
                     const lastPurchasePrice =
                       transactionPrice > 0
                         ? transactionPrice
                         : Number(
-                            item.barang
-                              ?.purchasePrice ||
-                              0
+                            item.price?.latestPurchasePrice || 0
                           );
 
                     const stockValue =
@@ -4217,11 +3889,8 @@ export default function OutletStockPage() {
 
                       {formatCurrency(
                         Number(
-                          selectedHistory
-                            .lastReceivedPrice ||
-                            selectedHistory
-                              .barang
-                              .purchasePrice ||
+                          selectedHistory.lastReceivedPrice ??
+                            selectedHistory.price?.latestPurchasePrice ??
                             0
                         )
                       )}

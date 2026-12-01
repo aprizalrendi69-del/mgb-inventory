@@ -22,8 +22,11 @@ STOCK KONVERSI:
 - Menggunakan Barang.baseUnit.
 
 HARGA:
-1. OutletReceiptItem.price terbaru per outlet + barang.
-2. OutletBarang.harga.
+1. Transaksi barang masuk terbaru per outlet + barang:
+   - PURCHASE-000: OutletReceiptItem.price.
+   - DELIVERY-000: DeliveryItem.price / StockCard.unitPrice.
+   - TRANSFER-000: OutletTransferItem.unitPrice.
+2. OutletBarang.harga jika belum ada transaksi masuk.
 3. null.
 
 AKSES:
@@ -64,6 +67,8 @@ type LatestPriceInfo = {
   } | null;
   source:
     | "OutletReceiptItem.price"
+    | "DeliveryItem.price"
+    | "OutletTransferItem.unitPrice"
     | "OutletBarang.harga"
     | "NO_PRICE";
   hasTransaction: boolean;
@@ -469,91 +474,396 @@ export async function GET(req: NextRequest) {
     );
 
     // =====================================================
-    // 7. HARGA TRANSAKSI OUTLET TERAKHIR
+    // 7. HARGA TRANSAKSI BARANG MASUK TERAKHIR
+    //
+    // Sumber disamakan dengan:
+    // /api/outlet/laporan/barang-masuk
+    //
+    // 1. PURCHASE-000       -> OutletReceiptItem.price
+    //    Tanggal: OutletPurchase.purchaseDate
+    // 2. DELIVERY-000       -> DeliveryItem.price / StockCard
+    //    Tanggal: Delivery.deliveryDate
+    // 3. TRANSFER-000       -> OutletTransferItem.unitPrice
+    //    Tanggal: OutletTransfer.transferDate
+    //
+    // Hanya transaksi yang benar-benar diterima yang dihitung.
     // =====================================================
 
-    const latestOutletReceiptItems =
-      barangIds.length > 0
-        ? await prisma.outletReceiptItem.findMany({
+    const outletIdsForPrice = Array.from(
+      new Set(stocks.map((item) => item.outletId))
+    );
+
+    type PriceCandidate = {
+      outletId: number;
+      barangId: number;
+      price: number;
+      date: Date;
+      id: number;
+      documentNumber: string | null;
+      supplierId: number | null;
+      supplier: { id: number; code: string | null; name: string } | null;
+      source:
+        | "OutletReceiptItem.price"
+        | "DeliveryItem.price"
+        | "OutletTransferItem.unitPrice";
+    };
+
+    const priceCandidates: PriceCandidate[] = [];
+
+    const getHistoricalInventoryPrice = async (barangId: number) => {
+      const inventory = await prisma.inventory.findUnique({
+        where: { barangId },
+        select: { averageCost: true, lastPurchase: true },
+      });
+
+      const averageCost = Number(inventory?.averageCost ?? 0);
+      if (Number.isFinite(averageCost) && averageCost > 0) {
+        return averageCost;
+      }
+
+      const lastPurchase = Number(inventory?.lastPurchase ?? 0);
+      if (Number.isFinite(lastPurchase) && lastPurchase > 0) {
+        return lastPurchase;
+      }
+
+      const master = await prisma.barang.findUnique({
+        where: { id: barangId },
+        select: { purchasePrice: true },
+      });
+
+      const purchasePrice = Number(master?.purchasePrice ?? 0);
+      return Number.isFinite(purchasePrice) && purchasePrice > 0
+        ? purchasePrice
+        : 0;
+    };
+
+    const getDeliveryPrice = async (
+      deliveryId: number,
+      barangId: number,
+      rawPrice: unknown,
+      suratJalanNumber?: string | null
+    ) => {
+      const directPrice = Number(rawPrice ?? 0);
+      if (Number.isFinite(directPrice) && directPrice > 0) {
+        return directPrice;
+      }
+
+      const card = await prisma.stockCard.findFirst({
+        where: {
+          barangId,
+          referenceId: deliveryId,
+          qtyOut: { gt: 0 },
+          unitPrice: { gt: 0 },
+        },
+        orderBy: [{ trxDate: "desc" }, { id: "desc" }],
+        select: { unitPrice: true },
+      });
+
+      const cardPrice = Number(card?.unitPrice ?? 0);
+      if (Number.isFinite(cardPrice) && cardPrice > 0) {
+        return cardPrice;
+      }
+
+      if (suratJalanNumber) {
+        const suratCard = await prisma.stockCard.findFirst({
+          where: {
+            barangId,
+            trxNumber: suratJalanNumber,
+            qtyOut: { gt: 0 },
+            unitPrice: { gt: 0 },
+          },
+          orderBy: [{ trxDate: "desc" }, { id: "desc" }],
+          select: { unitPrice: true },
+        });
+
+        const suratPrice = Number(suratCard?.unitPrice ?? 0);
+        if (Number.isFinite(suratPrice) && suratPrice > 0) {
+          return suratPrice;
+        }
+      }
+
+      return getHistoricalInventoryPrice(barangId);
+    };
+
+    if (barangIds.length > 0 && outletIdsForPrice.length > 0) {
+      // PURCHASE-000
+      const receiptItems = await prisma.outletReceiptItem.findMany({
+        where: {
+          barangId: { in: barangIds },
+          qty: { gt: 0 },
+          receipt: {
+            outletId: { in: outletIdsForPrice },
+            purchase: { status: { not: "CANCELLED" } },
+          },
+        },
+        select: {
+          id: true,
+          barangId: true,
+          price: true,
+          receipt: {
+            select: {
+              number: true,
+              outletId: true,
+              supplierId: true,
+              supplier: {
+                select: { id: true, code: true, name: true },
+              },
+              purchase: {
+                select: { purchaseDate: true },
+              },
+            },
+          },
+        },
+      });
+
+      for (const item of receiptItems) {
+        const transactionDate = item.receipt.purchase?.purchaseDate;
+        const price = Number(item.price ?? 0);
+        if (
+          !transactionDate ||
+          !Number.isFinite(price) ||
+          price <= 0
+        ) continue;
+
+        priceCandidates.push({
+          outletId: item.receipt.outletId,
+          barangId: item.barangId,
+          price,
+          date: transactionDate,
+          id: item.id,
+          documentNumber: item.receipt.number,
+          supplierId: item.receipt.supplierId,
+          supplier: item.receipt.supplier
+            ? {
+                id: item.receipt.supplier.id,
+                code: item.receipt.supplier.code ?? null,
+                name: item.receipt.supplier.name,
+              }
+            : null,
+          source: "OutletReceiptItem.price",
+        });
+      }
+
+      // DELIVERY-000 (pengiriman Gudang Pusat ke Outlet).
+      const deliveries = await prisma.delivery.findMany({
+        where: {
+          outletId: { in: outletIdsForPrice },
+          status: "DELIVERED",
+          suratJalan: { isNot: null },
+        },
+        select: {
+          id: true,
+          number: true,
+          outletId: true,
+          deliveryDate: true,
+          suratJalan: { select: { number: true, receiveDate: true } },
+          items: {
             where: {
               barangId: { in: barangIds },
-              ...(outletId !== null
-                ? {
-                    receipt: {
-                      outletId,
-                    },
-                  }
-                : {}),
+              qty: { gt: 0 },
+              voided: false,
             },
             select: {
               id: true,
               barangId: true,
-              qty: true,
               price: true,
-              receipt: {
-                select: {
-                  id: true,
-                  number: true,
-                  receiptDate: true,
-                  outletId: true,
-                  supplierId: true,
-                  supplier: {
-                    select: {
-                      id: true,
-                      code: true,
-                      name: true,
+            },
+          },
+        },
+      });
+
+      for (const delivery of deliveries) {
+        if (!delivery.outletId || !delivery.suratJalan?.receiveDate) {
+          continue;
+        }
+
+        for (const item of delivery.items) {
+          const price = await getDeliveryPrice(
+            delivery.id,
+            item.barangId,
+            item.price,
+            delivery.suratJalan.number
+          );
+
+          if (price <= 0) continue;
+
+          priceCandidates.push({
+            outletId: delivery.outletId,
+            barangId: item.barangId,
+            price,
+            date: delivery.deliveryDate,
+            id: item.id,
+            documentNumber: delivery.number,
+            supplierId: null,
+            supplier: null,
+            source: "DeliveryItem.price",
+          });
+        }
+      }
+
+      // TRANSFER-000 (antar outlet dan transfer Gudang Pusat ke Outlet).
+      const transfers = await prisma.outletTransfer.findMany({
+        where: {
+          outletId: { in: outletIdsForPrice },
+        },
+        select: {
+          id: true,
+          number: true,
+          outletId: true,
+          sourceOutletId: true,
+          transferDate: true,
+          remarks: true,
+          items: {
+            where: {
+              barangId: { in: barangIds },
+              receivedQty: { gt: 0 },
+              voided: false,
+            },
+            select: {
+              id: true,
+              barangId: true,
+              unitPrice: true,
+              receivedQty: true,
+            },
+          },
+        },
+      });
+
+      const sourceOutletIds = Array.from(
+        new Set(
+          transfers
+            .map((transfer) => transfer.sourceOutletId)
+            .filter((id): id is number => id !== null)
+        )
+      );
+
+      const sourceOutletStocks =
+        sourceOutletIds.length > 0
+          ? await prisma.outletStock.findMany({
+              where: {
+                outletId: { in: sourceOutletIds },
+                barangId: { in: barangIds },
+              },
+              select: { outletId: true, barangId: true, averageCost: true },
+            })
+          : [];
+
+      const sourceAverageCost = new Map<string, number>();
+      for (const item of sourceOutletStocks) {
+        sourceAverageCost.set(
+          `${item.outletId}-${item.barangId}`,
+          Number(item.averageCost ?? 0)
+        );
+      }
+
+      for (const transfer of transfers) {
+        for (const item of transfer.items) {
+          let price = Number(item.unitPrice ?? 0);
+
+          if (!Number.isFinite(price) || price <= 0) {
+            if (transfer.sourceOutletId !== null) {
+              // Transfer antar outlet: gunakan averageCost outlet sumber,
+              // sama dengan fallback pada laporan Barang Masuk.
+              price =
+                sourceAverageCost.get(
+                  `${transfer.sourceOutletId}-${item.barangId}`
+                ) ?? 0;
+            } else {
+              // Transfer gudang lama: telusuri Delivery asal dari nomor
+              // TRF-DO-... atau dari remarks dokumen.
+              const transferNumber = String(transfer.number ?? "").trim();
+              const fromNumber = transferNumber.replace(/^TRF-/i, "").trim();
+              const remarksMatch = String(transfer.remarks ?? "").match(
+                /Pengiriman dari gudang\s*-\s*(.+)$/i
+              );
+              const fromRemarks = remarksMatch?.[1]?.trim() ?? "";
+              const deliveryNumbers = Array.from(
+                new Set([fromNumber, fromRemarks].filter((value) =>
+                  /^(DO-DR|DO-)/i.test(value)
+                ))
+              );
+
+              for (const deliveryNumber of deliveryNumbers) {
+                const originalDelivery = await prisma.delivery.findFirst({
+                  where: {
+                    number: deliveryNumber,
+                    outletId: transfer.outletId,
+                  },
+                  select: {
+                    id: true,
+                    suratJalan: { select: { number: true } },
+                    items: {
+                      where: {
+                        barangId: item.barangId,
+                        voided: false,
+                      },
+                      select: { price: true },
                     },
                   },
-                },
-              },
-            },
-            orderBy: [
-              { receipt: { receiptDate: "desc" } },
-              { id: "desc" },
-            ],
-          })
-        : [];
+                });
+
+                if (!originalDelivery) continue;
+
+                const originalItem = originalDelivery.items.find(
+                  (row) => Number(row.price ?? 0) > 0
+                );
+
+                price = await getDeliveryPrice(
+                  originalDelivery.id,
+                  item.barangId,
+                  originalItem?.price ?? 0,
+                  originalDelivery.suratJalan?.number
+                );
+                break;
+              }
+
+              if (price <= 0) {
+                price = await getHistoricalInventoryPrice(item.barangId);
+              }
+            }
+          }
+
+          if (!Number.isFinite(price) || price <= 0) continue;
+
+          priceCandidates.push({
+            outletId: transfer.outletId,
+            barangId: item.barangId,
+            price,
+            date: transfer.transferDate,
+            id: item.id,
+            documentNumber: transfer.number,
+            supplierId: null,
+            supplier: null,
+            source: "OutletTransferItem.unitPrice",
+          });
+        }
+      }
+    }
+
+    // Ambil satu transaksi masuk paling baru untuk setiap outlet + barang.
+    priceCandidates.sort((a, b) => {
+      const dateDiff = b.date.getTime() - a.date.getTime();
+      if (dateDiff !== 0) return dateDiff;
+      return b.id - a.id;
+    });
 
     const latestPriceByOutletBarang =
       new Map<string, LatestPriceInfo>();
 
-    for (const item of latestOutletReceiptItems) {
-      const itemOutletId = Number(item.receipt?.outletId);
-
-      if (
-        !Number.isInteger(itemOutletId) ||
-        itemOutletId <= 0
-      ) {
-        continue;
-      }
-
-      const key = `${itemOutletId}-${item.barangId}`;
-
-      if (latestPriceByOutletBarang.has(key)) {
-        continue;
-      }
-
-      const rawPrice = Number(item.price);
-      const safePrice = Number.isFinite(rawPrice)
-        ? rawPrice
-        : null;
+    for (const item of priceCandidates) {
+      const key = `${item.outletId}-${item.barangId}`;
+      if (latestPriceByOutletBarang.has(key)) continue;
 
       latestPriceByOutletBarang.set(key, {
         barangId: item.barangId,
-        outletId: itemOutletId,
-        latestPurchasePrice: safePrice,
-        latestPurchasePriceFormatted: formatRupiah(safePrice),
-        latestTransactionDate: item.receipt?.receiptDate ?? null,
-        latestReceiptNumber: item.receipt?.number ?? null,
-        latestSupplierId: item.receipt?.supplierId ?? null,
-        latestSupplier: item.receipt?.supplier
-          ? {
-              id: item.receipt.supplier.id,
-              code: item.receipt.supplier.code ?? null,
-              name: item.receipt.supplier.name,
-            }
-          : null,
-        source: "OutletReceiptItem.price",
+        outletId: item.outletId,
+        latestPurchasePrice: item.price,
+        latestPurchasePriceFormatted: formatRupiah(item.price),
+        latestTransactionDate: item.date,
+        latestReceiptNumber: item.documentNumber,
+        latestSupplierId: item.supplierId,
+        latestSupplier: item.supplier,
+        source: item.source,
         hasTransaction: true,
       });
     }
@@ -933,7 +1243,7 @@ export async function GET(req: NextRequest) {
 
     const itemsWithTransactionPrice = data.filter(
       (item) =>
-        item.price?.source === "OutletReceiptItem.price"
+        item.price?.hasTransaction === true
     ).length;
 
     const itemsWithOutletMasterPrice = data.filter(
@@ -1063,14 +1373,22 @@ export async function GET(req: NextRequest) {
       },
 
       priceTable: {
-        source: "OutletReceiptItem.price",
+        source: [
+          "OutletReceiptItem.price",
+          "DeliveryItem.price",
+          "OutletTransferItem.unitPrice",
+        ],
         fallbackSource: "OutletBarang.harga",
-        dateSource: "OutletReceipt.receiptDate",
+        dateSource: [
+          "OutletPurchase.purchaseDate",
+          "Delivery.deliveryDate",
+          "OutletTransfer.transferDate",
+        ],
         order:
-          "OutletReceipt.receiptDate DESC, OutletReceiptItem.id DESC",
+          "transactionDate DESC, transactionItem.id DESC",
         lookupKey: "outletId + barangId",
         description:
-          "Harga terakhir diambil dari transaksi Barang Masuk outlet terakhir untuk kombinasi outlet dan barang. Jika belum ada transaksi outlet, digunakan harga OutletBarang.harga.",
+          "Harga terakhir dipilih dari PURCHASE, DELIVERY, dan TRANSFER berdasarkan tanggal transaksi masing-masing. Jika belum ada transaksi masuk, digunakan OutletBarang.harga.",
         itemsWithLatestPrice,
         itemsWithTransactionPrice,
         itemsWithOutletMasterPrice,
@@ -1093,7 +1411,7 @@ export async function GET(req: NextRequest) {
         itemsWithOutletMasterPrice,
         itemsWithoutLatestPrice,
         latestPriceTransactionsLoaded:
-          latestOutletReceiptItems.length,
+          priceCandidates.length,
         outletBarangPriceMappingsLoaded:
           outletBarangList.length,
         totalCategories: categories.length,
@@ -1120,19 +1438,31 @@ export async function GET(req: NextRequest) {
         },
 
         price: {
-          source: "OutletReceiptItem.price",
-          transactionSource: "OutletReceipt",
-          dateField: "OutletReceipt.receiptDate",
-          receiptNumberField: "OutletReceipt.number",
-          supplierSource: "OutletReceipt.supplier",
+          source: [
+            "OutletReceiptItem.price",
+            "DeliveryItem.price",
+            "OutletTransferItem.unitPrice",
+          ],
+          transactionSource: [
+            "PURCHASE-000",
+            "DELIVERY-000",
+            "TRANSFER-000",
+          ],
+          dateField: [
+            "OutletPurchase.purchaseDate",
+            "Delivery.deliveryDate",
+            "OutletTransfer.transferDate",
+          ],
           lookupKey: "outletId + barangId",
           latestPriceRule:
-            "Untuk setiap kombinasi outlet dan barang, gunakan harga OutletReceiptItem.price dari OutletReceipt dengan receiptDate paling baru.",
+            "Harga transaksi barang masuk paling baru dipilih dari PURCHASE, DELIVERY, dan TRANSFER berdasarkan tanggal transaksi masing-masing. Harga dan subtotal mengikuti aturan API outlet/laporan/barang-masuk.",
           outletMasterFallback: "OutletBarang.harga",
           barangPurchasePriceFallback: false,
           transactionPriceIsAuthoritative: true,
           fallbackOrder: [
             "OutletReceiptItem.price",
+            "DeliveryItem.price / StockCard.unitPrice",
+            "OutletTransferItem.unitPrice",
             "OutletBarang.harga",
             "NO_PRICE",
           ],

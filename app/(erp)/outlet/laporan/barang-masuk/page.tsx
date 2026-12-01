@@ -14,6 +14,7 @@ import {
   CalendarDays,
   CircleDollarSign,
   FileDown,
+  FileSpreadsheet,
   FileText,
   Loader2,
   Package,
@@ -361,6 +362,7 @@ export default function LaporanBarangMasukOutletPage() {
   const [search, setSearch] = useState("");
 
   const [exporting, setExporting] = useState(false);
+  const [exportingExcel, setExportingExcel] = useState(false);
 
   /*
   ==========================================================
@@ -840,9 +842,9 @@ export default function LaporanBarangMasukOutletPage() {
 
       const drawPdfHeader = () => {
         doc.setFillColor(
-          248,
-          250,
-          252,
+          239,
+          246,
+          242,
         );
 
         doc.rect(
@@ -854,9 +856,9 @@ export default function LaporanBarangMasukOutletPage() {
         );
 
         doc.setFillColor(
-          15,
-          23,
-          42,
+          24,
+          53,
+          45,
         );
 
         doc.rect(
@@ -874,9 +876,9 @@ export default function LaporanBarangMasukOutletPage() {
 
         doc.setFontSize(17);
         doc.setTextColor(
-          15,
-          23,
-          42,
+          24,
+          53,
+          45,
         );
 
         doc.text(
@@ -942,7 +944,7 @@ export default function LaporanBarangMasukOutletPage() {
         );
 
         doc.text(
-          "LAPORAN BARANG MASUK PO, TRANSFER, DAN GUDANG",
+          "LAPORAN BARANG MASUK · PO, TRANSFER & GUDANG",
           pageWidth / 2,
           11,
           {
@@ -1273,9 +1275,9 @@ export default function LaporanBarangMasukOutletPage() {
 
         headStyles: {
           fillColor: [
-            15,
-            23,
-            42,
+            24,
+            53,
+            45,
           ],
           textColor: [
             255,
@@ -1296,9 +1298,9 @@ export default function LaporanBarangMasukOutletPage() {
 
         alternateRowStyles: {
           fillColor: [
+            242,
             248,
-            250,
-            252,
+            244,
           ],
         },
 
@@ -1467,6 +1469,207 @@ export default function LaporanBarangMasukOutletPage() {
     }
   }
 
+
+  /*
+  ============================================================
+  EXPORT EXCEL — FORMAT SPREADSHEET
+  File Excel-compatible (.xls) dengan header bertingkat,
+  warna status, filter, dan ringkasan. Tidak memerlukan package
+  tambahan dan seluruh data berasal dari filteredData.
+  ============================================================
+  */
+  async function exportExcel() {
+    try {
+      if (filteredData.length === 0) {
+        alert("Tidak ada data yang dapat diexport.");
+        return;
+      }
+
+      setExportingExcel(true);
+
+      const escapeHtml = (value: unknown) =>
+        String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const excelNumber = (value: number) =>
+        Number.isFinite(Number(value)) ? Number(value) : 0;
+
+      const statusColor = (status: string) => {
+        switch (String(status).toUpperCase()) {
+          case "RECEIVED":
+          case "DELIVERED":
+            return { bg: "#D9EAD3", color: "#274E13", label: "DITERIMA" };
+          case "PARTIAL":
+            return { bg: "#FCE5CD", color: "#783F04", label: "SEBAGIAN" };
+          case "SENT":
+            return { bg: "#CFE2F3", color: "#0B5394", label: "DIKIRIM" };
+          case "VOID":
+            return { bg: "#F4CCCC", color: "#990000", label: "VOID" };
+          case "DRAFT":
+            return { bg: "#E7E6E6", color: "#434343", label: "DRAFT" };
+          default:
+            return { bg: "#D9EAD3", color: "#274E13", label: getStatusLabel(status).toUpperCase() };
+        }
+      };
+
+      const outletLabel = selectedOutlet === "ALL"
+        ? "SEMUA OUTLET"
+        : outletOptions.find((o) => String(o.id) === selectedOutlet)?.name ?? "OUTLET TERPILIH";
+      const supplierLabel = selectedSupplier === "ALL"
+        ? "SEMUA SUPPLIER"
+        : supplierOptions.find((o) => String(o.id) === selectedSupplier)?.name ?? "SUPPLIER TERPILIH";
+
+      const detailRows: string[] = [];
+      let number = 1;
+
+      for (const row of filteredData) {
+        const items = row.items?.length ? row.items : [null];
+        for (const item of items) {
+          const status = statusColor(row.status);
+          const cells = [
+            `<td class="center">${number++}</td>`,
+            `<td class="center">${escapeHtml(formatDate(row.date))}</td>`,
+            `<td class="bold">${escapeHtml(row.documentNumber)}</td>`,
+            `<td>${escapeHtml(row.invoiceNumber || "-")}</td>`,
+            `<td>${escapeHtml(getSourceShortLabel(row.source))}</td>`,
+            `<td>${escapeHtml(getSourceName(row))}</td>`,
+            `<td>${escapeHtml(getOutletName(row))}</td>`,
+            `<td class="code">${escapeHtml(item?.code || "-")}</td>`,
+            `<td>${escapeHtml(item?.name || (row.items?.length ? "-" : "Tidak ada detail barang"))}</td>`,
+            `<td class="number">${item ? excelNumber(item.qty) : 0}</td>`,
+            `<td class="number received">${item ? excelNumber(item.receivedQty) : 0}</td>`,
+            `<td class="number">${item ? excelNumber(item.price) : 0}</td>`,
+            `<td class="number total">${item ? excelNumber(item.subtotal) : 0}</td>`,
+            `<td class="status" style="background:${status.bg};color:${status.color}">${status.label}</td>`,
+            `<td>${escapeHtml(row.suratJalanNumber || "-")}</td>`,
+            `<td>${escapeHtml(row.remarks || "-")}</td>`,
+          ];
+          detailRows.push(`<tr>${cells.join("")}</tr>`);
+        }
+      }
+
+      const totalRows = filteredData.reduce((sum, row) => sum + (row.items?.length || 0), 0);
+      const receivedPercent = summary.totalQty > 0
+        ? Math.min(100, (summary.totalReceivedQty / summary.totalQty) * 100)
+        : 0;
+      const generated = formatDateTime(new Date().toISOString());
+      const title = "PURCHASES & BARANG MASUK REPORT";
+      const period = `${dateFrom} s/d ${dateTo}`;
+
+      const htmlDocument = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:x="urn:schemas-microsoft-com:office:excel"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<!--[if gte mso 9]><xml>
+ <x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>
+  <x:Name>Purchases Report</x:Name>
+  <x:WorksheetOptions>
+   <x:FreezePanes/><x:FrozenNoSplit/><x:SplitHorizontal>9</x:SplitHorizontal><x:TopRowBottomPane>9</x:TopRowBottomPane><x:ActivePane>2</x:ActivePane>
+   <x:AutoFilter x:Range="R9C1:R${9 + detailRows.length}C16"/>
+   <x:PageSetup><x:Layout x:Orientation="Landscape"/></x:PageSetup>
+  </x:WorksheetOptions>
+ </x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook>
+</xml><![endif]-->
+<style>
+  body{font-family:Arial,sans-serif;color:#18352d}
+  table{border-collapse:collapse;font-size:10pt}
+  td,th{border:1px solid #9fb8aa;padding:5px 7px;vertical-align:middle}
+  .brand{background:#18352d;color:#fff;font-size:15pt;font-weight:bold;padding:12px}
+  .subtitle{background:#dce9e1;color:#18352d;font-weight:bold;padding:8px}
+  .meta{background:#f1f6f2;color:#49685b;font-size:9pt}
+  .section{background:#315f4e;color:#fff;font-weight:bold}
+  .metric-label{background:#dce9e1;color:#315f4e;font-weight:bold;text-align:center}
+  .metric{background:#f7faf8;color:#18352d;font-weight:bold;font-size:12pt;text-align:center}
+  .progress{background:#d9ead3;color:#274e13;font-weight:bold;text-align:center}
+  .column-head{background:#24513f;color:#fff;font-weight:bold;text-align:center;white-space:nowrap}
+  tr.data:nth-child(even){background:#f1f6f2}
+  .center{text-align:center}.number{text-align:right;mso-number-format:"#,##0.00"}
+  .received{color:#38761d;font-weight:bold}.total{font-weight:bold;color:#18352d}
+  .bold{font-weight:bold}.code{mso-number-format:"\\@"}
+  .status{text-align:center;font-weight:bold;white-space:nowrap}
+  .grand-label{background:#18352d;color:#fff;font-weight:bold;text-align:right}
+  .grand-value{background:#d9ead3;color:#18352d;font-weight:bold;text-align:right}
+  .note{color:#777;font-size:9pt;font-style:italic}
+</style>
+</head>
+<body>
+<table>
+  <colgroup>
+    <col width="42"><col width="82"><col width="145"><col width="120">
+    <col width="110"><col width="175"><col width="175"><col width="90">
+    <col width="220"><col width="75"><col width="85"><col width="115">
+    <col width="125"><col width="95"><col width="130"><col width="220">
+  </colgroup>
+  <tr><td colspan="16" class="brand">${escapeHtml(title)}</td></tr>
+  <tr><td colspan="16" class="subtitle">PT. ${escapeHtml(String((COMPANY as any)?.name ?? "MITRA GARAM BOGATAMA"))} · LAPORAN PERGERAKAN BARANG MASUK</td></tr>
+  <tr><td colspan="16" class="meta">PERIODE: ${escapeHtml(period)} &nbsp; | &nbsp; OUTLET: ${escapeHtml(outletLabel)} &nbsp; | &nbsp; SUPPLIER: ${escapeHtml(supplierLabel)} &nbsp; | &nbsp; DICETAK: ${escapeHtml(generated)}</td></tr>
+  <tr><td colspan="16" class="section">TRACK PROGRESS & RINGKASAN</td></tr>
+  <tr>
+    <td colspan="2" class="metric-label">TOTAL TRANSAKSI</td>
+    <td colspan="2" class="metric-label">TOTAL ITEM</td>
+    <td colspan="2" class="metric-label">TOTAL QTY</td>
+    <td colspan="2" class="metric-label">QTY DITERIMA</td>
+    <td colspan="2" class="metric-label">PENERIMAAN</td>
+    <td colspan="3" class="metric-label">GRAND TOTAL</td>
+    <td colspan="3" class="metric-label">STATUS</td>
+  </tr>
+  <tr>
+    <td colspan="2" class="metric">${summary.totalTransaction}</td>
+    <td colspan="2" class="metric">${summary.totalItem}</td>
+    <td colspan="2" class="metric">${excelNumber(summary.totalQty)}</td>
+    <td colspan="2" class="metric">${excelNumber(summary.totalReceivedQty)}</td>
+    <td colspan="2" class="progress">${receivedPercent.toFixed(1)}%</td>
+    <td colspan="3" class="metric">${excelNumber(summary.totalValue)}</td>
+    <td colspan="3" class="metric">${summary.received} DITERIMA · ${summary.partial} PARTIAL · ${summary.waiting} MENUNGGU · ${summary.void} VOID</td>
+  </tr>
+  <tr><td colspan="16" class="note">Persentase penerimaan dihitung dari total qty diterima dibanding total qty transaksi. Nilai barang mengikuti subtotal pada data laporan.</td></tr>
+  <tr><td colspan="16" class="section">DETAIL TRANSAKSI — ${totalRows} BARIS ITEM</td></tr>
+  <tr class="column-head">
+    <th>No</th><th>Tanggal</th><th>No. Dokumen</th><th>No. Invoice</th>
+    <th>Sumber</th><th>Asal / Supplier</th><th>Outlet Tujuan</th>
+    <th>Kode Barang</th><th>Nama Barang</th><th>Qty</th><th>Diterima</th>
+    <th>Harga Satuan (Rp)</th><th>Subtotal (Rp)</th><th>Status</th>
+    <th>Surat Jalan</th><th>Keterangan</th>
+  </tr>
+  ${detailRows.map((row) => row.replace("<tr>", '<tr class="data">')).join("\n")}
+  <tr>
+    <td colspan="9" class="grand-label">GRAND TOTAL</td>
+    <td class="grand-value">${excelNumber(summary.totalQty)}</td>
+    <td class="grand-value">${excelNumber(summary.totalReceivedQty)}</td>
+    <td class="grand-label">TOTAL NILAI</td>
+    <td class="grand-value">${excelNumber(summary.totalValue)}</td>
+    <td colspan="3" class="grand-label">END OF REPORT</td>
+  </tr>
+</table>
+</body></html>`;
+
+      const blob = new Blob(["\ufeff", htmlDocument], {
+        type: "application/vnd.ms-excel;charset=utf-8;",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const now = new Date();
+      const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+      link.href = url;
+      link.download = `Purchases-Report-${stamp}.xls`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("EXPORT EXCEL ERROR:", err);
+      alert("Gagal membuat file Excel.");
+    } finally {
+      setExportingExcel(false);
+    }
+  }
+
   const hasActiveFilter =
     selectedMonth !== getCurrentMonthValue() ||
     selectedOutlet !== "ALL" ||
@@ -1581,6 +1784,20 @@ export default function LaporanBarangMasukOutletPage() {
                   {exporting
                     ? "Membuat PDF..."
                     : "Export PDF"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={exportExcel}
+                  disabled={exportingExcel || loading || filteredData.length === 0}
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 text-sm font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {exportingExcel ? (
+                    <Loader2 size={16} className="animate-spin" />
+                  ) : (
+                    <FileSpreadsheet size={16} />
+                  )}
+                  {exportingExcel ? "Membuat Excel..." : "Export Excel"}
                 </button>
 
               </div>

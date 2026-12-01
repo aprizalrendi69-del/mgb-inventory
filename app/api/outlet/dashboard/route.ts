@@ -442,17 +442,150 @@ export async function GET() {
     ]);
 
     // =====================================================
+    // LATEST PURCHASE PRICE
+    // Samakan aturan dengan API halaman Stock:
+    // 1. OutletReceiptItem.price terbaru per outlet + barang,
+    //    hanya qty > 0 dan Purchase.status bukan CANCELLED.
+    //    Aturan sama dengan laporan Barang Masuk dan halaman Stock.
+    // 2. OutletBarang.harga
+    // 3. Jika tidak ada, nilai harga dianggap null (0 untuk valuasi)
+    //
+    // Urutan transaksi harus sama: receiptDate DESC, item.id DESC.
+    // =====================================================
+
+    const stockBarangIds = Array.from(
+      new Set(outletStocks.map((item) => item.barangId))
+    );
+
+    const latestReceiptItems =
+      stockBarangIds.length > 0
+        ? await prisma.outletReceiptItem.findMany({
+            where: {
+              barangId: { in: stockBarangIds },
+              qty: { gt: 0 },
+              receipt: {
+                outletId,
+                // Harus sama dengan dokumen laporan Barang Masuk.
+                purchase: {
+                  status: { not: "CANCELLED" },
+                },
+              },
+            },
+            select: {
+              id: true,
+              barangId: true,
+              qty: true,
+              price: true,
+              receipt: {
+                select: {
+                  id: true,
+                  number: true,
+                  receiptDate: true,
+                  purchase: {
+                    select: {
+                      purchaseDate: true,
+                    },
+                  },
+                  outletId: true,
+                  supplierId: true,
+                  supplier: {
+                    select: {
+                      id: true,
+                      code: true,
+                      name: true,
+                    },
+                  },
+                },
+              },
+            },
+            // Samakan tanggal transaksi dengan Laporan Barang Masuk.
+            orderBy: [
+              { receipt: { purchase: { purchaseDate: "desc" } } },
+              { id: "desc" },
+            ],
+          })
+        : [];
+
+    const latestPriceByBarang = new Map<
+      number,
+      {
+        price: number | null;
+        date: Date | null;
+        receiptNumber: string | null;
+        supplier: { id: number; code: string | null; name: string } | null;
+        source: "OutletReceiptItem.price" | "OutletBarang.harga" | "NO_PRICE";
+      }
+    >();
+
+    for (const item of latestReceiptItems) {
+      if (latestPriceByBarang.has(item.barangId)) continue;
+
+      const rawPrice = Number(item.price);
+      const safePrice = Number.isFinite(rawPrice) ? rawPrice : null;
+
+      latestPriceByBarang.set(item.barangId, {
+        price: safePrice,
+        date:
+          item.receipt?.purchase?.purchaseDate ??
+          item.receipt?.receiptDate ??
+          null,
+        receiptNumber: item.receipt?.number ?? null,
+        supplier: item.receipt?.supplier
+          ? {
+              id: item.receipt.supplier.id,
+              code: item.receipt.supplier.code ?? null,
+              name: item.receipt.supplier.name,
+            }
+          : null,
+        source: "OutletReceiptItem.price",
+      });
+    }
+
+    const outletBarangPrices =
+      stockBarangIds.length > 0
+        ? await prisma.outletBarang.findMany({
+            where: {
+              outletId,
+              barangId: { in: stockBarangIds },
+            },
+            select: {
+              barangId: true,
+              harga: true,
+            },
+          })
+        : [];
+
+    const outletMasterPriceByBarang = new Map<number, number | null>();
+
+    for (const item of outletBarangPrices) {
+      const rawPrice =
+        item.harga === null || item.harga === undefined
+          ? null
+          : Number(item.harga);
+
+      outletMasterPriceByBarang.set(
+        item.barangId,
+        rawPrice !== null && Number.isFinite(rawPrice) ? rawPrice : null
+      );
+    }
+
+    // =====================================================
     // STOCK CALCULATION
+    // Stock quantity tetap langsung dari OutletStock.stock,
+    // sama seperti endpoint halaman Stock. Jangan dijumlahkan
+    // dari transaksi masuk/keluar atau dikonversi ulang.
     // =====================================================
 
     let totalStock = 0;
     let lowStock = 0;
     let totalStockValue = 0;
+    let itemsWithTransactionPrice = 0;
+    let itemsWithOutletMasterPrice = 0;
+    let itemsWithoutPrice = 0;
 
-    for (const item of outletStocks) {
+    const stockItems = outletStocks.map((item) => {
       const stock = Number(item.stock ?? 0);
       const minimum = Number(item.minimumStock ?? 0);
-      const averageCost = Number(item.averageCost ?? 0);
 
       totalStock += stock;
 
@@ -460,8 +593,66 @@ export async function GET() {
         lowStock++;
       }
 
-      totalStockValue += stock * averageCost;
-    }
+      let latestPrice = latestPriceByBarang.get(item.barangId);
+
+      if (!latestPrice) {
+        const fallbackPrice = outletMasterPriceByBarang.get(item.barangId);
+
+        if (fallbackPrice !== undefined && fallbackPrice !== null) {
+          latestPrice = {
+            price: fallbackPrice,
+            date: null,
+            receiptNumber: null,
+            supplier: null,
+            source: "OutletBarang.harga",
+          };
+        } else {
+          latestPrice = {
+            price: null,
+            date: null,
+            receiptNumber: null,
+            supplier: null,
+            source: "NO_PRICE",
+          };
+        }
+      }
+
+      if (latestPrice.source === "OutletReceiptItem.price") {
+        itemsWithTransactionPrice++;
+      } else if (latestPrice.source === "OutletBarang.harga") {
+        itemsWithOutletMasterPrice++;
+      } else {
+        itemsWithoutPrice++;
+      }
+
+      const priceForValuation = latestPrice.price ?? 0;
+      totalStockValue += stock * priceForValuation;
+
+      return {
+        id: item.id,
+        outletId: item.outletId,
+        barangId: item.barangId,
+        stock,
+        minimumStock: minimum,
+        averageCost: Number(item.averageCost ?? 0),
+        unit: item.barang.unit,
+        barang: item.barang,
+        latestPurchasePrice: latestPrice.price,
+        latestPurchasePriceFormatted:
+          latestPrice.price === null
+            ? null
+            : new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0,
+              }).format(latestPrice.price),
+        latestTransactionDate: latestPrice.date,
+        latestReceiptNumber: latestPrice.receiptNumber,
+        latestSupplier: latestPrice.supplier,
+        priceSource: latestPrice.source,
+        stockValue: stock * priceForValuation,
+      };
+    });
 
     // =====================================================
     // BULAN HELPER
@@ -928,6 +1119,15 @@ export async function GET() {
         lowStock,
 
         totalStockValue,
+
+        // Detail stock menggunakan sumber dan harga yang sama
+        // dengan halaman Stock.
+        stockItems,
+        stockPriceSummary: {
+          itemsWithTransactionPrice,
+          itemsWithOutletMasterPrice,
+          itemsWithoutPrice,
+        },
 
         totalStockItem:
           outletStocks.length,

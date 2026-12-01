@@ -1404,13 +1404,14 @@ export default function PurchasePayablePage() {
       userContext.role
     );
 
-  // Selaras dengan hak akses pada halaman Payment acuan.
+  // User FINANCE juga diizinkan melakukan pembayaran supplier. Admin Outlet tetap dibatasi.
   const canPay =
     !outletAdmin &&
     [
       "ADMIN",
       "MANAGER",
       "PURCHASING",
+      "FINANCE",
       "ADMIN_PUSAT",
       "PUSAT_ADMIN",
       "SUPER_ADMIN",

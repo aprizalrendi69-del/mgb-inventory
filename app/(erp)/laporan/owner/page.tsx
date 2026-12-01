@@ -64,7 +64,7 @@ function Metric({ title, value, note, icon: Icon, tone = "slate" }: {
     amber: "bg-amber-50 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300",
     red: "bg-rose-50 text-rose-700 dark:bg-rose-400/10 dark:text-rose-300",
   };
-  return <article className="group min-w-0 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_-20px_rgba(15,23,42,.25)] transition duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-emerald-900/70 dark:bg-[#0b241d]">
+  return <article className="group min-w-0 rounded-[22px] border border-slate-200/80 bg-white p-5 shadow-[0_12px_34px_-24px_rgba(15,23,42,.32)] transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_20px_42px_-24px_rgba(6,78,59,.28)] dark:border-emerald-900/70 dark:bg-[#0a2119]">
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[.12em] text-slate-500 dark:text-emerald-100/55">{title}</p>
         <p className="mt-3 break-words text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-[1.75rem]">{value}</p></div>
@@ -100,6 +100,60 @@ function DataTable({ rows, columns, empty = "Belum ada data untuk ditampilkan." 
       {columns.map(c => <th key={c.key} className="whitespace-nowrap px-4 py-3 font-bold">{c.label}</th>)}</tr></thead>
       <tbody className="divide-y divide-slate-100 dark:divide-emerald-950">{rows.map((row, i) => <tr key={String(row.id ?? row.number ?? row.code ?? i)} className="transition hover:bg-emerald-50/50 dark:hover:bg-emerald-900/15">
         {columns.map(c => <td key={c.key} className="max-w-[360px] px-4 py-3 align-top text-slate-700 dark:text-emerald-50/85">{render(row, c)}</td>)}</tr>)}</tbody></table></div>;
+}
+
+
+function SalesCurveChart({ rows }: { rows: AnyRow[] }) {
+  const data = [...rows].sort((a, b) => String(a.date ?? "").localeCompare(String(b.date ?? "")));
+  if (!data.length) {
+    return <div className="flex min-h-[250px] items-center justify-center rounded-2xl border border-dashed border-slate-200 text-sm text-slate-500 dark:border-emerald-900 dark:text-emerald-100/50">Belum ada penjualan pada periode ini.</div>;
+  }
+
+  const width = 920, height = 290;
+  const left = 18, right = 18, top = 24, bottom = 42;
+  const plotW = width - left - right, plotH = height - top - bottom;
+  const values = data.map(row => Math.max(0, Number(row.sales ?? 0)));
+  const max = Math.max(1, ...values);
+  const points = values.map((value, index) => ({
+    x: left + (data.length === 1 ? plotW / 2 : (index / (data.length - 1)) * plotW),
+    y: top + plotH - (value / max) * plotH,
+    value,
+    date: data[index].date,
+  }));
+  const linePath = points.length === 1
+    ? `M ${points[0].x} ${points[0].y} l 0.01 0`
+    : points.reduce((path, point, index) => {
+        if (index === 0) return `M ${point.x} ${point.y}`;
+        const previous = points[index - 1];
+        const control = (point.x - previous.x) / 2;
+        return `${path} C ${previous.x + control} ${previous.y}, ${point.x - control} ${point.y}, ${point.x} ${point.y}`;
+      }, "");
+  const areaPath = `${linePath} L ${points[points.length - 1].x} ${top + plotH} L ${points[0].x} ${top + plotH} Z`;
+  const labelIndexes = [...new Set([0, Math.floor((data.length - 1) / 3), Math.floor(((data.length - 1) * 2) / 3), data.length - 1])];
+
+  return <div className="w-full">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div><p className="text-xs font-semibold uppercase tracking-[.14em] text-slate-500 dark:text-emerald-100/50">Akumulasi per hari</p><p className="mt-1 text-lg font-bold tracking-tight text-slate-950 dark:text-white">{money(values.reduce((sum, value) => sum + value, 0))}</p></div>
+      <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-emerald-100/55"><span className="h-2 w-2 rounded-full bg-emerald-500"/>Penjualan POS · PAID</div>
+    </div>
+    <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-emerald-50/80 to-white px-2 pt-3 dark:from-emerald-950/35 dark:to-[#0b241d] sm:px-4">
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Grafik kurva penjualan harian" className="h-auto w-full overflow-visible">
+        <defs>
+          <linearGradient id="ownerSalesArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#10b981" stopOpacity=".28"/><stop offset="100%" stopColor="#10b981" stopOpacity="0"/></linearGradient>
+          <filter id="ownerSalesGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        {[0, 1, 2, 3].map(i => {
+          const y = top + (plotH / 3) * i;
+          return <g key={i}><line x1={left} x2={width - right} y1={y} y2={y} stroke="currentColor" opacity=".10" strokeDasharray="4 7"/><text x={left} y={y - 7} fill="currentColor" opacity=".48" fontSize="11">{money(max * (1 - i / 3)).replace(",00", "")}</text></g>;
+        })}
+        <path d={areaPath} fill="url(#ownerSalesArea)"/>
+        <path d={linePath} fill="none" stroke="#059669" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" filter="url(#ownerSalesGlow)"/>
+        {points.map((point, index) => <g key={`${point.date}-${index}`}><title>{`${dateText(point.date)}: ${money(point.value)}`}</title><circle cx={point.x} cy={point.y} r={data.length > 35 ? 2.8 : 4.2} fill="#064e3b" stroke="#a7f3d0" strokeWidth="2"/></g>)}
+        {labelIndexes.map(index => <text key={index} x={points[index].x} y={height - 12} textAnchor={index === 0 ? "start" : index === data.length - 1 ? "end" : "middle"} fill="currentColor" opacity=".58" fontSize="11">{dateText(data[index].date)}</text>)}
+      </svg>
+    </div>
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-emerald-100/50"><span>{data.length} hari dalam data tren</span><span>Nilai tertinggi harian: <strong className="text-slate-800 dark:text-emerald-100">{money(max)}</strong></span></div>
+  </div>;
 }
 
 function DataNotice({ text }: { text: string }) {
@@ -291,21 +345,21 @@ export default function OwnerReportPage() {
     <DataTable rows={filterRows(rows)} columns={cols} />
   </>;
 
-  return <main className="owner-report-page min-h-screen bg-[#f4f7f5] px-3 py-4 text-slate-900 dark:bg-[#061710] dark:text-emerald-50 sm:px-6 sm:py-7 lg:px-8">
+  return <main className="owner-report-page min-h-screen bg-[#f2f6f3] px-3 py-4 text-slate-900 dark:bg-[#04130e] dark:text-emerald-50 sm:px-6 sm:py-7 lg:px-8">
     <style jsx global>{`
       html.dark .owner-report-page { background:#061710!important; color:#ecfdf5!important; }
       html.dark .owner-report-page input { color-scheme:dark; }
       @media print { .owner-report-page { background:#fff!important; color:#111827!important; } .no-print { display:none!important; } }
     `}</style>
     <div className="mx-auto max-w-[1600px] space-y-5">
-      <header className="relative isolate overflow-hidden rounded-[28px] bg-[#09291f] p-5 text-white shadow-[0_24px_70px_-28px_rgba(6,78,59,.65)] sm:p-8 lg:p-9">
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_0%,rgba(52,211,153,.28),transparent_38%),linear-gradient(125deg,#09291f_0%,#064e3b_58%,#087653_100%)]" />
+      <header className="relative isolate overflow-hidden rounded-[30px] bg-[#06271d] p-5 text-white shadow-[0_28px_80px_-30px_rgba(6,78,59,.72)] ring-1 ring-emerald-900/10 sm:p-8 lg:p-10">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_82%_8%,rgba(52,211,153,.32),transparent_34%),radial-gradient(ellipse_at_10%_100%,rgba(180,138,64,.16),transparent_35%),linear-gradient(125deg,#061b14_0%,#064e3b_58%,#087653_100%)]" />
         <div className="pointer-events-none absolute -right-20 -top-28 -z-10 h-80 w-80 rounded-full border border-emerald-200/10" />
         <div className="flex flex-col justify-between gap-7 xl:flex-row xl:items-end">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/20 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.18em] text-emerald-200"><Activity size={14}/> Executive intelligence</div>
             <p className="mt-5 text-xs font-semibold uppercase tracking-[.2em] text-emerald-100/65">PT. MITRA GARAM BOGATAMA</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-[-.04em] sm:text-5xl">Laporan Owner</h1>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-[-.05em] sm:text-5xl lg:text-[3.5rem]">Laporan Owner</h1>
             <p className="mt-4 max-w-2xl text-sm leading-6 text-emerald-50/70">Pusat kendali performa perusahaan. Pantau penjualan, profitabilitas, arus kas, pembelian, persediaan, dan kinerja outlet dalam satu tampilan.</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-emerald-100/65">
               <span className="inline-flex items-center gap-2"><CalendarDays size={14}/> {dateText(from)} – {dateText(to)}</span>
@@ -362,7 +416,7 @@ export default function OwnerReportPage() {
           <Panel title={currentSection.title} subtitle={currentSection.subtitle}>
             {section==="overview" && <div className="space-y-5">
               <div className="grid gap-3 sm:grid-cols-3"><div className="rounded-xl bg-slate-50 p-4 dark:bg-white/5"><p className="text-xs text-slate-500 dark:text-emerald-100/50">Gudang pusat</p><p className="mt-1 text-lg font-bold">{money(summary.centralInventoryValue)}</p></div><div className="rounded-xl bg-slate-50 p-4 dark:bg-white/5"><p className="text-xs text-slate-500 dark:text-emerald-100/50">Seluruh outlet</p><p className="mt-1 text-lg font-bold">{money(summary.outletInventoryValue)}</p></div><div className="rounded-xl bg-slate-50 p-4 dark:bg-white/5"><p className="text-xs text-slate-500 dark:text-emerald-100/50">Waste disetujui</p><p className="mt-1 text-lg font-bold">{money(summary.approvedWasteValue)}</p></div></div>
-              <Panel title="Tren penjualan harian" subtitle="Transaksi POS berstatus PAID."><div className="max-h-80 space-y-3 overflow-auto">{trend.length?trend.map(t=><div key={t.date} className="grid grid-cols-[90px_minmax(0,1fr)_auto] items-center gap-3 text-sm"><span className="text-xs text-slate-500 dark:text-emerald-100/50">{dateText(t.date)}</span><div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-emerald-700 to-emerald-400" style={{width:`${Math.max(1,Math.min(100,Number(t.sales??0)/Math.max(1,...trend.map(x=>Number(x.sales??0)))*100))}%`}}/></div><strong>{money(t.sales)}</strong></div>):<p className="py-5 text-center text-sm text-slate-500">Tidak ada penjualan pada periode ini.</p>}</div></Panel>
+              <Panel title="Tren penjualan" subtitle="Kurva penjualan harian berdasarkan transaksi POS berstatus PAID."><SalesCurveChart rows={trend}/></Panel>
               <Panel title="Performa outlet"><DataTable rows={filterRows(outlets)} columns={[{key:"name",label:"Outlet"},{key:"code",label:"Kode"},{key:"sales",label:"Penjualan",kind:"money"},{key:"purchases",label:"Pembelian",kind:"money"},{key:"inventoryValue",label:"Nilai stok",kind:"money"},{key:"wasteValue",label:"Waste",kind:"money"}]}/></Panel>
             </div>}
             {section==="sales" && <div className="space-y-4">

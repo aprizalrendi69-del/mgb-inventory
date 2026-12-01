@@ -10,12 +10,43 @@ import {
   Boxes, PackageMinus, ArrowLeftRight, ClipboardList, SlidersHorizontal,
   FileClock, Send, FileText, Settings, FileSpreadsheet, ChevronRight, TrendingUp,
   ArrowDownCircle, Trash2, CreditCard, WalletCards, Factory, Utensils, X,
-  Search, Sparkles,
+  Search, Sparkles, Activity,
 } from "lucide-react";
 
-type Role = "ADMIN" | "ADMIN_PUSAT" | "MANAGER" | "PURCHASING" | "GUDANG" | "OUTLET_ADMIN" | "KASIR" | "STAFF_OUTLET";
-type BadgeKey = "approvalPurchase" | "barangMasuk" | "deliveryOrder" | "deliveryRequest" | "suratJalan" | "approvalWastePusat" | "barangMasukOutlet" | "approvalWasteOutlet" | "approvalStockOpname";
-type IconTone = "emerald" | "teal" | "cyan" | "sky" | "blue" | "violet" | "amber" | "orange" | "rose" | "indigo" | "slate";
+type Role =
+  | "ADMIN"
+  | "ADMIN_PUSAT"
+  | "MANAGER"
+  | "FINANCE"
+  | "PURCHASING"
+  | "GUDANG"
+  | "OUTLET_ADMIN"
+  | "KASIR"
+  | "STAFF_OUTLET";
+
+type BadgeKey =
+  | "approvalPurchase"
+  | "barangMasuk"
+  | "deliveryOrder"
+  | "deliveryRequest"
+  | "suratJalan"
+  | "approvalWastePusat"
+  | "barangMasukOutlet"
+  | "approvalWasteOutlet"
+  | "approvalStockOpname";
+
+type IconTone =
+  | "emerald"
+  | "teal"
+  | "cyan"
+  | "sky"
+  | "blue"
+  | "violet"
+  | "amber"
+  | "orange"
+  | "rose"
+  | "indigo"
+  | "slate";
 
 interface User {
   id?: number;
@@ -71,12 +102,15 @@ const EMPTY_PENDING_COUNTS: PendingCounts = {
   approvalStockOpname: 0,
 };
 
-const ICON_TONES: Record<IconTone, {
-  icon: string;
-  bg: string;
-  border: string;
-  glow: string;
-}> = {
+const ICON_TONES: Record<
+  IconTone,
+  {
+    icon: string;
+    bg: string;
+    border: string;
+    glow: string;
+  }
+> = {
   emerald: {
     icon: "text-emerald-600 dark:text-emerald-300",
     bg: "bg-emerald-500/[0.09] dark:bg-emerald-400/[0.075]",
@@ -121,9 +155,9 @@ const ICON_TONES: Record<IconTone, {
   },
   orange: {
     icon: "text-orange-600 dark:text-orange-300",
-    bg: "bg-orange-500/[0.09] dark:bg-orange-400/[0.075]",
+    bg: "bg-orange-500/[0.09] dark:bg-orange-400/[0.07]",
     border: "border-orange-500/[0.13] dark:border-orange-300/[0.08]",
-    glow: "bg-orange-400/[0.12]",
+    glow: "bg-orange-400/[0.11]",
   },
   rose: {
     icon: "text-rose-600 dark:text-rose-300",
@@ -145,18 +179,20 @@ const ICON_TONES: Record<IconTone, {
   },
 };
 
-
 const menus: Menu[] = [
   { title: "Dashboard", url: "/dashboard", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "GUDANG"], icon: LayoutDashboard, iconTone: "emerald" },
+  { title: "Finance Dashboard", url: "/finance/dashboard", roles: ["FINANCE"], icon: LayoutDashboard, iconTone: "emerald" },
+  { title: "User Activity Monitoring", url: "/user-monitoring", roles: ["ADMIN"], icon: Activity, iconTone: "emerald" },
   { title: "Dashboard Outlet", url: "/outlet/dashboard", roles: ["OUTLET_ADMIN"], icon: LayoutDashboard, iconTone: "teal" },
 
   { title: "FINANCE & ACCOUNTING", header: true },
-  { title: "Payment", url: "/payment", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: CreditCard, iconTone: "sky" },
-  { title: "Purchase Payable / Hutang", url: "/purchase-payable", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: FileClock, iconTone: "amber" },
-  { title: "Pengingat Pembayaran Hutang", url: "/pengingat-hutang", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: FileClock, iconTone: "orange" },
-  { title: "Petty Cash", url: "/petty-cash", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: WalletCards, iconTone: "emerald" },
+  { title: "Payment", url: "/payment", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "FINANCE"], icon: CreditCard, iconTone: "sky" },
+  { title: "Pembayaran Supplier (FIFO)", url: "/payment/supplier", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "FINANCE"], icon: WalletCards, iconTone: "emerald" },
+  { title: "Purchase Payable / Hutang", url: "/purchase-payable", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN", "FINANCE"], icon: FileClock, iconTone: "amber" },
+  { title: "Pengingat Pembayaran Hutang", url: "/pengingat-hutang", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "FINANCE"], icon: FileClock, iconTone: "orange" },
+  { title: "Petty Cash", url: "/petty-cash", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN", "FINANCE"], icon: WalletCards, iconTone: "emerald" },
   { title: "Master Account", url: "/petty-cash/accounts", roles: ["ADMIN", "ADMIN_PUSAT"], icon: WalletCards, iconTone: "violet" },
-  { title: "Financial Report", url: "/financial-report", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: TrendingUp, iconTone: "teal" },
+  { title: "Financial Report", url: "/financial-report", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "FINANCE"], icon: TrendingUp, iconTone: "teal" },
 
   { title: "PROCUREMENT & PURCHASING", header: true },
   { title: "Purchase Order", url: "/purchase", roles: ["ADMIN", "ADMIN_PUSAT"], icon: ShoppingCart, iconTone: "emerald" },
@@ -184,11 +220,13 @@ const menus: Menu[] = [
   { title: "Menu & BOM", url: "/menu", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: Utensils, iconTone: "amber" },
   { title: "Manufacture", url: "/manufacture", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN", "STAFF_OUTLET"], icon: Factory, iconTone: "orange" },
   { title: "Cost Control", url: "/cost-control", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: TrendingUp, iconTone: "teal" },
+  { title: "Inventory & Cost Control", url: "/inventory-cost-control", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "GUDANG", "OUTLET_ADMIN"], icon: Boxes, iconTone: "emerald" },
 
   { title: "OUTLET PROCUREMENT & MASTER", header: true },
-  { title: "Master Barang Outlet", url: "/outlet/master-barang", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Package, iconTone: "teal" },
   { title: "Purchase Outlet", url: "/outlet/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ShoppingCart, iconTone: "emerald" },
   { title: "Transfer Outlet", url: "/outlet/transfer", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ArrowLeftRight, iconTone: "indigo" },
+  { title: "Transfer Outlet ke Gudang", url: "/outlet/transfer-gudang", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: ArrowLeftRight, iconTone: "orange" },
+  { title: "Master Barang Outlet", url: "/outlet/master-barang", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Package, iconTone: "teal" },
 
   { title: "OUTLET INVENTORY & STOCK CONTROL", header: true },
   { title: "Inventory Outlet", url: "/outlet/inventory", roles: ["ADMIN", "OUTLET_ADMIN"], icon: Boxes, iconTone: "emerald" },
@@ -212,6 +250,7 @@ const menus: Menu[] = [
   { title: "Laporan Barang Masuk Outlet", url: "/outlet/laporan/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "teal" },
   { title: "Laporan Purchase Outlet", url: "/outlet/laporan/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "emerald" },
   { title: "Laporan Barang Keluar Outlet", url: "/outlet/laporan/barang-keluar", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: PackageMinus, iconTone: "orange" },
+  { title: "Perbandingan Harga Supplier Outlet", url: "/outlet/laporan/perbandingan-harga-supplier", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ArrowLeftRight, iconTone: "emerald" },
   { title: "Laporan Delivery Outlet", url: "/outlet/laporan/delivery", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "cyan" },
   { title: "Laporan Stock Outlet", url: "/outlet/laporan/stock", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "violet" },
 
@@ -245,6 +284,52 @@ const menus: Menu[] = [
   { title: "Pengaturan", url: "/pengaturan", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Settings, iconTone: "slate" },
 ];
 
+// =====================================================
+// SHARED MENU ACCESS CHECK
+// ERPLayout menggunakan konfigurasi menu yang sama.
+// Menu dengan URL paling spesifik menjadi penentu akses.
+// =====================================================
+
+export function canAccessMenuPath(
+  role: string | undefined,
+  pathname: string,
+): boolean {
+  const normalizedRole = String(role || "").trim().toUpperCase();
+
+  if (!normalizedRole) return false;
+
+  const normalizedPath =
+    pathname.length > 1
+      ? pathname.replace(/\/+$/, "")
+      : pathname;
+
+  const matchingMenus = menus
+    .filter((menu) => {
+      if (!menu.url || menu.header) return false;
+
+      const menuPath =
+        menu.url.length > 1
+          ? menu.url.replace(/\/+$/, "")
+          : menu.url;
+
+      return (
+        normalizedPath === menuPath ||
+        normalizedPath.startsWith(`${menuPath}/`)
+      );
+    })
+    .sort((a, b) => b.url!.length - a.url!.length);
+
+  // Menu paling spesifik menentukan izin.
+  // Ini penting agar submenu terlarang tidak lolos
+  // hanya karena parent-nya boleh diakses.
+  const matchedMenu = matchingMenus[0];
+
+  if (!matchedMenu) return false;
+
+  return Boolean(
+    matchedMenu.roles?.includes(normalizedRole as Role),
+  );
+}
 
 function normalizeCount(value: unknown): number {
   const n = Number(value ?? 0);
@@ -547,7 +632,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
     role === "ADMIN_PUSAT"
       ? "ADMIN PUSAT"
       : role === "OUTLET_ADMIN"
-        ? "ADMIN OUTLET"
+        ? "OUTLET ADMIN"
         : role === "STAFF_OUTLET"
           ? "STAFF OUTLET"
           : role || "USER";
@@ -574,7 +659,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           onClose();
         }}
         aria-current={active ? "page" : undefined}
-        className={`group relative mb-1 flex min-h-[43px] items-center overflow-hidden rounded-xl border px-2.5 transition-all duration-200 ease-out ${
+        className={`group relative mb-1 flex min-h-[43px] items-center overflow-hidden rounded-xl border px-2.5 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#06251A] ${
           active
             ? "border-emerald-500/20 bg-emerald-500/[0.10] text-emerald-950 shadow-sm dark:border-emerald-300/15 dark:bg-gradient-to-r dark:from-emerald-300/[0.12] dark:via-emerald-400/[0.07] dark:to-transparent dark:text-white dark:shadow-[0_8px_25px_rgba(0,0,0,0.16)]"
             : "border-transparent text-slate-600 hover:border-emerald-500/15 hover:bg-emerald-500/[0.055] hover:text-emerald-950 dark:text-emerald-100/60 dark:hover:border-emerald-100/[0.08] dark:hover:bg-emerald-100/[0.035] dark:hover:text-white"
@@ -642,6 +727,49 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
 
   return (
     <>
+      <style jsx global>{`
+        @keyframes mgb-sidebar-enter {
+          from { opacity: 0; transform: translate3d(-22px, 0, 0) scale(.985); }
+          to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes mgb-float {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(12px, -16px, 0) scale(1.07); }
+        }
+        @keyframes mgb-pulse-ring {
+          0% { box-shadow: 0 0 0 0 rgba(16,185,129,.34); }
+          70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); }
+          100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+        }
+        @keyframes mgb-modal-enter {
+          from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.975); }
+          to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes mgb-shimmer {
+          0% { transform: translateX(-140%); }
+          100% { transform: translateX(140%); }
+        }
+        .mgb-sidebar-panel { animation: mgb-sidebar-enter .48s cubic-bezier(.22,1,.36,1) both; }
+        .mgb-ambient-orb { animation: mgb-float 11s ease-in-out infinite; }
+        .mgb-ambient-orb-delay { animation: mgb-float 14s ease-in-out -4s infinite; }
+        .mgb-online-pulse { animation: mgb-pulse-ring 2.4s ease-out infinite; }
+        .mgb-modal-enter { animation: mgb-modal-enter .32s cubic-bezier(.22,1,.36,1) both; }
+        .mgb-menu-tile { transform: translateZ(0); transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease; }
+        .mgb-menu-tile:hover { transform: translateY(-4px) scale(1.012); }
+        .mgb-menu-tile:active { transform: translateY(-1px) scale(.975); }
+        .mgb-menu-tile::after {
+          content: ""; position: absolute; inset: 0; pointer-events: none;
+          background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.13) 50%, transparent 65%);
+          transform: translateX(-140%); opacity: 0;
+        }
+        .mgb-menu-tile:hover::after { opacity: 1; animation: mgb-shimmer .8s ease; }
+        @media (prefers-reduced-motion: reduce) {
+          .mgb-sidebar-panel, .mgb-ambient-orb, .mgb-ambient-orb-delay,
+          .mgb-online-pulse, .mgb-modal-enter { animation: none !important; }
+          .mgb-menu-tile, .mgb-menu-tile:hover, .mgb-menu-tile:active { transition: none !important; transform: none !important; }
+          .mgb-menu-tile:hover::after { animation: none !important; }
+        }
+      `}</style>
       {open && (
         <button
           type="button"
@@ -652,15 +780,15 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
       )}
 
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-dvh w-[292px] shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white text-slate-900 shadow-[24px_0_90px_rgba(15,23,42,0.18)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-emerald-100/[0.09] dark:bg-[#06251A] dark:text-white dark:shadow-[24px_0_90px_rgba(0,0,0,0.45)] ${
+        className={`mgb-sidebar-panel fixed left-0 top-0 z-50 flex h-dvh w-[292px] shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white text-slate-900 shadow-[24px_0_90px_rgba(15,23,42,0.18)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-emerald-100/[0.09] dark:bg-[#06251A] dark:text-white dark:shadow-[24px_0_90px_rgba(0,0,0,0.45)] ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Background decoration */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -left-44 -top-40 h-[470px] w-[470px] rounded-full bg-emerald-400/[0.07] blur-[135px] dark:bg-emerald-400/[0.10]" />
-          <div className="absolute -right-40 top-[28%] h-[390px] w-[390px] rounded-full bg-teal-300/[0.045] blur-[125px] dark:bg-teal-300/[0.055]" />
-          <div className="absolute -bottom-48 -left-32 h-[440px] w-[440px] rounded-full bg-green-500/[0.045] blur-[135px] dark:bg-green-500/[0.07]" />
+          <div className="mgb-ambient-orb absolute -left-44 -top-40 h-[470px] w-[470px] rounded-full bg-emerald-400/[0.07] blur-[135px] dark:bg-emerald-400/[0.10]" />
+          <div className="mgb-ambient-orb-delay absolute -right-40 top-[28%] h-[390px] w-[390px] rounded-full bg-teal-300/[0.045] blur-[125px] dark:bg-teal-300/[0.055]" />
+          <div className="mgb-ambient-orb absolute -bottom-48 -left-32 h-[440px] w-[440px] rounded-full bg-green-500/[0.045] blur-[135px] dark:bg-green-500/[0.07]" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_0%,rgba(16,185,129,0.055),transparent_30%)] dark:bg-[radial-gradient(circle_at_78%_0%,rgba(167,243,208,0.07),transparent_30%)]" />
           <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-slate-100/30 dark:from-[#02150D]/25 dark:via-transparent dark:to-black/[0.20]" />
         </div>
@@ -730,7 +858,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                     </div>
                   )}
                 </div>
-                <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border-2 border-white bg-emerald-500 shadow-[0_0_9px_rgba(52,211,153,0.45)] dark:border-[#06251A] dark:bg-emerald-300 dark:shadow-[0_0_9px_rgba(52,211,153,0.85)]" />
+                <span className="mgb-online-pulse absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border-2 border-white bg-emerald-500 shadow-[0_0_9px_rgba(52,211,153,0.45)] dark:border-[#06251A] dark:bg-emerald-300 dark:shadow-[0_0_9px_rgba(52,211,153,0.85)]" />
               </div>
 
               <div className="min-w-0 flex-1">
@@ -853,7 +981,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                 onClick={() => openSection(section.title)}
                 aria-haspopup="dialog"
                 aria-expanded={selected}
-                className={`group relative mb-2 flex min-h-[58px] w-full items-center gap-2.5 overflow-hidden rounded-xl border px-3 text-left transition-all duration-200 ${
+                className={`group relative mb-2 flex min-h-[58px] w-full items-center gap-2.5 overflow-hidden rounded-xl border px-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 ${
                   selected || sectionActive
                     ? "border-emerald-500/20 bg-gradient-to-r from-emerald-500/[0.10] via-emerald-500/[0.045] to-transparent text-emerald-950 shadow-sm dark:border-emerald-200/[0.16] dark:from-emerald-300/[0.12] dark:via-emerald-300/[0.045] dark:to-transparent dark:text-white dark:shadow-[0_8px_24px_rgba(0,0,0,0.16)]"
                     : "border-slate-200/70 bg-slate-50/80 text-slate-600 hover:border-emerald-300/40 hover:bg-emerald-50 hover:text-emerald-950 dark:border-emerald-100/[0.045] dark:bg-emerald-50/[0.015] dark:text-emerald-100/65 dark:hover:border-emerald-100/[0.12] dark:hover:bg-emerald-50/[0.045] dark:hover:text-white"
@@ -984,7 +1112,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
             role="dialog"
             aria-modal="true"
             aria-label={activeSection.title}
-            className="fixed left-3 right-3 top-12 bottom-3 z-[60] flex flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-white text-slate-900 shadow-[0_32px_110px_rgba(15,23,42,0.24)] animate-in fade-in slide-in-from-left-3 duration-200 dark:border-emerald-100/[0.15] dark:bg-[#08291E] dark:text-white dark:shadow-[0_32px_110px_rgba(0,0,0,0.62)] md:left-[306px] md:right-auto md:top-[14dvh] md:bottom-auto md:h-[62dvh] md:max-h-[590px] md:min-h-[340px] md:w-[540px]"
+            className="mgb-modal-enter fixed left-3 right-3 top-12 bottom-3 z-[60] flex flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-white text-slate-900 shadow-[0_32px_110px_rgba(15,23,42,0.24)] animate-in fade-in slide-in-from-left-3 duration-200 dark:border-emerald-100/[0.15] dark:bg-[#08291E] dark:text-white dark:shadow-[0_32px_110px_rgba(0,0,0,0.62)] md:left-[306px] md:right-auto md:top-[14dvh] md:bottom-auto md:h-[62dvh] md:max-h-[590px] md:min-h-[340px] md:w-[540px]"
           >
             <div className="pointer-events-none absolute inset-0">
               <div className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-emerald-300/[0.07] blur-[90px] dark:bg-emerald-300/[0.10]" />
@@ -1068,7 +1196,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                         onClose();
                       }}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative flex min-h-[124px] flex-col items-center justify-center overflow-hidden rounded-[20px] border p-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(0,0,0,0.12)] active:scale-[0.97] dark:hover:shadow-[0_18px_38px_rgba(0,0,0,0.28)] ${
+                      className={`mgb-menu-tile group relative flex min-h-[124px] flex-col items-center justify-center overflow-hidden rounded-[20px] border p-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(0,0,0,0.12)] active:scale-[0.97] dark:hover:shadow-[0_18px_38px_rgba(0,0,0,0.28)] ${
                         active
                           ? "border-emerald-500/30 bg-gradient-to-br from-emerald-100 via-emerald-50 to-white shadow-sm dark:border-emerald-200/35 dark:from-emerald-300/[0.19] dark:via-emerald-300/[0.09] dark:to-emerald-950/30 dark:shadow-[0_10px_32px_rgba(16,185,129,0.13)]"
                           : "border-slate-200 bg-gradient-to-br from-slate-50 to-white hover:border-emerald-300/50 hover:from-emerald-50 hover:to-white dark:border-emerald-100/[0.09] dark:from-white/[0.055] dark:to-white/[0.018] dark:hover:border-emerald-200/25 dark:hover:from-emerald-300/[0.10] dark:hover:to-emerald-300/[0.035]"

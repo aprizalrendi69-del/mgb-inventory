@@ -39,6 +39,8 @@ model User {
 
   customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
 
+  outletWarehouseTransfersCreated OutletWarehouseTransfer[] @relation("OutletWarehouseTransferCreatedBy")
+  outletWarehouseTransfersReceived OutletWarehouseTransfer[] @relation("OutletWarehouseTransferReceivedBy")
   transferComments              OutletTransferComment[]
   outletTransferCommentMentions OutletTransferCommentMention[]
   payableReminderLogs           PayableReminderLog[]
@@ -88,6 +90,7 @@ model Outlet {
   inventoryMonthly  OutletInventoryMonthly[]
   financialEntries  FinancialManualEntry[]
   cuttingProcesses  CuttingProcess[]
+  warehouseTransfers OutletWarehouseTransfer[]
 }
 
 model OutletStockOut {
@@ -135,6 +138,42 @@ model OutletTransfer {
 
   @@index([sourceOutletId])
   @@index([outletId])
+}
+
+model OutletWarehouseTransfer {
+  id             Int                         @id @default(autoincrement())
+  number         String                      @unique
+  outletId       Int
+  transferDate   DateTime                    @default(now())
+  status         OutletWarehouseTransferStatus @default(SENT)
+  remarks        String?
+  createdById    Int?
+  receivedById   Int?
+  receivedAt     DateTime?
+  createdAt      DateTime                    @default(now())
+  updatedAt      DateTime                    @updatedAt
+  outlet         Outlet                      @relation(fields: [outletId], references: [id])
+  createdBy      User?                       @relation("OutletWarehouseTransferCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  receivedBy     User?                       @relation("OutletWarehouseTransferReceivedBy", fields: [receivedById], references: [id], onDelete: SetNull)
+  items          OutletWarehouseTransferItem[]
+
+  @@index([outletId])
+  @@index([status])
+  @@index([transferDate])
+}
+
+model OutletWarehouseTransferItem {
+  id          Int                   @id @default(autoincrement())
+  transferId  Int
+  barangId    Int
+  qty         Float
+  receivedQty Float                 @default(0)
+  unitPrice   Float                 @default(0)
+  transfer    OutletWarehouseTransfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  barang      Barang                @relation(fields: [barangId], references: [id])
+
+  @@index([transferId])
+  @@index([barangId])
 }
 
 model Session {
@@ -238,6 +277,7 @@ model Barang {
   outletStocks          OutletStock[]
   outletStockOuts       OutletStockOut[]
   outletTransferItems   OutletTransferItem[]
+  outletWarehouseTransferItems OutletWarehouseTransferItem[]
   priceSummary          PriceSummary?
   productCKOutputs      ProductCK?               @relation("ProductCKOutput")
   purchaseItems         PurchaseItem[]
@@ -249,6 +289,7 @@ model Barang {
   stockOpnameHistory    StockOpnameHistory[]
   stockOpnameItems      StockOpnameItem[]
   stockWastes           StockWaste[]
+  wasteDocumentItems    WasteDocumentItem[]
   outletAdjustmentItems OutletAdjustmentItem[]
   inventoryMonthly      OutletInventoryMonthly[]
   cuttingInputs         CuttingProcess[]         @relation("CuttingInputBarang")
@@ -968,18 +1009,39 @@ model AttendanceRequest {
 model BatchStock {
   id          Int      @id @default(autoincrement())
   barangId    Int
-  batchNumber String
-  expiredDate DateTime
+  batchNumber String?
+  expiredDate DateTime?
   qty         Float    @default(0)
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  barang      Barang   @relation(fields: [barangId], references: [id], onDelete: Cascade)
+  updatedAt            DateTime  @updatedAt
+  sourceTransferNumber String?
+  barang               Barang    @relation(fields: [barangId], references: [id], onDelete: Cascade)
 
   @@index([barangId])
+  @@index([sourceTransferNumber])
+}
+
+
+model BatchStockCorrection {
+  id                Int      @id @default(autoincrement())
+  batchStockId      Int
+  transferNumber    String
+  oldBatchNumber    String?
+  newBatchNumber    String?
+  oldExpiredDate    DateTime?
+  newExpiredDate    DateTime?
+  reason            String
+  correctedById     Int?
+  correctedByName   String
+  createdAt         DateTime @default(now())
+
+  @@index([batchStockId])
+  @@index([transferNumber])
+  @@index([createdAt])
 }
 
 model StockMutation {
-  id          Int     @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
   outletId    Int?
   barangId    Int
   type        String
@@ -988,9 +1050,8 @@ model StockMutation {
   stockAfter  Float
   reference   String?
   description String?
-
-  trxDate   DateTime @default(now())
-  createdAt DateTime @default(now())
+  trxDate     DateTime @default(now())
+  createdAt   DateTime @default(now())
 
   outlet Outlet? @relation(fields: [outletId], references: [id], onDelete: SetNull)
   barang Barang  @relation(fields: [barangId], references: [id])
@@ -1344,6 +1405,7 @@ model StockWaste {
   approvedAt   DateTime?
   user         User?       @relation(fields: [userId], references: [id])
   barang       Barang      @relation(fields: [barangId], references: [id])
+  wasteDocument WasteDocument?
 
   @@index([barangId])
   @@index([trxDate])
@@ -1506,6 +1568,7 @@ model StatusComment {
 enum Role {
   ADMIN
   MANAGER
+  FINANCE
   PURCHASING
   GUDANG
   OUTLET_ADMIN
@@ -1556,6 +1619,12 @@ enum OutletPurchaseStatus {
 }
 
 enum OutletTransferStatus {
+  SENT
+  PARTIAL
+  RECEIVED
+}
+
+enum OutletWarehouseTransferStatus {
   SENT
   PARTIAL
   RECEIVED
@@ -1713,4 +1782,105 @@ model FinancialManualEntry {
   @@index([date])
   @@index([outletId])
   @@index([entryType])
+}
+
+/// Status kehadiran user yang diperbarui oleh heartbeat.
+model UserPresence {
+  id             Int      @id @default(autoincrement())
+  userId         Int      @unique
+  currentPath    String?
+  pageTitle      String?
+  lastHeartbeat  DateTime @default(now())
+  lastActivity   DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([lastHeartbeat])
+}
+
+/// Riwayat aktivitas yang dilakukan user, termasuk perpindahan halaman.
+model ActivityLog {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  username    String
+  fullname    String
+  role        String
+  outletId    Int?
+  outletName  String?
+  module      String
+  page        String?
+  action      String
+  description String
+  entityType  String?
+  entityId    String?
+  status      String   @default("SUCCESS")
+  metadata    String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([outletId, createdAt])
+  @@index([module, createdAt])
+  @@index([action, createdAt])
+  @@index([createdAt])
+}
+
+/// Snapshot perubahan data sebelum dan sesudah perubahan.
+model AuditLog {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  username    String
+  fullname    String
+  role        String
+  outletId    Int?
+  outletName  String?
+  module      String
+  page        String?
+  action      String
+  entityType  String
+  entityId    String?
+  description String
+  beforeData  String?
+  afterData   String?
+  status      String   @default("SUCCESS")
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([outletId, createdAt])
+  @@index([module, createdAt])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+
+// Header dokumen Waste multi-item. StockWaste tetap dipertahankan sebagai
+// compatibility anchor untuk nomor dokumen dan histori transaksi lama.
+model WasteDocument {
+  id          Int                 @id @default(autoincrement())
+  number      String              @unique
+  stockWasteId Int                @unique
+  trxDate     DateTime            @default(now())
+  status      WasteStatus         @default(PENDING)
+  note        String?
+  createdBy   Int?
+  approvedBy  Int?
+  approvedAt  DateTime?
+  stockWaste  StockWaste          @relation(fields: [stockWasteId], references: [id], onDelete: Restrict)
+  items       WasteDocumentItem[]
+
+  @@index([trxDate])
+  @@index([status])
+}
+
+model WasteDocumentItem {
+  id          Int           @id @default(autoincrement())
+  documentId  Int
+  barangId    Int
+  wasteQty    Float
+  unitCost    Float         @default(0)
+  totalCost   Float         @default(0)
+  document    WasteDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  barang      Barang        @relation(fields: [barangId], references: [id])
+
+  @@index([documentId])
+  @@index([barangId])
 }

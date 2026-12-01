@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
@@ -157,6 +158,7 @@ const COST_CATEGORIES = [
   "GUEST SUPPLY",
   "PACKAGING",
   "EQUIPMENT",
+  "OFFICE SUPPLY",
 ] as const;
 
 type CostCategory =
@@ -279,6 +281,27 @@ function catKey(
     return "EQUIPMENT";
   }
 
+  /*
+   * OFFICE SUPPLY
+   *
+   * Mencakup:
+   * - OFFICE SUPPLY
+   * - OFFICE
+   * - ATK
+   * - ALAT TULIS KANTOR
+   *
+   * Pengecekan dilakukan setelah kategori lain
+   * agar tidak mengganggu mapping kategori sebelumnya.
+   */
+
+  if (
+    n.includes("OFFICE") ||
+    n.includes("ATK") ||
+    n.includes("ALAT TULIS KANTOR")
+  ) {
+    return "OFFICE SUPPLY";
+  }
+
   return null;
 }
 
@@ -307,6 +330,7 @@ const BENCHMARKS: Record<string, any> = {
       "GUEST SUPPLY": [0, 0, 0],
       PACKAGING: [0, 0, 0],
       EQUIPMENT: [0, 0, 0],
+      "OFFICE SUPPLY": [0, 0, 0],
     },
 
     sales: {
@@ -326,6 +350,7 @@ const BENCHMARKS: Record<string, any> = {
       "GUEST SUPPLY": [0.5, 0.7, 1],
       PACKAGING: [0.5, 0.7, 1],
       EQUIPMENT: [0, 0, 0],
+      "OFFICE SUPPLY": [0, 0, 0],
     },
   },
 
@@ -347,6 +372,7 @@ const BENCHMARKS: Record<string, any> = {
       "GUEST SUPPLY": [0, 0, 0],
       PACKAGING: [0, 0, 0],
       EQUIPMENT: [0, 0, 0],
+      "OFFICE SUPPLY": [0, 0, 0],
     },
 
     sales: {
@@ -366,6 +392,7 @@ const BENCHMARKS: Record<string, any> = {
       "GUEST SUPPLY": [0.5, 0.7, 1],
       PACKAGING: [0.5, 0.7, 1],
       EQUIPMENT: [0, 0, 0],
+      "OFFICE SUPPLY": [0, 0, 0],
     },
   },
 };
@@ -1238,13 +1265,24 @@ export async function GET(
           // ikuti referensi Delivery/Surat Jalan pada remarks seperti
           // helper historical cost di laporan Barang Masuk.
           if (historicalPrice <= 0 && !transfer.sourceOutletId) {
-            const match = String(transfer.remarks ?? "").trim().match(
+            const remarksMatch = String(transfer.remarks ?? "").trim().match(
               /Pengiriman dari gudang\s*-\s*(.+)$/i
             );
-            if (match?.[1]) {
+            const deliveryNumberFromTransfer = String(
+              transfer.number ?? ""
+            ).trim().replace(/^TRF-/i, "");
+            const deliveryNumberFromRemarks = remarksMatch?.[1]?.trim() ?? "";
+            const deliveryNumbers = Array.from(
+              new Set(
+                [deliveryNumberFromTransfer, deliveryNumberFromRemarks]
+                  .filter((value) => /^(DO-DR|DO-)/i.test(value))
+              )
+            );
+
+            if (deliveryNumbers.length > 0) {
               const linkedDelivery = await prisma.delivery.findFirst({
                 where: {
-                  number: match[1].trim(),
+                  number: { in: deliveryNumbers },
                   outletId: transfer.outletId,
                 },
                 select: {

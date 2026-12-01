@@ -216,6 +216,15 @@ const permissions: Record<Role, Permission[]> = {
     "company.edit",
   ],
 
+  FINANCE: [
+    "dashboard.view",
+    "report.view",
+    "report.purchase",
+    "report.receipt",
+    "report.supplier",
+    "report.export",
+  ],
+
   MANAGER: [
     "dashboard.view",
 

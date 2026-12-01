@@ -1001,10 +1001,9 @@ export async function POST(
       // BARANG ACTIVE
       // -------------------------------------------------
 
-      // Normalize weighted KG quantities to the precision used by receiving.
-      if (/^(kg|kilogram)$/i.test(String(barang.unit ?? "").trim())) {
-        qty = Math.round((qty + Number.EPSILON) * 100) / 100;
-      }
+      // Keep the exact decimal quantity supplied by the user.
+      // Do not round KG quantities to two decimal places.
+
 
       if (
         barang.active ===
