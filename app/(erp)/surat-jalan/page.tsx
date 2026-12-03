@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -19,6 +20,8 @@ import {
   Users,
   Activity,
   Sparkles,
+  Package,
+  Wallet,
 } from "lucide-react";
 
 export default function SuratJalanPage() {
@@ -54,11 +57,7 @@ export default function SuratJalanPage() {
 
     if (!year || !month) return "";
 
-    const lastDay = new Date(
-      year,
-      month,
-      0
-    ).getDate();
+    const lastDay = new Date(year, month, 0).getDate();
 
     return `${year}-${String(month).padStart(2, "0")}-${String(
       lastDay
@@ -81,6 +80,99 @@ export default function SuratJalanPage() {
   const [endDate, setEndDate] = useState(
     getMonthEnd(currentMonth)
   );
+
+  // =========================================================
+  // HELPERS
+  // =========================================================
+
+  function toNumber(value: any): number {
+    const result = Number(value ?? 0);
+
+    return Number.isFinite(result) ? result : 0;
+  }
+
+  function formatRupiah(value: any) {
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0,
+    }).format(toNumber(value));
+  }
+
+  // =========================================================
+  // QTY DOCUMENT
+  // =========================================================
+
+  function getDocumentQty(item: any) {
+    if (Array.isArray(item.items)) {
+      return item.items.reduce(
+        (total: number, detail: any) =>
+          total + toNumber(detail.qty),
+        0
+      );
+    }
+
+    return toNumber(
+      item.totalQty ??
+      item.totalItem ??
+      item.qty ??
+      0
+    );
+  }
+
+  // =========================================================
+  // TOTAL HARGA DOCUMENT
+  //
+  // Prioritas:
+  // 1. totalHarga dari API.
+  // 2. totalAmount dari API.
+  // 3. SUM subtotal item.
+  // 4. SUM qty × price item.
+  // =========================================================
+
+  function getDocumentTotal(item: any) {
+    if (
+      item.totalHarga !== null &&
+      item.totalHarga !== undefined &&
+      Number.isFinite(Number(item.totalHarga))
+    ) {
+      return Number(item.totalHarga);
+    }
+
+    if (
+      item.totalAmount !== null &&
+      item.totalAmount !== undefined &&
+      Number.isFinite(Number(item.totalAmount))
+    ) {
+      return Number(item.totalAmount);
+    }
+
+    if (Array.isArray(item.items)) {
+      return item.items.reduce(
+        (total: number, detail: any) => {
+          if (
+            detail.subtotal !== null &&
+            detail.subtotal !== undefined &&
+            Number.isFinite(Number(detail.subtotal))
+          ) {
+            return total + toNumber(detail.subtotal);
+          }
+
+          return (
+            total +
+            toNumber(detail.qty) *
+              toNumber(
+                detail.unitPrice ??
+                detail.price
+              )
+          );
+        },
+        0
+      );
+    }
+
+    return 0;
+  }
 
   // =========================================================
   // LOAD DATA
@@ -131,23 +223,12 @@ export default function SuratJalanPage() {
       label: string;
     }[] = [];
 
-    /*
-     * Tampilkan bulan dari awal tahun berjalan
-     * sampai bulan berjalan.
-     *
-     * Contoh Oktober 2026:
-     * Januari 2026 ... Oktober 2026
-     */
     for (let month = 0; month <= now.getMonth(); month++) {
       const value = `${now.getFullYear()}-${String(
         month + 1
       ).padStart(2, "0")}`;
 
-      const date = new Date(
-        now.getFullYear(),
-        month,
-        1
-      );
+      const date = new Date(now.getFullYear(), month, 1);
 
       result.push({
         value,
@@ -220,13 +301,6 @@ export default function SuratJalanPage() {
 
     const raw = String(value);
 
-    /*
-     * Untuk value ISO seperti:
-     * 2026-10-02T00:00:00.000Z
-     *
-     * Ambil YYYY-MM-DD langsung agar filter
-     * tidak bergeser karena timezone browser.
-     */
     const match = raw.match(
       /^(\d{4})-(\d{2})-(\d{2})/
     );
@@ -289,9 +363,7 @@ export default function SuratJalanPage() {
 
       const cocokStatus =
         status === "SEMUA" ||
-        String(
-          item.status ?? ""
-        ).toUpperCase() === status;
+        String(item.status ?? "").toUpperCase() === status;
 
       const cocokTanggal =
         !startDate ||
@@ -326,11 +398,7 @@ export default function SuratJalanPage() {
         "PROCESS",
         "PROCESSING",
         "DIKIRIM",
-      ].includes(
-        String(
-          item.status ?? ""
-        ).toUpperCase()
-      )
+      ].includes(String(item.status ?? "").toUpperCase())
   ).length;
 
   const totalDelivered = filteredData.filter(
@@ -339,11 +407,7 @@ export default function SuratJalanPage() {
         "DELIVERED",
         "RECEIVED",
         "SELESAI",
-      ].includes(
-        String(
-          item.status ?? ""
-        ).toUpperCase()
-      )
+      ].includes(String(item.status ?? "").toUpperCase())
   ).length;
 
   const totalCustomer = useMemo(() => {
@@ -356,6 +420,26 @@ export default function SuratJalanPage() {
       .filter(Boolean);
 
     return new Set(customers).size;
+  }, [filteredData]);
+
+  // =========================================================
+  // TOTAL QTY & TOTAL VALUE
+  // =========================================================
+
+  const totalQty = useMemo(() => {
+    return filteredData.reduce(
+      (total, item) =>
+        total + getDocumentQty(item),
+      0
+    );
+  }, [filteredData]);
+
+  const totalHarga = useMemo(() => {
+    return filteredData.reduce(
+      (total, item) =>
+        total + getDocumentTotal(item),
+      0
+    );
   }, [filteredData]);
 
   const completionRate =
@@ -394,14 +478,11 @@ export default function SuratJalanPage() {
         Number(match[3])
       );
 
-      return date.toLocaleDateString(
-        "id-ID",
-        {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        }
-      );
+      return date.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
     }
 
     const date = new Date(value);
@@ -410,41 +491,23 @@ export default function SuratJalanPage() {
       return "-";
     }
 
-    return date.toLocaleDateString(
-      "id-ID",
-      {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }
-    );
+    return date.toLocaleDateString("id-ID", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
   }
 
   function getStatusLabel(value: any) {
-    const current = String(
-      value || ""
-    ).toUpperCase();
+    const current = String(value || "").toUpperCase();
 
-    if (current === "DELIVERED")
-      return "Delivered";
-
-    if (current === "RECEIVED")
-      return "Received";
-
-    if (current === "SELESAI")
-      return "Selesai";
-
-    if (current === "PENDING")
-      return "Pending";
-
-    if (current === "PROCESS")
-      return "Process";
-
-    if (current === "PROCESSING")
-      return "Processing";
-
-    if (current === "DIKIRIM")
-      return "Dikirim";
+    if (current === "DELIVERED") return "Delivered";
+    if (current === "RECEIVED") return "Received";
+    if (current === "SELESAI") return "Selesai";
+    if (current === "PENDING") return "Pending";
+    if (current === "PROCESS") return "Process";
+    if (current === "PROCESSING") return "Processing";
+    if (current === "DIKIRIM") return "Dikirim";
 
     return value || "Unknown";
   }
@@ -458,16 +521,10 @@ export default function SuratJalanPage() {
   }: {
     value: string;
   }) {
-    const current = String(
-      value || ""
-    ).toUpperCase();
+    const current = String(value || "").toUpperCase();
 
     if (
-      [
-        "DELIVERED",
-        "RECEIVED",
-        "SELESAI",
-      ].includes(current)
+      ["DELIVERED", "RECEIVED", "SELESAI"].includes(current)
     ) {
       return (
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1.5 text-[10px] font-bold tracking-wide text-emerald-700 shadow-sm">
@@ -523,7 +580,7 @@ export default function SuratJalanPage() {
     percentage,
   }: {
     title: string;
-    value: number;
+    value: string | number;
     description: string;
     icon: React.ReactNode;
     iconClass: string;
@@ -557,9 +614,7 @@ export default function SuratJalanPage() {
               <p
                 className={`text-[29px] font-bold tracking-[-0.04em] ${valueClass}`}
               >
-                {value.toLocaleString(
-                  "id-ID"
-                )}
+                {value}
               </p>
 
               {percentage !== undefined && (
@@ -586,15 +641,12 @@ export default function SuratJalanPage() {
     <div className="min-h-full bg-[#F4F7F6]">
       <div className="mx-auto w-full max-w-[1680px] p-4 md:p-6 lg:p-8">
 
-        {/* ================================================= */}
         {/* HERO HEADER */}
-        {/* ================================================= */}
 
         <section className="relative mb-7 overflow-hidden rounded-[28px] bg-[#16352D] shadow-[0_18px_50px_rgba(22,53,45,0.13)]">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#497F70]/25 blur-3xl" />
             <div className="absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-[#497F70]/10 blur-3xl" />
-
             <div className="absolute right-10 top-8 h-36 w-36 rounded-full border border-white/5" />
             <div className="absolute right-20 top-18 h-24 w-24 rounded-full border border-white/5" />
           </div>
@@ -603,7 +655,6 @@ export default function SuratJalanPage() {
             <div className="flex min-w-0 items-start gap-4">
               <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[18px] border border-white/10 bg-white/10 shadow-lg backdrop-blur-sm">
                 <div className="absolute inset-0 bg-gradient-to-br from-[#5B9282]/60 to-transparent" />
-
                 <Truck className="relative h-6 w-6 text-white" />
               </div>
 
@@ -644,7 +695,6 @@ export default function SuratJalanPage() {
 
                 <div className="mt-0.5 flex items-center gap-2">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-
                   <p className="text-xs font-semibold text-white/80">
                     Pengiriman Aktif
                   </p>
@@ -654,14 +704,12 @@ export default function SuratJalanPage() {
           </div>
         </section>
 
-        {/* ================================================= */}
         {/* KPI */}
-        {/* ================================================= */}
 
         <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <SummaryCard
             title="Total Surat Jalan"
-            value={totalData}
+            value={totalData.toLocaleString("id-ID")}
             description="Sesuai periode filter"
             icon={<FileText className="h-5 w-5" />}
             iconClass="text-[#497F70]"
@@ -671,7 +719,7 @@ export default function SuratJalanPage() {
 
           <SummaryCard
             title="Dalam Proses"
-            value={totalPending}
+            value={totalPending.toLocaleString("id-ID")}
             description="Pengiriman belum selesai"
             icon={<Clock3 className="h-5 w-5" />}
             iconClass="text-amber-600"
@@ -680,41 +728,36 @@ export default function SuratJalanPage() {
           />
 
           <SummaryCard
-            title="Selesai"
-            value={totalDelivered}
-            description="Pengiriman telah diterima"
-            icon={<CheckCircle2 className="h-5 w-5" />}
-            iconClass="text-emerald-600"
-            iconBg="bg-emerald-50"
-            valueClass="text-emerald-600"
-            percentage={completionRate}
-          />
-
-          <SummaryCard
-            title="Customer"
-            value={totalCustomer}
-            description="Customer dalam periode"
-            icon={<Users className="h-5 w-5" />}
+            title="Total Qty"
+            value={totalQty.toLocaleString("id-ID", {
+              maximumFractionDigits: 3,
+            })}
+            description="Akumulasi seluruh barang"
+            icon={<Package className="h-5 w-5" />}
             iconClass="text-blue-600"
             iconBg="bg-blue-50"
             valueClass="text-blue-600"
           />
+
+          <SummaryCard
+            title="Total Nilai Barang"
+            value={formatRupiah(totalHarga)}
+            description={`${totalDelivered} dokumen selesai`}
+            icon={<Wallet className="h-5 w-5" />}
+            iconClass="text-emerald-600"
+            iconBg="bg-emerald-50"
+            valueClass="text-emerald-600"
+          />
         </div>
 
-        {/* ================================================= */}
         {/* MAIN CARD */}
-        {/* ================================================= */}
 
         <section className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_5px_25px_rgba(15,23,42,0.045)]">
 
-          {/* ================================================= */}
           {/* CARD HEADER */}
-          {/* ================================================= */}
 
           <div className="border-b border-slate-100">
             <div className="flex flex-col gap-5 px-5 py-5 lg:px-6">
-
-              {/* TITLE */}
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6F3] text-[#497F70]">
@@ -733,22 +776,19 @@ export default function SuratJalanPage() {
                 </div>
               </div>
 
-              {/* ================================================= */}
               {/* TOOLBAR */}
-              {/* ================================================= */}
 
               <div className="grid grid-cols-1 gap-2.5 xl:grid-cols-[minmax(260px,1fr)_190px_190px_190px_110px]">
 
                 {/* SEARCH */}
+
                 <div className="relative">
                   <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
 
                   <input
                     type="text"
                     value={search}
-                    onChange={(e) =>
-                      setSearch(e.target.value)
-                    }
+                    onChange={(e) => setSearch(e.target.value)}
                     placeholder="Cari nomor SJ atau customer..."
                     className="h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAF9] pl-10 pr-10 text-xs font-medium text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
                   />
@@ -765,6 +805,7 @@ export default function SuratJalanPage() {
                 </div>
 
                 {/* MONTH */}
+
                 <div className="relative">
                   <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
 
@@ -775,8 +816,7 @@ export default function SuratJalanPage() {
                         : ""
                     }
                     onChange={(e) => {
-                      const value =
-                        e.target.value;
+                      const value = e.target.value;
 
                       if (value) {
                         handleMonthChange(value);
@@ -790,22 +830,21 @@ export default function SuratJalanPage() {
                       </option>
                     )}
 
-                    {monthOptions.map(
-                      (month) => (
-                        <option
-                          key={month.value}
-                          value={month.value}
-                        >
-                          {month.label}
-                        </option>
-                      )
-                    )}
+                    {monthOptions.map((month) => (
+                      <option
+                        key={month.value}
+                        value={month.value}
+                      >
+                        {month.label}
+                      </option>
+                    ))}
                   </select>
 
                   <ChevronRight className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rotate-90 text-slate-400" />
                 </div>
 
                 {/* START DATE */}
+
                 <div className="relative">
                   <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
 
@@ -813,9 +852,7 @@ export default function SuratJalanPage() {
                     type="date"
                     value={startDate}
                     onChange={(e) =>
-                      handleStartDateChange(
-                        e.target.value
-                      )
+                      handleStartDateChange(e.target.value)
                     }
                     className="h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAF9] pl-9 pr-3 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
                     title="Tanggal mulai"
@@ -823,6 +860,7 @@ export default function SuratJalanPage() {
                 </div>
 
                 {/* END DATE */}
+
                 <div className="relative">
                   <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
 
@@ -831,9 +869,7 @@ export default function SuratJalanPage() {
                     value={endDate}
                     min={startDate || undefined}
                     onChange={(e) =>
-                      handleEndDateChange(
-                        e.target.value
-                      )
+                      handleEndDateChange(e.target.value)
                     }
                     className="h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAF9] pl-9 pr-3 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
                     title="Tanggal akhir"
@@ -841,77 +877,47 @@ export default function SuratJalanPage() {
                 </div>
 
                 {/* STATUS */}
+
                 <div className="relative">
                   <Filter className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
 
                   <select
                     value={status}
-                    onChange={(e) =>
-                      setStatus(
-                        e.target.value
-                      )
-                    }
+                    onChange={(e) => setStatus(e.target.value)}
                     className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-[#F8FAF9] pl-9 pr-9 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
                   >
-                    <option value="SEMUA">
-                      Semua Status
-                    </option>
-
-                    <option value="PENDING">
-                      Pending
-                    </option>
-
-                    <option value="PROCESS">
-                      Process
-                    </option>
-
-                    <option value="PROCESSING">
-                      Processing
-                    </option>
-
-                    <option value="DIKIRIM">
-                      Dikirim
-                    </option>
-
-                    <option value="DELIVERED">
-                      Delivered
-                    </option>
-
-                    <option value="RECEIVED">
-                      Received
-                    </option>
-
-                    <option value="SELESAI">
-                      Selesai
-                    </option>
+                    <option value="SEMUA">Semua Status</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="PROCESS">Process</option>
+                    <option value="PROCESSING">Processing</option>
+                    <option value="DIKIRIM">Dikirim</option>
+                    <option value="DELIVERED">Delivered</option>
+                    <option value="RECEIVED">Received</option>
+                    <option value="SELESAI">Selesai</option>
                   </select>
 
                   <ChevronRight className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rotate-90 text-slate-400" />
                 </div>
 
                 {/* REFRESH */}
+
                 <button
                   type="button"
                   onClick={loadData}
                   disabled={loading}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-600 shadow-sm transition hover:border-[#C7DAD3] hover:bg-[#F8FAF9] hover:text-[#18352D] disabled:cursor-not-allowed disabled:opacity-50 xl:col-span-1"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-600 shadow-sm transition hover:border-[#C7DAD3] hover:bg-[#F8FAF9] hover:text-[#18352D] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RefreshCw
                     className={`h-3.5 w-3.5 ${
-                      loading
-                        ? "animate-spin"
-                        : ""
+                      loading ? "animate-spin" : ""
                     }`}
                   />
-
                   Refresh
                 </button>
               </div>
             </div>
 
-            {/* ================================================= */}
             {/* PERIOD INFO */}
-            {/* ================================================= */}
 
             <div className="flex flex-col gap-2 border-t border-slate-100 bg-[#FAFCFB] px-5 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-6">
               <div className="flex flex-wrap items-center gap-2 text-[10px] font-medium text-slate-400">
@@ -922,34 +928,23 @@ export default function SuratJalanPage() {
                 <span className="rounded-lg border border-[#DCE9E4] bg-white px-2 py-1 font-bold text-[#18352D]">
                   {dateMode === "MONTH"
                     ? monthOptions.find(
-                        (item) =>
-                          item.value ===
-                          selectedMonth
-                      )?.label ??
-                      selectedMonth
-                    : `${startDate || "-"} s/d ${
-                        endDate || "-"
-                      }`}
+                        (item) => item.value === selectedMonth
+                      )?.label ?? selectedMonth
+                    : `${startDate || "-"} s/d ${endDate || "-"}`}
                 </span>
 
-                <span className="text-slate-300">
-                  •
-                </span>
+                <span className="text-slate-300">•</span>
 
                 Menampilkan
 
                 <span className="font-bold text-slate-700">
-                  {filteredData.length.toLocaleString(
-                    "id-ID"
-                  )}
+                  {filteredData.length.toLocaleString("id-ID")}
                 </span>
 
                 dari
 
                 <span className="font-bold text-slate-700">
-                  {data.length.toLocaleString(
-                    "id-ID"
-                  )}
+                  {data.length.toLocaleString("id-ID")}
                 </span>
 
                 dokumen
@@ -958,7 +953,6 @@ export default function SuratJalanPage() {
               <div className="flex items-center gap-4">
                 <div className="hidden items-center gap-1.5 text-[10px] font-medium text-slate-400 sm:flex">
                   <CalendarDays className="h-3.5 w-3.5" />
-
                   Filter berdasarkan deliveryDate
                 </div>
 
@@ -969,7 +963,6 @@ export default function SuratJalanPage() {
                     className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#497F70] transition hover:text-[#18352D]"
                   >
                     <X className="h-3 w-3" />
-
                     Reset filter
                   </button>
                 )}
@@ -977,12 +970,10 @@ export default function SuratJalanPage() {
             </div>
           </div>
 
-          {/* ================================================= */}
           {/* TABLE */}
-          {/* ================================================= */}
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1000px]">
+            <table className="w-full min-w-[1250px]">
               <thead>
                 <tr className="border-b border-slate-100 bg-[#F9FBFA]">
                   <th className="w-16 px-6 py-4 text-left text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
@@ -1002,6 +993,14 @@ export default function SuratJalanPage() {
                   </th>
 
                   <th className="px-5 py-4 text-center text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                    Total Qty
+                  </th>
+
+                  <th className="px-5 py-4 text-right text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                    Total Harga
+                  </th>
+
+                  <th className="px-5 py-4 text-center text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
                     Status
                   </th>
 
@@ -1013,23 +1012,14 @@ export default function SuratJalanPage() {
 
               <tbody className="divide-y divide-slate-100">
                 {loading ? (
-                  Array.from({
-                    length: 5,
-                  }).map((_, index) => (
+                  Array.from({ length: 5 }).map((_, index) => (
                     <tr key={index}>
-                      <td
-                        colSpan={6}
-                        className="px-6 py-5"
-                      >
+                      <td colSpan={8} className="px-6 py-5">
                         <div className="flex animate-pulse items-center gap-4">
                           <div className="h-8 w-8 rounded-lg bg-slate-100" />
-
                           <div className="h-4 w-36 rounded bg-slate-100" />
-
                           <div className="h-4 w-24 rounded bg-slate-100" />
-
                           <div className="h-4 w-40 rounded bg-slate-100" />
-
                           <div className="ml-auto h-7 w-24 rounded-full bg-slate-100" />
                         </div>
                       </td>
@@ -1037,14 +1027,10 @@ export default function SuratJalanPage() {
                   ))
                 ) : filteredData.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={6}
-                      className="px-6 py-24 text-center"
-                    >
+                    <td colSpan={8} className="px-6 py-24 text-center">
                       <div className="mx-auto flex max-w-sm flex-col items-center">
                         <div className="relative flex h-20 w-20 items-center justify-center rounded-[26px] border border-[#DCE9E4] bg-[#EEF6F3]">
                           <div className="absolute inset-2 rounded-[20px] border border-[#DCE9E4]" />
-
                           <Truck className="relative h-7 w-7 text-[#497F70]" />
                         </div>
 
@@ -1054,20 +1040,16 @@ export default function SuratJalanPage() {
 
                         <p className="mt-1.5 text-xs leading-5 text-slate-400">
                           Tidak ditemukan dokumen yang sesuai
-                          dengan periode, pencarian, atau
-                          filter saat ini.
+                          dengan periode, pencarian, atau filter saat ini.
                         </p>
 
                         {hasActiveFilter && (
                           <button
                             type="button"
-                            onClick={
-                              resetFilters
-                            }
+                            onClick={resetFilters}
                             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#18352D] px-4 py-2.5 text-[11px] font-bold text-white shadow-lg shadow-[#18352D]/10 transition hover:-translate-y-0.5 hover:bg-[#24483E]"
                           >
                             <RefreshCw className="h-3.5 w-3.5" />
-
                             Reset Filter
                           </button>
                         )}
@@ -1075,28 +1057,25 @@ export default function SuratJalanPage() {
                     </td>
                   </tr>
                 ) : (
-                  filteredData.map(
-                    (
-                      item: any,
-                      index: number
-                    ) => (
+                  filteredData.map((item: any, index: number) => {
+                    const qty = getDocumentQty(item);
+                    const harga = getDocumentTotal(item);
+
+                    return (
                       <tr
                         key={item.id}
                         className="group transition-colors duration-200 hover:bg-[#FBFDFC]"
                       >
                         {/* NO */}
+
                         <td className="px-6 py-5">
                           <span className="font-mono text-[10px] font-bold text-slate-300">
-                            {String(
-                              index + 1
-                            ).padStart(
-                              2,
-                              "0"
-                            )}
+                            {String(index + 1).padStart(2, "0")}
                           </span>
                         </td>
 
                         {/* DOCUMENT */}
+
                         <td className="px-5 py-5">
                           <div className="flex items-center gap-3">
                             <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DCE9E4] bg-[#EEF6F3] transition-all duration-200 group-hover:border-[#BCD5CA] group-hover:bg-[#E5F2ED]">
@@ -1105,8 +1084,7 @@ export default function SuratJalanPage() {
 
                             <div className="min-w-0">
                               <p className="font-mono text-[13px] font-bold tracking-tight text-[#18352D]">
-                                {item.number ||
-                                  "-"}
+                                {item.number || "-"}
                               </p>
 
                               <div className="mt-1 flex items-center gap-1.5">
@@ -1121,6 +1099,7 @@ export default function SuratJalanPage() {
                         </td>
 
                         {/* DATE */}
+
                         <td className="px-5 py-5">
                           <div className="flex items-center gap-2.5">
                             <div className="hidden h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-400 sm:flex">
@@ -1129,9 +1108,7 @@ export default function SuratJalanPage() {
 
                             <div>
                               <p className="text-xs font-bold text-slate-700">
-                                {formatDate(
-                                  item.deliveryDate
-                                )}
+                                {formatDate(item.deliveryDate)}
                               </p>
 
                               <p className="mt-0.5 text-[9px] font-medium text-slate-400">
@@ -1142,6 +1119,7 @@ export default function SuratJalanPage() {
                         </td>
 
                         {/* CUSTOMER */}
+
                         <td className="px-5 py-5">
                           <div className="flex items-center gap-3">
                             <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-400 sm:flex">
@@ -1150,19 +1128,12 @@ export default function SuratJalanPage() {
 
                             <div className="min-w-0 max-w-[250px]">
                               <p className="truncate text-xs font-bold text-slate-700">
-                                {item.customer
-                                  ?.name ||
-                                  "-"}
+                                {item.customer?.name || "-"}
                               </p>
 
-                              {item.customer
-                                ?.code ? (
+                              {item.customer?.code ? (
                                 <span className="mt-1 inline-flex rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-wide text-slate-400">
-                                  {
-                                    item
-                                      .customer
-                                      .code
-                                  }
+                                  {item.customer.code}
                                 </span>
                               ) : (
                                 <p className="mt-1 text-[9px] text-slate-400">
@@ -1173,16 +1144,44 @@ export default function SuratJalanPage() {
                           </div>
                         </td>
 
-                        {/* STATUS */}
+                        {/* TOTAL QTY */}
+
                         <td className="px-5 py-5 text-center">
-                          <StatusBadge
-                            value={
-                              item.status
-                            }
-                          />
+                          <div className="inline-flex min-w-[90px] flex-col items-center rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2">
+                            <span className="text-[13px] font-bold tabular-nums text-blue-700">
+                              {qty.toLocaleString("id-ID", {
+                                maximumFractionDigits: 3,
+                              })}
+                            </span>
+
+                            <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.12em] text-blue-400">
+                              Total Barang
+                            </span>
+                          </div>
+                        </td>
+
+                        {/* TOTAL HARGA */}
+
+                        <td className="px-5 py-5 text-right">
+                          <div className="inline-flex min-w-[150px] flex-col items-end rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2">
+                            <span className="text-[12px] font-bold tabular-nums text-emerald-700">
+                              {formatRupiah(harga)}
+                            </span>
+
+                            <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.12em] text-emerald-500">
+                              Nilai Dokumen
+                            </span>
+                          </div>
+                        </td>
+
+                        {/* STATUS */}
+
+                        <td className="px-5 py-5 text-center">
+                          <StatusBadge value={item.status} />
                         </td>
 
                         {/* ACTION */}
+
                         <td className="px-6 py-5">
                           <div className="flex justify-center">
                             <Link
@@ -1190,45 +1189,60 @@ export default function SuratJalanPage() {
                               className="group/detail inline-flex h-9 items-center gap-2 rounded-xl border border-[#DCE9E4] bg-[#F1F8F5] px-3.5 text-[10px] font-bold text-[#497F70] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#18352D] hover:bg-[#18352D] hover:text-white hover:shadow-lg hover:shadow-[#18352D]/10"
                             >
                               <Eye className="h-3.5 w-3.5" />
-
                               Detail
-
                               <ChevronRight className="h-3 w-3 transition-transform duration-200 group-hover/detail:translate-x-0.5" />
                             </Link>
                           </div>
                         </td>
                       </tr>
-                    )
-                  )
+                    );
+                  })
                 )}
               </tbody>
             </table>
           </div>
 
-          {/* ================================================= */}
           {/* TABLE FOOTER */}
-          {/* ================================================= */}
 
-          {!loading &&
-            filteredData.length > 0 && (
-              <div className="flex flex-col gap-3 border-t border-slate-100 bg-[#FAFCFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF6F3]">
-                    <Truck className="h-3 w-3 text-[#497F70]" />
-                  </div>
+          {!loading && filteredData.length > 0 && (
+            <div className="flex flex-col gap-4 border-t border-slate-100 bg-[#FAFCFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF6F3]">
+                  <Truck className="h-3 w-3 text-[#497F70]" />
+                </div>
 
-                  <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-slate-400">
-                      Delivery Management
-                    </p>
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-slate-400">
+                    Delivery Management
+                  </p>
 
-                    <p className="text-[10px] font-semibold text-slate-500">
-                      {filteredData.length.toLocaleString(
-                        "id-ID"
-                      )}{" "}
-                      dokumen ditampilkan
-                    </p>
-                  </div>
+                  <p className="text-[10px] font-semibold text-slate-500">
+                    {filteredData.length.toLocaleString("id-ID")} dokumen ditampilkan
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="rounded-xl border border-blue-100 bg-blue-50 px-3 py-2">
+                  <p className="text-[8px] font-bold uppercase tracking-wider text-blue-400">
+                    Total Qty
+                  </p>
+
+                  <p className="mt-0.5 text-xs font-bold text-blue-700">
+                    {totalQty.toLocaleString("id-ID", {
+                      maximumFractionDigits: 3,
+                    })}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2">
+                  <p className="text-[8px] font-bold uppercase tracking-wider text-emerald-500">
+                    Total Harga
+                  </p>
+
+                  <p className="mt-0.5 text-xs font-bold text-emerald-700">
+                    {formatRupiah(totalHarga)}
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5">
@@ -1239,12 +1253,11 @@ export default function SuratJalanPage() {
                   </span>
                 </div>
               </div>
-            )}
+            </div>
+          )}
         </section>
 
-        {/* ================================================= */}
         {/* BOTTOM MICRO FOOTER */}
-        {/* ================================================= */}
 
         <div className="mt-5 flex flex-col items-center justify-between gap-2 px-2 text-[9px] font-medium text-slate-400 sm:flex-row">
           <p>

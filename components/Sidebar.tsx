@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -8,45 +9,29 @@ import {
   LayoutDashboard, CalendarCheck, History, Package, Truck, Users, UserCog,
   UserRound, ShoppingCart, Tag, ClipboardCheck, ArrowDownToLine, Warehouse,
   Boxes, PackageMinus, ArrowLeftRight, ClipboardList, SlidersHorizontal,
-  FileClock, Send, FileText, Settings, FileSpreadsheet, ChevronRight, TrendingUp,
-  ArrowDownCircle, Trash2, CreditCard, WalletCards, Factory, Utensils, X,
-  Search, Sparkles, Activity,
+  FileClock, Send, FileText, Settings, FileSpreadsheet, ChevronRight,
+  TrendingUp, ArrowDownCircle, Trash2, CreditCard, WalletCards, Factory,
+  Utensils, X, Search, Sparkles, Activity, ShieldCheck, ReceiptText,
+  ChartNoAxesCombined, Building2, ContactRound, CircleDollarSign,
+  ClipboardPenLine, PackageCheck, Store, CookingPot, Banknote,
+  FileBarChart, TruckIcon, BadgeCheck, ShoppingBasket,
 } from "lucide-react";
 
 type Role =
-  | "ADMIN"
-  | "ADMIN_PUSAT"
-  | "MANAGER"
-  | "FINANCE"
-  | "PURCHASING"
-  | "GUDANG"
-  | "OUTLET_ADMIN"
-  | "KASIR"
-  | "STAFF_OUTLET";
+  | "ADMIN" | "ADMIN_PUSAT" | "MANAGER" | "FINANCE"
+  | "PURCHASING" | "GUDANG" | "OUTLET_ADMIN"
+  | "KASIR" | "STAFF_OUTLET";
 
 type BadgeKey =
-  | "approvalPurchase"
-  | "barangMasuk"
-  | "deliveryOrder"
-  | "deliveryRequest"
-  | "suratJalan"
-  | "approvalWastePusat"
-  | "barangMasukOutlet"
-  | "approvalWasteOutlet"
+  | "approvalPurchase" | "barangMasuk" | "deliveryOrder"
+  | "deliveryRequest" | "suratJalan" | "approvalWastePusat"
+  | "barangMasukOutlet" | "approvalWasteOutlet"
   | "approvalStockOpname";
 
 type IconTone =
-  | "emerald"
-  | "teal"
-  | "cyan"
-  | "sky"
-  | "blue"
-  | "violet"
-  | "amber"
-  | "orange"
-  | "rose"
-  | "indigo"
-  | "slate";
+  | "emerald" | "teal" | "cyan" | "sky" | "blue"
+  | "violet" | "amber" | "orange" | "rose"
+  | "indigo" | "slate" | "gold" | "burgundy";
 
 interface User {
   id?: number;
@@ -65,6 +50,7 @@ interface Menu {
   icon?: ElementType;
   iconTone?: IconTone;
   badgeKey?: BadgeKey;
+  sectionIcon?: ElementType;
 }
 
 interface PendingCounts {
@@ -82,6 +68,7 @@ interface PendingCounts {
 interface MenuSection {
   title: string;
   items: Menu[];
+  icon?: ElementType;
 }
 
 interface SidebarProps {
@@ -102,233 +89,233 @@ const EMPTY_PENDING_COUNTS: PendingCounts = {
   approvalStockOpname: 0,
 };
 
-const ICON_TONES: Record<
-  IconTone,
-  {
-    icon: string;
-    bg: string;
-    border: string;
-    glow: string;
-  }
-> = {
+const ICON_TONES: Record<IconTone, {
+  icon: string;
+  bg: string;
+  border: string;
+  glow: string;
+}> = {
   emerald: {
     icon: "text-emerald-600 dark:text-emerald-300",
-    bg: "bg-emerald-500/[0.09] dark:bg-emerald-400/[0.075]",
-    border: "border-emerald-500/[0.13] dark:border-emerald-300/[0.08]",
-    glow: "bg-emerald-400/[0.12]",
+    bg: "bg-emerald-500/[0.09] dark:bg-emerald-400/[0.09]",
+    border: "border-emerald-500/[0.16] dark:border-emerald-300/[0.13]",
+    glow: "bg-emerald-400/[0.17]",
   },
   teal: {
     icon: "text-teal-600 dark:text-teal-300",
-    bg: "bg-teal-500/[0.09] dark:bg-teal-400/[0.075]",
-    border: "border-teal-500/[0.13] dark:border-teal-300/[0.08]",
-    glow: "bg-teal-400/[0.12]",
+    bg: "bg-teal-500/[0.09] dark:bg-teal-400/[0.08]",
+    border: "border-teal-500/[0.16] dark:border-teal-300/[0.13]",
+    glow: "bg-teal-400/[0.16]",
   },
   cyan: {
     icon: "text-cyan-600 dark:text-cyan-300",
-    bg: "bg-cyan-500/[0.09] dark:bg-cyan-400/[0.075]",
-    border: "border-cyan-500/[0.13] dark:border-cyan-300/[0.08]",
-    glow: "bg-cyan-400/[0.12]",
+    bg: "bg-cyan-500/[0.09] dark:bg-cyan-400/[0.08]",
+    border: "border-cyan-500/[0.16] dark:border-cyan-300/[0.13]",
+    glow: "bg-cyan-400/[0.16]",
   },
   sky: {
     icon: "text-sky-600 dark:text-sky-300",
-    bg: "bg-sky-500/[0.09] dark:bg-sky-400/[0.07]",
-    border: "border-sky-500/[0.13] dark:border-sky-300/[0.08]",
-    glow: "bg-sky-300/[0.11]",
+    bg: "bg-sky-500/[0.09] dark:bg-sky-400/[0.08]",
+    border: "border-sky-500/[0.16] dark:border-sky-300/[0.13]",
+    glow: "bg-sky-400/[0.15]",
   },
   blue: {
     icon: "text-blue-600 dark:text-blue-300",
-    bg: "bg-blue-500/[0.09] dark:bg-blue-400/[0.07]",
-    border: "border-blue-500/[0.13] dark:border-blue-300/[0.08]",
-    glow: "bg-blue-400/[0.11]",
+    bg: "bg-blue-500/[0.09] dark:bg-blue-400/[0.08]",
+    border: "border-blue-500/[0.16] dark:border-blue-300/[0.13]",
+    glow: "bg-blue-400/[0.15]",
   },
   violet: {
     icon: "text-violet-600 dark:text-violet-300",
-    bg: "bg-violet-500/[0.09] dark:bg-violet-400/[0.075]",
-    border: "border-violet-500/[0.13] dark:border-violet-300/[0.08]",
-    glow: "bg-violet-400/[0.12]",
+    bg: "bg-violet-500/[0.09] dark:bg-violet-400/[0.08]",
+    border: "border-violet-500/[0.16] dark:border-violet-300/[0.13]",
+    glow: "bg-violet-400/[0.16]",
   },
   amber: {
     icon: "text-amber-600 dark:text-amber-300",
-    bg: "bg-amber-500/[0.09] dark:bg-amber-400/[0.075]",
-    border: "border-amber-500/[0.13] dark:border-amber-300/[0.08]",
-    glow: "bg-amber-400/[0.12]",
+    bg: "bg-amber-500/[0.09] dark:bg-amber-400/[0.08]",
+    border: "border-amber-500/[0.16] dark:border-amber-300/[0.13]",
+    glow: "bg-amber-400/[0.16]",
   },
   orange: {
     icon: "text-orange-600 dark:text-orange-300",
-    bg: "bg-orange-500/[0.09] dark:bg-orange-400/[0.07]",
-    border: "border-orange-500/[0.13] dark:border-orange-300/[0.08]",
-    glow: "bg-orange-400/[0.11]",
+    bg: "bg-orange-500/[0.09] dark:bg-orange-400/[0.08]",
+    border: "border-orange-500/[0.16] dark:border-orange-300/[0.13]",
+    glow: "bg-orange-400/[0.15]",
   },
   rose: {
     icon: "text-rose-600 dark:text-rose-300",
-    bg: "bg-rose-500/[0.09] dark:bg-rose-400/[0.075]",
-    border: "border-rose-500/[0.13] dark:border-rose-300/[0.08]",
-    glow: "bg-rose-400/[0.12]",
+    bg: "bg-rose-500/[0.09] dark:bg-rose-400/[0.08]",
+    border: "border-rose-500/[0.16] dark:border-rose-300/[0.13]",
+    glow: "bg-rose-400/[0.16]",
   },
   indigo: {
     icon: "text-indigo-600 dark:text-indigo-300",
-    bg: "bg-indigo-500/[0.09] dark:bg-indigo-400/[0.075]",
-    border: "border-indigo-500/[0.13] dark:border-indigo-300/[0.08]",
-    glow: "bg-indigo-400/[0.12]",
+    bg: "bg-indigo-500/[0.09] dark:bg-indigo-400/[0.08]",
+    border: "border-indigo-500/[0.16] dark:border-indigo-300/[0.13]",
+    glow: "bg-indigo-400/[0.15]",
   },
   slate: {
     icon: "text-slate-600 dark:text-slate-300",
-    bg: "bg-slate-500/[0.07] dark:bg-slate-300/[0.055]",
-    border: "border-slate-500/[0.11] dark:border-slate-300/[0.07]",
-    glow: "bg-slate-300/[0.08]",
+    bg: "bg-slate-500/[0.07] dark:bg-slate-300/[0.06]",
+    border: "border-slate-500/[0.13] dark:border-slate-300/[0.10]",
+    glow: "bg-slate-300/[0.12]",
+  },
+  gold: {
+    icon: "text-yellow-700 dark:text-amber-300",
+    bg: "bg-amber-500/[0.10] dark:bg-amber-400/[0.09]",
+    border: "border-amber-500/[0.20] dark:border-amber-300/[0.16]",
+    glow: "bg-amber-400/[0.19]",
+  },
+  burgundy: {
+    icon: "text-rose-800 dark:text-rose-300",
+    bg: "bg-rose-700/[0.08] dark:bg-rose-400/[0.09]",
+    border: "border-rose-700/[0.15] dark:border-rose-300/[0.14]",
+    glow: "bg-rose-400/[0.17]",
   },
 };
 
 const menus: Menu[] = [
   { title: "Dashboard", url: "/dashboard", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "GUDANG"], icon: LayoutDashboard, iconTone: "emerald" },
-  { title: "Finance Dashboard", url: "/finance/dashboard", roles: ["FINANCE"], icon: LayoutDashboard, iconTone: "emerald" },
-  { title: "User Activity Monitoring", url: "/user-monitoring", roles: ["ADMIN"], icon: Activity, iconTone: "emerald" },
-  { title: "Dashboard Outlet", url: "/outlet/dashboard", roles: ["OUTLET_ADMIN"], icon: LayoutDashboard, iconTone: "teal" },
+  { title: "Finance Dashboard", url: "/finance/dashboard", roles: ["FINANCE"], icon: ChartNoAxesCombined, iconTone: "gold" },
+  { title: "User Activity Monitoring", url: "/user-monitoring", roles: ["ADMIN"], icon: Activity, iconTone: "cyan" },
+  { title: "Dashboard Outlet", url: "/outlet/dashboard", roles: ["OUTLET_ADMIN"], icon: Store, iconTone: "teal" },
 
-  { title: "FINANCE & ACCOUNTING", header: true },
+  { title: "FINANCE & ACCOUNTING", header: true, sectionIcon: CircleDollarSign },
   { title: "Payment", url: "/payment", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "FINANCE"], icon: CreditCard, iconTone: "sky" },
-  { title: "Pembayaran Supplier (FIFO)", url: "/payment/supplier", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "FINANCE"], icon: WalletCards, iconTone: "emerald" },
-  { title: "Purchase Payable / Hutang", url: "/purchase-payable", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN", "FINANCE"], icon: FileClock, iconTone: "amber" },
-  { title: "Pengingat Pembayaran Hutang", url: "/pengingat-hutang", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "FINANCE"], icon: FileClock, iconTone: "orange" },
-  { title: "Petty Cash", url: "/petty-cash", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN", "FINANCE"], icon: WalletCards, iconTone: "emerald" },
-  { title: "Master Account", url: "/petty-cash/accounts", roles: ["ADMIN", "ADMIN_PUSAT"], icon: WalletCards, iconTone: "violet" },
-  { title: "Financial Report", url: "/financial-report", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "FINANCE"], icon: TrendingUp, iconTone: "teal" },
+  { title: "Pembayaran Supplier (FIFO)", url: "/payment/supplier", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "FINANCE"], icon: Banknote, iconTone: "emerald" },
+  { title: "Purchase Payable / Hutang", url: "/purchase-payable", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN", "FINANCE"], icon: ReceiptText, iconTone: "gold" },
+  { title: "Pengingat Pembayaran Hutang", url: "/pengingat-hutang", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "FINANCE"], icon: FileClock, iconTone: "burgundy" },
+  { title: "Petty Cash", url: "/petty-cash", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN", "FINANCE"], icon: WalletCards, iconTone: "teal" },
+  { title: "Master Account", url: "/petty-cash/accounts", roles: ["ADMIN", "ADMIN_PUSAT"], icon: CircleDollarSign, iconTone: "gold" },
+  { title: "Financial Report", url: "/financial-report", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "FINANCE"], icon: ChartNoAxesCombined, iconTone: "emerald" },
 
-  { title: "PROCUREMENT & PURCHASING", header: true },
+  { title: "PROCUREMENT & PURCHASING", header: true, sectionIcon: ShoppingBasket },
   { title: "Purchase Order", url: "/purchase", roles: ["ADMIN", "ADMIN_PUSAT"], icon: ShoppingCart, iconTone: "emerald" },
-  { title: "Approval Purchase", url: "/purchase/approve", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: ClipboardCheck, iconTone: "violet", badgeKey: "approvalPurchase" },
-  { title: "Master Harga", url: "/master-harga", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: Tag, iconTone: "amber" },
+  { title: "Approval Purchase", url: "/purchase/approve", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: BadgeCheck, iconTone: "burgundy", badgeKey: "approvalPurchase" },
+  { title: "Master Harga", url: "/master-harga", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: Tag, iconTone: "gold" },
   { title: "Master Supplier", url: "/supplier", roles: ["ADMIN", "ADMIN_PUSAT", "PURCHASING"], icon: Truck, iconTone: "cyan" },
 
-  { title: "WAREHOUSE & CENTRAL INVENTORY", header: true },
+  { title: "WAREHOUSE & CENTRAL INVENTORY", header: true, sectionIcon: Warehouse },
   { title: "Stock Pusat", url: "/stock", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: Warehouse, iconTone: "emerald" },
-  { title: "Cost Item Stock Pusat", url: "/inventory", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: Boxes, iconTone: "emerald" },
-  { title: "Barang Masuk", url: "/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: ArrowDownToLine, iconTone: "teal", badgeKey: "barangMasuk" },
-  { title: "Expired Barang Pusat", url: "/expired", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: Package, iconTone: "rose" },
-  { title: "Stock Opname Pusat", url: "/stock-opname", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: ClipboardList, iconTone: "violet" },
-  { title: "Adjustment Stock Pusat", url: "/adjustment", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: SlidersHorizontal, iconTone: "amber" },
-  { title: "History Stock Pusat", url: "/history", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: FileClock, iconTone: "slate" },
-  { title: "Waste Pusat", url: "/waste", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: Trash2, iconTone: "rose" },
-  { title: "Approval Waste Pusat", url: "/waste/approval", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: ClipboardCheck, iconTone: "violet", badgeKey: "approvalWastePusat" },
+  { title: "Cost Item Stock Pusat", url: "/inventory", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: Boxes, iconTone: "teal" },
+  { title: "Barang Masuk", url: "/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: PackageCheck, iconTone: "cyan", badgeKey: "barangMasuk" },
+  { title: "Expired Barang Pusat", url: "/expired", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: Package, iconTone: "burgundy" },
+  { title: "Stock Opname Pusat", url: "/stock-opname", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: ClipboardPenLine, iconTone: "violet" },
+  { title: "Adjustment Stock Pusat", url: "/adjustment", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: SlidersHorizontal, iconTone: "gold" },
+  { title: "History Stock Pusat", url: "/history", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: History, iconTone: "slate" },
+  { title: "Waste Pusat", url: "/waste", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: Trash2, iconTone: "burgundy" },
+  { title: "Approval Waste Pusat", url: "/waste/approval", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: ShieldCheck, iconTone: "violet", badgeKey: "approvalWastePusat" },
 
-  { title: "DELIVERY & DISTRIBUTION", header: true },
+  { title: "DELIVERY & DISTRIBUTION", header: true, sectionIcon: Truck },
   { title: "Barang Keluar Pusat & Delivery Request", url: "/barang-keluar", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: PackageMinus, iconTone: "orange", badgeKey: "deliveryRequest" },
   { title: "Delivery Order", url: "/pengiriman", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Send, iconTone: "cyan", badgeKey: "deliveryOrder" },
   { title: "Surat Jalan", url: "/surat-jalan", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: FileText, iconTone: "sky", badgeKey: "suratJalan" },
 
-  { title: "MANUFACTURING & COST CONTROL", header: true },
-  { title: "Menu & BOM", url: "/menu", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: Utensils, iconTone: "amber" },
+  { title: "MANUFACTURING & COST CONTROL", header: true, sectionIcon: CookingPot },
+  { title: "Menu & BOM", url: "/menu", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: Utensils, iconTone: "gold" },
   { title: "Manufacture", url: "/manufacture", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN", "STAFF_OUTLET"], icon: Factory, iconTone: "orange" },
-  { title: "Cost Control", url: "/cost-control", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: TrendingUp, iconTone: "teal" },
-  { title: "Inventory & Cost Control", url: "/inventory-cost-control", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "GUDANG", "OUTLET_ADMIN"], icon: Boxes, iconTone: "emerald" },
+  { title: "Cost Control", url: "/cost-control", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: TrendingUp, iconTone: "emerald" },
+  { title: "Inventory & Cost Control", url: "/inventory-cost-control", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "GUDANG", "OUTLET_ADMIN"], icon: Boxes, iconTone: "teal" },
 
-  { title: "OUTLET PROCUREMENT & MASTER", header: true },
+  { title: "OUTLET PROCUREMENT & MASTER", header: true, sectionIcon: Building2 },
   { title: "Purchase Outlet", url: "/outlet/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ShoppingCart, iconTone: "emerald" },
   { title: "Transfer Outlet", url: "/outlet/transfer", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ArrowLeftRight, iconTone: "indigo" },
-  { title: "Transfer Outlet ke Gudang", url: "/outlet/transfer-gudang", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: ArrowLeftRight, iconTone: "orange" },
+  { title: "Transfer Outlet ke Gudang", url: "/outlet/transfer-gudang", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: TruckIcon, iconTone: "orange" },
   { title: "Master Barang Outlet", url: "/outlet/master-barang", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Package, iconTone: "teal" },
 
-  { title: "OUTLET INVENTORY & STOCK CONTROL", header: true },
+  { title: "OUTLET INVENTORY & STOCK CONTROL", header: true, sectionIcon: Boxes },
   { title: "Inventory Outlet", url: "/outlet/inventory", roles: ["ADMIN", "OUTLET_ADMIN"], icon: Boxes, iconTone: "emerald" },
-  { title: "Stock Outlet", url: "/outlet/stock", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Boxes, iconTone: "emerald" },
-  { title: "Stock Awal Outlet", url: "/outlet/stock-awal", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Warehouse, iconTone: "amber" },
-  { title: "Barang Masuk Outlet", url: "/outlet/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ArrowDownToLine, iconTone: "teal", badgeKey: "barangMasukOutlet" },
+  { title: "Stock Outlet", url: "/outlet/stock", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Warehouse, iconTone: "teal" },
+  { title: "Stock Awal Outlet", url: "/outlet/stock-awal", roles: ["ADMIN", "ADMIN_PUSAT"], icon: PackageCheck, iconTone: "gold" },
+  { title: "Barang Masuk Outlet", url: "/outlet/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ArrowDownToLine, iconTone: "cyan", badgeKey: "barangMasukOutlet" },
   { title: "Barang Keluar Outlet", url: "/outlet/barang-keluar", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ArrowDownCircle, iconTone: "orange" },
-  { title: "Waste Outlet", url: "/outlet/waste", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Trash2, iconTone: "rose" },
-  { title: "Approval Waste Outlet", url: "/outlet/waste/approval", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: ClipboardCheck, iconTone: "violet", badgeKey: "approvalWasteOutlet" },
-  { title: "Stock Opname Outlet", url: "/outlet/stock-opname", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ClipboardList, iconTone: "violet" },
+  { title: "Waste Outlet", url: "/outlet/waste", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Trash2, iconTone: "burgundy" },
+  { title: "Approval Waste Outlet", url: "/outlet/waste/approval", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: ShieldCheck, iconTone: "violet", badgeKey: "approvalWasteOutlet" },
+  { title: "Stock Opname Outlet", url: "/outlet/stock-opname", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ClipboardPenLine, iconTone: "violet" },
   { title: "Approval Stock Opname", url: "/outlet/stock-opname/approval", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ClipboardCheck, iconTone: "cyan", badgeKey: "approvalStockOpname" },
-  { title: "Adjustment Outlet", url: "/outlet/adjustment", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: SlidersHorizontal, iconTone: "amber" },
-  { title: "History Stock Outlet", url: "/outlet/history-stock", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileClock, iconTone: "slate" },
+  { title: "Adjustment Outlet", url: "/outlet/adjustment", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: SlidersHorizontal, iconTone: "gold" },
+  { title: "History Stock Outlet", url: "/outlet/history-stock", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: History, iconTone: "slate" },
 
-  { title: "OUTLET DELIVERY & POS", header: true },
+  { title: "OUTLET DELIVERY & POS", header: true, sectionIcon: ShoppingCart },
   { title: "Delivery Request To Gudang Pusat", url: "/outlet/delivery-request", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Truck, iconTone: "cyan" },
-  { title: "POS Outlet", url: "/outlet/pos", roles: ["ADMIN", "ADMIN_PUSAT", "KASIR"], icon: ShoppingCart, iconTone: "violet" },
+  { title: "POS Outlet", url: "/outlet/pos", roles: ["ADMIN", "ADMIN_PUSAT", "KASIR"], icon: ShoppingCart, iconTone: "burgundy" },
 
-  { title: "OUTLET REPORTS & ANALYTICS", header: true },
-  { title: "Laporan Pemakaian Items Outlet", url: "/outlet/laporan/pemakaian", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: TrendingUp, iconTone: "teal" },
-  { title: "Laporan Barang Masuk Outlet", url: "/outlet/laporan/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "teal" },
-  { title: "Laporan Purchase Outlet", url: "/outlet/laporan/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "emerald" },
+  { title: "OUTLET REPORTS & ANALYTICS", header: true, sectionIcon: FileBarChart },
+  { title: "Laporan Pemakaian Items Outlet", url: "/outlet/laporan/pemakaian", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: ChartNoAxesCombined, iconTone: "teal" },
+  { title: "Laporan Barang Masuk Outlet", url: "/outlet/laporan/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "cyan" },
+  { title: "Laporan Purchase Outlet", url: "/outlet/laporan/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ReceiptText, iconTone: "emerald" },
   { title: "Laporan Barang Keluar Outlet", url: "/outlet/laporan/barang-keluar", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: PackageMinus, iconTone: "orange" },
-  { title: "Perbandingan Harga Supplier Outlet", url: "/outlet/laporan/perbandingan-harga-supplier", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ArrowLeftRight, iconTone: "emerald" },
-  { title: "Laporan Delivery Outlet", url: "/outlet/laporan/delivery", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "cyan" },
-  { title: "Laporan Stock Outlet", url: "/outlet/laporan/stock", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileText, iconTone: "violet" },
+  { title: "Perbandingan Harga Supplier Outlet", url: "/outlet/laporan/perbandingan-harga-supplier", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: ArrowLeftRight, iconTone: "gold" },
+  { title: "Laporan Delivery Outlet", url: "/outlet/laporan/delivery", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: Truck, iconTone: "cyan" },
+  { title: "Laporan Stock Outlet", url: "/outlet/laporan/stock", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: FileBarChart, iconTone: "violet" },
 
-  { title: "MASTER DATA, HUMAN RESOURCES & ATTENDANCE", header: true },
+  { title: "MASTER DATA, HUMAN RESOURCES & ATTENDANCE", header: true, sectionIcon: ContactRound },
   { title: "Master Barang", url: "/master-barang", roles: ["ADMIN", "ADMIN_PUSAT", "PURCHASING"], icon: Package, iconTone: "emerald" },
   { title: "Master Customer", url: "/customer", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Users, iconTone: "violet" },
   { title: "Master User", url: "/master/user", roles: ["ADMIN", "ADMIN_PUSAT", "OUTLET_ADMIN"], icon: UserCog, iconTone: "indigo" },
-  { title: "Master Outlet", url: "/master/outlet", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Warehouse, iconTone: "amber" },
-  { title: "Master Karyawan", url: "/employee", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: UserRound, iconTone: "rose" },
+  { title: "Master Outlet", url: "/master/outlet", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Building2, iconTone: "gold" },
+  { title: "Master Karyawan", url: "/employee", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: ContactRound, iconTone: "burgundy" },
 
-  // Menu absensi sekarang berada satu kelompok dengan Master Karyawan.
-  { title: "Dashboard Absensi", url: "/attendance/dashboard", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: FileClock, iconTone: "cyan" },
+  { title: "Dashboard Absensi", url: "/attendance/dashboard", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: ChartNoAxesCombined, iconTone: "cyan" },
   { title: "Attendance", url: "/attendance", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: CalendarCheck, iconTone: "sky" },
   { title: "Riwayat Absensi", url: "/attendance/history", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG", "OUTLET_ADMIN"], icon: History, iconTone: "violet" },
-  { title: "Laporan Attendance", url: "/laporan/attendance", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: FileText, iconTone: "sky" },
+  { title: "Laporan Attendance", url: "/laporan/attendance", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "OUTLET_ADMIN"], icon: FileBarChart, iconTone: "gold" },
 
-  { title: "REPORTS & ANALYTICS PUSAT", header: true },
-  { title: "Laporan To Owner", url: "/laporan/owner", roles: ["ADMIN", "MANAGER"], icon: TrendingUp, iconTone: "emerald" },
-  { title: "Laporan Purchase", url: "/laporan/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: FileText, iconTone: "emerald" },
-  { title: "Laporan Barang Masuk", url: "/laporan/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: FileText, iconTone: "teal" },
-  { title: "Laporan Barang Keluar", url: "/laporan/barang-keluar", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: FileText, iconTone: "orange" },
-  { title: "Laporan Inventory", url: "/laporan/inventory", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: FileText, iconTone: "emerald" },
-  { title: "Laporan Supplier", url: "/laporan/supplier", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: FileText, iconTone: "cyan" },
-  { title: "Laporan Customer", url: "/laporan/customer", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: FileText, iconTone: "violet" },
-  { title: "Laporan Stock Opname", url: "/laporan/stock-opname", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: FileText, iconTone: "amber" },
+  { title: "REPORTS & ANALYTICS PUSAT", header: true, sectionIcon: ChartNoAxesCombined },
+  { title: "Laporan To Owner", url: "/laporan/owner", roles: ["ADMIN", "MANAGER"], icon: TrendingUp, iconTone: "gold" },
+  { title: "Laporan Purchase", url: "/laporan/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: ReceiptText, iconTone: "emerald" },
+  { title: "Laporan Barang Masuk", url: "/laporan/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: ArrowDownToLine, iconTone: "teal" },
+  { title: "Laporan Barang Keluar", url: "/laporan/barang-keluar", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: PackageMinus, iconTone: "orange" },
+  { title: "Laporan Inventory", url: "/laporan/inventory", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: Boxes, iconTone: "emerald" },
+  { title: "Laporan Supplier", url: "/laporan/supplier", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: Truck, iconTone: "cyan" },
+  { title: "Laporan Customer", url: "/laporan/customer", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: Users, iconTone: "violet" },
+  { title: "Laporan Stock Opname", url: "/laporan/stock-opname", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: ClipboardList, iconTone: "gold" },
 
-  { title: "INTEGRATIONS", header: true },
+  { title: "INTEGRATIONS", header: true, sectionIcon: FileSpreadsheet },
   { title: "Google Sheets Integration", url: "/integrations/google-sheets", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: FileSpreadsheet, iconTone: "emerald" },
 
-  { title: "SETTINGS", header: true },
+  { title: "SETTINGS", header: true, sectionIcon: Settings },
   { title: "Pengaturan", url: "/pengaturan", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Settings, iconTone: "slate" },
 ];
-
-// =====================================================
-// SHARED MENU ACCESS CHECK
-// ERPLayout menggunakan konfigurasi menu yang sama.
-// Menu dengan URL paling spesifik menjadi penentu akses.
-// =====================================================
 
 export function canAccessMenuPath(
   role: string | undefined,
   pathname: string,
 ): boolean {
   const normalizedRole = String(role || "").trim().toUpperCase();
-
   if (!normalizedRole) return false;
 
   const normalizedPath =
-    pathname.length > 1
-      ? pathname.replace(/\/+$/, "")
-      : pathname;
+    pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+
+  // Finance mendapat akses ke daftar dan detail Purchase Outlet
+  // melalui pencarian global. Akses dibatasi hanya pada modul ini.
+  if (
+    normalizedRole === "FINANCE" &&
+    (
+      normalizedPath === "/outlet/purchase" ||
+      normalizedPath.startsWith("/outlet/purchase/")
+    )
+  ) {
+    return true;
+  }
 
   const matchingMenus = menus
     .filter((menu) => {
       if (!menu.url || menu.header) return false;
-
       const menuPath =
-        menu.url.length > 1
-          ? menu.url.replace(/\/+$/, "")
-          : menu.url;
+        menu.url.length > 1 ? menu.url.replace(/\/+$/, "") : menu.url;
 
-      return (
-        normalizedPath === menuPath ||
-        normalizedPath.startsWith(`${menuPath}/`)
-      );
+      return normalizedPath === menuPath ||
+        normalizedPath.startsWith(`${menuPath}/`);
     })
     .sort((a, b) => b.url!.length - a.url!.length);
 
-  // Menu paling spesifik menentukan izin.
-  // Ini penting agar submenu terlarang tidak lolos
-  // hanya karena parent-nya boleh diakses.
   const matchedMenu = matchingMenus[0];
-
   if (!matchedMenu) return false;
 
-  return Boolean(
-    matchedMenu.roles?.includes(normalizedRole as Role),
-  );
+  return Boolean(matchedMenu.roles?.includes(normalizedRole as Role));
 }
 
 function normalizeCount(value: unknown): number {
@@ -344,12 +331,12 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
   const pathname = usePathname();
   const role = user?.role;
 
-  const [pendingCounts, setPendingCounts] = useState<PendingCounts>(EMPTY_PENDING_COUNTS);
+  const [pendingCounts, setPendingCounts] =
+    useState<PendingCounts>(EMPTY_PENDING_COUNTS);
   const [menuSearch, setMenuSearch] = useState("");
-  const [activeSectionTitle, setActiveSectionTitle] = useState<string | null>(null);
+  const [activeSectionTitle, setActiveSectionTitle] =
+    useState<string | null>(null);
 
-  // Identitas perusahaan selalu mengikuti logo dan nama yang tersimpan
-  // pada Pengaturan Perusahaan melalui API /api/company.
   const [companyBrand, setCompanyBrand] = useState<{
     name: string;
     logo: string | null;
@@ -382,19 +369,15 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
 
         if (!company || cancelled) return;
 
-        const companyName =
-          typeof company.name === "string" && company.name.trim()
-            ? company.name.trim()
-            : "PT. Mitra Garam Bogatama";
-
-        const companyLogo =
-          typeof company.logo === "string" && company.logo.trim()
-            ? company.logo.trim()
-            : null;
-
         setCompanyBrand({
-          name: companyName,
-          logo: companyLogo,
+          name:
+            typeof company.name === "string" && company.name.trim()
+              ? company.name.trim()
+              : "PT. Mitra Garam Bogatama",
+          logo:
+            typeof company.logo === "string" && company.logo.trim()
+              ? company.logo.trim()
+              : null,
         });
       } catch (error) {
         console.error("SIDEBAR COMPANY BRAND FETCH ERROR:", error);
@@ -402,10 +385,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
     };
 
     void loadCompanyBrand();
-
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, []);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -433,14 +413,12 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
       }
 
       const data = await response.json();
-
       if (!data?.success) {
         console.error("SIDEBAR PENDING COUNTS API ERROR:", data?.message);
         return;
       }
 
       const c = data?.counts ?? {};
-
       setPendingCounts({
         approvalPurchase: normalizeCount(c.approvalPurchase),
         barangMasuk: normalizeCount(c.barangMasuk),
@@ -464,7 +442,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
     }
 
     void loadPendingCounts();
-
     const id = window.setInterval(() => {
       void loadPendingCounts();
     }, 15000);
@@ -474,52 +451,38 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
 
   useEffect(() => {
     const refresh = () => void loadPendingCounts();
-
     window.addEventListener("erp:refresh-sidebar-counts", refresh);
-
-    return () => {
-      window.removeEventListener("erp:refresh-sidebar-counts", refresh);
-    };
+    return () => window.removeEventListener("erp:refresh-sidebar-counts", refresh);
   }, [loadPendingCounts]);
 
   useEffect(() => {
     const visibility = () => {
-      if (document.visibilityState === "visible") {
-        void loadPendingCounts();
-      }
+      if (document.visibilityState === "visible") void loadPendingCounts();
     };
-
     document.addEventListener("visibilitychange", visibility);
-
-    return () => {
-      document.removeEventListener("visibilitychange", visibility);
-    };
+    return () => document.removeEventListener("visibilitychange", visibility);
   }, [loadPendingCounts]);
 
   const roleFilteredMenus = useMemo(
-    () =>
-      menus.filter((menu) => {
-        if (menu.header) return true;
-        return Boolean(menu.roles && role && menu.roles.includes(role));
-      }),
+    () => menus.filter((menu) => {
+      if (menu.header) return true;
+      return Boolean(menu.roles && role && menu.roles.includes(role));
+    }),
     [role],
   );
 
   const { standaloneMenus, sections } = useMemo(() => {
     const standalone: Menu[] = [];
     const grouped: MenuSection[] = [];
-
     let current: MenuSection | null = null;
 
     for (const menu of roleFilteredMenus) {
       if (menu.header) {
-        if (current?.items.length) {
-          grouped.push(current);
-        }
-
+        if (current?.items.length) grouped.push(current);
         current = {
           title: menu.title,
           items: [],
+          icon: menu.sectionIcon,
         };
       } else if (current) {
         current.items.push(menu);
@@ -528,14 +491,9 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
       }
     }
 
-    if (current?.items.length) {
-      grouped.push(current);
-    }
+    if (current?.items.length) grouped.push(current);
 
-    return {
-      standaloneMenus: standalone,
-      sections: grouped,
-    };
+    return { standaloneMenus: standalone, sections: grouped };
   }, [roleFilteredMenus]);
 
   const query = menuSearch.trim().toLowerCase();
@@ -555,13 +513,12 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
   );
 
   const filteredSections = useMemo(
-    () =>
-      sections
-        .map((section) => ({
-          ...section,
-          items: section.items.filter(searchMatches),
-        }))
-        .filter((section) => section.items.length > 0),
+    () => sections
+      .map((section) => ({
+        ...section,
+        items: section.items.filter(searchMatches),
+      }))
+      .filter((section) => section.items.length > 0),
     [sections, searchMatches],
   );
 
@@ -574,10 +531,9 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
   }, []);
 
   const activeSection = useMemo(
-    () =>
-      filteredSections.find(
-        (section) => section.title === activeSectionTitle,
-      ) ?? null,
+    () => filteredSections.find(
+      (section) => section.title === activeSectionTitle,
+    ) ?? null,
     [filteredSections, activeSectionTitle],
   );
 
@@ -588,7 +544,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           setActiveSectionTitle(null);
           return;
         }
-
         if (menuSearch) {
           setMenuSearch("");
           return;
@@ -606,7 +561,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
     };
 
     window.addEventListener("keydown", keydown);
-
     return () => window.removeEventListener("keydown", keydown);
   }, [menuSearch, activeSectionTitle]);
 
@@ -620,22 +574,14 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
   const displayName = user?.fullname || user?.username || "User";
 
   const initials =
-    displayName
-      .split(" ")
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((word) => word.charAt(0))
-      .join("")
-      .toUpperCase() || "U";
+    displayName.split(" ").filter(Boolean).slice(0, 2)
+      .map((word) => word.charAt(0)).join("").toUpperCase() || "U";
 
   const roleLabel =
-    role === "ADMIN_PUSAT"
-      ? "ADMIN PUSAT"
-      : role === "OUTLET_ADMIN"
-        ? "OUTLET ADMIN"
-        : role === "STAFF_OUTLET"
-          ? "STAFF OUTLET"
-          : role || "USER";
+    role === "ADMIN_PUSAT" ? "ADMIN PUSAT" :
+    role === "OUTLET_ADMIN" ? "OUTLET ADMIN" :
+    role === "STAFF_OUTLET" ? "STAFF OUTLET" :
+    role || "USER";
 
   const getBadgeValue = (key?: BadgeKey) =>
     key ? normalizeCount(pendingCounts[key]) : 0;
@@ -659,44 +605,40 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           onClose();
         }}
         aria-current={active ? "page" : undefined}
-        className={`group relative mb-1 flex min-h-[43px] items-center overflow-hidden rounded-xl border px-2.5 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#06251A] ${
+        className={`group relative mb-1 flex min-h-[45px] items-center overflow-hidden rounded-xl border px-2.5 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#06251A] ${
           active
-            ? "border-emerald-500/20 bg-emerald-500/[0.10] text-emerald-950 shadow-sm dark:border-emerald-300/15 dark:bg-gradient-to-r dark:from-emerald-300/[0.12] dark:via-emerald-400/[0.07] dark:to-transparent dark:text-white dark:shadow-[0_8px_25px_rgba(0,0,0,0.16)]"
+            ? "border-emerald-500/20 bg-emerald-500/[0.10] text-emerald-950 shadow-sm dark:border-emerald-300/15 dark:bg-gradient-to-r dark:from-emerald-300/[0.13] dark:via-emerald-400/[0.07] dark:to-transparent dark:text-white dark:shadow-[0_8px_25px_rgba(0,0,0,0.16)]"
             : "border-transparent text-slate-600 hover:border-emerald-500/15 hover:bg-emerald-500/[0.055] hover:text-emerald-950 dark:text-emerald-100/60 dark:hover:border-emerald-100/[0.08] dark:hover:bg-emerald-100/[0.035] dark:hover:text-white"
         }`}
       >
         {active && (
           <>
-            <span className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-emerald-500 dark:bg-emerald-300 dark:shadow-[0_0_15px_rgba(52,211,153,0.8)]" />
+            <span className="absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full bg-emerald-500 dark:bg-emerald-300 dark:shadow-[0_0_15px_rgba(52,211,153,0.8)]" />
             <span className="pointer-events-none absolute -right-8 top-1/2 h-24 w-24 -translate-y-1/2 rounded-full bg-emerald-400/[0.08] blur-2xl" />
           </>
         )}
 
         <span
-          className={`relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border transition-all duration-300 group-hover:scale-[1.055] ${
+          className={`relative flex h-[34px] w-[34px] shrink-0 items-center justify-center overflow-hidden rounded-[11px] border transition-all duration-300 group-hover:scale-[1.075] group-hover:-rotate-2 ${
             active
-              ? "border-emerald-500/15 bg-emerald-500/[0.12] text-emerald-700 dark:border-emerald-200/[0.13] dark:bg-emerald-300/[0.14] dark:text-emerald-200"
+              ? "border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.16] to-emerald-400/[0.07] text-emerald-700 dark:border-emerald-200/[0.18] dark:from-emerald-300/[0.20] dark:to-emerald-400/[0.07] dark:text-emerald-200"
               : `${tone.bg} ${tone.border} ${tone.icon}`
           }`}
         >
           {!active && (
-            <span
-              className={`pointer-events-none absolute -right-2 -top-2 h-5 w-5 rounded-full ${tone.glow} blur-md`}
-            />
+            <span className={`pointer-events-none absolute -right-2 -top-2 h-6 w-6 rounded-full ${tone.glow} blur-md`} />
           )}
           <Icon
             aria-hidden="true"
-            size={16.5}
-            strokeWidth={1.85}
+            size={17.5}
+            strokeWidth={1.9}
             className="relative z-10 transition-transform duration-200 group-hover:scale-110"
           />
         </span>
 
         <span
           className={`relative ml-2.5 min-w-0 flex-1 truncate text-[10.5px] leading-4 transition-transform duration-200 group-hover:translate-x-0.5 ${
-            active
-              ? "font-bold text-emerald-950 dark:text-white"
-              : "font-medium"
+            active ? "font-bold text-emerald-950 dark:text-white" : "font-medium"
           }`}
         >
           {menu.title}
@@ -712,13 +654,11 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           </span>
         )}
 
-        <span
-          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-all ${
-            active
-              ? "text-emerald-600 dark:text-emerald-300/80"
-              : "text-transparent group-hover:text-emerald-600/60 dark:group-hover:text-emerald-100/40"
-          }`}
-        >
+        <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-all ${
+          active
+            ? "text-emerald-600 dark:text-emerald-300/80"
+            : "text-transparent group-hover:text-emerald-600/60 dark:group-hover:text-emerald-100/40"
+        }`}>
           <ChevronRight size={13} strokeWidth={1.8} />
         </span>
       </Link>
@@ -754,7 +694,10 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
         .mgb-ambient-orb-delay { animation: mgb-float 14s ease-in-out -4s infinite; }
         .mgb-online-pulse { animation: mgb-pulse-ring 2.4s ease-out infinite; }
         .mgb-modal-enter { animation: mgb-modal-enter .32s cubic-bezier(.22,1,.36,1) both; }
-        .mgb-menu-tile { transform: translateZ(0); transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease; }
+        .mgb-menu-tile {
+          transform: translateZ(0);
+          transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease;
+        }
         .mgb-menu-tile:hover { transform: translateY(-4px) scale(1.012); }
         .mgb-menu-tile:active { transform: translateY(-1px) scale(.975); }
         .mgb-menu-tile::after {
@@ -766,10 +709,13 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
         @media (prefers-reduced-motion: reduce) {
           .mgb-sidebar-panel, .mgb-ambient-orb, .mgb-ambient-orb-delay,
           .mgb-online-pulse, .mgb-modal-enter { animation: none !important; }
-          .mgb-menu-tile, .mgb-menu-tile:hover, .mgb-menu-tile:active { transition: none !important; transform: none !important; }
+          .mgb-menu-tile, .mgb-menu-tile:hover, .mgb-menu-tile:active {
+            transition: none !important; transform: none !important;
+          }
           .mgb-menu-tile:hover::after { animation: none !important; }
         }
       `}</style>
+
       {open && (
         <button
           type="button"
@@ -784,7 +730,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        {/* Background decoration */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="mgb-ambient-orb absolute -left-44 -top-40 h-[470px] w-[470px] rounded-full bg-emerald-400/[0.07] blur-[135px] dark:bg-emerald-400/[0.10]" />
           <div className="mgb-ambient-orb-delay absolute -right-40 top-[28%] h-[390px] w-[390px] rounded-full bg-teal-300/[0.045] blur-[125px] dark:bg-teal-300/[0.055]" />
@@ -793,7 +738,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-slate-100/30 dark:from-[#02150D]/25 dark:via-transparent dark:to-black/[0.20]" />
         </div>
 
-        {/* Sidebar header */}
         <div className="relative shrink-0 border-b border-slate-200 px-5 pb-4 pt-5 dark:border-emerald-100/[0.08]">
           <div className="flex items-start gap-3">
             <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-emerald-500/20 bg-gradient-to-br from-emerald-100 via-emerald-50 to-white p-1.5 shadow-sm dark:border-emerald-200/[0.18] dark:from-emerald-300/[0.20] dark:via-emerald-100/[0.06] dark:to-transparent dark:shadow-lg">
@@ -803,12 +747,10 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                   src={companyBrand.logo}
                   alt={`Logo ${companyBrand.name}`}
                   className="relative z-10 h-full w-full object-contain"
-                  onError={() =>
-                    setCompanyBrand((current) => ({
-                      ...current,
-                      logo: null,
-                    }))
-                  }
+                  onError={() => setCompanyBrand((current) => ({
+                    ...current,
+                    logo: null,
+                  }))}
                 />
               ) : (
                 <span className="relative z-10 text-[10px] font-black tracking-[-0.08em] text-emerald-800 dark:text-emerald-50">
@@ -839,19 +781,13 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
             </button>
           </div>
 
-          {/* User profile */}
           <div className="group relative mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/90 p-3 shadow-sm backdrop-blur-xl transition-all hover:border-emerald-300/40 hover:bg-emerald-50/50 dark:border-emerald-100/[0.10] dark:bg-emerald-50/[0.035] dark:shadow-lg dark:hover:border-emerald-200/[0.16] dark:hover:bg-emerald-50/[0.05]">
             <div className="pointer-events-none absolute -left-12 -top-12 h-32 w-32 rounded-full bg-emerald-400/[0.07] blur-3xl dark:bg-emerald-400/[0.09]" />
-
             <div className="relative flex items-center gap-3">
               <div className="relative h-10 w-10 shrink-0">
                 <div className="h-10 w-10 overflow-hidden rounded-xl border border-emerald-500/15 bg-emerald-100 dark:border-emerald-100/[0.13] dark:bg-emerald-300/[0.10]">
                   {user?.photo ? (
-                    <img
-                      src={user.photo}
-                      alt={displayName}
-                      className="h-full w-full object-cover"
-                    />
+                    <img src={user.photo} alt={displayName} className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-[10px] font-black text-emerald-800 dark:text-emerald-50">
                       {initials}
@@ -882,22 +818,16 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
             </div>
           </div>
 
-          {/* Search */}
           <div className="relative mt-3.5">
-            <div
-              className={`group relative flex h-[41px] items-center overflow-hidden rounded-xl border transition-all duration-200 ${
-                hasSearch
-                  ? "border-emerald-500/30 bg-emerald-50 shadow-sm dark:border-emerald-300/25 dark:bg-emerald-400/[0.06] dark:shadow-lg"
-                  : "border-slate-200 bg-slate-50 hover:border-emerald-300/50 hover:bg-white dark:border-emerald-100/[0.09] dark:bg-[#03170F]/35 dark:hover:border-emerald-100/[0.14] dark:hover:bg-emerald-50/[0.035]"
-              }`}
-            >
-              <span
-                className={`ml-3 flex shrink-0 items-center justify-center ${
-                  hasSearch
-                    ? "text-emerald-600 dark:text-emerald-300"
-                    : "text-slate-400 group-focus-within:text-emerald-600 dark:text-emerald-100/40 dark:group-focus-within:text-emerald-300"
-                }`}
-              >
+            <div className={`group relative flex h-[41px] items-center overflow-hidden rounded-xl border transition-all duration-200 ${
+              hasSearch
+                ? "border-emerald-500/30 bg-emerald-50 shadow-sm dark:border-emerald-300/25 dark:bg-emerald-400/[0.06] dark:shadow-lg"
+                : "border-slate-200 bg-slate-50 hover:border-emerald-300/50 hover:bg-white dark:border-emerald-100/[0.09] dark:bg-[#03170F]/35 dark:hover:border-emerald-100/[0.14] dark:hover:bg-emerald-50/[0.035]"
+            }`}>
+              <span className={`ml-3 flex shrink-0 items-center justify-center ${
+                hasSearch ? "text-emerald-600 dark:text-emerald-300" :
+                "text-slate-400 group-focus-within:text-emerald-600 dark:text-emerald-100/40 dark:group-focus-within:text-emerald-300"
+              }`}>
                 <Search size={15} strokeWidth={1.9} />
               </span>
 
@@ -950,7 +880,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           </div>
         </div>
 
-        {/* Navigation */}
         <nav
           aria-label="Navigasi utama"
           className="relative flex-1 overflow-y-auto px-3.5 py-3.5 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 hover:[&::-webkit-scrollbar-thumb]:bg-slate-400 dark:[&::-webkit-scrollbar-thumb]:bg-emerald-100/[0.08] dark:hover:[&::-webkit-scrollbar-thumb]:bg-emerald-100/[0.16]"
@@ -963,7 +892,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
 
           {filteredSections.map((section) => {
             const selected = activeSectionTitle === section.title;
-            const SectionIcon = section.items[0]?.icon || Package;
+            const SectionIcon = section.icon || Package;
 
             const sectionActive = section.items.some((menu) =>
               isActivePath(pathname, menu.url),
@@ -981,30 +910,26 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                 onClick={() => openSection(section.title)}
                 aria-haspopup="dialog"
                 aria-expanded={selected}
-                className={`group relative mb-2 flex min-h-[58px] w-full items-center gap-2.5 overflow-hidden rounded-xl border px-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 ${
+                className={`group relative mb-2 flex min-h-[60px] w-full items-center gap-2.5 overflow-hidden rounded-xl border px-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 ${
                   selected || sectionActive
                     ? "border-emerald-500/20 bg-gradient-to-r from-emerald-500/[0.10] via-emerald-500/[0.045] to-transparent text-emerald-950 shadow-sm dark:border-emerald-200/[0.16] dark:from-emerald-300/[0.12] dark:via-emerald-300/[0.045] dark:to-transparent dark:text-white dark:shadow-[0_8px_24px_rgba(0,0,0,0.16)]"
                     : "border-slate-200/70 bg-slate-50/80 text-slate-600 hover:border-emerald-300/40 hover:bg-emerald-50 hover:text-emerald-950 dark:border-emerald-100/[0.045] dark:bg-emerald-50/[0.015] dark:text-emerald-100/65 dark:hover:border-emerald-100/[0.12] dark:hover:bg-emerald-50/[0.045] dark:hover:text-white"
                 }`}
               >
-                <span
-                  className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors ${
-                    selected || sectionActive
-                      ? "border-emerald-500/20 bg-emerald-500/[0.10] text-emerald-700 dark:border-emerald-200/[0.18] dark:bg-emerald-300/[0.12] dark:text-emerald-200"
-                      : "border-slate-200 bg-white text-slate-500 group-hover:text-emerald-600 dark:border-emerald-100/[0.08] dark:bg-emerald-50/[0.035] dark:text-emerald-100/45 dark:group-hover:text-emerald-100/80"
-                  }`}
-                >
-                  <SectionIcon size={16} strokeWidth={1.8} />
+                <span className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] border transition-all duration-300 group-hover:scale-105 ${
+                  selected || sectionActive
+                    ? "border-emerald-500/20 bg-emerald-500/[0.10] text-emerald-700 dark:border-emerald-200/[0.18] dark:bg-emerald-300/[0.12] dark:text-emerald-200"
+                    : "border-slate-200 bg-white text-slate-500 group-hover:border-emerald-300/30 group-hover:text-emerald-600 dark:border-emerald-100/[0.08] dark:bg-emerald-50/[0.035] dark:text-emerald-100/50 dark:group-hover:text-emerald-100/90"
+                }`}>
+                  <SectionIcon size={19} strokeWidth={1.8} />
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span
-                    className={`block text-[8px] font-extrabold uppercase leading-[1.5] tracking-[0.105em] ${
-                      selected || sectionActive
-                        ? "text-emerald-900 dark:text-emerald-50"
-                        : "text-inherit"
-                    }`}
-                  >
+                  <span className={`block text-[8px] font-extrabold uppercase leading-[1.5] tracking-[0.105em] ${
+                    selected || sectionActive
+                      ? "text-emerald-900 dark:text-emerald-50"
+                      : "text-inherit"
+                  }`}>
                     {section.title}
                   </span>
                   <span className="mt-1 block text-[7px] font-medium tracking-wide text-slate-400 dark:text-emerald-100/35">
@@ -1013,18 +938,16 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                 </span>
 
                 {sectionPending > 0 && (
-                  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border border-emerald-600/20 bg-emerald-100 px-1 text-[8px] font-black text-emerald-900 shadow-sm dark:border-emerald-100/25 dark:bg-emerald-200 dark:text-[#073522] dark:shadow-[0_0_14px_rgba(110,231,183,0.14)]">
+                  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border border-emerald-600/20 bg-emerald-100 px-1 text-[8px] font-black text-emerald-900 shadow-sm dark:border-emerald-100/25 dark:bg-emerald-200 dark:text-[#073522]">
                     {sectionPending > 99 ? "99+" : sectionPending}
                   </span>
                 )}
 
-                <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all ${
-                    selected
-                      ? "rotate-180 border-emerald-500/20 bg-emerald-500/[0.08] text-emerald-700 dark:border-emerald-200/20 dark:bg-emerald-300/10 dark:text-emerald-200"
-                      : "border-transparent text-slate-400 group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:text-emerald-100/35 dark:group-hover:text-emerald-100/80"
-                  }`}
-                >
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all ${
+                  selected
+                    ? "rotate-180 border-emerald-500/20 bg-emerald-500/[0.08] text-emerald-700 dark:border-emerald-200/20 dark:bg-emerald-300/10 dark:text-emerald-200"
+                    : "border-transparent text-slate-400 group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:text-emerald-100/35 dark:group-hover:text-emerald-100/80"
+                }`}>
                   <ChevronRight size={15} strokeWidth={2} />
                 </span>
 
@@ -1041,16 +964,12 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-400 dark:border-emerald-100/[0.09] dark:bg-emerald-50/[0.025] dark:text-emerald-100/40">
                   <Search size={18} strokeWidth={1.6} />
                 </div>
-
                 <p className="mt-3 text-[10px] font-bold text-slate-700 dark:text-emerald-50/80">
                   Menu tidak ditemukan
                 </p>
-
                 <p className="mt-1 max-w-[190px] text-[8px] leading-relaxed text-slate-400 dark:text-emerald-100/40">
-                  Tidak ada menu yang cocok dengan pencarian &quot;
-                  {menuSearch.trim()}&quot;.
+                  Tidak ada menu yang cocok dengan pencarian &quot;{menuSearch.trim()}&quot;.
                 </p>
-
                 <button
                   type="button"
                   onClick={() => setMenuSearch("")}
@@ -1062,7 +981,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
             )}
         </nav>
 
-        {/* Footer */}
         <div className="relative shrink-0 border-t border-slate-200 px-4 py-3.5 dark:border-emerald-100/[0.08]">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
@@ -1088,7 +1006,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           <div className="mt-3 flex items-center gap-2">
             <div className="h-px flex-1 bg-slate-200 dark:bg-emerald-100/[0.06]" />
             <div className="flex items-center gap-1 text-slate-400 dark:text-emerald-100/35">
-              <Sparkles size={8} strokeWidth={1.7} />
+              <Sparkles size={9} strokeWidth={1.8} />
               <span className="text-[5.5px] font-semibold uppercase tracking-[0.16em]">
                 Premium ERP
               </span>
@@ -1098,7 +1016,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
         </div>
       </aside>
 
-      {/* Section menu modal */}
       {open && activeSection && (
         <>
           <button
@@ -1112,14 +1029,13 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
             role="dialog"
             aria-modal="true"
             aria-label={activeSection.title}
-            className="mgb-modal-enter fixed left-3 right-3 top-12 bottom-3 z-[60] flex flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-white text-slate-900 shadow-[0_32px_110px_rgba(15,23,42,0.24)] animate-in fade-in slide-in-from-left-3 duration-200 dark:border-emerald-100/[0.15] dark:bg-[#08291E] dark:text-white dark:shadow-[0_32px_110px_rgba(0,0,0,0.62)] md:left-[306px] md:right-auto md:top-[14dvh] md:bottom-auto md:h-[62dvh] md:max-h-[590px] md:min-h-[340px] md:w-[540px]"
+            className="mgb-modal-enter fixed left-3 right-3 top-12 bottom-3 z-[60] flex flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-white text-slate-900 shadow-[0_32px_110px_rgba(15,23,42,0.24)] dark:border-emerald-100/[0.15] dark:bg-[#08291E] dark:text-white dark:shadow-[0_32px_110px_rgba(0,0,0,0.62)] md:left-[306px] md:right-auto md:top-[14dvh] md:bottom-auto md:h-[62dvh] md:max-h-[590px] md:min-h-[340px] md:w-[540px]"
           >
             <div className="pointer-events-none absolute inset-0">
               <div className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-emerald-300/[0.07] blur-[90px] dark:bg-emerald-300/[0.10]" />
               <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-teal-300/[0.05] blur-[90px] dark:bg-teal-300/[0.07]" />
             </div>
 
-            {/* Modal header */}
             <header className="relative shrink-0 border-b border-slate-200 px-5 pb-4 pt-5 dark:border-emerald-100/[0.09]">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
@@ -1129,11 +1045,9 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                       MGB ERP · Navigation
                     </span>
                   </div>
-
                   <h2 className="text-[15px] font-extrabold leading-tight tracking-[-0.025em] text-slate-900 dark:text-white">
                     {activeSection.title}
                   </h2>
-
                   <p className="mt-1.5 text-[10px] text-slate-500 dark:text-emerald-100/45">
                     Pilih modul yang ingin Anda buka.
                   </p>
@@ -1153,14 +1067,12 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                 <span className="text-[9px] font-semibold text-slate-500 dark:text-emerald-100/55">
                   Daftar modul
                 </span>
-
                 <span className="rounded-full border border-emerald-500/15 bg-emerald-50 px-2 py-1 text-[8px] font-bold text-emerald-700 dark:border-emerald-300/15 dark:bg-emerald-300/[0.08] dark:text-emerald-200">
                   {activeSection.items.length} MENU
                 </span>
               </div>
             </header>
 
-            {/* Modal content */}
             <nav
               aria-label={`Menu ${activeSection.title}`}
               className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 dark:[&::-webkit-scrollbar-thumb]:bg-emerald-100/10"
@@ -1187,16 +1099,13 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                       href={menu.url}
                       onClick={() => {
                         if (pathname !== menu.url) {
-                          window.dispatchEvent(
-                            new CustomEvent("erp:navigation-start"),
-                          );
+                          window.dispatchEvent(new CustomEvent("erp:navigation-start"));
                         }
-
                         setActiveSectionTitle(null);
                         onClose();
                       }}
                       aria-current={active ? "page" : undefined}
-                      className={`mgb-menu-tile group relative flex min-h-[124px] flex-col items-center justify-center overflow-hidden rounded-[20px] border p-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(0,0,0,0.12)] active:scale-[0.97] dark:hover:shadow-[0_18px_38px_rgba(0,0,0,0.28)] ${
+                      className={`mgb-menu-tile group relative flex min-h-[132px] flex-col items-center justify-center overflow-hidden rounded-[20px] border p-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(0,0,0,0.12)] active:scale-[0.97] dark:hover:shadow-[0_18px_38px_rgba(0,0,0,0.28)] ${
                         active
                           ? "border-emerald-500/30 bg-gradient-to-br from-emerald-100 via-emerald-50 to-white shadow-sm dark:border-emerald-200/35 dark:from-emerald-300/[0.19] dark:via-emerald-300/[0.09] dark:to-emerald-950/30 dark:shadow-[0_10px_32px_rgba(16,185,129,0.13)]"
                           : "border-slate-200 bg-gradient-to-br from-slate-50 to-white hover:border-emerald-300/50 hover:from-emerald-50 hover:to-white dark:border-emerald-100/[0.09] dark:from-white/[0.055] dark:to-white/[0.018] dark:hover:border-emerald-200/25 dark:hover:from-emerald-300/[0.10] dark:hover:to-emerald-300/[0.035]"
@@ -1208,33 +1117,26 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                         <span className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-300/15 blur-2xl" />
                       )}
 
-                      <span
-                        className={`relative flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-[19px] border shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:rotate-[-3deg] dark:shadow-[0_10px_24px_rgba(0,0,0,0.20)] ${
-                          active
-                            ? "border-emerald-500/20 bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-700 dark:border-emerald-100/30 dark:from-emerald-200/25 dark:to-emerald-500/10 dark:text-emerald-100"
-                            : `${tone.bg} ${tone.border} ${tone.icon}`
-                        }`}
-                      >
-                        <span
-                          className={`pointer-events-none absolute inset-0 rounded-[19px] ${tone.glow} opacity-40 blur-xl`}
-                        />
-
+                      <span className={`relative flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[20px] border shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:rotate-[-3deg] dark:shadow-[0_10px_24px_rgba(0,0,0,0.20)] ${
+                        active
+                          ? "border-emerald-500/20 bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-700 dark:border-emerald-100/30 dark:from-emerald-200/25 dark:to-emerald-500/10 dark:text-emerald-100"
+                          : `${tone.bg} ${tone.border} ${tone.icon}`
+                      }`}>
+                        <span className={`pointer-events-none absolute inset-0 rounded-[20px] ${tone.glow} opacity-40 blur-xl`} />
                         <Icon
                           aria-hidden="true"
-                          size={27}
-                          strokeWidth={1.65}
+                          size={29}
+                          strokeWidth={1.7}
                           className="relative z-10 drop-shadow-[0_3px_8px_rgba(0,0,0,0.10)] transition-transform duration-300 group-hover:scale-110"
                         />
                       </span>
 
                       <span className="relative mt-3 flex min-h-[30px] w-full items-center justify-center px-1">
-                        <span
-                          className={`line-clamp-2 text-[10px] font-bold leading-[1.45] tracking-[-0.01em] ${
-                            active
-                              ? "text-emerald-950 dark:text-emerald-50"
-                              : "text-slate-700 group-hover:text-emerald-900 dark:text-emerald-50/80 dark:group-hover:text-white"
-                          }`}
-                        >
+                        <span className={`line-clamp-2 text-[10px] font-bold leading-[1.45] tracking-[-0.01em] ${
+                          active
+                            ? "text-emerald-950 dark:text-emerald-50"
+                            : "text-slate-700 group-hover:text-emerald-900 dark:text-emerald-50/80 dark:group-hover:text-white"
+                        }`}>
                           {menu.title}
                         </span>
                       </span>
@@ -1242,7 +1144,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                       {badgeValue > 0 && (
                         <span
                           aria-label={`${badgeValue} pending`}
-                          className="absolute right-2.5 top-2.5 flex h-6 min-w-6 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-100 px-1.5 text-[9px] font-black text-emerald-900 shadow-sm dark:border-emerald-100/40 dark:bg-emerald-200 dark:text-[#073522] dark:shadow-[0_4px_14px_rgba(16,185,129,0.25)]"
+                          className="absolute right-2.5 top-2.5 flex h-6 min-w-6 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-100 px-1.5 text-[9px] font-black text-emerald-900 shadow-sm dark:border-emerald-100/40 dark:bg-emerald-200 dark:text-[#073522]"
                         >
                           {badgeValue > 99 ? "99+" : badgeValue}
                         </span>
@@ -1259,7 +1161,6 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
               </div>
             </nav>
 
-            {/* Modal footer */}
             <footer className="relative shrink-0 border-t border-slate-200 px-5 py-3 dark:border-emerald-100/[0.08]">
               <p className="text-center text-[8px] font-medium tracking-wide text-slate-400 dark:text-emerald-100/35">
                 MGB INVENTORY · ENTERPRISE MANAGEMENT

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { notifyPurchasePayable } from "@/lib/purchase-payable-notifications";
 
 import {
   OutletPurchaseStatus,
@@ -959,6 +960,22 @@ export async function POST(
           timeout: 20000,
         }
       );
+
+    // Notify Finance only after the payable transaction has committed.
+    if (result.payable) {
+      await notifyPurchasePayable({
+        kind: "CREATED",
+        scope: "OUTLET",
+        purchaseId: result.purchase.id,
+        purchaseNumber: result.purchase.number,
+        payableId: result.payable.id,
+        supplierName: result.purchase.supplier?.name ?? null,
+        invoiceNumber: result.payable.invoiceNumber ?? null,
+        amount: Number(result.payable.amount ?? 0),
+        outletId: result.purchase.outletId,
+        outletName: result.purchase.outlet?.name ?? null,
+      });
+    }
 
     // =================================================
     // RESPONSE

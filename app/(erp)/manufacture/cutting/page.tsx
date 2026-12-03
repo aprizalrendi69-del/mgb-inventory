@@ -242,6 +242,8 @@ export default function CuttingProcessPage() {
   const [barangs, setBarangs] = useState<Barang[]>([]);
   const [history, setHistory] = useState<Process[]>([]);
   const [stocks, setStocks] = useState<OutletStock[]>([]);
+
+  // Default bulan histori selalu bulan berjalan.
   const [selectedHistoryMonth, setSelectedHistoryMonth] = useState(
     today().slice(0, 7),
   );
@@ -471,6 +473,9 @@ export default function CuttingProcessPage() {
   // =====================================================
 
   useEffect(() => {
+    // Setiap halaman Cutting dibuka, pilih bulan berjalan.
+    setSelectedHistoryMonth(today().slice(0, 7));
+
     void load();
   }, [load]);
 
@@ -911,13 +916,20 @@ export default function CuttingProcessPage() {
     "STAFF_OUTLET",
   ].includes(String(me?.role).toUpperCase());
 
+  // =====================================================
+  // HISTORY MONTH OPTIONS
+  // =====================================================
+
   const historyMonthOptions = useMemo(() => {
-    const months = new Set<string>([today().slice(0, 7)]);
+    // Bulan berjalan selalu tersedia, termasuk jika belum ada transaksi.
+    const currentMonth = today().slice(0, 7);
+    const months = new Set<string>([currentMonth]);
 
     history.forEach((item) => {
       const month = String(item.processDate || "").slice(0, 7);
 
-      if (/^\\d{4}-\\d{2}$/.test(month)) {
+      // Validasi format YYYY-MM dan bulan 01 sampai 12.
+      if (/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
         months.add(month);
       }
     });
@@ -926,14 +938,25 @@ export default function CuttingProcessPage() {
       .sort((a, b) => b.localeCompare(a))
       .map((value) => {
         const [year, month] = value.split("-").map(Number);
+
         const label = new Date(year, month - 1, 1).toLocaleDateString(
           "id-ID",
-          { month: "long", year: "numeric" },
+          {
+            month: "long",
+            year: "numeric",
+          },
         );
 
-        return { value, label };
+        return {
+          value,
+          label,
+        };
       });
   }, [history]);
+
+  // =====================================================
+  // FILTER HISTORY BY SELECTED MONTH
+  // =====================================================
 
   const filteredHistory = useMemo(
     () =>
@@ -2086,6 +2109,7 @@ export default function CuttingProcessPage() {
                         size={14}
                         className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#789282]"
                       />
+
                       <select
                         value={selectedHistoryMonth}
                         onChange={(event) =>
@@ -2100,6 +2124,7 @@ export default function CuttingProcessPage() {
                           </option>
                         ))}
                       </select>
+
                       <ChevronDown
                         size={14}
                         className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#789282]"
@@ -2167,6 +2192,7 @@ export default function CuttingProcessPage() {
                         <p className="text-[10px] font-semibold text-[#82958A] dark:text-slate-300">
                           Menampilkan {filteredHistory.length} transaksi
                         </p>
+
                         <p className="text-[10px] font-bold capitalize text-[#54745F] dark:text-emerald-300">
                           {historyMonthOptions.find(
                             (month) => month.value === selectedHistoryMonth,

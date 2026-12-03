@@ -331,6 +331,172 @@ export async function GET(req: NextRequest) {
 
     /*
      * =====================================================
+     * HARGA BELI TERBARU DARI PENERIMAAN AKTUAL
+     * =====================================================
+     *
+     * Sumber harga:
+     * 1. ReceiptItem       : penerimaan supplier di Pusat.
+     * 2. OutletReceiptItem : penerimaan supplier di Outlet.
+     * 3. StockCard RECEIPT / OUTLET_TRANSFER_IN:
+     *    barang yang benar-benar masuk melalui transfer.
+     *
+     * Hanya qty masuk dan harga valid yang diperhitungkan.
+     * Tanggal mengikuti tanggal dokumen sumber, bukan waktu
+     * data dimasukkan ke sistem.
+     * =====================================================
+     */
+
+    const barangIds = data.map((item) => item.id);
+
+    const latestReceivedPriceByBarang = new Map<
+      number,
+      {
+        price: number;
+        date: Date;
+        source: string;
+      }
+    >();
+
+    const considerLatestPrice = (
+      barangId: number,
+      rawPrice: unknown,
+      rawDate: Date | string | null | undefined,
+      source: string,
+    ) => {
+      const price = Number(rawPrice ?? 0);
+      const date = rawDate
+        ? rawDate instanceof Date
+          ? new Date(rawDate.getTime())
+          : new Date(rawDate)
+        : null;
+
+      if (
+        !Number.isFinite(barangId) ||
+        barangId <= 0 ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        !date ||
+        Number.isNaN(date.getTime())
+      ) {
+        return;
+      }
+
+      const current = latestReceivedPriceByBarang.get(barangId);
+
+      if (!current || date.getTime() > current.date.getTime()) {
+        latestReceivedPriceByBarang.set(barangId, {
+          price,
+          date,
+          source,
+        });
+      }
+    };
+
+    if (barangIds.length > 0) {
+      const [centralReceiptItems, outletReceiptItems, receivedStockCards] =
+        await Promise.all([
+          prisma.receiptItem.findMany({
+            where: {
+              barangId: { in: barangIds },
+              qty: { gt: 0 },
+              price: { gt: 0 },
+            },
+            select: {
+              barangId: true,
+              qty: true,
+              price: true,
+              receipt: {
+                select: {
+                  receiptDate: true,
+                  purchase: {
+                    select: {
+                      purchaseDate: true,
+                    },
+                  },
+                },
+              },
+            },
+          }),
+
+          prisma.outletReceiptItem.findMany({
+            where: {
+              barangId: { in: barangIds },
+              qty: { gt: 0 },
+              price: { gt: 0 },
+            },
+            select: {
+              barangId: true,
+              qty: true,
+              price: true,
+              receipt: {
+                select: {
+                  receiptDate: true,
+                  purchase: {
+                    select: {
+                      purchaseDate: true,
+                    },
+                  },
+                },
+              },
+            },
+          }),
+
+          prisma.stockCard.findMany({
+            where: {
+              barangId: { in: barangIds },
+              qtyIn: { gt: 0 },
+              unitPrice: { gt: 0 },
+              trxType: {
+                in: ["RECEIPT", "OUTLET_TRANSFER_IN"],
+              },
+            },
+            orderBy: [
+              { trxDate: "desc" },
+              { id: "desc" },
+            ],
+            select: {
+              barangId: true,
+              trxDate: true,
+              unitPrice: true,
+              trxType: true,
+            },
+          }),
+        ]);
+
+      for (const receiptItem of centralReceiptItems) {
+        considerLatestPrice(
+          receiptItem.barangId,
+          receiptItem.price,
+          receiptItem.receipt?.purchase?.purchaseDate ??
+            receiptItem.receipt?.receiptDate,
+          "PENERIMAAN PUSAT",
+        );
+      }
+
+      for (const receiptItem of outletReceiptItems) {
+        considerLatestPrice(
+          receiptItem.barangId,
+          receiptItem.price,
+          receiptItem.receipt?.purchase?.purchaseDate ??
+            receiptItem.receipt?.receiptDate,
+          "PENERIMAAN OUTLET",
+        );
+      }
+
+      for (const stockCard of receivedStockCards) {
+        considerLatestPrice(
+          stockCard.barangId,
+          stockCard.unitPrice,
+          stockCard.trxDate,
+          stockCard.trxType === "RECEIPT"
+            ? "PENERIMAAN PUSAT"
+            : "TRANSFER MASUK",
+        );
+      }
+    }
+
+    /*
+     * =====================================================
      * FORMAT DATA
      * =====================================================
      */
@@ -404,12 +570,13 @@ export async function GET(req: NextRequest) {
        * ===================================================
        */
 
-      const lastPurchasePrice =
-        Number(
-          item.priceSummary?.lastPrice ??
-            item.purchasePrice ??
-            0
-        );
+      const latestReceivedPrice =
+        latestReceivedPriceByBarang.get(item.id) ?? null;
+
+      // Harga beli master adalah nilai tersimpan di tabel Barang.
+      // Nilai ini dapat diedit manual dan hanya berubah otomatis
+      // ketika transaksi penerimaan baru berhasil disimpan.
+      const lastPurchasePrice = Number(item.purchasePrice ?? 0);
 
       /*
        * ===================================================
@@ -429,7 +596,7 @@ export async function GET(req: NextRequest) {
                 item.priceSummary.supplierId,
 
               lastPrice:
-                item.priceSummary.lastPrice,
+                lastPurchasePrice,
 
               averagePrice:
                 item.priceSummary.averagePrice,
@@ -444,6 +611,7 @@ export async function GET(req: NextRequest) {
                 item.priceSummary.totalPurchase,
 
               lastReceiveDate:
+                latestReceivedPrice?.date ??
                 item.priceSummary.lastReceiveDate,
             }
           : null;
@@ -527,7 +695,7 @@ export async function GET(req: NextRequest) {
          */
 
         purchasePrice:
-          item.purchasePrice ?? 0,
+          lastPurchasePrice,
 
         sellingPrice:
           item.sellingPrice ?? 0,
@@ -539,6 +707,15 @@ export async function GET(req: NextRequest) {
          */
 
         lastPurchasePrice,
+
+        lastPurchaseDate:
+          latestReceivedPrice?.date ??
+          item.priceSummary?.lastReceiveDate ??
+          null,
+
+        lastPurchaseSource:
+          latestReceivedPrice?.source ??
+          null,
 
         /*
          * =================================================

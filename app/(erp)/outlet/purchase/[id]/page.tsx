@@ -46,6 +46,7 @@ import {
 } from "lucide-react";
 
 import { exportPurchasePDF } from "@/lib/exportPurchasePdf";
+import PurchaseOutletPaymentModal from "@/components/outlet/PurchaseOutletPaymentModal";
 
 type Outlet = {
   id: number;
@@ -169,6 +170,7 @@ function displayPurchaseQty(value: number, _unit?: string | null) {
 export default function PurchaseOutletDetailPage() {
   const router = useRouter();
   const params = useParams();
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
   const id = String(params.id);
 
@@ -1226,9 +1228,14 @@ export default function PurchaseOutletDetailPage() {
     }
   }
 
+  // Finance hanya dapat melihat detail Purchase Outlet dan melakukan pembayaran.
+  // Seluruh mode edit pada halaman ini tetap khusus role operasional yang berwenang.
+  const isFinance =
+    normalizedRole === "FINANCE";
+
   const isDraft =
-    purchase?.status ===
-    "DRAFT";
+    purchase?.status === "DRAFT" &&
+    !isFinance;
 
   const canApprove =
     Boolean(
@@ -1247,7 +1254,7 @@ export default function PurchaseOutletDetailPage() {
    * ==========================================================
    *
    * Payment button:
-   * - hanya untuk ADMIN / Admin Pusat
+   * - untuk ADMIN / Admin Pusat dan FINANCE
    * - hanya Purchase dengan metode TEMPO
    * - hanya tampil setelah Purchase berstatus RECEIVED
    * - APPROVED belum boleh melakukan Payment
@@ -1340,7 +1347,7 @@ export default function PurchaseOutletDetailPage() {
 
   /*
    * Payment button hanya boleh muncul jika:
-   * 1. User adalah Admin Pusat.
+   * 1. User adalah Admin Pusat atau Finance.
    * 2. Metode pembayaran adalah TEMPO.
    * 3. Purchase sudah RECEIVED.
    * 4. Purchase Payable masih memiliki outstanding/hutang.
@@ -1362,7 +1369,7 @@ export default function PurchaseOutletDetailPage() {
   const canPayment =
     Boolean(
       purchase &&
-      isAdminPusat &&
+      (isAdminPusat || normalizedRole === "FINANCE") &&
       isTempoPurchase &&
       purchaseStatus === "RECEIVED" &&
       hasOutstandingDebt
@@ -1373,9 +1380,7 @@ export default function PurchaseOutletDetailPage() {
       return;
     }
 
-    router.push(
-      `/outlet/purchase/${purchase.id}/payment`
-    );
+    setPaymentModalOpen(true);
   }
 
   const filteredBarang =
@@ -3122,9 +3127,10 @@ export default function PurchaseOutletDetailPage() {
                 </button>
               )}
 
-              {["DRAFT", "APPROVED"].includes(
-                String(purchase.status || "").trim().toUpperCase()
-              ) && (
+              {!isFinance &&
+                ["DRAFT", "APPROVED"].includes(
+                  String(purchase.status || "").trim().toUpperCase()
+                ) && (
                 <button
                   type="button"
                   onClick={
@@ -5173,6 +5179,18 @@ export default function PurchaseOutletDetailPage() {
         ================================================== */}
 
         <PurchaseOutletCommentSection purchaseId={id} />
+
+        {paymentModalOpen && purchase && (
+          <PurchaseOutletPaymentModal
+            purchaseId={purchase.id}
+            purchaseNumber={purchase.number}
+            onClose={() => setPaymentModalOpen(false)}
+            onSuccess={() => {
+              setPaymentModalOpen(false);
+              loadData();
+            }}
+          />
+        )}
 
       </div>
     </div>

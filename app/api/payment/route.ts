@@ -17,7 +17,6 @@ PAYMENT API
 ===========================================================
 
 FLOW FINAL MGB ERP
-===========================================================
 
 A. INITIAL PAYMENT PO
 -----------------------------------------------------------
@@ -224,8 +223,7 @@ async function getCurrentUser() {
   try {
     const cookieStore = await cookies();
 
-    const session =
-      cookieStore.get("erp-session");
+    const session = cookieStore.get("erp-session");
 
     if (!session?.value) {
       return null;
@@ -234,8 +232,7 @@ async function getCurrentUser() {
     let sessionData: any;
 
     try {
-      sessionData =
-        JSON.parse(session.value);
+      sessionData = JSON.parse(session.value);
     } catch {
       return null;
     }
@@ -246,31 +243,25 @@ async function getCurrentUser() {
       sessionData?.data ??
       sessionData;
 
-    const userId =
-      Number(sessionUser?.id);
+    const userId = Number(sessionUser?.id);
 
-    if (
-      !Number.isInteger(userId) ||
-      userId <= 0
-    ) {
+    if (!Number.isInteger(userId) || userId <= 0) {
       return null;
     }
 
-    const user =
-      await prisma.user.findUnique({
-        where: {
-          id: userId,
-        },
-
-        select: {
-          id: true,
-          username: true,
-          fullname: true,
-          role: true,
-          active: true,
-          outletId: true,
-        },
-      });
+    const user = await prisma.user.findUnique({
+      where: {
+        id: userId,
+      },
+      select: {
+        id: true,
+        username: true,
+        fullname: true,
+        role: true,
+        active: true,
+        outletId: true,
+      },
+    });
 
     if (!user || !user.active) {
       return null;
@@ -278,11 +269,7 @@ async function getCurrentUser() {
 
     return user;
   } catch (error) {
-    console.error(
-      "GET CURRENT USER PAYMENT ERROR:",
-      error
-    );
-
+    console.error("GET CURRENT USER PAYMENT ERROR:", error);
     return null;
   }
 }
@@ -294,24 +281,10 @@ HELPERS
 ===========================================================
 */
 
-
-/*
------------------------------------------------------------
-NORMALIZE PAYMENT METHOD
------------------------------------------------------------
-*/
-
 function normalizePaymentMethod(
   value: unknown
 ): PaymentMethod | null {
-  const method =
-    String(value ?? "")
-      .trim()
-      .toUpperCase();
-
-  /*
-  Backward compatibility.
-  */
+  const method = String(value ?? "").trim().toUpperCase();
 
   if (method === "PETTY_CASH") {
     return PaymentMethod.CASH;
@@ -329,15 +302,7 @@ function normalizePaymentMethod(
 }
 
 
-/*
------------------------------------------------------------
-NORMALIZE DATE
------------------------------------------------------------
-*/
-
-function normalizeDate(
-  value: unknown
-): Date {
+function normalizeDate(value: unknown): Date {
   if (
     value === null ||
     value === undefined ||
@@ -346,65 +311,30 @@ function normalizeDate(
     return new Date();
   }
 
-  const date =
-    new Date(String(value));
+  const date = new Date(String(value));
 
-  if (
-    Number.isNaN(
-      date.getTime()
-    )
-  ) {
-    throw new Error(
-      "INVALID_PAYMENT_DATE"
-    );
+  if (Number.isNaN(date.getTime())) {
+    throw new Error("INVALID_PAYMENT_DATE");
   }
 
   return date;
 }
 
 
-/*
------------------------------------------------------------
-ROUND MONEY
------------------------------------------------------------
-
-Semua nominal menggunakan 2 decimal.
-
-JANGAN gunakan:
-
-+ 0.01
-+ 0.001
-+ tolerance lain
-
-untuk menentukan lunas / overpayment.
------------------------------------------------------------
-*/
-
-function roundMoney(
-  value: number
-) {
+function roundMoney(value: number) {
   if (!Number.isFinite(value)) {
     return 0;
   }
 
   return (
     Math.round(
-      (value + Number.EPSILON) *
-        100
+      (value + Number.EPSILON) * 100
     ) / 100
   );
 }
 
 
-/*
------------------------------------------------------------
-PAYMENT METHOD VALID
------------------------------------------------------------
-*/
-
-function isValidPaymentMethod(
-  method: PaymentMethod
-) {
+function isValidPaymentMethod(method: PaymentMethod) {
   return (
     method === PaymentMethod.CASH ||
     method === PaymentMethod.COD ||
@@ -415,18 +345,7 @@ function isValidPaymentMethod(
 }
 
 
-/*
------------------------------------------------------------
-SETTLEMENT METHOD
------------------------------------------------------------
-
-TEMPO tidak boleh dipakai untuk settlement.
------------------------------------------------------------
-*/
-
-function isSettlementMethod(
-  method: PaymentMethod
-) {
+function isSettlementMethod(method: PaymentMethod) {
   return (
     method === PaymentMethod.CASH ||
     method === PaymentMethod.COD ||
@@ -436,15 +355,7 @@ function isSettlementMethod(
 }
 
 
-/*
------------------------------------------------------------
-PETTY CASH METHOD
------------------------------------------------------------
-*/
-
-function isPettyCashMethod(
-  method: PaymentMethod
-) {
+function isPettyCashMethod(method: PaymentMethod) {
   return (
     method === PaymentMethod.CASH ||
     method === PaymentMethod.COD ||
@@ -453,61 +364,28 @@ function isPettyCashMethod(
 }
 
 
-/*
------------------------------------------------------------
-OUTLET ADMIN
------------------------------------------------------------
-*/
-
-function isOutletAdmin(
-  user: {
-    role: Role;
-  }
-) {
-  return (
-    user.role ===
-    Role.OUTLET_ADMIN
-  );
+function isOutletAdmin(user: { role: Role }) {
+  return user.role === Role.OUTLET_ADMIN;
 }
 
 
-/*
------------------------------------------------------------
-ERROR MESSAGE
------------------------------------------------------------
-*/
-
-function getErrorMessage(
-  error: unknown
-) {
+function getErrorMessage(error: unknown) {
   return error instanceof Error
     ? error.message
     : String(error ?? "");
 }
 
 
-/*
------------------------------------------------------------
-NORMALIZE INVOICE
------------------------------------------------------------
-*/
-
 function normalizeInvoiceNumber(
   value: unknown
 ): string | null {
-  if (
-    value === null ||
-    value === undefined
-  ) {
+  if (value === null || value === undefined) {
     return null;
   }
 
-  const invoice =
-    String(value).trim();
+  const invoice = String(value).trim();
 
-  return invoice !== ""
-    ? invoice
-    : null;
+  return invoice !== "" ? invoice : null;
 }
 
 
@@ -521,45 +399,39 @@ async function generatePaymentNumber(
   tx: any,
   paymentDate: Date
 ) {
-  const year =
-    paymentDate.getFullYear();
+  const year = paymentDate.getFullYear();
 
-  const month =
-    String(
-      paymentDate.getMonth() + 1
-    ).padStart(2, "0");
+  const month = String(
+    paymentDate.getMonth() + 1
+  ).padStart(2, "0");
 
-  const period =
-    `${year}${month}`;
+  const period = `${year}${month}`;
 
-  const document =
-    await tx.documentNumber.upsert({
-      where: {
-        type_period: {
-          type: "PAYMENT",
-          period,
-        },
-      },
-
-      create: {
+  const document = await tx.documentNumber.upsert({
+    where: {
+      type_period: {
         type: "PAYMENT",
-        prefix: "PAY",
         period,
-        lastNumber: 1,
       },
+    },
 
-      update: {
-        lastNumber: {
-          increment: 1,
-        },
+    create: {
+      type: "PAYMENT",
+      prefix: "PAY",
+      period,
+      lastNumber: 1,
+    },
+
+    update: {
+      lastNumber: {
+        increment: 1,
       },
-    });
+    },
+  });
 
   return (
     `${document.prefix}-${period}-` +
-    String(
-      document.lastNumber
-    ).padStart(5, "0")
+    String(document.lastNumber).padStart(5, "0")
   );
 }
 
@@ -575,9 +447,11 @@ async function generatePettyCashNumber(
   trxDate: Date
 ) {
   const year = trxDate.getFullYear();
+
   const month = String(
     trxDate.getMonth() + 1
   ).padStart(2, "0");
+
   const period = `${year}${month}`;
 
   const document = await tx.documentNumber.upsert({
@@ -587,12 +461,14 @@ async function generatePettyCashNumber(
         period,
       },
     },
+
     create: {
       type: "PETTY_CASH",
       prefix: `PC-${period}`,
       period,
       lastNumber: 1,
     },
+
     update: {
       lastNumber: {
         increment: 1,
@@ -613,18 +489,9 @@ GET PAYMENT
 ===========================================================
 */
 
-export async function GET(
-  req: NextRequest
-) {
+export async function GET(req: NextRequest) {
   try {
-    /*
-    ========================================================
-    CURRENT USER
-    ========================================================
-    */
-
-    const user =
-      await getCurrentUser();
+    const user = await getCurrentUser();
 
     if (!user) {
       return NextResponse.json(
@@ -638,197 +505,84 @@ export async function GET(
       );
     }
 
+    const { searchParams } = new URL(req.url);
 
-    /*
-    ========================================================
-    QUERY PARAMS
-    ========================================================
-    */
-
-    const {
-      searchParams,
-    } = new URL(req.url);
-
-    const statusParam =
-      searchParams.get("status");
-
-    const supplierIdParam =
-      searchParams.get(
-        "supplierId"
-      );
-
-    const purchaseIdParam =
-      searchParams.get(
-        "purchaseId"
-      );
-
+    const statusParam = searchParams.get("status");
+    const supplierIdParam = searchParams.get("supplierId");
+    const purchaseIdParam = searchParams.get("purchaseId");
     const outletPurchaseIdParam =
-      searchParams.get(
-        "outletPurchaseId"
-      );
-
-    const payableIdParam =
-      searchParams.get(
-        "payableId"
-      );
-
-    const methodParam =
-      searchParams.get("method");
-
-
-    /*
-    ========================================================
-    WHERE
-    ========================================================
-    */
+      searchParams.get("outletPurchaseId");
+    const payableIdParam = searchParams.get("payableId");
+    const methodParam = searchParams.get("method");
 
     const where: any = {};
 
-
-    /*
-    ========================================================
-    STATUS
-    ========================================================
-    */
-
     if (statusParam) {
-      const status =
-        String(statusParam)
-          .trim()
-          .toUpperCase();
+      const status = String(statusParam)
+        .trim()
+        .toUpperCase();
 
       if (
-        Object.values(
-          PaymentStatus
-        ).includes(
+        Object.values(PaymentStatus).includes(
           status as PaymentStatus
         )
       ) {
-        where.status =
-          status as PaymentStatus;
+        where.status = status as PaymentStatus;
       }
     }
 
-
-    /*
-    ========================================================
-    METHOD
-    ========================================================
-    */
-
     if (methodParam) {
-      const method =
-        normalizePaymentMethod(
-          methodParam
-        );
+      const method = normalizePaymentMethod(methodParam);
 
       if (method) {
         where.method = method;
       }
     }
 
-
-    /*
-    ========================================================
-    SUPPLIER
-    ========================================================
-    */
-
     if (supplierIdParam) {
-      const supplierId =
-        Number(
-          supplierIdParam
-        );
+      const supplierId = Number(supplierIdParam);
 
       if (
-        Number.isInteger(
-          supplierId
-        ) &&
+        Number.isInteger(supplierId) &&
         supplierId > 0
       ) {
-        where.supplierId =
-          supplierId;
+        where.supplierId = supplierId;
       }
     }
-
-
-    /*
-    ========================================================
-    PURCHASE PUSAT
-    ========================================================
-    */
 
     if (purchaseIdParam) {
-      const purchaseId =
-        Number(
-          purchaseIdParam
-        );
+      const purchaseId = Number(purchaseIdParam);
 
       if (
-        Number.isInteger(
-          purchaseId
-        ) &&
+        Number.isInteger(purchaseId) &&
         purchaseId > 0
       ) {
-        where.purchaseId =
-          purchaseId;
+        where.purchaseId = purchaseId;
       }
     }
-
-
-    /*
-    ========================================================
-    PURCHASE OUTLET
-    ========================================================
-    */
 
     if (outletPurchaseIdParam) {
-      const outletPurchaseId =
-        Number(
-          outletPurchaseIdParam
-        );
+      const outletPurchaseId = Number(
+        outletPurchaseIdParam
+      );
 
       if (
-        Number.isInteger(
-          outletPurchaseId
-        ) &&
+        Number.isInteger(outletPurchaseId) &&
         outletPurchaseId > 0
       ) {
-        where.outletPurchaseId =
-          outletPurchaseId;
+        where.outletPurchaseId = outletPurchaseId;
       }
     }
 
-
-    /*
-    ========================================================
-    PAYABLE FILTER
-    ========================================================
-
-    payableId adalah source of truth untuk settlement.
-
-    Untuk kompatibilitas data lama,
-    relasi PO juga dicari.
-    ========================================================
-    */
-
     if (payableIdParam) {
-      const payableId =
-        Number(
-          payableIdParam
-        );
+      const payableId = Number(payableIdParam);
 
       if (
-        Number.isInteger(
-          payableId
-        ) &&
+        Number.isInteger(payableId) &&
         payableId > 0
       ) {
         where.OR = [
-          {
-            payableId,
-          },
-
+          { payableId },
           {
             purchase: {
               payable: {
@@ -836,7 +590,6 @@ export async function GET(
               },
             },
           },
-
           {
             outletPurchase: {
               payable: {
@@ -848,22 +601,17 @@ export async function GET(
       }
     }
 
-
     /*
     ========================================================
     OUTLET ADMIN SECURITY
     ========================================================
     */
 
-    if (
-      isOutletAdmin(user)
-    ) {
+    if (isOutletAdmin(user)) {
       if (!user.outletId) {
         return NextResponse.json({
           success: true,
-
           data: [],
-
           meta: {
             role: user.role,
             outletId: null,
@@ -871,470 +619,234 @@ export async function GET(
         });
       }
 
-      /*
-      OUTLET_ADMIN hanya boleh melihat
-      payment PO outlet miliknya.
-
-      Payment PO pusat otomatis tidak lolos
-      kondisi ini.
-      */
-
       where.outletPurchase = {
-        outletId:
-          user.outletId,
+        outletId: user.outletId,
       };
     }
 
+    const payments = await prisma.payment.findMany({
+      where,
 
-    /*
-    ========================================================
-    QUERY PAYMENT
-    ========================================================
-    */
-
-    const payments =
-      await prisma.payment.findMany({
-        where,
-
-        include: {
-          supplier: {
-            select: {
-              id: true,
-              code: true,
-              name: true,
-            },
+      include: {
+        supplier: {
+          select: {
+            id: true,
+            code: true,
+            name: true,
           },
+        },
 
-          payable: {
-            select: {
-              id: true,
-              invoiceNumber: true,
-              invoiceDate: true,
-              dueDate: true,
-              amount: true,
-              paidAmount: true,
-              outstanding: true,
-              status: true,
-              purchaseId: true,
-              outletPurchaseId: true,
-            },
+        payable: {
+          select: {
+            id: true,
+            invoiceNumber: true,
+            invoiceDate: true,
+            dueDate: true,
+            amount: true,
+            paidAmount: true,
+            outstanding: true,
+            status: true,
+            purchaseId: true,
+            outletPurchaseId: true,
           },
+        },
 
-          /*
-          ==================================================
-          PURCHASE PUSAT
-          ==================================================
-          */
+        purchase: {
+          select: {
+            id: true,
+            number: true,
+            purchaseDate: true,
+            status: true,
+            total: true,
+            paymentMethod: true,
 
-          purchase: {
-            select: {
-              id: true,
-              number: true,
-              purchaseDate: true,
-              status: true,
-              total: true,
-              paymentMethod: true,
-
-              payable: {
-                select: {
-                  id: true,
-                  invoiceNumber: true,
-                  invoiceDate: true,
-                  dueDate: true,
-                  amount: true,
-                  paidAmount: true,
-                  outstanding: true,
-                  status: true,
-                },
-              },
-
-              /*
-              =================================================
-              RECEIPT PUSAT
-              =================================================
-
-              Invoice supplier Barang Masuk Pusat
-              berasal dari Receipt.invoiceNumber.
-
-              Tidak mengambil OutletReceipt.
-              =================================================
-              */
-
-              receipts: {
-                select: {
-                  id: true,
-                  number: true,
-                  receiptDate: true,
-                  invoiceNumber: true,
-                },
-
-                orderBy: {
-                  receiptDate:
-                    "desc",
-                },
-
-                take: 1,
+            payable: {
+              select: {
+                id: true,
+                invoiceNumber: true,
+                invoiceDate: true,
+                dueDate: true,
+                amount: true,
+                paidAmount: true,
+                outstanding: true,
+                status: true,
               },
             },
-          },
 
-          /*
-          ==================================================
-          PURCHASE OUTLET
-          ==================================================
-          */
-
-          outletPurchase: {
-            select: {
-              id: true,
-              number: true,
-              purchaseDate: true,
-              status: true,
-              total: true,
-              paymentMethod: true,
-
-              outlet: {
-                select: {
-                  id: true,
-                  code: true,
-                  name: true,
-                },
+            receipts: {
+              select: {
+                id: true,
+                number: true,
+                receiptDate: true,
+                invoiceNumber: true,
               },
 
-              payable: {
-                select: {
-                  id: true,
-                  invoiceNumber: true,
-                  invoiceDate: true,
-                  dueDate: true,
-                  amount: true,
-                  paidAmount: true,
-                  outstanding: true,
-                  status: true,
-                },
+              orderBy: {
+                receiptDate: "desc",
               },
 
-              /*
-              =================================================
-              OUTLET RECEIPT
-              =================================================
-              */
-
-              receipts: {
-                select: {
-                  id: true,
-                  number: true,
-                  receiptDate: true,
-                  invoiceNumber: true,
-                },
-
-                orderBy: {
-                  receiptDate:
-                    "desc",
-                },
-
-                take: 1,
-              },
-            },
-          },
-
-          account: {
-            select: {
-              id: true,
-              code: true,
-              name: true,
-              outletId: true,
+              take: 1,
             },
           },
         },
 
-        orderBy: [
-          {
-            paymentDate:
-              "desc",
-          },
-          {
-            id: "desc",
-          },
-        ],
-      });
+        outletPurchase: {
+          select: {
+            id: true,
+            number: true,
+            purchaseDate: true,
+            status: true,
+            total: true,
+            paymentMethod: true,
 
+            outlet: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+              },
+            },
 
-    /*
-    ========================================================
-    RESPONSE
-    ========================================================
-    */
+            payable: {
+              select: {
+                id: true,
+                invoiceNumber: true,
+                invoiceDate: true,
+                dueDate: true,
+                amount: true,
+                paidAmount: true,
+                outstanding: true,
+                status: true,
+              },
+            },
+
+            receipts: {
+              select: {
+                id: true,
+                number: true,
+                receiptDate: true,
+                invoiceNumber: true,
+              },
+
+              orderBy: {
+                receiptDate: "desc",
+              },
+
+              take: 1,
+            },
+          },
+        },
+
+        account: {
+          select: {
+            id: true,
+            code: true,
+            name: true,
+            outletId: true,
+          },
+        },
+      },
+
+      orderBy: [
+        {
+          paymentDate: "desc",
+        },
+        {
+          id: "desc",
+        },
+      ],
+    });
 
     return NextResponse.json({
       success: true,
 
-      data: payments.map(
-        (payment) => {
-          /*
-          --------------------------------------------------
-          PAYABLE SOURCE
-          --------------------------------------------------
+      data: payments.map((payment) => {
+        const payable =
+          payment.payable ??
+          payment.purchase?.payable ??
+          payment.outletPurchase?.payable ??
+          null;
 
-          Prioritas:
+        const receipt = payment.purchase
+          ? payment.purchase.receipts?.[0] ?? null
+          : payment.outletPurchase
+            ? payment.outletPurchase.receipts?.[0] ?? null
+            : null;
 
-          payment.payable
-              ↓
-          purchase.payable
-              ↓
-          outletPurchase.payable
-          --------------------------------------------------
-          */
+        const invoiceNumber =
+          normalizeInvoiceNumber(payable?.invoiceNumber) ??
+          normalizeInvoiceNumber(receipt?.invoiceNumber) ??
+          null;
 
-          const payable =
-            payment.payable ??
-            payment.purchase?.payable ??
-            payment.outletPurchase
-              ?.payable ??
-            null;
+        const invoiceDate =
+          payable?.invoiceDate ??
+          receipt?.receiptDate ??
+          null;
 
+        const source = payment.purchase
+          ? "PURCHASE"
+          : payment.outletPurchase
+            ? "OUTLET_PURCHASE"
+            : "UNKNOWN";
 
-          /*
-          --------------------------------------------------
-          RECEIPT SOURCE
-          --------------------------------------------------
+        const transactionNumber =
+          payment.purchase?.number ??
+          payment.outletPurchase?.number ??
+          "-";
 
-          SANGAT PENTING:
+        const paymentType = payable
+          ? "PAYABLE_SETTLEMENT"
+          : "INITIAL_PAYMENT";
 
-          Purchase Pusat
-              →
-          Purchase.receipts
+        return {
+          ...payment,
 
-          Purchase Outlet
-              →
-          OutletPurchase.receipts
+          invoiceNumber,
+          invoiceDate,
 
-          Tidak boleh silang.
-          --------------------------------------------------
-          */
+          payableId:
+            payment.payableId ??
+            payable?.id ??
+            null,
 
-          const receipt =
-            payment.purchase
-              ? payment.purchase
-                  .receipts?.[0] ??
-                null
-              : payment.outletPurchase
-                ? payment
-                    .outletPurchase
-                    .receipts?.[0] ??
-                  null
-                : null;
+          source,
+          paymentType,
+          transactionNumber,
 
+          supplierName:
+            payment.supplier?.name ?? "-",
 
-          /*
-          --------------------------------------------------
-          INVOICE SOURCE
-          --------------------------------------------------
+          outletName:
+            payment.outletPurchase?.outlet?.name ?? "-",
 
-          PRIORITAS:
+          payableStatus:
+            payable?.status ?? null,
 
-          1. PurchasePayable.invoiceNumber
-          2. Receipt.invoiceNumber
+          payableOutstanding:
+            payable?.outstanding ?? null,
 
-          Untuk Purchase Pusat:
-
-          PurchasePayable
-              ↓
-          Receipt
-
-          Untuk Purchase Outlet:
-
-          PurchasePayable
-              ↓
-          OutletReceipt
-          --------------------------------------------------
-          */
-
-          const invoiceNumber =
+          payableInvoiceNumber:
             normalizeInvoiceNumber(
               payable?.invoiceNumber
-            ) ??
-            normalizeInvoiceNumber(
-              receipt?.invoiceNumber
-            ) ??
-            null;
+            ) ?? invoiceNumber,
 
+          payableInvoiceDate:
+            payable?.invoiceDate ?? invoiceDate,
 
-          /*
-          --------------------------------------------------
-          INVOICE DATE
-          --------------------------------------------------
-          */
+          payableDueDate:
+            payable?.dueDate ?? null,
 
-          const invoiceDate =
-            payable?.invoiceDate ??
-            receipt?.receiptDate ??
-            null;
+          receiptNumber:
+            receipt?.number ?? null,
 
-
-          /*
-          --------------------------------------------------
-          SOURCE
-          --------------------------------------------------
-          */
-
-          const source =
-            payment.purchase
-              ? "PURCHASE"
-              : payment.outletPurchase
-                ? "OUTLET_PURCHASE"
-                : "UNKNOWN";
-
-
-          /*
-          --------------------------------------------------
-          TRANSACTION NUMBER
-          --------------------------------------------------
-          */
-
-          const transactionNumber =
-            payment.purchase
-              ?.number ??
-            payment.outletPurchase
-              ?.number ??
-            "-";
-
-
-          /*
-          --------------------------------------------------
-          PAYMENT TYPE
-          --------------------------------------------------
-          */
-
-          const paymentType =
-            payable
-              ? "PAYABLE_SETTLEMENT"
-              : "INITIAL_PAYMENT";
-
-
-          /*
-          --------------------------------------------------
-          RETURN
-          --------------------------------------------------
-          */
-
-          return {
-            ...payment,
-
-            /*
-            ------------------------------------------------
-            UNIVERSAL INVOICE
-            ------------------------------------------------
-
-            Frontend dapat langsung menggunakan:
-
-            payment.invoiceNumber
-            */
-
-            invoiceNumber,
-
-            invoiceDate,
-
-            /*
-            ------------------------------------------------
-            PAYABLE ID
-            ------------------------------------------------
-            */
-
-            payableId:
-              payment.payableId ??
-              payable?.id ??
-              null,
-
-            /*
-            ------------------------------------------------
-            SOURCE
-            ------------------------------------------------
-            */
-
-            source,
-
-            paymentType,
-
-            transactionNumber,
-
-            /*
-            ------------------------------------------------
-            SUPPLIER
-            ------------------------------------------------
-            */
-
-            supplierName:
-              payment.supplier?.name ??
-              "-",
-
-            /*
-            ------------------------------------------------
-            OUTLET
-            ------------------------------------------------
-            */
-
-            outletName:
-              payment.outletPurchase
-                ?.outlet?.name ??
-              "-",
-
-            /*
-            ------------------------------------------------
-            PAYABLE
-            ------------------------------------------------
-            */
-
-            payableStatus:
-              payable?.status ??
-              null,
-
-            payableOutstanding:
-              payable?.outstanding ??
-              null,
-
-            /*
-            ------------------------------------------------
-            BACKWARD COMPATIBILITY
-            ------------------------------------------------
-            */
-
-            payableInvoiceNumber:
-              normalizeInvoiceNumber(
-                payable?.invoiceNumber
-              ) ??
-              invoiceNumber,
-
-            payableInvoiceDate:
-              payable?.invoiceDate ??
-              invoiceDate,
-
-            payableDueDate:
-              payable?.dueDate ??
-              null,
-
-            /*
-            ------------------------------------------------
-            RECEIPT INFO
-            ------------------------------------------------
-            */
-
-            receiptNumber:
-              receipt?.number ??
-              null,
-
-            receiptDate:
-              receipt?.receiptDate ??
-              null,
-          };
-        }
-      ),
+          receiptDate:
+            receipt?.receiptDate ?? null,
+        };
+      }),
 
       meta: {
         role: user.role,
-
-        outletId:
-          user.outletId,
+        outletId: user.outletId,
 
         paymentFlow:
           "Initial Payment PO dibuat PENDING dan diproses melalui approval.",
@@ -1359,16 +871,12 @@ export async function GET(
       },
     });
   } catch (error) {
-    console.error(
-      "GET PAYMENT ERROR:",
-      error
-    );
+    console.error("GET PAYMENT ERROR:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message:
-          "Gagal mengambil data payment",
+        message: "Gagal mengambil data payment",
       },
       {
         status: 500,
@@ -1384,18 +892,9 @@ POST PAYMENT
 ===========================================================
 */
 
-export async function POST(
-  req: NextRequest
-) {
+export async function POST(req: NextRequest) {
   try {
-    /*
-    ========================================================
-    CURRENT USER
-    ========================================================
-    */
-
-    const user =
-      await getCurrentUser();
+    const user = await getCurrentUser();
 
     if (!user) {
       return NextResponse.json(
@@ -1409,13 +908,6 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    REQUEST BODY
-    ========================================================
-    */
-
     let body: any;
 
     try {
@@ -1424,8 +916,7 @@ export async function POST(
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Request body tidak valid",
+          message: "Request body tidak valid",
         },
         {
           status: 400,
@@ -1433,75 +924,43 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    SOURCE ID
-    ========================================================
-    */
-
-    const purchaseIdRaw =
-      body?.purchaseId;
-
-    const outletPurchaseIdRaw =
-      body?.outletPurchaseId;
-
-    const payableIdRaw =
-      body?.payableId;
-
+    const purchaseIdRaw = body?.purchaseId;
+    const outletPurchaseIdRaw = body?.outletPurchaseId;
+    const payableIdRaw = body?.payableId;
 
     const purchaseId =
-      purchaseIdRaw !==
-        undefined &&
+      purchaseIdRaw !== undefined &&
       purchaseIdRaw !== null &&
       purchaseIdRaw !== ""
-        ? Number(
-            purchaseIdRaw
-          )
+        ? Number(purchaseIdRaw)
         : null;
-
 
     const outletPurchaseId =
-      outletPurchaseIdRaw !==
-        undefined &&
+      outletPurchaseIdRaw !== undefined &&
       outletPurchaseIdRaw !== null &&
       outletPurchaseIdRaw !== ""
-        ? Number(
-            outletPurchaseIdRaw
-          )
+        ? Number(outletPurchaseIdRaw)
         : null;
-
 
     const payableId =
-      payableIdRaw !==
-        undefined &&
+      payableIdRaw !== undefined &&
       payableIdRaw !== null &&
       payableIdRaw !== ""
-        ? Number(
-            payableIdRaw
-          )
+        ? Number(payableIdRaw)
         : null;
 
-
-    /*
-    ========================================================
-    HAS PAYABLE
-    ========================================================
-    */
-
-    const hasPayable =
-      payableId !== null;
+    const hasPayable = payableId !== null;
 
     if (String(user.role) === "FINANCE" && !hasPayable) {
       return NextResponse.json(
         {
           success: false,
-          message: "User FINANCE hanya dapat memproses pembayaran atas dokumen hutang yang sudah terbentuk.",
+          message:
+            "User FINANCE hanya dapat memproses pembayaran atas dokumen hutang yang sudah terbentuk.",
         },
         { status: 403 }
       );
     }
-
 
     /*
     ========================================================
@@ -1510,23 +969,14 @@ export async function POST(
     */
 
     if (hasPayable) {
-      /*
-      ======================================================
-      VALIDATE PAYABLE ID
-      ======================================================
-      */
-
       if (
-        !Number.isInteger(
-          payableId
-        ) ||
+        !Number.isInteger(payableId) ||
         payableId! <= 0
       ) {
         return NextResponse.json(
           {
             success: false,
-            message:
-              "Purchase Payable ID tidak valid.",
+            message: "Purchase Payable ID tidak valid.",
           },
           {
             status: 400,
@@ -1534,17 +984,8 @@ export async function POST(
         );
       }
 
-
-      /*
-      ======================================================
-      SETTLEMENT METHOD
-      ======================================================
-      */
-
       const settlementMethod =
-        normalizePaymentMethod(
-          body?.method
-        );
+        normalizePaymentMethod(body?.method);
 
       if (!settlementMethod) {
         return NextResponse.json(
@@ -1559,12 +1000,7 @@ export async function POST(
         );
       }
 
-
-      if (
-        !isSettlementMethod(
-          settlementMethod
-        )
-      ) {
+      if (!isSettlementMethod(settlementMethod)) {
         return NextResponse.json(
           {
             success: false,
@@ -1577,58 +1013,36 @@ export async function POST(
         );
       }
 
-
-      /*
-      ======================================================
-      AMOUNT
-      ======================================================
-      */
-
-      const settlementAmount =
-        roundMoney(
-          Number(
-            body?.amount
-          )
-        );
+      const settlementAmount = roundMoney(
+        Number(body?.amount)
+      );
 
       if (
-        !Number.isFinite(
-          settlementAmount
-        ) ||
+        !Number.isFinite(settlementAmount) ||
         settlementAmount <= 0
       ) {
         return NextResponse.json(
           {
             success: false,
-            message:
-              "Jumlah pembayaran harus lebih dari 0.",
+            message: "Jumlah pembayaran harus lebih dari 0.",
           },
           {
             status: 400,
           }
         );
       }
-
-
-      /*
-      ======================================================
-      PAYMENT DATE
-      ======================================================
-      */
 
       let settlementPaymentDate: Date;
 
       try {
-        settlementPaymentDate =
-          normalizeDate(
-            body?.paymentDate
-          );
+        settlementPaymentDate = normalizeDate(
+          body?.paymentDate
+        );
       } catch {
         return NextResponse.json(
           {
             success: false,
-            message:
-              "Tanggal pembayaran tidak valid.",
+            message: "Tanggal pembayaran tidak valid.",
           },
           {
             status: 400,
@@ -1636,921 +1050,634 @@ export async function POST(
         );
       }
 
-
-      /*
-      ======================================================
-      REFERENCE
-      ======================================================
-      */
-
       const referenceNumber =
-        body?.referenceNumber !==
-          undefined &&
-        body?.referenceNumber !==
-          null &&
-        String(
-          body.referenceNumber
-        ).trim() !== ""
-          ? String(
-              body.referenceNumber
-            ).trim()
+        body?.referenceNumber !== undefined &&
+        body?.referenceNumber !== null &&
+        String(body.referenceNumber).trim() !== ""
+          ? String(body.referenceNumber).trim()
           : null;
 
-
-      /*
-      ======================================================
-      NOTE
-      ======================================================
-      */
-
-      const noteSource =
-        body?.note ??
-        body?.remarks;
+      const noteSource = body?.note ?? body?.remarks;
 
       const note =
         noteSource !== undefined &&
         noteSource !== null &&
-        String(
-          noteSource
-        ).trim() !== ""
-          ? String(
-              noteSource
-            ).trim()
+        String(noteSource).trim() !== ""
+          ? String(noteSource).trim()
           : null;
 
+      const result = await prisma.$transaction(
+        async (tx) => {
+          const currentPayable =
+            await tx.purchasePayable.findUnique({
+              where: {
+                id: payableId!,
+              },
 
-      /*
-      ======================================================
-      SETTLEMENT TRANSACTION
-      ======================================================
-      */
-
-      const result =
-        await prisma.$transaction(
-          async (tx) => {
-            /*
-            ------------------------------------------------
-            RELOAD PAYABLE
-            ------------------------------------------------
-            */
-
-            const currentPayable =
-              await tx.purchasePayable.findUnique(
-                {
-                  where: {
-                    id:
-                      payableId!,
-                  },
-
+              include: {
+                purchase: {
                   include: {
-                    purchase: {
-                      include: {
-                        supplier:
-                          true,
-                      },
-                    },
-
-                    outletPurchase: {
-                      include: {
-                        supplier:
-                          true,
-                        outlet:
-                          true,
-                      },
-                    },
+                    supplier: true,
                   },
-                }
-              );
-
-
-            if (!currentPayable) {
-              throw new Error(
-                "PAYABLE_NOT_FOUND"
-              );
-            }
-
-
-            /*
-            ------------------------------------------------
-            SOURCE VALIDATION
-            ------------------------------------------------
-            */
-
-            const hasPurchaseSource =
-              !!currentPayable.purchase;
-
-            const hasOutletSource =
-              !!currentPayable
-                .outletPurchase;
-
-
-            if (
-              !hasPurchaseSource &&
-              !hasOutletSource
-            ) {
-              throw new Error(
-                "PAYABLE_SOURCE_INVALID"
-              );
-            }
-
-
-            if (
-              hasPurchaseSource &&
-              hasOutletSource
-            ) {
-              throw new Error(
-                "PAYABLE_SOURCE_MULTIPLE"
-              );
-            }
-
-
-            /*
-            ------------------------------------------------
-            OUTLET SECURITY
-            ------------------------------------------------
-            */
-
-            if (
-              isOutletAdmin(user)
-            ) {
-              if (!user.outletId) {
-                throw new Error(
-                  "OUTLET_ACCESS_DENIED"
-                );
-              }
-
-              if (
-                !currentPayable
-                  .outletPurchase
-              ) {
-                throw new Error(
-                  "OUTLET_ACCESS_DENIED"
-                );
-              }
-
-              if (
-                currentPayable
-                  .outletPurchase
-                  .outletId !==
-                user.outletId
-              ) {
-                throw new Error(
-                  "OUTLET_ACCESS_DENIED"
-                );
-              }
-            }
-
-
-            /*
-            ------------------------------------------------
-            PAYABLE AMOUNT
-            ------------------------------------------------
-            */
-
-            const payableAmount =
-              roundMoney(
-                Number(
-                  currentPayable
-                    .amount ??
-                    0
-                )
-              );
-
-
-            const paidAmount =
-              roundMoney(
-                Number(
-                  currentPayable
-                    .paidAmount ??
-                    0
-                )
-              );
-
-
-            const outstanding =
-              roundMoney(
-                Math.max(
-                  0,
-                  payableAmount -
-                    paidAmount
-                )
-              );
-
-
-            /*
-            ------------------------------------------------
-            SUDAH LUNAS
-            ------------------------------------------------
-            */
-
-            if (
-              outstanding <= 0
-            ) {
-              throw new Error(
-                "PAYABLE_ALREADY_PAID"
-              );
-            }
-
-
-            /*
-            ------------------------------------------------
-            OVERPAYMENT
-            ------------------------------------------------
-
-            Exact comparison setelah roundMoney().
-            Tidak ada +0.01.
-            ------------------------------------------------
-            */
-
-            if (
-              settlementAmount >
-              outstanding
-            ) {
-              throw new Error(
-                `SETTLEMENT_EXCEEDS_OUTSTANDING:${outstanding}`
-              );
-            }
-
-
-            /*
-            =================================================
-            PETTY CASH ACCOUNT
-            =================================================
-            */
-
-            let accountId:
-              number | null =
-              null;
-
-
-            if (
-              isPettyCashMethod(
-                settlementMethod
-              )
-            ) {
-              /*
-              ------------------------------------------------
-              REQUESTED ACCOUNT
-              ------------------------------------------------
-              */
-
-              const requestedAccountId =
-                body?.accountId !==
-                  undefined &&
-                body?.accountId !==
-                  null &&
-                body?.accountId !== ""
-                  ? Number(
-                      body.accountId
-                    )
-                  : null;
-
-
-              if (
-                requestedAccountId !==
-                  null &&
-                (
-                  !Number.isInteger(
-                    requestedAccountId
-                  ) ||
-                  requestedAccountId <= 0
-                )
-              ) {
-                throw new Error(
-                  "INVALID_ACCOUNT"
-                );
-              }
-
-
-              /*
-              ------------------------------------------------
-              TARGET OUTLET
-              ------------------------------------------------
-              */
-
-              let targetOutletId:
-                number | null =
-                null;
-
-
-              if (
-                currentPayable
-                  .outletPurchase
-              ) {
-                targetOutletId =
-                  currentPayable
-                    .outletPurchase
-                    .outletId;
-              }
-
-
-              /*
-              CENTRAL PAYABLE
-              */
-
-              if (
-                currentPayable
-                  .purchase
-              ) {
-                targetOutletId =
-                  null;
-              }
-
-
-              /*
-              OUTLET ADMIN
-              */
-
-              if (
-                isOutletAdmin(user)
-              ) {
-                targetOutletId =
-                  user.outletId;
-              }
-
-
-              /*
-              ------------------------------------------------
-              EXPLICIT ACCOUNT
-              ------------------------------------------------
-              */
-
-              if (
-                requestedAccountId !==
-                  null
-              ) {
-                const account =
-                  await tx.pettyCashAccount.findUnique(
-                    {
-                      where: {
-                        id:
-                          requestedAccountId,
-                      },
-                    }
-                  );
-
-
-                if (!account) {
-                  throw new Error(
-                    "ACCOUNT_NOT_FOUND"
-                  );
-                }
-
-
-                /*
-                OUTLET ADMIN
-                */
-
-                if (
-                  isOutletAdmin(user) &&
-                  account.outletId !==
-                    user.outletId
-                ) {
-                  throw new Error(
-                    "ACCOUNT_ACCESS_DENIED"
-                  );
-                }
-
-
-                /*
-                PAYABLE OUTLET
-                */
-
-                if (
-                  currentPayable
-                    .outletPurchase
-                ) {
-                  if (
-                    account.outletId !==
-                    currentPayable
-                      .outletPurchase
-                      .outletId
-                  ) {
-                    throw new Error(
-                      "ACCOUNT_OUTLET_MISMATCH"
-                    );
-                  }
-                }
-
-
-                /*
-                PAYABLE PUSAT
-                */
-
-                if (
-                  currentPayable.purchase &&
-                  !currentPayable
-                    .outletPurchase
-                ) {
-                  if (
-                    account.outletId !==
-                    null
-                  ) {
-                    throw new Error(
-                      "ACCOUNT_MUST_BE_CENTRAL"
-                    );
-                  }
-                }
-
-
-                accountId =
-                  account.id;
-              }
-
-
-              /*
-              ------------------------------------------------
-              AUTO ACCOUNT
-              ------------------------------------------------
-              */
-
-              else {
-                const account =
-                  await tx.pettyCashAccount.findFirst(
-                    {
-                      where: {
-                        outletId:
-                          targetOutletId,
-                        isActive:
-                          true,
-                      },
-
-                      orderBy: {
-                        id: "asc",
-                      },
-                    }
-                  );
-
-
-                if (!account) {
-                  throw new Error(
-                    "ACCOUNT_NOT_FOUND"
-                  );
-                }
-
-
-                accountId =
-                  account.id;
-              }
-
-
-              /*
-              ------------------------------------------------
-              RELOAD ACCOUNT
-              ------------------------------------------------
-              */
-
-              const account =
-                await tx.pettyCashAccount.findUnique(
-                  {
-                    where: {
-                      id: accountId!,
-                    },
-                  }
-                );
-
-
-              if (!account) {
-                throw new Error(
-                  "ACCOUNT_NOT_FOUND"
-                );
-              }
-
-
-              /*
-              ------------------------------------------------
-              BALANCE
-              ------------------------------------------------
-              */
-
-              const currentBalance =
-                roundMoney(
-                  Number(
-                    account
-                      .currentBalance ??
-                      0
-                  )
-                );
-
-
-              if (
-                settlementAmount >
-                currentBalance
-              ) {
-                throw new Error(
-                  `INSUFFICIENT_PETTY_CASH:${currentBalance}`
-                );
-              }
-            }
-
-
-            /*
-            =================================================
-            GENERATE PAYMENT NUMBER
-            =================================================
-            */
-
-            const number =
-              await generatePaymentNumber(
-                tx,
-                settlementPaymentDate
-              );
-
-
-            /*
-            =================================================
-            CREATE SETTLEMENT PAYMENT
-            =================================================
-            */
-
-            const payment =
-              await tx.payment.create({
-                data: {
-                  number,
-
-                  purchaseId:
-                    currentPayable
-                      .purchaseId ??
-                    null,
-
-                  outletPurchaseId:
-                    currentPayable
-                      .outletPurchaseId ??
-                    null,
-
-                  payableId:
-                    currentPayable.id,
-
-                  supplierId:
-                    currentPayable
-                      .purchase
-                      ?.supplierId ??
-                    currentPayable
-                      .outletPurchase
-                      ?.supplierId ??
-                    null,
-
-                  paymentDate:
-                    settlementPaymentDate,
-
-                  amount:
-                    settlementAmount,
-
-                  method:
-                    settlementMethod,
-
-                  status:
-                    PaymentStatus.PAID,
-
-                  accountId,
-
-                  referenceNumber,
-
-                  note,
-
-                  createdBy:
-                    user.id,
-
-                  approvedBy:
-                    user.id,
-
-                  approvedAt:
-                    new Date(),
                 },
 
-                include: {
-                  supplier: {
-                    select: {
-                      id: true,
-                      code: true,
-                      name: true,
-                    },
+                outletPurchase: {
+                  include: {
+                    supplier: true,
+                    outlet: true,
+                  },
+                },
+              },
+            });
+
+          if (!currentPayable) {
+            throw new Error("PAYABLE_NOT_FOUND");
+          }
+
+          const hasPurchaseSource =
+            !!currentPayable.purchase;
+
+          const hasOutletSource =
+            !!currentPayable.outletPurchase;
+
+          if (!hasPurchaseSource && !hasOutletSource) {
+            throw new Error("PAYABLE_SOURCE_INVALID");
+          }
+
+          if (hasPurchaseSource && hasOutletSource) {
+            throw new Error("PAYABLE_SOURCE_MULTIPLE");
+          }
+
+          /*
+          ------------------------------------------------
+          OUTLET SECURITY
+          ------------------------------------------------
+          */
+
+          if (isOutletAdmin(user)) {
+            if (!user.outletId) {
+              throw new Error("OUTLET_ACCESS_DENIED");
+            }
+
+            if (!currentPayable.outletPurchase) {
+              throw new Error("OUTLET_ACCESS_DENIED");
+            }
+
+            if (
+              currentPayable.outletPurchase.outletId !==
+              user.outletId
+            ) {
+              throw new Error("OUTLET_ACCESS_DENIED");
+            }
+          }
+
+          const payableAmount = roundMoney(
+            Number(currentPayable.amount ?? 0)
+          );
+
+          const paidAmount = roundMoney(
+            Number(currentPayable.paidAmount ?? 0)
+          );
+
+          const outstanding = roundMoney(
+            Math.max(0, payableAmount - paidAmount)
+          );
+
+          if (outstanding <= 0) {
+            throw new Error("PAYABLE_ALREADY_PAID");
+          }
+
+          if (settlementAmount > outstanding) {
+            throw new Error(
+              `SETTLEMENT_EXCEEDS_OUTSTANDING:${outstanding}`
+            );
+          }
+
+          /*
+          =================================================
+          PETTY CASH ACCOUNT
+          =================================================
+          */
+
+          let accountId: number | null = null;
+
+          if (isPettyCashMethod(settlementMethod)) {
+            const requestedAccountId =
+              body?.accountId !== undefined &&
+              body?.accountId !== null &&
+              body?.accountId !== ""
+                ? Number(body.accountId)
+                : null;
+
+            if (
+              requestedAccountId !== null &&
+              (
+                !Number.isInteger(requestedAccountId) ||
+                requestedAccountId <= 0
+              )
+            ) {
+              throw new Error("INVALID_ACCOUNT");
+            }
+
+            let targetOutletId: number | null = null;
+
+            if (currentPayable.outletPurchase) {
+              targetOutletId =
+                currentPayable.outletPurchase.outletId;
+            }
+
+            if (currentPayable.purchase) {
+              targetOutletId = null;
+            }
+
+            if (isOutletAdmin(user)) {
+              targetOutletId = user.outletId;
+            }
+
+            if (requestedAccountId !== null) {
+              const account =
+                await tx.pettyCashAccount.findUnique({
+                  where: {
+                    id: requestedAccountId,
+                  },
+                });
+
+              if (!account) {
+                throw new Error("ACCOUNT_NOT_FOUND");
+              }
+
+              if (
+                isOutletAdmin(user) &&
+                account.outletId !== user.outletId
+              ) {
+                throw new Error("ACCOUNT_ACCESS_DENIED");
+              }
+
+              if (
+                currentPayable.outletPurchase &&
+                account.outletId !==
+                  currentPayable.outletPurchase.outletId
+              ) {
+                throw new Error("ACCOUNT_OUTLET_MISMATCH");
+              }
+
+              if (
+                currentPayable.purchase &&
+                !currentPayable.outletPurchase &&
+                account.outletId !== null
+              ) {
+                throw new Error("ACCOUNT_MUST_BE_CENTRAL");
+              }
+
+              accountId = account.id;
+            } else {
+              const account =
+                await tx.pettyCashAccount.findFirst({
+                  where: {
+                    outletId: targetOutletId,
+                    isActive: true,
                   },
 
-                  payable: {
-                    select: {
-                      id: true,
-                      invoiceNumber:
-                        true,
-                      invoiceDate:
-                        true,
-                      dueDate:
-                        true,
-                      amount: true,
-                      paidAmount:
-                        true,
-                      outstanding:
-                        true,
-                      status: true,
-                    },
+                  orderBy: {
+                    id: "asc",
                   },
+                });
+
+              if (!account) {
+                throw new Error("ACCOUNT_NOT_FOUND");
+              }
+
+              accountId = account.id;
+            }
+
+            const account =
+              await tx.pettyCashAccount.findUnique({
+                where: {
+                  id: accountId!,
                 },
               });
 
+            if (!account) {
+              throw new Error("ACCOUNT_NOT_FOUND");
+            }
 
-            /*
-            =================================================
-            UPDATE PAYABLE
-            =================================================
-            */
+            const currentBalance = roundMoney(
+              Number(account.currentBalance ?? 0)
+            );
 
-            const newPaidAmount =
-              roundMoney(
-                paidAmount +
-                  settlementAmount
+            if (settlementAmount > currentBalance) {
+              throw new Error(
+                `INSUFFICIENT_PETTY_CASH:${currentBalance}`
               );
+            }
+          }
 
+          /*
+          =================================================
+          GENERATE PAYMENT NUMBER
+          =================================================
+          */
 
-            const newOutstanding =
-              roundMoney(
-                Math.max(
-                  0,
-                  payableAmount -
-                    newPaidAmount
-                )
-              );
+          const number = await generatePaymentNumber(
+            tx,
+            settlementPaymentDate
+          );
 
+          /*
+          =================================================
+          CREATE SETTLEMENT PAYMENT
+          =================================================
+          */
 
-            const newPayableStatus =
-              newOutstanding === 0
-                ? "PAID"
-                : "OUTSTANDING";
+          const payment = await tx.payment.create({
+            data: {
+              number,
 
+              purchaseId:
+                currentPayable.purchaseId ?? null,
 
-            const updatedPayable =
-              await tx.purchasePayable.update(
-                {
-                  where: {
-                    id:
-                      currentPayable.id,
-                  },
+              outletPurchaseId:
+                currentPayable.outletPurchaseId ?? null,
 
-                  data: {
-                    paidAmount:
-                      newPaidAmount,
+              payableId: currentPayable.id,
 
-                    outstanding:
-                      newOutstanding,
+              supplierId:
+                currentPayable.purchase?.supplierId ??
+                currentPayable.outletPurchase?.supplierId ??
+                null,
 
-                    status:
-                      newPayableStatus,
-                  },
-                }
-              );
+              paymentDate: settlementPaymentDate,
+              amount: settlementAmount,
+              method: settlementMethod,
+              status: PaymentStatus.PAID,
+              accountId,
+              referenceNumber,
+              note,
+              createdBy: user.id,
+              approvedBy: user.id,
+              approvedAt: new Date(),
+            },
 
+            include: {
+              supplier: {
+                select: {
+                  id: true,
+                  code: true,
+                  name: true,
+                },
+              },
 
-            /*
-            =================================================
-            PETTY CASH
-            =================================================
-            */
+              payable: {
+                select: {
+                  id: true,
+                  invoiceNumber: true,
+                  invoiceDate: true,
+                  dueDate: true,
+                  amount: true,
+                  paidAmount: true,
+                  outstanding: true,
+                  status: true,
+                },
+              },
+            },
+          });
+
+          /*
+          =================================================
+          UPDATE PAYABLE
+          =================================================
+          */
+
+          const newPaidAmount = roundMoney(
+            paidAmount + settlementAmount
+          );
+
+          const newOutstanding = roundMoney(
+            Math.max(
+              0,
+              payableAmount - newPaidAmount
+            )
+          );
+
+          const newPayableStatus =
+            newOutstanding === 0
+              ? "PAID"
+              : "OUTSTANDING";
+
+          const updatedPayable =
+            await tx.purchasePayable.update({
+              where: {
+                id: currentPayable.id,
+              },
+
+              data: {
+                paidAmount: newPaidAmount,
+                outstanding: newOutstanding,
+                status: newPayableStatus,
+              },
+            });
+
+          /*
+          =================================================
+          NOTIFIKASI PEMBAYARAN HUTANG PURCHASE
+          =================================================
+
+          ADMIN:
+            - menerima Purchase Pusat
+            - menerima seluruh Purchase Outlet
+
+          OUTLET_ADMIN:
+            - hanya menerima Purchase Outlet milik outletnya
+
+          MANAGER dan FINANCE:
+            - tidak menjadi penerima notifikasi di blok ini
+
+          Notifikasi dibuat dalam transaksi yang sama dengan
+          pembayaran agar tidak ada notifikasi pembayaran
+          yang tercatat jika settlement gagal.
+          =================================================
+          */
+
+          const isCentralPurchase =
+            Boolean(currentPayable.purchase);
+
+          const isOutletPurchase =
+            Boolean(currentPayable.outletPurchase);
+
+          const targetOutletId =
+            currentPayable.outletPurchase?.outletId ?? null;
+
+          /*
+          ------------------------------------------------
+          RECIPIENTS
+          ------------------------------------------------
+
+          Purchase Pusat:
+            ADMIN saja.
+
+          Purchase Outlet:
+            ADMIN global + OUTLET_ADMIN outlet terkait.
+          ------------------------------------------------
+          */
+
+          if (isCentralPurchase || isOutletPurchase) {
+            const recipientConditions: any[] = [
+              {
+                role: Role.ADMIN,
+              },
+            ];
 
             if (
-              isPettyCashMethod(
-                settlementMethod
-              ) &&
-              accountId
+              isOutletPurchase &&
+              targetOutletId !== null
             ) {
-              const account =
-                await tx.pettyCashAccount.findUnique(
-                  {
-                    where: {
-                      id:
-                        accountId,
-                    },
-                  }
-                );
+              recipientConditions.push({
+                role: Role.OUTLET_ADMIN,
+                outletId: targetOutletId,
+              });
+            }
 
+            const notificationRecipients =
+              await tx.user.findMany({
+                where: {
+                  active: true,
+                  OR: recipientConditions,
+                },
 
-              if (!account) {
-                throw new Error(
-                  "ACCOUNT_NOT_FOUND"
-                );
-              }
+                select: {
+                  id: true,
+                },
+              });
 
+            if (notificationRecipients.length > 0) {
+              const purchaseSource =
+                currentPayable.purchase ??
+                currentPayable.outletPurchase;
 
-              const currentBalance =
-                roundMoney(
-                  Number(
-                    account
-                      .currentBalance ??
-                      0
-                  )
-                );
-
-
-              /*
-              Recheck balance sebelum update.
-              */
-
-              if (
-                settlementAmount >
-                currentBalance
-              ) {
-                throw new Error(
-                  `INSUFFICIENT_PETTY_CASH:${currentBalance}`
-                );
-              }
-
-
-              const newBalance =
-                roundMoney(
-                  currentBalance -
-                    settlementAmount
-                );
-
-
-              await tx.pettyCashAccount.update(
-                {
-                  where: {
-                    id:
-                      account.id,
-                  },
-
-                  data: {
-                    currentBalance:
-                      newBalance,
-                  },
-                }
-              );
-
-              /*
-              ------------------------------------------------
-              POST KE BUKU PETTY CASH
-              ------------------------------------------------
-              Saldo dan transaksi buku kas disimpan atomik.
-              Jika pencatatan gagal, seluruh transaksi rollback.
-              ------------------------------------------------
-              */
-
-              const pettyCashNumber =
-                await generatePettyCashNumber(
-                  tx,
-                  settlementPaymentDate
-                );
-
-              const sourceNumber =
-                currentPayable.purchase?.number ??
-                currentPayable.outletPurchase?.number ??
-                currentPayable.invoiceNumber ??
-                "-";
-
-              const invoiceLabel =
-                currentPayable.invoiceNumber ??
-                sourceNumber;
+              const purchaseNumber =
+                purchaseSource?.number ??
+                `PO-${currentPayable.id}`;
 
               const supplierName =
                 currentPayable.purchase?.supplier?.name ??
                 currentPayable.outletPurchase?.supplier?.name ??
                 "Supplier";
 
-              await tx.pettyCash.create({
-                data: {
-                  number: pettyCashNumber,
-                  trxDate: settlementPaymentDate,
-                  type: PettyCashType.OUT,
-                  category: "PEMBAYARAN SUPPLIER",
-                  description:
-                    `Pembayaran supplier ${supplierName}; referensi ${invoiceLabel}; Payment ${payment.number}; metode ${settlementMethod}.`,
-                  amount: settlementAmount,
-                  balanceBefore: currentBalance,
-                  balanceAfter: newBalance,
-                  accountId: account.id,
-                  paymentId: payment.id,
-                  outletId: account.outletId,
-                  createdBy: user.id,
-                  approvedBy: user.id,
-                  status: PettyCashStatus.APPROVED,
-                  approvedAt: new Date(),
-                },
+              const outletName =
+                currentPayable.outletPurchase?.outlet?.name ??
+                null;
+
+              const invoiceNumber =
+                currentPayable.invoiceNumber ??
+                purchaseNumber;
+
+              const isPaid =
+                newOutstanding === 0;
+
+              const currency = (value: number) =>
+                new Intl.NumberFormat("id-ID", {
+                  style: "currency",
+                  currency: "IDR",
+                  maximumFractionDigits: 0,
+                }).format(value);
+
+              const sourceLabel = isCentralPurchase
+                ? "Purchase Pusat"
+                : `Purchase Outlet${outletName ? ` ${outletName}` : ""}`;
+
+              const notificationLink = isOutletPurchase
+                ? `/purchase-payable?outletPurchaseId=${currentPayable.outletPurchase!.id}`
+                : "/purchase-payable";
+
+              await tx.notificationEvent.createMany({
+                data: notificationRecipients.map(
+                  (recipient) => ({
+                    userId: recipient.id,
+                    actorId: user.id,
+                    type: "PAYABLE_PAYMENT",
+
+                    title: isPaid
+                      ? `Hutang ${sourceLabel} Lunas`
+                      : `Pembayaran Hutang ${sourceLabel}`,
+
+                    message:
+                      `${supplierName} • ${purchaseNumber} • Invoice ${invoiceNumber}. ` +
+                      `Pembayaran ${currency(settlementAmount)} berhasil dicatat. ` +
+                      `Sisa hutang ${currency(newOutstanding)}.`,
+
+                    link: notificationLink,
+
+                    ...(isOutletPurchase
+                      ? {
+                          outletPurchaseId:
+                            currentPayable.outletPurchase!.id,
+                        }
+                      : {}),
+                  })
+                ),
               });
             }
+          }
 
+          /*
+          =================================================
+          PETTY CASH
+          =================================================
+          */
 
-            /*
-            =================================================
-            HISTORY
-            =================================================
-            */
+          if (
+            isPettyCashMethod(settlementMethod) &&
+            accountId
+          ) {
+            const account =
+              await tx.pettyCashAccount.findUnique({
+                where: {
+                  id: accountId,
+                },
+              });
 
-            const sourceNumber =
-              currentPayable
-                .purchase
-                ?.number ??
-              currentPayable
-                .outletPurchase
-                ?.number ??
-              currentPayable
-                .invoiceNumber ??
-              "-";
+            if (!account) {
+              throw new Error("ACCOUNT_NOT_FOUND");
+            }
 
+            const currentBalance = roundMoney(
+              Number(account.currentBalance ?? 0)
+            );
 
-            await tx.history.create({
+            if (settlementAmount > currentBalance) {
+              throw new Error(
+                `INSUFFICIENT_PETTY_CASH:${currentBalance}`
+              );
+            }
+
+            const newBalance = roundMoney(
+              currentBalance - settlementAmount
+            );
+
+            await tx.pettyCashAccount.update({
+              where: {
+                id: account.id,
+              },
+
               data: {
-                transactionType:
-                  "PURCHASE",
-
-                referenceNumber:
-                  payment.number,
-
-                description:
-                  `Settlement Payment ${payment.number} untuk hutang ${
-                    currentPayable
-                      .invoiceNumber ??
-                    sourceNumber
-                  } sebesar ${settlementAmount} dengan metode ${settlementMethod}. Paid Amount menjadi ${newPaidAmount}, outstanding menjadi ${newOutstanding}.`,
-
-                userId:
-                  user.id,
+                currentBalance: newBalance,
               },
             });
 
+            const pettyCashNumber =
+              await generatePettyCashNumber(
+                tx,
+                settlementPaymentDate
+              );
 
-            /*
-            =================================================
-            RESULT
-            =================================================
-            */
+            const sourceNumber =
+              currentPayable.purchase?.number ??
+              currentPayable.outletPurchase?.number ??
+              currentPayable.invoiceNumber ??
+              "-";
 
-            return {
-              payment,
+            const invoiceLabel =
+              currentPayable.invoiceNumber ??
+              sourceNumber;
 
-              payable:
-                updatedPayable,
+            const supplierName =
+              currentPayable.purchase?.supplier?.name ??
+              currentPayable.outletPurchase?.supplier?.name ??
+              "Supplier";
 
-              accountId,
+            await tx.pettyCash.create({
+              data: {
+                number: pettyCashNumber,
+                trxDate: settlementPaymentDate,
+                type: PettyCashType.OUT,
+                category: "PEMBAYARAN SUPPLIER",
 
-              settlementMethod,
+                description:
+                  `Pembayaran supplier ${supplierName}; referensi ${invoiceLabel}; Payment ${payment.number}; metode ${settlementMethod}.`,
 
-              pettyCashReduced:
-                isPettyCashMethod(
-                  settlementMethod
-                ),
-            };
-          },
-          {
-            maxWait: 5000,
-            timeout: 10000,
+                amount: settlementAmount,
+                balanceBefore: currentBalance,
+                balanceAfter: newBalance,
+                accountId: account.id,
+                paymentId: payment.id,
+                outletId: account.outletId,
+                createdBy: user.id,
+                approvedBy: user.id,
+                status: PettyCashStatus.APPROVED,
+                approvedAt: new Date(),
+              },
+            });
           }
-        );
 
+          /*
+          =================================================
+          HISTORY
+          =================================================
+          */
 
-      /*
-      ======================================================
-      SETTLEMENT RESPONSE
-      ======================================================
-      */
+          const sourceNumber =
+            currentPayable.purchase?.number ??
+            currentPayable.outletPurchase?.number ??
+            currentPayable.invoiceNumber ??
+            "-";
+
+          await tx.history.create({
+            data: {
+              transactionType: "PURCHASE",
+              referenceNumber: payment.number,
+
+              description:
+                `Settlement Payment ${payment.number} untuk hutang ${
+                  currentPayable.invoiceNumber ?? sourceNumber
+                } sebesar ${settlementAmount} dengan metode ${settlementMethod}. Paid Amount menjadi ${newPaidAmount}, outstanding menjadi ${newOutstanding}.`,
+
+              userId: user.id,
+            },
+          });
+
+          return {
+            payment,
+            payable: updatedPayable,
+            accountId,
+            settlementMethod,
+
+            pettyCashReduced:
+              isPettyCashMethod(settlementMethod),
+          };
+        },
+        {
+          maxWait: 5000,
+          timeout: 10000,
+        }
+      );
 
       return NextResponse.json(
         {
           success: true,
 
           message:
-            result.payable
-              .status ===
-            "PAID"
+            result.payable.status === "PAID"
               ? "Pembayaran hutang berhasil. Hutang sudah lunas."
               : "Pembayaran hutang berhasil.",
 
           data: {
-            payment:
-              result.payment,
-
-            payable:
-              result.payable,
-
-            /*
-            Universal invoice.
-            */
+            payment: result.payment,
+            payable: result.payable,
 
             invoiceNumber:
-              result.payable
-                .invoiceNumber ??
-              null,
+              result.payable.invoiceNumber ?? null,
 
             flow: {
-              type:
-                "PAYABLE_SETTLEMENT",
+              type: "PAYABLE_SETTLEMENT",
+              status: PaymentStatus.PAID,
+              method: result.settlementMethod,
 
-              status:
-                PaymentStatus.PAID,
+              pettyCash: result.pettyCashReduced
+                ? "Saldo Petty Cash berkurang."
+                : "Tidak mengurangi Petty Cash.",
 
-              method:
-                result.settlementMethod,
-
-              pettyCash:
-                result
-                  .pettyCashReduced
-                  ? "Saldo Petty Cash berkurang."
-                  : "Tidak mengurangi Petty Cash.",
-
-              outstanding:
-                result.payable
-                  .outstanding,
-
-              payableStatus:
-                result.payable
-                  .status,
+              outstanding: result.payable.outstanding,
+              payableStatus: result.payable.status,
             },
           },
         },
@@ -2559,7 +1686,6 @@ export async function POST(
         }
       );
     }
-
 
     /*
     ========================================================
@@ -2571,31 +1697,17 @@ export async function POST(
       user.role === Role.ADMIN ||
       user.role === Role.MANAGER;
 
-
     const canCreateOutlet =
       user.role === Role.ADMIN ||
       user.role === Role.MANAGER ||
-      user.role ===
-        Role.OUTLET_ADMIN;
+      user.role === Role.OUTLET_ADMIN;
 
-
-    /*
-    ========================================================
-    SOURCE
-    ========================================================
-    */
-
-    const hasCentral =
-      purchaseId !== null;
-
-    const hasOutlet =
-      outletPurchaseId !== null;
-
+    const hasCentral = purchaseId !== null;
+    const hasOutlet = outletPurchaseId !== null;
 
     const sourceCount =
       Number(hasCentral) +
       Number(hasOutlet);
-
 
     if (sourceCount === 0) {
       return NextResponse.json(
@@ -2610,7 +1722,6 @@ export async function POST(
       );
     }
 
-
     if (sourceCount > 1) {
       return NextResponse.json(
         {
@@ -2624,27 +1735,17 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    VALIDATE SOURCE ID
-    ========================================================
-    */
-
     if (
       hasCentral &&
       (
-        !Number.isInteger(
-          purchaseId
-        ) ||
+        !Number.isInteger(purchaseId) ||
         purchaseId! <= 0
       )
     ) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Purchase ID tidak valid.",
+          message: "Purchase ID tidak valid.",
         },
         {
           status: 400,
@@ -2652,21 +1753,17 @@ export async function POST(
       );
     }
 
-
     if (
       hasOutlet &&
       (
-        !Number.isInteger(
-          outletPurchaseId
-        ) ||
+        !Number.isInteger(outletPurchaseId) ||
         outletPurchaseId! <= 0
       )
     ) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Purchase Outlet ID tidak valid.",
+          message: "Purchase Outlet ID tidak valid.",
         },
         {
           status: 400,
@@ -2674,25 +1771,13 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    METHOD
-    ========================================================
-    */
-
-    const method =
-      normalizePaymentMethod(
-        body?.method
-      );
-
+    const method = normalizePaymentMethod(body?.method);
 
     if (!method) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Metode pembayaran wajib dipilih.",
+          message: "Metode pembayaran wajib dipilih.",
         },
         {
           status: 400,
@@ -2700,17 +1785,11 @@ export async function POST(
       );
     }
 
-
-    if (
-      !isValidPaymentMethod(
-        method
-      )
-    ) {
+    if (!isValidPaymentMethod(method)) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Metode pembayaran tidak valid.",
+          message: "Metode pembayaran tidak valid.",
         },
         {
           status: 400,
@@ -2718,55 +1797,29 @@ export async function POST(
       );
     }
 
+    const amount = roundMoney(Number(body?.amount));
 
-    /*
-    ========================================================
-    AMOUNT
-    ========================================================
-    */
-
-    const amount =
-      roundMoney(
-        Number(body?.amount)
-      );
-
-
-    if (
-      !Number.isFinite(amount) ||
-      amount <= 0
-    ) {
+    if (!Number.isFinite(amount) || amount <= 0) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Jumlah pembayaran harus lebih dari 0.",
+          message: "Jumlah pembayaran harus lebih dari 0.",
         },
         {
           status: 400,
         }
       );
     }
-
-
-    /*
-    ========================================================
-    PAYMENT DATE
-    ========================================================
-    */
 
     let paymentDate: Date;
 
     try {
-      paymentDate =
-        normalizeDate(
-          body?.paymentDate
-        );
+      paymentDate = normalizeDate(body?.paymentDate);
     } catch {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Tanggal pembayaran tidak valid.",
+          message: "Tanggal pembayaran tidak valid.",
         },
         {
           status: 400,
@@ -2774,61 +1827,24 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    REFERENCE
-    ========================================================
-    */
-
     const referenceNumber =
-      body?.referenceNumber !==
-        undefined &&
-      body?.referenceNumber !==
-        null &&
-      String(
-        body.referenceNumber
-      ).trim() !== ""
-        ? String(
-            body.referenceNumber
-          ).trim()
+      body?.referenceNumber !== undefined &&
+      body?.referenceNumber !== null &&
+      String(body.referenceNumber).trim() !== ""
+        ? String(body.referenceNumber).trim()
         : null;
 
-
-    /*
-    ========================================================
-    NOTE
-    ========================================================
-    */
-
-    const noteSource =
-      body?.note ??
-      body?.remarks;
-
+    const noteSource = body?.note ?? body?.remarks;
 
     const note =
       noteSource !== undefined &&
       noteSource !== null &&
-      String(
-        noteSource
-      ).trim() !== ""
-        ? String(
-            noteSource
-          ).trim()
+      String(noteSource).trim() !== ""
+        ? String(noteSource).trim()
         : null;
 
-
-    /*
-    ========================================================
-    SOURCE OBJECT
-    ========================================================
-    */
-
     let purchase: any = null;
-
-    let outletPurchase: any =
-      null;
-
+    let outletPurchase: any = null;
 
     /*
     ========================================================
@@ -2837,40 +1853,28 @@ export async function POST(
     */
 
     if (hasCentral) {
-      purchase =
-        await prisma.purchase.findUnique(
-          {
-            where: {
-              id:
-                purchaseId!,
-            },
+      purchase = await prisma.purchase.findUnique({
+        where: {
+          id: purchaseId!,
+        },
 
-            include: {
-              supplier: true,
-
-              payable: true,
-            },
-          }
-        );
-
+        include: {
+          supplier: true,
+          payable: true,
+        },
+      });
 
       if (!purchase) {
         return NextResponse.json(
           {
             success: false,
-            message:
-              "Purchase Order Pusat tidak ditemukan.",
+            message: "Purchase Order Pusat tidak ditemukan.",
           },
           {
             status: 404,
           }
         );
       }
-
-
-      /*
-      ADMIN / MANAGER ONLY
-      */
 
       if (!canCreateCentral) {
         return NextResponse.json(
@@ -2885,15 +1889,7 @@ export async function POST(
         );
       }
 
-
-      /*
-      PO DRAFT
-      */
-
-      if (
-        purchase.status ===
-        "DRAFT"
-      ) {
+      if (purchase.status === "DRAFT") {
         return NextResponse.json(
           {
             success: false,
@@ -2906,16 +1902,8 @@ export async function POST(
         );
       }
 
-
-      /*
-      PO PAYMENT METHOD
-      */
-
       const poMethod =
-        normalizePaymentMethod(
-          purchase.paymentMethod
-        );
-
+        normalizePaymentMethod(purchase.paymentMethod);
 
       if (!poMethod) {
         return NextResponse.json(
@@ -2930,19 +1918,10 @@ export async function POST(
         );
       }
 
-
-      /*
-      FRONTEND METHOD HARUS SAMA
-      DENGAN PO.
-      */
-
-      if (
-        poMethod !== method
-      ) {
+      if (poMethod !== method) {
         return NextResponse.json(
           {
             success: false,
-
             message:
               `Metode payment harus mengikuti metode PO. Metode PO: ${poMethod}.`,
           },
@@ -2953,7 +1932,6 @@ export async function POST(
       }
     }
 
-
     /*
     ========================================================
     OUTLET PURCHASE
@@ -2962,41 +1940,29 @@ export async function POST(
 
     if (hasOutlet) {
       outletPurchase =
-        await prisma.outletPurchase.findUnique(
-          {
-            where: {
-              id:
-                outletPurchaseId!,
-            },
+        await prisma.outletPurchase.findUnique({
+          where: {
+            id: outletPurchaseId!,
+          },
 
-            include: {
-              supplier: true,
-
-              outlet: true,
-
-              payable: true,
-            },
-          }
-        );
-
+          include: {
+            supplier: true,
+            outlet: true,
+            payable: true,
+          },
+        });
 
       if (!outletPurchase) {
         return NextResponse.json(
           {
             success: false,
-            message:
-              "Purchase Order Outlet tidak ditemukan.",
+            message: "Purchase Order Outlet tidak ditemukan.",
           },
           {
             status: 404,
           }
         );
       }
-
-
-      /*
-      ADMIN / MANAGER / OUTLET ADMIN
-      */
 
       if (!canCreateOutlet) {
         return NextResponse.json(
@@ -3011,20 +1977,12 @@ export async function POST(
         );
       }
 
-
-      /*
-      OUTLET ADMIN
-      */
-
-      if (
-        isOutletAdmin(user)
-      ) {
+      if (isOutletAdmin(user)) {
         if (!user.outletId) {
           return NextResponse.json(
             {
               success: false,
-              message:
-                "User belum memiliki outlet.",
+              message: "User belum memiliki outlet.",
             },
             {
               status: 403,
@@ -3032,12 +1990,7 @@ export async function POST(
           );
         }
 
-
-        if (
-          outletPurchase
-            .outletId !==
-          user.outletId
-        ) {
+        if (outletPurchase.outletId !== user.outletId) {
           return NextResponse.json(
             {
               success: false,
@@ -3051,15 +2004,7 @@ export async function POST(
         }
       }
 
-
-      /*
-      PO DRAFT
-      */
-
-      if (
-        outletPurchase.status ===
-        "DRAFT"
-      ) {
+      if (outletPurchase.status === "DRAFT") {
         return NextResponse.json(
           {
             success: false,
@@ -3072,17 +2017,10 @@ export async function POST(
         );
       }
 
-
-      /*
-      PO PAYMENT METHOD
-      */
-
       const poMethod =
         normalizePaymentMethod(
-          outletPurchase
-            .paymentMethod
+          outletPurchase.paymentMethod
         );
-
 
       if (!poMethod) {
         return NextResponse.json(
@@ -3097,18 +2035,10 @@ export async function POST(
         );
       }
 
-
-      /*
-      METHOD HARUS SAMA
-      */
-
-      if (
-        poMethod !== method
-      ) {
+      if (poMethod !== method) {
         return NextResponse.json(
           {
             success: false,
-
             message:
               `Metode payment harus mengikuti metode PO. Metode PO: ${poMethod}.`,
           },
@@ -3119,48 +2049,39 @@ export async function POST(
       }
     }
 
-
     /*
     ========================================================
     SOURCE DATA
     ========================================================
     */
 
-    const supplierId =
+    const supplierId = Number(
+      purchase?.supplierId ??
+      outletPurchase?.supplierId ??
+      0
+    );
+
+    const poTotal = roundMoney(
       Number(
-        purchase?.supplierId ??
-        outletPurchase?.supplierId ??
+        purchase?.total ??
+        outletPurchase?.total ??
         0
-      );
-
-
-    const poTotal =
-      roundMoney(
-        Number(
-          purchase?.total ??
-          outletPurchase?.total ??
-          0
-        )
-      );
-
+      )
+    );
 
     const poNumber =
       purchase?.number ??
       outletPurchase?.number ??
       "-";
 
-
     if (
-      !Number.isInteger(
-        supplierId
-      ) ||
+      !Number.isInteger(supplierId) ||
       supplierId <= 0
     ) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Supplier pada PO tidak valid.",
+          message: "Supplier pada PO tidak valid.",
         },
         {
           status: 400,
@@ -3168,54 +2089,30 @@ export async function POST(
       );
     }
 
-
-    if (
-      !Number.isFinite(
-        poTotal
-      ) ||
-      poTotal <= 0
-    ) {
+    if (!Number.isFinite(poTotal) || poTotal <= 0) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Total PO tidak valid.",
+          message: "Total PO tidak valid.",
         },
         {
           status: 400,
         }
       );
     }
-
-
-    /*
-    ========================================================
-    IMPORTANT TEMPO RULE
-    ========================================================
-
-    Kalau Receipt sudah membuat payable:
-
-    jangan buat initial TEMPO payment lagi.
-
-    Gunakan settlement payable.
-    ========================================================
-    */
 
     const existingPayable =
       purchase?.payable ??
       outletPurchase?.payable ??
       null;
 
-
     if (
-      method ===
-        PaymentMethod.TEMPO &&
+      method === PaymentMethod.TEMPO &&
       existingPayable
     ) {
       return NextResponse.json(
         {
           success: false,
-
           message:
             "Purchase Payable untuk PO ini sudah tersedia. Gunakan menu Bayar Hutang untuk melakukan settlement.",
         },
@@ -3225,93 +2122,49 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    EXISTING INITIAL PAYMENTS
-    ========================================================
-
-    Hanya initial payment:
-
-    payableId = null
-
-    yang dihitung.
-
-    Settlement payable tidak dihitung
-    sebagai payment awal.
-    ========================================================
-    */
-
     const existingAggregate =
-      await prisma.payment.aggregate(
-        {
-          where: {
-            ...(hasCentral
-              ? {
-                  purchaseId:
-                    purchaseId!,
-                }
-              : {
-                  outletPurchaseId:
-                    outletPurchaseId!,
-                }),
+      await prisma.payment.aggregate({
+        where: {
+          ...(hasCentral
+            ? {
+                purchaseId: purchaseId!,
+              }
+            : {
+                outletPurchaseId: outletPurchaseId!,
+              }),
 
-            status: {
-              in: [
-                PaymentStatus.PENDING,
-                PaymentStatus.APPROVED,
-                PaymentStatus.PAID,
-              ],
-            },
-
-            payableId: null,
+          status: {
+            in: [
+              PaymentStatus.PENDING,
+              PaymentStatus.APPROVED,
+              PaymentStatus.PAID,
+            ],
           },
 
-          _sum: {
-            amount: true,
-          },
-        }
-      );
+          payableId: null,
+        },
 
+        _sum: {
+          amount: true,
+        },
+      });
 
-    const existingAmount =
-      roundMoney(
-        Number(
-          existingAggregate
-            ._sum
-            .amount ?? 0
-        )
-      );
+    const existingAmount = roundMoney(
+      Number(existingAggregate._sum.amount ?? 0)
+    );
 
+    const remaining = roundMoney(
+      Math.max(0, poTotal - existingAmount)
+    );
 
-    const remaining =
-      roundMoney(
-        Math.max(
-          0,
-          poTotal -
-            existingAmount
-        )
-      );
-
-
-    /*
-    ========================================================
-    PAYMENT MELEBIHI SISA
-    ========================================================
-    */
-
-    if (
-      amount > remaining
-    ) {
+    if (amount > remaining) {
       return NextResponse.json(
         {
           success: false,
-
           message:
             `Jumlah payment melebihi sisa PO. Sisa yang dapat diproses: Rp ${remaining.toLocaleString(
               "id-ID"
             )}.`,
-
           remaining,
         },
         {
@@ -3320,36 +2173,15 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    NON TEMPO
-    ========================================================
-
-    Payment awal non-TEMPO harus membayar
-    seluruh sisa PO.
-
-    Tidak boleh partial.
-    ========================================================
-    */
-
-    if (
-      method !==
-      PaymentMethod.TEMPO
-    ) {
-      if (
-        amount !==
-        remaining
-      ) {
+    if (method !== PaymentMethod.TEMPO) {
+      if (amount !== remaining) {
         return NextResponse.json(
           {
             success: false,
-
             message:
               `Payment ${method} harus sebesar sisa PO. Sisa PO: Rp ${remaining.toLocaleString(
                 "id-ID"
               )}.`,
-
             remaining,
           },
           {
@@ -3359,32 +2191,11 @@ export async function POST(
       }
     }
 
-
-    /*
-    ========================================================
-    TEMPO
-    ========================================================
-
-    Initial TEMPO harus full PO.
-
-    TIDAK membuat payable.
-
-    Payable dibuat nanti ketika receipt.
-    ========================================================
-    */
-
-    if (
-      method ===
-      PaymentMethod.TEMPO
-    ) {
-      if (
-        amount !==
-        poTotal
-      ) {
+    if (method === PaymentMethod.TEMPO) {
+      if (amount !== poTotal) {
         return NextResponse.json(
           {
             success: false,
-
             message:
               `Payment TEMPO awal harus sebesar total PO: Rp ${poTotal.toLocaleString(
                 "id-ID"
@@ -3397,547 +2208,281 @@ export async function POST(
       }
     }
 
-
     /*
     ========================================================
     TRANSACTION
     ========================================================
     */
 
-    const result =
-      await prisma.$transaction(
-        async (tx) => {
-          /*
-          ==================================================
-          RECHECK CENTRAL PO
-          ==================================================
-          */
-
-          if (hasCentral) {
-            const currentPurchase =
-              await tx.purchase.findUnique(
-                {
-                  where: {
-                    id:
-                      purchaseId!,
-                  },
-
-                  include: {
-                    supplier: true,
-
-                    payable: true,
-                  },
-                }
-              );
-
-
-            if (!currentPurchase) {
-              throw new Error(
-                "PURCHASE_NOT_FOUND"
-              );
-            }
-
-
-            if (
-              currentPurchase.status ===
-              "DRAFT"
-            ) {
-              throw new Error(
-                "PURCHASE_DRAFT"
-              );
-            }
-
-
-            /*
-            SOURCE OF TRUTH:
-            PO PAYMENT METHOD
-            */
-
-            const currentMethod =
-              normalizePaymentMethod(
-                currentPurchase
-                  .paymentMethod
-              );
-
-
-            if (!currentMethod) {
-              throw new Error(
-                "PO_PAYMENT_METHOD_MISSING"
-              );
-            }
-
-
-            if (
-              currentMethod !==
-              method
-            ) {
-              throw new Error(
-                "PAYMENT_METHOD_MISMATCH"
-              );
-            }
-
-
-            /*
-            TEMPO PAYABLE SUDAH ADA
-            */
-
-            if (
-              method ===
-                PaymentMethod.TEMPO &&
-              currentPurchase.payable
-            ) {
-              throw new Error(
-                "PAYABLE_ALREADY_EXISTS"
-              );
-            }
-          }
-
-
-          /*
-          ==================================================
-          RECHECK OUTLET PO
-          ==================================================
-          */
-
-          if (hasOutlet) {
-            const currentOutletPurchase =
-              await tx.outletPurchase.findUnique(
-                {
-                  where: {
-                    id:
-                      outletPurchaseId!,
-                  },
-
-                  include: {
-                    supplier: true,
-
-                    payable: true,
-                  },
-                }
-              );
-
-
-            if (
-              !currentOutletPurchase
-            ) {
-              throw new Error(
-                "OUTLET_PURCHASE_NOT_FOUND"
-              );
-            }
-
-
-            if (
-              currentOutletPurchase.status ===
-              "DRAFT"
-            ) {
-              throw new Error(
-                "OUTLET_PURCHASE_DRAFT"
-              );
-            }
-
-
-            /*
-            OUTLET SECURITY
-            */
-
-            if (
-              isOutletAdmin(user)
-            ) {
-              if (
-                !user.outletId ||
-                currentOutletPurchase
-                  .outletId !==
-                user.outletId
-              ) {
-                throw new Error(
-                  "OUTLET_ACCESS_DENIED"
-                );
-              }
-            }
-
-
-            /*
-            PO PAYMENT METHOD
-            */
-
-            const currentMethod =
-              normalizePaymentMethod(
-                currentOutletPurchase
-                  .paymentMethod
-              );
-
-
-            if (!currentMethod) {
-              throw new Error(
-                "PO_PAYMENT_METHOD_MISSING"
-              );
-            }
-
-
-            if (
-              currentMethod !==
-              method
-            ) {
-              throw new Error(
-                "PAYMENT_METHOD_MISMATCH"
-              );
-            }
-
-
-            /*
-            TEMPO PAYABLE SUDAH ADA
-            */
-
-            if (
-              method ===
-                PaymentMethod.TEMPO &&
-              currentOutletPurchase.payable
-            ) {
-              throw new Error(
-                "PAYABLE_ALREADY_EXISTS"
-              );
-            }
-          }
-
-
-          /*
-          ==================================================
-          RECHECK INITIAL PAYMENT
-          ==================================================
-
-          payableId null.
-
-          Settlement tidak ikut dihitung.
-          ==================================================
-          */
-
-          const aggregate =
-            await tx.payment.aggregate(
-              {
-                where: {
-                  ...(hasCentral
-                    ? {
-                        purchaseId:
-                          purchaseId!,
-                      }
-                    : {
-                        outletPurchaseId:
-                          outletPurchaseId!,
-                      }),
-
-                  status: {
-                    in: [
-                      PaymentStatus.PENDING,
-                      PaymentStatus.APPROVED,
-                      PaymentStatus.PAID,
-                    ],
-                  },
-
-                  payableId: null,
-                },
-
-                _sum: {
-                  amount: true,
-                },
-              }
-            );
-
-
-          const reservedAmount =
-            roundMoney(
-              Number(
-                aggregate
-                  ._sum
-                  .amount ?? 0
-              )
-            );
-
-
-          const currentRemaining =
-            roundMoney(
-              Math.max(
-                0,
-                poTotal -
-                  reservedAmount
-              )
-            );
-
-
-          /*
-          ==================================================
-          OVERPAYMENT RECHECK
-          ==================================================
-          */
-
-          if (
-            amount >
-            currentRemaining
-          ) {
-            throw new Error(
-              `PAYMENT_EXCEEDS_PO:${currentRemaining}`
-            );
-          }
-
-
-          /*
-          ==================================================
-          NON TEMPO FULL REMAINING
-          ==================================================
-          */
-
-          if (
-            method !==
-            PaymentMethod.TEMPO
-          ) {
-            if (
-              amount !==
-              currentRemaining
-            ) {
-              throw new Error(
-                `PAYMENT_NOT_FULL_REMAINING:${currentRemaining}`
-              );
-            }
-          }
-
-
-          /*
-          ==================================================
-          TEMPO FULL PO
-          ==================================================
-          */
-
-          if (
-            method ===
-            PaymentMethod.TEMPO
-          ) {
-            if (
-              amount !==
-              poTotal
-            ) {
-              throw new Error(
-                "TEMPO_MUST_FULL_PO"
-              );
-            }
-
-
-            /*
-            ------------------------------------------------
-            IMPORTANT
-
-            HANYA cek payable.
-
-            TIDAK CREATE PAYABLE.
-
-            Receipt yang akan membuat payable.
-            ------------------------------------------------
-            */
-
-            const currentPayable =
-              hasCentral
-                ? await tx.purchasePayable.findFirst(
-                    {
-                      where: {
-                        purchaseId:
-                          purchaseId!,
-                      },
-                    }
-                  )
-                : await tx.purchasePayable.findFirst(
-                    {
-                      where: {
-                        outletPurchaseId:
-                          outletPurchaseId!,
-                      },
-                    }
-                  );
-
-
-            if (
-              currentPayable
-            ) {
-              throw new Error(
-                "PAYABLE_ALREADY_EXISTS"
-              );
-            }
-          }
-
-
-          /*
-          ==================================================
-          GENERATE PAYMENT NUMBER
-          ==================================================
-          */
-
-          const number =
-            await generatePaymentNumber(
-              tx,
-              paymentDate
-            );
-
-
-          /*
-          ==================================================
-          CREATE PAYMENT
-          ==================================================
-          */
-
-          const payment =
-            await tx.payment.create({
-              data: {
-                number,
-
-                purchaseId:
-                  hasCentral
-                    ? purchaseId!
-                    : null,
-
-                outletPurchaseId:
-                  hasOutlet
-                    ? outletPurchaseId!
-                    : null,
-
-                /*
-                INITIAL PAYMENT
-                BELUM TERKAIT PAYABLE.
-                */
-
-                payableId:
-                  null,
-
-                supplierId,
-
-                paymentDate,
-
-                amount,
-
-                method,
-
-                status:
-                  PaymentStatus.PENDING,
-
-                accountId:
-                  null,
-
-                referenceNumber,
-
-                note,
-
-                createdBy:
-                  user.id,
-
-                approvedBy:
-                  null,
-
-                approvedAt:
-                  null,
+    const result = await prisma.$transaction(
+      async (tx) => {
+        if (hasCentral) {
+          const currentPurchase =
+            await tx.purchase.findUnique({
+              where: {
+                id: purchaseId!,
               },
 
               include: {
-                supplier: {
+                supplier: true,
+                payable: true,
+              },
+            });
+
+          if (!currentPurchase) {
+            throw new Error("PURCHASE_NOT_FOUND");
+          }
+
+          if (currentPurchase.status === "DRAFT") {
+            throw new Error("PURCHASE_DRAFT");
+          }
+
+          const currentMethod =
+            normalizePaymentMethod(
+              currentPurchase.paymentMethod
+            );
+
+          if (!currentMethod) {
+            throw new Error("PO_PAYMENT_METHOD_MISSING");
+          }
+
+          if (currentMethod !== method) {
+            throw new Error("PAYMENT_METHOD_MISMATCH");
+          }
+
+          if (
+            method === PaymentMethod.TEMPO &&
+            currentPurchase.payable
+          ) {
+            throw new Error("PAYABLE_ALREADY_EXISTS");
+          }
+        }
+
+        if (hasOutlet) {
+          const currentOutletPurchase =
+            await tx.outletPurchase.findUnique({
+              where: {
+                id: outletPurchaseId!,
+              },
+
+              include: {
+                supplier: true,
+                payable: true,
+              },
+            });
+
+          if (!currentOutletPurchase) {
+            throw new Error("OUTLET_PURCHASE_NOT_FOUND");
+          }
+
+          if (currentOutletPurchase.status === "DRAFT") {
+            throw new Error("OUTLET_PURCHASE_DRAFT");
+          }
+
+          if (isOutletAdmin(user)) {
+            if (
+              !user.outletId ||
+              currentOutletPurchase.outletId !== user.outletId
+            ) {
+              throw new Error("OUTLET_ACCESS_DENIED");
+            }
+          }
+
+          const currentMethod =
+            normalizePaymentMethod(
+              currentOutletPurchase.paymentMethod
+            );
+
+          if (!currentMethod) {
+            throw new Error("PO_PAYMENT_METHOD_MISSING");
+          }
+
+          if (currentMethod !== method) {
+            throw new Error("PAYMENT_METHOD_MISMATCH");
+          }
+
+          if (
+            method === PaymentMethod.TEMPO &&
+            currentOutletPurchase.payable
+          ) {
+            throw new Error("PAYABLE_ALREADY_EXISTS");
+          }
+        }
+
+        const aggregate =
+          await tx.payment.aggregate({
+            where: {
+              ...(hasCentral
+                ? {
+                    purchaseId: purchaseId!,
+                  }
+                : {
+                    outletPurchaseId: outletPurchaseId!,
+                  }),
+
+              status: {
+                in: [
+                  PaymentStatus.PENDING,
+                  PaymentStatus.APPROVED,
+                  PaymentStatus.PAID,
+                ],
+              },
+
+              payableId: null,
+            },
+
+            _sum: {
+              amount: true,
+            },
+          });
+
+        const reservedAmount = roundMoney(
+          Number(aggregate._sum.amount ?? 0)
+        );
+
+        const currentRemaining = roundMoney(
+          Math.max(0, poTotal - reservedAmount)
+        );
+
+        if (amount > currentRemaining) {
+          throw new Error(
+            `PAYMENT_EXCEEDS_PO:${currentRemaining}`
+          );
+        }
+
+        if (method !== PaymentMethod.TEMPO) {
+          if (amount !== currentRemaining) {
+            throw new Error(
+              `PAYMENT_NOT_FULL_REMAINING:${currentRemaining}`
+            );
+          }
+        }
+
+        if (method === PaymentMethod.TEMPO) {
+          if (amount !== poTotal) {
+            throw new Error("TEMPO_MUST_FULL_PO");
+          }
+
+          const currentPayable = hasCentral
+            ? await tx.purchasePayable.findFirst({
+                where: {
+                  purchaseId: purchaseId!,
+                },
+              })
+            : await tx.purchasePayable.findFirst({
+                where: {
+                  outletPurchaseId: outletPurchaseId!,
+                },
+              });
+
+          if (currentPayable) {
+            throw new Error("PAYABLE_ALREADY_EXISTS");
+          }
+        }
+
+        const number = await generatePaymentNumber(
+          tx,
+          paymentDate
+        );
+
+        const payment = await tx.payment.create({
+          data: {
+            number,
+
+            purchaseId: hasCentral
+              ? purchaseId!
+              : null,
+
+            outletPurchaseId: hasOutlet
+              ? outletPurchaseId!
+              : null,
+
+            payableId: null,
+            supplierId,
+            paymentDate,
+            amount,
+            method,
+            status: PaymentStatus.PENDING,
+            accountId: null,
+            referenceNumber,
+            note,
+            createdBy: user.id,
+            approvedBy: null,
+            approvedAt: null,
+          },
+
+          include: {
+            supplier: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+              },
+            },
+
+            purchase: {
+              select: {
+                id: true,
+                number: true,
+                total: true,
+                paymentMethod: true,
+                status: true,
+              },
+            },
+
+            outletPurchase: {
+              select: {
+                id: true,
+                number: true,
+                total: true,
+                paymentMethod: true,
+                status: true,
+
+                outlet: {
                   select: {
                     id: true,
                     code: true,
                     name: true,
                   },
                 },
-
-                purchase: {
-                  select: {
-                    id: true,
-                    number: true,
-                    total: true,
-                    paymentMethod:
-                      true,
-                    status: true,
-                  },
-                },
-
-                outletPurchase: {
-                  select: {
-                    id: true,
-                    number: true,
-                    total: true,
-                    paymentMethod:
-                      true,
-                    status: true,
-
-                    outlet: {
-                      select: {
-                        id: true,
-                        code: true,
-                        name: true,
-                      },
-                    },
-                  },
-                },
               },
-            });
-
-
-          /*
-          ==================================================
-          HISTORY
-          ==================================================
-          */
-
-          await tx.history.create({
-            data: {
-              transactionType:
-                "PURCHASE",
-
-              referenceNumber:
-                payment.number,
-
-              description:
-                `Payment ${payment.number} dibuat untuk PO ${poNumber} sebesar ${amount} dengan metode ${method}. Status PENDING menunggu approval.`,
-
-              userId:
-                user.id,
             },
-          });
+          },
+        });
 
+        await tx.history.create({
+          data: {
+            transactionType: "PURCHASE",
+            referenceNumber: payment.number,
 
-          /*
-          ==================================================
-          RETURN
-          ==================================================
-          */
+            description:
+              `Payment ${payment.number} dibuat untuk PO ${poNumber} sebesar ${amount} dengan metode ${method}. Status PENDING menunggu approval.`,
 
-          return payment;
-        },
-        {
-          maxWait: 5000,
-          timeout: 10000,
-        }
-      );
+            userId: user.id,
+          },
+        });
 
-
-    /*
-    ========================================================
-    RESPONSE FLOW
-    ========================================================
-    */
+        return payment;
+      },
+      {
+        maxWait: 5000,
+        timeout: 10000,
+      }
+    );
 
     return NextResponse.json(
       {
         success: true,
-
         message:
           "Payment berhasil dibuat dan menunggu approval.",
 
         data: {
-          payment:
-            result,
+          payment: result,
 
           flow: {
-            type:
-              "INITIAL_PO_PAYMENT",
-
-            status:
-              PaymentStatus.PENDING,
-
-            nextStep:
-              "APPROVE",
+            type: "INITIAL_PO_PAYMENT",
+            status: PaymentStatus.PENDING,
+            nextStep: "APPROVE",
 
             approvalEndpoint:
               `/api/payment/${result.id}/approve`,
@@ -3946,8 +2491,7 @@ export async function POST(
               "Belum dipotong. Akan diproses saat approval untuk CASH/COD/CBD.",
 
             payable:
-              method ===
-              PaymentMethod.TEMPO
+              method === PaymentMethod.TEMPO
                 ? "Tidak dibuat pada Payment API. Purchase Payable akan dibuat saat barang diterima melalui Receipt."
                 : "Tidak dibuat oleh initial payment.",
           },
@@ -3958,21 +2502,9 @@ export async function POST(
       }
     );
   } catch (error: any) {
-    console.error(
-      "POST PAYMENT ERROR:",
-      error
-    );
+    console.error("POST PAYMENT ERROR:", error);
 
-
-    const message =
-      getErrorMessage(error);
-
-
-    /*
-    ========================================================
-    ERROR MAPPING
-    ========================================================
-    */
+    const message = getErrorMessage(error);
 
     const simpleErrors: Record<
       string,
@@ -3983,8 +2515,7 @@ export async function POST(
     > = {
       PAYABLE_NOT_FOUND: {
         status: 404,
-        message:
-          "Purchase Payable tidak ditemukan.",
+        message: "Purchase Payable tidak ditemukan.",
       },
 
       PAYABLE_SOURCE_INVALID: {
@@ -4001,8 +2532,7 @@ export async function POST(
 
       PAYABLE_ALREADY_PAID: {
         status: 400,
-        message:
-          "Hutang ini sudah lunas.",
+        message: "Hutang ini sudah lunas.",
       },
 
       OUTLET_ACCESS_DENIED: {
@@ -4013,8 +2543,7 @@ export async function POST(
 
       INVALID_ACCOUNT: {
         status: 400,
-        message:
-          "Petty Cash Account tidak valid.",
+        message: "Petty Cash Account tidak valid.",
       },
 
       ACCOUNT_NOT_FOUND: {
@@ -4043,26 +2572,22 @@ export async function POST(
 
       PURCHASE_NOT_FOUND: {
         status: 404,
-        message:
-          "Purchase Order Pusat tidak ditemukan.",
+        message: "Purchase Order Pusat tidak ditemukan.",
       },
 
       OUTLET_PURCHASE_NOT_FOUND: {
         status: 404,
-        message:
-          "Purchase Order Outlet tidak ditemukan.",
+        message: "Purchase Order Outlet tidak ditemukan.",
       },
 
       PURCHASE_DRAFT: {
         status: 400,
-        message:
-          "PO Pusat masih DRAFT.",
+        message: "PO Pusat masih DRAFT.",
       },
 
       OUTLET_PURCHASE_DRAFT: {
         status: 400,
-        message:
-          "PO Outlet masih DRAFT.",
+        message: "PO Outlet masih DRAFT.",
       },
 
       PO_PAYMENT_METHOD_MISSING: {
@@ -4090,42 +2615,28 @@ export async function POST(
       },
     };
 
-
-    const simple =
-      simpleErrors[message];
-
+    const simple = simpleErrors[message];
 
     if (simple) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            simple.message,
+          message: simple.message,
         },
         {
-          status:
-            simple.status,
+          status: simple.status,
         }
       );
     }
-
-
-    /*
-    ========================================================
-    PETTY CASH
-    ========================================================
-    */
 
     if (
       message.startsWith(
         "INSUFFICIENT_PETTY_CASH:"
       )
     ) {
-      const balance =
-        Number(
-          message.split(":")[1]
-        );
-
+      const balance = Number(
+        message.split(":")[1]
+      );
 
       return NextResponse.json(
         {
@@ -4144,23 +2655,14 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    SETTLEMENT OVER OUTSTANDING
-    ========================================================
-    */
-
     if (
       message.startsWith(
         "SETTLEMENT_EXCEEDS_OUTSTANDING:"
       )
     ) {
-      const outstanding =
-        Number(
-          message.split(":")[1]
-        );
-
+      const outstanding = Number(
+        message.split(":")[1]
+      );
 
       return NextResponse.json(
         {
@@ -4179,23 +2681,14 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    INITIAL PAYMENT OVER PO
-    ========================================================
-    */
-
     if (
       message.startsWith(
         "PAYMENT_EXCEEDS_PO:"
       )
     ) {
-      const remaining =
-        Number(
-          message.split(":")[1]
-        );
-
+      const remaining = Number(
+        message.split(":")[1]
+      );
 
       return NextResponse.json(
         {
@@ -4214,23 +2707,14 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    INITIAL PAYMENT NOT FULL
-    ========================================================
-    */
-
     if (
       message.startsWith(
         "PAYMENT_NOT_FULL_REMAINING:"
       )
     ) {
-      const remaining =
-        Number(
-          message.split(":")[1]
-        );
-
+      const remaining = Number(
+        message.split(":")[1]
+      );
 
       return NextResponse.json(
         {
@@ -4249,22 +2733,11 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    INVALID PAYMENT DATE
-    ========================================================
-    */
-
-    if (
-      message ===
-      "INVALID_PAYMENT_DATE"
-    ) {
+    if (message === "INVALID_PAYMENT_DATE") {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Tanggal pembayaran tidak valid.",
+          message: "Tanggal pembayaran tidak valid.",
         },
         {
           status: 400,
@@ -4272,23 +2745,13 @@ export async function POST(
       );
     }
 
-
-    /*
-    ========================================================
-    FALLBACK
-    ========================================================
-    */
-
     return NextResponse.json(
       {
         success: false,
-
-        message:
-          "Gagal membuat payment.",
+        message: "Gagal membuat payment.",
 
         error:
-          process.env.NODE_ENV ===
-          "development"
+          process.env.NODE_ENV === "development"
             ? message
             : undefined,
       },

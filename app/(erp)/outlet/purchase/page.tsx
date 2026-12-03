@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import PurchaseOutletPaymentModal from "@/components/outlet/PurchaseOutletPaymentModal";
 import {
   Plus,
   Search,
@@ -64,6 +65,15 @@ type OutletPurchase = {
   total: number;
   status: "DRAFT" | "APPROVED" | "RECEIVED";
   paymentMethod?: string | null;
+  paymentStatus?: string | null;
+  paidAmount?: number | null;
+  outstanding?: number | null;
+  payable?: {
+    amount?: number | null;
+    paidAmount?: number | null;
+    outstanding?: number | null;
+    status?: string | null;
+  } | null;
   purchaseDate?: string;
   createdAt?: string;
   remarks: string | null;
@@ -216,6 +226,7 @@ export default function OutletPurchasePage() {
 
   const [user, setUser] = useState<UserInfo | null>(null);
   const [loadingUser, setLoadingUser] = useState(true);
+  const [paymentPurchase, setPaymentPurchase] = useState<OutletPurchase | null>(null);
 
   // =====================================================
   // MONTH OPTIONS
@@ -327,6 +338,8 @@ export default function OutletPurchasePage() {
    * melihat tombol Payment dan filter Outlet.
    */
   const isAdminPusat = role === "ADMIN";
+  const isFinance = role === "FINANCE";
+  const canPayPurchase = isAdminPusat || isFinance;
 
   // =====================================================
   // DAFTAR OUTLET
@@ -835,13 +848,9 @@ export default function OutletPurchasePage() {
   function handlePayment(
     purchaseId: number
   ) {
-    if (!isAdminPusat) {
-      return;
-    }
-
-    router.push(
-      `/outlet/purchase/${purchaseId}/payment`
-    );
+    if (!canPayPurchase) return;
+    const selected = data.find((item) => item.id === purchaseId);
+    if (selected) setPaymentPurchase(selected);
   }
 
   // =====================================================
@@ -955,8 +964,9 @@ export default function OutletPurchasePage() {
                 Refresh
               </button>
 
-              {/* DELIVERY REQUEST */}
+              {/* DELIVERY REQUEST - khusus user operasional, bukan FINANCE */}
 
+              {!isFinance && (
               <button
                 type="button"
                 onClick={
@@ -983,9 +993,11 @@ export default function OutletPurchasePage() {
                   className="relative opacity-80 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </button>
+              )}
 
               {/* PURCHASE BARU */}
 
+              {!isFinance && (
               <button
                 type="button"
                 onClick={
@@ -1010,6 +1022,7 @@ export default function OutletPurchasePage() {
                   className="relative opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </button>
+              )}
 
             </div>
 
@@ -2107,8 +2120,9 @@ export default function OutletPurchasePage() {
 
                           {/* EDIT PURCHASE: DRAFT / APPROVED */}
 
-                          {(item.status === "DRAFT" ||
-                            item.status === "APPROVED") && (
+                          {!isFinance &&
+                            (item.status === "DRAFT" ||
+                              item.status === "APPROVED") && (
                             <button
                               type="button"
                               onClick={() =>
@@ -2130,9 +2144,30 @@ export default function OutletPurchasePage() {
 
                           {/* PAYMENT */}
 
-                          {isAdminPusat &&
-                            item.status ===
-                              "APPROVED" && (
+                          {(() => {
+                            const payable = item.payable ?? null;
+                            const payableStatus = String(
+                              payable?.status ?? item.paymentStatus ?? ""
+                            ).trim().toUpperCase();
+                            const outstanding = Number(
+                              payable?.outstanding ??
+                              item.outstanding ??
+                              (
+                                Number(payable?.amount ?? item.total ?? 0) -
+                                Number(payable?.paidAmount ?? item.paidAmount ?? 0)
+                              )
+                            );
+                            const isPaid =
+                              ["PAID", "LUNAS", "SETTLED", "COMPLETED"].includes(payableStatus) ||
+                              outstanding <= 0.01;
+
+                            return canPayPurchase &&
+                              item.status === "RECEIVED" &&
+                              String(item.paymentMethod || "").trim().toUpperCase() === "TEMPO" &&
+                              !!payable &&
+                              !isPaid &&
+                              outstanding > 0.01;
+                          })() && (
                               <button
                                 type="button"
                                 onClick={() =>
@@ -2141,7 +2176,7 @@ export default function OutletPurchasePage() {
                                   )
                                 }
                                 className="group/action relative inline-flex h-9 items-center gap-1.5 overflow-hidden rounded-lg bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-3 text-[10px] font-extrabold text-white shadow-[0_6px_16px_rgba(37,99,235,0.18)] transition-all hover:-translate-y-0.5 hover:from-[#1D4ED8] hover:to-[#1E40AF] hover:shadow-[0_9px_20px_rgba(37,99,235,0.25)]"
-                                title="Payment - Admin Pusat"
+                                title="Payment Purchase Outlet"
                               >
 
                                 <span className="absolute inset-x-0 top-0 h-px bg-white/40" />
@@ -2333,6 +2368,18 @@ export default function OutletPurchasePage() {
           )}
 
       </div>
+
+      {paymentPurchase && (
+        <PurchaseOutletPaymentModal
+          purchaseId={paymentPurchase.id}
+          purchaseNumber={paymentPurchase.number}
+          onClose={() => setPaymentPurchase(null)}
+          onSuccess={() => {
+            setPaymentPurchase(null);
+            loadPurchase();
+          }}
+        />
+      )}
 
     </div>
   );

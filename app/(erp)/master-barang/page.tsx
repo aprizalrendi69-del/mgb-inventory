@@ -63,50 +63,52 @@ export default function BarangPage() {
   =========================================================
   */
 
-  async function loadBarang() {
+  async function loadBarang(
+    searchValue: string = search,
+    sourceValue: string = source,
+    signal?: AbortSignal
+  ) {
     try {
       setLoading(true);
-
       const params = new URLSearchParams();
+      if (searchValue.trim()) params.set("search", searchValue.trim());
+      params.set("source", sourceValue);
 
-      if (search.trim()) {
-        params.set("search", search.trim());
-      }
-
-      params.set("source", source);
-
-      const res = await fetch(
-        `/api/master/barang?${params.toString()}`,
-        {
-          cache: "no-store",
-        }
-      );
-
+      const res = await fetch(`/api/master/barang?${params.toString()}`, {
+        cache: "no-store",
+        signal,
+      });
+      if (!res.ok) throw new Error(`Gagal memuat barang (${res.status})`);
       const json = await res.json();
-
-      console.log("MASTER BARANG:", json);
-
       if (json.success) {
         setBarang(Array.isArray(json.data) ? json.data : []);
       } else {
-        setBarang([]);
+        throw new Error(json.message || "Gagal mengambil data barang.");
       }
-    } catch (error) {
+    } catch (error: any) {
+      if (error?.name === "AbortError") return;
       console.error("LOAD BARANG ERROR:", error);
-      setBarang([]);
+      // Pertahankan data lama agar tabel tidak berkedip/kosong saat pencarian.
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }
 
   /*
   =========================================================
-  LOAD SAAT FILTER SUMBER / SEARCH BERUBAH
+  DEBOUNCE PENCARIAN + BATALKAN REQUEST LAMA
   =========================================================
   */
-
   useEffect(() => {
-    loadBarang();
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      loadBarang(search, source, controller.signal);
+    }, search.trim() ? 320 : 0);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [search, source]);
 
   /*
@@ -1919,30 +1921,11 @@ export default function BarangPage() {
 
         <div className="overflow-x-auto">
 
-          {loading ? (
-
-            <div
-              className="
-                flex
-                min-h-[250px]
-                flex-col
-                items-center
-                justify-center
-                text-center
-              "
-            >
-
-              <RefreshCw
-                size={25}
-                className="animate-spin text-[#497F70]"
-              />
-
-              <p className="mt-3 text-sm text-gray-500">
-                Memeriksa history dan relasi barang...
-              </p>
-
+          {loading && barang.length === 0 ? (
+            <div className="flex min-h-[250px] flex-col items-center justify-center text-center">
+              <RefreshCw size={25} className="animate-spin text-[#497F70]" />
+              <p className="mt-3 text-sm text-gray-500">Memuat data master barang...</p>
             </div>
-
           ) : displayedBarang.length === 0 ? (
 
             <div

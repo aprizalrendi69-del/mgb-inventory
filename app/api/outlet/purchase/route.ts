@@ -84,7 +84,8 @@ function canAccessOutletPurchase(
   return (
     role === Role.ADMIN ||
     role === Role.PURCHASING ||
-    role === Role.OUTLET_ADMIN
+    role === Role.OUTLET_ADMIN ||
+    role === Role.FINANCE
   );
 }
 
@@ -370,6 +371,16 @@ export async function GET() {
             outlet: true,
 
             supplier: true,
+
+            payable: {
+              select: {
+                id: true,
+                amount: true,
+                paidAmount: true,
+                outstanding: true,
+                status: true,
+              },
+            },
 
             items: {
               include: {

@@ -457,9 +457,8 @@ export async function GET(
     // =================================================
 
     if (
-      !canAccessPurchase(
-        user.role
-      )
+      !canAccessPurchase(user.role) &&
+      user.role !== Role.FINANCE
     ) {
       return NextResponse.json(
         {

@@ -509,6 +509,49 @@ export async function POST(
             },
           });
 
+        // Notify FINANCE that a new central purchase payable has been created.
+        // Notification failure must not undo or misreport the payable creation.
+        try {
+          const [financeUsers, supplier] = await Promise.all([
+            prisma.user.findMany({
+              where: {
+                active: true,
+                role: Role.FINANCE,
+              },
+              select: { id: true },
+            }),
+            prisma.supplier.findUnique({
+              where: { id: purchase.supplierId },
+              select: { name: true },
+            }),
+          ]);
+
+          if (financeUsers.length > 0) {
+            const formatIDR = (value: number) =>
+              new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0,
+              }).format(value);
+
+            await prisma.notificationEvent.createMany({
+              data: financeUsers.map((recipient) => ({
+                userId: recipient.id,
+                actorId: user.id,
+                type: "PAYABLE_REMINDER",
+                title: "Hutang Purchase Pusat Baru",
+                message: `Purchase Pusat ${purchase.number} dari ${supplier?.name ?? "supplier"} tercatat sebagai hutang ${formatIDR(total)}.`,
+                link: "/purchase-payable",
+              })),
+            });
+          }
+        } catch (notificationError) {
+          console.error(
+            "[purchase-payment] Failed to notify finance for new central payable:",
+            notificationError
+          );
+        }
+
         return NextResponse.json(
           {
             success: true,
@@ -663,6 +706,61 @@ export async function POST(
 
         purchaseNumber: purchase.number,
       });
+
+      // Notify all active central ADMIN users after each successful payment
+      // (partial or full settlement) of a central purchase payable.
+      if (
+        result.type === "PAYABLE_PAYMENT" &&
+        result.payable
+      ) {
+        try {
+          const [adminUsers, supplier] = await Promise.all([
+            prisma.user.findMany({
+              where: {
+                active: true,
+                role: Role.ADMIN,
+              },
+              select: { id: true },
+            }),
+            prisma.supplier.findUnique({
+              where: { id: purchase.supplierId },
+              select: { name: true },
+            }),
+          ]);
+
+          if (adminUsers.length > 0) {
+            const remaining = Number(result.payable.outstanding ?? 0);
+            const isPaid = remaining <= 0.01;
+            const formatIDR = (value: number) =>
+              new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0,
+              }).format(Number.isFinite(value) ? value : 0);
+
+            await prisma.notificationEvent.createMany({
+              data: adminUsers.map((recipient) => ({
+                userId: recipient.id,
+                actorId: user.id,
+                type: "PAYABLE_REMINDER",
+                title: isPaid
+                  ? "Hutang Purchase Pusat Lunas"
+                  : "Pembayaran Hutang Purchase Pusat",
+                message:
+                  `Purchase Pusat ${purchase.number} dari ${supplier?.name ?? "supplier"} ` +
+                  `dibayar ${formatIDR(amount)}. ` +
+                  `Sisa hutang: ${formatIDR(remaining)}.`,
+                link: "/purchase-payable",
+              })),
+            });
+          }
+        } catch (notificationError) {
+          console.error(
+            "[purchase-payment] Failed to notify admins for central payable payment:",
+            notificationError
+          );
+        }
+      }
 
       return NextResponse.json(
         {

@@ -74,6 +74,15 @@ function isAllowedRole(role: string) {
   );
 }
 
+// Finance hanya diberi hak baca untuk kebutuhan Purchase Outlet.
+// Hak mutasi pada POST tetap menggunakan isAllowedRole().
+function isReadAllowedRole(role: string) {
+  return (
+    isAllowedRole(role) ||
+    role === "FINANCE"
+  );
+}
+
 /*
  * =========================================================
  * NUMBER HELPER
@@ -174,7 +183,7 @@ export async function GET(
      * =====================================================
      */
 
-    if (!isAllowedRole(user.role)) {
+    if (!isReadAllowedRole(user.role)) {
       return NextResponse.json(
         {
           success: false,
@@ -277,7 +286,8 @@ export async function GET(
 
     if (
       isCenterUser(user.role) ||
-      user.role === "PURCHASING"
+      user.role === "PURCHASING" ||
+      user.role === "FINANCE"
     ) {
       if (
         requestedOutletId !==

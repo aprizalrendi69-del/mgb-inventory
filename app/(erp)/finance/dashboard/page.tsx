@@ -223,12 +223,11 @@ export default function FinanceDashboardPage() {
 
   if (loading) {
     return (
-      <main className="mgb-finance min-h-screen bg-[#061b16] p-5 text-white">
+      <main className="mgb-finance min-h-screen p-5">
         <style jsx global>{`
-          .mgb-finance { color-scheme: dark; }
-          @media (prefers-color-scheme: light) {
-            .mgb-finance { background: #edf6f1 !important; color: #17352b !important; }
-          }
+          .mgb-finance { --finance-bg: #f3f7f4; --finance-panel: #fff; --finance-panel-alt: #f7faf8; color-scheme: light; }
+          :global(html.dark) .mgb-finance { --finance-bg: #061b16; --finance-panel: #0d241e; --finance-panel-alt: #102b23; color-scheme: dark; }
+          .mgb-finance { background: var(--finance-bg); color: var(--finance-text, #17352b); }
         `}</style>
         <div className="mx-auto max-w-[1840px] animate-pulse">
           <div className="mb-6 h-12 rounded-xl bg-slate-800/70" />
@@ -244,11 +243,70 @@ export default function FinanceDashboardPage() {
   }
 
   return (
-    <main className="mgb-finance min-h-screen overflow-x-hidden bg-[#061b16] text-slate-100 selection:bg-emerald-300/20">
+    <main className="mgb-finance min-h-screen overflow-x-hidden selection:bg-emerald-300/20">
       <style jsx global>{`
-        .mgb-finance { color-scheme: dark; }
+        .mgb-finance {
+          --finance-bg: #f3f7f4;
+          --finance-panel: #ffffff;
+          --finance-panel-alt: #f7faf8;
+          --finance-text: #17352b;
+          --finance-muted: #718278;
+          --finance-border: rgba(23, 71, 52, .12);
+          --finance-soft: rgba(23, 71, 52, .045);
+          color-scheme: light;
+          color: var(--finance-text);
+          background: var(--finance-bg);
+        }
+        :global(html.dark) .mgb-finance {
+          --finance-bg: #061b16;
+          --finance-panel: #0d241e;
+          --finance-panel-alt: #102b23;
+          --finance-text: #f1f7f3;
+          --finance-muted: #91a69a;
+          --finance-border: rgba(167, 211, 187, .12);
+          --finance-soft: rgba(255, 255, 255, .035);
+          color-scheme: dark;
+        }
         .mgb-finance * { scrollbar-width: thin; scrollbar-color: rgba(110,231,183,.22) transparent; }
-        .mgb-finance .finance-panel { background: linear-gradient(145deg, rgba(15,38,34,.96), rgba(9,28,27,.96)); }
+        .mgb-finance .finance-panel {
+          background: linear-gradient(145deg, var(--finance-panel), var(--finance-panel-alt));
+          border-color: var(--finance-border);
+          box-shadow: 0 18px 50px -34px rgba(11, 47, 31, .32);
+        }
+        :global(html.dark) .mgb-finance .finance-panel {
+          box-shadow: 0 16px 42px -28px rgba(0, 0, 0, .82);
+        }
+        .mgb-finance .finance-muted { color: var(--finance-muted) !important; }
+        .mgb-finance .finance-text { color: var(--finance-text) !important; }
+        .mgb-finance .finance-border { border-color: var(--finance-border) !important; }
+        /* Light palette: remap fixed dark-surface utility colors without changing layout. */
+        :global(html:not(.dark)) .mgb-finance .text-white,
+        :global(html:not(.dark)) .mgb-finance .text-slate-100,
+        :global(html:not(.dark)) .mgb-finance .text-slate-200 {
+          color: #17352b !important;
+        }
+        :global(html:not(.dark)) .mgb-finance .text-slate-300 { color: #496457 !important; }
+        :global(html:not(.dark)) .mgb-finance .text-slate-400 { color: #647b70 !important; }
+        :global(html:not(.dark)) .mgb-finance .text-slate-500 { color: #7b8d83 !important; }
+        :global(html:not(.dark)) .mgb-finance .border-white\\/10,
+        :global(html:not(.dark)) .mgb-finance .border-white\\/\\[\\.065\\],
+        :global(html:not(.dark)) .mgb-finance .border-white\\/\\[\\.055\\] {
+          border-color: rgba(23, 71, 52, .12) !important;
+        }
+        :global(html:not(.dark)) .mgb-finance .bg-white\\/\\[\\.04\\],
+        :global(html:not(.dark)) .mgb-finance .bg-white\\/\\[\\.035\\],
+        :global(html:not(.dark)) .mgb-finance .bg-white\\/\\[\\.015\\],
+        :global(html:not(.dark)) .mgb-finance .bg-white\\/\\[\\.06\\] {
+          background-color: rgba(23, 71, 52, .045) !important;
+        }
+        :global(html:not(.dark)) .mgb-finance .bg-white\\/\\[\\.06\\] { background-color: rgba(23, 71, 52, .07) !important; }
+        :global(html:not(.dark)) .mgb-finance .finance-panel .border-t,
+        :global(html:not(.dark)) .mgb-finance .finance-panel .border-b {
+          border-color: var(--finance-border) !important;
+        }
+        :global(html:not(.dark)) .mgb-finance table tbody tr:hover {
+          background: rgba(16, 120, 75, .045) !important;
+        }
         .mgb-finance .finance-glow { animation: financeFloat 9s ease-in-out infinite; }
         .mgb-finance .finance-enter { animation: financeEnter .65s cubic-bezier(.2,.75,.25,1) both; }
         .mgb-finance .finance-delay-1 { animation-delay: .08s; }
@@ -259,13 +317,18 @@ export default function FinanceDashboardPage() {
         @media (prefers-reduced-motion: reduce) {
           .mgb-finance *, .mgb-finance *::before, .mgb-finance *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
         }
-        @media (prefers-color-scheme: light) {
-          .mgb-finance { background:#edf6f1 !important; color:#17352b !important; }
-          .mgb-finance .finance-panel { background:linear-gradient(145deg,#fff,#f5faf7); border-color:rgba(15,70,48,.12); }
-          .mgb-finance .finance-muted { color:#647b70 !important; }
-          .mgb-finance .finance-text { color:#17352b !important; }
-          .mgb-finance .finance-border { border-color:rgba(15,70,48,.12) !important; }
-        }
+        :global(html:not(.dark)) .mgb-finance .text-emerald-50,
+        :global(html:not(.dark)) .mgb-finance .text-emerald-100,
+        :global(html:not(.dark)) .mgb-finance .text-emerald-200 { color: #176344 !important; }
+        :global(html:not(.dark)) .mgb-finance .text-amber-100,
+        :global(html:not(.dark)) .mgb-finance .text-amber-200 { color: #94620b !important; }
+        :global(html:not(.dark)) .mgb-finance .text-sky-100,
+        :global(html:not(.dark)) .mgb-finance .text-sky-200 { color: #17618e !important; }
+        :global(html:not(.dark)) .mgb-finance .text-rose-100,
+        :global(html:not(.dark)) .mgb-finance .text-rose-200,
+        :global(html:not(.dark)) .mgb-finance .text-rose-300 { color: #a33149 !important; }
+        :global(html:not(.dark)) .mgb-finance .text-orange-200 { color: #a84d16 !important; }
+        :global(html:not(.dark)) .mgb-finance .text-violet-200 { color: #6843a0 !important; }
       `}</style>
 
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -274,14 +337,14 @@ export default function FinanceDashboardPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_48%_30%,rgba(16,185,129,.10),transparent_42%),radial-gradient(ellipse_at_7%_45%,rgba(45,212,191,.06),transparent_28%)]" />
       </div>
 
-      <div className="relative mx-auto max-w-[1840px] px-3 pb-8 pt-3 sm:px-5 lg:px-7">
+      <div className="relative mx-auto max-w-[1840px] px-3 pb-10 pt-4 sm:px-5 lg:px-8">
         {/* Navigation bar — mengikuti struktur Dashboard Pusat */}
-        <header className="mb-5 flex min-h-[48px] items-center justify-between gap-3 border-b border-emerald-100/10 px-1 pb-3">
+        <header className="mb-6 flex min-h-[54px] items-center justify-between gap-3 rounded-2xl border border-emerald-900/10 bg-white/70 px-3 py-2 shadow-sm backdrop-blur-xl dark:border-emerald-100/10 dark:bg-white/[.025] sm:px-4">
           <Link href="/finance/dashboard" className="flex shrink-0 items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-200/30 bg-emerald-300/10 text-[10px] font-black tracking-tight text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,.15)]">
               MGB
             </span>
-            <span className="hidden text-[10px] font-bold uppercase tracking-[.17em] text-slate-300 sm:block">
+            <span className="hidden text-[10px] font-bold uppercase tracking-[.17em] text-slate-600 dark:text-slate-300 sm:block">
               PT. Mitra Garam Bogatama
             </span>
           </Link>
@@ -331,7 +394,7 @@ export default function FinanceDashboardPage() {
         </header>
 
         {/* Main composition: metric stack / finance analytics / payment status / utility rail */}
-        <section className="grid items-stretch gap-3 xl:grid-cols-[minmax(205px,.94fr)_minmax(380px,1.55fr)_minmax(205px,.82fr)_minmax(180px,.68fr)]">
+        <section className="grid items-stretch gap-4 2xl:grid-cols-[minmax(205px,.94fr)_minmax(380px,1.55fr)_minmax(205px,.82fr)_minmax(180px,.68fr)]">
           {/* Left metric stack */}
           <div className="finance-enter grid content-start gap-3 sm:grid-cols-2 xl:grid-cols-1">
             <Panel glow="amber" className="min-h-[118px] p-4">
@@ -533,7 +596,7 @@ export default function FinanceDashboardPage() {
 }
 
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-[8px] font-bold uppercase tracking-[.19em] text-emerald-200/65">{children}</p>;
+  return <p className="text-[8px] font-bold uppercase tracking-[.19em] text-emerald-800/70 dark:text-emerald-200/65">{children}</p>;
 }
 
 function Panel({
@@ -546,7 +609,7 @@ function Panel({
   glow?: "amber";
 }) {
   return (
-    <div className={`finance-panel group/panel relative overflow-hidden rounded-[18px] border border-emerald-100/[.09] bg-[#0b211d] shadow-[0_12px_38px_-26px_rgba(0,0,0,.8)] transition duration-300 hover:border-emerald-200/[.17] hover:shadow-[0_18px_45px_-26px_rgba(0,0,0,.85)] ${className}`}>
+    <div className={`finance-panel group/panel relative overflow-hidden rounded-[20px] border border-emerald-900/10 bg-white shadow-[0_14px_40px_-30px_rgba(12,55,34,.28)] dark:border-emerald-100/[.09] dark:bg-[#0b211d] dark:shadow-[0_12px_38px_-26px_rgba(0,0,0,.8)] transition duration-300 hover:border-emerald-200/[.17] hover:shadow-[0_18px_45px_-26px_rgba(0,0,0,.85)] ${className}`}>
       {glow === "amber" && <div className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-amber-300/[.06] blur-3xl transition duration-500 group-hover/panel:bg-amber-300/[.10]" />}
       <div className="relative">{children}</div>
     </div>

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
   Barcode,
   Pencil,
@@ -16,6 +15,9 @@ import {
   Power,
   RotateCcw,
   Loader2,
+  X,
+  Save,
+  Package,
 } from "lucide-react";
 
 export default function BarangTable({
@@ -33,6 +35,73 @@ export default function BarangTable({
 
   const [activatingId, setActivatingId] =
     useState<number | null>(null);
+
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editLoading, setEditLoading] = useState(false);
+  const [editSaving, setEditSaving] = useState(false);
+  const [editForm, setEditForm] = useState<any>(null);
+
+  async function bukaEditBarang(id: number) {
+    if (deletingId !== null || activatingId !== null) return;
+    setEditingId(id);
+    setEditLoading(true);
+    setEditForm(null);
+    try {
+      const res = await fetch(`/api/master/barang/${id}`, { cache: "no-store" });
+      const json = await res.json();
+      if (!res.ok || !json?.success || !json?.data) {
+        throw new Error(json?.message || "Data barang tidak ditemukan.");
+      }
+      const b = json.data;
+      setEditForm({
+        code: b.code ?? "", barcode: b.barcode ?? "", name: b.name ?? "",
+        category: typeof b.category === "object" ? (b.category?.name ?? "") : (b.category ?? ""),
+        unit: b.unit ?? "", baseUnit: b.baseUnit ?? b.unit ?? "",
+        conversionRate: Number(b.conversionRate ?? 1) || 1,
+        minimumStock: Number(b.minimumStock ?? 0),
+        purchasePrice: Number(b.purchasePrice ?? 0),
+        sellingPrice: Number(b.sellingPrice ?? 0),
+        hasExpired: Boolean(b.hasExpired),
+      });
+    } catch (error: any) {
+      alert(error?.message || "Gagal mengambil data barang.");
+      setEditingId(null);
+    } finally {
+      setEditLoading(false);
+    }
+  }
+
+  function updateEdit(field: string, value: any) {
+    setEditForm((old: any) => ({ ...old, [field]: value }));
+  }
+
+  async function simpanEditBarang() {
+    if (!editForm?.name?.trim() || !editForm?.unit?.trim() || !editForm?.baseUnit?.trim()) {
+      alert("Nama barang, satuan transaksi, dan satuan dasar wajib diisi.");
+      return;
+    }
+    if (!Number.isFinite(Number(editForm.conversionRate)) || Number(editForm.conversionRate) <= 0) {
+      alert("Konversi harus lebih besar dari 0.");
+      return;
+    }
+    try {
+      setEditSaving(true);
+      const res = await fetch(`/api/master/barang/${editingId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...editForm, conversionRate: Number(editForm.conversionRate), minimumStock: Number(editForm.minimumStock || 0), purchasePrice: Number(editForm.purchasePrice || 0), sellingPrice: Number(editForm.sellingPrice || 0) }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json?.success) throw new Error(json?.message || "Gagal memperbarui barang.");
+      setEditingId(null);
+      setEditForm(null);
+      await reload();
+    } catch (error: any) {
+      alert(error?.message || "Terjadi kesalahan saat menyimpan perubahan.");
+    } finally {
+      setEditSaving(false);
+    }
+  }
 
   /*
    * =========================================================
@@ -778,7 +847,7 @@ export default function BarangTable({
       ===================================================== */}
 
       <div className="overflow-x-auto">
-        <table className="min-w-[1750px] w-full text-sm">
+        <table className="min-w-[1600px] w-full text-sm">
           <thead className="bg-[#F5F8F6]">
             <tr className="border-b border-[#E5ECE9]">
 
@@ -875,12 +944,6 @@ export default function BarangTable({
                 Harga Beli
               </th>
 
-              {/* HARGA JUAL */}
-
-              <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
-                Harga Jual
-              </th>
-
               {/* AKSI */}
 
               <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
@@ -893,7 +956,7 @@ export default function BarangTable({
             {data.length === 0 && (
               <tr>
                 <td
-                  colSpan={17}
+                  colSpan={16}
                   className="
                     px-5
                     py-14
@@ -1272,18 +1335,6 @@ export default function BarangTable({
                     )}
                   </td>
 
-                  {/* HARGA JUAL */}
-
-                  <td className="px-5 py-4 text-right text-gray-600">
-                    Rp{" "}
-                    {Number(
-                      item.sellingPrice ??
-                        0
-                    ).toLocaleString(
-                      "id-ID"
-                    )}
-                  </td>
-
                   {/* =================================================
                       AKSI
                   ================================================= */}
@@ -1334,42 +1385,16 @@ export default function BarangTable({
                         />
                       </button>
 
-                      {/* EDIT */}
-
-                      <Link
-                        href={`/master-barang/${itemId}/edit`}
+                      {/* EDIT - MODAL TANPA PINDAH HALAMAN */}
+                      <button
+                        type="button"
                         title="Edit Barang"
-                        aria-disabled={
-                          isDeleting ||
-                          isActivating
-                        }
-                        className={`
-                          inline-flex
-                          h-9
-                          w-9
-                          items-center
-                          justify-center
-                          rounded-lg
-                          border
-                          border-[#D5E5DC]
-                          bg-white
-                          text-[#497F70]
-                          transition
-                          hover:border-[#497F70]
-                          hover:bg-[#EAF3EF]
-
-                          ${
-                            isDeleting ||
-                            isActivating
-                              ? "pointer-events-none opacity-40"
-                              : ""
-                          }
-                        `}
+                        onClick={() => bukaEditBarang(itemId)}
+                        disabled={isDeleting || isActivating}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D5E5DC] bg-white text-[#497F70] shadow-sm transition hover:-translate-y-0.5 hover:border-[#497F70] hover:bg-[#EAF3EF] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-40"
                       >
-                        <Pencil
-                          size={16}
-                        />
-                      </Link>
+                        <Pencil size={16} />
+                      </button>
 
                       {/* =================================================
                           AKTIFKAN / NONAKTIFKAN
@@ -1543,6 +1568,48 @@ export default function BarangTable({
           </tbody>
         </table>
       </div>
+
+      {editingId !== null && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(e) => { if (e.target === e.currentTarget && !editSaving) { setEditingId(null); setEditForm(null); } }}>
+          <section className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_30px_100px_rgba(15,23,42,0.35)]">
+            <header className="relative overflow-hidden bg-gradient-to-br from-[#102D25] via-[#17483A] to-[#28745D] px-6 py-5 text-white sm:px-8">
+              <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+              <div className="relative flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="rounded-2xl border border-white/20 bg-white/10 p-3"><Package size={22} /></div>
+                  <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-100">Master Data · Pusat</p><h2 className="mt-1 text-xl font-bold sm:text-2xl">Edit Barang</h2><p className="mt-1 text-sm text-emerald-50/80">Perbarui informasi barang tanpa meninggalkan halaman.</p></div>
+                </div>
+                <button type="button" onClick={() => { if (!editSaving) { setEditingId(null); setEditForm(null); } }} className="rounded-xl border border-white/20 bg-white/10 p-2 text-white transition hover:bg-white/20" aria-label="Tutup"><X size={19} /></button>
+              </div>
+            </header>
+            <div className="overflow-y-auto p-5 sm:p-8">
+              {editLoading || !editForm ? (
+                <div className="flex min-h-64 flex-col items-center justify-center gap-3 text-slate-500"><Loader2 className="animate-spin text-emerald-700" size={30} /><p className="text-sm font-medium">Memuat detail barang...</p></div>
+              ) : (
+                <div className="space-y-6">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Kode Barang</span><input value={editForm.code} disabled className="w-full rounded-xl border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-500" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Barcode</span><input value={editForm.barcode} onChange={e => updateEdit("barcode", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Barcode barang" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Nama Barang</span><input value={editForm.name} onChange={e => updateEdit("name", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Nama barang" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Kategori</span><input value={editForm.category} onChange={e => updateEdit("category", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Kategori barang" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Satuan Transaksi</span><input value={editForm.unit} onChange={e => updateEdit("unit", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Contoh: Dus" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Satuan Dasar</span><input value={editForm.baseUnit} onChange={e => updateEdit("baseUnit", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Contoh: PCS" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Konversi</span><input type="number" min="0.01" step="0.01" value={editForm.conversionRate} onChange={e => updateEdit("conversionRate", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Minimum Stock</span><input type="number" min="0" step="0.01" value={editForm.minimumStock} onChange={e => updateEdit("minimumStock", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Harga Beli Manual / Dasar</span><input type="number" min="0" value={editForm.purchasePrice} onChange={e => updateEdit("purchasePrice", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /><span className="block text-[11px] text-slate-400">Harga otomatis dari penerimaan terbaru tetap ditentukan oleh API Master Barang.</span></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Harga Jual</span><input type="number" min="0" value={editForm.sellingPrice} onChange={e => updateEdit("sellingPrice", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
+                  </div>
+                  <label className="flex items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 text-sm font-medium text-emerald-900"><input type="checkbox" checked={editForm.hasExpired} onChange={e => updateEdit("hasExpired", e.target.checked)} className="h-4 w-4 accent-emerald-700" />Barang memiliki tanggal expired</label>
+                </div>
+              )}
+            </div>
+            <footer className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/80 px-5 py-4 sm:flex-row sm:justify-end sm:px-8">
+              <button type="button" disabled={editSaving} onClick={() => { setEditingId(null); setEditForm(null); }} className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50">Batal</button>
+              <button type="button" disabled={editLoading || editSaving || !editForm} onClick={simpanEditBarang} className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#17483A] to-[#28745D] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50">{editSaving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}{editSaving ? "Menyimpan..." : "Simpan Perubahan"}</button>
+            </footer>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

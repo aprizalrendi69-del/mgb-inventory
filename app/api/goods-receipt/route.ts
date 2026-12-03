@@ -781,8 +781,9 @@ export async function POST(req: NextRequest) {
             stock:
               stockAfter,
 
-            purchasePrice:
-              price,
+            ...(price > 0
+              ? { purchasePrice: price }
+              : {}),
           },
         });
 

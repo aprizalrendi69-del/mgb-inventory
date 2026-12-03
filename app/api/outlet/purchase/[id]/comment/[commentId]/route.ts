@@ -126,7 +126,8 @@ function canAccessOutletPurchase(role: Role) {
     role === Role.ADMIN ||
     role === Role.MANAGER ||
     role === Role.PURCHASING ||
-    role === Role.OUTLET_ADMIN
+    role === Role.OUTLET_ADMIN ||
+    role === Role.FINANCE
   );
 }
 

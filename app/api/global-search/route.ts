@@ -57,6 +57,7 @@ export async function GET(request: NextRequest) {
 
     const role = String(actor.role || "").toUpperCase();
     const isOutletUser = OUTLET_ROLES.has(role);
+    const isFinance = role === "FINANCE";
 
     if (isOutletUser && (!actor.outletId || actor.outletId <= 0)) {
       return NextResponse.json(
@@ -140,68 +141,84 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // =====================================================
-    // 3. PURCHASE OUTLET
-    //
-    // SETIAP PO OUTLET MENAMPILKAN DUA PILIHAN:
-    //
-    // A. Purchase:
-    //    /outlet/purchase/[id]
-    //
-    // B. Barang Masuk:
-    //    /outlet/barang-masuk/[id]
-    //
-    // KEDUANYA MENGGUNAKAN OutletPurchase.id
-    //
-    // ADMIN: SEMUA OUTLET
-    // OUTLET: OUTLET SENDIRI
-    // =====================================================
+// =====================================================
+// 3. PURCHASE OUTLET
+//
+// FINANCE:
+// - Bisa mencari nomor dokumen PO.
+// - Bisa membuka daftar Purchase Outlet.
+// - Bisa membuka detail Purchase Outlet.
+//
+// ADMIN / MANAGER:
+// - Semua outlet.
+//
+// OUTLET:
+// - Outlet sendiri.
+// =====================================================
 
-    tasks.push(
-      prisma.outletPurchase
-        .findMany({
-          where: {
-            AND: [
-              {
-                OR: [
+tasks.push(
+  prisma.outletPurchase
+    .findMany({
+      where: {
+        AND: [
+          {
+            OR: isFinance
+              ? [{ number: contains }]
+              : [
                   { number: contains },
                   { remarks: contains },
                   { supplier: { name: contains } },
                 ],
-              },
-              ...(isOutletUser ? [{ outletId }] : []),
-            ],
           },
-          select: {
-            id: true,
-            number: true,
-            purchaseDate: true,
-            status: true,
-            supplier: {
-              select: { name: true },
-            },
-            outlet: {
-              select: { name: true },
-            },
-          },
-          take: 10,
-          orderBy: {
-            purchaseDate: "desc",
-          },
-        })
-        .then((rows) =>
-          rows.flatMap((x) => [
-            // PILIHAN 1: HALAMAN PURCHASE OUTLET
-            result(
-              x.id,
-              x.number,
-              `Purchase Outlet · ${x.outlet.name} · ${x.supplier.name} · ${x.status}`,
-              "Purchase Outlet",
-              `/outlet/purchase/${x.id}`,
-              x.purchaseDate,
-            ),
+          ...(isOutletUser ? [{ outletId }] : []),
+        ],
+      },
+      select: {
+        id: true,
+        number: true,
+        purchaseDate: true,
+        status: true,
+        supplier: {
+          select: { name: true },
+        },
+        outlet: {
+          select: { name: true },
+        },
+      },
+      take: 10,
+      orderBy: {
+        purchaseDate: "desc",
+      },
+    })
+    .then((rows) => {
+      const results: SearchResult[] = [];
 
-            // PILIHAN 2: HALAMAN BARANG MASUK OUTLET
+      if (isFinance && rows.length > 0) {
+        results.push(
+          result(
+            "finance-purchase-list",
+            "Daftar Purchase Outlet",
+            "Buka halaman Purchase Outlet · Akses pembayaran Finance",
+            "Purchase Outlet",
+            "/outlet/purchase",
+          ),
+        );
+      }
+
+      for (const x of rows) {
+        results.push(
+          result(
+            x.id,
+            x.number,
+            `Purchase Outlet · ${x.outlet.name} · ${x.supplier.name} · ${x.status}`,
+            "Purchase Outlet",
+            `/outlet/purchase/${x.id}`,
+            x.purchaseDate,
+          ),
+        );
+
+        if (!isFinance) {
+          results.push(
             result(
               x.id,
               x.number,
@@ -210,9 +227,13 @@ export async function GET(request: NextRequest) {
               `/outlet/barang-masuk/PURCHASE-${x.id}`,
               x.purchaseDate,
             ),
-          ]),
-        ),
-    );
+          );
+        }
+      }
+
+      return results;
+    }),
+);
 
     // =====================================================
     // 4. DELIVERY / DO

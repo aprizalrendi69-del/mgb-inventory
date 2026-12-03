@@ -64,7 +64,7 @@ async function getCurrentUser() {
 }
 
 function canAccessOutletPurchase(role: Role) {
-  return [Role.ADMIN, Role.MANAGER, Role.PURCHASING, Role.OUTLET_ADMIN].includes(role);
+  return [Role.ADMIN, Role.MANAGER, Role.PURCHASING, Role.OUTLET_ADMIN, Role.FINANCE].includes(role);
 }
 
 function getPurchaseId(value: string) {

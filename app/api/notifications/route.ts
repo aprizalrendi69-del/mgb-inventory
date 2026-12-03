@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
@@ -601,8 +602,12 @@ export async function GET() {
 
     const eventNotificationItems = eventNotifications.map(
       (event) => ({
+        // Keep both identifiers prefixed. The notification API uses the
+        // prefix to distinguish NotificationEvent IDs from numeric IDs in
+        // PurchaseCommentMention / TransferCommentMention tables.
         id: `event-notification-${event.id}`,
-        mentionId: event.id,
+        mentionId: `event-notification-${event.id}`,
+        notificationId: `event-notification-${event.id}`,
         type: event.type,
         title: event.title,
         message: event.message,
@@ -613,6 +618,10 @@ export async function GET() {
         link: event.link,
         outletPurchaseId: event.outletPurchaseId,
         transferId: event.transferId,
+        meta: {
+          source: "NOTIFICATION_EVENT",
+          eventType: event.type,
+        },
         actor: event.actorId
           ? { id: event.actorId }
           : null,
@@ -961,11 +970,19 @@ export async function POST(request: Request) {
 }
 
 // =========================================================
-// DELETE - HIDE ALL NOTIFICATIONS FOR CURRENT USER
-// Soft-hide: data and audit history remain in database.
+// DELETE - HIDE ONE OR ALL NOTIFICATIONS
+//
+// Dengan notificationId:
+//   Hanya menyembunyikan satu notifikasi milik user.
+//
+// Tanpa body:
+//   Menyembunyikan semua notifikasi milik user.
+//
+// Soft-hide:
+//   Data dan riwayat tetap tersimpan di database.
 // =========================================================
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
   try {
     const currentUser = await getCurrentUser();
 
@@ -973,34 +990,211 @@ export async function DELETE() {
       return unauthorizedResponse();
     }
 
+    // -------------------------------------------------------
+    // BACA BODY
+    //
+    // Body kosong = bersihkan semua.
+    // Body berisi notificationId = hapus satu.
+    // -------------------------------------------------------
+
+    const rawBody = await request.text();
+
+    let body: NotificationBody = {};
+
+    if (rawBody.trim()) {
+      try {
+        body = JSON.parse(rawBody) as NotificationBody;
+      } catch {
+        return NextResponse.json(
+          {
+            ok: false,
+            message: "Body request tidak valid.",
+          },
+          { status: 400 }
+        );
+      }
+    }
+
+    const rawNotificationId = getNotificationId(body);
+
+    // =======================================================
+    // DELETE ONE NOTIFICATION
+    // =======================================================
+
+    if (
+      rawNotificationId !== undefined &&
+      rawNotificationId !== null &&
+      rawNotificationId !== ""
+    ) {
+      const parsedNotification =
+        getNotificationTypeAndId(rawNotificationId);
+
+      if (!parsedNotification) {
+        return NextResponse.json(
+          {
+            ok: false,
+            message: "ID notifikasi tidak valid.",
+          },
+          { status: 400 }
+        );
+      }
+
+      const { type, id } = parsedNotification;
+      const hiddenAt = new Date();
+
+      let result: { count: number };
+
+      // -----------------------------------------------------
+      // EVENT
+      // -----------------------------------------------------
+
+      if (type === "EVENT") {
+        result = await prisma.notificationEvent.updateMany({
+          where: {
+            id,
+            userId: currentUser.id,
+            hiddenAt: null,
+          },
+          data: {
+            hiddenAt,
+          },
+        });
+      }
+
+      // -----------------------------------------------------
+      // PAYABLE REMINDER
+      // -----------------------------------------------------
+
+      else if (type === "PAYABLE_REMINDER") {
+        result = await prisma.payableReminderLog.updateMany({
+          where: {
+            id,
+            userId: currentUser.id,
+            hiddenAt: null,
+          },
+          data: {
+            hiddenAt,
+          },
+        });
+      }
+
+      // -----------------------------------------------------
+      // TRANSFER COMMENT MENTION
+      // -----------------------------------------------------
+
+      else if (type === "TRANSFER") {
+        result =
+          await prisma.outletTransferCommentMention.updateMany({
+            where: {
+              id,
+              userId: currentUser.id,
+              hiddenAt: null,
+            },
+            data: {
+              hiddenAt,
+            },
+          });
+      }
+
+      // -----------------------------------------------------
+      // PURCHASE COMMENT MENTION
+      // -----------------------------------------------------
+
+      else {
+        result = await prisma.purchaseCommentMention.updateMany({
+          where: {
+            id,
+            userId: currentUser.id,
+            hiddenAt: null,
+          },
+          data: {
+            hiddenAt,
+          },
+        });
+      }
+
+      // -----------------------------------------------------
+      // VALIDASI HASIL
+      // -----------------------------------------------------
+
+      if (result.count === 0) {
+        return NextResponse.json(
+          {
+            ok: false,
+            message:
+              "Notifikasi tidak ditemukan atau sudah disembunyikan.",
+          },
+          { status: 404 }
+        );
+      }
+
+      return NextResponse.json({
+        ok: true,
+        hiddenCount: result.count,
+        notificationId: rawNotificationId,
+        notificationType: type,
+        unreadCount: await getUnreadCount(currentUser.id),
+        message: "Notifikasi berhasil dihapus.",
+      });
+    }
+
+    // =======================================================
+    // DELETE ALL NOTIFICATIONS
+    //
+    // Hanya berjalan jika body kosong / tanpa notificationId.
+    // =======================================================
+
     const hiddenAt = new Date();
 
     const results = await prisma.$transaction([
       prisma.purchaseCommentMention.updateMany({
-        where: { userId: currentUser.id, hiddenAt: null },
-        data: { hiddenAt },
+        where: {
+          userId: currentUser.id,
+          hiddenAt: null,
+        },
+        data: {
+          hiddenAt,
+        },
       }),
       prisma.outletTransferCommentMention.updateMany({
-        where: { userId: currentUser.id, hiddenAt: null },
-        data: { hiddenAt },
+        where: {
+          userId: currentUser.id,
+          hiddenAt: null,
+        },
+        data: {
+          hiddenAt,
+        },
       }),
       prisma.payableReminderLog.updateMany({
-        where: { userId: currentUser.id, hiddenAt: null },
-        data: { hiddenAt },
+        where: {
+          userId: currentUser.id,
+          hiddenAt: null,
+        },
+        data: {
+          hiddenAt,
+        },
       }),
       prisma.notificationEvent.updateMany({
-        where: { userId: currentUser.id, hiddenAt: null },
-        data: { hiddenAt },
+        where: {
+          userId: currentUser.id,
+          hiddenAt: null,
+        },
+        data: {
+          hiddenAt,
+        },
       }),
     ]);
 
-    const hiddenCount = results.reduce((sum, result) => sum + result.count, 0);
+    const hiddenCount = results.reduce(
+      (sum, result) => sum + result.count,
+      0
+    );
 
     return NextResponse.json({
       ok: true,
       hiddenCount,
       unreadCount: await getUnreadCount(currentUser.id),
-      message: "Notifikasi berhasil disembunyikan dari tampilan Anda.",
+      message: "Semua notifikasi berhasil dibersihkan.",
     });
   } catch (error) {
     console.error("[DELETE /api/notifications] Error:", error);
@@ -1011,7 +1205,7 @@ export async function DELETE() {
         message:
           error instanceof Error
             ? error.message
-            : "Gagal membersihkan notifikasi.",
+            : "Gagal menghapus notifikasi.",
       },
       { status: 500 }
     );

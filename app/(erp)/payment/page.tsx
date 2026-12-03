@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 
 import {
   ArrowDownCircle,
@@ -11,6 +13,7 @@ import {
   CircleDollarSign,
   Clock3,
   CreditCard,
+  Download,
   FileText,
   Landmark,
   LockKeyhole,
@@ -168,6 +171,20 @@ type Payment = {
 
 type EnrichedPayment = Payment & {
   payable: Payable | null;
+};
+
+type PaidReceiptDocument = {
+  key: string;
+  payment: EnrichedPayment;
+  relatedPayments: EnrichedPayment[];
+  invoiceNumber: string;
+  supplierName: string;
+  supplierCode: string;
+  scope: TransactionScope;
+  outletName: string;
+  purchaseNumber: string;
+  invoiceAmount: number;
+  paidAmount: number;
 };
 
 type TransactionScope =
@@ -668,6 +685,8 @@ function normalizePayable(item: any): Payable | null {
    PAGE
 ========================================================= */
 
+const PAYMENT_PAGE_SIZE = 50;
+
 export default function PaymentPage() {
   const [user, setUser] =
     useState<UserInfo | null>(null);
@@ -678,6 +697,9 @@ export default function PaymentPage() {
   const [payments, setPayments] =
     useState<Payment[]>([]);
 
+  const [copiedMessageId, setCopiedMessageId] = useState<number | null>(null);
+  const [copiedBulkMessageKey, setCopiedBulkMessageKey] = useState<string | null>(null);
+
   const [loading, setLoading] =
     useState(true);
 
@@ -686,6 +708,12 @@ export default function PaymentPage() {
 
   const [loadingPayables, setLoadingPayables] =
     useState(false);
+
+  const [hasLoadedPayables, setHasLoadedPayables] =
+    useState(false);
+
+  const [currentPage, setCurrentPage] =
+    useState(1);
 
   const [search, setSearch] =
     useState("");
@@ -951,6 +979,7 @@ export default function PaymentPage() {
       return [];
     } finally {
       setLoadingPayables(false);
+      setHasLoadedPayables(true);
     }
   }
 
@@ -1174,6 +1203,368 @@ export default function PaymentPage() {
       payment.payable.status ||
       "UNPAID"
     );
+  }
+
+  /* =======================================================
+     PREMIUM 80MM PAID RECEIPT — jsPDF + autoTable
+  ======================================================= */
+
+  function buildPaidReceiptDocuments(
+    source: EnrichedPayment[]
+  ): PaidReceiptDocument[] {
+    if (!source.length) return [];
+
+    // Kelompokkan riwayat pembayaran sekali saja (O(n)).
+    const paymentsByPayable = new Map<number, EnrichedPayment[]>();
+    for (const item of enrichedPayments) {
+      const payableId = Number(item.payableId ?? item.payable?.id ?? 0);
+      if (payableId <= 0) continue;
+
+      const group = paymentsByPayable.get(payableId);
+      if (group) group.push(item);
+      else paymentsByPayable.set(payableId, [item]);
+    }
+
+    const documentMap = new Map<string, EnrichedPayment>();
+    for (const payment of source) {
+      if (getDisplayStatus(payment) !== "PAID") continue;
+
+      const payableId = Number(payment.payableId ?? payment.payable?.id ?? 0);
+      const key = payableId > 0 ? `PAYABLE-${payableId}` : `PAYMENT-${payment.id}`;
+      if (!documentMap.has(key)) documentMap.set(key, payment);
+    }
+
+    return Array.from(documentMap.entries()).map(([key, payment]) => {
+      const payableId = Number(payment.payableId ?? payment.payable?.id ?? 0);
+      const relatedPayments = payableId > 0
+        ? [...(paymentsByPayable.get(payableId) ?? [payment])]
+        : [payment];
+
+      relatedPayments.sort(
+        (a, b) => new Date(a.paymentDate).getTime() - new Date(b.paymentDate).getTime()
+      );
+
+      const payable = payment.payable;
+      const paidAmount = Number(
+        payable?.paidAmount ??
+        relatedPayments.reduce((sum, item) => sum + Number(item.amount || 0), 0)
+      );
+
+      return {
+        key,
+        payment,
+        relatedPayments,
+        invoiceNumber: getInvoiceNumber(payment),
+        supplierName: getSupplierName(payment),
+        supplierCode: getSupplierCode(payment),
+        scope: getTransactionScope(payment),
+        outletName: getOutletName(payment),
+        purchaseNumber: getPurchaseNumber(payment),
+        invoiceAmount: Number(payable?.amount ?? paidAmount),
+        paidAmount,
+      };
+    });
+  }
+
+  function downloadPaidReceipts(source: EnrichedPayment[], mode: "FILTERED" | "ALL" | "SINGLE" = "FILTERED") {
+    const documents = buildPaidReceiptDocuments(source);
+    if (documents.length === 0) {
+      alert("Tidak ada invoice berstatus LUNAS untuk dibuatkan struk.");
+      return;
+    }
+
+    const getReceiptPageHeight = (receipt: PaidReceiptDocument) => {
+      const refs = receipt.relatedPayments.map((item) => item.referenceNumber).filter((value): value is string => Boolean(value?.trim()));
+      const remarks = receipt.relatedPayments.map((item) => item.remarks).filter((value): value is string => Boolean(value?.trim()));
+      const textLength = [...refs, ...remarks].join(" ").length;
+      return Math.max(190, Math.min(480, 184 + receipt.relatedPayments.length * 9 + Math.ceil(textLength / 55) * 3.2));
+    };
+
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: [80, getReceiptPageHeight(documents[0])],
+      compress: true,
+    });
+
+    documents.forEach((receipt, index) => {
+      const pageHeight = getReceiptPageHeight(receipt);
+      if (index > 0) pdf.addPage([80, pageHeight], "portrait");
+
+      const centerX = 40;
+      const left = 5;
+      const right = 75;
+      let y = 10;
+
+      // Watermark LUNAS merah muda transparan secara visual dan berulang.
+      pdf.setFillColor(255, 255, 255);
+      pdf.rect(0, 0, 80, pageHeight, "F");
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(19);
+      pdf.setTextColor(255, 222, 222);
+      for (let watermarkY = 52; watermarkY < pageHeight - 8; watermarkY += 31) {
+        for (const watermarkX of [8, 40, 72]) {
+          pdf.text("LUNAS", watermarkX, watermarkY, { align: "center", angle: -28 });
+        }
+      }
+      pdf.setDrawColor(235, 190, 190);
+      pdf.setLineWidth(0.35);
+      pdf.roundedRect(2.2, 2.2, 75.6, pageHeight - 4.4, 2, 2, "S");
+
+      // Header premium MGB.
+      pdf.setFillColor(10, 65, 57);
+      pdf.roundedRect(4, 5, 72, 31, 2.5, 2.5, "F");
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(17);
+      pdf.text("MGB", centerX, 16, { align: "center" });
+      pdf.setFontSize(7.2);
+      pdf.text("MITRA GARAM BOGATAMA", centerX, 22, { align: "center" });
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(5.8);
+      pdf.setTextColor(220, 241, 232);
+      pdf.text("BUKTI PEMBAYARAN RESMI - SUPPLIER", centerX, 28, { align: "center" });
+
+      y = 43;
+      pdf.setFillColor(255, 238, 238);
+      pdf.setDrawColor(225, 145, 145);
+      pdf.roundedRect(18, y - 5, 44, 15, 2, 2, "FD");
+      pdf.setTextColor(190, 45, 55);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(10);
+      pdf.text("LUNAS", centerX, y + 1, { align: "center" });
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(5.5);
+      pdf.text("PEMBAYARAN TELAH DISELESAIKAN", centerX, y + 6, { align: "center" });
+      y += 17;
+
+      pdf.setTextColor(26, 45, 39);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(7);
+      pdf.text("RINGKASAN DOKUMEN", left, y);
+      y += 4;
+      pdf.setDrawColor(183, 211, 195);
+      pdf.setLineWidth(0.35);
+      pdf.line(left, y, right, y);
+      y += 5;
+
+      const infoRows: [string, string][] = [
+        ["No. Invoice", receipt.invoiceNumber || "-"],
+        ["Supplier", receipt.supplierName || "-"],
+        ["Kode Supplier", receipt.supplierCode || "-"],
+        ["Jenis Pembelian", receipt.scope === "PUSAT" ? "Pembelian Pusat" : receipt.scope === "OUTLET" ? "Pembelian Outlet" : "Transaksi"],
+        ["Lokasi", receipt.scope === "PUSAT" ? "Gudang / Pusat" : receipt.outletName || "-"],
+        ["No. PO", receipt.purchaseNumber || "-"],
+      ];
+
+      for (const [label, value] of infoRows) {
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(6);
+        pdf.setTextColor(104, 123, 113);
+        pdf.text(label, left, y);
+        pdf.setFont("helvetica", "bold");
+        pdf.setTextColor(35, 55, 45);
+        const wrapped = pdf.splitTextToSize(String(value), 43);
+        pdf.text(wrapped, right, y, { align: "right" });
+        y += Math.max(4.2, wrapped.length * 3.1);
+      }
+
+      y += 2;
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(7);
+      pdf.setTextColor(26, 45, 39);
+      pdf.text("RIWAYAT PEMBAYARAN", left, y);
+      y += 2;
+
+      const paymentRows = receipt.relatedPayments.map((item) => [
+        formatDate(item.paymentDate),
+        getPaymentMethodLabel(item.method),
+        `Rp ${formatRupiah(item.amount)}`,
+      ]);
+
+      autoTable(pdf, {
+        startY: y,
+        margin: { left, right: 5 },
+        tableWidth: 70,
+        head: [["TANGGAL", "METODE", "NOMINAL"]],
+        body: paymentRows.length ? paymentRows : [["-", "-", `Rp ${formatRupiah(receipt.paidAmount)}`]],
+        theme: "grid",
+        styles: {
+          font: "helvetica",
+          fontSize: 5.7,
+          cellPadding: 1.5,
+          textColor: [43, 62, 51],
+          lineColor: [218, 232, 222],
+          lineWidth: 0.15,
+          overflow: "linebreak",
+        },
+        headStyles: {
+          fontStyle: "bold",
+          fontSize: 5.2,
+          textColor: [255, 255, 255],
+          fillColor: [25, 92, 72],
+          lineColor: [25, 92, 72],
+        },
+        alternateRowStyles: { fillColor: [246, 251, 247] },
+        columnStyles: {
+          0: { cellWidth: 19 },
+          1: { cellWidth: 19 },
+          2: { cellWidth: 32, halign: "right" },
+        },
+      });
+
+      let finalY = (pdf as any).lastAutoTable?.finalY ?? y + 18;
+      finalY += 5;
+      pdf.setFillColor(239, 248, 242);
+      pdf.roundedRect(left, finalY, 70, 28, 2, 2, "F");
+      const totals: [string, string, boolean][] = [
+        ["Total Invoice", `Rp ${formatRupiah(receipt.invoiceAmount)}`, false],
+        ["Total Dibayarkan", `Rp ${formatRupiah(receipt.paidAmount)}`, true],
+        ["Sisa Tagihan", `Rp ${formatRupiah(Math.max(0, receipt.invoiceAmount - receipt.paidAmount))}`, false],
+      ];
+      let totalY = finalY + 6;
+      totals.forEach(([label, value, emphasis]) => {
+        pdf.setFont("helvetica", emphasis ? "bold" : "normal");
+        pdf.setFontSize(emphasis ? 7 : 6);
+        pdf.setTextColor(emphasis ? 15 : 91, emphasis ? 102 : 111, emphasis ? 61 : 98);
+        pdf.text(label, left + 3, totalY);
+        pdf.text(value, right - 3, totalY, { align: "right" });
+        totalY += 7;
+      });
+
+      finalY += 34;
+      const refs = receipt.relatedPayments.map((item) => item.referenceNumber).filter((value): value is string => Boolean(value?.trim()));
+      const uniqueRefs = Array.from(new Set(refs));
+      const remarks = receipt.relatedPayments.map((item) => item.remarks).filter((value): value is string => Boolean(value?.trim()));
+      const detailBlocks: [string, string][] = [
+        ["REFERENSI PEMBAYARAN", uniqueRefs.length ? uniqueRefs.join(", ") : "-"],
+        ...(remarks.length ? [["CATATAN", Array.from(new Set(remarks)).join(" / ")] as [string, string]] : []),
+      ];
+
+      for (const [label, value] of detailBlocks) {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(5.8);
+        pdf.setTextColor(73, 101, 84);
+        pdf.text(label, left, finalY);
+        finalY += 3.2;
+        pdf.setFont("helvetica", "normal");
+        pdf.setTextColor(63, 79, 69);
+        const wrapped = pdf.splitTextToSize(value, 70);
+        pdf.text(wrapped, left, finalY);
+        finalY += Math.max(4, wrapped.length * 3);
+      }
+
+      finalY += 5;
+      pdf.setDrawColor(183, 211, 195);
+      pdf.line(left, finalY, right, finalY);
+      finalY += 6;
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(7);
+      pdf.setTextColor(25, 92, 72);
+      pdf.text("TERIMA KASIH ATAS KERJA SAMA ANDA", centerX, finalY, { align: "center" });
+      finalY += 4;
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(5.4);
+      pdf.setTextColor(91, 111, 98);
+      pdf.text("Pembayaran invoice ini telah kami selesaikan", centerX, finalY, { align: "center" });
+      finalY += 3;
+      pdf.text("dan bukti ini dapat digunakan sebagai konfirmasi.", centerX, finalY, { align: "center" });
+      finalY += 6;
+      pdf.setFontSize(5);
+      pdf.setTextColor(126, 143, 132);
+      pdf.text(`Dicetak ${formatDateTime(new Date().toISOString())}`, centerX, finalY, { align: "center" });
+      finalY += 5;
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(6);
+      pdf.setTextColor(190, 45, 55);
+      pdf.text("STATUS AKHIR: LUNAS", centerX, finalY, { align: "center" });
+    });
+
+    const suffix = mode === "SINGLE" ? "dokumen" : mode === "ALL" ? "semua-lunas" : "filter-lunas";
+    pdf.save(`MGB-Bukti-Pembayaran-LUNAS-${suffix}-${new Date().toISOString().slice(0, 10)}.pdf`);
+  }
+
+  function downloadSinglePaidReceipt(payment: EnrichedPayment) {
+    downloadPaidReceipts([payment], "SINGLE");
+  }
+
+  function buildSupplierWhatsAppMessage(payment: EnrichedPayment) {
+    const payableId = Number(payment.payableId ?? payment.payable?.id ?? 0);
+    const related = payableId > 0
+      ? enrichedPayments.filter((item) => Number(item.payableId ?? item.payable?.id ?? 0) === payableId)
+      : [payment];
+    const paidAmount = Number(payment.payable?.paidAmount ?? related.reduce((sum, item) => sum + Number(item.amount || 0), 0));
+    return [
+      `Yth. ${getSupplierName(payment)},`,
+      "",
+      `Pembayaran invoice ${getInvoiceNumber(payment)} sebesar Rp ${formatRupiah(paidAmount)} telah kami selesaikan dan berstatus *LUNAS*.`,
+      `No. PO: ${getPurchaseNumber(payment)}`,
+      `Tanggal pembayaran: ${formatDate(payment.paymentDate)}`,
+      "",
+      "Terima kasih atas kerja sama yang baik.",
+      "Finance & Accounting | Mitra Garam Bogatama (MGB)",
+    ].join("\n");
+  }
+
+  function buildBulkSupplierWhatsAppMessage(source: EnrichedPayment[]) {
+    const documents = buildPaidReceiptDocuments(source);
+    if (!documents.length) return "";
+
+    const grouped = new Map<string, PaidReceiptDocument[]>();
+    for (const doc of documents) {
+      const supplier = doc.supplierName || "Supplier";
+      grouped.set(supplier, [...(grouped.get(supplier) ?? []), doc]);
+    }
+
+    const sections = Array.from(grouped.entries()).map(([supplier, docs]) => {
+      const total = docs.reduce((sum, doc) => sum + doc.paidAmount, 0);
+      return [
+        `Supplier: ${supplier}`,
+        ...docs.map((doc, index) => `${index + 1}. ${doc.invoiceNumber} | Rp ${formatRupiah(doc.paidAmount)} | LUNAS`),
+        `Total: Rp ${formatRupiah(total)}`,
+      ].join("\n");
+    });
+
+    const grandTotal = documents.reduce((sum, doc) => sum + doc.paidAmount, 0);
+    return [
+      "Yth. Bapak/Ibu Supplier,",
+      "",
+      "Berikut kami sampaikan konfirmasi pembayaran invoice yang termasuk dalam hasil filter:",
+      "",
+      ...sections.flatMap((section, index) => index === 0 ? [section] : ["", section]),
+      "",
+      `Jumlah invoice: ${documents.length}`,
+      `Total pembayaran: Rp ${formatRupiah(grandTotal)}`,
+      "",
+      "Seluruh invoice tersebut telah berstatus LUNAS.",
+      "Terima kasih atas kerja sama dan kepercayaannya.",
+      "Finance & Accounting | Mitra Garam Bogatama (MGB)",
+    ].join("\n");
+  }
+
+  async function copySupplierWhatsAppMessage(payment: EnrichedPayment) {
+    try {
+      await navigator.clipboard.writeText(buildSupplierWhatsAppMessage(payment));
+      setCopiedMessageId(payment.id);
+      window.setTimeout(() => setCopiedMessageId((current) => current === payment.id ? null : current), 2200);
+    } catch (error) {
+      console.error("COPY WHATSAPP MESSAGE ERROR:", error);
+      alert("Pesan belum dapat disalin. Izinkan akses clipboard pada browser, lalu coba kembali.");
+    }
+  }
+
+  async function copyBulkSupplierWhatsAppMessage(source: EnrichedPayment[]) {
+    const message = buildBulkSupplierWhatsAppMessage(source);
+    if (!message) return;
+    const key = "ALL_FILTERED";
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopiedBulkMessageKey(key);
+      window.setTimeout(() => setCopiedBulkMessageKey((current) => current === key ? null : current), 2200);
+    } catch (error) {
+      console.error("COPY BULK WHATSAPP MESSAGE ERROR:", error);
+      alert("Pesan belum dapat disalin. Izinkan akses clipboard pada browser, lalu coba kembali.");
+    }
   }
 
   /* =======================================================
@@ -1493,6 +1884,27 @@ export default function PaymentPage() {
       tanggalSelesai,
     ]);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredPayments.length / PAYMENT_PAGE_SIZE)
+  );
+
+  const paginatedPayments = useMemo(() => {
+    const start = (currentPage - 1) * PAYMENT_PAGE_SIZE;
+    return filteredPayments.slice(start, start + PAYMENT_PAGE_SIZE);
+  }, [filteredPayments, currentPage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [
+    search,
+    statusFilter,
+    methodFilter,
+    outletFilter,
+    tanggalMulai,
+    tanggalSelesai,
+  ]);
+
   /* =======================================================
      SUMMARY
   ======================================================= */
@@ -1606,6 +2018,16 @@ export default function PaymentPage() {
       [filteredPayments]
     );
 
+  const filteredPaidReceiptDocuments = useMemo(
+    () => buildPaidReceiptDocuments(filteredPayments),
+    [filteredPayments, enrichedPayments]
+  );
+
+  const allPaidReceiptDocuments = useMemo(
+    () => buildPaidReceiptDocuments(enrichedPayments),
+    [enrichedPayments]
+  );
+
   /* =======================================================
      FILTER STATE
   ======================================================= */
@@ -1695,8 +2117,9 @@ export default function PaymentPage() {
     resetPaymentForm();
     setShowPayment(true);
 
-    const freshPayables =
-      await loadPayables();
+    const freshPayables = hasLoadedPayables
+      ? payables
+      : await loadPayables();
 
     if (
       payableId &&
@@ -2333,6 +2756,39 @@ export default function PaymentPage() {
                 Refresh
               </button>
 
+              <button
+                type="button"
+                onClick={() => downloadPaidReceipts(filteredPayments, "FILTERED")}
+                disabled={filteredPaidReceiptDocuments.length === 0}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-extrabold text-emerald-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-40"
+                title="Unduh struk dari hasil filter yang sedang aktif"
+              >
+                <Download size={15} />
+                Struk Filter ({filteredPaidReceiptDocuments.length})
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void copyBulkSupplierWhatsAppMessage(filteredPayments)}
+                disabled={filteredPaidReceiptDocuments.length === 0}
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-xs font-extrabold shadow-sm transition disabled:cursor-not-allowed disabled:opacity-40 ${copiedBulkMessageKey === "ALL_FILTERED" ? "border-emerald-300 bg-emerald-100 text-emerald-800" : "border-[#D6E4DE] bg-white text-[#176B45] hover:bg-[#F1F8F3]"}`}
+                title="Salin pesan WhatsApp semua invoice lunas pada hasil filter"
+              >
+                <FileText size={15} />
+                {copiedBulkMessageKey === "ALL_FILTERED" ? "Pesan Tersalin" : `Salin Pesan WhatsApp (${filteredPaidReceiptDocuments.length})`}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => downloadPaidReceipts(enrichedPayments, "ALL")}
+                disabled={allPaidReceiptDocuments.length === 0}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#C8DDF0] bg-white px-4 py-3 text-xs font-extrabold text-[#00529C] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#F0F7FC] disabled:cursor-not-allowed disabled:opacity-40"
+                title="Unduh semua struk invoice yang sudah lunas"
+              >
+                <Download size={15} />
+                Semua Struk PAID ({allPaidReceiptDocuments.length})
+              </button>
+
               {canPay && (
                 <button
                   type="button"
@@ -2347,6 +2803,7 @@ export default function PaymentPage() {
               )}
 
             </div>
+
 
           </div>
 
@@ -2999,7 +3456,7 @@ export default function PaymentPage() {
 
           <div className="overflow-x-auto">
 
-            <table className="w-full min-w-[1750px] text-sm">
+            <table className="w-full min-w-[1820px] text-sm">
 
               <thead>
 
@@ -3087,8 +3544,7 @@ export default function PaymentPage() {
                         </p>
 
                         <p className="mt-1 text-xs text-gray-400">
-                          Mengambil histori dan
-                          outstanding supplier...
+                          Memuat profil dan histori pembayaran...
                         </p>
 
                       </div>
@@ -3145,7 +3601,7 @@ export default function PaymentPage() {
 
                 ) : (
 
-                  filteredPayments.map(
+                  paginatedPayments.map(
                     (
                       payment,
                       index
@@ -3215,7 +3671,7 @@ export default function PaymentPage() {
 
                           <td className="px-5 py-5 align-top text-[10px] font-bold text-gray-300">
                             {String(
-                              index + 1
+                              (currentPage - 1) * PAYMENT_PAGE_SIZE + index + 1
                             ).padStart(
                               2,
                               "0"
@@ -3686,6 +4142,33 @@ export default function PaymentPage() {
 
                           <td className="px-5 py-5 text-center align-top">
 
+                            {displayStatus === "PAID" && (
+                              <div className="flex flex-col items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => void copySupplierWhatsAppMessage(payment)}
+                                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[9px] font-extrabold shadow-sm transition hover:-translate-y-0.5 ${
+                                    copiedMessageId === payment.id
+                                      ? "border-emerald-300 bg-emerald-100 text-emerald-800"
+                                      : "border-[#CDE3D5] bg-[#F1F8F3] text-[#176B45] hover:bg-[#E4F2E8]"
+                                  }`}
+                                  title="Salin pesan konfirmasi pembayaran untuk WhatsApp"
+                                >
+                                  <FileText size={12} />
+                                  {copiedMessageId === payment.id ? "Pesan Tersalin" : "Salin Pesan WA"}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => downloadSinglePaidReceipt(payment)}
+                                className="mb-2 inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[9px] font-extrabold text-emerald-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-100"
+                                title="Unduh struk konfirmasi pembayaran lunas"
+                              >
+                                <Download size={12} />
+                                Struk 80mm
+                                </button>
+                              </div>
+                            )}
+
                             {isOutletAdmin ? (
 
                               <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[9px] font-extrabold text-slate-400">
@@ -3740,6 +4223,50 @@ export default function PaymentPage() {
             </table>
 
           </div>
+
+          {filteredPayments.length > PAYMENT_PAGE_SIZE && (
+            <div className="flex flex-col gap-3 border-t border-[#E4ECE8] bg-[#FBFDFC] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-[11px] font-medium text-gray-500">
+                Menampilkan{" "}
+                <span className="font-extrabold text-gray-700">
+                  {(currentPage - 1) * PAYMENT_PAGE_SIZE + 1}
+                </span>
+                {" - "}
+                <span className="font-extrabold text-gray-700">
+                  {Math.min(currentPage * PAYMENT_PAGE_SIZE, filteredPayments.length)}
+                </span>
+                {" dari "}
+                <span className="font-extrabold text-gray-700">
+                  {filteredPayments.length.toLocaleString("id-ID")}
+                </span>
+                {" transaksi"}
+              </p>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                  disabled={currentPage <= 1}
+                  className="rounded-xl border border-[#D6E4DE] bg-white px-3.5 py-2 text-[11px] font-bold text-gray-600 transition hover:bg-[#F2F8F4] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Sebelumnya
+                </button>
+
+                <span className="min-w-[92px] text-center text-[11px] font-extrabold text-[#176B45]">
+                  Halaman {currentPage} / {totalPages}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                  disabled={currentPage >= totalPages}
+                  className="rounded-xl border border-[#D6E4DE] bg-white px-3.5 py-2 text-[11px] font-bold text-gray-600 transition hover:bg-[#F2F8F4] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Berikutnya
+                </button>
+              </div>
+            </div>
+          )}
 
         </section>
 

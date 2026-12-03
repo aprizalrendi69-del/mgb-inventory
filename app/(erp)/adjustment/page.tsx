@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -41,6 +42,7 @@ type Barang = {
   barcode: string | null;
   unit: string | null;
   stock: number;
+  active?: boolean;
   purchasePrice?: number | null;
   sellingPrice?: number | null;
 };
@@ -91,6 +93,11 @@ const numberFormat = new Intl.NumberFormat("id-ID", {
 
 const API_URL = "/api/adjustment";
 
+const MONTH_FORMAT = new Intl.DateTimeFormat("id-ID", {
+  month: "long",
+  year: "numeric",
+});
+
 /* =========================================================
    HELPERS
 ========================================================= */
@@ -133,6 +140,57 @@ function formatQty(value: number | string) {
   }
 
   return numberFormat.format(number);
+}
+
+/**
+ * Menghasilkan YYYY-MM berdasarkan tanggal lokal.
+ *
+ * Untuk tanggal ISO dari database yang diawali YYYY-MM-DD,
+ * langsung mengambil bagian tanggal agar tidak bergeser
+ * akibat konversi timezone browser.
+ */
+function getMonthKey(value: string | Date) {
+  if (typeof value === "string") {
+    const match = value.match(/^(\d{4})-(\d{2})/);
+
+    if (match) {
+      return `${match[1]}-${match[2]}`;
+    }
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+
+  return `${year}-${month}`;
+}
+
+/**
+ * Mendapatkan bulan berjalan.
+ */
+function getCurrentMonth() {
+  const date = new Date();
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+
+  return `${year}-${month}`;
+}
+
+/**
+ * Label dropdown bulan.
+ */
+function formatMonthLabel(monthKey: string) {
+  const [year, month] = monthKey.split("-").map(Number);
+
+  const date = new Date(year, month - 1, 1);
+
+  return MONTH_FORMAT.format(date);
 }
 
 /**
@@ -283,8 +341,20 @@ export default function AdjustmentPage() {
   ======================================================= */
 
   const [search, setSearch] = useState("");
+
   const [statusFilter, setStatusFilter] = useState("SEMUA");
+
   const [typeFilter, setTypeFilter] = useState("SEMUA");
+
+  /**
+   * DEFAULT FILTER BULAN:
+   * Otomatis bulan berjalan ketika halaman dibuka.
+   *
+   * Format: YYYY-MM
+   */
+  const [monthFilter, setMonthFilter] = useState(
+    () => getCurrentMonth()
+  );
 
   /* =======================================================
      DETAIL
@@ -399,6 +469,39 @@ export default function AdjustmentPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  /* =======================================================
+     MONTH OPTIONS
+  ======================================================= */
+
+  /**
+   * Dropdown bulan dibuat berdasarkan:
+   * 1. Bulan berjalan.
+   * 2. Bulan yang memiliki transaksi.
+   *
+   * Dengan begitu histori bulan sebelumnya tetap dapat
+   * dipilih, termasuk transaksi tahun sebelumnya.
+   */
+  const monthOptions = useMemo(() => {
+    const months = new Set<string>();
+
+    months.add(getCurrentMonth());
+
+    data.forEach((item) => {
+      const month = getMonthKey(item.adjustmentDate);
+
+      if (month) {
+        months.add(month);
+      }
+    });
+
+    return Array.from(months)
+      .sort((a, b) => b.localeCompare(a))
+      .map((month) => ({
+        value: month,
+        label: formatMonthLabel(month),
+      }));
+  }, [data]);
 
   /* =======================================================
      SEARCH BARANG
@@ -539,11 +642,8 @@ export default function AdjustmentPage() {
         qty: "",
 
         /**
-         * IMPORTANT:
          * Harga default kosong, bukan mengambil
          * stock barang dan bukan dipaksa 0.
-         *
-         * User wajib mengisi harga jika diperlukan.
          */
         price: "",
       },
@@ -570,12 +670,6 @@ export default function AdjustmentPage() {
         }
 
         if (field === "price") {
-          /**
-           * Harga disimpan sebagai string digit.
-           *
-           * "25.000" -> "25000"
-           * "Rp 25.000" -> "25000"
-           */
           return {
             ...item,
             price:
@@ -585,9 +679,6 @@ export default function AdjustmentPage() {
           };
         }
 
-        /**
-         * Qty tetap menerima angka desimal.
-         */
         return {
           ...item,
           qty: value,
@@ -683,12 +774,6 @@ export default function AdjustmentPage() {
         return;
       }
 
-      /**
-       * Untuk MINUS, validasi stock di frontend
-       * sebagai feedback cepat.
-       *
-       * Backend tetap menjadi validasi utama.
-       */
       if (
         formType === "MINUS" &&
         qty >
@@ -709,15 +794,6 @@ export default function AdjustmentPage() {
     try {
       setSaving(true);
 
-      /**
-       * IMPORTANT:
-       * Payload price SELALU dikirim sebagai NUMBER.
-       *
-       * Contoh:
-       * input "25.000"
-       * =>
-       * price: 25000
-       */
       const payload = {
         type: formType,
 
@@ -986,10 +1062,25 @@ export default function AdjustmentPage() {
             item.type ===
               typeFilter;
 
+          /**
+           * FILTER BULAN
+           *
+           * Jika SEMUA_BULAN:
+           * seluruh transaksi ditampilkan.
+           *
+           * Jika memilih YYYY-MM:
+           * hanya transaksi pada bulan tersebut.
+           */
+          const matchesMonth =
+            monthFilter === "SEMUA_BULAN" ||
+            getMonthKey(item.adjustmentDate) ===
+              monthFilter;
+
           return (
             matchesSearch &&
             matchesStatus &&
-            matchesType
+            matchesType &&
+            matchesMonth
           );
         }
       );
@@ -998,6 +1089,7 @@ export default function AdjustmentPage() {
       search,
       statusFilter,
       typeFilter,
+      monthFilter,
     ]);
 
   /* =======================================================
@@ -1260,6 +1352,9 @@ export default function AdjustmentPage() {
 
         <div className="rounded-[24px] border border-slate-200 bg-white p-4 shadow-sm">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
+
+            {/* SEARCH */}
+
             <div className="relative flex-1">
               <Search
                 size={18}
@@ -1278,7 +1373,45 @@ export default function AdjustmentPage() {
               />
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+
+              {/* FILTER BULAN */}
+
+              <div className="relative">
+                <CalendarDays
+                  size={15}
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#497F70]"
+                />
+
+                <select
+                  value={monthFilter}
+                  onChange={(e) =>
+                    setMonthFilter(
+                      e.target.value
+                    )
+                  }
+                  className="h-11 min-w-[190px] appearance-none rounded-xl border border-[#497F70]/25 bg-[#497F70]/5 pl-9 pr-9 text-sm font-bold text-[#18352D] outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                >
+                  <option value="SEMUA_BULAN">
+                    Semua Bulan
+                  </option>
+
+                  {monthOptions.map((month) => (
+                    <option
+                      key={month.value}
+                      value={month.value}
+                    >
+                      {month.label}
+                      {month.value === getCurrentMonth()
+                        ? " (Bulan Ini)"
+                        : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* FILTER STATUS */}
+
               <div className="relative">
                 <SlidersHorizontal
                   size={15}
@@ -1311,6 +1444,8 @@ export default function AdjustmentPage() {
                 </select>
               </div>
 
+              {/* FILTER TYPE */}
+
               <div className="relative">
                 <Filter
                   size={15}
@@ -1338,6 +1473,8 @@ export default function AdjustmentPage() {
                 </select>
               </div>
 
+              {/* REFRESH */}
+
               <button
                 onClick={() =>
                   load(true)
@@ -1356,6 +1493,30 @@ export default function AdjustmentPage() {
                 Refresh
               </button>
             </div>
+          </div>
+
+          {/* FILTER INFO */}
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <CalendarDays
+                size={14}
+                className="text-[#497F70]"
+              />
+
+              <span>
+                Periode:{" "}
+                <strong className="font-bold text-slate-700">
+                  {monthFilter === "SEMUA_BULAN"
+                    ? "Semua Bulan"
+                    : formatMonthLabel(monthFilter)}
+                </strong>
+              </span>
+            </div>
+
+            <p className="text-xs font-semibold text-slate-400">
+              Menampilkan {filteredData.length} dari {data.length} adjustment
+            </p>
           </div>
         </div>
 
@@ -1413,14 +1574,25 @@ export default function AdjustmentPage() {
                         </div>
 
                         <p className="mt-4 text-sm font-bold text-slate-700">
-                          Belum ada data
-                          adjustment
+                          Belum ada data adjustment
                         </p>
 
                         <p className="mt-1 text-xs text-slate-400">
-                          Data adjustment yang sesuai
-                          filter akan muncul di sini.
+                          {monthFilter !== "SEMUA_BULAN"
+                            ? `Tidak ada transaksi pada ${formatMonthLabel(monthFilter)}.`
+                            : "Data adjustment yang sesuai filter akan muncul di sini."}
                         </p>
+
+                        {monthFilter !== "SEMUA_BULAN" && (
+                          <button
+                            onClick={() =>
+                              setMonthFilter("SEMUA_BULAN")
+                            }
+                            className="mt-4 rounded-xl bg-[#497F70]/10 px-4 py-2 text-xs font-bold text-[#497F70] transition hover:bg-[#497F70]/15"
+                          >
+                            Lihat Semua Bulan
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

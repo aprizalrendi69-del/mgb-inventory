@@ -1003,27 +1003,36 @@ export default function OutletTransferPage() {
 
     if (selectedItems.some((x) => x.barangId === barangId)) return;
 
-    const outletPrice = Number(stock.averageCost || 0);
-    const masterPrice = Number(stock.barang.purchasePrice || 0);
+    // Harga transfer mengikuti MASTER BARANG terlebih dahulu.
+    // purchasePrice adalah harga yang diatur pada data master barang.
+    // averageCost outlet hanya menjadi fallback jika harga master belum diisi.
+    const masterPrice = Number(stock.barang.purchasePrice ?? 0);
+    const outletPrice = Number(stock.averageCost ?? 0);
 
-    const hasOutletPrice = Number.isFinite(outletPrice) && outletPrice > 0;
-    const hasMasterPrice = Number.isFinite(masterPrice) && masterPrice > 0;
+    const hasMasterPrice =
+      Number.isFinite(masterPrice) && masterPrice > 0;
+    const hasOutletPrice =
+      Number.isFinite(outletPrice) && outletPrice > 0;
+
+    const unitPrice = hasMasterPrice
+      ? masterPrice
+      : hasOutletPrice
+        ? outletPrice
+        : 0;
+
+    const priceSource = hasMasterPrice
+      ? "MASTER"
+      : hasOutletPrice
+        ? "OUTLET"
+        : "MANUAL";
 
     setSelectedItems((prev) => [
       ...prev,
       {
         barangId,
         qty: 1,
-        unitPrice: hasOutletPrice
-          ? outletPrice
-          : hasMasterPrice
-            ? masterPrice
-            : 0,
-        priceSource: hasOutletPrice
-          ? "OUTLET"
-          : hasMasterPrice
-            ? "MASTER"
-            : "MANUAL",
+        unitPrice,
+        priceSource,
       },
     ]);
   }
@@ -2358,7 +2367,7 @@ export default function OutletTransferPage() {
                           Barang Transfer
                         </div>
                         <div className="text-[11px] text-slate-400">
-                          Harga dan qty yang akan dikirim
+                          Harga otomatis mengikuti Master Barang; HPP outlet menjadi fallback jika harga master kosong
                         </div>
                       </div>
 
@@ -2433,10 +2442,10 @@ export default function OutletTransferPage() {
                                           : "bg-emerald-50 text-emerald-700"
                                       }`}
                                     >
-                                      {item.priceSource === "OUTLET"
-                                        ? "Outlet"
-                                        : item.priceSource === "MASTER"
-                                          ? "Master"
+                                      {item.priceSource === "MASTER"
+                                        ? "Master Barang"
+                                        : item.priceSource === "OUTLET"
+                                          ? "HPP Outlet"
                                           : "Manual"}
                                     </span>
                                   </span>

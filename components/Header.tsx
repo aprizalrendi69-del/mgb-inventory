@@ -416,6 +416,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
   const [markingRead, setMarkingRead] = useState(false);
   const [clearingNotifications, setClearingNotifications] = useState(false);
+  const [deletingNotificationId, setDeletingNotificationId] = useState<string | null>(null);
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
   const seenNotificationIdsRef = useRef<Set<string> | null>(null);
@@ -699,6 +700,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
   useEffect(() => {
     let cancelled = false;
     let requestInProgress = false;
+    let activeController: AbortController | null = null;
 
     const sendHeartbeat = async () => {
       if (cancelled || requestInProgress) return;
@@ -710,6 +712,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
       requestInProgress = true;
       const controller = new AbortController();
+      activeController = controller;
       const timeout = window.setTimeout(() => controller.abort(), 10_000);
 
       try {
@@ -744,10 +747,18 @@ export default function Header({ onMenuClick }: HeaderProps) {
           payload?.user?.active !== false;
 
         if (!cancelled) setIsUserOnline(confirmedOnline);
-      } catch {
-        if (!cancelled) setIsUserOnline(false);
+      } catch (error) {
+        const isAbort =
+          controller.signal.aborted ||
+          (error instanceof Error && error.name === "AbortError");
+
+        if (!cancelled && !isAbort) setIsUserOnline(false);
+        if (!cancelled && !isAbort) {
+          console.error("[Header] Gagal mengirim heartbeat:", error);
+        }
       } finally {
         window.clearTimeout(timeout);
+        if (activeController === controller) activeController = null;
         requestInProgress = false;
       }
     };
@@ -774,6 +785,8 @@ export default function Header({ onMenuClick }: HeaderProps) {
     return () => {
       cancelled = true;
       window.clearInterval(interval);
+      activeController?.abort();
+      activeController = null;
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
@@ -787,6 +800,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
   useEffect(() => {
     let cancelled = false;
     let requestInProgress = false;
+    let activeController: AbortController | null = null;
 
     const loadOnlineUsers = async () => {
       if (cancelled || requestInProgress) return;
@@ -799,7 +813,13 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
       requestInProgress = true;
       const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 10_000);
+      activeController = controller;
+      let timedOut = false;
+
+      const timeout = window.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, 10_000);
 
       try {
         const response = await fetch("/api/chat/users", {
@@ -857,10 +877,21 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
         if (!cancelled) setOnlineUsers(currentlyOnline);
       } catch (error) {
-        if (!cancelled) setOnlineUsers([]);
-        console.error("[Header] Gagal memuat user online:", error);
+        const isAbort =
+          controller.signal.aborted ||
+          (error instanceof Error && error.name === "AbortError");
+
+        // Abort karena timeout/unmount bukan kegagalan aplikasi.
+        // Pertahankan daftar online terakhir agar UI tidak berkedip kosong.
+        if (!isAbort) {
+          if (!cancelled) setOnlineUsers([]);
+          console.error("[Header] Gagal memuat user online:", error);
+        } else if (timedOut && !cancelled) {
+          // Timeout ditangani diam-diam; polling berikutnya akan mencoba lagi.
+        }
       } finally {
         window.clearTimeout(timeout);
+        if (activeController === controller) activeController = null;
         requestInProgress = false;
         if (!cancelled) setOnlineUsersLoading(false);
       }
@@ -892,6 +923,8 @@ export default function Header({ onMenuClick }: HeaderProps) {
     return () => {
       cancelled = true;
       window.clearInterval(interval);
+      activeController?.abort();
+      activeController = null;
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
@@ -1599,6 +1632,74 @@ export default function Header({ onMenuClick }: HeaderProps) {
       );
     } finally {
       setClearingNotifications(false);
+    }
+  };
+
+  // =========================================================
+  // DELETE SINGLE NOTIFICATION
+  // =========================================================
+
+  const deleteNotification = async (item: NotificationItem) => {
+    const notificationId = String(item.id);
+
+    if (!notificationId || deletingNotificationId !== null) return;
+
+    setDeletingNotificationId(notificationId);
+    setNotificationError("");
+
+    try {
+      const response = await fetch("/api/notifications", {
+        method: "DELETE",
+        credentials: "include",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ notificationId: item.id }),
+      });
+
+      const payload = await response.json().catch(() => ({}));
+
+      if (
+        !response.ok ||
+        payload?.ok === false ||
+        payload?.success === false
+      ) {
+        throw new Error(
+          payload?.message ||
+            payload?.error ||
+            `Gagal menghapus notifikasi (HTTP ${response.status})`
+        );
+      }
+
+      setNotifications((current) =>
+        current.filter((notification) => String(notification.id) !== notificationId)
+      );
+
+      setStatusActivities((current) =>
+        current.filter((activity) => activity.id !== notificationId)
+      );
+      setStatusUnreadIds((current) => {
+        const next = new Set(current);
+        next.delete(notificationId);
+        return next;
+      });
+
+      if (pushNotification && String(pushNotification.id) === notificationId) {
+        setPushNotification(null);
+        setIslandAlertExpanded(false);
+      }
+
+      seenNotificationIdsRef.current?.add(notificationId);
+    } catch (error) {
+      setNotificationError(
+        error instanceof Error
+          ? error.message
+          : "Gagal menghapus notifikasi."
+      );
+    } finally {
+      setDeletingNotificationId(null);
     }
   };
 
@@ -2323,9 +2424,9 @@ export default function Header({ onMenuClick }: HeaderProps) {
                           const purchaseLabel = getPurchaseLabel(item);
 
                           return (
-                            <button
+                            <div
                               key={`notification-${item.id}`}
-                              type="button"
+                              role="group"
                               onClick={() => void openNotification(item)}
                               className={[
                                 "group relative flex w-full items-start gap-3 overflow-hidden rounded-[18px] border p-3.5 text-left",
@@ -2410,11 +2511,28 @@ export default function Header({ onMenuClick }: HeaderProps) {
                                 )}
                               </div>
 
+                              <button
+                                type="button"
+                                aria-label={`Hapus notifikasi ${item.title || "Pemberitahuan"}`}
+                                title="Hapus notifikasi ini"
+                                disabled={deletingNotificationId !== null}
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  void deleteNotification(item);
+                                }}
+                                className="mt-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-500 transition hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20"
+                              >
+                                {deletingNotificationId === String(item.id) ? (
+                                  <RotateCcw size={14} className="animate-spin" />
+                                ) : (
+                                  <Trash2 size={14} />
+                                )}
+                              </button>
                               <ChevronRight
                                 size={16}
                                 className="mt-3 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:text-slate-600 dark:group-hover:text-emerald-400"
                               />
-                            </button>
+                            </div>
                           );
                         })}
 

@@ -11,6 +11,7 @@ import {
 } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { notifyPurchasePayable } from "@/lib/purchase-payable-notifications";
 
 import {
   processPayment,
@@ -128,6 +129,7 @@ export async function POST(
     if (
       user.role !== Role.ADMIN &&
       user.role !== Role.MANAGER &&
+      user.role !== Role.FINANCE &&
       user.role !== Role.OUTLET_ADMIN
     ) {
       return NextResponse.json(
@@ -413,6 +415,28 @@ export async function POST(
         purchaseNumber:
           purchase.number,
       });
+
+    // Notify the outlet administrator after every successful payable
+    // settlement, including partial payments. Do not use the old payable
+    // snapshot here because it still contains the pre-payment balance.
+    if (purchase.payable) {
+      await notifyPurchasePayable({
+        kind:
+          result.payable?.status === "PAID" ||
+          Number(result.payable?.outstanding ?? 1) <= 0.01
+            ? "PAID"
+            : "PAYMENT",
+        scope: "OUTLET",
+        purchaseId: purchase.id,
+        purchaseNumber: purchase.number,
+        payableId: purchase.payable.id,
+        supplierName: null,
+        invoiceNumber: purchase.payable.invoiceNumber ?? null,
+        amount,
+        outstanding: Number(result.payable?.outstanding ?? 0),
+        outletId: purchase.outletId,
+      });
+    }
 
     // =================================================
     // SUCCESS

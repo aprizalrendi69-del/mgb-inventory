@@ -14,6 +14,9 @@ import {
   Check,
   X,
   CheckCheck,
+  Copy,
+  MessageCircle,
+  ClipboardCheck,
 } from "lucide-react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -121,14 +124,38 @@ export default function PerbandinganHargaSupplierOutletPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [requiresOutlet, setRequiresOutlet] = useState(true);
-  // Harga manual per barang untuk masing-masing periode.
-  // Kosong = gunakan harga otomatis dari OutletReceiptItem.
-  const [manualPrices, setManualPrices] = useState<Record<number, { a?: string; b?: string }>>({});
 
-  const setManualPrice = (barangId: number, period: "a" | "b", value: string) => {
+  // Harga manual masing-masing periode.
+  const [manualPrices, setManualPrices] = useState<
+    Record<number, { a?: string; b?: string }>
+  >({});
+
+  // Qty acuan manual per barang.
+  const [manualQtys, setManualQtys] = useState<
+    Record<number, string>
+  >({});
+
+  // Status tombol salin pesan.
+  const [messageCopied, setMessageCopied] = useState(false);
+
+  const setManualPrice = (
+    barangId: number,
+    period: "a" | "b",
+    value: string
+  ) => {
     setManualPrices((prev) => ({
       ...prev,
-      [barangId]: { ...prev[barangId], [period]: value },
+      [barangId]: {
+        ...prev[barangId],
+        [period]: value,
+      },
+    }));
+  };
+
+  const setManualQty = (barangId: number, value: string) => {
+    setManualQtys((prev) => ({
+      ...prev,
+      [barangId]: value,
     }));
   };
 
@@ -195,6 +222,10 @@ export default function PerbandinganHargaSupplierOutletPage() {
       setSuppliers(json.suppliers || []);
       setRequiresOutlet(Boolean(json.requiresOutlet));
       setReport(json.data || null);
+
+      // Reset perubahan manual saat filter laporan berubah.
+      setManualPrices({});
+      setManualQtys({});
     } catch (e) {
       setError(
         e instanceof Error ? e.message : "Terjadi kesalahan"
@@ -216,24 +247,35 @@ export default function PerbandinganHargaSupplierOutletPage() {
     load();
   }, [load]);
 
-  // Qty acuan selalu Qty periode B.
-  // Total A = Qty B x Harga A.
-  // Total B = Qty B x Harga B.
-  // Perubahan harga = Total B - Total A.
+  // =========================================================
+  // DATA PERBANDINGAN
+  // Qty bisa menggunakan nilai manual.
+  // Jika kosong, otomatis menggunakan Qty B atau Qty A.
+  // =========================================================
 
   const allRows = useMemo<Row[]>(
     () =>
       (report?.rows || []).map((r) => {
-        // Qty periode B jika sudah ada penerimaan; jika belum, gunakan
-        // penerimaan aktual periode A sebagai basis perbandingan.
-        const qtyRef = n(r.qtyB) > 0 ? n(r.qtyB) : n(r.qtyA);
+        const defaultQty =
+          n(r.qtyB) > 0 ? n(r.qtyB) : n(r.qtyA);
+
         const manual = manualPrices[r.barangId];
-        const priceA = manual?.a !== undefined && manual.a.trim() !== ""
-          ? Math.max(0, n(manual.a))
-          : n(r.priceA);
-        const priceB = manual?.b !== undefined && manual.b.trim() !== ""
-          ? Math.max(0, n(manual.b))
-          : n(r.priceB);
+        const manualQty = manualQtys[r.barangId];
+
+        const qtyRef =
+          manualQty !== undefined && manualQty.trim() !== ""
+            ? Math.max(0, n(manualQty))
+            : defaultQty;
+
+        const priceA =
+          manual?.a !== undefined && manual.a.trim() !== ""
+            ? Math.max(0, n(manual.a))
+            : n(r.priceA);
+
+        const priceB =
+          manual?.b !== undefined && manual.b.trim() !== ""
+            ? Math.max(0, n(manual.b))
+            : n(r.priceB);
 
         const totalA = qtyRef * priceA;
         const totalB = qtyRef * priceB;
@@ -251,7 +293,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
           diff: totalB - totalA,
         };
       }),
-    [report, manualPrices]
+    [report, manualPrices, manualQtys]
   );
 
   const summary = useMemo(() => {
@@ -290,6 +332,147 @@ export default function PerbandinganHargaSupplierOutletPage() {
         )
       : allRows;
   }, [allRows, search]);
+
+  // =========================================================
+  // PESAN WHATSAPP PREMIUM
+  // Hanya menyalin pesan ke clipboard.
+  // =========================================================
+
+  const whatsappMessage = useMemo(() => {
+    if (!report) return "";
+
+    const a = periodLabel(
+      report.periodA.month,
+      report.periodA.year
+    );
+
+    const b = periodLabel(
+      report.periodB.month,
+      report.periodB.year
+    );
+
+    const supplierLabel = supplierIds.length
+      ? suppliers
+          .filter((s) => supplierIds.includes(String(s.id)))
+          .map((s) => s.name)
+          .join(", ")
+      : "Semua Supplier";
+
+    const outletLabel =
+      report.outlet.code === "ALL"
+        ? "Mitra Garam Bogatama - Semua Outlet termasuk Central Kitchen"
+        : `${report.outlet.name} (${report.outlet.code})`;
+
+    const status =
+      summary.diff > 0
+        ? "🔴 NAIK / LEBIH MAHAL"
+        : summary.diff < 0
+          ? "🟢 TURUN / LEBIH MURAH"
+          : "⚪ TIDAK ADA PERUBAHAN";
+
+    const detailRows = allRows.map((r, i) => {
+      const itemStatus =
+        r.diff > 0
+          ? "🔴 Naik"
+          : r.diff < 0
+            ? "🟢 Turun"
+            : "⚪ Tetap";
+
+      return [
+        `${i + 1}. *${r.name}*`,
+        `   Kode: ${r.code || "-"}`,
+        `   Qty: ${qty(r.qtyRef)} ${r.unit}`,
+        `   Harga ${a}: ${rupiah(r.priceA)}`,
+        `   Harga ${b}: ${rupiah(r.priceB)}`,
+        `   Total ${a}: ${rupiah(r.totalA)}`,
+        `   Total ${b}: ${rupiah(r.totalB)}`,
+        `   Selisih: ${r.diff > 0 ? "+" : r.diff < 0 ? "-" : ""}${rupiah(Math.abs(r.diff))}`,
+        `   Status: ${itemStatus}`,
+      ].join("\n");
+    });
+
+    return [
+      "━━━━━━━━━━━━━━━━━━━━━━",
+      "📊 *MGB INVENTORY*",
+      "*LAPORAN PERBANDINGAN PRICELIST*",
+      "━━━━━━━━━━━━━━━━━━━━━━",
+      "",
+      "🏢 *INFORMASI LAPORAN*",
+      `Outlet: ${outletLabel}`,
+      `Supplier: ${supplierLabel}`,
+      `Periode A: ${a}`,
+      `Periode B: ${b}`,
+      "",
+      "━━━━━━━━━━━━━━━━━━━━━━",
+      "💰 *RINGKASAN PERBANDINGAN*",
+      "━━━━━━━━━━━━━━━━━━━━━━",
+      `Total Periode ${a}: *${rupiah(summary.totalA)}*`,
+      `Total Periode ${b}: *${rupiah(summary.totalB)}*`,
+      `Total Selisih: *${summary.diff > 0 ? "+" : summary.diff < 0 ? "-" : ""}${rupiah(Math.abs(summary.diff))}*`,
+      `Perubahan: *${summary.changePct === null ? "—" : `${summary.changePct > 0 ? "+" : ""}${summary.changePct.toFixed(2)}%`}*`,
+      `Status: ${status}`,
+      "",
+      `Total Qty Acuan: *${qty(summary.qtyRef)}*`,
+      `Jumlah Jenis Barang: *${summary.itemCount}*`,
+      "",
+      "━━━━━━━━━━━━━━━━━━━━━━",
+      "📦 *RINCIAN PER BARANG*",
+      "━━━━━━━━━━━━━━━━━━━━━━",
+      "",
+      detailRows.length
+        ? detailRows.join("\n\n")
+        : "Tidak ada data barang.",
+      "",
+      "━━━━━━━━━━━━━━━━━━━━━━",
+      "📝 *KETERANGAN PERHITUNGAN*",
+      "━━━━━━━━━━━━━━━━━━━━━━",
+      "• Qty acuan dapat disesuaikan secara manual.",
+      "• Total A = Qty Acuan × Harga A.",
+      "• Total B = Qty Acuan × Harga B.",
+      "• Selisih = Total B − Total A.",
+      "",
+      "_Laporan dibuat melalui MGB Inventory._",
+      "_Data mengikuti filter dan penyesuaian manual pada halaman laporan._",
+      "━━━━━━━━━━━━━━━━━━━━━━",
+    ].join("\n");
+  }, [
+    report,
+    suppliers,
+    supplierIds,
+    allRows,
+    summary,
+  ]);
+
+  const copyWhatsAppMessage = async () => {
+    if (!whatsappMessage) return;
+
+    try {
+      await navigator.clipboard.writeText(whatsappMessage);
+      setMessageCopied(true);
+      window.setTimeout(() => setMessageCopied(false), 2500);
+    } catch {
+      // Fallback untuk browser yang tidak mendukung Clipboard API.
+      const textarea = document.createElement("textarea");
+
+      textarea.value = whatsappMessage;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      textarea.style.left = "-9999px";
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
+
+      if (success) {
+        setMessageCopied(true);
+        window.setTimeout(() => setMessageCopied(false), 2500);
+      } else {
+        setError("Gagal menyalin pesan. Silakan coba kembali.");
+      }
+    }
+  };
 
   // =========================================================
   // EXPORT EXCEL
@@ -376,7 +559,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
   };
 
   // =========================================================
-  // EXPORT PDF - FORMAT MENGIKUTI FOTO ACUAN BSU
+  // EXPORT PDF
   // =========================================================
 
   const exportPdf = () => {
@@ -418,14 +601,11 @@ export default function PerbandinganHargaSupplierOutletPage() {
         ? "Mitra Garam Bogatama (All Outlet include Central Kitchen)"
         : `${report.outlet.name} (${report.outlet.code})`;
 
-    // Palet warna mengikuti gambar acuan:
-    // header hijau, garis tabel tipis, selisih merah/hijau.
     const C = {
       black: [25, 35, 30],
       green: [27, 91, 57],
       greenDark: [17, 76, 47],
       greenLight: [226, 239, 224],
-      greenPale: [242, 247, 239],
       line: [115, 145, 119],
       gray: [110, 110, 110],
       grayLight: [245, 245, 245],
@@ -446,9 +626,8 @@ export default function PerbandinganHargaSupplierOutletPage() {
     const setDraw = (color: number[]) =>
       doc.setDrawColor(color[0], color[1], color[2]);
 
-    // Format selisih PDF mengikuti gambar:
-    // negatif = periode B lebih mahal.
-    // positif = periode B lebih murah.
+    // Negatif = periode B lebih mahal.
+    // Positif = periode B lebih murah.
     const pdfDiff = (r: Row) => r.totalA - r.totalB;
 
     const fmtDiff = (v: number) =>
@@ -458,18 +637,12 @@ export default function PerbandinganHargaSupplierOutletPage() {
           ? money(v)
           : "0";
 
-    // Arah panah tetap berdasarkan perubahan harga.
     const direction = (v: number): "up" | "down" | "flat" =>
       v > 0 ? "up" : v < 0 ? "down" : "flat";
 
     const directionColor = (v: number) =>
       v > 0 ? C.red : v < 0 ? C.good : C.gray;
 
-    const directionBg = (v: number) =>
-      v > 0 ? C.redBg : v < 0 ? C.goodBg : C.grayLight;
-
-    // Panah vektor untuk hasil cetak PDF.
-    // Panah tidak menggunakan glyph/font sehingga tetap tajam.
     const drawArrow = (
       x: number,
       y: number,
@@ -498,54 +671,30 @@ export default function PerbandinganHargaSupplierOutletPage() {
       }
     };
 
-    // =====================================================
-    // HEADER LAPORAN
-    // =====================================================
-
+    // HEADER
     setText(C.black);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-
     doc.text("Perbandingan Pricelist", left, 12);
 
-    doc.setFont("helvetica", "bold");
     doc.setFontSize(9);
+    doc.text(`Periode: ${a} & ${b}`, left, 18);
 
-    doc.text(
-      `Periode: ${a} & ${b}`,
-      left,
-      18
-    );
-
-    // Informasi perusahaan dan outlet.
-    doc.setFont("helvetica", "bold");
     doc.setFontSize(7.5);
-
     doc.text(outletLabel, left, 26);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(6.5);
     setText(C.gray);
+    doc.text(`Supplier: ${supplierLabel}`, left, 30);
 
-    doc.text(
-      `Supplier: ${supplierLabel}`,
-      left,
-      30
-    );
-
-    // =====================================================
-    // KOTAK RINGKASAN KANAN ATAS
-    // =====================================================
-
+    // SUMMARY BOX
     const boxW = 72;
     const boxH = 16;
     const boxX = pageW - right - boxW;
     const boxY = 5;
 
-    const summaryPct =
-      summary.changePct === null
-        ? 0
-        : summary.changePct;
+    const summaryPct = summary.changePct ?? 0;
 
     const summaryLabel =
       summary.diff > 0
@@ -557,7 +706,6 @@ export default function PerbandinganHargaSupplierOutletPage() {
     setFill(C.white);
     setDraw(C.black);
     doc.setLineWidth(0.3);
-
     doc.rect(boxX, boxY, boxW, boxH, "FD");
 
     setFill(C.greenLight);
@@ -566,13 +714,9 @@ export default function PerbandinganHargaSupplierOutletPage() {
     setText(C.black);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(6);
-
-    doc.text(
-      "Rincian:",
-      boxX + boxW - 2,
-      boxY + 2.8,
-      { align: "right" }
-    );
+    doc.text("Rincian:", boxX + boxW - 2, boxY + 2.8, {
+      align: "right",
+    });
 
     setDraw(C.black);
     doc.line(boxX, boxY + 4, boxX + boxW, boxY + 4);
@@ -580,52 +724,36 @@ export default function PerbandinganHargaSupplierOutletPage() {
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(6);
-
-    doc.text(
-      "Selisih (nominal)",
-      boxX + 2,
-      boxY + 8
-    );
-
-    doc.text(
-      summaryLabel,
-      boxX + 2,
-      boxY + 14
-    );
+    doc.text("Selisih (nominal)", boxX + 2, boxY + 8);
+    doc.text(summaryLabel, boxX + 2, boxY + 14);
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(7);
+    doc.text(money(Math.abs(summary.diff)), boxX + boxW - 2, boxY + 8, {
+      align: "right",
+    });
 
-    doc.text(
-      money(Math.abs(summary.diff)),
-      boxX + boxW - 2,
-      boxY + 8,
-      { align: "right" }
-    );
-
-    doc.setTextColor(
-      summary.diff > 0 ? C.red[0] : C.good[0],
-      summary.diff > 0 ? C.red[1] : C.good[1],
-      summary.diff > 0 ? C.red[2] : C.good[2]
+    setText(
+      summary.diff > 0
+        ? C.red
+        : summary.diff < 0
+          ? C.good
+          : C.gray
     );
 
     doc.text(
-      `${summaryPct > 0 ? "" : ""}${Math.abs(summaryPct).toFixed(2)}%`,
+      `${summaryPct > 0 ? "+" : ""}${summaryPct.toFixed(2)}%`,
       boxX + boxW - 2,
       boxY + 14,
       { align: "right" }
     );
 
-    // =====================================================
-    // GRAND TOTAL DI ATAS TABEL
-    // =====================================================
-
+    // GRAND TOTAL
     const totalY = 36;
     const halfW = tableW / 2;
 
     setFill(C.greenLight);
     setDraw(C.line);
-
     doc.setLineWidth(0.25);
 
     doc.rect(left, totalY, halfW, 7, "FD");
@@ -635,96 +763,58 @@ export default function PerbandinganHargaSupplierOutletPage() {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(7);
 
-    doc.text(
-      `Grand Total ${a}:`,
-      left + 3,
-      totalY + 4.6
-    );
+    doc.text(`Grand Total ${a}:`, left + 3, totalY + 4.6);
+    doc.text(money(summary.totalA), left + halfW - 3, totalY + 4.6, {
+      align: "right",
+    });
 
-    doc.text(
-      money(summary.totalA),
-      left + halfW - 3,
-      totalY + 4.6,
-      { align: "right" }
-    );
+    doc.text(`Grand Total ${b}:`, left + halfW + 3, totalY + 4.6);
+    doc.text(money(summary.totalB), pageW - right - 3, totalY + 4.6, {
+      align: "right",
+    });
 
-    doc.text(
-      `Grand Total ${b}:`,
-      left + halfW + 3,
-      totalY + 4.6
-    );
-
-    doc.text(
-      money(summary.totalB),
-      pageW - right - 3,
-      totalY + 4.6,
-      { align: "right" }
-    );
-
-    // Keterangan kecil seperti catatan pada gambar.
     setText(C.red);
     doc.setFont("helvetica", "italic");
     doc.setFontSize(5.8);
 
     doc.text(
-      "* Quantity diambil dari periode pembanding dan digunakan untuk menghitung kedua total.",
+      "* Quantity acuan mengikuti nilai Qty yang ditampilkan dan dapat diedit secara manual.",
       left,
       46
     );
 
-    // =====================================================
-    // HEADER TABEL
-    // =====================================================
-
+    // TABLE HEADER
     const head = [
       [
         {
           content: "No.",
           rowSpan: 2,
-          styles: {
-            halign: "center",
-            valign: "middle",
-          },
+          styles: { halign: "center", valign: "middle" },
         },
         {
           content: "Nama Barang",
           rowSpan: 2,
-          styles: {
-            halign: "left",
-            valign: "middle",
-          },
+          styles: { halign: "left", valign: "middle" },
         },
         {
-          content: "Qty",
+          content: "Qty Acuan",
           rowSpan: 2,
-          styles: {
-            halign: "right",
-            valign: "middle",
-          },
+          styles: { halign: "right", valign: "middle" },
         },
         {
           content: "Unit",
           rowSpan: 2,
-          styles: {
-            halign: "center",
-            valign: "middle",
-          },
+          styles: { halign: "center", valign: "middle" },
         },
         {
           content: a.toUpperCase(),
           colSpan: 2,
-          styles: {
-            halign: "center",
-            valign: "middle",
-          },
+          styles: { halign: "center", valign: "middle" },
         },
         {
           content: b.toUpperCase(),
           colSpan: 2,
-          styles: {
-            halign: "center",
-            valign: "middle",
-          },
+          styles: { halign: "center", valign: "middle" },
         },
         {
           content: "Selisih",
@@ -737,16 +827,10 @@ export default function PerbandinganHargaSupplierOutletPage() {
           },
         },
       ],
-      [
-        "Harga",
-        "Total",
-        "Harga",
-        "Total",
-      ],
+      ["Harga", "Total", "Harga", "Total"],
     ];
 
-    // Seluruh barang digunakan pada PDF.
-    // Tidak terpengaruh pencarian tabel di halaman.
+    // PDF menggunakan seluruh barang dan nilai Qty/Harga terbaru.
     const pdfRows = allRows;
 
     const body = pdfRows.map((r, i) => [
@@ -768,60 +852,32 @@ export default function PerbandinganHargaSupplierOutletPage() {
         {
           content: "GRAND TOTAL",
           colSpan: 2,
-          styles: {
-            halign: "left",
-            fontStyle: "bold",
-          },
+          styles: { halign: "left", fontStyle: "bold" },
         },
         {
           content: qty(summary.qtyRef),
-          styles: {
-            halign: "right",
-            fontStyle: "bold",
-          },
+          styles: { halign: "right", fontStyle: "bold" },
         },
-        {
-          content: "",
-        },
-        {
-          content: "",
-        },
+        { content: "" },
+        { content: "" },
         {
           content: money(summary.totalA),
-          styles: {
-            halign: "right",
-            fontStyle: "bold",
-          },
+          styles: { halign: "right", fontStyle: "bold" },
         },
-        {
-          content: "",
-        },
+        { content: "" },
         {
           content: money(summary.totalB),
-          styles: {
-            halign: "right",
-            fontStyle: "bold",
-          },
+          styles: { halign: "right", fontStyle: "bold" },
         },
         {
           content: fmtDiff(grandDiff),
-          styles: {
-            halign: "right",
-            fontStyle: "bold",
-          },
+          styles: { halign: "right", fontStyle: "bold" },
         },
       ],
     ];
 
-    // Lebar proporsional mengikuti tabel contoh.
-    const widths = [
-      8, 64, 17, 12, 25, 31, 25, 31, 30,
-    ];
-
-    const widthsTotal = widths.reduce(
-      (sum, value) => sum + value,
-      0
-    );
+    const widths = [8, 64, 17, 12, 25, 31, 25, 31, 30];
+    const widthsTotal = widths.reduce((sum, value) => sum + value, 0);
 
     const columnStyles = Object.fromEntries(
       widths.map((value, i) => [
@@ -838,10 +894,6 @@ export default function PerbandinganHargaSupplierOutletPage() {
       ])
     );
 
-    // =====================================================
-    // RENDER TABEL
-    // =====================================================
-
     autoTable(doc, {
       startY: 49,
       head,
@@ -850,7 +902,6 @@ export default function PerbandinganHargaSupplierOutletPage() {
       showFoot: "lastPage",
       showHead: "everyPage",
       theme: "grid",
-
       tableWidth: tableW,
 
       margin: {
@@ -863,14 +914,12 @@ export default function PerbandinganHargaSupplierOutletPage() {
       styles: {
         font: "helvetica",
         fontSize: 6.4,
-
         cellPadding: {
           top: 1.15,
           right: 1.3,
           bottom: 1.15,
           left: 1.3,
         },
-
         textColor: C.black,
         lineColor: C.line,
         lineWidth: 0.12,
@@ -904,7 +953,6 @@ export default function PerbandinganHargaSupplierOutletPage() {
       columnStyles,
 
       didParseCell: (data) => {
-        // Header bulan.
         if (data.section === "head") {
           if ([4, 5, 6, 7].includes(data.column.index)) {
             data.cell.styles.fillColor = C.greenLight;
@@ -912,14 +960,12 @@ export default function PerbandinganHargaSupplierOutletPage() {
             data.cell.styles.fontStyle = "bold";
           }
 
-          // Selisih menggunakan header kuning.
           if (data.column.index === 8) {
             data.cell.styles.fillColor = C.yellow;
             data.cell.styles.textColor = C.black;
           }
         }
 
-        // Kolom selisih.
         if (
           data.section === "body" &&
           data.column.index === 8
@@ -927,7 +973,6 @@ export default function PerbandinganHargaSupplierOutletPage() {
           const r = pdfRows[data.row.index];
           const difference = pdfDiff(r);
 
-          // Selisih negatif = B lebih mahal.
           data.cell.styles.fillColor =
             difference < 0
               ? C.redBg
@@ -944,7 +989,6 @@ export default function PerbandinganHargaSupplierOutletPage() {
 
           data.cell.styles.fontStyle = "bold";
           data.cell.styles.halign = "right";
-
           data.cell.styles.cellPadding = {
             top: 1.15,
             right: 5,
@@ -953,7 +997,6 @@ export default function PerbandinganHargaSupplierOutletPage() {
           };
         }
 
-        // Grand total.
         if (
           data.section === "foot" &&
           data.column.index === 8
@@ -976,7 +1019,6 @@ export default function PerbandinganHargaSupplierOutletPage() {
         }
       },
 
-      // Panah tetap ditampilkan pada setiap baris.
       didDrawCell: (data) => {
         if (
           data.section === "body" &&
@@ -984,28 +1026,22 @@ export default function PerbandinganHargaSupplierOutletPage() {
         ) {
           const r = pdfRows[data.row.index];
 
-          // Arah panah berdasarkan perubahan harga B terhadap A.
-          const dir = direction(r.diff);
-          const color = directionColor(r.diff);
-
-          const x = data.cell.x + 2.5;
-          const y =
-            data.cell.y + data.cell.height / 2;
-
-          drawArrow(x, y, dir, color, 1.5);
+          drawArrow(
+            data.cell.x + 2.5,
+            data.cell.y + data.cell.height / 2,
+            direction(r.diff),
+            directionColor(r.diff),
+            1.5
+          );
         }
 
         if (
           data.section === "foot" &&
           data.column.index === 8
         ) {
-          const x = data.cell.x + 2.5;
-          const y =
-            data.cell.y + data.cell.height / 2;
-
           drawArrow(
-            x,
-            y,
+            data.cell.x + 2.5,
+            data.cell.y + data.cell.height / 2,
             direction(summary.diff),
             directionColor(summary.diff),
             1.6
@@ -1013,27 +1049,17 @@ export default function PerbandinganHargaSupplierOutletPage() {
         }
       },
 
-      // Footer setiap halaman.
       didDrawPage: () => {
         setDraw(C.line);
         doc.setLineWidth(0.2);
 
-        doc.line(
-          left,
-          pageH - 9,
-          pageW - right,
-          pageH - 9
-        );
+        doc.line(left, pageH - 9, pageW - right, pageH - 9);
 
         setText(C.gray);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(6);
 
-        doc.text(
-          "MGB INVENTORY",
-          left,
-          pageH - 4.5
-        );
+        doc.text("MGB INVENTORY", left, pageH - 4.5);
 
         doc.text(
           "PERBANDINGAN PRICELIST",
@@ -1091,7 +1117,9 @@ export default function PerbandinganHargaSupplierOutletPage() {
             </h1>
 
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Harga otomatis berasal dari harga penerimaan outlet (OutletReceiptItem). Harga tiap barang juga bisa Anda isi manual, termasuk untuk periode yang belum memiliki transaksi.
+              Bandingkan harga penerimaan supplier dengan penyesuaian
+              Qty dan harga secara manual. Seluruh perhitungan,
+              ringkasan, dan export mengikuti nilai terbaru.
             </p>
           </div>
 
@@ -1102,6 +1130,23 @@ export default function PerbandinganHargaSupplierOutletPage() {
             >
               <RefreshCw size={16} />
               Refresh
+            </button>
+
+            <button
+              onClick={copyWhatsAppMessage}
+              disabled={!report || loading}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                messageCopied
+                  ? "bg-emerald-600"
+                  : "bg-[#16734b] hover:bg-[#125d3d]"
+              }`}
+            >
+              {messageCopied ? (
+                <ClipboardCheck size={17} />
+              ) : (
+                <Copy size={17} />
+              )}
+              {messageCopied ? "Pesan Tersalin" : "Salin Pesan"}
             </button>
 
             <button
@@ -1466,10 +1511,9 @@ export default function PerbandinganHargaSupplierOutletPage() {
           </div>
 
           <p className="mt-3 text-xs text-slate-400">
-            Qty acuan hanya mengambil Qty periode pembanding (
-            {periodLabel(Number(monthB), Number(yearB))}). Kedua
-            total memakai Qty acuan yang sama. Selisih = Total
-            periode pembanding dikurangi Total periode sebelumnya.
+            Qty acuan otomatis mengikuti Qty periode pembanding.
+            Anda dapat mengubah Qty secara manual pada tabel.
+            Kedua total akan menggunakan Qty yang sama.
           </p>
         </section>
 
@@ -1543,7 +1587,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {[
                 {
-                  label: `Total ${MONTHS[report.periodA.month - 1]} (Qty acuan ${MONTHS[report.periodB.month - 1]})`,
+                  label: `Total ${MONTHS[report.periodA.month - 1]} (Qty Acuan ${MONTHS[report.periodB.month - 1]})`,
                   value: rupiah(summary.totalA),
                   sub: `Qty acuan ${qty(summary.qtyRef)}`,
                 },
@@ -1616,7 +1660,8 @@ export default function PerbandinganHargaSupplierOutletPage() {
                   </h3>
 
                   <p className="text-xs text-slate-500">
-                    Kedua total menggunakan qty penerimaan aktual. Jika periode B belum memiliki penerimaan, qty periode A menjadi basis.
+                    Qty dan harga dapat diedit. Semua total dan
+                    selisih langsung dihitung ulang.
                   </p>
                 </div>
 
@@ -1626,7 +1671,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[1120px] border-collapse text-sm">
+                <table className="w-full min-w-[1250px] border-collapse text-sm">
                   <thead>
                     <tr className="bg-slate-100 text-[11px] uppercase tracking-wide text-slate-600 dark:bg-[#123a30] dark:text-slate-300">
                       <th rowSpan={2} className="px-3 py-3 text-center">
@@ -1643,9 +1688,9 @@ export default function PerbandinganHargaSupplierOutletPage() {
 
                       <th
                         rowSpan={2}
-                        className="border-l border-slate-200 px-3 py-3 text-right dark:border-[#245446]"
+                        className="border-l border-slate-200 px-3 py-3 text-center dark:border-[#245446]"
                       >
-                        Qty Diterima (aktual)
+                        Qty Acuan
                       </th>
 
                       <th
@@ -1714,44 +1759,102 @@ export default function PerbandinganHargaSupplierOutletPage() {
                           {r.unit}
                         </td>
 
-                        <td className="border-l border-slate-100 px-3 py-3 text-right tabular-nums dark:border-[#245446]">
-                          {qty(r.qtyRef)}
+                        {/* QTY EDITABLE */}
+                        <td className="border-l border-slate-100 px-3 py-2 text-right dark:border-[#245446]">
+                          <input
+                            type="number"
+                            min="0"
+                            step="any"
+                            value={
+                              manualQtys[r.barangId] ??
+                              String(
+                                n(r.qtyRef)
+                              )
+                            }
+                            onChange={(e) =>
+                              setManualQty(
+                                r.barangId,
+                                e.target.value
+                              )
+                            }
+                            className="w-28 rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-2 text-right text-xs font-bold text-emerald-800 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-800 dark:bg-[#071b17] dark:text-emerald-300"
+                            aria-label={`Qty acuan ${r.name}`}
+                          />
+
+                          <div className="mt-1 text-center text-[9px] text-emerald-600 dark:text-emerald-400">
+                            Editable
+                          </div>
                         </td>
 
+                        {/* HARGA A */}
                         <td className="px-3 py-2 text-right tabular-nums">
                           <input
                             type="number"
                             min="0"
                             step="any"
-                            value={manualPrices[r.barangId]?.a ?? String(report.rows.find((x) => x.barangId === r.barangId)?.priceA ?? 0)}
-                            onChange={(e) => setManualPrice(r.barangId, "a", e.target.value)}
-                            className="w-32 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-xs dark:border-[#245446] dark:bg-[#071b17]"
+                            value={
+                              manualPrices[r.barangId]?.a ??
+                              String(
+                                report.rows.find(
+                                  (x) => x.barangId === r.barangId
+                                )?.priceA ?? 0
+                              )
+                            }
+                            onChange={(e) =>
+                              setManualPrice(
+                                r.barangId,
+                                "a",
+                                e.target.value
+                              )
+                            }
+                            className="w-32 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-xs outline-none focus:border-emerald-500 dark:border-[#245446] dark:bg-[#071b17]"
                             aria-label={`Harga periode ${periodLabel(report.periodA.month, report.periodA.year)} ${r.name}`}
                           />
-                          <div className="mt-1 text-[9px] text-slate-400">Otomatis / manual</div>
+
+                          <div className="mt-1 text-[9px] text-slate-400">
+                            Otomatis / manual
+                          </div>
                         </td>
 
                         <td className="px-3 py-3 text-right font-medium tabular-nums">
                           {money(r.totalA)}
                         </td>
 
+                        {/* HARGA B */}
                         <td className="border-l border-slate-100 px-3 py-2 text-right tabular-nums dark:border-[#245446]">
                           <input
                             type="number"
                             min="0"
                             step="any"
-                            value={manualPrices[r.barangId]?.b ?? String(report.rows.find((x) => x.barangId === r.barangId)?.priceB ?? 0)}
-                            onChange={(e) => setManualPrice(r.barangId, "b", e.target.value)}
-                            className="w-32 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-xs dark:border-[#245446] dark:bg-[#071b17]"
+                            value={
+                              manualPrices[r.barangId]?.b ??
+                              String(
+                                report.rows.find(
+                                  (x) => x.barangId === r.barangId
+                                )?.priceB ?? 0
+                              )
+                            }
+                            onChange={(e) =>
+                              setManualPrice(
+                                r.barangId,
+                                "b",
+                                e.target.value
+                              )
+                            }
+                            className="w-32 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-xs outline-none focus:border-emerald-500 dark:border-[#245446] dark:bg-[#071b17]"
                             aria-label={`Harga periode ${periodLabel(report.periodB.month, report.periodB.year)} ${r.name}`}
                           />
-                          <div className="mt-1 text-[9px] text-slate-400">Otomatis / manual</div>
+
+                          <div className="mt-1 text-[9px] text-slate-400">
+                            Otomatis / manual
+                          </div>
                         </td>
 
                         <td className="px-3 py-3 text-right font-medium tabular-nums">
                           {money(r.totalB)}
                         </td>
 
+                        {/* SELISIH */}
                         <td
                           className={`border-l border-slate-100 px-3 py-3 text-right font-bold tabular-nums dark:border-[#245446] ${
                             r.diff > 0
@@ -1815,10 +1918,72 @@ export default function PerbandinganHargaSupplierOutletPage() {
               </div>
             </div>
 
+            {/* WHATSAPP MESSAGE PREVIEW */}
+            <section className="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm dark:border-[#245446] dark:bg-[#0d2821]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 bg-emerald-50/70 p-4 dark:border-[#245446] dark:bg-[#123a30]">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                    <MessageCircle size={21} />
+                  </div>
+
+                  <div>
+                    <h3 className="font-extrabold">
+                      Pesan Laporan WhatsApp
+                    </h3>
+
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Pesan profesional siap dibagikan.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={copyWhatsAppMessage}
+                  disabled={!whatsappMessage}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition disabled:opacity-40 ${
+                    messageCopied
+                      ? "bg-emerald-600"
+                      : "bg-[#16734b] hover:bg-[#125d3d]"
+                  }`}
+                >
+                  {messageCopied ? (
+                    <ClipboardCheck size={16} />
+                  ) : (
+                    <Copy size={16} />
+                  )}
+                  {messageCopied ? "Berhasil Disalin" : "Salin Pesan"}
+                </button>
+              </div>
+
+              <div className="p-4">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                    Preview Pesan
+                  </span>
+
+                  <span className="text-[10px] text-slate-400">
+                    {allRows.length} item · Mengikuti data terbaru
+                  </span>
+                </div>
+
+                <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-xs leading-relaxed text-slate-700 dark:border-[#245446] dark:bg-[#071b17] dark:text-slate-300">
+                  {whatsappMessage}
+                </pre>
+
+                <p className="mt-3 flex items-center gap-2 text-[11px] text-slate-400">
+                  <CheckCheck size={14} className="text-emerald-500" />
+                  Pesan mengikuti Qty dan harga yang sudah Anda edit,
+                  termasuk seluruh rincian barang.
+                </p>
+              </div>
+            </section>
+
             <p className="text-xs text-slate-400">
               Rumus: Total A = Qty acuan × Harga A. Total B =
               Qty acuan × Harga B. Perubahan = Total B − Total A.
-              Qty acuan selalu menggunakan Qty periode pembanding.
+              Qty acuan dapat diubah secara manual dan otomatis
+              memperbarui seluruh perhitungan serta hasil export.
             </p>
           </>
         )}

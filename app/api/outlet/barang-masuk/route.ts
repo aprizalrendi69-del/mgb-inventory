@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
@@ -61,6 +62,39 @@ async function getCurrentUser() {
 }
 
 // =====================================================
+// HELPER: NORMALISASI ANGKA
+// =====================================================
+
+function toNumber(value: any): number {
+  const result = Number(value ?? 0);
+
+  return Number.isFinite(result)
+    ? result
+    : 0;
+}
+
+// =====================================================
+// HELPER: HARGA TRANSFER
+//
+// Prioritas:
+// 1. unitPrice pada dokumen transfer.
+// 2. purchasePrice master barang jika unitPrice null.
+//
+// Nilai unitPrice = 0 tetap dianggap harga dokumen
+// yang valid, bukan dianggap belum tersedia.
+// =====================================================
+
+function getTransferUnitPrice(item: any): number {
+  if (item.unitPrice !== null && item.unitPrice !== undefined) {
+    return toNumber(item.unitPrice);
+  }
+
+  return toNumber(
+    item.barang?.purchasePrice
+  );
+}
+
+// =====================================================
 // GET OUTLET BARANG MASUK
 //
 // ADMIN / MANAGER
@@ -88,7 +122,11 @@ async function getCurrentUser() {
 // INVOICE SUPPLIER:
 // - Diambil dari OutletReceipt.invoiceNumber
 // - Relasi berdasarkan OutletReceipt.purchaseId
-// - Tidak menggunakan Purchase.number sebagai invoice
+//
+// TOTAL HARGA:
+// - Purchase = SUM seluruh subtotal item
+// - Transfer = SUM (qty × unitPrice)
+// - Transfer lama tanpa unitPrice menggunakan purchasePrice
 //
 // =====================================================
 
@@ -183,16 +221,13 @@ export async function GET(
         Number(outletIdParam);
 
       if (
-        !Number.isInteger(
-          parsedOutletId
-        ) ||
+        !Number.isInteger(parsedOutletId) ||
         parsedOutletId <= 0
       ) {
         return NextResponse.json(
           {
             success: false,
-            message:
-              "Outlet ID tidak valid",
+            message: "Outlet ID tidak valid",
           },
           {
             status: 400,
@@ -200,8 +235,7 @@ export async function GET(
         );
       }
 
-      selectedOutletId =
-        parsedOutletId;
+      selectedOutletId = parsedOutletId;
     }
 
     // ===================================================
@@ -210,18 +244,14 @@ export async function GET(
 
     let outletFilter: any = {};
 
-    if (
-      role === "OUTLET_ADMIN"
-    ) {
+    if (role === "OUTLET_ADMIN") {
       // -------------------------------------------------
       // OUTLET_ADMIN WAJIB MEMILIKI OUTLET
       // -------------------------------------------------
 
       if (
         !user.outletId ||
-        !Number.isInteger(
-          user.outletId
-        ) ||
+        !Number.isInteger(user.outletId) ||
         user.outletId <= 0
       ) {
         return NextResponse.json(
@@ -242,8 +272,7 @@ export async function GET(
 
       if (
         selectedOutletId !== null &&
-        selectedOutletId !==
-          user.outletId
+        selectedOutletId !== user.outletId
       ) {
         return NextResponse.json(
           {
@@ -258,20 +287,16 @@ export async function GET(
       }
 
       outletFilter = {
-        outletId:
-          user.outletId,
+        outletId: user.outletId,
       };
     } else {
       // -------------------------------------------------
       // ADMIN / MANAGER
       // -------------------------------------------------
 
-      if (
-        selectedOutletId !== null
-      ) {
+      if (selectedOutletId !== null) {
         outletFilter = {
-          outletId:
-            selectedOutletId,
+          outletId: selectedOutletId,
         };
       }
     }
@@ -280,22 +305,14 @@ export async function GET(
     // 7. FILTER TANGGAL
     // ===================================================
 
-    function buildDateFilter(
-      fieldName: string
-    ) {
+    function buildDateFilter(fieldName: string) {
       const filter: any = {};
 
       if (dateFrom) {
         const start =
-          new Date(
-            `${dateFrom}T00:00:00`
-          );
+          new Date(`${dateFrom}T00:00:00`);
 
-        if (
-          Number.isNaN(
-            start.getTime()
-          )
-        ) {
+        if (Number.isNaN(start.getTime())) {
           throw new Error(
             "Tanggal awal tidak valid"
           );
@@ -309,15 +326,9 @@ export async function GET(
 
       if (dateTo) {
         const end =
-          new Date(
-            `${dateTo}T23:59:59.999`
-          );
+          new Date(`${dateTo}T23:59:59.999`);
 
-        if (
-          Number.isNaN(
-            end.getTime()
-          )
-        ) {
+        if (Number.isNaN(end.getTime())) {
           throw new Error(
             "Tanggal akhir tidak valid"
           );
@@ -337,53 +348,48 @@ export async function GET(
     // ===================================================
 
     const purchaseDateFilter =
-      buildDateFilter(
-        "purchaseDate"
-      );
+      buildDateFilter("purchaseDate");
 
     // ===================================================
     // 9. PURCHASE OUTLET
     // ===================================================
 
     const purchases =
-      await prisma.outletPurchase.findMany(
-        {
-          where: {
-            ...outletFilter,
-            ...purchaseDateFilter,
-          },
+      await prisma.outletPurchase.findMany({
+        where: {
+          ...outletFilter,
+          ...purchaseDateFilter,
+        },
 
-          include: {
-            outlet: {
-              select: {
-                id: true,
-                code: true,
-                name: true,
-                active: true,
-              },
-            },
-
-            supplier: {
-              select: {
-                id: true,
-                code: true,
-                name: true,
-              },
-            },
-
-            items: {
-              include: {
-                barang: true,
-              },
+        include: {
+          outlet: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+              active: true,
             },
           },
 
-          orderBy: {
-            purchaseDate:
-              "desc",
+          supplier: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+            },
           },
-        }
-      );
+
+          items: {
+            include: {
+              barang: true,
+            },
+          },
+        },
+
+        orderBy: {
+          purchaseDate: "desc",
+        },
+      });
 
     // ===================================================
     // 10. VALIDASI PURCHASE
@@ -392,28 +398,23 @@ export async function GET(
     // ===================================================
 
     const validPurchases =
-      purchases.filter(
-        (purchase) => {
-          if (
-            !purchase.outlet ||
-            !purchase.outlet.active
-          ) {
-            return false;
-          }
-
-          return purchase.items.every(
-            (item) =>
-              item.barang &&
-              item.barang.source ===
-                "CENTRAL"
-          );
+      purchases.filter((purchase) => {
+        if (
+          !purchase.outlet ||
+          !purchase.outlet.active
+        ) {
+          return false;
         }
-      );
+
+        return purchase.items.every(
+          (item) =>
+            item.barang &&
+            item.barang.source === "CENTRAL"
+        );
+      });
 
     // ===================================================
     // 11. AMBIL INVOICE SUPPLIER
-    //
-    // Invoice supplier berasal dari OutletReceipt.
     //
     // OutletReceipt.purchaseId
     //          ↓
@@ -425,50 +426,37 @@ export async function GET(
 
     const purchaseIds =
       validPurchases.map(
-        (purchase) =>
-          purchase.id
+        (purchase) => purchase.id
       );
 
     const purchaseReceipts =
       purchaseIds.length > 0
-        ? await prisma.outletReceipt.findMany(
-            {
-              where: {
-                purchaseId: {
-                  in: purchaseIds,
-                },
+        ? await prisma.outletReceipt.findMany({
+            where: {
+              purchaseId: {
+                in: purchaseIds,
               },
+            },
 
-              select: {
-                purchaseId: true,
-                invoiceNumber: true,
-              },
+            select: {
+              purchaseId: true,
+              invoiceNumber: true,
+            },
 
-              orderBy: {
-                id: "desc",
-              },
-            }
-          )
+            orderBy: {
+              id: "desc",
+            },
+          })
         : [];
 
     // ===================================================
     // 12. MAP RECEIPT BY PURCHASE ID
-    //
-    // Jika ada lebih dari satu receipt untuk purchase
-    // yang sama, receipt terbaru dipakai.
     // ===================================================
 
     const receiptByPurchaseId =
-      new Map<
-        number,
-        string | null
-      >();
+      new Map<number, string | null>();
 
-    for (
-      const receipt of purchaseReceipts
-    ) {
-      // Receipt pertama adalah yang terbaru karena
-      // orderBy id desc.
+    for (const receipt of purchaseReceipts) {
       if (
         receiptByPurchaseId.has(
           receipt.purchaseId
@@ -478,8 +466,7 @@ export async function GET(
       }
 
       const invoiceNumber =
-        typeof receipt.invoiceNumber ===
-          "string"
+        typeof receipt.invoiceNumber === "string"
           ? receipt.invoiceNumber.trim()
           : "";
 
@@ -494,311 +481,245 @@ export async function GET(
     // ===================================================
 
     const purchaseData =
-      validPurchases.map(
-        (purchase) => {
+      validPurchases.map((purchase) => {
+        // ------------------------------------------------
+        // TOTAL QTY PURCHASE
+        // ------------------------------------------------
+
+        const totalItem =
+          purchase.items.reduce(
+            (total, item) =>
+              total + toNumber(item.qty),
+            0
+          );
+
+        // ------------------------------------------------
+        // TOTAL RECEIVED
+        // ------------------------------------------------
+
+        const totalReceived =
+          purchase.items.reduce(
+            (total, item) =>
+              total + toNumber(item.receivedQty),
+            0
+          );
+
+        // ------------------------------------------------
+        // TOTAL HARGA PURCHASE
+        //
+        // SUM seluruh subtotal item.
+        //
+        // Tidak menghitung ulang dari qty × price
+        // karena subtotal merupakan nilai transaksi
+        // yang tersimpan pada detail pembelian.
+        // ------------------------------------------------
+
+        const totalHarga =
+          purchase.items.reduce(
+            (total, item) =>
+              total + toNumber(item.subtotal),
+            0
+          );
+
+        // ------------------------------------------------
+        // STATUS
+        // ------------------------------------------------
+
+        let status =
+          String(purchase.status);
+
+        if (
+          totalReceived > 0 &&
+          totalReceived < totalItem
+        ) {
+          status = "PARTIAL";
+        }
+
+        if (
+          totalItem > 0 &&
+          totalReceived >= totalItem
+        ) {
+          status = "RECEIVED";
+        }
+
+        // ------------------------------------------------
+        // INVOICE SUPPLIER
+        // ------------------------------------------------
+
+        const invoiceNumber =
+          receiptByPurchaseId.get(
+            purchase.id
+          ) ?? null;
+
+        return {
+          id: `PURCHASE-${purchase.id}`,
+
+          sourceId: purchase.id,
+
+          sumber: "PURCHASE" as const,
+
+          jenisTransfer: null,
+
+          nomor: purchase.number,
+
+          invoiceNumber,
+
+          tanggal: purchase.purchaseDate,
+
+          status,
+
+          totalItem,
+
+          totalReceived,
+
+          // TOTAL HARGA DOKUMEN
+          totalHarga,
+
+          // Purchase tidak memiliki void.
+          hasVoid: false,
+
+          voidItemCount: 0,
+
+          voidTotalQty: 0,
+
           // ------------------------------------------------
-          // TOTAL QTY PURCHASE
+          // OUTLET
           // ------------------------------------------------
 
-          const totalItem =
-            purchase.items.reduce(
-              (
-                total,
-                item
-              ) =>
-                total +
-                Number(
-                  item.qty ?? 0
-                ),
-              0
-            );
+          outletId:
+            purchase.outlet?.id ?? null,
+
+          outlet: purchase.outlet
+            ? {
+                id: purchase.outlet.id,
+                code: purchase.outlet.code,
+                name: purchase.outlet.name,
+              }
+            : null,
+
+          sourceOutletId: null,
+
+          sourceOutlet: null,
+
+          destinationOutlet: purchase.outlet
+            ? {
+                id: purchase.outlet.id,
+                code: purchase.outlet.code,
+                name: purchase.outlet.name,
+              }
+            : null,
 
           // ------------------------------------------------
-          // TOTAL RECEIVED
+          // SUPPLIER
           // ------------------------------------------------
 
-          const totalReceived =
-            purchase.items.reduce(
-              (
-                total,
-                item
-              ) =>
-                total +
-                Number(
-                  item.receivedQty ??
-                    0
-                ),
-              0
-            );
+          supplier: purchase.supplier
+            ? {
+                id: purchase.supplier.id,
+                code: purchase.supplier.code,
+                name: purchase.supplier.name,
+              }
+            : null,
 
           // ------------------------------------------------
-          // STATUS
+          // PURCHASE DETAIL
           // ------------------------------------------------
 
-          let status =
-            String(
-              purchase.status
-            );
+          purchase: {
+            id: purchase.id,
 
-          if (
-            totalReceived > 0 &&
-            totalReceived <
-              totalItem
-          ) {
-            status =
-              "PARTIAL";
-          }
+            number: purchase.number,
 
-          if (
-            totalItem > 0 &&
-            totalReceived >=
-              totalItem
-          ) {
-            status =
-              "RECEIVED";
-          }
+            status: purchase.status,
 
-          // ------------------------------------------------
-          // INVOICE SUPPLIER
-          // ------------------------------------------------
+            purchaseDate: purchase.purchaseDate,
 
-          const invoiceNumber =
-            receiptByPurchaseId.get(
-              purchase.id
-            ) ?? null;
-
-          return {
-            id:
-              `PURCHASE-${purchase.id}`,
-
-            sourceId:
-              purchase.id,
-
-            sumber:
-              "PURCHASE" as const,
-
-            jenisTransfer:
-              null,
-
-            nomor:
-              purchase.number,
+            remarks: purchase.remarks,
 
             invoiceNumber,
 
-            tanggal:
-              purchase.purchaseDate,
+            // TOTAL HARGA DETAIL DOKUMEN
+            totalHarga,
+          },
 
-            status,
+          transfer: null,
 
-            totalItem,
+          // ------------------------------------------------
+          // ITEMS
+          // ------------------------------------------------
 
-            totalReceived,
+          items: purchase.items.map((item) => ({
+            id: item.id,
 
-            // Purchase tidak memiliki void.
-            hasVoid: false,
+            barangId: item.barangId,
 
-            voidItemCount: 0,
+            qty: toNumber(item.qty),
 
-            voidTotalQty: 0,
+            receivedQty: toNumber(item.receivedQty),
 
-            // ------------------------------------------------
-            // OUTLET
-            // ------------------------------------------------
+            price: toNumber(item.price),
 
-            outletId:
-              purchase.outlet?.id ??
-              null,
+            subtotal: toNumber(item.subtotal),
 
-            outlet:
-              purchase.outlet
-                ? {
-                    id:
-                      purchase
-                        .outlet.id,
+            voided: false,
 
-                    code:
-                      purchase
-                        .outlet.code,
+            voidedAt: null,
 
-                    name:
-                      purchase
-                        .outlet.name,
-                  }
-                : null,
+            voidReason: null,
 
-            sourceOutletId:
-              null,
-
-            sourceOutlet:
-              null,
-
-            destinationOutlet:
-              purchase.outlet
-                ? {
-                    id:
-                      purchase
-                        .outlet.id,
-
-                    code:
-                      purchase
-                        .outlet.code,
-
-                    name:
-                      purchase
-                        .outlet.name,
-                  }
-                : null,
-
-            // ------------------------------------------------
-            // SUPPLIER
-            // ------------------------------------------------
-
-            supplier:
-              purchase.supplier
-                ? {
-                    id:
-                      purchase
-                        .supplier.id,
-
-                    code:
-                      purchase
-                        .supplier.code,
-
-                    name:
-                      purchase
-                        .supplier.name,
-                  }
-                : null,
-
-            // ------------------------------------------------
-            // PURCHASE DETAIL
-            // ------------------------------------------------
-
-            purchase: {
-              id:
-                purchase.id,
-
-              number:
-                purchase.number,
-
-              status:
-                purchase.status,
-
-              purchaseDate:
-                purchase
-                  .purchaseDate,
-
-              remarks:
-                purchase.remarks,
-
-              invoiceNumber,
-            },
-
-            transfer:
-              null,
-
-            // ------------------------------------------------
-            // ITEMS
-            // ------------------------------------------------
-
-            items:
-              purchase.items.map(
-                (item) => ({
-                  id:
-                    item.id,
-
-                  barangId:
-                    item.barangId,
-
-                  qty:
-                    Number(
-                      item.qty ?? 0
-                    ),
-
-                  receivedQty:
-                    Number(
-                      item.receivedQty ??
-                        0
-                    ),
-
-                  price:
-                    Number(
-                      item.price ?? 0
-                    ),
-
-                  subtotal:
-                    Number(
-                      item.subtotal ??
-                        0
-                    ),
-
-                  voided: false,
-
-                  voidedAt: null,
-
-                  voidReason: null,
-
-                  barang:
-                    item.barang,
-                })
-              ),
-          };
-        }
-      );
+            barang: item.barang,
+          })),
+        };
+      });
 
     // ===================================================
     // 14. TRANSFER DATE FILTER
     // ===================================================
 
     const transferDateFilter =
-      buildDateFilter(
-        "transferDate"
-      );
+      buildDateFilter("transferDate");
 
     // ===================================================
     // 15. OUTLET TRANSFER
     // ===================================================
 
     const transfers =
-      await prisma.outletTransfer.findMany(
-        {
-          where: {
-            ...outletFilter,
-            ...transferDateFilter,
-          },
+      await prisma.outletTransfer.findMany({
+        where: {
+          ...outletFilter,
+          ...transferDateFilter,
+        },
 
-          include: {
-            sourceOutlet: {
-              select: {
-                id: true,
-                code: true,
-                name: true,
-                active: true,
-              },
-            },
-
-            outlet: {
-              select: {
-                id: true,
-                code: true,
-                name: true,
-                active: true,
-              },
-            },
-
-            items: {
-              include: {
-                barang: true,
-              },
+        include: {
+          sourceOutlet: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+              active: true,
             },
           },
 
-          orderBy: {
-            transferDate:
-              "desc",
+          outlet: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+              active: true,
+            },
           },
-        }
-      );
+
+          items: {
+            include: {
+              barang: true,
+            },
+          },
+        },
+
+        orderBy: {
+          transferDate: "desc",
+        },
+      });
 
     // ===================================================
     // 16. VALIDASI TRANSFER
@@ -808,426 +729,329 @@ export async function GET(
     // ===================================================
 
     const validTransfers =
-      transfers.filter(
-        (transfer) => {
-          if (
-            !transfer.outlet ||
-            !transfer.outlet.active
-          ) {
-            return false;
+      transfers.filter((transfer) => {
+        if (
+          !transfer.outlet ||
+          !transfer.outlet.active
+        ) {
+          return false;
+        }
+
+        return transfer.items.every((item) => {
+          // ITEM VOID TETAP DITAMPILKAN
+
+          if (item.voided === true) {
+            return true;
           }
 
-          return transfer.items.every(
-            (item) => {
-              // --------------------------------------------
-              // ITEM VOID TETAP DITAMPILKAN
-              // --------------------------------------------
+          // ITEM NON-VOID HARUS CENTRAL
 
-              if (
-                item.voided === true
-              ) {
-                return true;
-              }
-
-              // --------------------------------------------
-              // ITEM NON-VOID HARUS CENTRAL
-              // --------------------------------------------
-
-              return (
-                item.barang &&
-                item.barang.source ===
-                  "CENTRAL"
-              );
-            }
+          return (
+            item.barang &&
+            item.barang.source === "CENTRAL"
           );
-        }
-      );
+        });
+      });
 
     // ===================================================
     // 17. MAP TRANSFER
     // ===================================================
 
     const transferData =
-      validTransfers.map(
-        (transfer) => {
-          // ------------------------------------------------
-          // TOTAL ITEM
-          //
-          // Total transaksi tetap memakai seluruh qty,
-          // termasuk item yang kemudian VOID.
-          // ------------------------------------------------
+      validTransfers.map((transfer) => {
+        // ------------------------------------------------
+        // TOTAL ITEM
+        //
+        // Tetap memakai seluruh qty, termasuk item VOID.
+        // ------------------------------------------------
 
-          const totalItem =
-            transfer.items.reduce(
-              (
-                total,
-                item
-              ) =>
+        const totalItem =
+          transfer.items.reduce(
+            (total, item) =>
+              total + toNumber(item.qty),
+            0
+          );
+
+        // ------------------------------------------------
+        // TOTAL RECEIVED
+        //
+        // ITEM VOID TIDAK BOLEH MENAMBAH RECEIVED.
+        // ------------------------------------------------
+
+        const totalReceived =
+          transfer.items.reduce(
+            (total, item) => {
+              if (item.voided === true) {
+                return total;
+              }
+
+              return (
                 total +
-                Number(
-                  item.qty ?? 0
-                ),
-              0
-            );
+                toNumber(item.receivedQty)
+              );
+            },
+            0
+          );
 
-          // ------------------------------------------------
-          // TOTAL RECEIVED
-          //
-          // ITEM VOID TIDAK BOLEH MENAMBAH RECEIVED.
-          //
-          // Untuk menjaga keamanan walaupun data lama
-          // memiliki receivedQty pada item VOID, kita
-          // eksplisit mengecualikan item tersebut.
-          // ------------------------------------------------
+        // ------------------------------------------------
+        // VOID
+        // ------------------------------------------------
 
-          const totalReceived =
-            transfer.items.reduce(
-              (
-                total,
-                item
-              ) => {
-                if (
-                  item.voided === true
-                ) {
-                  return total;
-                }
+        const voidItems =
+          transfer.items.filter(
+            (item) => item.voided === true
+          );
 
-                return (
-                  total +
-                  Number(
-                    item.receivedQty ??
-                      0
-                  )
-                );
-              },
-              0
-            );
+        const voidItemCount =
+          voidItems.length;
 
-          // ------------------------------------------------
-          // VOID
-          // ------------------------------------------------
+        const voidTotalQty =
+          voidItems.reduce(
+            (total, item) =>
+              total + toNumber(item.qty),
+            0
+          );
 
-          const voidItems =
-            transfer.items.filter(
-              (item) =>
-                item.voided === true
-            );
+        const hasVoid =
+          voidItemCount > 0;
 
-          const voidItemCount =
-            voidItems.length;
+        // ------------------------------------------------
+        // STATUS
+        // ------------------------------------------------
 
-          const voidTotalQty =
-            voidItems.reduce(
-              (
-                total,
-                item
-              ) =>
+        const activeTotalItem =
+          transfer.items.reduce(
+            (total, item) => {
+              if (item.voided === true) {
+                return total;
+              }
+
+              return (
                 total +
-                Number(
-                  item.qty ?? 0
-                ),
-              0
-            );
+                toNumber(item.qty)
+              );
+            },
+            0
+          );
 
-          const hasVoid =
-            voidItemCount > 0;
+        let status =
+          String(transfer.status);
+
+        if (
+          activeTotalItem > 0 &&
+          totalReceived > 0 &&
+          totalReceived < activeTotalItem
+        ) {
+          status = "PARTIAL";
+        }
+
+        if (
+          activeTotalItem > 0 &&
+          totalReceived >= activeTotalItem
+        ) {
+          status = "RECEIVED";
+        }
+
+        // ------------------------------------------------
+        // TRANSAKSI YANG SELURUH ITEM-NYA VOID
+        // ------------------------------------------------
+
+        if (
+          activeTotalItem <= 0 &&
+          hasVoid
+        ) {
+          status = "VOID";
+        }
+
+        // ------------------------------------------------
+        // JENIS TRANSFER
+        // ------------------------------------------------
+
+        const jenisTransfer =
+          transfer.sourceOutletId
+            ? "OUTLET_TO_OUTLET"
+            : "WAREHOUSE_TO_OUTLET";
+
+        // ------------------------------------------------
+        // MAP ITEM TRANSFER
+        //
+        // Harga dokumen menjadi sumber utama.
+        // Jika unitPrice belum tersedia, gunakan
+        // purchasePrice master barang.
+        // ------------------------------------------------
+
+        const mappedItems =
+          transfer.items.map((item) => {
+            const qty =
+              toNumber(item.qty);
+
+            const price =
+              getTransferUnitPrice(item);
+
+            const receivedQty =
+              item.voided === true
+                ? 0
+                : toNumber(item.receivedQty);
+
+            const subtotal =
+              qty * price;
+
+            return {
+              id: item.id,
+
+              barangId: item.barangId,
+
+              qty,
+
+              receivedQty,
+
+              // VOID INFO
+              voided: item.voided === true,
+
+              voidedAt: item.voidedAt,
+
+              voidReason: item.voidReason,
+
+              // HARGA ITEM
+              price,
+
+              unitPrice: price,
+
+              // SUBTOTAL ITEM
+              subtotal,
+
+              barang: item.barang,
+            };
+          });
+
+        // ------------------------------------------------
+        // TOTAL HARGA TRANSFER
+        //
+        // SUM (qty × unitPrice) seluruh item.
+        //
+        // Menggunakan harga yang sama dengan hasil
+        // mapping detail agar total dan subtotal
+        // selalu konsisten.
+        //
+        // Item VOID tetap masuk total dokumen karena
+        // total ini merepresentasikan nilai seluruh
+        // detail transaksi transfer.
+        // ------------------------------------------------
+
+        const totalHarga =
+          mappedItems.reduce(
+            (total, item) =>
+              total + item.subtotal,
+            0
+          );
+
+        return {
+          id: `TRANSFER-${transfer.id}`,
+
+          sourceId: transfer.id,
+
+          sumber: "TRANSFER" as const,
+
+          jenisTransfer,
+
+          nomor: transfer.number,
+
+          invoiceNumber: null,
+
+          tanggal: transfer.transferDate,
+
+          status,
+
+          totalItem,
+
+          totalReceived,
+
+          // TOTAL HARGA DOKUMEN
+          totalHarga,
+
+          // VOID SUMMARY
+          hasVoid,
+
+          voidItemCount,
+
+          voidTotalQty,
 
           // ------------------------------------------------
-          // STATUS
-          //
-          // Jika ada VOID, status dihitung berdasarkan
-          // qty yang benar-benar masih aktif.
-          //
-          // Contoh:
-          // qty 10
-          // void 2
-          // received 8
-          //
-          // => RECEIVED
+          // SOURCE OUTLET
           // ------------------------------------------------
 
-          const activeTotalItem =
-            transfer.items.reduce(
-              (
-                total,
-                item
-              ) => {
-                if (
-                  item.voided === true
-                ) {
-                  return total;
-                }
+          sourceOutletId:
+            transfer.sourceOutletId ?? null,
 
-                return (
-                  total +
-                  Number(
-                    item.qty ?? 0
-                  )
-                );
-              },
-              0
-            );
-
-          let status =
-            String(
-              transfer.status
-            );
-
-          if (
-            activeTotalItem > 0 &&
-            totalReceived > 0 &&
-            totalReceived <
-              activeTotalItem
-          ) {
-            status =
-              "PARTIAL";
-          }
-
-          if (
-            activeTotalItem > 0 &&
-            totalReceived >=
-              activeTotalItem
-          ) {
-            status =
-              "RECEIVED";
-          }
+          sourceOutlet: transfer.sourceOutlet
+            ? {
+                id: transfer.sourceOutlet.id,
+                code: transfer.sourceOutlet.code,
+                name: transfer.sourceOutlet.name,
+              }
+            : null,
 
           // ------------------------------------------------
-          // TRANSAKSI YANG SELURUH ITEM-NYA VOID
+          // DESTINATION OUTLET
           // ------------------------------------------------
 
-          if (
-            activeTotalItem <= 0 &&
-            hasVoid
-          ) {
-            status = "VOID";
-          }
+          outletId:
+            transfer.outlet?.id ?? null,
+
+          outlet: transfer.outlet
+            ? {
+                id: transfer.outlet.id,
+                code: transfer.outlet.code,
+                name: transfer.outlet.name,
+              }
+            : null,
+
+          destinationOutlet: transfer.outlet
+            ? {
+                id: transfer.outlet.id,
+                code: transfer.outlet.code,
+                name: transfer.outlet.name,
+              }
+            : null,
+
+          supplier: null,
+
+          purchase: null,
 
           // ------------------------------------------------
-          // JENIS TRANSFER
+          // TRANSFER DETAIL
           // ------------------------------------------------
 
-          const jenisTransfer =
-            transfer.sourceOutletId
-              ? "OUTLET_TO_OUTLET"
-              : "WAREHOUSE_TO_OUTLET";
+          transfer: {
+            id: transfer.id,
 
-          return {
-            id:
-              `TRANSFER-${transfer.id}`,
+            number: transfer.number,
 
-            sourceId:
-              transfer.id,
+            status: transfer.status,
 
-            sumber:
-              "TRANSFER" as const,
+            transferDate: transfer.transferDate,
+
+            remarks: transfer.remarks,
+
+            sourceOutletId:
+              transfer.sourceOutletId,
+
+            destinationOutletId:
+              transfer.outletId,
 
             jenisTransfer,
 
-            nomor:
-              transfer.number,
+            // TOTAL HARGA DETAIL DOKUMEN
+            totalHarga,
+          },
 
-            invoiceNumber:
-              null,
+          // ------------------------------------------------
+          // ITEMS
+          // ------------------------------------------------
 
-            tanggal:
-              transfer.transferDate,
-
-            status,
-
-            totalItem,
-
-            totalReceived,
-
-            // ------------------------------------------------
-            // VOID SUMMARY
-            // ------------------------------------------------
-
-            hasVoid,
-
-            voidItemCount,
-
-            voidTotalQty,
-
-            // ------------------------------------------------
-            // SOURCE OUTLET
-            // ------------------------------------------------
-
-            sourceOutletId:
-              transfer.sourceOutletId ??
-              null,
-
-            sourceOutlet:
-              transfer.sourceOutlet
-                ? {
-                    id:
-                      transfer
-                        .sourceOutlet.id,
-
-                    code:
-                      transfer
-                        .sourceOutlet.code,
-
-                    name:
-                      transfer
-                        .sourceOutlet.name,
-                  }
-                : null,
-
-            // ------------------------------------------------
-            // DESTINATION OUTLET
-            // ------------------------------------------------
-
-            outletId:
-              transfer.outlet?.id ??
-              null,
-
-            outlet:
-              transfer.outlet
-                ? {
-                    id:
-                      transfer
-                        .outlet.id,
-
-                    code:
-                      transfer
-                        .outlet.code,
-
-                    name:
-                      transfer
-                        .outlet.name,
-                  }
-                : null,
-
-            destinationOutlet:
-              transfer.outlet
-                ? {
-                    id:
-                      transfer
-                        .outlet.id,
-
-                    code:
-                      transfer
-                        .outlet.code,
-
-                    name:
-                      transfer
-                        .outlet.name,
-                  }
-                : null,
-
-            supplier:
-              null,
-
-            purchase:
-              null,
-
-            // ------------------------------------------------
-            // TRANSFER DETAIL
-            // ------------------------------------------------
-
-            transfer: {
-              id:
-                transfer.id,
-
-              number:
-                transfer.number,
-
-              status:
-                transfer.status,
-
-              transferDate:
-                transfer
-                  .transferDate,
-
-              remarks:
-                transfer.remarks,
-
-              sourceOutletId:
-                transfer
-                  .sourceOutletId,
-
-              destinationOutletId:
-                transfer.outletId,
-
-              jenisTransfer,
-            },
-
-            // ------------------------------------------------
-            // ITEMS
-            // ------------------------------------------------
-
-            items:
-              transfer.items.map(
-                (item) => {
-                  // Harga transfer yang diinput pada halaman Transfer Antar Outlet
-                  // disimpan di OutletTransferItem.unitPrice.
-                  // Gunakan harga dokumen sebagai sumber utama, lalu fallback
-                  // ke purchasePrice hanya untuk dokumen transfer lama yang
-                  // belum memiliki unitPrice.
-                  const transferUnitPrice =
-                    Number(item.unitPrice ?? 0);
-
-                  const price =
-                    transferUnitPrice > 0
-                      ? transferUnitPrice
-                      : Number(
-                          item.barang
-                            ?.purchasePrice ??
-                            0
-                        );
-
-                  const qty =
-                    Number(
-                      item.qty ?? 0
-                    );
-
-                  const receivedQty =
-                    item.voided === true
-                      ? 0
-                      : Number(
-                          item.receivedQty ??
-                            0
-                        );
-
-                  return {
-                    id:
-                      item.id,
-
-                    barangId:
-                      item.barangId,
-
-                    qty,
-
-                    receivedQty,
-
-                    // ----------------------------------------
-                    // VOID INFO
-                    // ----------------------------------------
-
-                    voided:
-                      item.voided ===
-                      true,
-
-                    voidedAt:
-                      item.voidedAt,
-
-                    voidReason:
-                      item.voidReason,
-
-                    price,
-
-                    subtotal:
-                      qty * price,
-
-                    barang:
-                      item.barang,
-                  };
-                }
-              ),
-          };
-        }
-      );
+          items: mappedItems,
+        };
+      });
 
     // ===================================================
     // 18. GABUNG PURCHASE + TRANSFER
@@ -1238,12 +1062,8 @@ export async function GET(
       ...transferData,
     ].sort(
       (a, b) =>
-        new Date(
-          b.tanggal
-        ).getTime() -
-        new Date(
-          a.tanggal
-        ).getTime()
+        new Date(b.tanggal).getTime() -
+        new Date(a.tanggal).getTime()
     );
 
     // ===================================================
@@ -1254,17 +1074,13 @@ export async function GET(
       success: true,
 
       user: {
-        id:
-          user.id,
+        id: user.id,
 
-        fullname:
-          user.fullname,
+        fullname: user.fullname,
 
-        role:
-          user.role,
+        role: user.role,
 
-        outletId:
-          user.outletId,
+        outletId: user.outletId,
       },
 
       filters: {
@@ -1273,11 +1089,9 @@ export async function GET(
             ? user.outletId
             : selectedOutletId,
 
-        dateFrom:
-          dateFrom || null,
+        dateFrom: dateFrom || null,
 
-        dateTo:
-          dateTo || null,
+        dateTo: dateTo || null,
       },
 
       data,

@@ -77,6 +77,14 @@ type BarangMasuk = {
   totalItem: number;
   totalReceived: number;
 
+  // Nilai total dokumen dari API barang masuk.
+  // Mendukung beberapa nama field agar kompatibel dengan response API.
+  totalHarga?: number | string | null;
+  totalAmount?: number | string | null;
+  grandTotal?: number | string | null;
+  totalPrice?: number | string | null;
+  totalNilai?: number | string | null;
+
   hasVoid?: boolean;
   voidItemCount?: number;
   voidTotalQty?: number;
@@ -969,6 +977,48 @@ export default function OutletBarangMasukPage() {
     ).padStart(2, "0")}-${String(
       date.getDate()
     ).padStart(2, "0")}`;
+  }
+
+  function formatRupiah(
+    value: number | string | null | undefined
+  ) {
+    const amount = Number(value);
+
+    if (!Number.isFinite(amount)) {
+      return "-";
+    }
+
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0,
+    }).format(amount);
+  }
+
+  function getDocumentTotal(item: BarangMasuk) {
+    const candidates = [
+      item.totalHarga,
+      item.totalAmount,
+      item.grandTotal,
+      item.totalPrice,
+      item.totalNilai,
+    ];
+
+    for (const candidate of candidates) {
+      if (
+        candidate !== null &&
+        candidate !== undefined &&
+        candidate !== ""
+      ) {
+        const amount = Number(candidate);
+
+        if (Number.isFinite(amount)) {
+          return amount;
+        }
+      }
+    }
+
+    return null;
   }
 
   function formatDate(
@@ -2643,7 +2693,10 @@ export default function OutletBarangMasukPage() {
                     Outlet Tujuan
                   </th>
                   <th className="px-5 py-4 text-center text-[10px] font-black uppercase tracking-wider text-slate-400">
-                    Total
+                    Total Qty
+                  </th>
+                  <th className="px-5 py-4 text-right text-[10px] font-black uppercase tracking-wider text-slate-400">
+                    Total Harga
                   </th>
                   <th className="px-5 py-4 text-center text-[10px] font-black uppercase tracking-wider text-slate-400">
                     Diterima
@@ -2751,6 +2804,9 @@ export default function OutletBarangMasukPage() {
                           item.totalReceived ??
                             0
                         );
+
+                      const documentTotal =
+                        getDocumentTotal(item);
 
                       const progress =
                         totalItem > 0
@@ -2878,6 +2934,19 @@ export default function OutletBarangMasukPage() {
 
                               <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
                                 Qty
+                              </span>
+                            </div>
+                          </td>
+
+                          <td className="px-5 py-5 text-right align-top">
+                            <div className="inline-flex min-w-[150px] flex-col items-end rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2">
+                              <span className="text-sm font-black tabular-nums text-emerald-800">
+                                {documentTotal === null
+                                  ? "-"
+                                  : formatRupiah(documentTotal)}
+                              </span>
+                              <span className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-600/70">
+                                Nilai dokumen
                               </span>
                             </div>
                           </td>

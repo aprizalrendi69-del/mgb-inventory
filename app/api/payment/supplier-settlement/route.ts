@@ -65,6 +65,11 @@ type AllocationPlan = {
  * - Nomor pembayaran dialokasikan sekaligus dalam satu blok.
  * - Semua perubahan dilakukan dalam satu transaksi.
  *
+ * Notifikasi:
+ * - Purchase Pusat: ADMIN pusat.
+ * - Purchase Outlet: ADMIN pusat dan OUTLET_ADMIN outlet terkait.
+ * - OUTLET_ADMIN outlet lain tidak menerima notifikasi.
+ *
  * Catatan:
  * - Tidak menggunakan compound selector type_period.
  * - Tidak membaca ulang payable yang sudah diambil.
@@ -205,6 +210,7 @@ export async function POST(req: NextRequest) {
               select: {
                 id: true,
                 number: true,
+                outletId: true,
                 outlet: {
                   select: {
                     name: true,
@@ -289,18 +295,6 @@ export async function POST(req: NextRequest) {
 
         // -------------------------------------------------
         // 3. ALOKASIKAN NOMOR PEMBAYARAN SEKALIGUS
-        // -------------------------------------------------
-        //
-        // Sebelumnya:
-        // - upsert dipanggil berulang kali untuk setiap invoice.
-        // - menggunakan selector type_period yang belum
-        //   dikenali Prisma Client.
-        //
-        // Sekarang:
-        // - cari berdasarkan field biasa type dan period.
-        // - update satu kali untuk seluruh nomor.
-        // - tidak menggunakan compound selector.
-        //
         // -------------------------------------------------
 
         const period = getPaymentPeriod(paymentDate);
@@ -417,8 +411,110 @@ export async function POST(req: NextRequest) {
             },
           });
 
+          // -------------------------------------------------
+          // 6. NOTIFIKASI PEMBAYARAN HUTANG
+          // -------------------------------------------------
+          //
+          // PURCHASE PUSAT:
+          // - ADMIN pusat menerima notifikasi.
+          // - OUTLET_ADMIN tidak menerima notifikasi.
+          //
+          // PURCHASE OUTLET:
+          // - ADMIN pusat menerima notifikasi.
+          // - OUTLET_ADMIN outlet terkait menerima notifikasi.
+          // - OUTLET_ADMIN outlet lain tidak menerima.
+          //
+          // Notifikasi dibuat per invoice yang menerima alokasi.
+          // -------------------------------------------------
+
+          const isOutletPurchase = Boolean(payable.outletPurchase);
+          const isCentralPurchase = Boolean(payable.purchase);
+
+          if (isOutletPurchase || isCentralPurchase) {
+            const targetOutletId =
+              payable.outletPurchase?.outletId ?? null;
+
+            const notificationRecipients = await tx.user.findMany({
+              where: {
+                active: true,
+                OR: isOutletPurchase
+                  ? [
+                      { role: "ADMIN" },
+                      {
+                        role: "OUTLET_ADMIN",
+                        outletId: targetOutletId!,
+                      },
+                    ]
+                  : [
+                      { role: "ADMIN" },
+                    ],
+              },
+              select: {
+                id: true,
+              },
+            });
+
+            if (notificationRecipients.length > 0) {
+              const supplierName = supplier.name;
+
+              const purchaseNumber =
+                payable.outletPurchase?.number ??
+                payable.purchase?.number ??
+                `PO-${payable.id}`;
+
+              const invoiceNumber =
+                payable.invoiceNumber ?? purchaseNumber;
+
+              const isPaid = plan.newOutstanding <= 0;
+
+              const currency = (value: number) =>
+                new Intl.NumberFormat("id-ID", {
+                  style: "currency",
+                  currency: "IDR",
+                  maximumFractionDigits: 0,
+                }).format(value);
+
+              const outletName =
+                payable.outletPurchase?.outlet?.name ?? null;
+
+              const sourceLabel = isOutletPurchase
+                ? `Purchase Outlet${outletName ? ` ${outletName}` : ""}`
+                : "Purchase Pusat";
+
+              const title = isPaid
+                ? `Hutang ${sourceLabel} Lunas`
+                : `Pembayaran Hutang ${sourceLabel}`;
+
+              const message =
+                `${supplierName} • ${purchaseNumber} • Invoice ${invoiceNumber}. ` +
+                `Pembayaran ${currency(plan.allocation)} berhasil dicatat. ` +
+                `Sisa hutang ${currency(plan.newOutstanding)}.`;
+
+              const notificationLink = isOutletPurchase
+                ? `/purchase-payable?outletPurchaseId=${payable.outletPurchase.id}`
+                : "/purchase-payable";
+
+              await tx.notificationEvent.createMany({
+                data: notificationRecipients.map((recipient) => ({
+                  userId: recipient.id,
+                  actorId: user.id,
+                  type: "PAYABLE_PAYMENT",
+                  title,
+                  message,
+                  link: notificationLink,
+
+                  ...(isOutletPurchase
+                    ? {
+                        outletPurchaseId: payable.outletPurchase.id,
+                      }
+                    : {}),
+                })),
+              });
+            }
+          }
+
           // -----------------------------------------------
-          // 6. RIWAYAT PEMBAYARAN
+          // 7. RIWAYAT PEMBAYARAN
           // -----------------------------------------------
 
           const sourceNumber =
@@ -447,7 +543,7 @@ export async function POST(req: NextRequest) {
           });
 
           // -----------------------------------------------
-          // 7. HASIL ALOKASI
+          // 8. HASIL ALOKASI
           // -----------------------------------------------
 
           allocations.push({

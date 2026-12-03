@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
@@ -73,14 +74,19 @@ function parseTransferDate(value: unknown): Date | null {
     return null;
   }
 
-  if (year < 1000 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+  if (year < 1000 || month < 1 || month > 12 || day < 1 || day > 31) {
+    return null;
+  }
 
   const date = new Date(Date.UTC(year, month - 1, day));
+
   if (
     date.getUTCFullYear() !== year ||
     date.getUTCMonth() !== month - 1 ||
     date.getUTCDate() !== day
-  ) return null;
+  ) {
+    return null;
+  }
 
   return date;
 }
@@ -98,6 +104,7 @@ export async function GET() {
 
     const role = String(user.role ?? "").toUpperCase();
     const isOutletAdmin = role === "OUTLET_ADMIN";
+
     if (!isCentralRole(role) && !isOutletAdmin) {
       return fail("Akses transfer ditolak", 403);
     }
@@ -150,13 +157,21 @@ export async function GET() {
           (sum, item) => sum + Number(item.qty || 0),
           0,
         );
+
         const totalReceived = transfer.items.reduce(
           (sum, item) => sum + Number(item.receivedQty || 0),
           0,
         );
+
         let status = transfer.status;
-        if (totalReceived > 0 && totalReceived < totalQty) status = "PARTIAL";
-        if (totalQty > 0 && totalReceived >= totalQty) status = "RECEIVED";
+
+        if (totalReceived > 0 && totalReceived < totalQty) {
+          status = "PARTIAL";
+        }
+
+        if (totalQty > 0 && totalReceived >= totalQty) {
+          status = "RECEIVED";
+        }
 
         const sourceOutlet = transfer.sourceOutlet
           ? {
@@ -166,6 +181,7 @@ export async function GET() {
               active: transfer.sourceOutlet.active,
             }
           : null;
+
         const destinationOutlet = transfer.outlet
           ? {
               id: transfer.outlet.id,
@@ -181,7 +197,8 @@ export async function GET() {
           sourceOutletId: transfer.sourceOutletId,
           outletId: transfer.outletId,
           sourceOutlet,
-          destinationOutlet: destinationOutlet,
+          destinationOutlet,
+
           // Alias kompatibilitas frontend lama
           outlet: destinationOutlet
             ? {
@@ -190,6 +207,7 @@ export async function GET() {
                 name: destinationOutlet.name,
               }
             : null,
+
           transferDate: transfer.transferDate,
           status,
           remarks: transfer.remarks,
@@ -198,6 +216,7 @@ export async function GET() {
           totalQty,
           totalReceived,
           remainingQty: Math.max(0, totalQty - totalReceived),
+
           items: transfer.items.map((item) => ({
             id: item.id,
             transferId: item.transferId,
@@ -222,6 +241,12 @@ export async function GET() {
 
 // =====================================================
 // POST - BUAT TRANSFER ANTAR OUTLET
+//
+// PRIORITAS HARGA:
+// 1. Barang.purchasePrice (MASTER BARANG PUSAT)
+// 2. item.unitPrice (FRONTEND)
+// 3. OutletStock.averageCost
+// 4. 0
 // =====================================================
 export async function POST(req: NextRequest) {
   try {
@@ -229,12 +254,17 @@ export async function POST(req: NextRequest) {
     if (!user) return fail("Tidak login", 401);
 
     const role = String(user.role ?? "").toUpperCase();
+
     if (!isCentralRole(role) && role !== "OUTLET_ADMIN") {
       return fail("Anda tidak memiliki akses membuat transfer", 403);
     }
-    if (!user.outletId) return fail("User tidak memiliki outlet asal", 400);
+
+    if (!user.outletId) {
+      return fail("User tidak memiliki outlet asal", 400);
+    }
 
     const sourceOutletId = Number(user.outletId);
+
     if (!Number.isInteger(sourceOutletId) || sourceOutletId <= 0) {
       return fail("Outlet asal tidak valid", 400);
     }
@@ -242,9 +272,11 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const destinationOutletId = Number(body.destinationOutletId);
     const items: unknown[] = Array.isArray(body.items) ? body.items : [];
-    const remarks = typeof body.remarks === "string" ? body.remarks.trim() : null;
+    const remarks =
+      typeof body.remarks === "string" ? body.remarks.trim() : null;
 
     const transferDate = parseTransferDate(body?.transferDate);
+
     if (!transferDate) {
       return fail(
         "Tanggal transfer wajib diisi dengan tanggal yang valid (format YYYY-MM-DD)",
@@ -255,7 +287,11 @@ export async function POST(req: NextRequest) {
     if (!Number.isInteger(destinationOutletId) || destinationOutletId <= 0) {
       return fail("Outlet tujuan wajib dipilih", 400);
     }
-    if (items.length === 0) return fail("Barang transfer wajib diisi", 400);
+
+    if (items.length === 0) {
+      return fail("Barang transfer wajib diisi", 400);
+    }
+
     if (sourceOutletId === destinationOutletId) {
       return fail("Outlet tujuan tidak boleh sama dengan outlet asal", 400);
     }
@@ -271,34 +307,59 @@ export async function POST(req: NextRequest) {
       }),
     ]);
 
-    if (!sourceOutlet?.active) return fail("Outlet asal tidak ditemukan atau tidak aktif", 400);
-    if (!destinationOutlet?.active) return fail("Outlet tujuan tidak ditemukan atau tidak aktif", 404);
+    if (!sourceOutlet?.active) {
+      return fail("Outlet asal tidak ditemukan atau tidak aktif", 400);
+    }
 
-    const validatedItems: { barangId: number; qty: number; unitPrice?: number }[] = [];
+    if (!destinationOutlet?.active) {
+      return fail("Outlet tujuan tidak ditemukan atau tidak aktif", 404);
+    }
+
+    const validatedItems: {
+      barangId: number;
+      qty: number;
+      unitPrice?: number;
+    }[] = [];
+
     for (const raw of items) {
-      const item = raw as { barangId?: unknown; qty?: unknown; unitPrice?: unknown };
+      const item = raw as {
+        barangId?: unknown;
+        qty?: unknown;
+        unitPrice?: unknown;
+      };
+
       const barangId = Number(item?.barangId);
       const qty = Number(item?.qty);
+
       if (!Number.isInteger(barangId) || barangId <= 0) {
         return fail("Barang tidak valid", 400);
       }
+
       if (!Number.isFinite(qty) || qty <= 0) {
         return fail("Qty barang harus lebih dari 0", 400);
       }
+
       const rawPrice = item.unitPrice;
-      const unitPrice = rawPrice === undefined || rawPrice === null || rawPrice === ""
-        ? undefined
-        : Number(rawPrice);
-      if (unitPrice !== undefined && (!Number.isFinite(unitPrice) || unitPrice < 0)) {
+
+      const unitPrice =
+        rawPrice === undefined || rawPrice === null || rawPrice === ""
+          ? undefined
+          : Number(rawPrice);
+
+      if (
+        unitPrice !== undefined &&
+        (!Number.isFinite(unitPrice) || unitPrice < 0)
+      ) {
         return fail("Harga barang harus berupa angka nol atau lebih", 400);
       }
-      validatedItems.push({ barangId, qty, unitPrice });
+
+      validatedItems.push({
+        barangId,
+        qty,
+        unitPrice,
+      });
     }
 
-    const grouped = new Map<number, number>();
-    for (const item of validatedItems) {
-      grouped.set(item.barangId, (grouped.get(item.barangId) ?? 0) + item.qty);
-    }
     const finalItems = validatedItems.map((item) => ({
       barangId: item.barangId,
       qty: item.qty,
@@ -307,6 +368,7 @@ export async function POST(req: NextRequest) {
 
     const result = await prisma.$transaction(async (tx) => {
       const now = new Date();
+
       const stockData: {
         barangId: number;
         qty: number;
@@ -340,18 +402,60 @@ export async function POST(req: NextRequest) {
             },
           },
         });
-        if (!stock) throw new Error(`Barang ID ${item.barangId} tidak tersedia di outlet ${sourceOutlet.name}`);
-        if (!stock.barang.active) throw new Error(`Barang ${stock.barang.name} sudah tidak aktif`);
+
+        if (!stock) {
+          throw new Error(
+            `Barang ID ${item.barangId} tidak tersedia di outlet ${sourceOutlet.name}`,
+          );
+        }
+
+        if (!stock.barang.active) {
+          throw new Error(`Barang ${stock.barang.name} sudah tidak aktif`);
+        }
+
         if (stock.barang.source !== "CENTRAL") {
-          throw new Error(`Barang ${stock.barang.name} bukan barang CENTRAL dan tidak dapat ditransfer`);
+          throw new Error(
+            `Barang ${stock.barang.name} bukan barang CENTRAL dan tidak dapat ditransfer`,
+          );
         }
 
         const stockBefore = Number(stock.stock);
+
         if (stockBefore < item.qty) {
           throw new Error(
             `Stok ${stock.barang.name} tidak mencukupi. Tersedia: ${stockBefore} ${stock.barang.unit}, transfer: ${item.qty} ${stock.barang.unit}`,
           );
         }
+
+        // =====================================================
+        // REVISI UTAMA: PRIORITAS HARGA MASTER BARANG PUSAT
+        // =====================================================
+
+        const masterPurchasePrice = Number(
+          stock.barang.purchasePrice ?? 0,
+        );
+
+        const frontendPrice =
+          item.unitPrice !== undefined
+            ? Number(item.unitPrice)
+            : 0;
+
+        const outletAverageCost = Number(
+          stock.averageCost ?? 0,
+        );
+
+        // Harga Master Barang Pusat selalu menjadi prioritas.
+        // Harga frontend dan averageCost hanya fallback jika
+        // harga Master Barang Pusat belum tersedia (> 0).
+        const finalUnitPrice =
+          masterPurchasePrice > 0
+            ? masterPurchasePrice
+            : frontendPrice > 0
+              ? frontendPrice
+              : outletAverageCost > 0
+                ? outletAverageCost
+                : 0;
+
         stockData.push({
           barangId: item.barangId,
           qty: item.qty,
@@ -360,21 +464,37 @@ export async function POST(req: NextRequest) {
           stockAfter: stockBefore - item.qty,
           barangName: stock.barang.name,
           unit: stock.barang.unit,
-          averageCost: Number(
-            item.unitPrice !== undefined
-              ? item.unitPrice
-              : stock.averageCost || stock.barang.purchasePrice || 0
-          ),
+
+          // Harga yang digunakan seluruh proses transfer.
+          averageCost: finalUnitPrice,
         });
       }
 
-      const period = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const period = `${now.getFullYear()}${String(
+        now.getMonth() + 1,
+      ).padStart(2, "0")}`;
+
       const counter = await tx.documentNumber.upsert({
-        where: { type_period: { type: "OUTLET_TRANSFER", period } },
-        update: { lastNumber: { increment: 1 } },
-        create: { type: "OUTLET_TRANSFER", prefix: "OT", period, lastNumber: 1 },
+        where: {
+          type_period: {
+            type: "OUTLET_TRANSFER",
+            period,
+          },
+        },
+        update: {
+          lastNumber: { increment: 1 },
+        },
+        create: {
+          type: "OUTLET_TRANSFER",
+          prefix: "OT",
+          period,
+          lastNumber: 1,
+        },
       });
-      const number = `${counter.prefix}-${period}-${String(counter.lastNumber).padStart(4, "0")}`;
+
+      const number = `${counter.prefix}-${period}-${String(
+        counter.lastNumber,
+      ).padStart(4, "0")}`;
 
       const transfer = await tx.outletTransfer.create({
         data: {
@@ -384,30 +504,50 @@ export async function POST(req: NextRequest) {
           transferDate,
           status: "SENT",
           remarks,
+
           items: {
-            // Simpan harga yang benar-benar dipakai pada dokumen transfer.
-            // Prioritas: harga yang diinput saat transfer, lalu averageCost stok
-            // outlet asal, lalu purchasePrice master barang.
             create: finalItems.map((item, index) => ({
               barangId: item.barangId,
               qty: item.qty,
+
+              // Snapshot harga Master Barang Pusat.
               unitPrice: stockData[index]?.averageCost ?? 0,
+
               receivedQty: 0,
             })),
           },
         },
         include: {
-          items: { include: { barang: true } },
-          sourceOutlet: { select: { id: true, code: true, name: true } },
-          outlet: { select: { id: true, code: true, name: true } },
+          items: {
+            include: {
+              barang: true,
+            },
+          },
+          sourceOutlet: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+            },
+          },
+          outlet: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+            },
+          },
         },
       });
 
       for (const item of stockData) {
         await tx.outletStock.update({
           where: { id: item.stockId },
-          data: { stock: item.stockAfter },
+          data: {
+            stock: item.stockAfter,
+          },
         });
+
         await tx.stockMutation.create({
           data: {
             outletId: sourceOutlet.id,
@@ -420,6 +560,8 @@ export async function POST(req: NextRequest) {
             description: `Transfer keluar ${number}: ${sourceOutlet.name} → ${destinationOutlet.name}`,
           },
         });
+
+        // StockCard menggunakan harga Master Barang Pusat.
         await tx.stockCard.create({
           data: {
             barangId: item.barangId,
@@ -438,7 +580,11 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      const totalQty = finalItems.reduce((sum, item) => sum + item.qty, 0);
+      const totalQty = finalItems.reduce(
+        (sum, item) => sum + item.qty,
+        0,
+      );
+
       await tx.history.create({
         data: {
           transactionType: "STOCK_OUT",
@@ -447,18 +593,27 @@ export async function POST(req: NextRequest) {
           description: `Transfer antar outlet ${number}: ${sourceOutlet.name} → ${destinationOutlet.name}. Total ${totalQty} item.`,
         },
       });
-      return { transfer, totalQty };
+
+      return {
+        transfer,
+        totalQty,
+      };
     });
 
-    // Pemberitahuan penerima dibuat setelah transaksi stok berhasil.
+    // =====================================================
+    // NOTIFIKASI PENERIMA
+    // =====================================================
     const recipients = await prisma.user.findMany({
       where: {
         outletId: result.transfer.outletId,
         active: true,
         id: { not: user.id },
       },
-      select: { id: true },
+      select: {
+        id: true,
+      },
     });
+
     if (recipients.length) {
       await prisma.notificationEvent.createMany({
         data: recipients.map((recipient) => ({
@@ -466,7 +621,9 @@ export async function POST(req: NextRequest) {
           actorId: user.id,
           type: "TRANSFER_RELEASED",
           title: "Transfer barang dikirim",
-          message: `${result.transfer.number} • ${result.transfer.sourceOutlet?.name ?? "Outlet asal"} → ${result.transfer.outlet.name}`,
+          message: `${result.transfer.number} • ${
+            result.transfer.sourceOutlet?.name ?? "Outlet asal"
+          } → ${result.transfer.outlet.name}`,
           link: `/outlet/barang-masuk/TRANSFER-${result.transfer.id}`,
           transferId: result.transfer.id,
         })),
@@ -474,10 +631,12 @@ export async function POST(req: NextRequest) {
     }
 
     const totalQty = result.totalQty;
+
     return NextResponse.json(
       {
         success: true,
         message: "Transfer antar outlet berhasil dibuat",
+
         data: {
           id: result.transfer.id,
           number: result.transfer.number,
@@ -491,6 +650,7 @@ export async function POST(req: NextRequest) {
           totalQty,
           totalReceived: 0,
           remainingQty: totalQty,
+
           items: result.transfer.items.map((item) => ({
             id: item.id,
             transferId: item.transferId,
@@ -498,7 +658,10 @@ export async function POST(req: NextRequest) {
             qty: Number(item.qty),
             unitPrice: Number(item.unitPrice || 0),
             receivedQty: Number(item.receivedQty),
-            remainingQty: Math.max(0, Number(item.qty) - Number(item.receivedQty)),
+            remainingQty: Math.max(
+              0,
+              Number(item.qty) - Number(item.receivedQty),
+            ),
             barang: {
               id: item.barang.id,
               code: item.barang.code,
@@ -512,7 +675,13 @@ export async function POST(req: NextRequest) {
     );
   } catch (error) {
     console.error("POST OUTLET TRANSFER ERROR:", error);
-    return fail(error instanceof Error ? error.message : "Gagal membuat transfer antar outlet", 500);
+
+    return fail(
+      error instanceof Error
+        ? error.message
+        : "Gagal membuat transfer antar outlet",
+      500,
+    );
   }
 }
 
@@ -528,13 +697,22 @@ export async function DELETE(req: NextRequest) {
 
     const role = String(user.role ?? "").toUpperCase();
     const isOutletAdmin = role === "OUTLET_ADMIN";
+
     if (!isCentralRole(role) && !isOutletAdmin) {
       return fail("Akses hapus transfer ditolak", 403);
     }
 
-    const pathId = req.nextUrl.pathname.split("/").filter(Boolean).at(-1) ?? "";
-    const rawId = (req.nextUrl.searchParams.get("id") ?? pathId).trim();
-    const transferId = Number(rawId.replace(/^TRANSFER-/i, ""));
+    const pathId =
+      req.nextUrl.pathname.split("/").filter(Boolean).at(-1) ?? "";
+
+    const rawId = (
+      req.nextUrl.searchParams.get("id") ?? pathId
+    ).trim();
+
+    const transferId = Number(
+      rawId.replace(/^TRANSFER-/i, ""),
+    );
+
     if (!Number.isInteger(transferId) || transferId <= 0) {
       return fail("ID transfer tidak valid", 400);
     }
@@ -543,28 +721,65 @@ export async function DELETE(req: NextRequest) {
       const transfer = await tx.outletTransfer.findUnique({
         where: { id: transferId },
         include: {
-          sourceOutlet: { select: { id: true, code: true, name: true } },
-          outlet: { select: { id: true, code: true, name: true } },
+          sourceOutlet: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+            },
+          },
+          outlet: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+            },
+          },
           items: {
             include: {
-              barang: { select: { id: true, name: true, unit: true } },
+              barang: {
+                select: {
+                  id: true,
+                  name: true,
+                  unit: true,
+                },
+              },
             },
           },
         },
       });
 
-      if (!transfer) throw new Error("Transfer tidak ditemukan");
+      if (!transfer) {
+        throw new Error("Transfer tidak ditemukan");
+      }
+
       if (!transfer.sourceOutletId || !transfer.sourceOutlet) {
         throw new Error("Transfer ini bukan transfer antar outlet");
       }
-      if (isOutletAdmin && Number(user.outletId) !== transfer.sourceOutletId) {
-        throw new Error("Anda hanya dapat menghapus transfer yang dibuat dari outlet Anda");
+
+      if (
+        isOutletAdmin &&
+        Number(user.outletId) !== transfer.sourceOutletId
+      ) {
+        throw new Error(
+          "Anda hanya dapat menghapus transfer yang dibuat dari outlet Anda",
+        );
       }
+
       if (String(transfer.status).toUpperCase() !== "SENT") {
-        throw new Error("Hanya transfer berstatus SENT yang dapat dihapus");
+        throw new Error(
+          "Hanya transfer berstatus SENT yang dapat dihapus",
+        );
       }
-      if (transfer.items.some((item) => Number(item.receivedQty || 0) !== 0)) {
-        throw new Error("Transfer sudah diterima sebagian/seluruhnya dan tidak dapat dihapus");
+
+      if (
+        transfer.items.some(
+          (item) => Number(item.receivedQty || 0) !== 0,
+        )
+      ) {
+        throw new Error(
+          "Transfer sudah diterima sebagian/seluruhnya dan tidak dapat dihapus",
+        );
       }
 
       const reversalRows: {
@@ -577,8 +792,11 @@ export async function DELETE(req: NextRequest) {
 
       for (const item of transfer.items) {
         const qty = Number(item.qty);
+
         if (!Number.isFinite(qty) || qty <= 0) {
-          throw new Error(`Qty transfer untuk ${item.barang.name} tidak valid`);
+          throw new Error(
+            `Qty transfer untuk ${item.barang.name} tidak valid`,
+          );
         }
 
         const stock = await tx.outletStock.findUnique({
@@ -589,16 +807,22 @@ export async function DELETE(req: NextRequest) {
             },
           },
         });
+
         if (!stock) {
-          throw new Error(`Stok ${item.barang.name} tidak ditemukan di outlet asal; pembatalan dihentikan`);
+          throw new Error(
+            `Stok ${item.barang.name} tidak ditemukan di outlet asal; pembatalan dihentikan`,
+          );
         }
 
         const stockBefore = Number(stock.stock || 0);
         const stockAfter = stockBefore + qty;
         const unitCost = Number(stock.averageCost || 0);
+
         await tx.outletStock.update({
           where: { id: stock.id },
-          data: { stock: stockAfter },
+          data: {
+            stock: stockAfter,
+          },
         });
 
         await tx.stockMutation.create({
@@ -613,6 +837,7 @@ export async function DELETE(req: NextRequest) {
             description: `Pembatalan transfer ${transfer.number}; stok dikembalikan ke ${transfer.sourceOutlet.name}`,
           },
         });
+
         await tx.stockCard.create({
           data: {
             barangId: item.barangId,
@@ -629,13 +854,28 @@ export async function DELETE(req: NextRequest) {
             note: `Pembatalan transfer ${transfer.number}; ${transfer.sourceOutlet.name} → ${transfer.outlet.name}`,
           },
         });
-        reversalRows.push({ barangId: item.barangId, qty, stockBefore, stockAfter, unitCost });
+
+        reversalRows.push({
+          barangId: item.barangId,
+          qty,
+          stockBefore,
+          stockAfter,
+          unitCost,
+        });
       }
 
       // Hapus notifikasi terkait sebelum parent untuk menghindari FK restrict.
-      await tx.notificationEvent.deleteMany({ where: { transferId: transfer.id } });
-      await tx.outletTransferItem.deleteMany({ where: { transferId: transfer.id } });
-      await tx.outletTransfer.delete({ where: { id: transfer.id } });
+      await tx.notificationEvent.deleteMany({
+        where: { transferId: transfer.id },
+      });
+
+      await tx.outletTransferItem.deleteMany({
+        where: { transferId: transfer.id },
+      });
+
+      await tx.outletTransfer.delete({
+        where: { id: transfer.id },
+      });
 
       await tx.history.create({
         data: {
@@ -646,7 +886,11 @@ export async function DELETE(req: NextRequest) {
         },
       });
 
-      return { number: transfer.number, sourceOutlet: transfer.sourceOutlet.name, reversedItems: reversalRows.length };
+      return {
+        number: transfer.number,
+        sourceOutlet: transfer.sourceOutlet.name,
+        reversedItems: reversalRows.length,
+      };
     });
 
     return NextResponse.json({
@@ -656,6 +900,12 @@ export async function DELETE(req: NextRequest) {
     });
   } catch (error) {
     console.error("DELETE OUTLET TRANSFER ERROR:", error);
-    return fail(error instanceof Error ? error.message : "Gagal menghapus transfer", 400);
+
+    return fail(
+      error instanceof Error
+        ? error.message
+        : "Gagal menghapus transfer",
+      400,
+    );
   }
 }

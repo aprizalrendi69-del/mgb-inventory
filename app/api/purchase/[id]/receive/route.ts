@@ -654,6 +654,20 @@ export async function POST(
               },
             });
 
+            // Simpan harga penerimaan terbaru ke Master Barang Pusat.
+            // Semua halaman yang membaca Barang.purchasePrice akan
+            // langsung menggunakan harga beli terbaru yang diterima.
+            if (price > 0) {
+              await tx.barang.update({
+                where: {
+                  id: barangId,
+                },
+                data: {
+                  purchasePrice: price,
+                },
+              });
+            }
+
             // =============================================
             // UPDATE PO RECEIVED QTY
             // =============================================
