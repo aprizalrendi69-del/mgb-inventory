@@ -950,7 +950,7 @@ export default function OutletStockReportPage() {
                   try {
                     const res =
                       await fetch(
-                        `/api/outlet/master-barang?outletId=${encodeURIComponent(
+                        `/api/outlet/master-barang?usedOnly=1&outletId=${encodeURIComponent(
                           String(
                             outletId
                           )

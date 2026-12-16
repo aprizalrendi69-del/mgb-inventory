@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { barangPernahDipakaiWhere } from "@/lib/barang-dropdown";
 
 export async function GET() {
   try {
     const data = await prisma.barang.findMany({
       where: {
         active: true,
+        ...barangPernahDipakaiWhere(),
       },
       orderBy: {
         name: "asc",

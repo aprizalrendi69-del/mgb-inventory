@@ -11,12 +11,10 @@ export function exportSuratJalanExcel(data: any) {
     Kode: i.barang?.code ?? "-",
     Barang: i.barang?.name ?? "-",
     Satuan: i.barang?.unit ?? "-",
-    Qty: i.qty ?? 0,
+    Qty: Math.max(0, Number(i.qty ?? 0) - Number(i.voidedQty ?? (i.voided ? i.qty : 0))),
+    QtyVoid: Number(i.voidedQty ?? (i.voided ? i.qty : 0)),
     Harga: Number(i.price ?? 0),
-    Subtotal: Number(
-      i.subtotal ??
-        Number(i.qty ?? 0) * Number(i.price ?? 0)
-    ),
+    Subtotal: Math.max(0, Number(i.qty ?? 0) - Number(i.voidedQty ?? (i.voided ? i.qty : 0))) * Number(i.price ?? 0),
   }));
 
   // =========================
@@ -116,7 +114,8 @@ export function exportSuratJalanExcel(data: any) {
         "Kode",
         "Barang",
         "Satuan",
-        "Qty",
+        "Qty Aktif",
+        "Qty Void",
         "Harga",
         "Subtotal",
       ],

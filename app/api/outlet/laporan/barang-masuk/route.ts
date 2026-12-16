@@ -1385,8 +1385,9 @@ export async function GET(request: NextRequest) {
         const originalTotalQty = transfer.items.reduce(
           (sum, item) => {
             if (item.voided === true) return sum;
-
-            return sum + numberValue(item.qty);
+            const qty = numberValue(item.qty);
+            const voidedQty = Math.min(qty, Math.max(0, numberValue(item.voidedQty)));
+            return sum + Math.max(0, qty - voidedQty);
           },
           0,
         );

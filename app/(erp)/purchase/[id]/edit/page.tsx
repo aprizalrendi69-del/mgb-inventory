@@ -1434,7 +1434,7 @@ export default function EditPurchasePage() {
           cache: "no-store",
         }),
 
-        fetch("/api/master/barang", {
+        fetch("/api/master/barang?usedOnly=1", {
           cache: "no-store",
         }),
       ]);

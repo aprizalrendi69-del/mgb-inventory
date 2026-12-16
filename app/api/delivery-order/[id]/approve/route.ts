@@ -235,9 +235,17 @@ export async function POST(
 
         items: {
           include: {
-            barang: true,
+            barang: {
+              include: {
+                stockCards: {
+                  where: { warehouse: "MAIN", unitPrice: { gt: 0 } },
+                  orderBy: [{ trxDate: "desc" }, { id: "desc" }],
+                  take: 1,
+                  select: { unitPrice: true },
+                },
+              },
+            },
           },
-
           orderBy: {
             id: "asc",
           },
@@ -354,6 +362,9 @@ export async function POST(
                       purchasePrice: true,
                       sellingPrice: true,
                       hasExpired: true,
+                      priceSummary: {
+                        select: { lastPrice: true },
+                      },
                     },
                   },
                 },
@@ -449,9 +460,23 @@ export async function POST(
         // ====================================================
 
         const activeItems =
-          currentDelivery.items.filter(
-            (item) => item.voided !== true
-          );
+          currentDelivery.items
+            .filter((item) => item.voided !== true)
+            .map((item) => {
+              const storedPrice = Number(item.price ?? 0);
+              const latestMainStockCost = Number(
+                item.barang?.stockCards?.[0]?.unitPrice ?? 0
+              );
+              // Harga lama yang kosong hanya boleh dipulihkan dari biaya historis
+              // stok gudang pusat, bukan harga jual atau master barang.
+              const resolvedPrice = storedPrice > 0
+                ? storedPrice
+                : latestMainStockCost > 0
+                  ? latestMainStockCost
+                  : storedPrice;
+
+              return { ...item, storedPrice, price: resolvedPrice };
+            });
 
         if (activeItems.length === 0) {
           throw new Error(
@@ -478,9 +503,20 @@ export async function POST(
             );
           }
 
-          // Harga wajib berasal dari dokumen Delivery.
-          // Tidak mengambil harga dari master barang.
+          // Harga historis dokumen dipertahankan jika tersedia.
+          // Untuk data lama yang tersimpan 0, pulihkan dari histori harga
+          // barang, lalu harga beli dan harga jual sebagai fallback.
           getDocumentUnitPrice(item.price);
+
+          if (Number(item.storedPrice ?? 0) <= 0 && Number(item.price ?? 0) > 0) {
+            await tx.deliveryItem.update({
+              where: { id: item.id },
+              data: {
+                price: Number(item.price),
+                subtotal: Number(item.qty) * Number(item.price),
+              },
+            });
+          }
         }
 
         // ====================================================
@@ -1081,7 +1117,8 @@ export async function POST(
         }
 
         // ====================================================
-        // 14. DELIVERY REQUEST -> COMPLETED
+        // 14. DELIVERY REQUEST -> PROCESSING
+        // Request baru selesai setelah seluruh qty transfer diterima outlet.
         // ====================================================
 
         let completedDeliveryRequest:
@@ -1101,7 +1138,7 @@ export async function POST(
 
               data: {
                 status:
-                  DeliveryRequestStatus.COMPLETED,
+                  DeliveryRequestStatus.PROCESSING,
               },
 
               select: {
@@ -1204,8 +1241,10 @@ export async function POST(
             message:
               `Delivery ${result.delivery.number} telah dilepas dari gudang pusat menuju ${result.outlet.name}. Transfer ${result.outletTransfer.number} siap diterima.`,
 
+            // Halaman detail Surat Jalan memakai Delivery ID sebagai parameter
+            // untuk mengambil relasi Delivery + SuratJalan yang benar.
             link:
-              `/delivery/${result.delivery.id}`,
+              `/surat-jalan/${result.delivery.id}`,
 
             transferId:
               result.outletTransfer.id,

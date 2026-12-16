@@ -896,7 +896,7 @@ export default function PurchaseOutletDetailPage() {
 
       try {
         const masterBarangUrl =
-          `/api/outlet/master-barang?search=&outletId=${encodeURIComponent(
+          `/api/outlet/master-barang?usedOnly=1&search=&outletId=${encodeURIComponent(
             String(rawData.outletId)
           )}`;
 

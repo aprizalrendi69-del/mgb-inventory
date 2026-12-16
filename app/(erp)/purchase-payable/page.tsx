@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import {
   AlertCircle,
   Building2,
@@ -23,6 +25,7 @@ import {
   Landmark,
   Sparkles,
   Command,
+  FileDown,
 } from "lucide-react";
 
 /*
@@ -192,6 +195,8 @@ type PayableRow = {
   tempoDays: number | null;
 
   dueDate: string | null;
+
+  paidAt: string | null;
 
   total: number;
 
@@ -418,6 +423,74 @@ TEMPO LABEL
 ============================================================
 */
 
+function getFinalPaymentDate(payable: PurchasePayable): string | null {
+  // Gunakan tanggal dari pembayaran yang sudah berhasil saja.
+  // Pembayaran PENDING/REJECTED tidak boleh memengaruhi filter pelunasan.
+  const successfulStatuses = new Set(["APPROVED", "PAID", "COMPLETED"]);
+  const historyKeys = ["payments", "paymentHistory", "settlements", "paymentTransactions"];
+  const successfulDates: string[] = [];
+  let hasPaymentHistory = false;
+
+  for (const key of historyKeys) {
+    const history = payable[key];
+    if (!Array.isArray(history)) continue;
+    if (history.length > 0) hasPaymentHistory = true;
+
+    for (const entry of history) {
+      const status = String(entry?.status ?? "").trim().toUpperCase();
+      if (status && !successfulStatuses.has(status)) continue;
+
+      const value = entry?.paymentDate ?? entry?.paidAt ?? entry?.settledAt ?? entry?.date;
+      if (value && !Number.isNaN(new Date(value).getTime())) {
+        successfulDates.push(String(value));
+      }
+    }
+  }
+
+  if (successfulDates.length) {
+    return successfulDates.sort(
+      (a, b) => new Date(a).getTime() - new Date(b).getTime()
+    ).at(-1) ?? null;
+  }
+
+  // Jika riwayat ada tetapi belum ada pembayaran berhasil, jangan gunakan
+  // tanggal pembayaran dari field lama sebagai tanggal pelunasan.
+  if (hasPaymentHistory) return null;
+
+  // Fallback untuk data lama yang belum memiliki riwayat pembayaran.
+  const direct = [
+    payable.lastPaymentDate,
+    payable.paymentDate,
+    payable.paidAt,
+    payable.settledAt,
+    payable.fullPaidAt,
+    payable.lunasAt,
+  ].filter(
+    (value): value is string =>
+      Boolean(value) && !Number.isNaN(new Date(value as string).getTime())
+  );
+
+  return direct.sort(
+    (a, b) => new Date(a).getTime() - new Date(b).getTime()
+  ).at(-1) ?? null;
+}
+
+function dateInputValue(value?: string | null) {
+  if (!value) return "";
+  // ISO dari API sudah diawali YYYY-MM-DD. Ambil tanggal apa adanya
+  // agar tidak bergeser karena konversi zona waktu browser.
+  const raw = String(value);
+  const isoDate = raw.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  if (isoDate) return isoDate;
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function formatTempo(
   tempoDays: number | null
 ) {
@@ -577,21 +650,21 @@ function StatusBadge({
       icon: CheckCircle2,
       label: "PAID",
       className:
-        "border-emerald-200 bg-emerald-50 text-emerald-700",
+        "border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-700 dark:text-emerald-300",
     },
 
     SEBAGIAN: {
       icon: Clock3,
       label: "PARTIAL",
       className:
-        "border-amber-200 bg-amber-50 text-amber-700",
+        "border-amber-200 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/35 text-amber-700 dark:text-amber-300",
     },
 
     "BELUM BAYAR": {
       icon: AlertCircle,
       label: "UNPAID",
       className:
-        "border-red-200 bg-red-50 text-red-700",
+        "border-red-200 dark:border-red-900/70 bg-red-50 dark:bg-red-950/35 text-red-700 dark:text-red-300",
     },
   }[status];
 
@@ -623,7 +696,7 @@ function SourceBadge({
     source === "PUSAT"
   ) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-blue-700">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9D9CE] dark:border-[#315444] bg-[#EDF4EF] dark:bg-[#17382B] px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-[#285B49] dark:text-[#9BD5B5]">
         <Building2 size={12} />
         PUSAT
       </span>
@@ -631,7 +704,7 @@ function SourceBadge({
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-violet-700">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F0D8B6] dark:border-[#6B512B] bg-[#FFF5E8] dark:bg-[#49391F]/55 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-[#A85B19] dark:text-[#F0BE7A]">
       <Store size={12} />
       OUTLET
     </span>
@@ -665,23 +738,23 @@ function StatCard({
 }) {
   const tones = {
     red:
-      "bg-red-50 text-red-600 border-red-100",
+      "bg-red-50 dark:bg-red-950/35 text-red-600 dark:text-red-300 border-red-100 dark:border-red-900/60",
     slate:
-      "bg-slate-100 text-slate-600 border-slate-200",
+      "bg-slate-100 dark:bg-[#1A3B2E] text-slate-600 dark:text-[#C1D6C9] border-slate-200 dark:border-[#315444]",
     emerald:
-      "bg-emerald-50 text-emerald-600 border-emerald-100",
+      "bg-emerald-50 dark:bg-emerald-950/35 text-emerald-600 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900/60",
     amber:
-      "bg-amber-50 text-amber-600 border-amber-100",
+      "bg-amber-50 dark:bg-amber-950/35 text-amber-600 dark:text-amber-300 border-amber-100 dark:border-amber-900/60",
   };
 
   return (
-    <div className="group relative overflow-hidden rounded-[22px] border border-slate-200/80 bg-white p-5 shadow-[0_4px_24px_rgba(15,23,42,0.045)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(15,23,42,0.09)]">
+    <div className="group relative overflow-hidden rounded-[22px] border border-slate-200 dark:border-[#315444]/80 bg-white dark:bg-[#102A22] p-5 shadow-[0_4px_24px_rgba(15,23,42,0.045)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(15,23,42,0.09)]">
 
       <div
         className={`absolute inset-x-0 top-0 h-[3px] ${accent}`}
       />
 
-      <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-slate-100/40 blur-2xl transition group-hover:scale-150" />
+      <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-slate-100 dark:bg-[#1A3B2E]/40 dark:bg-[#17382B]/60 blur-2xl transition group-hover:scale-150" />
 
       <div className="relative flex items-start justify-between gap-4">
 
@@ -689,17 +762,17 @@ function StatCard({
 
           <div className="flex items-center gap-2">
 
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400 dark:text-[#8DA99A]">
               {label}
             </p>
 
           </div>
 
-          <p className="mt-2 truncate text-[23px] font-black tracking-[-0.03em] text-slate-800">
+          <p className="mt-2 truncate text-[23px] font-black tracking-[-0.03em] text-slate-800 dark:text-[#E5F2EA]">
             {value}
           </p>
 
-          <p className="mt-2 text-[11px] leading-4 text-slate-500">
+          <p className="mt-2 text-[11px] leading-4 text-slate-500 dark:text-[#A5BEAF]">
             {sub}
           </p>
 
@@ -831,22 +904,22 @@ function SupplierSearchDropdown({
         }
         className={`flex h-11 w-full items-center justify-between rounded-xl border px-3.5 text-left text-sm font-semibold outline-none transition ${
           open
-            ? "border-[#527A6B] bg-white ring-4 ring-[#527A6B]/10"
-            : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-white"
+            ? "border-[#497F70] bg-white dark:bg-[#102A22] ring-4 ring-[#527A6B]/10"
+            : "border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25] hover:border-slate-300 dark:hover:border-[#527765] hover:bg-white dark:bg-[#102A22] dark:hover:bg-[#1B3B2E]"
         }`}
       >
         <div className="flex min-w-0 items-center gap-2.5">
 
           <Search
             size={15}
-            className="shrink-0 text-slate-400"
+            className="shrink-0 text-slate-400 dark:text-[#8DA99A]"
           />
 
           <span
             className={
               selectedSupplier
-                ? "truncate text-slate-700"
-                : "truncate text-slate-400"
+                ? "truncate text-slate-700 dark:text-[#D5E7DC]"
+                : "truncate text-slate-400 dark:text-[#8DA99A]"
             }
           >
             {selectedSupplier
@@ -867,7 +940,7 @@ function SupplierSearchDropdown({
                 onChange("SEMUA");
                 setQuery("");
               }}
-              className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 dark:text-[#8DA99A] hover:bg-slate-100 dark:bg-[#1A3B2E] dark:hover:bg-[#1B3B2E] hover:text-slate-700 dark:text-[#D5E7DC] dark:hover:text-[#E5F2EA]"
             >
               <X size={13} />
             </span>
@@ -875,7 +948,7 @@ function SupplierSearchDropdown({
 
           <ChevronDown
             size={15}
-            className={`text-slate-400 transition ${
+            className={`text-slate-400 dark:text-[#8DA99A] transition ${
               open
                 ? "rotate-180"
                 : ""
@@ -886,15 +959,15 @@ function SupplierSearchDropdown({
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.15)]">
+        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border border-slate-200 dark:border-[#315444] bg-white dark:bg-[#102A22] shadow-[0_18px_55px_rgba(15,23,42,0.15)]">
 
-          <div className="border-b border-slate-100 bg-slate-50/80 p-2">
+          <div className="border-b border-slate-100 dark:border-[#244638] bg-slate-50 dark:bg-[#132F25]/80 dark:bg-[#132F25]/90 p-2">
 
             <div className="relative">
 
               <Search
                 size={15}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#8DA99A]"
               />
 
               <input
@@ -907,7 +980,7 @@ function SupplierSearchDropdown({
                   )
                 }
                 placeholder="Ketik nama / kode supplier..."
-                className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm font-medium text-slate-700 outline-none focus:border-[#527A6B] focus:ring-4 focus:ring-[#527A6B]/10"
+                className="h-10 w-full rounded-xl border border-slate-200 dark:border-[#315444] bg-white dark:bg-[#102A22] pl-9 pr-3 text-sm font-medium text-slate-700 dark:text-[#D5E7DC] outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#527A6B]/10"
               />
 
             </div>
@@ -924,13 +997,13 @@ function SupplierSearchDropdown({
               }}
               className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition ${
                 value === "SEMUA"
-                  ? "bg-[#527A6B]/10 text-[#527A6B]"
-                  : "text-slate-600 hover:bg-slate-50"
+                  ? "bg-[#497F70] dark:bg-[#28664D]/10 dark:bg-[#497F70] dark:bg-[#28664D]/20 text-[#285B49] dark:text-[#9BD5B5]"
+                  : "text-slate-600 dark:text-[#C1D6C9] hover:bg-slate-50 dark:bg-[#132F25] dark:hover:bg-[#17382B]"
               }`}
             >
               <div className="flex items-center gap-2.5">
 
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#18352D] text-[#E9C88F] shadow-sm">
                   <SlidersHorizontal
                     size={14}
                   />
@@ -940,7 +1013,7 @@ function SupplierSearchDropdown({
                   <p className="text-xs font-bold">
                     Semua Supplier
                   </p>
-                  <p className="text-[9px] text-slate-400">
+                  <p className="text-[9px] text-slate-400 dark:text-[#8DA99A]">
                     Tampilkan seluruh supplier
                   </p>
                 </div>
@@ -950,7 +1023,7 @@ function SupplierSearchDropdown({
               {value === "SEMUA" && (
                 <CheckCircle2
                   size={15}
-                  className="text-[#527A6B]"
+                  className="text-[#285B49] dark:text-[#9BD5B5]"
                 />
               )}
 
@@ -962,14 +1035,14 @@ function SupplierSearchDropdown({
 
                 <Search
                   size={22}
-                  className="mx-auto text-slate-300"
+                  className="mx-auto text-slate-300 dark:text-[#668575]"
                 />
 
-                <p className="mt-2 text-xs font-bold text-slate-500">
+                <p className="mt-2 text-xs font-bold text-slate-500 dark:text-[#A5BEAF]">
                   Supplier tidak ditemukan
                 </p>
 
-                <p className="mt-1 text-[10px] text-slate-400">
+                <p className="mt-1 text-[10px] text-slate-400 dark:text-[#8DA99A]">
                   Coba nama atau kode supplier lain.
                 </p>
 
@@ -998,8 +1071,8 @@ function SupplierSearchDropdown({
                       }}
                       className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition ${
                         active
-                          ? "bg-[#527A6B]/10"
-                          : "hover:bg-slate-50"
+                          ? "bg-[#497F70] dark:bg-[#28664D]/10 dark:bg-[#497F70] dark:bg-[#28664D]/20"
+                          : "hover:bg-slate-50 dark:bg-[#132F25] dark:hover:bg-[#17382B]"
                       }`}
                     >
 
@@ -1008,8 +1081,8 @@ function SupplierSearchDropdown({
                         <div
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                             active
-                              ? "bg-[#527A6B] text-white"
-                              : "bg-slate-100 text-slate-500"
+                              ? "bg-[#497F70] dark:bg-[#28664D] text-white"
+                              : "bg-slate-100 dark:bg-[#1A3B2E] text-slate-500 dark:text-[#A5BEAF]"
                           }`}
                         >
                           <Landmark
@@ -1022,8 +1095,8 @@ function SupplierSearchDropdown({
                           <p
                             className={`truncate text-xs font-bold ${
                               active
-                                ? "text-[#527A6B]"
-                                : "text-slate-700"
+                                ? "text-[#285B49] dark:text-[#9BD5B5]"
+                                : "text-slate-700 dark:text-[#D5E7DC]"
                             }`}
                           >
                             {supplier.name ||
@@ -1034,14 +1107,14 @@ function SupplierSearchDropdown({
                           <div className="mt-0.5 flex items-center gap-2">
 
                             {supplier.code && (
-                              <span className="text-[9px] font-medium text-slate-400">
+                              <span className="text-[9px] font-medium text-slate-400 dark:text-[#8DA99A]">
                                 {supplier.code}
                               </span>
                             )}
 
                             {supplier.tempoDays !=
                               null && (
-                              <span className="text-[9px] font-medium text-slate-400">
+                              <span className="text-[9px] font-medium text-slate-400 dark:text-[#8DA99A]">
                                 ·{" "}
                                 {
                                   supplier.tempoDays
@@ -1059,7 +1132,7 @@ function SupplierSearchDropdown({
                       {active && (
                         <CheckCircle2
                           size={15}
-                          className="shrink-0 text-[#527A6B]"
+                          className="shrink-0 text-[#285B49] dark:text-[#9BD5B5]"
                         />
                       )}
 
@@ -1071,9 +1144,9 @@ function SupplierSearchDropdown({
 
           </div>
 
-          <div className="border-t border-slate-100 bg-slate-50/70 px-3 py-2">
+          <div className="border-t border-slate-100 dark:border-[#244638] bg-slate-50 dark:bg-[#132F25]/70 dark:bg-[#132F25]/85 px-3 py-2">
 
-            <p className="text-[9px] font-medium text-slate-400">
+            <p className="text-[9px] font-medium text-slate-400 dark:text-[#8DA99A]">
               {filteredSuppliers.length} supplier tersedia
             </p>
 
@@ -1092,6 +1165,15 @@ PAGE
 */
 
 export default function PurchasePayablePage() {
+  const searchParams = useSearchParams();
+  const requestedPayableId = useMemo(() => {
+    const raw = searchParams.get("payableId");
+    const parsed = Number(raw);
+    return raw && Number.isInteger(parsed) && parsed > 0
+      ? parsed
+      : null;
+  }, [searchParams]);
+
   const [
     payables,
     setPayables,
@@ -1141,6 +1223,11 @@ export default function PurchasePayablePage() {
     supplierFilter,
     setSupplierFilter,
   ] = useState("SEMUA");
+
+  const [paidFrom, setPaidFrom] = useState("");
+  const [paidTo, setPaidTo] = useState("");
+  const [exportingPdf, setExportingPdf] = useState(false);
+  const [pdfError, setPdfError] = useState("");
 
   /*
    * USER
@@ -1817,6 +1904,8 @@ export default function PurchasePayablePage() {
 
           dueDate,
 
+          paidAt: getFinalPaymentDate(payable),
+
           total:
             amount,
 
@@ -1941,6 +2030,15 @@ export default function PurchasePayablePage() {
 
       return payableRows.filter(
         (row) => {
+          // Jika halaman dibuka dari notifikasi pengingat hutang,
+          // tampilkan hanya dokumen payable yang menjadi sumber notifikasi.
+          if (
+            requestedPayableId !== null &&
+            Number(row.payableId) !== requestedPayableId
+          ) {
+            return false;
+          }
+
           const purchase =
             row.purchase;
 
@@ -2027,11 +2125,20 @@ export default function PurchasePayablePage() {
             ) ===
               supplierFilter;
 
+          const paidDate = dateInputValue(row.paidAt);
+          const matchesPaidDate =
+            (!paidFrom && !paidTo) ||
+            (row.status === "LUNAS" &&
+              Boolean(paidDate) &&
+              (!paidFrom || paidDate >= paidFrom) &&
+              (!paidTo || paidDate <= paidTo));
+
           return (
             matchesSearch &&
             matchesStatus &&
             matchesSource &&
-            matchesSupplier
+            matchesSupplier &&
+            matchesPaidDate
           );
         }
       );
@@ -2041,6 +2148,9 @@ export default function PurchasePayablePage() {
       statusFilter,
       sourceFilter,
       supplierFilter,
+      paidFrom,
+      paidTo,
+      requestedPayableId,
     ]);
 
   /*
@@ -2198,6 +2308,8 @@ export default function PurchasePayablePage() {
     setSupplierFilter(
       "SEMUA"
     );
+    setPaidFrom("");
+    setPaidTo("");
   }
 
   /*
@@ -2217,6 +2329,104 @@ export default function PurchasePayablePage() {
   }, [
     outletAdmin,
   ]);
+
+  async function exportPaidPdf() {
+    try {
+      setExportingPdf(true);
+      setPdfError("");
+      const rows = filteredRows.filter((row) => row.status === "LUNAS" && row.paidAt);
+      if (!rows.length) {
+        setPdfError("Tidak ada transaksi LUNAS dengan tanggal pelunasan yang tersedia pada rentang ini. Pastikan API mengirim paymentDate / paymentHistory.");
+        return;
+      }
+
+      const [{ default: jsPDF }, autoTableModule] = await Promise.all([
+        import("jspdf"),
+        import("jspdf-autotable"),
+      ]);
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const autoTable = autoTableModule.default;
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const generatedAt = new Date();
+      const rangeLabel = paidFrom || paidTo
+        ? `${paidFrom ? formatDate(paidFrom) : "Awal"} - ${paidTo ? formatDate(paidTo) : "Sekarang"}`
+        : "Seluruh tanggal pelunasan";
+
+      doc.setFillColor(24, 53, 45);
+      doc.rect(0, 0, pageWidth, 43, "F");
+      doc.setFillColor(73, 127, 112);
+      doc.rect(0, 40, pageWidth, 3, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(17);
+      doc.text("MITRA GARAM BOGATAMA", 14, 16);
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "normal");
+      doc.text("PURCHASE PAYABLE · LAPORAN PELUNASAN", 14, 24);
+      doc.setFontSize(8);
+      doc.text(`Periode tanggal pelunasan: ${rangeLabel}`, 14, 32);
+      doc.text(`Dicetak: ${generatedAt.toLocaleString("id-ID")}`, pageWidth - 14, 32, { align: "right" });
+
+      const totalAmount = rows.reduce((sum, row) => sum + row.total, 0);
+      const totalPaid = rows.reduce((sum, row) => sum + row.paid, 0);
+      const cardsY = 51;
+      const cardW = (pageWidth - 28 - 8) / 3;
+      const cards = [
+        ["JUMLAH DOKUMEN LUNAS", String(rows.length)],
+        ["TOTAL NILAI PURCHASE", formatRupiah(totalAmount)],
+        ["TOTAL SUDAH DIBAYAR", formatRupiah(totalPaid)],
+      ];
+      cards.forEach(([label, value], index) => {
+        const x = 14 + index * (cardW + 4);
+        doc.setFillColor(247, 249, 247);
+        doc.roundedRect(x, cardsY, cardW, 18, 2, 2, "F");
+        doc.setTextColor(112, 125, 119);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7);
+        doc.text(label, x + 4, cardsY + 6);
+        doc.setTextColor(24, 53, 45);
+        doc.setFontSize(11);
+        doc.text(value, x + 4, cardsY + 13.5);
+      });
+
+      autoTable(doc, {
+        startY: 76,
+        head: [["NO", "TGL. LUNAS", "NO. DOKUMEN", "SUMBER", "SUPPLIER", "OUTLET", "NO. INVOICE", "NILAI PURCHASE", "DIBAYAR"]],
+        body: rows.map((row, index) => [
+          String(index + 1).padStart(2, "0"),
+          formatDate(row.paidAt),
+          row.purchase.number || "-",
+          row.source,
+          row.supplier?.name || "-",
+          row.outlet?.name || (row.source === "PUSAT" ? "Gudang Pusat" : "-"),
+          row.invoiceNumber || "-",
+          formatRupiah(row.total),
+          formatRupiah(row.paid),
+        ]),
+        theme: "grid",
+        styles: { font: "helvetica", fontSize: 7.2, cellPadding: 2.8, textColor: [47, 61, 55], lineColor: [224, 231, 226], lineWidth: 0.15 },
+        headStyles: { fillColor: [24, 53, 45], textColor: [255, 255, 255], fontStyle: "bold", halign: "center" },
+        alternateRowStyles: { fillColor: [247, 250, 248] },
+        columnStyles: { 0: { halign: "center", cellWidth: 10 }, 1: { cellWidth: 23 }, 2: { cellWidth: 31 }, 3: { cellWidth: 18 }, 7: { halign: "right" }, 8: { halign: "right" } },
+        margin: { left: 14, right: 14, bottom: 18 },
+        didDrawPage: () => {
+          const pageHeight = doc.internal.pageSize.getHeight();
+          doc.setDrawColor(220, 228, 222);
+          doc.line(14, pageHeight - 12, pageWidth - 14, pageHeight - 12);
+          doc.setFontSize(7);
+          doc.setTextColor(125, 137, 130);
+          doc.text("Dokumen ini dihasilkan otomatis dari MGB ERP.", 14, pageHeight - 7);
+          doc.text(`Halaman ${doc.getNumberOfPages()}`, pageWidth - 14, pageHeight - 7, { align: "right" });
+        },
+      });
+      doc.save(`MGB-Purchase-Payable-Lunas-${paidFrom || "ALL"}-${paidTo || "ALL"}.pdf`);
+    } catch (error) {
+      console.error("EXPORT PURCHASE PAYABLE PDF:", error);
+      setPdfError("Gagal membuat PDF. Pastikan package jspdf dan jspdf-autotable sudah terpasang.");
+    } finally {
+      setExportingPdf(false);
+    }
+  }
 
   /*
    * ========================================================
@@ -2246,7 +2456,9 @@ export default function PurchasePayablePage() {
           sourceFilter !==
             "SEMUA") ||
         supplierFilter !==
-          "SEMUA"
+          "SEMUA" ||
+        paidFrom ||
+        paidTo
     );
 
   /*
@@ -2271,17 +2483,17 @@ export default function PurchasePayablePage() {
    */
 
   return (
-    <div className="min-h-screen bg-[#F3F6F4] text-slate-800">
+    <div className="purchase-payable-page min-h-screen bg-[#F3F5F1] text-[#20372E] dark:bg-[#071B14] dark:text-[#E5F2EA] [color-scheme:light] dark:[color-scheme:dark]">
 
       {/* ==================================================
           HERO HEADER
       ================================================== */}
 
-      <header className="relative overflow-hidden border-b border-slate-200/70 bg-white">
+      <header className="relative overflow-hidden border-b border-[#DCE5DD] dark:border-[#315444] bg-[#18352D]">
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(82,122,107,0.10),transparent_30%),radial-gradient(circle_at_15%_90%,rgba(99,102,241,0.045),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(214,165,91,0.22),transparent_25%),radial-gradient(circle_at_12%_100%,rgba(104,157,135,0.25),transparent_34%)]" />
 
-        <div className="relative mx-auto max-w-[1700px] px-5 py-6 lg:px-7">
+        <div className="relative mx-auto max-w-[1800px] px-4 py-6 lg:px-7">
 
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
 
@@ -2289,9 +2501,9 @@ export default function PurchasePayablePage() {
 
               <div className="relative">
 
-                <div className="absolute inset-0 rounded-[19px] bg-[#527A6B]/20 blur-md" />
+                <div className="absolute inset-0 rounded-[19px] bg-[#D7A65B]/25 blur-md" />
 
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-[19px] bg-gradient-to-br from-[#5F8C7B] to-[#3F6658] text-white shadow-[0_10px_26px_rgba(63,102,88,0.24)]">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-[19px] bg-gradient-to-br from-[#D8AD68] via-[#B98945] to-[#8D6532] text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)]">
 
                   <FileClock
                     size={24}
@@ -2306,11 +2518,11 @@ export default function PurchasePayablePage() {
 
                 <div className="flex flex-wrap items-center gap-2">
 
-                  <h1 className="text-[25px] font-black tracking-[-0.035em] text-slate-800">
+                  <h1 className="text-[27px] font-black tracking-[-0.04em] text-white">
                     Purchase Payable
                   </h1>
 
-                  <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white dark:bg-[#102A22]/10 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#E9D2A9]">
                     <Sparkles
                       size={10}
                     />
@@ -2318,7 +2530,7 @@ export default function PurchasePayablePage() {
                   </span>
 
                   {outletAdmin && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-[10px] font-extrabold text-violet-700">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B77C]/40 bg-[#D8B77C]/15 px-2.5 py-1 text-[10px] font-extrabold text-[#F0D7AA]">
                       <LockKeyhole
                         size={11}
                       />
@@ -2328,7 +2540,7 @@ export default function PurchasePayablePage() {
 
                 </div>
 
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-white/65">
                   Monitoring hutang pembelian supplier secara terpusat.
                 </p>
 
@@ -2339,9 +2551,9 @@ export default function PurchasePayablePage() {
             <div className="flex items-center gap-3">
 
               {outletAdmin && (
-                <div className="hidden items-center gap-2.5 rounded-2xl border border-violet-200 bg-violet-50/80 px-3.5 py-2.5 shadow-sm sm:flex">
+                <div className="hidden items-center gap-2.5 rounded-2xl border border-[#F0D8B6] dark:border-[#6B512B] bg-[#FFF5E8] dark:bg-[#49391F]/55/80 dark:bg-[#49391F]/55 px-3.5 py-2.5 shadow-sm sm:flex">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-600">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F8EBD8] dark:bg-[#49391F] text-[#B87931] dark:text-[#E8BD7D]">
                     <Store
                       size={15}
                     />
@@ -2349,11 +2561,11 @@ export default function PurchasePayablePage() {
 
                   <div>
 
-                    <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-violet-400">
+                    <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#B87931] dark:text-[#E8BD7D]">
                       Outlet aktif
                     </p>
 
-                    <p className="text-xs font-extrabold text-violet-700">
+                    <p className="text-xs font-extrabold text-[#A85B19] dark:text-[#F0BE7A]">
                       {outletLabel}
                     </p>
 
@@ -2371,7 +2583,7 @@ export default function PurchasePayablePage() {
                   loading ||
                   refreshing
                 }
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm transition hover:border-[#527A6B]/30 hover:bg-[#527A6B]/5 hover:text-[#527A6B] disabled:cursor-not-allowed disabled:opacity-50"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white dark:bg-[#102A22]/10 px-4 text-sm font-bold text-white shadow-sm transition hover:border-white/40 hover:bg-white dark:bg-[#102A22]/10 dark:hover:bg-[#1B3B2E] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RefreshCw
                   size={16}
@@ -2392,16 +2604,16 @@ export default function PurchasePayablePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1700px] px-5 py-6 lg:px-7">
+      <main className="mx-auto max-w-[1800px] px-4 py-6 lg:px-7">
 
         {/* ==================================================
             ERROR
         ================================================== */}
 
         {error && (
-          <div className="mb-5 flex items-start gap-3 rounded-2xl border border-red-200 bg-gradient-to-r from-red-50 to-white px-4 py-3.5 shadow-sm">
+          <div className="mb-5 flex items-start gap-3 rounded-2xl border border-red-200 dark:border-red-900/70 bg-gradient-to-r from-red-50 to-white dark:from-red-950/40 dark:via-[#102A22] dark:to-[#102A22] px-4 py-3.5 shadow-sm">
 
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-100 dark:bg-red-950/55 text-red-600 dark:text-red-300">
               <AlertCircle
                 size={17}
               />
@@ -2409,11 +2621,11 @@ export default function PurchasePayablePage() {
 
             <div className="min-w-0">
 
-              <p className="text-xs font-extrabold text-red-800">
+              <p className="text-xs font-extrabold text-red-800 dark:text-red-200">
                 Gagal memuat data
               </p>
 
-              <p className="mt-0.5 text-xs text-red-700">
+              <p className="mt-0.5 text-xs text-red-700 dark:text-red-300">
                 {error}
               </p>
 
@@ -2428,9 +2640,9 @@ export default function PurchasePayablePage() {
 
         {!userLoading &&
           outletAdmin && (
-            <div className="mb-5 flex items-start gap-3 rounded-2xl border border-violet-200 bg-gradient-to-r from-violet-50 via-white to-white px-4 py-3.5 shadow-sm">
+            <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#F0D8B6] dark:border-[#6B512B] bg-gradient-to-r from-violet-50 via-white to-white dark:from-[#302719] dark:via-[#102A22] dark:to-[#102A22] px-4 py-3.5 shadow-sm">
 
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F8EBD8] dark:bg-[#49391F] text-[#B87931] dark:text-[#E8BD7D]">
                 <LockKeyhole
                   size={17}
                 />
@@ -2438,11 +2650,11 @@ export default function PurchasePayablePage() {
 
               <div>
 
-                <p className="text-xs font-extrabold text-violet-800">
+                <p className="text-xs font-extrabold text-[#8C4A12] dark:text-[#F0BE7A]">
                   Akses Outlet Terkunci
                 </p>
 
-                <p className="mt-0.5 text-xs leading-5 text-violet-700/80">
+                <p className="mt-0.5 text-xs leading-5 text-[#A85B19] dark:text-[#F0BE7A]/80">
                   Anda hanya dapat melihat Purchase Payable milik{" "}
                   <b>
                     {outletLabel}
@@ -2472,7 +2684,7 @@ export default function PurchasePayablePage() {
             )} transaksi belum lunas`}
             icon={WalletCards}
             tone="red"
-            accent="bg-red-500"
+            accent="bg-red-50 dark:bg-red-950/35"
           />
 
           <StatCard
@@ -2496,7 +2708,7 @@ export default function PurchasePayablePage() {
             )} transaksi sudah lunas`}
             icon={CircleDollarSign}
             tone="emerald"
-            accent="bg-emerald-500"
+            accent="bg-emerald-50 dark:bg-emerald-950/35"
           />
 
           <StatCard
@@ -2514,7 +2726,7 @@ export default function PurchasePayablePage() {
             }
             icon={CalendarClock}
             tone="amber"
-            accent="bg-amber-500"
+            accent="bg-amber-50 dark:bg-amber-950/35"
           />
 
         </div>
@@ -2523,15 +2735,15 @@ export default function PurchasePayablePage() {
             FILTER PANEL
         ================================================== */}
 
-        <section className="mt-6 overflow-visible rounded-[22px] border border-slate-200/80 bg-white shadow-[0_4px_24px_rgba(15,23,42,0.045)]">
+        <section className="mt-6 overflow-visible rounded-[26px] border border-[#DDE6DE] dark:border-[#315444] bg-white dark:bg-[#102A22] shadow-[0_12px_38px_rgba(24,53,45,0.07)]">
 
-          <div className="border-b border-slate-100 bg-gradient-to-r from-white to-slate-50/50 px-5 py-4">
+          <div className="border-b border-slate-100 dark:border-[#244638] bg-gradient-to-r from-[#F8FAF7] via-white to-[#F5F8F4] dark:from-[#132F25] dark:via-[#102A22] dark:to-[#132F25] px-5 py-4">
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#527A6B]/10 text-[#527A6B]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#497F70] dark:bg-[#28664D]/10 dark:bg-[#497F70] dark:bg-[#28664D]/20 text-[#285B49] dark:text-[#9BD5B5]">
                   <SlidersHorizontal
                     size={16}
                   />
@@ -2539,11 +2751,11 @@ export default function PurchasePayablePage() {
 
                 <div>
 
-                  <h2 className="text-sm font-extrabold text-slate-800">
+                  <h2 className="text-sm font-extrabold text-slate-800 dark:text-[#E5F2EA]">
                     Filter Purchase Payable
                   </h2>
 
-                  <p className="mt-0.5 text-[11px] text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-slate-400 dark:text-[#8DA99A]">
                     Cari dan kelompokkan hutang berdasarkan sumber, status, dan supplier.
                   </p>
 
@@ -2557,7 +2769,7 @@ export default function PurchasePayablePage() {
                   onClick={
                     resetFilters
                   }
-                  className="inline-flex items-center justify-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-500 shadow-sm transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 sm:self-auto"
+                  className="inline-flex items-center justify-center gap-1.5 self-start rounded-xl border border-slate-200 dark:border-[#315444] bg-white dark:bg-[#102A22] px-3 py-2 text-xs font-bold text-slate-500 dark:text-[#A5BEAF] shadow-sm transition hover:border-red-200 dark:border-red-900/70 hover:bg-red-50 dark:bg-red-950/35 hover:text-red-600 dark:text-red-300 sm:self-auto"
                 >
                   <X
                     size={13}
@@ -2572,7 +2784,7 @@ export default function PurchasePayablePage() {
 
           <div className="p-5">
 
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(260px,1fr)_190px_190px_230px]">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 2xl:grid-cols-[minmax(260px,1fr)_170px_170px_220px_170px_170px]">
 
               {/* SEARCH */}
 
@@ -2580,7 +2792,7 @@ export default function PurchasePayablePage() {
 
                 <Search
                   size={17}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#8DA99A]"
                 />
 
                 <input
@@ -2592,7 +2804,7 @@ export default function PurchasePayablePage() {
                     )
                   }
                   placeholder="Cari PO, supplier, invoice, atau outlet..."
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-10 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 hover:bg-white focus:border-[#527A6B] focus:bg-white focus:ring-4 focus:ring-[#527A6B]/10"
+                  className="h-11 w-full rounded-xl border border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25] pl-10 pr-10 text-sm font-medium text-slate-700 dark:text-[#D5E7DC] outline-none transition placeholder:text-slate-400 dark:text-[#8DA99A] dark:placeholder:text-[#8DA99A] hover:border-slate-300 dark:hover:border-[#527765] hover:bg-white dark:bg-[#102A22] dark:hover:bg-[#1B3B2E] focus:border-[#497F70] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#527A6B]/10"
                 />
 
                 {search ? (
@@ -2601,12 +2813,12 @@ export default function PurchasePayablePage() {
                     onClick={() =>
                       setSearch("")
                     }
-                    className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                    className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 dark:text-[#8DA99A] hover:bg-slate-100 dark:bg-[#1A3B2E] dark:hover:bg-[#1B3B2E] hover:text-slate-700 dark:text-[#D5E7DC] dark:hover:text-[#E5F2EA]"
                   >
                     <X size={13} />
                   </button>
                 ) : (
-                  <div className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[8px] font-bold text-slate-400 xl:flex">
+                  <div className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-slate-200 dark:border-[#315444] bg-white dark:bg-[#102A22] px-1.5 py-0.5 text-[8px] font-bold text-slate-400 dark:text-[#8DA99A] xl:flex">
                     <Command
                       size={9}
                     />
@@ -2635,7 +2847,7 @@ export default function PurchasePayablePage() {
                   disabled={
                     outletAdmin
                   }
-                  className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 pr-9 text-sm font-semibold text-slate-700 outline-none transition hover:border-slate-300 hover:bg-white focus:border-[#527A6B] focus:bg-white focus:ring-4 focus:ring-[#527A6B]/10 disabled:cursor-not-allowed disabled:border-violet-200 disabled:bg-violet-50 disabled:text-violet-700"
+                  className="h-11 w-full appearance-none rounded-xl border border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25] px-3.5 pr-9 text-sm font-semibold text-slate-700 dark:text-[#D5E7DC] outline-none transition hover:border-slate-300 dark:hover:border-[#527765] hover:bg-white dark:bg-[#102A22] dark:hover:bg-[#1B3B2E] focus:border-[#497F70] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#527A6B]/10 disabled:cursor-not-allowed disabled:border-[#F0D8B6] disabled:bg-[#FFF5E8] dark:bg-[#49391F]/55 disabled:text-[#A85B19] dark:text-[#F0BE7A]"
                 >
                   <option value="SEMUA">
                     Semua Sumber
@@ -2653,12 +2865,12 @@ export default function PurchasePayablePage() {
                 {outletAdmin ? (
                   <LockKeyhole
                     size={14}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-violet-500"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#B87931] dark:text-[#E8BD7D]"
                   />
                 ) : (
                   <ChevronDown
                     size={15}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#8DA99A]"
                   />
                 )}
 
@@ -2680,7 +2892,7 @@ export default function PurchasePayablePage() {
                         | PayableStatus
                     )
                   }
-                  className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 pr-9 text-sm font-semibold text-slate-700 outline-none transition hover:border-slate-300 hover:bg-white focus:border-[#527A6B] focus:bg-white focus:ring-4 focus:ring-[#527A6B]/10"
+                  className="h-11 w-full appearance-none rounded-xl border border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25] px-3.5 pr-9 text-sm font-semibold text-slate-700 dark:text-[#D5E7DC] outline-none transition hover:border-slate-300 dark:hover:border-[#527765] hover:bg-white dark:bg-[#102A22] dark:hover:bg-[#1B3B2E] focus:border-[#497F70] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#527A6B]/10"
                 >
                   <option value="SEMUA">
                     Semua Status
@@ -2701,7 +2913,7 @@ export default function PurchasePayablePage() {
 
                 <ChevronDown
                   size={15}
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#8DA99A]"
                 />
 
               </div>
@@ -2709,16 +2921,19 @@ export default function PurchasePayablePage() {
               {/* SUPPLIER SEARCH */}
 
               <SupplierSearchDropdown
-                suppliers={
-                  suppliers
-                }
-                value={
-                  supplierFilter
-                }
-                onChange={
-                  setSupplierFilter
-                }
+                suppliers={suppliers}
+                value={supplierFilter}
+                onChange={setSupplierFilter}
               />
+
+              <label className="block">
+                <span className="mb-1.5 block text-[9px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-[#8DA99A]">Tanggal pembayaran dari</span>
+                <input type="date" value={paidFrom} max={paidTo || undefined} onChange={(e) => setPaidFrom(e.target.value)} className="h-11 w-full rounded-xl border border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25] px-3 text-xs font-semibold text-slate-700 dark:text-[#D5E7DC] outline-none focus:border-[#497F70] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#497F70]/10" />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-[9px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-[#8DA99A]">Tanggal pembayaran sampai</span>
+                <input type="date" value={paidTo} min={paidFrom || undefined} onChange={(e) => setPaidTo(e.target.value)} className="h-11 w-full rounded-xl border border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25] px-3 text-xs font-semibold text-slate-700 dark:text-[#D5E7DC] outline-none focus:border-[#497F70] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#497F70]/10" />
+              </label>
 
             </div>
 
@@ -2726,9 +2941,9 @@ export default function PurchasePayablePage() {
 
             {(hasActiveFilter ||
               selectedSupplier) && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 dark:border-[#244638] pt-4">
 
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-400 dark:text-[#8DA99A]">
                   Filter aktif
                 </span>
 
@@ -2738,7 +2953,7 @@ export default function PurchasePayablePage() {
                     onClick={() =>
                       setSearch("")
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#527A6B]/20 bg-[#527A6B]/5 px-2.5 py-1 text-[10px] font-bold text-[#527A6B]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#497F70]/20 bg-[#497F70] dark:bg-[#28664D]/5 dark:bg-[#497F70] dark:bg-[#28664D]/15 px-2.5 py-1 text-[10px] font-bold text-[#285B49] dark:text-[#9BD5B5]"
                   >
                     <Search
                       size={10}
@@ -2759,7 +2974,7 @@ export default function PurchasePayablePage() {
                         "SEMUA"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/35 px-2.5 py-1 text-[10px] font-bold text-amber-700 dark:text-amber-300"
                   >
                     Status:{" "}
                     {
@@ -2781,7 +2996,7 @@ export default function PurchasePayablePage() {
                           "SEMUA"
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[10px] font-bold text-blue-700"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C9D9CE] dark:border-[#315444] bg-[#EDF4EF] dark:bg-[#17382B] px-2.5 py-1 text-[10px] font-bold text-[#285B49] dark:text-[#9BD5B5]"
                     >
                       Sumber:{" "}
                       {
@@ -2801,7 +3016,7 @@ export default function PurchasePayablePage() {
                         "SEMUA"
                       )
                     }
-                    className="inline-flex max-w-[250px] items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-700"
+                    className="inline-flex max-w-[250px] items-center gap-1.5 rounded-full border border-[#F0D8B6] dark:border-[#6B512B] bg-[#FFF5E8] dark:bg-[#49391F]/55 px-2.5 py-1 text-[10px] font-bold text-[#A85B19] dark:text-[#F0BE7A]"
                   >
                     <Landmark
                       size={10}
@@ -2819,15 +3034,15 @@ export default function PurchasePayablePage() {
               </div>
             )}
 
-            <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 dark:border-[#244638] pt-4 text-[11px] text-slate-500 dark:text-[#A5BEAF] sm:flex-row sm:items-center sm:justify-between">
 
               <span>
                 Menampilkan{" "}
-                <b className="text-slate-700">
+                <b className="text-slate-700 dark:text-[#D5E7DC]">
                   {filteredRows.length}
                 </b>{" "}
                 dari{" "}
-                <b className="text-slate-700">
+                <b className="text-slate-700 dark:text-[#D5E7DC]">
                   {payableRows.length}
                 </b>{" "}
                 transaksi
@@ -2835,7 +3050,7 @@ export default function PurchasePayablePage() {
 
               <span className="inline-flex items-center gap-1.5">
                 Sisa hasil filter:
-                <b className="font-extrabold text-red-600">
+                <b className="font-extrabold text-red-600 dark:text-red-300">
                   {formatRupiah(
                     filteredTotals.remaining
                   )}
@@ -2852,15 +3067,15 @@ export default function PurchasePayablePage() {
             TABLE
         ================================================== */}
 
-        <section className="mt-5 overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-[0_4px_24px_rgba(15,23,42,0.045)]">
+        <section className="mt-5 overflow-hidden rounded-[26px] border border-[#DDE6DE] dark:border-[#315444] bg-white dark:bg-[#102A22] shadow-[0_14px_42px_rgba(24,53,45,0.075)]">
 
           {/* TABLE TOP BAR */}
 
-          <div className="flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-white to-slate-50/50 px-5 py-3.5">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#244638] bg-gradient-to-r from-[#F8FAF7] via-white to-[#F5F8F4] dark:from-[#132F25] dark:via-[#102A22] dark:to-[#132F25] px-5 py-3.5">
 
             <div className="flex items-center gap-2.5">
 
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-[#1A3B2E] text-slate-500 dark:text-[#A5BEAF]">
                 <ReceiptText
                   size={15}
                 />
@@ -2868,27 +3083,30 @@ export default function PurchasePayablePage() {
 
               <div>
 
-                <p className="text-xs font-extrabold text-slate-700">
+                <p className="text-sm font-black tracking-tight text-[#18352D] dark:text-[#C7E5D3]">
                   Daftar Purchase Payable
                 </p>
 
-                <p className="text-[9px] text-slate-400">
-                  Data berdasarkan PurchasePayable
+                <p className="text-[9px] text-slate-400 dark:text-[#8DA99A]">
+                  Klik nomor OP / PO berwarna oranye untuk membuka detail dokumen.
                 </p>
 
               </div>
 
             </div>
 
-            <div className="hidden items-center gap-2 sm:flex">
-
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[9px] font-bold text-slate-500">
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <span className="rounded-full bg-slate-100 dark:bg-[#1A3B2E] px-2.5 py-1 text-[9px] font-bold text-slate-500 dark:text-[#A5BEAF]">
                 {filteredRows.length} transaksi
               </span>
+              <button type="button" onClick={() => void exportPaidPdf()} disabled={exportingPdf || loading} className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#18352D] bg-gradient-to-r from-[#18352D] to-[#285B49] px-3.5 text-[10px] font-extrabold text-white shadow-[0_7px_18px_rgba(24,53,45,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(24,53,45,0.24)] disabled:cursor-not-allowed disabled:opacity-50">
+                {exportingPdf ? <RefreshCw size={13} className="animate-spin" /> : <FileDown size={13} />}
+                {exportingPdf ? "Membuat PDF..." : "Export PDF Lunas"}
+              </button>
 
               {summary.overdue >
                 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-[9px] font-extrabold text-red-600">
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-50 dark:bg-red-950/35 px-2.5 py-1 text-[9px] font-extrabold text-red-600 dark:text-red-300">
                   <AlertCircle
                     size={10}
                   />
@@ -2900,18 +3118,25 @@ export default function PurchasePayablePage() {
 
           </div>
 
+          {pdfError && (
+            <div className="mx-5 mt-4 flex items-start gap-2 rounded-xl border border-amber-200 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/35 px-3.5 py-2.5 text-[10px] font-semibold text-amber-800 dark:text-amber-200">
+              <AlertCircle size={14} className="mt-0.5 shrink-0" />
+              <span>{pdfError}</span>
+            </div>
+          )}
+
           {loading ||
           userLoading ? (
-            <div className="flex min-h-[470px] flex-col items-center justify-center gap-4 text-slate-500">
+            <div className="flex min-h-[470px] flex-col items-center justify-center gap-4 text-slate-500 dark:text-[#A5BEAF]">
 
               <div className="relative">
 
-                <div className="absolute inset-0 rounded-2xl bg-[#527A6B]/10 blur-xl" />
+                <div className="absolute inset-0 rounded-2xl bg-[#497F70] dark:bg-[#28664D]/10 dark:bg-[#497F70] dark:bg-[#28664D]/20 blur-xl" />
 
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 dark:bg-[#1A3B2E]">
                   <RefreshCw
                     size={23}
-                    className="animate-spin text-[#527A6B]"
+                    className="animate-spin text-[#285B49] dark:text-[#9BD5B5]"
                   />
                 </div>
 
@@ -2919,11 +3144,11 @@ export default function PurchasePayablePage() {
 
               <div className="text-center">
 
-                <p className="text-sm font-extrabold text-slate-700">
+                <p className="text-sm font-extrabold text-slate-700 dark:text-[#D5E7DC]">
                   Memuat Purchase Payable...
                 </p>
 
-                <p className="mt-1 text-[10px] text-slate-400">
+                <p className="mt-1 text-[10px] text-slate-400 dark:text-[#8DA99A]">
                   Menyiapkan data hutang supplier
                 </p>
 
@@ -2936,9 +3161,9 @@ export default function PurchasePayablePage() {
 
               <div className="relative">
 
-                <div className="absolute inset-0 rounded-3xl bg-slate-200/60 blur-xl" />
+                <div className="absolute inset-0 rounded-3xl bg-slate-200/60 dark:bg-[#24483A]/70 blur-xl" />
 
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-[25px] border border-slate-200 bg-slate-50 text-slate-300">
+                <div className="relative flex h-20 w-20 items-center justify-center rounded-[25px] border border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25] text-slate-300 dark:text-[#668575]">
                   <FileClock
                     size={32}
                   />
@@ -2946,11 +3171,11 @@ export default function PurchasePayablePage() {
 
               </div>
 
-              <h3 className="mt-5 text-sm font-extrabold text-slate-700">
+              <h3 className="mt-5 text-sm font-extrabold text-slate-700 dark:text-[#D5E7DC]">
                 Tidak ada data hutang
               </h3>
 
-              <p className="mt-1 max-w-md text-xs leading-5 text-slate-500">
+              <p className="mt-1 max-w-md text-xs leading-5 text-slate-500 dark:text-[#A5BEAF]">
                 Belum ada PurchasePayable yang sesuai dengan akses dan filter yang sedang digunakan.
               </p>
 
@@ -2960,7 +3185,7 @@ export default function PurchasePayablePage() {
                   onClick={
                     resetFilters
                   }
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#527A6B] px-4 py-2.5 text-xs font-bold text-white shadow-[0_7px_20px_rgba(82,122,107,0.2)] transition hover:bg-[#456B5D] hover:shadow-[0_10px_25px_rgba(82,122,107,0.25)]"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#497F70] dark:bg-[#28664D] px-4 py-2.5 text-xs font-bold text-white shadow-[0_7px_20px_rgba(82,122,107,0.2)] transition hover:bg-[#456B5D] dark:hover:bg-[#34785B] hover:shadow-[0_10px_25px_rgba(82,122,107,0.25)]"
                 >
                   <RefreshCw
                     size={13}
@@ -2973,9 +3198,9 @@ export default function PurchasePayablePage() {
           ) : (
             <div className="overflow-x-auto">
 
-              <table className="w-full min-w-[1650px]">
+              <table className="w-full min-w-[1800px]">
 
-                <thead className="border-b border-slate-200 bg-slate-50/95">
+                <thead className="border-b border-[#D8E2D9] dark:border-[#315444] bg-[#EAF0E9] dark:bg-[#17382B]">
 
                   <tr>
 
@@ -3001,7 +3226,11 @@ export default function PurchasePayablePage() {
                         "left",
                       ],
                       [
-                        "Tanggal",
+                        "Tanggal Invoice",
+                        "left",
+                      ],
+                      [
+                        "Tanggal Pembayaran",
                         "left",
                       ],
                       [
@@ -3041,7 +3270,7 @@ export default function PurchasePayablePage() {
                           key={
                             label
                           }
-                          className={`px-5 py-4 text-${align} text-[9px] font-black uppercase tracking-[0.15em] text-slate-400`}
+                          className={`px-5 py-4 text-${align} text-[9px] font-black uppercase tracking-[0.16em] text-[#63766A] dark:text-[#A5BEAF]`}
                         >
                           {label}
                         </th>
@@ -3052,7 +3281,7 @@ export default function PurchasePayablePage() {
 
                 </thead>
 
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EDF1EC] dark:divide-[#315444]">
 
                   {filteredRows.map(
                     (
@@ -3078,19 +3307,29 @@ export default function PurchasePayablePage() {
                         dueTime <
                           Date.now();
 
+                      // Nomor PO menentukan modul detail: PO pusat dan OP outlet.
+                      const purchaseNumber = String(purchase.number ?? "").trim().toUpperCase();
+                      const purchaseHref = purchaseNumber.startsWith("PO-")
+                        ? `/purchase/${purchase.id}`
+                        : purchaseNumber.startsWith("OP-")
+                          ? `/outlet/purchase/${purchase.id}`
+                          : row.source === "PUSAT"
+                            ? `/purchase/${purchase.id}`
+                            : `/outlet/purchase/${purchase.id}`;
+
                       return (
                         <tr
                           key={
                             row.sourceKey
                           }
-                          className="group transition duration-200 hover:bg-[#F6FAF8]"
+                          className="group transition duration-200 hover:bg-[#FFF9F1] dark:bg-[#102A22] dark:hover:bg-[#49391F]/45"
                         >
 
                           {/* NO */}
 
                           <td className="whitespace-nowrap px-5 py-4">
 
-                            <span className="text-xs font-extrabold text-slate-300 group-hover:text-[#527A6B]">
+                            <span className="text-xs font-extrabold text-slate-300 dark:text-[#668575] group-hover:text-[#C8792A]">
                               {String(
                                 index +
                                   1
@@ -3120,19 +3359,18 @@ export default function PurchasePayablePage() {
 
                               <div className="flex items-center gap-2">
 
-                                <p className="font-extrabold text-slate-800">
-                                  {purchase.number ||
-                                    "-"}
-                                </p>
-
-                                <ArrowUpRight
-                                  size={12}
-                                  className="text-slate-300 transition group-hover:text-[#527A6B]"
-                                />
+                                <Link
+                                  href={purchaseHref}
+                                  className="group/po inline-flex min-h-8 items-center gap-2 rounded-lg border border-[#F2C58F] bg-[#FFF4E6] dark:bg-[#49391F]/55 px-2.5 py-1.5 text-[11px] font-black tracking-[0.01em] text-[#B85C12] shadow-[0_2px_7px_rgba(184,92,18,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97721] hover:bg-[#FFE8CC] dark:bg-[#59401F] hover:text-[#91440B] hover:shadow-[0_5px_14px_rgba(184,92,18,0.16)] focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/20"
+                                  title={`Buka dokumen ${purchase.number || purchase.id}`}
+                                >
+                                  {purchase.number || "-"}
+                                  <ArrowUpRight size={13} className="transition-transform group-hover/po:translate-x-0.5 group-hover/po:-translate-y-0.5" />
+                                </Link>
 
                               </div>
 
-                              <p className="mt-1 text-[9px] font-medium text-slate-400">
+                              <p className="mt-1 text-[9px] font-medium text-slate-400 dark:text-[#8DA99A]">
                                 {row.source ===
                                 "PUSAT"
                                   ? "PO Pusat"
@@ -3143,7 +3381,7 @@ export default function PurchasePayablePage() {
                                 }
                               </p>
 
-                              <p className="mt-1 text-[9px] font-extrabold text-[#527A6B]">
+                              <p className="mt-1 text-[9px] font-extrabold text-[#285B49] dark:text-[#9BD5B5]">
                                 Payable #
                                 {
                                   row.payableId
@@ -3151,7 +3389,7 @@ export default function PurchasePayablePage() {
                               </p>
 
                               {row.invoiceNumber && (
-                                <p className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-slate-50 px-1.5 py-0.5 text-[9px] font-medium text-slate-400">
+                                <p className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-slate-50 dark:bg-[#132F25] px-1.5 py-0.5 text-[9px] font-medium text-slate-400 dark:text-[#8DA99A]">
                                   <ReceiptText
                                     size={9}
                                   />
@@ -3171,7 +3409,7 @@ export default function PurchasePayablePage() {
 
                             <div className="flex items-start gap-2.5">
 
-                              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-[#1A3B2E] text-slate-500 dark:text-[#A5BEAF]">
                                 <Landmark
                                   size={14}
                                 />
@@ -3179,7 +3417,7 @@ export default function PurchasePayablePage() {
 
                               <div className="min-w-0">
 
-                                <p className="max-w-[190px] truncate text-sm font-bold text-slate-700">
+                                <p className="max-w-[190px] truncate text-sm font-bold text-slate-700 dark:text-[#D5E7DC]">
                                   {row.supplier
                                     ?.name ||
                                     "-"}
@@ -3187,7 +3425,7 @@ export default function PurchasePayablePage() {
 
                                 {row.supplier
                                   ?.code && (
-                                  <p className="mt-1 text-[9px] font-medium text-slate-400">
+                                  <p className="mt-1 text-[9px] font-medium text-slate-400 dark:text-[#8DA99A]">
                                     {
                                       row
                                         .supplier
@@ -3199,9 +3437,9 @@ export default function PurchasePayablePage() {
                                 {row.supplier
                                   ?.tempoDays !=
                                   null && (
-                                  <p className="mt-1 text-[9px] font-medium text-slate-400">
+                                  <p className="mt-1 text-[9px] font-medium text-slate-400 dark:text-[#8DA99A]">
                                     Master tempo:{" "}
-                                    <b className="text-slate-500">
+                                    <b className="text-slate-500 dark:text-[#A5BEAF]">
                                       {
                                         row
                                           .supplier
@@ -3226,7 +3464,7 @@ export default function PurchasePayablePage() {
                             "OUTLET" ? (
                               <div>
 
-                                <p className="max-w-[180px] truncate text-sm font-bold text-slate-700">
+                                <p className="max-w-[180px] truncate text-sm font-bold text-slate-700 dark:text-[#D5E7DC]">
                                   {row.outlet
                                     ?.name ||
                                     "-"}
@@ -3234,7 +3472,7 @@ export default function PurchasePayablePage() {
 
                                 {row.outlet
                                   ?.code && (
-                                  <p className="mt-1 text-[9px] font-medium text-slate-400">
+                                  <p className="mt-1 text-[9px] font-medium text-slate-400 dark:text-[#8DA99A]">
                                     {
                                       row
                                         .outlet
@@ -3245,7 +3483,7 @@ export default function PurchasePayablePage() {
 
                               </div>
                             ) : (
-                              <span className="text-sm text-slate-300">
+                              <span className="text-sm text-slate-300 dark:text-[#668575]">
                                 —
                               </span>
                             )}
@@ -3256,16 +3494,34 @@ export default function PurchasePayablePage() {
 
                           <td className="whitespace-nowrap px-5 py-4">
 
-                            <p className="text-sm font-bold text-slate-600">
+                            <p className="text-sm font-bold text-slate-600 dark:text-[#C1D6C9]">
                               {formatDate(
                                 row.invoiceDate
                               )}
                             </p>
 
-                            <p className="mt-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
+                            <p className="mt-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-400 dark:text-[#8DA99A]">
                               Invoice
                             </p>
 
+                          </td>
+
+                          {/* TANGGAL PEMBAYARAN / PELUNASAN */}
+
+                          <td className="whitespace-nowrap px-5 py-4">
+                            {row.paid > 0 && row.paidAt ? (
+                              <div>
+                                <p className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-extrabold text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-300">
+                                  <CheckCircle2 size={12} />
+                                  {formatDate(row.paidAt)}
+                                </p>
+                                <p className="mt-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
+                                  Lunas
+                                </p>
+                              </div>
+                            ) : (
+                              <span className="text-sm text-slate-300 dark:text-[#668575]">—</span>
+                            )}
                           </td>
 
                           {/* TEMPO */}
@@ -3280,8 +3536,8 @@ export default function PurchasePayablePage() {
                                   className={`text-sm font-extrabold ${
                                     row.tempoDays <=
                                     0
-                                      ? "text-violet-600"
-                                      : "text-slate-700"
+                                      ? "text-[#B87931] dark:text-[#E8BD7D]"
+                                      : "text-slate-700 dark:text-[#D5E7DC]"
                                   }`}
                                 >
                                   {formatTempo(
@@ -3289,13 +3545,13 @@ export default function PurchasePayablePage() {
                                   )}
                                 </p>
 
-                                <p className="mt-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
+                                <p className="mt-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-400 dark:text-[#8DA99A]">
                                   Snapshot
                                 </p>
 
                               </div>
                             ) : (
-                              <span className="text-sm text-slate-300">
+                              <span className="text-sm text-slate-300 dark:text-[#668575]">
                                 —
                               </span>
                             )}
@@ -3312,8 +3568,8 @@ export default function PurchasePayablePage() {
                                 <p
                                   className={`text-sm font-extrabold ${
                                     overdue
-                                      ? "text-red-600"
-                                      : "text-slate-600"
+                                      ? "text-red-600 dark:text-red-300"
+                                      : "text-slate-600 dark:text-[#C1D6C9]"
                                   }`}
                                 >
                                   {formatDate(
@@ -3322,7 +3578,7 @@ export default function PurchasePayablePage() {
                                 </p>
 
                                 {overdue ? (
-                                  <span className="mt-1 inline-flex items-center gap-1 rounded-md bg-red-50 px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-wide text-red-500">
+                                  <span className="mt-1 inline-flex items-center gap-1 rounded-md bg-red-50 dark:bg-red-950/35 px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-wide text-red-500 dark:text-red-300">
 
                                     <AlertCircle
                                       size={
@@ -3334,7 +3590,7 @@ export default function PurchasePayablePage() {
 
                                   </span>
                                 ) : (
-                                  <span className="mt-1 inline-flex items-center gap-1 text-[8px] font-medium uppercase tracking-wide text-slate-400">
+                                  <span className="mt-1 inline-flex items-center gap-1 text-[8px] font-medium uppercase tracking-wide text-slate-400 dark:text-[#8DA99A]">
 
                                     <Clock3
                                       size={
@@ -3349,7 +3605,7 @@ export default function PurchasePayablePage() {
 
                               </div>
                             ) : (
-                              <span className="text-sm text-slate-300">
+                              <span className="text-sm text-slate-300 dark:text-[#668575]">
                                 —
                               </span>
                             )}
@@ -3360,7 +3616,7 @@ export default function PurchasePayablePage() {
 
                           <td className="whitespace-nowrap px-5 py-4 text-right">
 
-                            <span className="text-sm font-extrabold text-slate-700">
+                            <span className="text-sm font-extrabold text-slate-700 dark:text-[#D5E7DC]">
                               {formatRupiah(
                                 row.total
                               )}
@@ -3372,7 +3628,7 @@ export default function PurchasePayablePage() {
 
                           <td className="whitespace-nowrap px-5 py-4 text-right">
 
-                            <span className="text-sm font-extrabold text-emerald-600">
+                            <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-300">
                               {formatRupiah(
                                 row.paid
                               )}
@@ -3390,8 +3646,8 @@ export default function PurchasePayablePage() {
                                 className={`text-sm font-black ${
                                   row.remaining >
                                   0
-                                    ? "text-red-600"
-                                    : "text-emerald-600"
+                                    ? "text-red-600 dark:text-red-300"
+                                    : "text-emerald-600 dark:text-emerald-300"
                                 }`}
                               >
                                 {formatRupiah(
@@ -3401,7 +3657,7 @@ export default function PurchasePayablePage() {
 
                               {row.remaining >
                                 0 && (
-                                <div className="mt-1 h-1 w-20 overflow-hidden rounded-full bg-red-100">
+                                <div className="mt-1 h-1 w-20 overflow-hidden rounded-full bg-red-100 dark:bg-red-950/55">
 
                                   <div
                                     className="h-full rounded-full bg-red-400"
@@ -3446,14 +3702,14 @@ export default function PurchasePayablePage() {
 
                             {row.remaining <=
                             0 ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[10px] font-extrabold text-emerald-700">
+                              <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/35 px-3 py-2 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
                                 <CheckCircle2
                                   size={12}
                                 />
                                 Lunas
                               </span>
                             ) : !canPay ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-bold text-slate-400">
+                              <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25] px-3 py-2 text-[10px] font-bold text-slate-400 dark:text-[#8DA99A]">
                                 <LockKeyhole
                                   size={12}
                                 />
@@ -3463,7 +3719,7 @@ export default function PurchasePayablePage() {
                               <button
                                 type="button"
                                 onClick={() => openPaymentModal(row)}
-                                className="group/pay inline-flex items-center gap-1.5 rounded-xl bg-[#00529C] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_5px_14px_rgba(0,82,156,0.20)] transition hover:-translate-y-0.5 hover:bg-[#00417D] hover:shadow-[0_8px_18px_rgba(0,82,156,0.28)]"
+                                className="group/pay inline-flex items-center gap-1.5 rounded-xl bg-[#285B49] dark:bg-[#34785B] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_5px_14px_rgba(24,53,45,0.20)] transition hover:-translate-y-0.5 hover:bg-[#18352D] dark:hover:bg-[#24513D] hover:shadow-[0_8px_18px_rgba(24,53,45,0.28)]"
                               >
                                 <CreditCard
                                   size={12}
@@ -3484,7 +3740,7 @@ export default function PurchasePayablePage() {
 
                 {/* FOOTER */}
 
-                <tfoot className="border-t border-slate-200 bg-slate-50">
+                <tfoot className="border-t border-slate-200 dark:border-[#315444] bg-slate-50 dark:bg-[#132F25]">
 
                   <tr>
 
@@ -3492,24 +3748,24 @@ export default function PurchasePayablePage() {
                       colSpan={
                         8
                       }
-                      className="px-5 py-4 text-right text-[9px] font-black uppercase tracking-[0.15em] text-slate-400"
+                      className="px-5 py-4 text-right text-[9px] font-black uppercase tracking-[0.16em] text-[#63766A] dark:text-[#A5BEAF]"
                     >
                       Total Hasil Filter
                     </td>
 
-                    <td className="px-5 py-4 text-right text-sm font-black text-slate-800">
+                    <td className="px-5 py-4 text-right text-sm font-black text-slate-800 dark:text-[#E5F2EA]">
                       {formatRupiah(
                         filteredTotals.total
                       )}
                     </td>
 
-                    <td className="px-5 py-4 text-right text-sm font-black text-emerald-600">
+                    <td className="px-5 py-4 text-right text-sm font-black text-emerald-600 dark:text-emerald-300">
                       {formatRupiah(
                         filteredTotals.paid
                       )}
                     </td>
 
-                    <td className="px-5 py-4 text-right text-sm font-black text-red-600">
+                    <td className="px-5 py-4 text-right text-sm font-black text-red-600 dark:text-red-300">
                       {formatRupiah(
                         filteredTotals.remaining
                       )}
@@ -3536,49 +3792,49 @@ export default function PurchasePayablePage() {
             FOOTNOTE
         ================================================== */}
 
-        <div className="mt-4 rounded-[22px] border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
+        <div className="mt-4 rounded-[22px] border border-slate-200 dark:border-[#315444]/80 bg-white dark:bg-[#102A22] px-5 py-4 shadow-sm">
 
           <div className="flex items-start gap-3">
 
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#527A6B]/10 text-[#527A6B]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#497F70] dark:bg-[#28664D]/10 dark:bg-[#497F70] dark:bg-[#28664D]/20 text-[#285B49] dark:text-[#9BD5B5]">
               <AlertCircle
                 size={15}
               />
             </div>
 
-            <div className="text-[11px] leading-5 text-slate-500">
+            <div className="text-[11px] leading-5 text-slate-500 dark:text-[#A5BEAF]">
 
               <p>
-                <b className="text-slate-700">
+                <b className="text-slate-700 dark:text-[#D5E7DC]">
                   PurchasePayable
                 </b>{" "}
                 adalah sumber resmi untuk Total, Dibayar, Sisa Hutang, dan Status.
               </p>
 
               <p className="mt-1.5">
-                <b className="text-slate-700">
+                <b className="text-slate-700 dark:text-[#D5E7DC]">
                   Tempo
                 </b>{" "}
                 mengambil nilai dari{" "}
-                <b className="text-slate-700">
+                <b className="text-slate-700 dark:text-[#D5E7DC]">
                   tempoDays
                 </b>{" "}
                 yang dikirim API. Jika tidak tersedia, sistem menggunakan tempo dari Supplier, kemudian menggunakan selisih Invoice dengan Jatuh Tempo sebagai fallback.
               </p>
 
               <p className="mt-1.5">
-                <b className="text-slate-700">
+                <b className="text-slate-700 dark:text-[#D5E7DC]">
                   Jatuh Tempo
                 </b>{" "}
                 menggunakan langsung{" "}
-                <b className="text-slate-700">
+                <b className="text-slate-700 dark:text-[#D5E7DC]">
                   PurchasePayable.dueDate
                 </b>{" "}
                 yang tersimpan. Sistem tidak menghitung ulang jatuh tempo transaksi lama berdasarkan Master Supplier saat ini.
               </p>
 
               <p className="mt-1.5">
-                <b className="text-slate-700">
+                <b className="text-slate-700 dark:text-[#D5E7DC]">
                   Pembayaran TEMPO
                 </b>{" "}
                 bukan dilakukan dengan membuat payable baru dari halaman pembayaran. Payable TEMPO harus sudah terbentuk saat proses Receipt, kemudian pembayaran berikutnya melakukan settlement terhadap payable tersebut.
@@ -3586,7 +3842,7 @@ export default function PurchasePayablePage() {
 
               {outletAdmin && (
                 <p className="mt-1.5">
-                  <b className="text-violet-700">
+                  <b className="text-[#A85B19] dark:text-[#F0BE7A]">
                     Admin Outlet:
                   </b>{" "}
                   data dibatasi berdasarkan outlet yang terhubung dengan session user. Purchase Pusat dan outlet lain tidak ditampilkan.
@@ -3626,28 +3882,28 @@ export default function PurchasePayablePage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="payment-modal-title"
-            className="relative flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.28)]"
+            className="relative flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-[26px] border border-[#315444] dark:border-[#315444] bg-white dark:bg-[#102A22] shadow-[0_30px_100px_rgba(0,0,0,0.28)]"
           >
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#003B73] via-[#00529C] to-[#8CB5A6]" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#18352D] via-[#285B49] to-[#8CB5A6]" />
 
-            <header className="flex items-start justify-between gap-4 border-b border-[#DFEAF4] bg-gradient-to-r from-[#F5F9FD] via-white to-white px-5 py-5 sm:px-6">
+            <header className="flex items-start justify-between gap-4 border-b border-[#DFE9E0] dark:border-[#315444] bg-gradient-to-r from-[#F5F8F5] via-white to-white dark:from-[#17382B] dark:via-[#102A22] dark:to-[#102A22] px-5 py-5 sm:px-6">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#003B73] text-white shadow-lg shadow-[#003B73]/20">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#18352D] text-white shadow-lg shadow-[#18352D]/20">
                   <CreditCard size={22} />
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2
                       id="payment-modal-title"
-                      className="text-lg font-black tracking-tight text-[#003B73]"
+                      className="text-lg font-black tracking-tight text-[#18352D] dark:text-[#C7E5D3]"
                     >
                       Proses Pembayaran
                     </h2>
-                    <span className="rounded-full bg-[#E8F2FB] px-2.5 py-1 text-[8px] font-extrabold tracking-[0.12em] text-[#00529C]">
+                    <span className="rounded-full bg-[#EAF2ED] dark:bg-[#17382B] px-2.5 py-1 text-[8px] font-extrabold tracking-[0.12em] text-[#285B49] dark:text-[#9BD5B5]">
                       PAYMENT
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] leading-5 text-slate-400">
+                  <p className="mt-1 text-[11px] leading-5 text-slate-400 dark:text-[#8DA99A]">
                     Catat pembayaran supplier untuk invoice yang dipilih.
                   </p>
                 </div>
@@ -3658,17 +3914,17 @@ export default function PurchasePayablePage() {
                 onClick={closePaymentModal}
                 disabled={savingPayment}
                 aria-label="Tutup modal pembayaran"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-[#315444] bg-white dark:bg-[#102A22] text-slate-400 dark:text-[#8DA99A] transition hover:border-red-200 dark:border-red-900/70 hover:bg-red-50 dark:bg-red-950/35 hover:text-red-600 dark:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <X size={17} />
               </button>
             </header>
 
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
-              <div className="rounded-2xl border border-[#D7E6F3] bg-gradient-to-br from-[#F4F9FE] via-white to-[#F8FBFE] p-4 sm:p-5">
+              <div className="rounded-2xl border border-[#D7E5DA] dark:border-[#315444] bg-gradient-to-br from-[#F4F8F4] via-white to-[#F7FAF7] dark:from-[#17382B] dark:via-[#102A22] dark:to-[#132F25] p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8DDF0] bg-[#E8F2FB] px-2.5 py-1 text-[9px] font-extrabold tracking-wide text-[#00529C]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9DCCF] dark:border-[#315444] bg-[#EAF2ED] dark:bg-[#17382B] px-2.5 py-1 text-[9px] font-extrabold tracking-wide text-[#285B49] dark:text-[#9BD5B5]">
                       {paymentModalRow.source === "PUSAT" ? (
                         <Building2 size={11} />
                       ) : (
@@ -3676,41 +3932,41 @@ export default function PurchasePayablePage() {
                       )}
                       PURCHASE {paymentModalRow.source}
                     </span>
-                    <p className="mt-3 truncate text-sm font-black text-[#003B73]">
+                    <p className="mt-3 truncate text-sm font-black text-[#18352D] dark:text-[#C7E5D3]">
                       {paymentModalRow.purchase.number || "-"}
                     </p>
-                    <p className="mt-1 truncate text-xs font-semibold text-slate-500">
+                    <p className="mt-1 truncate text-xs font-semibold text-slate-500 dark:text-[#A5BEAF]">
                       {paymentModalRow.supplier?.name || "Supplier tidak diketahui"}
                     </p>
-                    <p className="mt-1 text-[10px] text-slate-400">
+                    <p className="mt-1 text-[10px] text-slate-400 dark:text-[#8DA99A]">
                       Invoice: {paymentModalRow.invoiceNumber || `PAYABLE-${paymentModalRow.payableId}`}
                     </p>
                   </div>
 
-                  <div className="min-w-[150px] rounded-xl border border-red-100 bg-white px-3.5 py-3 text-right shadow-sm">
-                    <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
+                  <div className="min-w-[150px] rounded-xl border border-red-100 dark:border-red-900/60 bg-white dark:bg-[#102A22] px-3.5 py-3 text-right shadow-sm">
+                    <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-slate-400 dark:text-[#8DA99A]">
                       Outstanding
                     </p>
-                    <p className="mt-1 text-base font-black tracking-tight text-red-600">
+                    <p className="mt-1 text-base font-black tracking-tight text-red-600 dark:text-red-300">
                       {formatRupiah(paymentModalRow.remaining)}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#E3EDF5] pt-4">
+                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#E3EDF5] dark:border-[#315444] pt-4">
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-wide text-slate-400">
+                    <p className="text-[9px] font-bold uppercase tracking-wide text-slate-400 dark:text-[#8DA99A]">
                       Total Invoice
                     </p>
-                    <p className="mt-1 text-xs font-extrabold text-slate-700">
+                    <p className="mt-1 text-xs font-extrabold text-slate-700 dark:text-[#D5E7DC]">
                       {formatRupiah(paymentModalRow.total)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-wide text-slate-400">
+                    <p className="text-[9px] font-bold uppercase tracking-wide text-slate-400 dark:text-[#8DA99A]">
                       Sudah Dibayar
                     </p>
-                    <p className="mt-1 text-xs font-extrabold text-emerald-600">
+                    <p className="mt-1 text-xs font-extrabold text-emerald-600 dark:text-emerald-300">
                       {formatRupiah(paymentModalRow.paid)}
                     </p>
                   </div>
@@ -3718,7 +3974,7 @@ export default function PurchasePayablePage() {
               </div>
 
               {paymentError && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-xs font-semibold leading-5 text-red-700">
+                <div className="flex items-start gap-2.5 rounded-xl border border-red-200 dark:border-red-900/70 bg-red-50 dark:bg-red-950/35 px-3.5 py-3 text-xs font-semibold leading-5 text-red-700 dark:text-red-300">
                   <AlertCircle size={16} className="mt-0.5 shrink-0" />
                   <span>{paymentError}</span>
                 </div>
@@ -3726,11 +3982,11 @@ export default function PurchasePayablePage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block sm:col-span-2">
-                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
-                    Nominal Pembayaran <span className="text-red-500">*</span>
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500 dark:text-[#A5BEAF]">
+                    Nominal Pembayaran <span className="text-red-500 dark:text-red-300">*</span>
                   </span>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#00529C]">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#285B49] dark:text-[#9BD5B5]">
                       Rp
                     </span>
                     <input
@@ -3744,11 +4000,11 @@ export default function PurchasePayablePage() {
                         setPaymentError("");
                       }}
                       placeholder="Masukkan nominal pembayaran"
-                      className="h-12 w-full rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] pl-10 pr-3 text-sm font-extrabold text-[#003B73] outline-none transition placeholder:font-medium placeholder:text-slate-300 focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                      className="h-12 w-full rounded-xl border border-[#D5E2D8] dark:border-[#315444] bg-[#F7FAF7] dark:bg-[#102A22] pl-10 pr-3 text-sm font-extrabold text-[#18352D] dark:text-[#C7E5D3] outline-none transition placeholder:font-medium placeholder:text-slate-300 dark:text-[#668575] dark:placeholder:text-[#668575] focus:border-[#285B49] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#285B49]/10"
                     />
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[9px] text-slate-400">
+                    <span className="text-[9px] text-slate-400 dark:text-[#8DA99A]">
                       Pembayaran tidak boleh melebihi sisa hutang.
                     </span>
                     <button
@@ -3757,7 +4013,7 @@ export default function PurchasePayablePage() {
                         setPaymentAmount(String(paymentModalRow.remaining));
                         setPaymentError("");
                       }}
-                      className="text-[9px] font-extrabold text-[#00529C] transition hover:text-[#003B73]"
+                      className="text-[9px] font-extrabold text-[#285B49] dark:text-[#9BD5B5] transition hover:text-[#18352D] dark:text-[#C7E5D3]"
                     >
                       Bayar penuh
                     </button>
@@ -3765,36 +4021,36 @@ export default function PurchasePayablePage() {
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
-                    Metode Pembayaran <span className="text-red-500">*</span>
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500 dark:text-[#A5BEAF]">
+                    Metode Pembayaran <span className="text-red-500 dark:text-red-300">*</span>
                   </span>
                   <select
                     value={paymentMethod}
                     onChange={(event) => setPaymentMethod(event.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] px-3 text-xs font-bold text-slate-700 outline-none transition focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-11 w-full rounded-xl border border-[#D5E2D8] dark:border-[#315444] bg-[#F7FAF7] dark:bg-[#102A22] px-3 text-xs font-bold text-slate-700 dark:text-[#D5E7DC] outline-none transition focus:border-[#285B49] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#285B49]/10"
                   >
-                    <option value="TRANSFER">Transfer Bank</option>
-                    <option value="CASH">Tunai / Cash</option>
-                    <option value="PETTY_CASH">Petty Cash</option>
-                    <option value="COD">COD</option>
-                    <option value="CBD">CBD</option>
+                    <option className="bg-[#102A22] text-[#D5E7DC]" value="TRANSFER">Transfer Bank</option>
+                    <option className="bg-[#102A22] text-[#D5E7DC]" value="CASH">Tunai / Cash</option>
+                    <option className="bg-[#102A22] text-[#D5E7DC]" value="PETTY_CASH">Petty Cash</option>
+                    <option className="bg-[#102A22] text-[#D5E7DC]" value="COD">COD</option>
+                    <option className="bg-[#102A22] text-[#D5E7DC]" value="CBD">CBD</option>
                   </select>
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
-                    Tanggal Pembayaran <span className="text-red-500">*</span>
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500 dark:text-[#A5BEAF]">
+                    Tanggal Pembayaran <span className="text-red-500 dark:text-red-300">*</span>
                   </span>
                   <input
                     type="date"
                     value={paymentDate}
                     onChange={(event) => setPaymentDate(event.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] px-3 text-xs font-bold text-slate-700 outline-none transition focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-11 w-full rounded-xl border border-[#D5E2D8] dark:border-[#315444] bg-[#F7FAF7] dark:bg-[#102A22] px-3 text-xs font-bold text-slate-700 dark:text-[#D5E7DC] outline-none transition focus:border-[#285B49] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#285B49]/10"
                   />
                 </label>
 
                 <label className="block sm:col-span-2">
-                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500 dark:text-[#A5BEAF]">
                     Nomor Referensi
                   </span>
                   <input
@@ -3803,12 +4059,12 @@ export default function PurchasePayablePage() {
                     onChange={(event) => setPaymentReference(event.target.value)}
                     placeholder="No. transfer / bukti pembayaran (opsional)"
                     maxLength={120}
-                    className="h-11 w-full rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] px-3.5 text-xs font-semibold text-slate-700 outline-none transition placeholder:font-medium placeholder:text-slate-300 focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-11 w-full rounded-xl border border-[#D5E2D8] dark:border-[#315444] bg-[#F7FAF7] dark:bg-[#102A22] px-3.5 text-xs font-semibold text-slate-700 dark:text-[#D5E7DC] outline-none transition placeholder:font-medium placeholder:text-slate-300 dark:text-[#668575] dark:placeholder:text-[#668575] focus:border-[#285B49] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#285B49]/10"
                   />
                 </label>
 
                 <label className="block sm:col-span-2">
-                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                  <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500 dark:text-[#A5BEAF]">
                     Catatan Pembayaran
                   </span>
                   <textarea
@@ -3817,14 +4073,14 @@ export default function PurchasePayablePage() {
                     onChange={(event) => setPaymentRemarks(event.target.value)}
                     placeholder="Tambahkan catatan jika diperlukan..."
                     maxLength={1000}
-                    className="w-full resize-y rounded-xl border border-[#D5E3F0] bg-[#F8FBFE] px-3.5 py-3 text-xs font-medium leading-5 text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-[#00529C] focus:bg-white focus:ring-4 focus:ring-[#00529C]/10"
+                    className="w-full resize-y rounded-xl border border-[#D5E2D8] dark:border-[#315444] bg-[#F7FAF7] dark:bg-[#102A22] px-3.5 py-3 text-xs font-medium leading-5 text-slate-700 dark:text-[#D5E7DC] outline-none transition placeholder:text-slate-300 dark:text-[#668575] dark:placeholder:text-[#668575] focus:border-[#285B49] focus:bg-white dark:bg-[#102A22] dark:focus:bg-[#102A22] focus:ring-4 focus:ring-[#285B49]/10"
                   />
                 </label>
               </div>
             </div>
 
-            <footer className="flex flex-col-reverse gap-2 border-t border-[#DFEAF4] bg-[#F8FBFE] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <p className="text-[9px] leading-4 text-slate-400">
+            <footer className="flex flex-col-reverse gap-2 border-t border-[#DFE9E0] dark:border-[#315444] bg-[#F7FAF7] dark:bg-[#132F25] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p className="text-[9px] leading-4 text-slate-400 dark:text-[#8DA99A]">
                 Data pembayaran akan diproses melalui sistem settlement Purchase Payable.
               </p>
               <div className="flex shrink-0 items-center gap-2">
@@ -3832,7 +4088,7 @@ export default function PurchasePayablePage() {
                   type="button"
                   onClick={closePaymentModal}
                   disabled={savingPayment}
-                  className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-600 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 dark:border-[#315444] bg-white dark:bg-[#102A22] px-4 text-xs font-bold text-slate-600 dark:text-[#C1D6C9] shadow-sm transition hover:bg-slate-50 dark:bg-[#132F25] dark:hover:bg-[#17382B] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Batal
                 </button>
@@ -3840,7 +4096,7 @@ export default function PurchasePayablePage() {
                   type="button"
                   onClick={() => void submitPayment()}
                   disabled={savingPayment}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#00529C] px-5 text-xs font-extrabold text-white shadow-lg shadow-[#00529C]/20 transition hover:-translate-y-0.5 hover:bg-[#00417D] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#285B49] dark:bg-[#34785B] px-5 text-xs font-extrabold text-white shadow-lg shadow-[#285B49]/20 transition hover:-translate-y-0.5 hover:bg-[#18352D] dark:hover:bg-[#24513D] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {savingPayment ? (
                     <>

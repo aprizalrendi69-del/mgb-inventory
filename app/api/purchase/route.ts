@@ -296,7 +296,7 @@ export async function GET() {
      * =====================================================
      */
 
-    if (user.outletId === null) {
+    if (user.outletId === null || String(user.role).toUpperCase() === "FINANCE") {
       const [
         purchasePusat,
         purchaseOutlet,
@@ -314,6 +314,19 @@ export async function GET() {
             items: {
               include: {
                 barang: true,
+              },
+            },
+
+            payments: {
+              where: { status: "PAID" },
+              select: { amount: true, status: true },
+            },
+
+            payable: {
+              select: {
+                id: true,
+                outstanding: true,
+                status: true,
               },
             },
           },
@@ -350,12 +363,56 @@ export async function GET() {
 
       /*
        * =================================================
+       * REKONSILIASI STATUS PURCHASE PUSAT LAMA
+       * =================================================
+       * PO non-TEMPO yang seluruh barangnya sudah diterima
+       * harus COMPLETED. Ini juga memperbaiki PO lama yang
+       * telanjur tersimpan RECEIVED oleh versi sebelumnya.
+       * Tidak ada perubahan stok / receipt / payment di sini.
+       */
+      const reconciledPurchasePusat = await Promise.all(
+        purchasePusat.map(async (item) => {
+          if (String(item.status) !== "RECEIVED") return item;
+
+          const allReceived =
+            item.items.length > 0 &&
+            item.items.every(
+              (purchaseItem) =>
+                Number(purchaseItem.receivedQty ?? 0) + 0.000001 >=
+                Number(purchaseItem.qty ?? 0)
+            );
+
+          if (!allReceived) return item;
+
+          const isTempo =
+            String(item.paymentMethod ?? "").trim().toUpperCase() === "TEMPO";
+          const payableOutstanding = Number(item.payable?.outstanding ?? 0);
+          const payableStatus = String(item.payable?.status ?? "").trim().toUpperCase();
+          const tempoSettled =
+            Boolean(item.payable) &&
+            payableOutstanding <= 0.01 &&
+            ["PAID", "LUNAS", "SETTLED"].includes(payableStatus);
+
+          if (!isTempo || tempoSettled) {
+            await prisma.purchase.update({
+              where: { id: item.id },
+              data: { status: "COMPLETED" },
+            });
+            return { ...item, status: "COMPLETED" as const };
+          }
+
+          return item;
+        })
+      );
+
+      /*
+       * =================================================
        * FORMAT PURCHASE PUSAT
        * =================================================
        */
 
       const pusat =
-        purchasePusat.map(
+        reconciledPurchasePusat.map(
           (item) => ({
             ...item,
 
@@ -409,6 +466,14 @@ export async function GET() {
        * GABUNGKAN
        * =================================================
        */
+
+      // FINANCE hanya melihat Purchase Pusat, bukan Purchase Outlet.
+      if (String(user.role).toUpperCase() === "FINANCE") {
+        return NextResponse.json({
+          success: true,
+          data: pusat,
+        });
+      }
 
       const data = [
         ...pusat,
@@ -564,6 +629,16 @@ export async function POST(
      *
      * =====================================================
      */
+
+    if (String(user.role).toUpperCase() === "FINANCE") {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Akun FINANCE hanya dapat melihat dan memproses pembayaran Purchase Pusat.",
+        },
+        { status: 403 }
+      );
+    }
 
     if (user.outletId !== null) {
       return NextResponse.json(

@@ -19,287 +19,189 @@ import { cookies } from "next/headers";
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-
     const outletIdParam = searchParams.get("outletId");
-
     const where: any = {};
-
-    // ---------------------------------------------------
-    // FILTER OUTLET
-    // ---------------------------------------------------
 
     if (outletIdParam) {
       const outletId = Number(outletIdParam);
-
       if (!Number.isInteger(outletId) || outletId <= 0) {
         return NextResponse.json(
-          {
-            success: false,
-            message: "Outlet ID tidak valid",
-          },
-          {
-            status: 400,
-          }
+          { success: false, message: "Outlet ID tidak valid" },
+          { status: 400 }
         );
       }
-
       where.outletId = outletId;
     }
 
-    // ---------------------------------------------------
-    // AMBIL DELIVERY
-    // ---------------------------------------------------
-
     const deliveries = await prisma.delivery.findMany({
       where,
-
-      orderBy: {
-        deliveryDate: "desc",
-      },
-
+      orderBy: { deliveryDate: "desc" },
       include: {
-        // =================================================
-        // CUSTOMER
-        // =================================================
-
         customer: {
           select: {
-            id: true,
-            code: true,
-            name: true,
-            address: true,
-            city: true,
-            phone: true,
-            email: true,
-            contactPerson: true,
+            id: true, code: true, name: true, address: true,
+            city: true, phone: true, email: true, contactPerson: true,
           },
         },
-
-        // =================================================
-        // OUTLET
-        // =================================================
-
         outlet: {
           select: {
-            id: true,
-            code: true,
-            name: true,
-            address: true,
-            city: true,
-            phone: true,
+            id: true, code: true, name: true, address: true,
+            city: true, phone: true,
           },
         },
-
-        // =================================================
-        // ITEMS
-        // =================================================
-
         items: {
           include: {
-            barang: true,
+            barang: {
+              include: {
+                priceSummary: { select: { lastPrice: true } },
+                inventory: { select: { lastPurchase: true, averageCost: true } },
+                stockCards: {
+                  where: { warehouse: "MAIN", unitPrice: { gt: 0 } },
+                  orderBy: [{ trxDate: "desc" }, { id: "desc" }],
+                  take: 1,
+                  select: { unitPrice: true },
+                },
+              },
+            },
           },
+          orderBy: { id: "asc" },
         },
-
-        // =================================================
-        // SURAT JALAN
-        // =================================================
-
         suratJalan: true,
       },
     });
 
-    // ---------------------------------------------------
-    // FORMAT RESPONSE
-    // ---------------------------------------------------
+    // Status pengiriman DO outlet mengikuti penerimaan aktual di Barang Masuk Outlet.
+    // Delivery.status dapat tertinggal; OutletTransfer menjadi sumber status penerimaan.
+    const outletDeliveries = deliveries.filter(
+      (delivery) => Number(delivery.outletId ?? 0) > 0
+    );
+    const outletIds = Array.from(
+      new Set(outletDeliveries.map((delivery) => Number(delivery.outletId)))
+    );
+    const transferNumbers = outletDeliveries
+      .map((delivery) => `TRF-${String(delivery.number ?? "").trim()}`)
+      .filter((number) => number !== "TRF-");
+
+    const outletTransfers =
+      outletIds.length > 0 && transferNumbers.length > 0
+        ? await prisma.outletTransfer.findMany({
+            where: {
+              outletId: { in: outletIds },
+              number: { in: transferNumbers },
+            },
+            select: {
+              outletId: true,
+              number: true,
+              status: true,
+            },
+          })
+        : [];
+
+    const transferStatusByKey = new Map(
+      outletTransfers.map((transfer) => [
+        `${Number(transfer.outletId)}|${String(transfer.number).toUpperCase()}`,
+        String(transfer.status ?? "").toUpperCase(),
+      ])
+    );
 
     const data = deliveries.map((delivery) => {
+      const transferStatus = transferStatusByKey.get(
+        `${Number(delivery.outletId ?? 0)}|TRF-${String(delivery.number ?? "").trim().toUpperCase()}`
+      );
+      const synchronizedStatus =
+        transferStatus === "RECEIVED"
+          ? "DELIVERED"
+          : transferStatus === "PARTIAL"
+            ? "PARTIAL"
+            : delivery.status;
       const items = delivery.items.map((item) => {
         const qty = Number(item.qty ?? 0);
-        const price = Number(item.price ?? 0);
+        const storedPrice = Number(item.price ?? 0);
+        const storedSubtotal = Number(item.subtotal ?? 0);
 
-        const subtotal =
-          Number(item.subtotal ?? 0) > 0
-            ? Number(item.subtotal)
-            : qty * price;
+        // Harga transaksi historis tetap menjadi sumber utama.
+        // Jika harga item lama tersimpan 0, pulihkan dari subtotal historis
+        // sebelum membaca sumber harga barang yang memang tersimpan di DB.
+        const subtotalUnitPrice =
+          storedSubtotal > 0 && qty > 0 ? storedSubtotal / qty : 0;
+        const sellingPrice = Number(item.barang?.sellingPrice ?? 0);
+        const lastPurchasePrice = Number(item.barang?.priceSummary?.lastPrice ?? 0);
+        const stockCardPrice = Number(item.barang?.stockCards?.[0]?.unitPrice ?? 0);
+        const inventoryLastPurchase = Number(item.barang?.inventory?.lastPurchase ?? 0);
+        const inventoryAverageCost = Number(item.barang?.inventory?.averageCost ?? 0);
+        const purchasePrice = Number(item.barang?.purchasePrice ?? 0);
+
+        // Selaras dengan sumber harga saat Delivery draft dibuat:
+        // sellingPrice -> last purchase -> purchasePrice.
+        // Sumber historis biaya (StockCard/Inventory) hanya dipakai jika
+        // field utama lama kosong, bukan membuat angka perkiraan.
+        const candidates = [
+          storedPrice,
+          subtotalUnitPrice,
+          sellingPrice,
+          lastPurchasePrice,
+          stockCardPrice,
+          inventoryLastPurchase,
+          inventoryAverageCost,
+          purchasePrice,
+        ];
+        const price = candidates.find(
+          (value) => Number.isFinite(value) && value > 0
+        ) ?? 0;
+
+        const voidedQty = Math.min(
+          qty,
+          Math.max(0, Number(item.voidedQty ?? 0) || (item.voided ? qty : 0))
+        );
+        const activeQty = Math.max(0, qty - voidedQty);
+        const subtotal = qty * price;
+        const activeSubtotal = activeQty * price;
 
         return {
           ...item,
-
           qty,
           price,
+          unitPrice: price,
+          voidedQty,
+          activeQty,
           subtotal,
+          activeSubtotal,
         };
       });
 
-      const totalQty = items.reduce(
-        (sum, item) =>
-          sum + Number(item.qty ?? 0),
-        0
-      );
-
-      const totalValue = items.reduce(
-        (sum, item) =>
-          sum + Number(item.subtotal ?? 0),
+      const totalQty = items.reduce((sum, item) => sum + Number(item.qty ?? 0), 0);
+      const totalValue = items.reduce((sum, item) => sum + Number(item.subtotal ?? 0), 0);
+      const activeTotalValue = items.reduce(
+        (sum, item) => sum + Number(item.activeSubtotal ?? 0),
         0
       );
 
       return {
         id: delivery.id,
-
         number: delivery.number,
-
-        deliveryDate:
-          delivery.deliveryDate,
-
-        status:
-          delivery.status,
-
-        remarks:
-          delivery.remarks,
-
+        deliveryDate: delivery.deliveryDate,
+        status: synchronizedStatus,
+        remarks: delivery.remarks,
         totalQty,
-
         totalValue,
-
-        // =================================================
-        // CUSTOMER
-        // =================================================
-        //
-        // INI YANG AKAN DIBACA FRONTEND:
-        //
-        // d.customer.name
-        // d.customer.code
-        //
-        // =================================================
-
-        customer: delivery.customer
-          ? {
-              id: delivery.customer.id,
-              code: delivery.customer.code,
-              name: delivery.customer.name,
-              address:
-                delivery.customer.address,
-              city:
-                delivery.customer.city,
-              phone:
-                delivery.customer.phone,
-              email:
-                delivery.customer.email,
-              contactPerson:
-                delivery.customer.contactPerson,
-            }
-          : null,
-
-        // =================================================
-        // OUTLET
-        // =================================================
-
-        outlet: delivery.outlet
-          ? {
-              id: delivery.outlet.id,
-              code: delivery.outlet.code,
-              name: delivery.outlet.name,
-              address:
-                delivery.outlet.address,
-              city:
-                delivery.outlet.city,
-              phone:
-                delivery.outlet.phone,
-            }
-          : null,
-
-        // =================================================
-        // ITEMS
-        // =================================================
-
+        totalHarga: totalValue,
+        activeTotalValue,
+        customer: delivery.customer,
+        outlet: delivery.outlet,
         items,
-
-        // =================================================
-        // SURAT JALAN
-        // =================================================
-
-        suratJalan:
-          delivery.suratJalan,
+        suratJalan: delivery.suratJalan,
       };
     });
 
-    // ---------------------------------------------------
-    // DEBUG
-    // ---------------------------------------------------
-
-    console.log(
-      "GET DELIVERY ORDER:",
-      data.map((item) => ({
-        id: item.id,
-        number: item.number,
-
-        customerId:
-          item.customer?.id ?? null,
-
-        customerCode:
-          item.customer?.code ?? null,
-
-        customerName:
-          item.customer?.name ?? null,
-
-        outletId:
-          item.outlet?.id ?? null,
-
-        outletCode:
-          item.outlet?.code ?? null,
-
-        outletName:
-          item.outlet?.name ?? null,
-      }))
-    );
-
-    return NextResponse.json({
-      success: true,
-      data,
-    });
+    return NextResponse.json({ success: true, data });
   } catch (error: any) {
-    console.error(
-      "GET DELIVERY ERROR:",
-      error
-    );
-
+    console.error("GET DELIVERY ERROR:", error);
     return NextResponse.json(
-      {
-        success: false,
-        message:
-          error?.message ||
-          "Gagal mengambil Delivery Order",
-      },
-      {
-        status: 500,
-      }
+      { success: false, message: "Gagal mengambil Delivery Order" },
+      { status: 500 }
     );
   }
 }
-
-// =====================================================
-// POST
-// =====================================================
-//
-// POST /api/delivery-order
-//
-// BODY:
-//
-// {
-//   customerId: 3,
-//   outletId: 1,
-//   items: [
-//     {
-//       barangId: 10,
-//       qty: 5,
-//       price: 10000,
-//       note: "..."
-//     }
-//   ],
-//   remarks: "..."
-// }
-//
-// =====================================================
 
 export async function POST(req: NextRequest) {
   try {

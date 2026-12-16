@@ -335,9 +335,9 @@ function getStatusLabel(
 ) {
   switch (status) {
     case "PENDING":
-      return "Menunggu Approval";
+      return "Menunggu Proses Pusat";
     case "APPROVED":
-      return "Approved";
+      return "Siap Diproses";
     case "REJECTED":
       return "Ditolak";
     case "PROCESSING":
@@ -462,7 +462,7 @@ export default function DeliveryRequestPage() {
       setLoadingBarang(true);
 
       const response = await fetch(
-        "/api/master/barang",
+        "/api/master/barang?usedOnly=1",
         {
           method: "GET",
           cache: "no-store",
@@ -935,12 +935,210 @@ export default function DeliveryRequestPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#F3F8F6] p-4 md:p-6"
+      className="delivery-request-page min-h-screen bg-[#F3F8F6] p-4 md:p-6"
       style={{
         backgroundImage:
           "radial-gradient(circle at 10% 0%, rgba(16,185,129,0.055), transparent 28%), radial-gradient(circle at 90% 15%, rgba(4,28,23,0.045), transparent 30%)",
       }}
     >
+      <style jsx global>{`
+        .delivery-request-page {
+          color-scheme: light;
+          --dr-page: #f3f8f6;
+          --dr-surface: #ffffff;
+          --dr-surface-soft: #f7faf9;
+          --dr-surface-muted: #eef5f2;
+          --dr-border: #dceae5;
+          --dr-text: #10201c;
+          --dr-text-soft: #40534d;
+          --dr-muted: #70817c;
+          --dr-accent: #0b6b55;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .delivery-request-page {
+            color-scheme: dark;
+            background-color: #061b16 !important;
+            background-image:
+              radial-gradient(circle at 8% 0%, rgba(16,185,129,.10), transparent 28%),
+              radial-gradient(circle at 92% 12%, rgba(20,184,166,.07), transparent 30%) !important;
+            color: #e7f3ed;
+          }
+
+          .delivery-request-page :is(
+            [class*="bg-white"],
+            [class*="bg-[#F"],
+            [class*="bg-[#E"],
+            [class*="bg-[#FA"],
+            [class*="bg-[#F7"],
+            [class*="bg-[#F8"],
+            [class*="bg-[#EAF"],
+            [class*="bg-[#DDF"],
+            [class*="bg-[#F1"],
+            [class*="bg-[#EC"]
+          ) {
+            background-color: #0d241e !important;
+            background-image: none !important;
+          }
+
+          .delivery-request-page :is(
+            [class*="bg-[#F3F8F6]"],
+            [class*="bg-[#F7FAF9]"],
+            [class*="bg-[#F8FBFA]"],
+            [class*="bg-[#FAFCFB]"],
+            [class*="bg-[#F1F8F5]"],
+            [class*="bg-[#F4FAF7]"],
+            [class*="bg-[#F8FCFA]"]
+          ) {
+            background-color: #102b23 !important;
+          }
+
+          .delivery-request-page :is(
+            [class*="bg-[#EAF5F1]"],
+            [class*="bg-[#EAF6F1]"],
+            [class*="bg-[#DDF1EA]"],
+            [class*="bg-[#EAF4F0]"],
+            [class*="bg-[#ECF7F3]"]
+          ) {
+            background-color: #12382d !important;
+          }
+
+          .delivery-request-page :is(
+            [class*="text-[#10201C]"],
+            [class*="text-[#243A34]"],
+            [class*="text-[#30443E]"],
+            [class*="text-[#40534D]"],
+            [class*="text-[#52645E]"],
+            [class*="text-[#536A62]"],
+            [class*="text-[#09261F]"]
+          ) {
+            color: #e5f2eb !important;
+          }
+
+          .delivery-request-page :is(
+            [class*="text-[#70817C]"],
+            [class*="text-[#879892]"],
+            [class*="text-[#8A9B95]"],
+            [class*="text-[#9AA9A4]"],
+            [class*="text-[#A7B8B2]"]
+          ) {
+            color: #9ab2a8 !important;
+          }
+
+          .delivery-request-page :is(
+            [class*="border-[#D"],
+            [class*="border-[#C"],
+            [class*="border-[#B"],
+            [class*="border-[#E"]
+          ) {
+            border-color: rgba(133, 176, 157, .20) !important;
+          }
+
+          .delivery-request-page :is(input, select, textarea) {
+            color: #e5f2eb !important;
+            background-color: #102b23 !important;
+            border-color: rgba(133, 176, 157, .24) !important;
+            color-scheme: dark;
+          }
+
+          .delivery-request-page :is(input, select, textarea)::placeholder {
+            color: #78948a !important;
+          }
+
+          .delivery-request-page select option {
+            color: #e5f2eb;
+            background: #102b23;
+          }
+
+          .delivery-request-page table tbody tr {
+            border-color: rgba(133, 176, 157, .16) !important;
+          }
+
+          .delivery-request-page table tbody tr:hover {
+            background-color: rgba(16, 185, 129, .075) !important;
+          }
+
+          .delivery-request-page :is(
+            [class*="shadow-[0_"],
+            [class*="shadow-sm"],
+            [class*="shadow-md"]
+          ) {
+            box-shadow: 0 14px 36px rgba(0, 0, 0, .20) !important;
+          }
+
+          .delivery-request-page [class*="bg-gradient-to-r"] {
+            background-image: linear-gradient(90deg, #102b23, #0d241e, #102b23) !important;
+          }
+
+          .delivery-request-page [class*="hover:bg-[#F"]:hover,
+          .delivery-request-page [class*="hover:bg-[#E"]:hover {
+            background-color: #17392e !important;
+          }
+
+          .delivery-request-page [class*="text-red-900"],
+          .delivery-request-page [class*="text-red-800"] {
+            color: #fecaca !important;
+          }
+
+          .delivery-request-page [class*="text-amber-900"],
+          .delivery-request-page [class*="text-amber-800"] {
+            color: #fde68a !important;
+          }
+
+          .delivery-request-page [class*="text-violet-900"] {
+            color: #ddd6fe !important;
+          }
+
+          .delivery-request-page [class*="border-red-"],
+          .delivery-request-page [class*="border-amber-"],
+          .delivery-request-page [class*="border-violet-"] {
+            border-color: rgba(255, 255, 255, .14) !important;
+          }
+
+          .delivery-request-page [class*="bg-red-50"],
+          .delivery-request-page [class*="bg-amber-50"],
+          .delivery-request-page [class*="bg-violet-50"] {
+            background-color: rgba(127, 29, 29, .20) !important;
+          }
+
+          .delivery-request-page [class*="text-emerald-700"],
+          .delivery-request-page [class*="text-green-700"] {
+            color: #6ee7b7 !important;
+          }
+
+          .delivery-request-page [class*="border-emerald-"] {
+            border-color: rgba(52, 211, 153, .24) !important;
+          }
+
+          .delivery-request-page [class*="bg-emerald-50"],
+          .delivery-request-page [class*="bg-green-50"] {
+            background-color: rgba(16, 185, 129, .12) !important;
+          }
+
+          .delivery-request-page [class*="text-slate-600"] {
+            color: #cbd5e1 !important;
+          }
+
+          .delivery-request-page [class*="bg-slate-100"] {
+            background-color: #263a34 !important;
+          }
+
+          .delivery-request-page [class*="border-dashed"] {
+            border-color: rgba(133, 176, 157, .32) !important;
+          }
+
+          .delivery-request-page [class*="backdrop-blur"] {
+            backdrop-filter: blur(14px);
+          }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .delivery-request-page button,
+          .delivery-request-page [role="button"] {
+            transition-duration: 180ms;
+          }
+        }
+      `}</style>
       <div className="mx-auto max-w-[1480px] space-y-5">
 
         {/* ==================================================
@@ -1026,7 +1224,7 @@ export default function DeliveryRequestPage() {
               />
 
               <HeaderMiniStat
-                label="Menunggu Approval"
+                label="Menunggu Proses Pusat"
                 value={summary.pending}
                 positive
               />
@@ -1154,7 +1352,7 @@ export default function DeliveryRequestPage() {
           />
 
           <SummaryCard
-            title="Approved"
+            title="Siap Diproses (Lama)"
             value={summary.approved}
             icon={CheckCircle2}
             highlight="emerald"
@@ -2132,7 +2330,7 @@ function DetailModal({
   async function saveEditRequest() {
     if (!canEdit) {
       window.alert(
-        "Delivery Request hanya dapat diedit ketika status masih Menunggu Approval."
+        "Delivery Request hanya dapat diedit selama belum diproses oleh Gudang Pusat."
       );
       return;
     }
@@ -4189,7 +4387,7 @@ function DetailModal({
 
                   <p className="text-xs text-[#70817C]">
                     {editingRequest
-                      ? "Atur barang, quantity, satuan, dan catatan sebelum request di-approve."
+                      ? "Atur barang, quantity, satuan, dan catatan sebelum dikirim untuk diproses Gudang Pusat."
                       : "Detail barang, satuan, quantity, dan catatan khusus."}
                   </p>
                 </div>
@@ -4226,7 +4424,7 @@ function DetailModal({
                             Mode Edit Request
                           </p>
                           <p className="mt-1 text-xs leading-5 text-[#70817C]">
-                            Status masih Menunggu Approval. Kamu dapat mengubah qty, catatan, menghapus item, dan menambah barang baru. Stock Gudang Pusat hanya ditampilkan sebagai informasi dan tidak menjadi syarat untuk membuat Delivery Request.
+                            Status masih Menunggu Proses Pusat. Kamu dapat mengubah qty, catatan, menghapus item, dan menambah barang baru. Stock Gudang Pusat hanya ditampilkan sebagai informasi dan tidak menjadi syarat untuk membuat Delivery Request.
                           </p>
                         </div>
 

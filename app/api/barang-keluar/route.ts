@@ -655,6 +655,11 @@ async function createDeliveryDraft({
             where: {
               id: barangId,
             },
+            include: {
+              priceSummary: {
+                select: { lastPrice: true },
+              },
+            },
           });
 
         if (!barang) {
@@ -709,10 +714,14 @@ async function createDeliveryDraft({
         // HARGA
         // ===============================================
 
-        const price =
-          Number(
-            barang.sellingPrice ?? 0
-          );
+        const sellingPrice = Number(barang.sellingPrice ?? 0);
+        const lastPurchasePrice = Number(barang.priceSummary?.lastPrice ?? 0);
+        const purchasePrice = Number(barang.purchasePrice ?? 0);
+        const price = sellingPrice > 0
+          ? sellingPrice
+          : lastPurchasePrice > 0
+            ? lastPurchasePrice
+            : purchasePrice;
 
         if (
           !Number.isFinite(price)

@@ -300,6 +300,18 @@ export async function GET(
   { params }: RouteContext
 ) {
   try {
+    const user = await getCurrentUser();
+
+    if (!user) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Session tidak valid atau user tidak aktif",
+        },
+        { status: 401 }
+      );
+    }
+
     const { id } = await params;
 
     const purchaseId = Number(id);
@@ -406,6 +418,40 @@ export async function GET(
           status: 404,
         }
       );
+    }
+
+    /*
+     * =====================================================
+     * REKONSILIASI STATUS RECEIVED LAMA
+     * =====================================================
+     * Detail GET juga memperbaiki PO lama yang seluruh barangnya
+     * sudah diterima tetapi masih berstatus RECEIVED.
+     */
+    if (String(purchase.status) === "RECEIVED") {
+      const allReceived =
+        purchase.items.length > 0 &&
+        purchase.items.every(
+          (item) =>
+            Number(item.receivedQty ?? 0) + 0.000001 >=
+            Number(item.qty ?? 0)
+        );
+
+      const isTempo =
+        String(purchase.paymentMethod ?? "").trim().toUpperCase() === "TEMPO";
+      const payableOutstanding = Number(purchase.payable?.outstanding ?? 0);
+      const payableStatus = String(purchase.payable?.status ?? "").trim().toUpperCase();
+      const tempoSettled =
+        Boolean(purchase.payable) &&
+        payableOutstanding <= 0.01 &&
+        ["PAID", "LUNAS", "SETTLED"].includes(payableStatus);
+
+      if (allReceived && (!isTempo || tempoSettled)) {
+        await prisma.purchase.update({
+          where: { id: purchase.id },
+          data: { status: PurchaseStatus.COMPLETED },
+        });
+        purchase.status = PurchaseStatus.COMPLETED;
+      }
     }
 
     /*
@@ -529,6 +575,75 @@ export async function GET(
 
     /*
      * =====================================================
+     * PAYMENT ACTION AVAILABILITY
+     * =====================================================
+     *
+     * Tombol Proses Payment hanya tersedia untuk:
+     * - Metode pembayaran TEMPO
+     * - Payable sudah terbentuk dari Goods Receipt
+     * - Outstanding masih lebih dari 0
+     * - Status payable belum PAID/LUNAS/SETTLED
+     *
+     * Gunakan nominal payable sebagai sumber kebenaran.
+     * Jangan menampilkan tombol hanya karena PO sudah APPROVED.
+     * =====================================================
+     */
+
+    const payableAmount = Number(purchase.payable?.amount ?? 0);
+    const payablePaidAmount = Number(
+      purchase.payable?.paidAmount ?? 0
+    );
+    const payableOutstanding = purchase.payable
+      ? Math.max(
+          0,
+          Number(
+            purchase.payable.outstanding ??
+              payableAmount - payablePaidAmount
+          )
+        )
+      : 0;
+
+    const payableStatus = String(
+      purchase.payable?.status ?? ""
+    )
+      .trim()
+      .toUpperCase();
+
+    const isTempoPayment =
+      purchase.paymentMethod === PaymentMethod.TEMPO;
+
+    const paidAggregate = await prisma.payment.aggregate({
+      where: {
+        purchaseId: purchase.id,
+        status: "PAID",
+      },
+      _sum: {
+        amount: true,
+      },
+    });
+
+    const paidAmount = Number(paidAggregate._sum.amount ?? 0);
+    const isTempoPayableUnpaid =
+      !!purchase.payable &&
+      payableOutstanding > 0.01 &&
+      !["PAID", "LUNAS", "SETTLED"].includes(payableStatus);
+
+    // TEMPO tanpa payable masih dapat diproses untuk membentuk hutang.
+    // Non-TEMPO dapat dibayar selama total pembayaran belum lunas.
+    const isPaymentEligible =
+      purchase.status !== PurchaseStatus.DRAFT &&
+      purchase.status !== PurchaseStatus.COMPLETED &&
+      String(purchase.status) !== "CANCELLED" &&
+      (
+        isTempoPayment
+          ? !purchase.payable || isTempoPayableUnpaid
+          : paidAmount + 0.01 < Number(purchase.total ?? 0)
+      );
+
+    const canProcessPayment = isPaymentEligible;
+
+    /*
+     * =====================================================
      * RESPONSE
      * =====================================================
      *
@@ -551,6 +666,23 @@ export async function GET(
           purchase.purchaseDate,
 
         payable,
+      },
+
+      access: {
+        isReadOnly: user.role === Role.FINANCE,
+        canEdit:
+          user.role !== Role.FINANCE &&
+          purchase.status === PurchaseStatus.DRAFT,
+        canApprove:
+          user.role !== Role.FINANCE &&
+          purchase.status === PurchaseStatus.DRAFT,
+        // FINANCE tetap read-only untuk data PO, tetapi boleh memproses
+        // pembayaran untuk PO yang belum lunas.
+        canPayment: canProcessPayment,
+        canDelete:
+          user.role === Role.ADMIN &&
+          user.outletId === null &&
+          purchase.status === PurchaseStatus.DRAFT,
       },
     });
   } catch (error) {
@@ -603,6 +735,28 @@ export async function PUT(
   { params }: RouteContext
 ) {
   try {
+    const user = await getCurrentUser();
+
+    if (!user) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Session tidak valid atau user tidak aktif",
+        },
+        { status: 401 }
+      );
+    }
+
+    if (user.role === Role.FINANCE) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Akses read-only. FINANCE tidak diizinkan mengubah Purchase Order.",
+        },
+        { status: 403 }
+      );
+    }
+
     const { id } = await params;
 
     const purchaseId = Number(id);

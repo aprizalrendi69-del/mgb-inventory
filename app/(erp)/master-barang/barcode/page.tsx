@@ -262,7 +262,7 @@ export default function BarcodePage() {
         }
 
         const res = await fetch(
-          "/api/master/barang?search=",
+          "/api/master/barang?usedOnly=1&search=",
           {
             cache: "no-store",
           }

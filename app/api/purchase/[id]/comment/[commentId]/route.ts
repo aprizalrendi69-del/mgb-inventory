@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { Role } from "@prisma/client";
@@ -107,13 +108,18 @@ async function getCurrentUser() {
   }
 }
 
+// =========================================================
+// ACCESS PURCHASE PUSAT
+// =========================================================
+
 function canAccessCentralPurchase(
   role: Role
 ) {
   return (
     role === Role.ADMIN ||
     role === Role.MANAGER ||
-    role === Role.PURCHASING
+    role === Role.PURCHASING ||
+    role === Role.FINANCE
   );
 }
 
@@ -277,17 +283,6 @@ export async function DELETE(
     // SECURITY:
     // ONLY COMMENT OWNER CAN DELETE
     // =====================================================
-    //
-    // INI WAJIB.
-    //
-    // Walaupun user adalah:
-    // ADMIN
-    // MANAGER
-    // PURCHASING
-    //
-    // tetap TIDAK BOLEH menghapus komentar
-    // milik user lain.
-    //
 
     if (
       existingComment.userId !==

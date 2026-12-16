@@ -176,7 +176,8 @@ export async function POST(
 
     if (
       user.role !== Role.ADMIN &&
-      user.role !== Role.MANAGER
+      user.role !== Role.MANAGER &&
+      user.role !== Role.FINANCE
     ) {
       return NextResponse.json(
         {
@@ -355,6 +356,16 @@ export async function POST(
         {
           status: 400,
         }
+      );
+    }
+
+    if (String(purchase.status) === "COMPLETED") {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Purchase sudah COMPLETED dan tidak dapat dibayar kembali.",
+        },
+        { status: 400 }
       );
     }
 
@@ -707,6 +718,30 @@ export async function POST(
         purchaseNumber: purchase.number,
       });
 
+      // Purchase menjadi COMPLETED hanya jika seluruh barang sudah diterima
+      // dan payable benar-benar lunas. Jika salah satu belum terpenuhi,
+      // status operasional tetap RECEIVED/APPROVED.
+      if (
+        result.type === "PAYABLE_PAYMENT" &&
+        Number(result.payable?.outstanding ?? 0) <= 0.01
+      ) {
+        const currentPurchase = await prisma.purchase.findUnique({
+          where: { id: purchase.id },
+          include: { items: true },
+        });
+        const allReceived = Boolean(currentPurchase) &&
+          currentPurchase!.items.length > 0 &&
+          currentPurchase!.items.every(
+            (item) => Number(item.receivedQty ?? 0) >= Number(item.qty ?? 0)
+          );
+        if (allReceived) {
+          await prisma.purchase.update({
+            where: { id: purchase.id },
+            data: { status: "COMPLETED" },
+          });
+        }
+      }
+
       // Notify all active central ADMIN users after each successful payment
       // (partial or full settlement) of a central purchase payable.
       if (
@@ -872,6 +907,37 @@ export async function POST(
 
       purchaseNumber: purchase.number,
     });
+
+    // =================================================
+    // STATUS PURCHASE SETELAH PEMBAYARAN NORMAL
+    // =================================================
+
+    const currentPurchase = await prisma.purchase.findUnique({
+      where: { id: purchase.id },
+      include: { items: true },
+    });
+
+    const allReceived = Boolean(currentPurchase) &&
+      currentPurchase!.items.length > 0 &&
+      currentPurchase!.items.every(
+        (item) => Number(item.receivedQty ?? 0) >= Number(item.qty ?? 0)
+      );
+
+    const paidAfterPayment = await prisma.payment.aggregate({
+      where: {
+        purchaseId: purchase.id,
+        status: "PAID",
+      },
+      _sum: { amount: true },
+    });
+
+    const totalPaid = Number(paidAfterPayment._sum.amount ?? 0);
+    if (allReceived && totalPaid + 0.01 >= total) {
+      await prisma.purchase.update({
+        where: { id: purchase.id },
+        data: { status: "COMPLETED" },
+      });
+    }
 
     // =================================================
     // SUCCESS

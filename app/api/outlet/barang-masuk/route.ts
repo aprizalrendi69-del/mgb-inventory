@@ -77,21 +77,45 @@ function toNumber(value: any): number {
 // HELPER: HARGA TRANSFER
 //
 // Prioritas:
-// 1. unitPrice pada dokumen transfer.
-// 2. purchasePrice master barang jika unitPrice null.
-//
-// Nilai unitPrice = 0 tetap dianggap harga dokumen
-// yang valid, bukan dianggap belum tersedia.
+// 1. DeliveryItem.price untuk transfer pusat dari Surat Jalan.
+// 2. OutletTransferItem.unitPrice yang tersimpan pada dokumen.
+// 3. purchasePrice master barang untuk kompatibilitas dokumen lama.
 // =====================================================
 
-function getTransferUnitPrice(item: any): number {
-  if (item.unitPrice !== null && item.unitPrice !== undefined) {
-    return toNumber(item.unitPrice);
+function getTransferUnitPrice(
+  item: any,
+  sourceDeliveryItem?: any,
+): number {
+  // Untuk transfer dari Gudang Pusat yang berasal dari Surat Jalan,
+  // harga DeliveryItem adalah harga transaksi yang sama dengan /surat-jalan.
+  const deliveryPrice = toNumber(sourceDeliveryItem?.price);
+  if (deliveryPrice > 0) return deliveryPrice;
+
+  // Harga transfer yang tersimpan tetap menjadi sumber berikutnya.
+  const transferPrice = toNumber(item.unitPrice);
+  if (transferPrice > 0) return transferPrice;
+
+  // Kompatibilitas dokumen lama yang belum menyimpan unitPrice.
+  return toNumber(item.barang?.purchasePrice);
+}
+
+function getSourceDeliveryNumber(transfer: any): string | null {
+  if (transfer?.sourceOutletId) return null;
+
+  const number = String(transfer?.number ?? "").trim();
+  const remarks = String(transfer?.remarks ?? "").trim();
+
+  const fromRemarks =
+    remarks.match(/^pengiriman\s+(.+?)\s+dari\s+gudang(?:\s+pusat)?$/i)?.[1] ??
+    remarks.match(/^pengiriman\s+dari\s+gudang(?:\s+pusat)?\s*-\s*(.+)$/i)?.[1];
+
+  if (fromRemarks) return fromRemarks.trim();
+
+  if (/^TRF-DO(?:-DR)?-/i.test(number)) {
+    return number.replace(/^TRF-/i, "").trim();
   }
 
-  return toNumber(
-    item.barang?.purchasePrice
-  );
+  return null;
 }
 
 // =====================================================
@@ -721,6 +745,49 @@ export async function GET(
         },
       });
 
+    // ---------------------------------------------------
+    // HARGA SUMBER SURAT JALAN UNTUK TRANSFER PUSAT
+    //
+    // OutletTransferItem.unitPrice pada sebagian dokumen lama
+    // masih 0. Harga transaksi yang sudah benar berada pada
+    // DeliveryItem.price (sumber yang sama dengan /surat-jalan).
+    // Ambil seluruh Delivery terkait sekaligus agar tidak N+1 query.
+    // ---------------------------------------------------
+    const deliveryNumberByTransferId = new Map<number, string>();
+    for (const transfer of transfers) {
+      const deliveryNumber = getSourceDeliveryNumber(transfer);
+      if (deliveryNumber) {
+        deliveryNumberByTransferId.set(transfer.id, deliveryNumber);
+      }
+    }
+
+    const sourceDeliveryNumbers = Array.from(
+      new Set(Array.from(deliveryNumberByTransferId.values()))
+    );
+
+    const sourceDeliveries = sourceDeliveryNumbers.length > 0
+      ? await prisma.delivery.findMany({
+          where: { number: { in: sourceDeliveryNumbers } },
+          select: {
+            number: true,
+            items: {
+              select: {
+                id: true,
+                barangId: true,
+                qty: true,
+                price: true,
+                subtotal: true,
+              },
+            },
+          },
+        })
+      : [];
+
+    const sourceDeliveryItemsByNumber = new Map<string, any[]>();
+    for (const delivery of sourceDeliveries) {
+      sourceDeliveryItemsByNumber.set(delivery.number, delivery.items);
+    }
+
     // ===================================================
     // 16. VALIDASI TRANSFER
     //
@@ -875,18 +942,35 @@ export async function GET(
         // ------------------------------------------------
         // MAP ITEM TRANSFER
         //
-        // Harga dokumen menjadi sumber utama.
-        // Jika unitPrice belum tersedia, gunakan
-        // purchasePrice master barang.
+        // Harga DeliveryItem menjadi sumber utama untuk transfer pusat.
+        // Jika tidak tersedia, gunakan unitPrice transfer, lalu
+        // purchasePrice master barang untuk dokumen lama.
         // ------------------------------------------------
+
+        const sourceDeliveryNumber =
+          deliveryNumberByTransferId.get(transfer.id) ?? null;
+        const sourceDeliveryItems = sourceDeliveryNumber
+          ? sourceDeliveryItemsByNumber.get(sourceDeliveryNumber) ?? []
+          : [];
 
         const mappedItems =
           transfer.items.map((item) => {
             const qty =
               toNumber(item.qty);
 
+            // Cocokkan berdasarkan barang dan kuantitas agar harga
+            // dari baris Delivery yang berbeda tidak tertukar.
+            const sourceDeliveryItem =
+              sourceDeliveryItems.find((deliveryItem) =>
+                Number(deliveryItem.barangId) === Number(item.barangId) &&
+                Math.abs(toNumber(deliveryItem.qty) - qty) <= 0.000001
+              ) ??
+              sourceDeliveryItems.find((deliveryItem) =>
+                Number(deliveryItem.barangId) === Number(item.barangId)
+              );
+
             const price =
-              getTransferUnitPrice(item);
+              getTransferUnitPrice(item, sourceDeliveryItem);
 
             const receivedQty =
               item.voided === true

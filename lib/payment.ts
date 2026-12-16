@@ -1,3 +1,4 @@
+
 import {
   PaymentMethod,
   PaymentStatus,
@@ -652,17 +653,6 @@ export async function processPayment(
       // =================================================
       // 3. TEMPO TIDAK BOLEH DIBAYAR SEBAGAI PAYMENT BARU
       // =================================================
-      //
-      // Jika frontend mengirim:
-      //
-      // method = TEMPO
-      //
-      // maka itu BUKAN proses pembayaran.
-      //
-      // TEMPO sudah seharusnya dibuat menjadi payable
-      // pada saat RECEIPT.
-      //
-      // =================================================
 
       if (
         method ===
@@ -800,15 +790,6 @@ export async function processPayment(
       // =================================================
       // 6. EXISTING PAYABLE
       // =================================================
-      //
-      // Kalau ada payable:
-      //
-      // - Purchase harus TEMPO.
-      // - Method pembayaran harus settlement method.
-      // - DueDate tidak disentuh.
-      // - Supplier tempo tidak dihitung ulang.
-      //
-      // =================================================
 
       if (payable) {
         if (
@@ -850,13 +831,6 @@ export async function processPayment(
               payable.outstanding
             )
           );
-
-        // ---------------------------------------------
-        // NORMALIZE EXISTING DATA
-        // ---------------------------------------------
-        //
-        // Outstanding tidak boleh negatif.
-        // ---------------------------------------------
 
         if (
           outstanding <= 0
@@ -999,6 +973,14 @@ export async function processPayment(
                   ? input.outletPurchaseId!
                   : null,
 
+              // =======================================
+              // FIX:
+              // HUBUNGKAN PAYMENT KE PURCHASE PAYABLE
+              // =======================================
+
+              payableId:
+                payable.id,
+
               supplierId,
 
               paymentDate,
@@ -1031,18 +1013,6 @@ export async function processPayment(
 
         // ---------------------------------------------
         // UPDATE PAYABLE
-        // ---------------------------------------------
-        //
-        // SANGAT PENTING:
-        //
-        // invoiceDate TIDAK DIUBAH
-        // dueDate     TIDAK DIUBAH
-        //
-        // Hanya:
-        // paidAmount
-        // outstanding
-        // status
-        //
         // ---------------------------------------------
 
         const updatedPayable =
@@ -1239,11 +1209,6 @@ export async function processPayment(
       // =================================================
       // 7. NON-TEMPO PURCHASE
       // =================================================
-      //
-      // Kalau tidak ada payable:
-      // Purchase harus non-TEMPO.
-      //
-      // =================================================
 
       if (
         !purchasePaymentMethod
@@ -1290,18 +1255,6 @@ export async function processPayment(
 
       // =================================================
       // PAYMENT AMOUNT
-      // =================================================
-      //
-      // Tidak menggunakan tolerance +0.01.
-      //
-      // Semua nominal sudah dibulatkan ke 2 desimal.
-      //
-      // Jadi:
-      //
-      // 0.10 === 0.10 -> valid
-      // 0.10 > 0.10 -> false
-      // 0.11 > 0.10 -> true
-      //
       // =================================================
 
       if (

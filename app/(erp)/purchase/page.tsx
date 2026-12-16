@@ -83,6 +83,21 @@ type PurchaseRow = {
   payment_method?: PaymentMethod | null;
   paymentType?: PaymentMethod | null;
   payment?: PaymentMethod | null;
+
+  payments?: {
+    amount: number;
+    status?: string;
+  }[];
+
+  payable?: {
+    id?: number | null;
+    invoiceNumber?: string | null;
+    number?: string | null;
+    total?: number | null;
+    paid?: number | null;
+    outstanding?: number | null;
+    status?: string | null;
+  } | null;
 };
 
 const STATUS_CONFIG: Record<
@@ -173,6 +188,7 @@ function getPurchaseDateParts(value: any) {
 export default function PurchasePage() {
   const [purchase, setPurchase] = useState<PurchaseRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isFinance, setIsFinance] = useState(false);
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("SEMUA");
@@ -180,6 +196,18 @@ export default function PurchasePage() {
   // Admin masuk langsung ke tampilan Purchase Pusat.
   const [source, setSource] = useState("PUSAT");
   const [paymentFilter, setPaymentFilter] = useState("SEMUA");
+
+  // Modal pembayaran tempo langsung dari halaman daftar Purchase.
+  const [paymentTarget, setPaymentTarget] = useState<PurchaseRow | null>(null);
+  const [paymentAmount, setPaymentAmount] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("TRANSFER");
+  const [paymentDate, setPaymentDate] = useState(
+    new Date().toISOString().slice(0, 10)
+  );
+  const [paymentReference, setPaymentReference] = useState("");
+  const [paymentRemarks, setPaymentRemarks] = useState("");
+  const [savingPayment, setSavingPayment] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
 
   /*
    * =========================================================
@@ -198,7 +226,18 @@ export default function PurchasePage() {
 
   useEffect(() => {
     loadPurchase();
+    loadCurrentUser();
   }, []);
+
+  async function loadCurrentUser() {
+    try {
+      const response = await fetch("/api/me", { cache: "no-store" });
+      const json = await response.json();
+      setIsFinance(String(json?.user?.role ?? "").toUpperCase() === "FINANCE");
+    } catch {
+      setIsFinance(false);
+    }
+  }
 
   async function loadPurchase() {
     try {
@@ -335,6 +374,120 @@ export default function PurchasePage() {
         {paymentLabel(normalized)}
       </span>
     );
+  }
+
+  function openPaymentModal(item: PurchaseRow) {
+    const outstanding = Number(item.payable?.outstanding ?? item.total ?? 0);
+
+    setPaymentTarget(item);
+    setPaymentAmount(String(Math.max(0, outstanding)));
+    setPaymentMethod("TRANSFER");
+    setPaymentDate(new Date().toISOString().slice(0, 10));
+    setPaymentReference("");
+    setPaymentRemarks("");
+    setPaymentError("");
+  }
+
+  function closePaymentModal() {
+    if (savingPayment) return;
+    setPaymentTarget(null);
+    setPaymentError("");
+  }
+
+  async function submitPayment() {
+    if (!paymentTarget || savingPayment) return;
+
+    const payableId = Number(paymentTarget.payable?.id);
+    const amount = Number(paymentAmount);
+    const outstanding = Number(paymentTarget.payable?.outstanding ?? 0);
+
+    if (!Number.isInteger(payableId) || payableId <= 0) {
+      setPaymentError(
+        "Data invoice/payable belum tersedia untuk Purchase ini. Refresh data atau periksa data PurchasePayable."
+      );
+      return;
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setPaymentError("Nominal pembayaran harus lebih dari 0.");
+      return;
+    }
+
+    if (outstanding <= 0) {
+      setPaymentError("Purchase ini sudah lunas.");
+      return;
+    }
+
+    if (amount - outstanding > 0.000001) {
+      setPaymentError(
+        `Nominal pembayaran tidak boleh melebihi sisa hutang Rp ${formatRupiah(outstanding)}.`
+      );
+      return;
+    }
+
+    if (!paymentMethod) {
+      setPaymentError("Pilih metode pembayaran.");
+      return;
+    }
+
+    if (paymentMethod === "TEMPO") {
+      setPaymentError("Metode TEMPO tidak dapat digunakan untuk membayar hutang.");
+      return;
+    }
+
+    try {
+      setSavingPayment(true);
+      setPaymentError("");
+
+      const response = await fetch("/api/payment", {
+        method: "POST",
+        credentials: "include",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          payableId,
+          purchaseId: paymentTarget.id,
+          amount,
+          method: paymentMethod,
+          paymentDate: paymentDate || undefined,
+          referenceNumber: paymentReference.trim() || undefined,
+          remarks: paymentRemarks.trim() || undefined,
+        }),
+      });
+
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        const responseText = await response.text();
+        throw new Error(
+          `Server mengembalikan response bukan JSON (${response.status}). ${responseText.slice(0, 160)}`
+        );
+      }
+
+      const json = await response.json();
+
+      if (!response.ok || json?.success === false) {
+        throw new Error(
+          json?.message || json?.error || "Gagal menyimpan pembayaran."
+        );
+      }
+
+      setPaymentTarget(null);
+      setPaymentError("");
+      await loadPurchase();
+      window.alert("Pembayaran berhasil disimpan.");
+    } catch (error) {
+      console.error("SUBMIT PURCHASE PAYMENT ERROR:", error);
+      setPaymentError(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat menyimpan pembayaran."
+      );
+    } finally {
+      setSavingPayment(false);
+    }
   }
 
   async function deletePurchase(
@@ -732,20 +885,22 @@ export default function PurchasePage() {
 
               </div>
 
-              <Link
-                href="/purchase/new"
-                className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-[#497F70] px-5 py-3.5 text-sm font-black text-white shadow-[0_12px_28px_rgba(73,127,112,0.23)] transition-all hover:-translate-y-0.5 hover:bg-[#3D6D60] hover:shadow-[0_16px_34px_rgba(73,127,112,0.28)]"
-              >
-                <Plus
-                  size={17}
-                  className="transition-transform duration-300 group-hover:rotate-90"
-                />
-                Purchase Baru
-                <ArrowUpRight
-                  size={14}
-                  className="opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </Link>
+              {!isFinance && (
+                <Link
+                  href="/purchase/new"
+                  className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-[#497F70] px-5 py-3.5 text-sm font-black text-white shadow-[0_12px_28px_rgba(73,127,112,0.23)] transition-all hover:-translate-y-0.5 hover:bg-[#3D6D60] hover:shadow-[0_16px_34px_rgba(73,127,112,0.28)]"
+                >
+                  <Plus
+                    size={17}
+                    className="transition-transform duration-300 group-hover:rotate-90"
+                  />
+                  Purchase Baru
+                  <ArrowUpRight
+                    size={14}
+                    className="opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </Link>
+              )}
 
             </div>
 
@@ -1872,6 +2027,24 @@ export default function PurchasePage() {
                               Detail
                             </Link>
 
+                            {!isOutlet &&
+                              String(paymentMethod || "").toUpperCase() === "TEMPO" &&
+                              !["DRAFT", "COMPLETED", "CANCELLED"].includes(String(item.status).toUpperCase()) &&
+                              (
+                                !item.payable ||
+                                Number(item.payable.outstanding ?? 0) > 0.01
+                              ) && (
+                                <button
+                                  type="button"
+                                  onClick={() => openPaymentModal(item)}
+                                  title="Proses pembayaran Purchase Pusat"
+                                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 text-[9px] font-black text-emerald-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-100"
+                                >
+                                  <CreditCard size={12} />
+                                  Payment
+                                </button>
+                              )}
+
                             {item.status ===
                               "APPROVED" && (
                               <Link
@@ -1890,7 +2063,7 @@ export default function PurchasePage() {
                               </Link>
                             )}
 
-                            {item.status ===
+                            {!isFinance && item.status ===
                               "DRAFT" && (
                               <button
                                 type="button"
@@ -2006,6 +2179,193 @@ export default function PurchasePage() {
           )}
 
       </section>
+
+      {/* =====================================================
+          PAYMENT MODAL - TETAP DI HALAMAN PURCHASE
+      ===================================================== */}
+      {paymentTarget && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#10251F]/55 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closePaymentModal();
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="purchase-payment-title"
+            className="my-auto w-full max-w-xl overflow-hidden rounded-[26px] border border-[#DCE8E3] bg-white shadow-[0_28px_90px_rgba(10,35,27,0.28)]"
+          >
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#18352D] via-[#285747] to-[#497F70] px-6 py-5 text-white">
+              <div className="absolute -right-8 -top-12 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+              <div className="relative flex items-start justify-between gap-4">
+                <div>
+                  <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[9px] font-black uppercase tracking-[0.16em] text-emerald-100">
+                    <CreditCard size={12} />
+                    Finance / Pembayaran
+                  </div>
+                  <h2 id="purchase-payment-title" className="text-xl font-black tracking-tight">
+                    Pembayaran Purchase
+                  </h2>
+                  <p className="mt-1 text-xs text-white/65">
+                    Catat pembayaran invoice langsung tanpa membuka halaman detail.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={closePaymentModal}
+                  disabled={savingPayment}
+                  aria-label="Tutup modal"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-50"
+                >
+                  <X size={17} />
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-5 p-5 md:p-6">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-[#E2EBE6] bg-[#F7FAF8] p-4">
+                  <p className="text-[9px] font-black uppercase tracking-[0.14em] text-gray-400">
+                    Nomor Purchase
+                  </p>
+                  <p className="mt-1 break-all text-sm font-black text-[#18352D]">
+                    {paymentTarget.number}
+                  </p>
+                  <p className="mt-1 text-[10px] text-gray-500">
+                    {paymentTarget.supplier?.name || "Supplier tidak tersedia"}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
+                  <p className="text-[9px] font-black uppercase tracking-[0.14em] text-emerald-700/70">
+                    Sisa Hutang
+                  </p>
+                  <p className="mt-1 text-xl font-black tracking-tight text-[#176344]">
+                    Rp {formatRupiah(paymentTarget.payable?.outstanding ?? 0)}
+                  </p>
+                  <p className="mt-1 text-[10px] text-emerald-800/60">
+                    Total PO Rp {formatRupiah(paymentTarget.total)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-gray-500">
+                    Nominal Pembayaran *
+                  </span>
+                  <div className="flex items-center rounded-xl border border-[#DCE7E1] bg-white px-3 focus-within:border-[#497F70] focus-within:ring-4 focus-within:ring-[#497F70]/10">
+                    <span className="mr-2 text-xs font-black text-gray-400">Rp</span>
+                    <input
+                      type="number"
+                      min="1"
+                      max={Number(paymentTarget.payable?.outstanding ?? 0)}
+                      step="any"
+                      value={paymentAmount}
+                      onChange={(event) => setPaymentAmount(event.target.value)}
+                      className="w-full border-0 bg-transparent py-3 text-sm font-bold text-[#18352D] outline-none"
+                      placeholder="Masukkan nominal"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentAmount(String(Number(paymentTarget.payable?.outstanding ?? 0)))}
+                    className="mt-1.5 text-[10px] font-bold text-[#497F70] hover:text-[#315E51]"
+                  >
+                    Bayar seluruh sisa hutang
+                  </button>
+                </label>
+
+                <label className="block">
+                  <span className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-gray-500">
+                    Metode Pembayaran *
+                  </span>
+                  <select
+                    value={paymentMethod}
+                    onChange={(event) => setPaymentMethod(event.target.value)}
+                    className="w-full rounded-xl border border-[#DCE7E1] bg-white px-3 py-3 text-sm font-bold text-[#35564C] outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                  >
+                    <option value="TRANSFER">Transfer Bank</option>
+                    <option value="CASH">Cash</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="DEBIT">Debit</option>
+                    <option value="CREDIT">Credit</option>
+                  </select>
+                </label>
+
+                <label className="block">
+                  <span className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-gray-500">
+                    Tanggal Pembayaran *
+                  </span>
+                  <input
+                    type="date"
+                    value={paymentDate}
+                    onChange={(event) => setPaymentDate(event.target.value)}
+                    className="w-full rounded-xl border border-[#DCE7E1] bg-white px-3 py-3 text-sm font-semibold text-[#35564C] outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-gray-500">
+                    Nomor Referensi
+                  </span>
+                  <input
+                    type="text"
+                    value={paymentReference}
+                    onChange={(event) => setPaymentReference(event.target.value)}
+                    placeholder="No. bukti transfer / referensi"
+                    className="w-full rounded-xl border border-[#DCE7E1] bg-white px-3 py-3 text-sm font-semibold text-[#35564C] outline-none placeholder:font-normal placeholder:text-gray-400 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                  />
+                </label>
+
+                <label className="block sm:col-span-2">
+                  <span className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-gray-500">
+                    Catatan
+                  </span>
+                  <textarea
+                    rows={3}
+                    value={paymentRemarks}
+                    onChange={(event) => setPaymentRemarks(event.target.value)}
+                    placeholder="Tambahkan catatan pembayaran jika diperlukan..."
+                    className="w-full resize-y rounded-xl border border-[#DCE7E1] bg-white px-3 py-3 text-sm font-medium text-[#35564C] outline-none placeholder:text-gray-400 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                  />
+                </label>
+              </div>
+
+              {paymentError && (
+                <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-xs font-semibold leading-5 text-red-700">
+                  <ShieldCheck size={15} className="mt-0.5 shrink-0" />
+                  {paymentError}
+                </div>
+              )}
+
+              <div className="flex flex-col-reverse gap-2 border-t border-[#E8EFEB] pt-4 sm:flex-row sm:justify-end">
+                <button
+                  type="button"
+                  onClick={closePaymentModal}
+                  disabled={savingPayment}
+                  className="rounded-xl border border-[#DCE7E1] bg-white px-5 py-3 text-xs font-black text-gray-600 transition hover:bg-[#F7FAF8] disabled:opacity-50"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  onClick={submitPayment}
+                  disabled={savingPayment || !paymentTarget.payable?.id}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#287451] px-5 py-3 text-xs font-black text-white shadow-lg shadow-emerald-900/10 transition hover:bg-[#1E6042] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {savingPayment ? (
+                    <RefreshCw size={14} className="animate-spin" />
+                  ) : (
+                    <CheckCircle2 size={14} />
+                  )}
+                  {savingPayment ? "Menyimpan..." : "Simpan Pembayaran"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

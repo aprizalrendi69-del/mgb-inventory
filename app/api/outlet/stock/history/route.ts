@@ -623,6 +623,9 @@ export async function GET(req: NextRequest) {
     const shouldLoadTransferIn =
       !typeFilter || typeFilter === "TRANSFER_IN";
 
+    const shouldLoadOutletTransferOut =
+      !typeFilter || typeFilter === "TRANSFER_OUT";
+
     const transferWhere: any = {};
 
     if (outletId !== null) {
@@ -642,10 +645,12 @@ export async function GET(req: NextRequest) {
             qty: true,
             receivedQty: true,
             voided: true,
+            voidedQty: true,
             transfer: {
               select: {
                 id: true,
                 number: true,
+                sourceOutletId: true,
                 transferDate: true,
                 status: true,
                 remarks: true,
@@ -723,6 +728,107 @@ export async function GET(req: NextRequest) {
         stockAfter: null,
         status: item.transfer.status,
         description: `Barang masuk dari ${sourceName}`,
+        source: "OutletTransferItem",
+      });
+    }
+
+    // -----------------------------------------------------
+    // 8A. OUTLET ASAL -> OUTLET TUJUAN (BARANG KELUAR)
+    // Pengeluaran terjadi saat transfer dikirim, sehingga
+    // gunakan qty dokumen transfer (dikurangi void parsial).
+    // Tanggal selalu transfer.transferDate, bukan createdAt.
+    // -----------------------------------------------------
+
+    const outletTransferOutWhere: any = {
+      transfer: {
+        sourceOutletId: outletId !== null ? outletId : { not: null },
+      },
+    };
+
+    if (barangId !== null) {
+      outletTransferOutWhere.barangId = barangId;
+    }
+
+    const outletTransferOutItems = shouldLoadOutletTransferOut
+      ? await prisma.outletTransferItem.findMany({
+          where: outletTransferOutWhere,
+          select: {
+            id: true,
+            barangId: true,
+            qty: true,
+            voided: true,
+            voidedQty: true,
+            transfer: {
+              select: {
+                id: true,
+                number: true,
+                sourceOutletId: true,
+                outletId: true,
+                transferDate: true,
+                status: true,
+                sourceOutlet: {
+                  select: { id: true, code: true, name: true },
+                },
+                outlet: {
+                  select: { id: true, code: true, name: true },
+                },
+              },
+            },
+            barang: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+                unit: true,
+                baseUnit: true,
+                conversionRate: true,
+                barcode: true,
+              },
+            },
+          },
+          orderBy: { transfer: { transferDate: "desc" } },
+        })
+      : [];
+
+    for (const item of outletTransferOutItems) {
+      const sourceOutlet = item.transfer.sourceOutlet;
+      if (!sourceOutlet) continue;
+      if (outletId !== null && sourceOutlet.id !== outletId) continue;
+      if (item.transfer.outletId === sourceOutlet.id) continue;
+
+      const status = String(item.transfer.status ?? "")
+        .trim()
+        .toUpperCase();
+      if (["VOID", "VOIDED", "CANCELLED", "CANCELED"].includes(status)) {
+        continue;
+      }
+
+      const originalQty = Number(item.qty);
+      const voidedQty = item.voided
+        ? Math.max(Number(item.voidedQty) || 0, originalQty)
+        : Math.max(0, Number(item.voidedQty) || 0);
+      const outgoingQty = Math.max(0, originalQty - voidedQty);
+      if (!Number.isFinite(outgoingQty) || outgoingQty <= 0) continue;
+
+      const barang = item.barang as BarangUnitInfo;
+      const baseQty = toBaseQty(outgoingQty, barang);
+      if (baseQty <= 0) continue;
+
+      history.push({
+        id: `TRANSFER-OUT-${item.id}`,
+        date: item.transfer.transferDate,
+        type: "TRANSFER_OUT",
+        direction: "OUT",
+        number: item.transfer.number,
+        outletId: sourceOutlet.id,
+        barangId: item.barangId,
+        qty: baseQty,
+        transactionQty: outgoingQty,
+        transactionUnit: getTransactionUnit(barang),
+        stockBefore: null,
+        stockAfter: null,
+        status: item.transfer.status,
+        description: `Barang keluar ke ${item.transfer.outlet.name}`,
         source: "OutletTransferItem",
       });
     }
@@ -1060,7 +1166,8 @@ export async function GET(req: NextRequest) {
 
         history.push({
           id: `STOCKCARD-POS-${card.id}`,
-          date: card.trxDate,
+          // Tanggal laporan mengikuti tanggal transaksi POS.
+          date: sale.saleDate,
           type: "POS_OUT",
           direction: "OUT",
           number: card.trxNumber,
@@ -1119,7 +1226,8 @@ export async function GET(req: NextRequest) {
 
         history.push({
           id: `STOCKCARD-MANUFACTURE-CONSUME-${card.id}`,
-          date: card.trxDate,
+          // Tanggal laporan mengikuti tanggal dokumen produksi.
+          date: order.productionDate,
           type: "MANUFACTURE_CONSUME",
           direction: "OUT",
           number: card.trxNumber,
@@ -1158,7 +1266,8 @@ export async function GET(req: NextRequest) {
 
         history.push({
           id: `STOCKCARD-MANUFACTURE-OUTPUT-${card.id}`,
-          date: card.trxDate,
+          // Tanggal laporan mengikuti tanggal dokumen produksi.
+          date: order.productionDate,
           type: "MANUFACTURE_OUTPUT",
           direction: "IN",
           number: card.trxNumber,
@@ -2384,7 +2493,7 @@ export async function GET(req: NextRequest) {
         filterMode: "SERVER_SIDE",
 
         note:
-          "History Stock Outlet menggabungkan transaksi penerimaan supplier, transfer masuk, transfer keluar menuju Gudang Pusat, POS, manufacture, stock out, adjustment, dan stock opname. StockCard dibatasi ke warehouse outlet agar transaksi Gudang Pusat tidak tercampur. POS VOID/CANCELLED dan transaksi yang belum menyebabkan perubahan stock dikecualikan. Harga terakhir dihitung dari seluruh transaksi masuk berharga sebelum limit history.",
+          "History Stock Outlet menggabungkan transaksi penerimaan supplier, transfer masuk, transfer keluar antar outlet, transfer keluar menuju Gudang Pusat, POS, manufacture, stock out, adjustment, dan stock opname. StockCard dibatasi ke warehouse outlet agar transaksi Gudang Pusat tidak tercampur. POS VOID/CANCELLED dan transaksi yang belum menyebabkan perubahan stock dikecualikan. Harga terakhir dihitung dari seluruh transaksi masuk berharga sebelum limit history.",
       },
     });
   } catch (error: any) {

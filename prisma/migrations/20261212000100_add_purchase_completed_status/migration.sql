@@ -1,0 +1,4 @@
+-- PurchaseStatus now includes COMPLETED.
+-- SQLite stores Prisma enum fields as TEXT, so adding an enum member
+-- does not require a table rebuild or modification of existing rows.
+-- Existing DRAFT / APPROVED / RECEIVED values remain unchanged.

@@ -191,9 +191,7 @@ async function getRequestId(
 //
 // Delivery Request
 // PENDING
-//    ↓ APPROVE
-// APPROVED
-//    ↓ PROCESS
+//    ↓ PROSES GUDANG PUSAT
 // PROCESSING
 //    ↓
 // Delivery DRAFT
@@ -343,6 +341,10 @@ export async function POST(
                       unit: true,
                       stock: true,
                       purchasePrice: true,
+                      sellingPrice: true,
+                      priceSummary: {
+                        select: { lastPrice: true },
+                      },
                       active: true,
                     },
                   },
@@ -384,12 +386,16 @@ export async function POST(
         }
 
         // ====================================================
-        // REQUEST HARUS APPROVED
+        // REQUEST HARUS MENUNGGU PROSES GUDANG PUSAT.
+        // Request baru dari outlet berstatus PENDING dan dapat
+        // langsung diproses dari halaman Barang Keluar Pusat.
+        // APPROVED tetap diterima untuk kompatibilitas request lama.
+        // Tidak ada tahap approval terpisah pada alur baru.
         // ====================================================
 
-        if (request.status !== "APPROVED") {
+        if (!["PENDING", "APPROVED"].includes(String(request.status))) {
           throw new Error(
-            `Delivery Request ${request.number} tidak dapat diproses karena status saat ini ${request.status}`
+            `Delivery Request ${request.number} tidak dapat diproses karena status saat ini ${request.status}. Hanya request PENDING yang menunggu proses Gudang Pusat yang dapat diproses.`
           );
         }
 
@@ -708,25 +714,30 @@ export async function POST(
                           item.qty
                         ),
 
-                      // Harga hanya referensi nilai.
-                      // Tidak mengurangi stock.
+                      // Simpan harga referensi pada DeliveryItem agar
+                      // Surat Jalan dan Barang Masuk memakai harga yang sama.
+                      // Prioritas: histori pembelian terakhir, harga beli, harga jual.
+                      price: (() => {
+                        const lastPrice = Number(item.barang.priceSummary?.lastPrice ?? 0);
+                        const purchasePrice = Number(item.barang.purchasePrice ?? 0);
+                        const sellingPrice = Number(item.barang.sellingPrice ?? 0);
+                        return lastPrice > 0
+                          ? lastPrice
+                          : purchasePrice > 0
+                            ? purchasePrice
+                            : sellingPrice;
+                      })(),
 
-                      price:
-                        Number(
-                          item.barang
-                            .purchasePrice ??
-                            0
-                        ),
-
-                      subtotal:
-                        Number(
-                          item.qty
-                        ) *
-                        Number(
-                          item.barang
-                            .purchasePrice ??
-                            0
-                        ),
+                      subtotal: Number(item.qty) * (() => {
+                        const lastPrice = Number(item.barang.priceSummary?.lastPrice ?? 0);
+                        const purchasePrice = Number(item.barang.purchasePrice ?? 0);
+                        const sellingPrice = Number(item.barang.sellingPrice ?? 0);
+                        return lastPrice > 0
+                          ? lastPrice
+                          : purchasePrice > 0
+                            ? purchasePrice
+                            : sellingPrice;
+                      })(),
 
                       note:
                         item.note ??

@@ -840,12 +840,16 @@ export async function POST(
             // =========================================
             // DUE DATE
             //
-            // receiptDate + tempoDays
+            // Tempo dihitung dari tanggal dokumen PO,
+            // bukan dari tanggal penerimaan sistem.
             // =========================================
+
+            const documentDate =
+              purchase.purchaseDate;
 
             const dueDate =
               addDays(
-                receiptDate,
+                documentDate,
                 tempoDays
               );
 
@@ -898,7 +902,7 @@ export async function POST(
                     invoiceNumber!,
 
                   invoiceDate:
-                    receiptDate,
+                    documentDate,
 
                   dueDate,
 

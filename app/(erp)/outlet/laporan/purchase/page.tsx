@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import {
   FileText,
   RefreshCw,
@@ -88,7 +90,37 @@ type Purchase = {
 
 const WA_GREEN = "#25D366";
 
+/**
+ * Menghasilkan tanggal hari ini berdasarkan zona waktu Jakarta.
+ */
+function getTodayJakarta() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const year = parts.find((part) => part.type === "year")?.value ?? "";
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  const day = parts.find((part) => part.type === "day")?.value ?? "";
+
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Menghitung tanggal berdasarkan kalender UTC agar tidak
+ * terpengaruh timezone komputer/browser.
+ */
+function shiftDate(dateString: string, days: number) {
+  const date = new Date(`${dateString}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
 export default function LaporanPurchaseOutletPage() {
+  const today = getTodayJakarta();
+
   const [data, setData] = useState<Purchase[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadingPdf, setLoadingPdf] = useState(false);
@@ -96,17 +128,19 @@ export default function LaporanPurchaseOutletPage() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [outletId, setOutletId] = useState("");
-  const [tanggalAwal, setTanggalAwal] = useState("");
-  const [tanggalAkhir, setTanggalAkhir] = useState("");
+
+  // Default filter otomatis hari ini.
+  const [tanggalAwal, setTanggalAwal] = useState(today);
+  const [tanggalAkhir, setTanggalAkhir] = useState(today);
+
+  // Preset periode aktif.
+  const [activeDatePreset, setActiveDatePreset] = useState("today");
 
   const [userRole, setUserRole] = useState<string | null>(null);
   const [userOutlet, setUserOutlet] = useState<Outlet | null>(null);
   const [loadingUser, setLoadingUser] = useState(true);
 
-  const [expandedIds, setExpandedIds] = useState<Set<number>>(
-    new Set(),
-  );
-
+  const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
   const [copied, setCopied] = useState(false);
 
   async function loadCurrentUser() {
@@ -120,17 +154,13 @@ export default function LaporanPurchaseOutletPage() {
       const json = await res.json();
 
       if (!res.ok) {
-        throw new Error(
-          json?.message || "Gagal mengambil data user",
-        );
+        throw new Error(json?.message || "Gagal mengambil data user");
       }
 
       const user = json?.user ?? json?.data ?? json;
 
       setUserRole(
-        user?.role
-          ? String(user.role).toUpperCase()
-          : null,
+        user?.role ? String(user.role).toUpperCase() : null,
       );
 
       setUserOutlet(
@@ -143,11 +173,7 @@ export default function LaporanPurchaseOutletPage() {
           : null,
       );
     } catch (error) {
-      console.error(
-        "LOAD CURRENT USER ERROR:",
-        error,
-      );
-
+      console.error("LOAD CURRENT USER ERROR:", error);
       setUserRole(null);
       setUserOutlet(null);
     } finally {
@@ -159,21 +185,14 @@ export default function LaporanPurchaseOutletPage() {
     try {
       setLoading(true);
 
-      const res = await fetch(
-        "/api/outlet/purchase",
-        {
-          cache: "no-store",
-        },
-      );
+      const res = await fetch("/api/outlet/purchase", {
+        cache: "no-store",
+      });
 
       const json = await res.json();
 
       if (!res.ok) {
-        console.error(
-          "LOAD PURCHASE OUTLET ERROR:",
-          json,
-        );
-
+        console.error("LOAD PURCHASE OUTLET ERROR:", json);
         setData([]);
         return;
       }
@@ -186,11 +205,7 @@ export default function LaporanPurchaseOutletPage() {
 
       setData(result);
     } catch (error) {
-      console.error(
-        "LOAD LAPORAN PURCHASE OUTLET ERROR:",
-        error,
-      );
-
+      console.error("LOAD LAPORAN PURCHASE OUTLET ERROR:", error);
       setData([]);
     } finally {
       setLoading(false);
@@ -202,12 +217,57 @@ export default function LaporanPurchaseOutletPage() {
     loadData();
   }, []);
 
-  const isOutletAdmin =
-    userRole === "OUTLET_ADMIN";
+  const isOutletAdmin = userRole === "OUTLET_ADMIN";
 
   const isAdminPusat =
     userRole === "ADMIN" ||
     userRole === "PURCHASING";
+
+  /**
+   * FILTER PERIODE CEPAT
+   *
+   * Hari Ini  : tanggal hari ini.
+   * 7 Hari    : hari ini dan 6 hari sebelumnya.
+   * Bulan Ini : tanggal 1 sampai hari ini.
+   */
+  function setQuickDateRange(preset: "today" | "7days" | "month") {
+    const currentToday = getTodayJakarta();
+
+    if (preset === "today") {
+      setTanggalAwal(currentToday);
+      setTanggalAkhir(currentToday);
+      setActiveDatePreset("today");
+      return;
+    }
+
+    if (preset === "7days") {
+      setTanggalAwal(shiftDate(currentToday, -6));
+      setTanggalAkhir(currentToday);
+      setActiveDatePreset("7days");
+      return;
+    }
+
+    if (preset === "month") {
+      const firstDay = `${currentToday.slice(0, 7)}-01`;
+
+      setTanggalAwal(firstDay);
+      setTanggalAkhir(currentToday);
+      setActiveDatePreset("month");
+    }
+  }
+
+  /**
+   * Jika tanggal diubah manual, preset otomatis menjadi custom.
+   */
+  function handleTanggalAwalChange(value: string) {
+    setTanggalAwal(value);
+    setActiveDatePreset("");
+  }
+
+  function handleTanggalAkhirChange(value: string) {
+    setTanggalAkhir(value);
+    setActiveDatePreset("");
+  }
 
   const outletList = useMemo(() => {
     const map = new Map<number, Outlet>();
@@ -226,19 +286,14 @@ export default function LaporanPurchaseOutletPage() {
       }
     }
 
-    return Array.from(map.values()).sort(
-      (a, b) =>
-        a.name.localeCompare(
-          b.name,
-          "id",
-        ),
+    return Array.from(map.values()).sort((a, b) =>
+      a.name.localeCompare(b.name, "id"),
     );
   }, [data]);
 
   const filteredData = useMemo(() => {
     return data.filter((item) => {
-      const keyword =
-        search.toLowerCase().trim();
+      const keyword = search.toLowerCase().trim();
 
       const text = `
         ${item.number ?? ""}
@@ -248,17 +303,11 @@ export default function LaporanPurchaseOutletPage() {
         ${item.outlet?.name ?? ""}
       `.toLowerCase();
 
-      if (
-        keyword &&
-        !text.includes(keyword)
-      ) {
-        return false;
-      }
+      if (keyword && !text.includes(keyword)) return false;
 
       if (
         status &&
-        String(item.status ?? "").toUpperCase() !==
-          status.toUpperCase()
+        String(item.status ?? "").toUpperCase() !== status.toUpperCase()
       ) {
         return false;
       }
@@ -266,57 +315,34 @@ export default function LaporanPurchaseOutletPage() {
       if (isOutletAdmin) {
         if (
           !userOutlet ||
-          Number(item.outlet?.id) !==
-            Number(userOutlet.id)
+          Number(item.outlet?.id) !== Number(userOutlet.id)
         ) {
           return false;
         }
       } else if (
         outletId &&
-        Number(item.outlet?.id) !==
-          Number(outletId)
+        Number(item.outlet?.id) !== Number(outletId)
       ) {
         return false;
       }
 
-      if (
-        tanggalAwal ||
-        tanggalAkhir
-      ) {
-        if (!item.purchaseDate) {
-          return false;
+      if (tanggalAwal || tanggalAkhir) {
+        if (!item.purchaseDate) return false;
+
+        const tanggal = new Date(item.purchaseDate);
+
+        if (Number.isNaN(tanggal.getTime())) return false;
+
+        if (tanggalAwal) {
+          const awal = new Date(`${tanggalAwal}T00:00:00+07:00`);
+
+          if (tanggal < awal) return false;
         }
 
-        const tanggal = new Date(
-          item.purchaseDate,
-        );
+        if (tanggalAkhir) {
+          const akhir = new Date(`${tanggalAkhir}T23:59:59.999+07:00`);
 
-        if (
-          Number.isNaN(
-            tanggal.getTime(),
-          )
-        ) {
-          return false;
-        }
-
-        if (
-          tanggalAwal &&
-          tanggal <
-            new Date(
-              `${tanggalAwal}T00:00:00`,
-            )
-        ) {
-          return false;
-        }
-
-        if (
-          tanggalAkhir &&
-          tanggal >
-            new Date(
-              `${tanggalAkhir}T23:59:59`,
-            )
-        ) {
-          return false;
+          if (tanggal > akhir) return false;
         }
       }
 
@@ -333,169 +359,78 @@ export default function LaporanPurchaseOutletPage() {
     userOutlet,
   ]);
 
-  const totalPO =
-    filteredData.length;
+  const totalPO = filteredData.length;
 
-  const totalNominal =
-    filteredData.reduce(
-      (total, item) =>
-        total +
-        Number(item.total ?? 0),
-      0,
-    );
+  const totalNominal = filteredData.reduce(
+    (total, item) => total + Number(item.total ?? 0),
+    0,
+  );
 
-  const totalApproved =
-    filteredData.filter(
-      (item) =>
-        String(
-          item.status ?? "",
-        ).toUpperCase() ===
-        "APPROVED",
-    ).length;
+  const totalApproved = filteredData.filter(
+    (item) => String(item.status ?? "").toUpperCase() === "APPROVED",
+  ).length;
 
-  const totalReceived =
-    filteredData.filter(
-      (item) =>
-        String(
-          item.status ?? "",
-        ).toUpperCase() ===
-        "RECEIVED",
-    ).length;
+  const totalReceived = filteredData.filter(
+    (item) => String(item.status ?? "").toUpperCase() === "RECEIVED",
+  ).length;
 
-  const totalDraft =
-    filteredData.filter(
-      (item) =>
-        String(
-          item.status ?? "",
-        ).toUpperCase() ===
-        "DRAFT",
-    ).length;
+  const totalDraft = filteredData.filter(
+    (item) => String(item.status ?? "").toUpperCase() === "DRAFT",
+  ).length;
 
-  const totalCancelled =
-    filteredData.filter((item) =>
-      [
-        "CANCELLED",
-        "REJECTED",
-      ].includes(
-        String(
-          item.status ?? "",
-        ).toUpperCase(),
-      ),
-    ).length;
+  const totalCancelled = filteredData.filter((item) =>
+    ["CANCELLED", "REJECTED"].includes(
+      String(item.status ?? "").toUpperCase(),
+    ),
+  ).length;
 
-  function formatNumber(
-    value: unknown,
-  ) {
-    return Number(
-      value ?? 0,
-    ).toLocaleString(
-      "id-ID",
-    );
+  function formatNumber(value: unknown) {
+    return Number(value ?? 0).toLocaleString("id-ID");
   }
 
-  function formatRupiah(
-    value: unknown,
-  ) {
-    return `Rp ${formatNumber(
-      value,
-    )}`;
+  function formatRupiah(value: unknown) {
+    return `Rp ${formatNumber(value)}`;
   }
 
-  function formatDate(
-    value?: string,
-  ) {
+  function formatDate(value?: string) {
     if (!value) return "-";
 
-    const date = new Date(
-      value,
-    );
+    const date = new Date(value);
 
-    if (
-      Number.isNaN(
-        date.getTime(),
-      )
-    ) {
-      return "-";
-    }
+    if (Number.isNaN(date.getTime())) return "-";
 
-    return date.toLocaleDateString(
-      "id-ID",
-      {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      },
-    );
+    return date.toLocaleDateString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
   }
 
-  function formatDateLong(
-    value?: string,
-  ) {
-    if (!value) return "-";
-
-    const date = new Date(
-      value,
-    );
-
-    if (
-      Number.isNaN(
-        date.getTime(),
-      )
-    ) {
-      return "-";
-    }
-
-    return date.toLocaleDateString(
-      "id-ID",
-      {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-      },
-    );
-  }
-
-  function numeric(
-    ...values: unknown[]
-  ) {
+  function numeric(...values: unknown[]) {
     for (const value of values) {
-      if (
-        value !== null &&
-        value !== undefined &&
-        value !== ""
-      ) {
+      if (value !== null && value !== undefined && value !== "") {
         const n = Number(value);
 
-        if (
-          Number.isFinite(n)
-        ) {
-          return n;
-        }
+        if (Number.isFinite(n)) return n;
       }
     }
 
     return 0;
   }
 
-  function getItemCode(
-    item: PurchaseItem,
-  ) {
+  function getItemCode(item: PurchaseItem) {
     return (
       item.code ||
       item.kode ||
       item.barang?.code ||
       item.barang?.kode ||
       item.product?.code ||
-      (item.barangId
-        ? String(item.barangId)
-        : "-")
+      (item.barangId ? String(item.barangId) : "-")
     );
   }
 
-  function getItemName(
-    item: PurchaseItem,
-  ) {
+  function getItemName(item: PurchaseItem) {
     return (
       item.name ||
       item.nama ||
@@ -506,19 +441,11 @@ export default function LaporanPurchaseOutletPage() {
     );
   }
 
-  function getItemQty(
-    item: PurchaseItem,
-  ) {
-    return numeric(
-      item.qty,
-      item.quantity,
-      item.jumlah,
-    );
+  function getItemQty(item: PurchaseItem) {
+    return numeric(item.qty, item.quantity, item.jumlah);
   }
 
-  function getItemUnit(
-    item: PurchaseItem,
-  ) {
+  function getItemUnit(item: PurchaseItem) {
     return (
       item.unit ||
       item.satuan ||
@@ -528,311 +455,129 @@ export default function LaporanPurchaseOutletPage() {
     );
   }
 
-  function getItemPrice(
-    item: PurchaseItem,
-  ) {
-    return numeric(
-      item.price,
-      item.harga,
-      item.unitPrice,
-    );
+  function getItemPrice(item: PurchaseItem) {
+    return numeric(item.price, item.harga, item.unitPrice);
   }
 
-  function getItemTotal(
-    item: PurchaseItem,
-  ) {
-    const explicit =
-      numeric(
-        item.total,
-        item.subtotal,
-        item.amount,
-      );
+  function getItemTotal(item: PurchaseItem) {
+    const explicit = numeric(item.total, item.subtotal, item.amount);
 
-    if (explicit !== 0) {
-      return explicit;
-    }
+    if (explicit !== 0) return explicit;
 
-    return (
-      getItemQty(item) *
-      getItemPrice(item)
-    );
+    return getItemQty(item) * getItemPrice(item);
   }
 
-  function getItems(
-    item: Purchase,
-  ) {
-    return Array.isArray(
-      item.items,
-    )
-      ? item.items
-      : [];
+  function getItems(item: Purchase) {
+    return Array.isArray(item.items) ? item.items : [];
   }
 
-  function getPurchaseQty(
-    item: Purchase,
-  ) {
+  function getPurchaseQty(item: Purchase) {
     return getItems(item).reduce(
-      (sum, detail) =>
-        sum +
-        getItemQty(detail),
+      (sum, detail) => sum + getItemQty(detail),
       0,
     );
   }
 
-  function getStatusConfig(
-    value?: string,
-  ) {
-    const currentStatus =
-      String(
-        value ?? "DRAFT",
-      ).toUpperCase();
+  function getStatusConfig(value?: string) {
+    const currentStatus = String(value ?? "DRAFT").toUpperCase();
 
-    if (
-      currentStatus ===
-      "APPROVED"
-    ) {
+    if (currentStatus === "APPROVED") {
       return {
         label: "APPROVED",
         className:
-          "border-emerald-200 bg-emerald-50 text-emerald-700",
+          "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
         dot: "bg-emerald-500",
-        icon: (
-          <CheckCircle2
-            size={13}
-          />
-        ),
+        icon: <CheckCircle2 size={13} />,
       };
     }
 
-    if (
-      currentStatus ===
-      "RECEIVED"
-    ) {
+    if (currentStatus === "RECEIVED") {
       return {
         label: "RECEIVED",
         className:
-          "border-blue-200 bg-blue-50 text-blue-700",
+          "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300",
         dot: "bg-blue-500",
-        icon: (
-          <PackageCheck
-            size={13}
-          />
-        ),
+        icon: <PackageCheck size={13} />,
       };
     }
 
-    if (
-      currentStatus ===
-        "CANCELLED" ||
-      currentStatus ===
-        "REJECTED"
-    ) {
+    if (currentStatus === "CANCELLED" || currentStatus === "REJECTED") {
       return {
         label: currentStatus,
         className:
-          "border-red-200 bg-red-50 text-red-700",
+          "border-red-200 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-300",
         dot: "bg-red-500",
-        icon: (
-          <XCircle
-            size={13}
-          />
-        ),
+        icon: <XCircle size={13} />,
       };
     }
 
     return {
       label: currentStatus,
       className:
-        "border-amber-200 bg-amber-50 text-amber-700",
+        "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
       dot: "bg-amber-500",
-      icon: (
-        <Clock3
-          size={13}
-        />
-      ),
+      icon: <Clock3 size={13} />,
     };
   }
 
+  /**
+   * RESET FILTER
+   * Semua filter kembali default.
+   * Periode selalu kembali ke hari ini.
+   */
   function resetFilter() {
     setSearch("");
     setStatus("");
-    setTanggalAwal("");
-    setTanggalAkhir("");
+    setTanggalAwal(getTodayJakarta());
+    setTanggalAkhir(getTodayJakarta());
+    setActiveDatePreset("today");
 
     if (!isOutletAdmin) {
       setOutletId("");
     }
   }
 
-  function toggleExpanded(
-    id: number,
-  ) {
-    setExpandedIds(
-      (current) => {
-        const next =
-          new Set(current);
+  function toggleExpanded(id: number) {
+    setExpandedIds((current) => {
+      const next = new Set(current);
 
-        if (
-          next.has(id)
-        ) {
-          next.delete(id);
-        } else {
-          next.add(id);
-        }
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
 
-        return next;
-      },
-    );
-  }
-
-  function getWhatsAppPeriod() {
-    if (
-      tanggalAwal &&
-      tanggalAkhir
-    ) {
-      return `${tanggalAwal} s/d ${tanggalAkhir}`;
-    }
-
-    if (tanggalAwal) {
-      return `Mulai ${tanggalAwal}`;
-    }
-
-    if (tanggalAkhir) {
-      return `Sampai ${tanggalAkhir}`;
-    }
-
-    return "Semua Periode";
+      return next;
+    });
   }
 
   function getWhatsAppStatusSummary() {
-    const parts: string[] =
-      [];
+    const parts: string[] = [];
 
-    if (
-      totalDraft > 0
-    ) {
-      parts.push(
-        `DRAFT ${totalDraft}`,
-      );
+    if (totalDraft > 0) parts.push(`DRAFT ${totalDraft}`);
+    if (totalApproved > 0) parts.push(`APPROVED ${totalApproved}`);
+    if (totalReceived > 0) parts.push(`RECEIVED ${totalReceived}`);
+
+    if (totalCancelled > 0) {
+      parts.push(`CANCELLED/REJECTED ${totalCancelled}`);
     }
 
-    if (
-      totalApproved > 0
-    ) {
-      parts.push(
-        `APPROVED ${totalApproved}`,
-      );
-    }
-
-    if (
-      totalReceived > 0
-    ) {
-      parts.push(
-        `RECEIVED ${totalReceived}`,
-      );
-    }
-
-    if (
-      totalCancelled > 0
-    ) {
-      parts.push(
-        `CANCELLED/REJECTED ${totalCancelled}`,
-      );
-    }
-
-    return parts.length
-      ? parts.join("  •  ")
-      : "-";
+    return parts.length ? parts.join("  •  ") : "-";
   }
-
-  /**
-   * =========================================================
-   * WHATSAPP MESSAGE
-   * =========================================================
-   *
-   * Format:
-   *
-   * ━━━━━━━━━━━━━━━━━━━━
-   * 📋 *PURCHASE ORDER OUTLET*
-   * 🏢 *MGB INVENTORY & DISTRIBUTION*
-   * ━━━━━━━━━━━━━━━━━━━━
-   *
-   * ────────────────────
-   * *Nama Supplier*
-   * ────────────────────
-   * _*No.PO*_ : *OP-00088*
-   *
-   * • *Daun Wansui* : 0,2 kg *(Price - Rp 53.000)*
-   * • *Selada Keriting* : 5 kg *(Price - Rp 15.000)*
-   *
-   * 💰 Subtotal  : *Rp 85.600*
-   *
-   * ────────────────────
-   * *Supplier Berikutnya*
-   * ────────────────────
-   */
-  /**
-   * =========================================================
-   * WHATSAPP MESSAGE
-   * =========================================================
-   *
-   * Format pesan:
-   *
-   * ━━━━━━━━━━━━━━━━━━━━
-   * 📋 *PURCHASE ORDER OUTLET*
-   * 🏢 *PT.MITRA GARAM BOGATAMA*
-   * ━━━━━━━━━━━━━━━━━━━━
-   * *Tanggal Pengiriman* : *03 Oct 2026*
-   * ────────────────────
-   * *Nama Supplier*
-   * ────────────────────
-   * _*No.PO*_ → *OP-00112*
-   * • *Telur Ayam* : 10 kg _*(Price - Rp 26.000)*_
-   * > 💰 Subtotal  : *Rp 260.000*
-   *
-   * ...
-   *
-   * ━━━━━━━━━━━━━━━━━━━━
-   * 💼 *TOTAL LAPORAN*
-   * • Total Purchase Order : *2*
-   * • Total Qty            : *44,2*
-   * • Total Nominal        : *Rp 828.100*
-   *
-   * Status: DRAFT 2
-   * Dibuat: 2/10/2026, 15.49.02
-   *
-   * Terima kasih 🙏🏻
-   */
 
   function formatWhatsAppDate(value?: string) {
     if (!value) return "-";
 
     const date = new Date(value);
 
-    if (Number.isNaN(date.getTime())) {
-      return "-";
-    }
+    if (Number.isNaN(date.getTime())) return "-";
 
-    const months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ];
-
-    const day = String(date.getDate()).padStart(2, "0");
-    const month = months[date.getMonth()];
-    const year = date.getFullYear();
-
-    return `${day} ${month} ${year}`;
+    return date.toLocaleDateString("en-GB", {
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
   }
 
   function getWhatsAppDeliveryDate() {
@@ -842,45 +587,32 @@ export default function LaporanPurchaseOutletPage() {
 
         const date = new Date(po.purchaseDate);
 
-        if (Number.isNaN(date.getTime())) {
-          return null;
-        }
+        if (Number.isNaN(date.getTime())) return null;
+
+        const key = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Jakarta",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).format(date);
 
         return {
-          key: `${date.getFullYear()}-${String(
-            date.getMonth() + 1,
-          ).padStart(2, "0")}-${String(
-            date.getDate(),
-          ).padStart(2, "0")}`,
+          key,
           value: po.purchaseDate,
         };
       })
       .filter(
-        (
-          item,
-        ): item is {
-          key: string;
-          value: string;
-        } => Boolean(item),
+        (item): item is { key: string; value: string } => Boolean(item),
       );
 
     const uniqueDates = Array.from(
-      new Map(
-        dates.map((item) => [
-          item.key,
-          item.value,
-        ]),
-      ).values(),
+      new Map(dates.map((item) => [item.key, item.value])).values(),
     );
 
-    if (uniqueDates.length === 0) {
-      return "-";
-    }
+    if (uniqueDates.length === 0) return "-";
 
     if (uniqueDates.length === 1) {
-      return formatWhatsAppDate(
-        uniqueDates[0],
-      );
+      return formatWhatsAppDate(uniqueDates[0]);
     }
 
     const sortedDates = uniqueDates
@@ -888,529 +620,229 @@ export default function LaporanPurchaseOutletPage() {
         value,
         time: new Date(value).getTime(),
       }))
-      .sort(
-        (a, b) =>
-          a.time - b.time,
-      );
+      .sort((a, b) => a.time - b.time);
 
     return `${formatWhatsAppDate(
       sortedDates[0].value,
     )} s/d ${formatWhatsAppDate(
-      sortedDates[
-        sortedDates.length - 1
-      ].value,
+      sortedDates[sortedDates.length - 1].value,
     )}`;
   }
 
-  function formatWhatsAppCreatedDate(
-    value: Date,
-  ) {
-    const day = value.getDate();
-    const month = value.getMonth() + 1;
-    const year = value.getFullYear();
-
-    const hours = String(
-      value.getHours(),
-    ).padStart(2, "0");
-
-    const minutes = String(
-      value.getMinutes(),
-    ).padStart(2, "0");
-
-    const seconds = String(
-      value.getSeconds(),
-    ).padStart(2, "0");
-
-    return `${day}/${month}/${year}, ${hours}.${minutes}.${seconds}`;
+  function formatWhatsAppCreatedDate(value: Date) {
+    return new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      day: "numeric",
+      month: "numeric",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    })
+      .format(value)
+      .replace(/\./g, ".");
   }
 
   function buildWhatsAppMessage() {
     const lines: string[] = [];
 
-    const totalFilteredQty =
-      filteredData.reduce(
-        (sum, po) =>
-          sum +
-          getPurchaseQty(po),
-        0,
-      );
-
-    lines.push(
-      "━━━━━━━━━━━━━━━━━━━━",
+    const totalFilteredQty = filteredData.reduce(
+      (sum, po) => sum + getPurchaseQty(po),
+      0,
     );
 
-    lines.push(
-      "📋 *PURCHASE ORDER OUTLET*",
-    );
-
-    lines.push(
-      "🏢 *PT.MITRA GARAM BOGATAMA*",
-    );
-
-    lines.push(
-      "━━━━━━━━━━━━━━━━━━━━",
-    );
-
+    lines.push("━━━━━━━━━━━━━━━━━━━━");
+    lines.push("📋 *PURCHASE ORDER OUTLET*");
+    lines.push("🏢 *PT.MITRA GARAM BOGATAMA*");
+    lines.push("━━━━━━━━━━━━━━━━━━━━");
     lines.push(
       `*Tanggal Pengiriman* : *${getWhatsAppDeliveryDate()}*`,
     );
 
-    /**
-     * Group berdasarkan supplier.
-     * Supplier yang sama hanya dibuatkan
-     * satu header.
-     */
-    const supplierGroups =
-      new Map<
-        string,
-        Purchase[]
-      >();
+    const supplierGroups = new Map<string, Purchase[]>();
 
     for (const po of filteredData) {
       const supplierName =
-        po.supplier?.name?.trim() ||
-        "Supplier Tidak Diketahui";
+        po.supplier?.name?.trim() || "Supplier Tidak Diketahui";
 
-      const existing =
-        supplierGroups.get(
-          supplierName,
-        ) ?? [];
-
+      const existing = supplierGroups.get(supplierName) ?? [];
       existing.push(po);
-
-      supplierGroups.set(
-        supplierName,
-        existing,
-      );
+      supplierGroups.set(supplierName, existing);
     }
 
-    for (const [
-      supplierName,
-      purchases,
-    ] of supplierGroups) {
-      lines.push(
-        "────────────────────",
-      );
+    for (const [supplierName, purchases] of supplierGroups) {
+      lines.push("────────────────────");
+      lines.push(`*${supplierName}*`);
+      lines.push("────────────────────");
 
-      lines.push(
-        `*${supplierName}*`,
-      );
+      purchases.forEach((po) => {
+        const items = getItems(po);
 
-      lines.push(
-        "────────────────────",
-      );
+        lines.push(`_*No.PO*_ → *${po.number || "-"}*`);
 
-      purchases.forEach(
-        (po) => {
-          const items =
-            getItems(po);
+        if (items.length > 0) {
+          items.forEach((item) => {
+            const itemName = getItemName(item);
+            const qty = formatNumber(getItemQty(item));
+            const unit = getItemUnit(item);
+            const price = formatRupiah(getItemPrice(item));
+            const qtyText = unit ? `${qty} ${unit}` : qty;
 
-          lines.push(
-            `_*No.PO*_ → *${po.number || "-"}*`,
-          );
-
-          if (
-            items.length > 0
-          ) {
-            items.forEach(
-              (item) => {
-                const itemName =
-                  getItemName(
-                    item,
-                  );
-
-                const qty =
-                  formatNumber(
-                    getItemQty(
-                      item,
-                    ),
-                  );
-
-                const unit =
-                  getItemUnit(
-                    item,
-                  );
-
-                const price =
-                  formatRupiah(
-                    getItemPrice(
-                      item,
-                    ),
-                  );
-
-                const qtyText =
-                  unit
-                    ? `${qty} ${unit}`
-                    : qty;
-
-                lines.push(
-                  `• *${itemName}* : ${qtyText} _*(Price - ${price})*_`,
-                );
-              },
-            );
-          } else {
             lines.push(
-              "• Belum ada detail item",
+              `• *${itemName}* : ${qtyText} _*(Price - ${price})*_`,
             );
-          }
+          });
+        } else {
+          lines.push("• Belum ada detail item");
+        }
 
-          lines.push(
-            `> 💰 Subtotal  : *${formatRupiah(po.total)}*`,
-          );
-
-          lines.push("");
-        },
-      );
+        lines.push(`> 💰 Subtotal  : *${formatRupiah(po.total)}*`);
+        lines.push("");
+      });
     }
 
-    lines.push(
-      "━━━━━━━━━━━━━━━━━━━━",
-    );
-
-    lines.push(
-      "💼 *TOTAL LAPORAN*",
-    );
-
-    lines.push(
-      `• Total Purchase Order : *${formatNumber(
-        totalPO,
-      )}*`,
-    );
-
-    lines.push(
-      `• Total Qty            : *${formatNumber(
-        totalFilteredQty,
-      )}*`,
-    );
-
-    lines.push(
-      `• Total Nominal        : *${formatRupiah(
-        totalNominal,
-      )}*`,
-    );
-
+    lines.push("━━━━━━━━━━━━━━━━━━━━");
+    lines.push("💼 *TOTAL LAPORAN*");
+    lines.push(`• Total Purchase Order : *${formatNumber(totalPO)}*`);
+    lines.push(`• Total Qty            : *${formatNumber(totalFilteredQty)}*`);
+    lines.push(`• Total Nominal        : *${formatRupiah(totalNominal)}*`);
     lines.push("");
-
-    lines.push(
-      `Status: ${getWhatsAppStatusSummary()}`,
-    );
-
-    lines.push(
-      `Dibuat: ${formatWhatsAppCreatedDate(
-        new Date(),
-      )}`,
-    );
-
+    lines.push(`Status: ${getWhatsAppStatusSummary()}`);
+    lines.push(`Dibuat: ${formatWhatsAppCreatedDate(new Date())}`);
     lines.push("");
-
-    lines.push(
-      "Terima kasih 🙏🏻",
-    );
+    lines.push("Terima kasih 🙏🏻");
 
     return lines.join("\n");
   }
 
   function openWhatsApp() {
-    if (
-      !filteredData.length
-    ) {
-      return;
-    }
+    if (!filteredData.length) return;
 
-    const message =
-      buildWhatsAppMessage();
+    const message = buildWhatsAppMessage();
 
-    const whatsappWebUrl =
-      `https://web.whatsapp.com/send?text=${encodeURIComponent(
-        message,
-      )}`;
+    const whatsappWebUrl = `https://web.whatsapp.com/send?text=${encodeURIComponent(
+      message,
+    )}`;
 
-    window.open(
-      whatsappWebUrl,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    window.open(whatsappWebUrl, "_blank", "noopener,noreferrer");
   }
 
   async function copyWhatsAppMessage() {
-    if (
-      !filteredData.length
-    ) {
-      return;
-    }
+    if (!filteredData.length) return;
 
     try {
-      await navigator.clipboard.writeText(
-        buildWhatsAppMessage(),
-      );
+      await navigator.clipboard.writeText(buildWhatsAppMessage());
 
       setCopied(true);
 
-      window.setTimeout(
-        () => {
-          setCopied(false);
-        },
-        2200,
-      );
+      window.setTimeout(() => {
+        setCopied(false);
+      }, 2200);
     } catch (error) {
-      console.error(
-        "COPY WHATSAPP MESSAGE ERROR:",
-        error,
-      );
-
-      alert(
-        "Gagal menyalin pesan WhatsApp. Silakan coba kembali.",
-      );
+      console.error("COPY WHATSAPP MESSAGE ERROR:", error);
+      alert("Gagal menyalin pesan WhatsApp. Silakan coba kembali.");
     }
   }
 
   async function downloadPDF() {
-    if (
-      loadingPdf ||
-      filteredData.length ===
-        0
-    ) {
-      return;
-    }
+    if (loadingPdf || filteredData.length === 0) return;
 
     try {
       setLoadingPdf(true);
 
-      const jsPDFModule =
-        await import(
-          "jspdf"
-        );
+      const jsPDFModule = await import("jspdf");
+      const autoTableModule = await import("jspdf-autotable");
 
-      const autoTableModule =
-        await import(
-          "jspdf-autotable"
-        );
+      const JsPDF = jsPDFModule.default;
+      const autoTable = autoTableModule.default;
 
-      const JsPDF =
-        jsPDFModule.default;
+      const doc = new JsPDF({
+        orientation: "landscape",
+        unit: "mm",
+        format: "a4",
+      });
 
-      const autoTable =
-        autoTableModule.default;
+      const pageWidth = doc.internal.pageSize.getWidth();
 
-      const doc =
-        new JsPDF({
-          orientation:
-            "landscape",
-          unit: "mm",
-          format: "a4",
-        });
+      doc.setFillColor(24, 53, 45);
+      doc.rect(0, 0, pageWidth, 34, "F");
 
-      const pageWidth =
-        doc.internal.pageSize.getWidth();
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(18);
+      doc.setFont("helvetica", "bold");
+      doc.text("MGB INVENTORY", 15, 13);
 
-      doc.setFillColor(
-        24,
-        53,
-        45,
-      );
+      doc.setFontSize(9);
+      doc.setFont("helvetica", "normal");
+      doc.text("PT. MITRA GARAM BOGATAMA", 15, 20);
 
-      doc.rect(
-        0,
-        0,
-        pageWidth,
-        34,
-        "F",
-      );
+      doc.setFontSize(12);
+      doc.setFont("helvetica", "bold");
+      doc.text("LAPORAN PURCHASE ORDER OUTLET", pageWidth - 15, 14, {
+        align: "right",
+      });
 
-      doc.setTextColor(
-        255,
-        255,
-        255,
-      );
-
-      doc.setFontSize(
-        18,
-      );
-
-      doc.setFont(
-        "helvetica",
-        "bold",
-      );
-
+      doc.setFontSize(8);
+      doc.setFont("helvetica", "normal");
       doc.text(
-        "MGB INVENTORY",
-        15,
-        13,
-      );
-
-      doc.setFontSize(
-        9,
-      );
-
-      doc.setFont(
-        "helvetica",
-        "normal",
-      );
-
-      doc.text(
-        "PT. MITRA GARAM BOGATAMA",
-        15,
-        20,
-      );
-
-      doc.setFontSize(
-        12,
-      );
-
-      doc.setFont(
-        "helvetica",
-        "bold",
-      );
-
-      doc.text(
-        "LAPORAN PURCHASE ORDER OUTLET",
-        pageWidth - 15,
-        14,
-        {
-          align: "right",
-        },
-      );
-
-      doc.setFontSize(
-        8,
-      );
-
-      doc.setFont(
-        "helvetica",
-        "normal",
-      );
-
-      doc.text(
-        `Dicetak: ${new Date().toLocaleString(
-          "id-ID",
-        )}`,
+        `Dicetak: ${new Date().toLocaleString("id-ID", {
+          timeZone: "Asia/Jakarta",
+        })}`,
         pageWidth - 15,
         21,
-        {
-          align: "right",
-        },
+        { align: "right" },
       );
 
       let filterY = 43;
 
-      doc.setTextColor(
-        24,
-        53,
-        45,
-      );
-
-      doc.setFontSize(
-        9,
-      );
-
-      doc.setFont(
-        "helvetica",
-        "bold",
-      );
-
-      doc.text(
-        "FILTER LAPORAN",
-        15,
-        filterY,
-      );
+      doc.setTextColor(24, 53, 45);
+      doc.setFontSize(9);
+      doc.setFont("helvetica", "bold");
+      doc.text("FILTER LAPORAN", 15, filterY);
 
       filterY += 6;
 
-      doc.setFont(
-        "helvetica",
-        "normal",
-      );
+      doc.setFont("helvetica", "normal");
 
-      const outletLabel =
-        isOutletAdmin
-          ? userOutlet
-            ? `${userOutlet.code} - ${userOutlet.name}`
-            : "-"
-          : outletId
-            ? (
-                outletList.find(
-                  (x) =>
-                    String(
-                      x.id,
-                    ) ===
-                    String(
-                      outletId,
-                    ),
-                )?.name ?? "-"
-              )
-            : "Semua Outlet";
+      const outletLabel = isOutletAdmin
+        ? userOutlet
+          ? `${userOutlet.code} - ${userOutlet.name}`
+          : "-"
+        : outletId
+          ? outletList.find((x) => String(x.id) === String(outletId))
+              ?.name ?? "-"
+          : "Semua Outlet";
 
       const periode =
-        tanggalAwal ||
-        tanggalAkhir
-          ? `${tanggalAwal || "..."} s/d ${
-              tanggalAkhir || "..."
-            }`
+        tanggalAwal || tanggalAkhir
+          ? `${tanggalAwal || "..."} s/d ${tanggalAkhir || "..."}`
           : "Semua Periode";
 
-      doc.text(
-        `Outlet: ${outletLabel}`,
-        15,
-        filterY,
-      );
-
-      doc.text(
-        `Periode: ${periode}`,
-        95,
-        filterY,
-      );
-
-      doc.text(
-        `Status: ${
-          status ||
-          "Semua Status"
-        }`,
-        190,
-        filterY,
-      );
+      doc.text(`Outlet: ${outletLabel}`, 15, filterY);
+      doc.text(`Periode: ${periode}`, 95, filterY);
+      doc.text(`Status: ${status || "Semua Status"}`, 190, filterY);
 
       filterY += 8;
 
-      doc.setFillColor(
-        245,
-        248,
-        246,
-      );
-
-      doc.roundedRect(
-        15,
-        filterY,
-        pageWidth - 30,
-        16,
-        2,
-        2,
-        "F",
-      );
+      doc.setFillColor(245, 248, 246);
+      doc.roundedRect(15, filterY, pageWidth - 30, 16, 2, 2, "F");
 
       const summary = [
         [
           "TOTAL PO",
-          formatNumber(
-            totalPO,
-          ),
+          formatNumber(totalPO),
           "TOTAL NILAI",
-          formatRupiah(
-            totalNominal,
-          ),
+          formatRupiah(totalNominal),
           "APPROVED",
-          formatNumber(
-            totalApproved,
-          ),
+          formatNumber(totalApproved),
           "RECEIVED",
-          formatNumber(
-            totalReceived,
-          ),
+          formatNumber(totalReceived),
         ],
       ];
 
       autoTable(doc, {
-        startY:
-          filterY + 1,
+        startY: filterY + 1,
         body: summary,
         theme: "plain",
         styles: {
@@ -1420,136 +852,55 @@ export default function LaporanPurchaseOutletPage() {
         },
       });
 
-      const rows =
-        filteredData.map(
-          (
-            item,
-            index,
-          ) => [
-            index + 1,
-            item.number || "-",
-            formatDate(
-              item.purchaseDate,
-            ),
-            item.supplier
-              ?.code
-              ? `${item.supplier.code} - ${item.supplier.name}`
-              : item.supplier
-                  ?.name ||
-                "-",
-            item.outlet
-              ?.code
-              ? `${item.outlet.code} - ${item.outlet.name}`
-              : item.outlet
-                  ?.name ||
-                "-",
-            String(
-              item.status ||
-                "DRAFT",
-            ).toUpperCase(),
-            formatRupiah(
-              item.total,
-            ),
-          ],
-        );
+      const rows = filteredData.map((item, index) => [
+        index + 1,
+        item.number || "-",
+        formatDate(item.purchaseDate),
+        item.supplier?.code
+          ? `${item.supplier.code} - ${item.supplier.name}`
+          : item.supplier?.name || "-",
+        item.outlet?.code
+          ? `${item.outlet.code} - ${item.outlet.name}`
+          : item.outlet?.name || "-",
+        String(item.status || "DRAFT").toUpperCase(),
+        formatRupiah(item.total),
+      ]);
 
       autoTable(doc, {
-        startY:
-          filterY + 23,
-        head: [
-          [
-            "No",
-            "Nomor PO",
-            "Tanggal",
-            "Supplier",
-            "Outlet",
-            "Status",
-            "Total",
-          ],
-        ],
+        startY: filterY + 23,
+        head: [["No", "Nomor PO", "Tanggal", "Supplier", "Outlet", "Status", "Total"]],
         body: rows,
         theme: "grid",
         styles: {
           font: "helvetica",
           fontSize: 8,
           cellPadding: 3,
-          textColor: [
-            45,
-            55,
-            50,
-          ],
-          lineColor: [
-            220,
-            230,
-            225,
-          ],
+          textColor: [45, 55, 50],
+          lineColor: [220, 230, 225],
           lineWidth: 0.2,
         },
         headStyles: {
-          fillColor: [
-            24,
-            53,
-            45,
-          ],
-          textColor: [
-            255,
-            255,
-            255,
-          ],
-          fontStyle:
-            "bold",
+          fillColor: [24, 53, 45],
+          textColor: [255, 255, 255],
+          fontStyle: "bold",
         },
-        alternateRowStyles:
-          {
-            fillColor: [
-              249,
-              251,
-              250,
-            ],
-          },
+        alternateRowStyles: {
+          fillColor: [249, 251, 250],
+        },
         columnStyles: {
-          0: {
-            cellWidth: 12,
-            halign:
-              "center",
-          },
-          1: {
-            cellWidth: 32,
-          },
-          2: {
-            cellWidth: 25,
-          },
-          3: {
-            cellWidth: 62,
-          },
-          4: {
-            cellWidth: 55,
-          },
-          5: {
-            cellWidth: 28,
-            halign:
-              "center",
-          },
-          6: {
-            cellWidth: 40,
-            halign:
-              "right",
-          },
+          0: { cellWidth: 12, halign: "center" },
+          1: { cellWidth: 32 },
+          2: { cellWidth: 25 },
+          3: { cellWidth: 62 },
+          4: { cellWidth: 55 },
+          5: { cellWidth: 28, halign: "center" },
+          6: { cellWidth: 40, halign: "right" },
         },
       });
 
-      // =====================================================
-      // RINCIAN ITEM PER PURCHASE ORDER
-      // =====================================================
-      // PDF tidak hanya menampilkan ringkasan PO, tetapi juga
-      // seluruh barang yang terdapat di dalam setiap PO.
-      // Sumber data mengikuti item yang dikirim API /api/outlet/purchase.
-      // =====================================================
-
+      // Rincian item per Purchase Order.
       const itemRows = filteredData.flatMap((purchase) => {
-        const items = Array.isArray(purchase.items)
-          ? purchase.items
-          : [];
+        const items = Array.isArray(purchase.items) ? purchase.items : [];
 
         return items.map((item, itemIndex) => {
           const itemName =
@@ -1567,9 +918,8 @@ export default function LaporanPurchaseOutletPage() {
             item.barang?.kode ||
             "-";
 
-          const qty = Number(
-            item.qty ?? item.quantity ?? item.jumlah ?? 0,
-          ) || 0;
+          const qty =
+            Number(item.qty ?? item.quantity ?? item.jumlah ?? 0) || 0;
 
           const unit =
             item.unit ||
@@ -1578,12 +928,14 @@ export default function LaporanPurchaseOutletPage() {
             item.barang?.satuan ||
             "-";
 
-          const unitPrice = Number(
-            item.price ?? item.unitPrice ?? item.harga ?? 0,
-          ) || 0;
+          const unitPrice =
+            Number(item.price ?? item.unitPrice ?? item.harga ?? 0) || 0;
 
           const subtotalValue = Number(
-            item.subtotal ?? item.total ?? item.amount ?? qty * unitPrice,
+            item.subtotal ??
+              item.total ??
+              item.amount ??
+              qty * unitPrice,
           );
 
           const subtotal = Number.isFinite(subtotalValue)
@@ -1652,10 +1004,6 @@ export default function LaporanPurchaseOutletPage() {
             5: { cellWidth: 35, halign: "right" },
             6: { cellWidth: 35, halign: "right" },
           },
-          didDrawPage: () => {
-            // Header halaman tambahan tetap konsisten saat rincian
-            // item berlanjut ke halaman PDF berikutnya.
-          },
         });
       } else {
         doc.setFont("helvetica", "normal");
@@ -1668,74 +1016,29 @@ export default function LaporanPurchaseOutletPage() {
         );
       }
 
-      const pageCount =
-        doc.getNumberOfPages();
+      const pageCount = doc.getNumberOfPages();
 
-      for (
-        let page = 1;
-        page <= pageCount;
-        page++
-      ) {
-        doc.setPage(
-          page,
-        );
+      for (let page = 1; page <= pageCount; page++) {
+        doc.setPage(page);
 
-        const pageHeight =
-          doc.internal.pageSize.getHeight();
+        const pageHeight = doc.internal.pageSize.getHeight();
 
-        doc.setDrawColor(
-          220,
-          230,
-          225,
-        );
+        doc.setDrawColor(220, 230, 225);
+        doc.line(15, pageHeight - 12, pageWidth - 15, pageHeight - 12);
 
-        doc.line(
-          15,
-          pageHeight - 12,
-          pageWidth - 15,
-          pageHeight - 12,
-        );
-
-        doc.setFontSize(
-          7,
-        );
-
-        doc.setTextColor(
-          120,
-          130,
-          125,
-        );
-
-        doc.text(
-          "MGB Inventory & Distribution",
-          15,
-          pageHeight - 6,
-        );
-
-        doc.text(
-          `Halaman ${page} / ${pageCount}`,
-          pageWidth - 15,
-          pageHeight - 6,
-          {
-            align: "right",
-          },
-        );
+        doc.setFontSize(7);
+        doc.setTextColor(120, 130, 125);
+        doc.text("MGB Inventory & Distribution", 15, pageHeight - 6);
+        doc.text(`Halaman ${page} / ${pageCount}`, pageWidth - 15, pageHeight - 6, {
+          align: "right",
+        });
       }
 
       doc.save(
-        `Laporan-Purchase-Outlet-${new Date()
-          .toISOString()
-          .slice(
-            0,
-            10,
-          )}.pdf`,
+        `Laporan-Purchase-Outlet-${getTodayJakarta()}.pdf`,
       );
     } catch (error) {
-      console.error(
-        "DOWNLOAD PDF ERROR:",
-        error,
-      );
-
+      console.error("DOWNLOAD PDF ERROR:", error);
       alert(
         "Gagal membuat PDF. Pastikan package jspdf dan jspdf-autotable sudah tersedia.",
       );
@@ -1744,40 +1047,38 @@ export default function LaporanPurchaseOutletPage() {
     }
   }
 
-  const activeFilterCount =
-    [
-      search,
-      status,
-      outletId,
-      tanggalAwal,
-      tanggalAkhir,
-    ].filter(Boolean).length;
+  const activeFilterCount = [
+    search,
+    status,
+    outletId,
+    tanggalAwal !== getTodayJakarta() ? tanggalAwal : "",
+    tanggalAkhir !== getTodayJakarta() ? tanggalAkhir : "",
+  ].filter(Boolean).length;
 
-  const totalFilteredQty =
-    filteredData.reduce(
-      (sum, item) =>
-        sum +
-        getPurchaseQty(item),
-      0,
-    );
+  const totalFilteredQty = filteredData.reduce(
+    (sum, item) => sum + getPurchaseQty(item),
+    0,
+  );
+
+  const quickButtonClass = (preset: string) =>
+    `inline-flex h-9 items-center justify-center gap-2 rounded-xl border px-4 text-xs font-bold transition ${
+      activeDatePreset === preset
+        ? "border-[#18352D] bg-[#18352D] text-white shadow-sm dark:border-emerald-500 dark:bg-emerald-600 dark:text-white"
+        : "border-[#D5E2DC] bg-white text-[#497F70] hover:border-[#497F70] hover:bg-[#EAF3EF] dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4] dark:hover:border-emerald-600 dark:hover:bg-[#1C382A]"
+    }`;
 
   return (
-    <div className="min-h-screen bg-[#F5F8F6] px-4 py-5 md:px-6 lg:px-8">
-      {/* =========================================================
-          HERO
-      ========================================================= */}
+    <div className="purchase-report min-h-screen bg-[#F5F8F6] px-4 py-5 text-[#18352D] transition-colors duration-200 dark:bg-[#0B1713] dark:text-[#E4F0E9] md:px-6 lg:px-8">
+
+      {/* HERO */}
       <div className="relative mb-6 overflow-hidden rounded-3xl bg-[#18352D] px-6 py-7 text-white shadow-[0_15px_45px_rgba(24,53,45,0.14)] md:px-8">
         <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" />
-
         <div className="pointer-events-none absolute -bottom-24 left-1/3 h-52 w-52 rounded-full bg-emerald-300/5 blur-3xl" />
 
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/10 shadow-inner backdrop-blur-md">
-              <ReceiptText
-                size={27}
-                strokeWidth={1.8}
-              />
+              <ReceiptText size={27} strokeWidth={1.8} />
             </div>
 
             <div>
@@ -1785,11 +1086,7 @@ export default function LaporanPurchaseOutletPage() {
                 <span className="rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-100">
                   Procurement Report
                 </span>
-
-                <Sparkles
-                  size={13}
-                  className="text-emerald-200"
-                />
+                <Sparkles size={13} className="text-emerald-200" />
               </div>
 
               <h1 className="text-2xl font-bold tracking-tight md:text-[30px]">
@@ -1797,10 +1094,8 @@ export default function LaporanPurchaseOutletPage() {
               </h1>
 
               <p className="mt-1.5 max-w-2xl text-sm leading-6 text-white/60">
-                Monitoring Purchase Order
-                outlet, supplier, item barang,
-                status approval, hingga total
-                nilai pembelian.
+                Monitoring Purchase Order outlet, supplier, item barang,
+                status approval, hingga total nilai pembelian.
               </p>
             </div>
           </div>
@@ -1812,182 +1107,116 @@ export default function LaporanPurchaseOutletPage() {
               disabled={loading}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <RefreshCw
-                size={16}
-                className={
-                  loading
-                    ? "animate-spin"
-                    : ""
-                }
-              />
+              <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
               Refresh
             </button>
 
             <button
               type="button"
               onClick={openWhatsApp}
-              disabled={
-                !filteredData.length
-              }
+              disabled={!filteredData.length}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#20BD5B] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <MessageCircle
-                size={17}
-              />
+              <MessageCircle size={17} />
               WhatsApp Web
-
               <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px]">
-                {filteredData.length}{" "}
-                PO
+                {filteredData.length} PO
               </span>
             </button>
 
             <button
               type="button"
               onClick={downloadPDF}
-              disabled={
-                loadingPdf ||
-                !filteredData.length
-              }
+              disabled={loadingPdf || !filteredData.length}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-[#18352D] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#F4FAF7] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loadingPdf ? (
-                <RefreshCw
-                  size={16}
-                  className="animate-spin"
-                />
+                <RefreshCw size={16} className="animate-spin" />
               ) : (
-                <Download
-                  size={16}
-                />
+                <Download size={16} />
               )}
-
-              {loadingPdf
-                ? "Membuat PDF..."
-                : "Download PDF"}
+              {loadingPdf ? "Membuat PDF..." : "Download PDF"}
             </button>
           </div>
         </div>
       </div>
 
-      {/* =========================================================
-          OUTLET ADMIN NOTICE
-      ========================================================= */}
-      {isOutletAdmin &&
-        userOutlet && (
-          <div className="mb-6 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-white shadow-sm">
-            <div className="flex items-center gap-4 px-5 py-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
-                <Building2
-                  size={20}
-                />
-              </div>
+      {/* OUTLET ADMIN NOTICE */}
+      {isOutletAdmin && userOutlet && (
+        <div className="mb-6 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-white shadow-sm dark:border-blue-900 dark:from-blue-950/50 dark:to-[#14251E]">
+          <div className="flex items-center gap-4 px-5 py-4">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-900/60 dark:text-blue-300">
+              <Building2 size={20} />
+            </div>
 
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-500">
-                  Outlet Anda
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-blue-500">
+                Outlet Anda
+              </p>
+
+              <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                <p className="truncate font-bold text-blue-900 dark:text-blue-100">
+                  {userOutlet.name}
                 </p>
-
-                <div className="mt-0.5 flex flex-wrap items-center gap-2">
-                  <p className="truncate font-bold text-blue-900">
-                    {userOutlet.name}
-                  </p>
-
-                  <span className="rounded-md bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-600">
-                    {userOutlet.code}
-                  </span>
-                </div>
-              </div>
-
-              <div className="ml-auto hidden items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-blue-600 shadow-sm md:flex">
-                <CheckCircle2
-                  size={13}
-                />
-                Data Terproteksi
+                <span className="rounded-md bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-600 dark:bg-blue-900 dark:text-blue-200">
+                  {userOutlet.code}
+                </span>
               </div>
             </div>
-          </div>
-        )}
 
-      {/* =========================================================
-          KPI
-      ========================================================= */}
+            <div className="ml-auto hidden items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-blue-600 shadow-sm dark:bg-blue-950 dark:text-blue-200 md:flex">
+              <CheckCircle2 size={13} />
+              Data Terproteksi
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* KPI */}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
-            label:
-              "Total Purchase Order",
-            value:
-              formatNumber(
-                totalPO,
-              ),
+            label: "Total Purchase Order",
+            value: formatNumber(totalPO),
             note: "Data sesuai filter aktif",
-            icon: (
-              <ShoppingCart
-                size={20}
-              />
-            ),
-            box: "bg-[#EAF3EF] text-[#497F70]",
+            icon: <ShoppingCart size={20} />,
+            box: "bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300",
           },
           {
-            label:
-              "Total Nilai Purchase",
-            value:
-              formatRupiah(
-                totalNominal,
-              ),
+            label: "Total Nilai Purchase",
+            value: formatRupiah(totalNominal),
             note: "Nilai seluruh PO terfilter",
-            icon: (
-              <WalletCards
-                size={20}
-              />
-            ),
-            box: "bg-emerald-50 text-emerald-600",
+            icon: <WalletCards size={20} />,
+            box: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300",
           },
           {
             label: "Approved",
-            value:
-              formatNumber(
-                totalApproved,
-              ),
+            value: formatNumber(totalApproved),
             note: "Purchase siap diproses",
-            icon: (
-              <CheckCircle2
-                size={20}
-              />
-            ),
-            box: "bg-emerald-50 text-emerald-600",
+            icon: <CheckCircle2 size={20} />,
+            box: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300",
           },
           {
             label: "Received",
-            value:
-              formatNumber(
-                totalReceived,
-              ),
+            value: formatNumber(totalReceived),
             note: "Purchase telah diterima",
-            icon: (
-              <PackageCheck
-                size={20}
-              />
-            ),
-            box: "bg-blue-50 text-blue-600",
+            icon: <PackageCheck size={20} />,
+            box: "bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-300",
           },
         ].map((card) => (
           <div
             key={card.label}
-            className="group relative overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_35px_rgba(24,53,45,0.08)]"
+            className="group relative overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_35px_rgba(24,53,45,0.08)] dark:border-[#263D32] dark:bg-[#14251E]"
           >
             <div className="relative flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-[#91A99B]">
                   {card.label}
                 </p>
-
-                <p className="mt-2 truncate text-2xl font-black tracking-tight text-[#18352D]">
+                <p className="mt-2 truncate text-2xl font-black tracking-tight text-[#18352D] dark:text-[#E4F0E9]">
                   {card.value}
                 </p>
-
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-gray-400 dark:text-[#81978A]">
                   {card.note}
                 </p>
               </div>
@@ -2002,73 +1231,119 @@ export default function LaporanPurchaseOutletPage() {
         ))}
       </div>
 
-      {/* =========================================================
-          FILTER
-      ========================================================= */}
-      <div className="mb-6 overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
-        <div className="border-b border-[#EDF2EF] px-5 py-4 md:px-6">
+      {/* FILTER */}
+      <div className="mb-6 overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-[0_8px_30px_rgba(24,53,45,0.04)] dark:border-[#263D32] dark:bg-[#14251E]">
+        <div className="border-b border-[#EDF2EF] px-5 py-4 dark:border-[#263D32] md:px-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
                 <Filter size={18} />
               </div>
 
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-bold text-[#18352D]">
+                  <h2 className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
                     Filter Laporan
                   </h2>
 
-                  {activeFilterCount >
-                    0 && (
+                  {activeFilterCount > 0 && (
                     <span className="rounded-full bg-[#18352D] px-2 py-0.5 text-[10px] font-bold text-white">
-                      {activeFilterCount}{" "}
-                      aktif
+                      {activeFilterCount} aktif
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs text-gray-400">
-                  Gunakan filter untuk
-                  mempersempit data laporan
+                <p className="text-xs text-gray-400 dark:text-[#81978A]">
+                  Gunakan filter untuk mempersempit data laporan
                 </p>
               </div>
             </div>
 
-            {activeFilterCount >
-              0 && (
-              <button
-                type="button"
-                onClick={
-                  resetFilter
-                }
-                className="inline-flex items-center gap-2 self-start rounded-lg px-3 py-2 text-xs font-bold text-[#497F70] transition hover:bg-[#EAF3EF] md:self-auto"
-              >
-                <RotateCcw
-                  size={14}
-                />
-                Reset Filter
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={resetFilter}
+              className="inline-flex items-center gap-2 self-start rounded-lg px-3 py-2 text-xs font-bold text-[#497F70] transition hover:bg-[#EAF3EF] dark:text-emerald-300 dark:hover:bg-emerald-950/60 md:self-auto"
+            >
+              <RotateCcw size={14} />
+              Reset Filter
+            </button>
           </div>
         </div>
 
         <div className="p-5 md:p-6">
+
+          {/* QUICK DATE FILTER */}
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#35564C] dark:text-[#A9C3B4]">
+                Periode Cepat
+              </p>
+              <p className="mt-1 text-[11px] text-gray-400 dark:text-[#81978A]">
+                Pilih periode laporan secara otomatis
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setQuickDateRange("today")}
+                className={quickButtonClass("today")}
+              >
+                <CalendarDays size={14} />
+                Hari Ini
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setQuickDateRange("7days")}
+                className={quickButtonClass("7days")}
+              >
+                <CalendarDays size={14} />
+                7 Hari
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setQuickDateRange("month")}
+                className={quickButtonClass("month")}
+              >
+                <CalendarDays size={14} />
+                Bulan Ini
+              </button>
+            </div>
+          </div>
+
+          <div className="mb-5 rounded-xl border border-[#DDE8E3] bg-[#F7FAF8] px-4 py-3 dark:border-[#344D40] dark:bg-[#0E1D16]">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold text-[#6B7F76] dark:text-[#9BB2A3]">
+                Periode aktif:
+              </span>
+
+              <span className="font-bold text-[#18352D] dark:text-emerald-300">
+                {tanggalAwal === tanggalAkhir
+                  ? tanggalAwal
+                  : `${tanggalAwal || "Semua"} s/d ${tanggalAkhir || "Semua"}`}
+              </span>
+
+              {activeDatePreset && (
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                  {activeDatePreset === "today"
+                    ? "Hari Ini"
+                    : activeDatePreset === "7days"
+                      ? "7 Hari Terakhir"
+                      : "Bulan Ini"}
+                </span>
+              )}
+            </div>
+          </div>
+
           <div
             className={`grid grid-cols-1 gap-4 ${
-              isAdminPusat
-                ? "lg:grid-cols-6"
-                : "lg:grid-cols-4"
+              isAdminPusat ? "lg:grid-cols-6" : "lg:grid-cols-4"
             }`}
           >
-            <div
-              className={
-                isAdminPusat
-                  ? "lg:col-span-2"
-                  : "lg:col-span-1"
-              }
-            >
-              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C]">
+            <div className={isAdminPusat ? "lg:col-span-2" : "lg:col-span-1"}>
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
                 <Search size={13} />
                 Cari Data
               </label>
@@ -2078,189 +1353,94 @@ export default function LaporanPurchaseOutletPage() {
                   size={17}
                   className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
                 />
-
                 <input
                   value={search}
-                  onChange={(e) =>
-                    setSearch(
-                      e.target.value,
-                    )
-                  }
+                  onChange={(e) => setSearch(e.target.value)}
                   placeholder="Nomor PO / supplier / outlet..."
-                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-4 text-sm text-[#18352D] outline-none transition placeholder:text-gray-400 hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-4 text-sm text-[#18352D] outline-none transition placeholder:text-gray-400 hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9] dark:focus:border-emerald-500 dark:focus:bg-[#102219]"
                 />
               </div>
             </div>
 
             {isAdminPusat && (
               <div>
-                <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C]">
-                  <Building2
-                    size={13}
-                  />
+                <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+                  <Building2 size={13} />
                   Outlet
                 </label>
 
                 <div className="relative">
-                  <Building2
-                    size={16}
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
-                  />
-
+                  <Building2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                   <select
-                    value={
-                      outletId
-                    }
-                    onChange={(e) =>
-                      setOutletId(
-                        e.target
-                          .value,
-                      )
-                    }
-                    className="h-11 w-full appearance-none rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-9 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    value={outletId}
+                    onChange={(e) => setOutletId(e.target.value)}
+                    className="h-11 w-full appearance-none rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-9 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9]"
                   >
-                    <option value="">
-                      Semua Outlet
-                    </option>
-
-                    {outletList.map(
-                      (
-                        outlet,
-                      ) => (
-                        <option
-                          key={
-                            outlet.id
-                          }
-                          value={
-                            outlet.id
-                          }
-                        >
-                          {
-                            outlet.code
-                          }{" "}
-                          -{" "}
-                          {
-                            outlet.name
-                          }
-                        </option>
-                      ),
-                    )}
+                    <option value="">Semua Outlet</option>
+                    {outletList.map((outlet) => (
+                      <option key={outlet.id} value={outlet.id}>
+                        {outlet.code} - {outlet.name}
+                      </option>
+                    ))}
                   </select>
-
-                  <ChevronDown
-                    size={15}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
-                  />
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" size={15} />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C]">
-                <CheckCircle2
-                  size={13}
-                />
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+                <CheckCircle2 size={13} />
                 Status
               </label>
 
               <div className="relative">
                 <select
                   value={status}
-                  onChange={(e) =>
-                    setStatus(
-                      e.target.value,
-                    )
-                  }
-                  className="h-11 w-full appearance-none rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] px-4 pr-9 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                  onChange={(e) => setStatus(e.target.value)}
+                  className="h-11 w-full appearance-none rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] px-4 pr-9 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9]"
                 >
-                  <option value="">
-                    Semua Status
-                  </option>
-
-                  <option value="DRAFT">
-                    DRAFT
-                  </option>
-
-                  <option value="APPROVED">
-                    APPROVED
-                  </option>
-
-                  <option value="RECEIVED">
-                    RECEIVED
-                  </option>
-
-                  <option value="CANCELLED">
-                    CANCELLED
-                  </option>
-
-                  <option value="REJECTED">
-                    REJECTED
-                  </option>
+                  <option value="">Semua Status</option>
+                  <option value="DRAFT">DRAFT</option>
+                  <option value="APPROVED">APPROVED</option>
+                  <option value="RECEIVED">RECEIVED</option>
+                  <option value="CANCELLED">CANCELLED</option>
+                  <option value="REJECTED">REJECTED</option>
                 </select>
-
-                <ChevronDown
-                  size={15}
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
-                />
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" size={15} />
               </div>
             </div>
 
             <div>
-              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C]">
-                <CalendarDays
-                  size={13}
-                />
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+                <CalendarDays size={13} />
                 Dari Tanggal
               </label>
 
               <div className="relative">
-                <CalendarDays
-                  size={16}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
+                <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                 <input
                   type="date"
-                  value={
-                    tanggalAwal
-                  }
-                  onChange={(e) =>
-                    setTanggalAwal(
-                      e.target
-                        .value,
-                    )
-                  }
-                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-3 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                  value={tanggalAwal}
+                  onChange={(e) => handleTanggalAwalChange(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-3 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9] [color-scheme:light] dark:[color-scheme:dark]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C]">
-                <CalendarDays
-                  size={13}
-                />
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+                <CalendarDays size={13} />
                 Sampai Tanggal
               </label>
 
               <div className="relative">
-                <CalendarDays
-                  size={16}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
+                <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                 <input
                   type="date"
-                  value={
-                    tanggalAkhir
-                  }
-                  onChange={(e) =>
-                    setTanggalAkhir(
-                      e.target
-                        .value,
-                    )
-                  }
-                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-3 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                  value={tanggalAkhir}
+                  onChange={(e) => handleTanggalAkhirChange(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-3 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9] [color-scheme:light] dark:[color-scheme:dark]"
                 />
               </div>
             </div>
@@ -2268,49 +1448,32 @@ export default function LaporanPurchaseOutletPage() {
         </div>
       </div>
 
-      {/* =========================================================
-          DATA TABLE
-      ========================================================= */}
-      <div className="overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
-        <div className="flex flex-col gap-4 border-b border-[#EDF2EF] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
+      {/* DATA TABLE */}
+      <div className="overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-[0_8px_30px_rgba(24,53,45,0.04)] dark:border-[#263D32] dark:bg-[#14251E]">
+        <div className="flex flex-col gap-4 border-b border-[#EDF2EF] px-5 py-5 dark:border-[#263D32] md:flex-row md:items-center md:justify-between md:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
-              <FileText
-                size={18}
-              />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+              <FileText size={18} />
             </div>
 
             <div>
-              <h2 className="font-bold text-[#18352D]">
+              <h2 className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
                 Data Purchase Order Outlet
               </h2>
 
               <div className="mt-0.5 flex flex-wrap items-center gap-2">
-                <span className="text-xs text-gray-400">
-                  {formatNumber(
-                    filteredData.length,
-                  )}{" "}
-                  data ditemukan
+                <span className="text-xs text-gray-400 dark:text-[#81978A]">
+                  {formatNumber(filteredData.length)} data ditemukan
                 </span>
-
                 <span className="h-1 w-1 rounded-full bg-gray-300" />
-
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#497F70]">
-                  <Layers3
-                    size={12}
-                  />
-                  {formatNumber(
-                    totalFilteredQty,
-                  )}{" "}
-                  total qty
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#497F70] dark:text-emerald-300">
+                  <Layers3 size={12} />
+                  {formatNumber(totalFilteredQty)} total qty
                 </span>
-
-                {activeFilterCount >
-                  0 && (
+                {activeFilterCount > 0 && (
                   <>
                     <span className="h-1 w-1 rounded-full bg-gray-300" />
-
-                    <span className="text-xs font-medium text-[#497F70]">
+                    <span className="text-xs font-medium text-[#497F70] dark:text-emerald-300">
                       Filter aktif
                     </span>
                   </>
@@ -2322,69 +1485,40 @@ export default function LaporanPurchaseOutletPage() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={
-                copyWhatsAppMessage
-              }
-              disabled={
-                !filteredData.length
-              }
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-[#F7FAF8] px-4 text-xs font-bold text-[#35564C] transition hover:border-[#497F70] hover:bg-[#EAF3EF] disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={copyWhatsAppMessage}
+              disabled={!filteredData.length}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-[#F7FAF8] px-4 text-xs font-bold text-[#35564C] transition hover:border-[#497F70] hover:bg-[#EAF3EF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#C6D9CD] dark:hover:bg-[#1C382A]"
             >
               <Copy size={15} />
-
-              {copied
-                ? "Pesan Tersalin ✓"
-                : "Salin Pesan"}
+              {copied ? "Pesan Tersalin ✓" : "Salin Pesan"}
             </button>
 
             <button
               type="button"
-              onClick={
-                openWhatsApp
-              }
-              disabled={
-                !filteredData.length
-              }
+              onClick={openWhatsApp}
+              disabled={!filteredData.length}
               className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#20BD5B] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <MessageCircle
-                size={15}
-              />
-
+              <MessageCircle size={15} />
               WhatsApp Web
-
-              {filteredData.length >
-                0 && (
+              {filteredData.length > 0 && (
                 <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[9px]">
-                  {
-                    filteredData.length
-                  }
+                  {filteredData.length}
                 </span>
               )}
             </button>
 
             <button
               type="button"
-              onClick={
-                downloadPDF
-              }
-              disabled={
-                loadingPdf ||
-                !filteredData.length
-              }
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-[#F7FAF8] px-4 text-xs font-bold text-[#35564C] transition hover:border-[#497F70] hover:bg-[#EAF3EF] disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={downloadPDF}
+              disabled={loadingPdf || !filteredData.length}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-[#F7FAF8] px-4 text-xs font-bold text-[#35564C] transition hover:border-[#497F70] hover:bg-[#EAF3EF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#C6D9CD] dark:hover:bg-[#1C382A]"
             >
               {loadingPdf ? (
-                <RefreshCw
-                  size={15}
-                  className="animate-spin"
-                />
+                <RefreshCw size={15} className="animate-spin" />
               ) : (
-                <Download
-                  size={15}
-                />
+                <Download size={15} />
               )}
-
               Export PDF
             </button>
           </div>
@@ -2393,332 +1527,181 @@ export default function LaporanPurchaseOutletPage() {
         <div className="overflow-x-auto">
           <table className="min-w-[1180px] w-full text-sm">
             <thead>
-              <tr className="border-b border-[#E5ECE9] bg-[#F7F9F8]">
-                <th className="w-16 px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76]">
+              <tr className="border-b border-[#E5ECE9] bg-[#F7F9F8] dark:border-[#263D32] dark:bg-[#192E24]">
+                <th className="w-16 px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
                   No
                 </th>
-
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
                   Dokumen Transaksi
                 </th>
-
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
                   Tanggal
                 </th>
-
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
                   Supplier
                 </th>
-
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
                   Outlet
                 </th>
-
-                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76]">
+                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
                   Status
                 </th>
-
-                <th className="px-5 py-4 text-right text-[11px] font-bold uppercase tracking-wider text-[#6B7F76]">
+                <th className="px-5 py-4 text-right text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
                   Subtotal
                 </th>
-
-                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76]">
+                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
                   Detail
                 </th>
               </tr>
             </thead>
 
             <tbody>
-              {loading ||
-              loadingUser ? (
+              {loading || loadingUser ? (
                 <tr>
-                  <td
-                    colSpan={8}
-                    className="px-5 py-20 text-center"
-                  >
+                  <td colSpan={8} className="px-5 py-20 text-center">
                     <div className="mx-auto flex max-w-xs flex-col items-center">
-                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70]">
-                        <RefreshCw
-                          size={21}
-                          className="animate-spin"
-                        />
+                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+                        <RefreshCw size={21} className="animate-spin" />
                       </div>
-
-                      <p className="font-semibold text-[#35564C]">
+                      <p className="font-semibold text-[#35564C] dark:text-[#C6D9CD]">
                         Memuat laporan
                       </p>
-
-                      <p className="mt-1 text-xs text-gray-400">
-                        Mengambil data
-                        Purchase
-                        Order...
+                      <p className="mt-1 text-xs text-gray-400 dark:text-[#81978A]">
+                        Mengambil data Purchase Order...
                       </p>
                     </div>
                   </td>
                 </tr>
-              ) : filteredData.length ===
-                0 ? (
+              ) : filteredData.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={8}
-                    className="px-5 py-20 text-center"
-                  >
+                  <td colSpan={8} className="px-5 py-20 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center">
-                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1F4F2] text-gray-300">
-                        <FileText
-                          size={25}
-                        />
+                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1F4F2] text-gray-300 dark:bg-[#20362B] dark:text-[#62796B]">
+                        <FileText size={25} />
                       </div>
-
-                      <p className="font-bold text-[#35564C]">
-                        Tidak ada data
-                        Purchase
-                        Order
+                      <p className="font-bold text-[#35564C] dark:text-[#C6D9CD]">
+                        Tidak ada data Purchase Order
                       </p>
-
-                      <p className="mt-1 text-xs leading-5 text-gray-400">
-                        Belum ada
-                        Purchase
-                        Order yang
-                        sesuai
-                        dengan
-                        filter
-                        yang
-                        dipilih.
+                      <p className="mt-1 text-xs leading-5 text-gray-400 dark:text-[#81978A]">
+                        Belum ada Purchase Order yang sesuai dengan filter yang dipilih.
                       </p>
-
-                      {activeFilterCount >
-                        0 && (
-                        <button
-                          type="button"
-                          onClick={
-                            resetFilter
-                          }
-                          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#EAF3EF] px-3 py-2 text-xs font-bold text-[#497F70] transition hover:bg-[#DDEEE7]"
-                        >
-                          <RotateCcw
-                            size={
-                              13
-                            }
-                          />
-                          Reset
-                          Filter
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={resetFilter}
+                        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#EAF3EF] px-3 py-2 text-xs font-bold text-[#497F70] transition hover:bg-[#DDEEE7] dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-900"
+                      >
+                        <RotateCcw size={13} />
+                        Reset Filter
+                      </button>
                     </div>
                   </td>
                 </tr>
               ) : (
-                filteredData.map(
-                  (
-                    item,
-                    index,
-                  ) => {
-                    const statusConfig =
-                      getStatusConfig(
-                        item.status,
-                      );
+                filteredData.map((item, index) => {
+                  const statusConfig = getStatusConfig(item.status);
+                  const items = getItems(item);
+                  const expanded = expandedIds.has(item.id);
+                  const itemQty = getPurchaseQty(item);
 
-                    const items =
-                      getItems(
-                        item,
-                      );
-
-                    const expanded =
-                      expandedIds.has(
-                        item.id,
-                      );
-
-                    const itemQty =
-                      getPurchaseQty(
-                        item,
-                      );
-
-                    return (
-                      <FragmentRow
-                        key={
-                          item.id
-                        }
-                        item={
-                          item
-                        }
-                        index={
-                          index
-                        }
-                        statusConfig={
-                          statusConfig
-                        }
-                        items={
-                          items
-                        }
-                        expanded={
-                          expanded
-                        }
-                        itemQty={
-                          itemQty
-                        }
-                        onToggle={() =>
-                          toggleExpanded(
-                            item.id,
-                          )
-                        }
-                        formatNumber={
-                          formatNumber
-                        }
-                        formatRupiah={
-                          formatRupiah
-                        }
-                        formatDate={
-                          formatDate
-                        }
-                        getItemCode={
-                          getItemCode
-                        }
-                        getItemName={
-                          getItemName
-                        }
-                        getItemQty={
-                          getItemQty
-                        }
-                        getItemUnit={
-                          getItemUnit
-                        }
-                        getItemPrice={
-                          getItemPrice
-                        }
-                        getItemTotal={
-                          getItemTotal
-                        }
-                      />
-                    );
-                  },
-                )
+                  return (
+                    <FragmentRow
+                      key={item.id}
+                      item={item}
+                      index={index}
+                      statusConfig={statusConfig}
+                      items={items}
+                      expanded={expanded}
+                      itemQty={itemQty}
+                      onToggle={() => toggleExpanded(item.id)}
+                      formatNumber={formatNumber}
+                      formatRupiah={formatRupiah}
+                      formatDate={formatDate}
+                      getItemCode={getItemCode}
+                      getItemName={getItemName}
+                      getItemQty={getItemQty}
+                      getItemUnit={getItemUnit}
+                      getItemPrice={getItemPrice}
+                      getItemTotal={getItemTotal}
+                    />
+                  );
+                })
               )}
             </tbody>
           </table>
         </div>
 
-        {!loading &&
-          !loadingUser &&
-          filteredData.length >
-            0 && (
-            <div className="flex flex-col gap-3 border-t border-[#EDF2EF] bg-[#FBFCFB] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
-              <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
-                <span className="inline-flex items-center gap-2">
-                  <TrendingUp
-                    size={14}
-                    className="text-[#497F70]"
-                  />
+        {!loading && !loadingUser && filteredData.length > 0 && (
+          <div className="flex flex-col gap-3 border-t border-[#EDF2EF] bg-[#FBFCFB] px-5 py-4 dark:border-[#263D32] dark:bg-[#102019] md:flex-row md:items-center md:justify-between md:px-6">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 dark:text-[#81978A]">
+              <span className="inline-flex items-center gap-2">
+                <TrendingUp size={14} className="text-[#497F70]" />
+                Menampilkan{" "}
+                <strong className="text-[#35564C] dark:text-[#C6D9CD]">
+                  {formatNumber(filteredData.length)}
+                </strong>{" "}
+                Purchase Order
+              </span>
 
-                  Menampilkan{" "}
-                  <strong className="text-[#35564C]">
-                    {formatNumber(
-                      filteredData.length,
-                    )}
-                  </strong>{" "}
-                  Purchase
-                  Order
-                </span>
+              <span className="hidden h-1 w-1 rounded-full bg-gray-300 md:block" />
 
-                <span className="hidden h-1 w-1 rounded-full bg-gray-300 md:block" />
-
-                <span className="inline-flex items-center gap-1.5">
-                  <Package
-                    size={13}
-                    className="text-[#497F70]"
-                  />
-
-                  Total Qty{" "}
-                  <strong className="text-[#35564C]">
-                    {formatNumber(
-                      totalFilteredQty,
-                    )}
-                  </strong>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
-                  Total Nilai
-                </span>
-
-                <span className="rounded-lg bg-[#EAF3EF] px-3 py-1.5 text-xs font-bold text-[#497F70]">
-                  {formatRupiah(
-                    totalNominal,
-                  )}
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-1.5">
+                <Package size={13} className="text-[#497F70]" />
+                Total Qty{" "}
+                <strong className="text-[#35564C] dark:text-[#C6D9CD]">
+                  {formatNumber(totalFilteredQty)}
+                </strong>
+              </span>
             </div>
-          )}
+
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-[#81978A]">
+                Total Nilai
+              </span>
+              <span className="rounded-lg bg-[#EAF3EF] px-3 py-1.5 text-xs font-bold text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+                {formatRupiah(totalNominal)}
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* =========================================================
-          WHATSAPP PREMIUM PANEL
-      ========================================================= */}
-      <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#CFE7D8] bg-gradient-to-br from-white via-[#F8FCF9] to-[#EDF9F1] px-5 py-5 shadow-[0_10px_35px_rgba(37,211,102,0.06)]">
+      {/* WHATSAPP PREMIUM PANEL */}
+      <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#CFE7D8] bg-gradient-to-br from-white via-[#F8FCF9] to-[#EDF9F1] px-5 py-5 shadow-[0_10px_35px_rgba(37,211,102,0.06)] dark:border-[#28543A] dark:from-[#14251E] dark:via-[#142B20] dark:to-[#173624]">
         <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#25D366]/10 blur-2xl" />
 
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#20BD5B]">
-              <MessageCircle
-                size={20}
-              />
+              <MessageCircle size={20} />
             </div>
 
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-bold text-[#18352D]">
+                <p className="text-sm font-bold text-[#18352D] dark:text-[#E4F0E9]">
                   Laporan WhatsApp Premium
                 </p>
-
                 <span className="rounded-full bg-[#25D366]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#20BD5B]">
                   WhatsApp Web
                 </span>
               </div>
 
-              <p className="mt-1 max-w-2xl text-[11px] leading-5 text-gray-500">
-                Pesan otomatis mengikuti
-                filter aktif dengan format
-                supplier, nomor PO, item,
-                qty, harga, subtotal, dan
-                total laporan.
+              <p className="mt-1 max-w-2xl text-[11px] leading-5 text-gray-500 dark:text-[#9BB2A3]">
+                Pesan otomatis mengikuti filter aktif dengan format supplier,
+                nomor PO, item, qty, harga, subtotal, dan total laporan.
               </p>
 
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500">
-                  <ClipboardList
-                    size={12}
-                    className="text-[#497F70]"
-                  />
-
-                  {formatNumber(
-                    filteredData.length,
-                  )}{" "}
-                  PO
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4]">
+                  <ClipboardList size={12} className="text-[#497F70]" />
+                  {formatNumber(filteredData.length)} PO
                 </span>
-
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500">
-                  <Package
-                    size={12}
-                    className="text-[#497F70]"
-                  />
-
-                  {formatNumber(
-                    totalFilteredQty,
-                  )}{" "}
-                  Qty
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4]">
+                  <Package size={12} className="text-[#497F70]" />
+                  {formatNumber(totalFilteredQty)} Qty
                 </span>
-
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500">
-                  <CircleDollarSign
-                    size={12}
-                    className="text-[#497F70]"
-                  />
-
-                  {formatRupiah(
-                    totalNominal,
-                  )}
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4]">
+                  <CircleDollarSign size={12} className="text-[#497F70]" />
+                  {formatRupiah(totalNominal)}
                 </span>
               </div>
             </div>
@@ -2727,49 +1710,28 @@ export default function LaporanPurchaseOutletPage() {
           <div className="flex shrink-0 flex-wrap gap-2">
             <button
               type="button"
-              onClick={
-                copyWhatsAppMessage
-              }
-              disabled={
-                !filteredData.length
-              }
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-white px-4 text-xs font-bold text-[#35564C] shadow-sm transition hover:-translate-y-0.5 hover:border-[#497F70] hover:bg-[#F7FBF9] disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={copyWhatsAppMessage}
+              disabled={!filteredData.length}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-white px-4 text-xs font-bold text-[#35564C] shadow-sm transition hover:-translate-y-0.5 hover:border-[#497F70] hover:bg-[#F7FBF9] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#C6D9CD] dark:hover:bg-[#1C382A]"
             >
               <Copy size={15} />
-
-              {copied
-                ? "Berhasil Disalin ✓"
-                : "Salin Pesan"}
+              {copied ? "Berhasil Disalin ✓" : "Salin Pesan"}
             </button>
 
             <button
               type="button"
-              onClick={
-                openWhatsApp
-              }
-              disabled={
-                !filteredData.length
-              }
+              onClick={openWhatsApp}
+              disabled={!filteredData.length}
               style={{
-                backgroundColor:
-                  filteredData.length
-                    ? WA_GREEN
-                    : undefined,
+                backgroundColor: filteredData.length ? WA_GREEN : undefined,
               }}
               className="inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-xs font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <MessageCircle
-                size={15}
-              />
-
+              <MessageCircle size={15} />
               Buka WhatsApp Web
-
-              {filteredData.length >
-                0 && (
+              {filteredData.length > 0 && (
                 <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[9px]">
-                  {
-                    filteredData.length
-                  }
+                  {filteredData.length}
                 </span>
               )}
             </button>
@@ -2777,31 +1739,19 @@ export default function LaporanPurchaseOutletPage() {
         </div>
       </div>
 
-      {/* =========================================================
-          FOOTER
-      ========================================================= */}
-      <div className="mt-4 flex flex-col gap-2 px-1 text-[10px] text-gray-400 md:flex-row md:items-center md:justify-between">
+      {/* FOOTER */}
+      <div className="mt-4 flex flex-col gap-2 px-1 text-[10px] text-gray-400 dark:text-[#81978A] md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-2">
-          <Sparkles
-            size={12}
-            className="text-[#497F70]"
-          />
-
+          <Sparkles size={12} className="text-[#497F70]" />
           <span>
-            MGB Inventory &
-            Distribution ·
-            Procurement
-            Reporting
+            MGB Inventory & Distribution · Procurement Reporting
           </span>
         </div>
 
         <div className="flex items-center gap-2">
           <Users size={12} />
-
           <span>
-            Data ditampilkan
-            berdasarkan hak akses
-            user dan filter aktif.
+            Data ditampilkan berdasarkan hak akses user dan filter aktif.
           </span>
         </div>
       </div>
@@ -2811,9 +1761,6 @@ export default function LaporanPurchaseOutletPage() {
 
 /* =========================================================
    INLINE PURCHASE ROW + DETAIL ROW
-
-   Detail sengaja berada di <tbody> tepat setelah
-   baris Purchase Order terkait.
 ========================================================= */
 
 type FragmentRowProps = {
@@ -2823,39 +1770,21 @@ type FragmentRowProps = {
     label: string;
     className: string;
     dot: string;
-    icon: React.ReactNode;
+    icon: ReactNode;
   };
   items: PurchaseItem[];
   expanded: boolean;
   itemQty: number;
   onToggle: () => void;
-  formatNumber: (
-    value: unknown,
-  ) => string;
-  formatRupiah: (
-    value: unknown,
-  ) => string;
-  formatDate: (
-    value?: string,
-  ) => string;
-  getItemCode: (
-    item: PurchaseItem,
-  ) => string | number;
-  getItemName: (
-    item: PurchaseItem,
-  ) => string;
-  getItemQty: (
-    item: PurchaseItem,
-  ) => number;
-  getItemUnit: (
-    item: PurchaseItem,
-  ) => string;
-  getItemPrice: (
-    item: PurchaseItem,
-  ) => number;
-  getItemTotal: (
-    item: PurchaseItem,
-  ) => number;
+  formatNumber: (value: unknown) => string;
+  formatRupiah: (value: unknown) => string;
+  formatDate: (value?: string) => string;
+  getItemCode: (item: PurchaseItem) => string | number;
+  getItemName: (item: PurchaseItem) => string;
+  getItemQty: (item: PurchaseItem) => number;
+  getItemUnit: (item: PurchaseItem) => string;
+  getItemPrice: (item: PurchaseItem) => number;
+  getItemTotal: (item: PurchaseItem) => number;
 };
 
 function FragmentRow({
@@ -2878,40 +1807,30 @@ function FragmentRow({
 }: FragmentRowProps) {
   return (
     <>
-      {/* =====================================================
-          PURCHASE ORDER ROW
-      ===================================================== */}
-      <tr className="border-b border-[#EDF2EF] align-top transition hover:bg-[#FAFCFB]">
+      <tr className="border-b border-[#EDF2EF] align-top transition hover:bg-[#FAFCFB] dark:border-[#263D32] dark:hover:bg-[#1A3025]">
         <td className="px-5 py-4 text-center">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#F3F6F4] text-xs font-bold text-gray-500">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#F3F6F4] text-xs font-bold text-gray-500 dark:bg-[#20362B] dark:text-[#A9C3B4]">
             {index + 1}
           </span>
         </td>
 
         <td className="px-5 py-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
-              <FileText
-                size={15}
-              />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+              <FileText size={15} />
             </div>
 
             <div className="min-w-0">
-              <div className="font-bold text-[#18352D]">
-                {item.number ||
-                  "-"}
+              <div className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
+                {item.number || "-"}
               </div>
 
               <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                <span className="rounded-md bg-[#EAF3EF] px-2 py-0.5 text-[10px] font-bold text-[#497F70]">
+                <span className="rounded-md bg-[#EAF3EF] px-2 py-0.5 text-[10px] font-bold text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
                   PURCHASE ORDER
                 </span>
-
-                <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-500">
-                  {formatNumber(
-                    items.length,
-                  )}{" "}
-                  item
+                <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-500 dark:bg-[#263D32] dark:text-[#A9C3B4]">
+                  {formatNumber(items.length)} item
                 </span>
               </div>
             </div>
@@ -2919,61 +1838,36 @@ function FragmentRow({
         </td>
 
         <td className="px-5 py-4">
-          <div className="flex items-center gap-2 text-gray-600">
-            <CalendarDays
-              size={15}
-              className="text-gray-400"
-            />
-
-            <span className="font-medium">
-              {formatDate(
-                item.purchaseDate,
-              )}
-            </span>
+          <div className="flex items-center gap-2 text-gray-600 dark:text-[#B8CBBF]">
+            <CalendarDays size={15} className="text-gray-400" />
+            <span className="font-medium">{formatDate(item.purchaseDate)}</span>
           </div>
         </td>
 
         <td className="px-5 py-4">
-          <div className="font-semibold text-[#18352D]">
-            {item.supplier?.name ||
-              "-"}
+          <div className="font-semibold text-[#18352D] dark:text-[#E4F0E9]">
+            {item.supplier?.name || "-"}
           </div>
-
-          {item.supplier
-            ?.code && (
-            <div className="mt-1 inline-flex rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500">
-              {
-                item
-                  .supplier
-                  .code
-              }
+          {item.supplier?.code && (
+            <div className="mt-1 inline-flex rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500 dark:bg-[#263D32] dark:text-[#A9C3B4]">
+              {item.supplier.code}
             </div>
           )}
         </td>
 
         <td className="px-5 py-4">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2F6F4] text-[#497F70]">
-              <Building2
-                size={14}
-              />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2F6F4] text-[#497F70] dark:bg-[#20362B] dark:text-emerald-300">
+              <Building2 size={14} />
             </div>
 
             <div>
-              <div className="font-semibold text-[#18352D]">
-                {item.outlet
-                  ?.name ||
-                  "-"}
+              <div className="font-semibold text-[#18352D] dark:text-[#E4F0E9]">
+                {item.outlet?.name || "-"}
               </div>
-
-              {item.outlet
-                ?.code && (
-                <div className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                  {
-                    item
-                      .outlet
-                      .code
-                  }
+              {item.outlet?.code && (
+                <div className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-400 dark:text-[#81978A]">
+                  {item.outlet.code}
                 </div>
               )}
             </div>
@@ -2984,30 +1878,18 @@ function FragmentRow({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] font-bold tracking-wide ${statusConfig.className}`}
           >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${statusConfig.dot}`}
-            />
-
+            <span className={`h-1.5 w-1.5 rounded-full ${statusConfig.dot}`} />
             {statusConfig.icon}
-
-            {
-              statusConfig.label
-            }
+            {statusConfig.label}
           </span>
         </td>
 
         <td className="px-5 py-4 text-right">
-          <div className="font-bold text-[#18352D]">
-            {formatRupiah(
-              item.total,
-            )}
+          <div className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
+            {formatRupiah(item.total)}
           </div>
-
-          <div className="mt-1 text-[10px] text-gray-400">
-            {formatNumber(
-              itemQty,
-            )}{" "}
-            total qty
+          <div className="mt-1 text-[10px] text-gray-400 dark:text-[#81978A]">
+            {formatNumber(itemQty)} total qty
           </div>
         </td>
 
@@ -3017,217 +1899,130 @@ function FragmentRow({
             onClick={onToggle}
             className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-bold transition ${
               expanded
-                ? "border-[#497F70] bg-[#EAF3EF] text-[#35564C]"
-                : "border-[#D5E2DC] bg-white text-[#497F70] hover:border-[#497F70] hover:bg-[#F5FAF7]"
+                ? "border-[#497F70] bg-[#EAF3EF] text-[#35564C] dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
+                : "border-[#D5E2DC] bg-white text-[#497F70] hover:border-[#497F70] hover:bg-[#F5FAF7] dark:border-[#344D40] dark:bg-[#14251E] dark:text-emerald-300 dark:hover:bg-[#203A2C]"
             }`}
           >
-            <Package
-              size={14}
-            />
-
-            {expanded
-              ? "Tutup"
-              : "Item"}
-
-            {expanded ? (
-              <ChevronUp
-                size={14}
-              />
-            ) : (
-              <ChevronDown
-                size={14}
-              />
-            )}
+            <Package size={14} />
+            {expanded ? "Tutup" : "Item"}
+            {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
         </td>
       </tr>
 
-      {/* =====================================================
-          DETAIL ROW
-          Tepat di bawah PO yang dibuka.
-      ===================================================== */}
       {expanded && (
-        <tr className="border-b border-[#DDE8E3] bg-[#F8FBF9]">
-          <td
-            colSpan={8}
-            className="p-0"
-          >
+        <tr className="border-b border-[#DDE8E3] bg-[#F8FBF9] dark:border-[#344D40] dark:bg-[#102019]">
+          <td colSpan={8} className="p-0">
             <div className="px-5 py-5 md:px-6">
-              <div className="overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-sm">
-                <div className="flex flex-col gap-3 border-b border-[#EDF2EF] bg-gradient-to-r from-[#F7FBF9] to-white px-5 py-4 md:flex-row md:items-center md:justify-between">
+              <div className="overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-sm dark:border-[#344D40] dark:bg-[#14251E]">
+                <div className="flex flex-col gap-3 border-b border-[#EDF2EF] bg-gradient-to-r from-[#F7FBF9] to-white px-5 py-4 dark:border-[#344D40] dark:from-[#192E24] dark:to-[#14251E] md:flex-row md:items-center md:justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Package
-                        size={16}
-                        className="text-[#497F70]"
-                      />
-
-                      <h3 className="font-bold text-[#18352D]">
-                        Detail Item Purchase
-                        Order
+                      <Package size={16} className="text-[#497F70]" />
+                      <h3 className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
+                        Detail Item Purchase Order
                       </h3>
-
-                      <span className="rounded-full bg-[#EAF3EF] px-2 py-0.5 text-[10px] font-bold text-[#497F70]">
-                        {formatNumber(
-                          items.length,
-                        )}{" "}
-                        item
+                      <span className="rounded-full bg-[#EAF3EF] px-2 py-0.5 text-[10px] font-bold text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+                        {formatNumber(items.length)} item
                       </span>
                     </div>
 
-                    <p className="mt-1 text-xs text-gray-400">
-                      {item.supplier
-                        ?.name ||
-                        "Supplier -"}{" "}
-                      ·{" "}
-                      {item.number ||
-                        "-"}
+                    <p className="mt-1 text-xs text-gray-400 dark:text-[#81978A]">
+                      {item.supplier?.name || "Supplier -"} · {item.number || "-"}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="rounded-xl border border-[#DDE8E3] bg-white px-3 py-2 text-xs font-semibold text-gray-500">
+                    <span className="rounded-xl border border-[#DDE8E3] bg-white px-3 py-2 text-xs font-semibold text-gray-500 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4]">
                       Qty{" "}
-                      <strong className="text-[#18352D]">
-                        {formatNumber(
-                          itemQty,
-                        )}
+                      <strong className="text-[#18352D] dark:text-[#E4F0E9]">
+                        {formatNumber(itemQty)}
                       </strong>
                     </span>
 
                     <span className="rounded-xl bg-[#18352D] px-3 py-2 text-xs font-bold text-white">
-                      Subtotal{" "}
-                      {formatRupiah(
-                        item.total,
-                      )}
+                      Subtotal {formatRupiah(item.total)}
                     </span>
                   </div>
                 </div>
 
-                {items.length >
-                0 ? (
+                {items.length > 0 ? (
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[760px] text-xs">
                       <thead>
-                        <tr className="border-b border-[#EDF2EF] bg-[#FBFCFB]">
-                          <th className="w-14 px-5 py-3 text-center text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                        <tr className="border-b border-[#EDF2EF] bg-[#FBFCFB] dark:border-[#344D40] dark:bg-[#192E24]">
+                          <th className="w-14 px-5 py-3 text-center text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]">
                             No
                           </th>
-
-                          <th className="px-5 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          <th className="px-5 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]">
                             Kode Barang
                           </th>
-
-                          <th className="px-5 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          <th className="px-5 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]">
                             Nama Barang
                           </th>
-
-                          <th className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          <th className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]">
                             Qty
                           </th>
-
-                          <th className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          <th className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]">
                             Harga
                           </th>
-
-                          <th className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          <th className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]">
                             Total
                           </th>
                         </tr>
                       </thead>
 
                       <tbody>
-                        {items.map(
-                          (
-                            detail,
-                            detailIndex,
-                          ) => (
-                            <tr
-                              key={String(
-                                detail.id ??
-                                  `${item.id}-${detailIndex}`,
-                              )}
-                              className="border-b border-[#F0F3F1] last:border-0"
-                            >
-                              <td className="px-5 py-3 text-center text-gray-400">
-                                {detailIndex +
-                                  1}
-                              </td>
-
-                              <td className="px-5 py-3">
-                                <span className="rounded-md bg-gray-100 px-2 py-1 font-mono text-[10px] font-bold text-gray-600">
-                                  {getItemCode(
-                                    detail,
-                                  )}
-                                </span>
-                              </td>
-
-                              <td className="px-5 py-3">
-                                <div className="font-semibold text-[#18352D]">
-                                  {getItemName(
-                                    detail,
-                                  )}
-                                </div>
-                              </td>
-
-                              <td className="px-5 py-3 text-right font-bold text-[#35564C]">
-                                {formatNumber(
-                                  getItemQty(
-                                    detail,
-                                  ),
-                                )}{" "}
-                                <span className="font-normal text-gray-400">
-                                  {getItemUnit(
-                                    detail,
-                                  )}
-                                </span>
-                              </td>
-
-                              <td className="px-5 py-3 text-right text-gray-500">
-                                {formatRupiah(
-                                  getItemPrice(
-                                    detail,
-                                  ),
-                                )}
-                              </td>
-
-                              <td className="px-5 py-3 text-right font-bold text-[#18352D]">
-                                {formatRupiah(
-                                  getItemTotal(
-                                    detail,
-                                  ),
-                                )}
-                              </td>
-                            </tr>
-                          ),
-                        )}
+                        {items.map((detail, detailIndex) => (
+                          <tr
+                            key={String(detail.id ?? `${item.id}-${detailIndex}`)}
+                            className="border-b border-[#F0F3F1] last:border-0 dark:border-[#263D32]"
+                          >
+                            <td className="px-5 py-3 text-center text-gray-400 dark:text-[#81978A]">
+                              {detailIndex + 1}
+                            </td>
+                            <td className="px-5 py-3">
+                              <span className="rounded-md bg-gray-100 px-2 py-1 font-mono text-[10px] font-bold text-gray-600 dark:bg-[#263D32] dark:text-[#C6D9CD]">
+                                {getItemCode(detail)}
+                              </span>
+                            </td>
+                            <td className="px-5 py-3">
+                              <div className="font-semibold text-[#18352D] dark:text-[#E4F0E9]">
+                                {getItemName(detail)}
+                              </div>
+                            </td>
+                            <td className="px-5 py-3 text-right font-bold text-[#35564C] dark:text-[#C6D9CD]">
+                              {formatNumber(getItemQty(detail))}{" "}
+                              <span className="font-normal text-gray-400 dark:text-[#81978A]">
+                                {getItemUnit(detail)}
+                              </span>
+                            </td>
+                            <td className="px-5 py-3 text-right text-gray-500 dark:text-[#A9C3B4]">
+                              {formatRupiah(getItemPrice(detail))}
+                            </td>
+                            <td className="px-5 py-3 text-right font-bold text-[#18352D] dark:text-[#E4F0E9]">
+                              {formatRupiah(getItemTotal(detail))}
+                            </td>
+                          </tr>
+                        ))}
                       </tbody>
 
                       <tfoot>
-                        <tr className="bg-[#F7FAF8]">
+                        <tr className="bg-[#F7FAF8] dark:bg-[#192E24]">
                           <td
-                            colSpan={
-                              3
-                            }
-                            className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400"
+                            colSpan={3}
+                            className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]"
                           >
                             Subtotal PO
                           </td>
-
-                          <td className="px-5 py-3 text-right font-black text-[#35564C]">
-                            {formatNumber(
-                              itemQty,
-                            )}
+                          <td className="px-5 py-3 text-right font-black text-[#35564C] dark:text-[#C6D9CD]">
+                            {formatNumber(itemQty)}
                           </td>
-
                           <td className="px-5 py-3 text-right text-gray-400">
                             —
                           </td>
-
-                          <td className="px-5 py-3 text-right font-black text-[#18352D]">
-                            {formatRupiah(
-                              item.total,
-                            )}
+                          <td className="px-5 py-3 text-right font-black text-[#18352D] dark:text-[#E4F0E9]">
+                            {formatRupiah(item.total)}
                           </td>
                         </tr>
                       </tfoot>
@@ -3235,15 +2030,9 @@ function FragmentRow({
                   </div>
                 ) : (
                   <div className="px-5 py-8 text-center">
-                    <Package
-                      size={22}
-                      className="mx-auto text-gray-300"
-                    />
-
-                    <p className="mt-2 text-xs font-semibold text-gray-500">
-                      Detail item belum
-                      tersedia dari API
-                      Purchase Order.
+                    <Package size={22} className="mx-auto text-gray-300" />
+                    <p className="mt-2 text-xs font-semibold text-gray-500 dark:text-[#9BB2A3]">
+                      Detail item belum tersedia dari API Purchase Order.
                     </p>
                   </div>
                 )}

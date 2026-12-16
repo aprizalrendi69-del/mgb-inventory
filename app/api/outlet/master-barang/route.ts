@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { barangPernahDipakaiWhere } from "@/lib/barang-dropdown";
 import { cookies } from "next/headers";
 
 /*
@@ -209,6 +210,8 @@ export async function GET(
         .get("search")
         ?.trim() || "";
 
+    const usedOnly = searchParams.get("usedOnly") === "1";
+
     /*
      * mode:
      * - outlet  = daftar Master Barang Outlet
@@ -348,8 +351,14 @@ export async function GET(
       }
     }
 
+    if (usedOnly) {
+      barangWhere.AND = [barangPernahDipakaiWhere()];
+    }
+
     if (search) {
-      barangWhere.OR = [
+      barangWhere.AND = [
+        ...(Array.isArray(barangWhere.AND) ? barangWhere.AND : []),
+        { OR: [
         {
           code: {
             contains: search,
@@ -375,6 +384,7 @@ export async function GET(
             contains: search,
           },
         },
+        ] },
       ];
     }
 

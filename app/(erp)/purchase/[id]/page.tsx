@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useParams, useRouter } from "next/navigation";
 
@@ -14,6 +14,7 @@ CheckCircle2,
 Copy,
 Clock3,
 CreditCard,
+ChevronRight,
 Edit,
 FileSpreadsheet,
 FileText,
@@ -78,16 +79,62 @@ const [whatsappCopied, setWhatsappCopied] = useState(false);
 const [approving, setApproving] = useState(false);
 const [showApproveModal, setShowApproveModal] = useState(false);
 const [canDelete, setCanDelete] = useState(false);
+const [isFinanceReadOnly, setIsFinanceReadOnly] = useState(false);
+const [canEditPurchase, setCanEditPurchase] = useState(false);
+const [canApprovePurchase, setCanApprovePurchase] = useState(false);
+const [canProcessPayment, setCanProcessPayment] = useState(false);
+const autoPaymentOpened = useRef(false);
 
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const syncTheme = () => setIsDarkMode(root.classList.contains("dark"));
+    const html = document.documentElement;
+    const body = document.body;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const syncTheme = () => {
+      const theme = String(
+        html.getAttribute("data-theme") ||
+        html.getAttribute("data-color-scheme") ||
+        body?.getAttribute("data-theme") ||
+        body?.getAttribute("data-color-scheme") ||
+        ""
+      ).toLowerCase();
+      const hasExplicitTheme =
+        theme === "dark" || theme === "light" ||
+        html.classList.contains("dark") ||
+        html.classList.contains("light") ||
+        html.classList.contains("theme-dark") ||
+        html.classList.contains("theme-light") ||
+        body?.classList.contains("dark") ||
+        body?.classList.contains("light") ||
+        body?.classList.contains("theme-dark") ||
+        body?.classList.contains("theme-light");
+      const dark = hasExplicitTheme
+        ? theme === "dark" ||
+          html.classList.contains("dark") ||
+          html.classList.contains("theme-dark") ||
+          body?.classList.contains("dark") ||
+          body?.classList.contains("theme-dark")
+        : media.matches;
+      setIsDarkMode(dark);
+    };
     syncTheme();
+    media.addEventListener?.("change", syncTheme);
     const observer = new MutationObserver(syncTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
+    observer.observe(html, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "data-color-scheme"],
+    });
+    if (body) {
+      observer.observe(body, {
+        attributes: true,
+        attributeFilter: ["class", "data-theme", "data-color-scheme"],
+      });
+    }
+    return () => {
+      observer.disconnect();
+      media.removeEventListener?.("change", syncTheme);
+    };
   }, []);
 
 /*
@@ -183,9 +230,25 @@ try {
     setCanDelete(
       json.access?.canDelete === true
     );
+    setIsFinanceReadOnly(
+      json.access?.isReadOnly === true
+    );
+    setCanEditPurchase(
+      json.access?.canEdit === true
+    );
+    setCanApprovePurchase(
+      json.access?.canApprove === true
+    );
+    setCanProcessPayment(
+      json.access?.canPayment === true
+    );
   } else {
     setPurchase(null);
     setCanDelete(false);
+    setIsFinanceReadOnly(false);
+    setCanEditPurchase(false);
+    setCanApprovePurchase(false);
+    setCanProcessPayment(false);
   }
 } catch (error: any) {
   if (
@@ -202,6 +265,10 @@ try {
 
   setPurchase(null);
   setCanDelete(false);
+  setIsFinanceReadOnly(false);
+  setCanEditPurchase(false);
+  setCanApprovePurchase(false);
+  setCanProcessPayment(false);
 } finally {
   if (!signal?.aborted) {
     setLoading(false);
@@ -215,6 +282,10 @@ if (!purchaseId) {
 setLoading(false);
 setPurchase(null);
 setCanDelete(false);
+setIsFinanceReadOnly(false);
+setCanEditPurchase(false);
+setCanApprovePurchase(false);
+setCanProcessPayment(false);
 setPriceChangeMap({});
 return;
 }
@@ -231,6 +302,20 @@ return () => {
 };
 
 }, [purchaseId]);
+
+useEffect(() => {
+  if (typeof window === "undefined") return;
+  const action = new URLSearchParams(window.location.search).get("action");
+  if (
+    action === "payment" &&
+    purchase &&
+    canProcessPayment &&
+    !autoPaymentOpened.current
+  ) {
+    autoPaymentOpened.current = true;
+    openPaymentModal();
+  }
+}, [purchase, canProcessPayment]);
 
 // =====================================================
 // LOAD PRICE CHANGE INFORMATION
@@ -775,6 +860,11 @@ try {
 function openApproveModal() {
 if (!purchase) return;
 
+if (!canApprovePurchase || isFinanceReadOnly) {
+  alert("Akses read-only. FINANCE tidak dapat melakukan approval Purchase Order.");
+  return;
+}
+
 if (purchase.status !== "DRAFT") {
   alert("Purchase Order ini sudah tidak berstatus DRAFT.");
   return;
@@ -786,6 +876,12 @@ setShowApproveModal(true);
 
 async function approvePurchase() {
 if (!purchase || approving) return;
+
+if (!canApprovePurchase || isFinanceReadOnly) {
+  setShowApproveModal(false);
+  alert("Akses read-only. FINANCE tidak dapat melakukan approval Purchase Order.");
+  return;
+}
 
 if (purchase.status !== "DRAFT") {
   setShowApproveModal(false);
@@ -1373,29 +1469,26 @@ const settlementMethods = [
 // =====================================================
 
 const canPayment =
-!!purchase &&
-purchase.status !==
-"DRAFT" &&
-purchase.status !==
-"COMPLETED" &&
-purchase.status !==
-"CANCELLED" &&
-isTempoPurchase &&
-(
-isTempoInitialPayment ||
-isTempoSettlement
-);
+  !!purchase &&
+  isTempoPurchase &&
+  purchase.status !== "DRAFT" &&
+  purchase.status !== "COMPLETED" &&
+  purchase.status !== "CANCELLED" &&
+  (
+    isTempoInitialPayment ||
+    isTempoSettlement
+  );
 
 // =====================================================
 // PAYMENT LABEL
 // =====================================================
 
 const paymentButtonLabel =
-isTempoInitialPayment
-? "Buat Hutang"
-: isTempoSettlement
-? "Bayar Hutang"
-: "Payment";
+  isTempoInitialPayment
+    ? "Buat Hutang"
+    : isTempoSettlement
+    ? "Bayar Hutang"
+    : "Proses Payment";
 
 // =====================================================
 // PAYMENT MODAL TITLE
@@ -1414,6 +1507,11 @@ isTempoInitialPayment
 
 function openPaymentModal() {
 if (!purchase) return;
+
+if (!canProcessPayment) {
+  alert("Akun ini tidak memiliki izin pembayaran Purchase.");
+  return;
+}
 
 const method =
   String(
@@ -1561,6 +1659,12 @@ setShowPaymentModal(
 
 async function processPurchasePayment() {
 if (!purchase) return;
+
+if (!canProcessPayment) {
+  setShowPaymentModal(false);
+  alert("Akun ini tidak memiliki izin pembayaran Purchase.");
+  return;
+}
 
 const purchaseMethod =
   String(
@@ -2194,7 +2298,161 @@ purchase.status
 );
 
 return (
-<div className={`${isDarkMode ? "dark" : ""} dark-theme-scope min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.13),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.05),transparent_28%),#F4F8F6] dark:bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.14),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.08),transparent_25%),#0B1210]`}>
+<div className={`${isDarkMode ? "dark" : ""} dark-theme-scope purchase-detail-premium min-h-screen bg-[#F2F6F4] dark:bg-[#07110E]`}>
+
+  <style jsx global>{`
+    .purchase-detail-premium {
+      --pd-bg: #f2f6f4; --pd-panel: #ffffff; --pd-panel-soft: #f7faf8;
+      --pd-line: #dce7e1; --pd-text: #17372d; --pd-muted: #71847b;
+      --pd-accent: #238267; --pd-accent-strong: #155b47;
+      color: var(--pd-text); background-color: var(--pd-bg);
+      background-image: radial-gradient(ellipse at 8% 0%, rgba(35,130,103,.11), transparent 32%), radial-gradient(ellipse at 100% 18%, rgba(115,160,143,.12), transparent 30%);
+      min-height: 100vh;
+    }
+    .purchase-detail-premium.dark {
+      --pd-bg: #07110e; --pd-panel: #101c18; --pd-panel-soft: #14231d;
+      --pd-line: #263e34; --pd-text: #edf6f1; --pd-muted: #91a69b;
+      --pd-accent: #65b99b; --pd-accent-strong: #2f8b6d;
+      color: var(--pd-text) !important;
+      background-color: var(--pd-bg) !important;
+      background-image: radial-gradient(ellipse at 8% 0%, rgba(51,151,117,.16), transparent 34%), radial-gradient(ellipse at 100% 18%, rgba(47,112,87,.12), transparent 32%) !important;
+    }
+    .purchase-detail-premium.dark {
+      --pd-bg: #07110e; --pd-panel: #101c18; --pd-panel-soft: #14231d;
+      --pd-line: #263e34; --pd-text: #edf6f1; --pd-muted: #91a69b;
+      --pd-accent: #65b99b; --pd-accent-strong: #2f8b6d;
+      color: var(--pd-text); background-color: var(--pd-bg);
+      background-image: radial-gradient(ellipse at 8% 0%, rgba(51,151,117,.16), transparent 34%), radial-gradient(ellipse at 100% 18%, rgba(47,112,87,.12), transparent 32%);
+    }
+    .purchase-detail-premium > .h-1 { height: 3px; opacity: .95; box-shadow: 0 1px 18px rgba(53,143,111,.28); }
+    .purchase-detail-premium .mx-auto.w-full.max-w-\[1700px\] { max-width: 1680px; padding: 28px clamp(16px, 3vw, 48px) 64px; }
+    .purchase-detail-premium [class*="rounded-[28px]"],
+    .purchase-detail-premium [class*="rounded-[30px]"],
+    .purchase-detail-premium [class*="rounded-[24px]"] { border-radius: 24px !important; }
+    .purchase-detail-premium [class*="border-[#D5E3DE]"],
+    .purchase-detail-premium [class*="border-[#DCE8E3]"],
+    .purchase-detail-premium [class*="border-[#29483F]"],
+    .purchase-detail-premium [class*="border-[#315A4E]"] { border-color: var(--pd-line) !important; }
+    .purchase-detail-premium.dark [class*="border-[#D5E3DE]"],
+    .purchase-detail-premium.dark [class*="border-[#DCE8E3]"],
+    .purchase-detail-premium.dark [class*="border-[#29483F]"],
+    .purchase-detail-premium.dark [class*="border-[#315A4E]"] { border-color: var(--pd-line) !important; }
+    .purchase-detail-premium [class*="bg-[white]"],
+    .purchase-detail-premium [class*="bg-white"] { background-color: var(--pd-panel) !important; }
+    .purchase-detail-premium.dark [class*="bg-[white]"],
+    .purchase-detail-premium.dark [class*="bg-white"],
+    .purchase-detail-premium.dark [class*="bg-[#F"],
+    .purchase-detail-premium.dark [class*="bg-[#E"] {
+      background-color: var(--pd-panel) !important;
+      color: var(--pd-text);
+    }
+    /* Force every light surface used by this page to a dark panel.
+       Exact class-token selectors avoid depending on Tailwind dark variants. */
+    .purchase-detail-premium.dark [class~="bg-white"],
+    .purchase-detail-premium.dark [class~="bg-white/15"],
+    .purchase-detail-premium.dark [class~="bg-amber-50"],
+    .purchase-detail-premium.dark [class~="bg-blue-100"],
+    .purchase-detail-premium.dark [class~="bg-emerald-50"],
+    .purchase-detail-premium.dark [class~="bg-emerald-100"],
+    .purchase-detail-premium.dark [class~="bg-purple-50"],
+    .purchase-detail-premium.dark [class~="bg-red-50"],
+    .purchase-detail-premium.dark [class~="bg-red-100"],
+    .purchase-detail-premium.dark [class~="bg-[#F1F7F4]"],
+    .purchase-detail-premium.dark [class~="bg-[#F2F6F4]"],
+    .purchase-detail-premium.dark [class~="bg-[#F3F6F4]"],
+    .purchase-detail-premium.dark [class~="bg-[#F6F9F7]"],
+    .purchase-detail-premium.dark [class~="bg-[#F7FAF9]"],
+    .purchase-detail-premium.dark [class~="bg-[#FAFCFB]"],
+    .purchase-detail-premium.dark [class~="bg-[#E3F0EB]"],
+    .purchase-detail-premium.dark [class~="bg-[#E8F2EE]"],
+    .purchase-detail-premium.dark [class~="bg-[#EAF2EF]"],
+    .purchase-detail-premium.dark [class~="bg-[#EAF3EF]"] {
+      background-color: #14231d !important;
+      background-image: none !important;
+      color: #edf6f1 !important;
+      border-color: #263e34 !important;
+    }
+    .purchase-detail-premium.dark [class~="text-[#18352D]"],
+    .purchase-detail-premium.dark [class~="text-[#24483E]"],
+    .purchase-detail-premium.dark [class~="text-gray-500"],
+    .purchase-detail-premium.dark [class~="text-gray-600"],
+    .purchase-detail-premium.dark [class~="text-gray-700"],
+    .purchase-detail-premium.dark [class~="text-slate-500"],
+    .purchase-detail-premium.dark [class~="text-slate-600"],
+    .purchase-detail-premium.dark [class~="text-slate-700"] {
+      color: #d5e5dc !important;
+    }
+    .purchase-detail-premium [class*="bg-[#F7FAF9]"],
+    .purchase-detail-premium [class*="bg-[#EAF2EF]"],
+    .purchase-detail-premium [class*="bg-[#E3F0EB]"],
+    .purchase-detail-premium [class*="bg-[#EAF3EF]"] { background-color: var(--pd-panel-soft) !important; }
+    .purchase-detail-premium.dark [class*="bg-[#F7FAF9]"],
+    .purchase-detail-premium.dark [class*="bg-[#EAF2EF]"],
+    .purchase-detail-premium.dark [class*="bg-[#E3F0EB]"],
+    .purchase-detail-premium.dark [class*="bg-[#EAF3EF]"] { background-color: var(--pd-panel-soft) !important; }
+    .purchase-detail-premium [class*="text-[#18352D]"],
+    .purchase-detail-premium [class*="text-[#24483E]"] { color: var(--pd-text) !important; }
+    .purchase-detail-premium [class*="text-gray-400"] { color: var(--pd-muted) !important; }
+    /* Light-mode contrast corrections for labels originally styled for dark panels. */
+    .purchase-detail-premium:not(.dark) .text-amber-100 { color: #92400e !important; }
+    .purchase-detail-premium:not(.dark) .text-amber-300 { color: #92400e !important; }
+    .purchase-detail-premium:not(.dark) .text-blue-100 { color: #1e40af !important; }
+    .purchase-detail-premium:not(.dark) .text-blue-300 { color: #1d4ed8 !important; }
+    .purchase-detail-premium:not(.dark) .text-emerald-100 { color: #166534 !important; }
+    .purchase-detail-premium:not(.dark) .text-emerald-300 { color: #047857 !important; }
+    .purchase-detail-premium:not(.dark) .text-orange-100 { color: #9a3412 !important; }
+    .purchase-detail-premium:not(.dark) .text-orange-300 { color: #c2410c !important; }
+    .purchase-detail-premium:not(.dark) .text-purple-200 { color: #6b21a8 !important; }
+    .purchase-detail-premium:not(.dark) .text-purple-300 { color: #7e22ce !important; }
+    .purchase-detail-premium:not(.dark) [class*="bg-[#142820]"] { background-color: #e3f0eb !important; }
+    .purchase-detail-premium:not(.dark) [class*="bg-amber-950"] { background-color: #fffbeb !important; }
+    .purchase-detail-premium:not(.dark) [class*="bg-emerald-950"] { background-color: #ecfdf5 !important; }
+    .purchase-detail-premium:not(.dark) [class*="bg-blue-950"] { background-color: #eff6ff !important; }
+    .purchase-detail-premium:not(.dark) [class*="bg-orange-950"] { background-color: #fff7ed !important; }
+    .purchase-detail-premium:not(.dark) [class*="bg-purple-950"] { background-color: #faf5ff !important; }
+    .purchase-detail-premium.dark [class*="text-gray-500"],
+    .purchase-detail-premium.dark [class*="text-gray-600"],
+    .purchase-detail-premium.dark [class*="text-gray-700"] { color: #b5c7be !important; }
+    .purchase-detail-premium [class*="shadow-[0_16px_50px"],
+    .purchase-detail-premium [class*="shadow-[0_12px_40px"] { box-shadow: 0 18px 48px rgba(20,53,42,.075), 0 2px 8px rgba(20,53,42,.035) !important; }
+    .purchase-detail-premium.dark [class*="shadow-[0_16px_50px"],
+    .purchase-detail-premium.dark [class*="shadow-[0_12px_40px"] { box-shadow: 0 22px 60px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.025) !important; }
+    .purchase-detail-premium button, .purchase-detail-premium a { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease; }
+    .purchase-detail-premium button:not(:disabled):hover { transform: translateY(-1px); }
+    .purchase-detail-premium input, .purchase-detail-premium select, .purchase-detail-premium textarea {
+      border-color: var(--pd-line) !important; background-color: var(--pd-panel) !important; color: var(--pd-text) !important;
+      border-radius: 14px !important; box-shadow: inset 0 1px 2px rgba(20,53,42,.025);
+    }
+    .purchase-detail-premium input::placeholder, .purchase-detail-premium textarea::placeholder { color: var(--pd-muted) !important; opacity: .8; }
+    .purchase-detail-premium input:focus, .purchase-detail-premium select:focus, .purchase-detail-premium textarea:focus { outline: none; border-color: var(--pd-accent) !important; box-shadow: 0 0 0 4px rgba(54,151,117,.13) !important; }
+    .purchase-detail-premium.dark input, .purchase-detail-premium.dark select, .purchase-detail-premium.dark textarea { color-scheme: dark; }
+    .purchase-detail-premium:not(.dark) input,
+    .purchase-detail-premium:not(.dark) select,
+    .purchase-detail-premium:not(.dark) textarea { color-scheme: light; }
+    .purchase-detail-premium:not(.dark) .text-gray-500 { color: #52665d !important; }
+    .purchase-detail-premium:not(.dark) .text-gray-600,
+    .purchase-detail-premium:not(.dark) .text-gray-700 { color: #40554b !important; }
+    .purchase-detail-premium table { border-collapse: separate; border-spacing: 0; }
+    .purchase-detail-premium thead th { background: var(--pd-panel-soft) !important; color: var(--pd-muted) !important; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--pd-line) !important; }
+    .purchase-detail-premium tbody tr { background: var(--pd-panel) !important; }
+    .purchase-detail-premium tbody tr:hover { background: var(--pd-panel-soft) !important; }
+    .purchase-detail-premium tbody td { border-bottom-color: var(--pd-line) !important; }
+    .purchase-detail-premium [class*="overflow-hidden rounded-[28px]"],
+    .purchase-detail-premium [class*="overflow-hidden rounded-[24px]"] { isolation: isolate; }
+    .purchase-detail-premium.dark [class*="to-white"],
+    .purchase-detail-premium.dark [class*="via-white"] {
+      --tw-gradient-to: #14231d var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), #14231d var(--tw-gradient-via-position), #14231d var(--tw-gradient-to-position) !important;
+    }
+    .purchase-detail-premium .fixed.inset-0 { backdrop-filter: blur(14px) saturate(125%); }
+    .purchase-detail-premium .fixed.inset-0 > div { border-color: var(--pd-line) !important; box-shadow: 0 32px 100px rgba(0,0,0,.32) !important; }
+    .purchase-detail-premium.dark .fixed.inset-0 > div { background: #101c18 !important; }
+    .purchase-detail-premium .fixed.inset-0 input, .purchase-detail-premium .fixed.inset-0 select, .purchase-detail-premium .fixed.inset-0 textarea { min-height: 46px; }
+    @media (max-width: 640px) {
+      .purchase-detail-premium .mx-auto.w-full.max-w-\[1700px\] { padding: 16px 12px 40px; }
+      .purchase-detail-premium [class*="rounded-[28px]"], .purchase-detail-premium [class*="rounded-[30px]"], .purchase-detail-premium [class*="rounded-[24px]"] { border-radius: 18px !important; }
+    }
+  `}</style>
 
   <div className="h-1 w-full bg-gradient-to-r from-[#183A31] via-[#5FA18E] to-[#8EB8A9]" />
 
@@ -2282,13 +2540,20 @@ return (
 
                 </div>
 
+                {isFinanceReadOnly && (
+                  <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#5FA18E]/40 bg-[#E8F2EE] dark:bg-[#19332B] px-3 py-1 text-[11px] font-bold text-[#2E6656] dark:text-[#A8D1C1]">
+                    <ShieldCheck size={13} />
+                    Akses FINANCE · Lihat & Pembayaran
+                  </span>
+                )}
+
               </div>
 
             </div>
 
             <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
 
-              {isDraft && (
+              {isDraft && canEditPurchase && (
                 <button
                   onClick={() =>
                     router.push(
@@ -2302,7 +2567,7 @@ return (
                 </button>
               )}
 
-              {isDraft && (
+              {isDraft && canApprovePurchase && (
                 <button
                   type="button"
                   onClick={openApproveModal}
@@ -2358,17 +2623,26 @@ return (
                   </button>
                 )}
 
-              {canPayment && (
+              {canPayment && canProcessPayment && (
                 <button
-                  onClick={
-                    openPaymentModal
-                  }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5FA18E] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#5FA18E]/15 transition hover:-translate-y-0.5 hover:bg-[#4D8D7B]"
+                  type="button"
+                  onClick={openPaymentModal}
+                  className="group relative inline-flex min-w-[168px] items-center justify-between gap-3 overflow-hidden rounded-2xl border border-emerald-300/40 bg-gradient-to-br from-[#238267] via-[#17664F] to-[#104735] px-4 py-2.5 text-left text-white shadow-[0_14px_32px_rgba(24,110,80,.25)] hover:shadow-[0_18px_38px_rgba(24,110,80,.32)]"
                 >
-                  <CreditCard
-                    size={16}
-                  />
-                  {paymentButtonLabel}
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 transition duration-500 group-hover:translate-x-full group-hover:opacity-100" />
+                  <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20">
+                    <CreditCard size={18} />
+                  </span>
+                  <span className="relative flex min-w-0 flex-1 flex-col">
+                    <span className="text-[9px] font-extrabold uppercase tracking-[.18em] text-emerald-100/75">
+                      {isTempoSettlement ? "Purchase Payable" : "Transaksi"}
+                    </span>
+                    <span className="text-sm font-black tracking-tight">{paymentButtonLabel}</span>
+                    {isTempoSettlement && hasOutstanding && (
+                      <span className="mt-0.5 text-[10px] font-semibold text-white/75">Sisa Rp {formatRupiah(payableOutstanding)}</span>
+                    )}
+                  </span>
+                  <ChevronRight size={16} className="relative shrink-0 text-white/70 transition group-hover:translate-x-0.5" />
                 </button>
               )}
 
@@ -2380,7 +2654,7 @@ return (
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-green-500/10 transition hover:-translate-y-0.5 hover:bg-[#20BD5B]"
               >
                 <WhatsAppIcon />
-                WhatsApp
+
               </button>
 
               <button
@@ -2520,14 +2794,10 @@ return (
               </span>
             </div>
 
-            <p className="mt-1 text-sm leading-6 text-amber-300">
-              PO masih dapat diedit.
-              {canDelete
-                ? " Sebagai Admin Pusat, PO juga dapat dihapus."
-                : " Penghapusan PO hanya dapat dilakukan oleh Admin Pusat."}{" "}
-              Setelah di-approve, data PO tidak
-              dapat diubah atau dihapus. Pastikan seluruh
-              data PO sudah benar sebelum menekan tombol Approve.
+            <p className="mt-1 text-sm leading-6 text-amber-700 dark:text-amber-300">
+              {isFinanceReadOnly
+                ? "Akun FINANCE dapat melihat Purchase Order dan memproses pembayaran jika status serta izin pembayaran tersedia. FINANCE tidak dapat mengedit, melakukan approval, atau menghapus PO."
+                : `PO masih dapat diedit.${canDelete ? " Sebagai Admin Pusat, PO juga dapat dihapus." : " Penghapusan PO hanya dapat dilakukan oleh Admin Pusat."} Setelah di-approve, data PO tidak dapat diubah atau dihapus. Pastikan seluruh data PO sudah benar sebelum menekan tombol Approve.`}
             </p>
 
           </div>
@@ -3206,7 +3476,7 @@ return (
                           "UP"
                           ? "border-red-100 bg-red-950/35/30 hover:bg-red-950/35/55"
                           : "border-emerald-100 bg-emerald-950/35/25 hover:bg-emerald-950/35/45"
-                        : "border-[#E2EBE7] dark:border-[#22362F] hover:bg-[#FAFCFB] dark:bg-[#FAFCFB]"
+                        : "border-[#E2EBE7] dark:border-[#22362F] hover:bg-[#FAFCFB] dark:hover:bg-[#182722]"
                     }`}
                   >
 

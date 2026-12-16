@@ -276,7 +276,55 @@ function getTransferLabel(item: NotificationItem): string | null {
   return null;
 }
 
+function isDeliveryReceivedNotification(item: NotificationItem): boolean {
+  const type = String(item.type ?? "").trim().toUpperCase();
+  return type === "DELIVERY_RECEIVED" || type === "DELIVERY_PARTIALLY_RECEIVED";
+}
+
 function getNotificationLink(item: NotificationItem): string | null {
+  // Pengingat tempo dan notifikasi pembayaran hutang selalu menuju
+  // detail Purchase sesuai sumber dokumen (pusat atau outlet).
+  const notificationType = String(item.type ?? "").trim().toUpperCase();
+  if (
+    notificationType === "PAYABLE_REMINDER" ||
+    notificationType === "PAYABLE_PAYMENT"
+  ) {
+    if (item.outletPurchaseId !== null && item.outletPurchaseId !== undefined) {
+      return `/outlet/purchase/${encodeURIComponent(String(item.outletPurchaseId))}`;
+    }
+    if (item.purchaseId !== null && item.purchaseId !== undefined) {
+      return `/purchase/${encodeURIComponent(String(item.purchaseId))}`;
+    }
+    // Untuk event pembayaran versi lama, gunakan link hasil resolusi API.
+    const explicitLink = String(item.link ?? item.href ?? "").trim();
+    if (/^\/(?:purchase|outlet\/purchase)\/\d+(?:[/?#]|$)/i.test(explicitLink)) {
+      return explicitLink;
+    }
+    return explicitLink || null;
+  }
+
+  // Notifikasi penerimaan harus membuka DETAIL transfer, bukan daftar.
+  // Link lama seperti /surat-jalan/{deliveryId} sengaja tidak dipakai
+  // karena ID Delivery berbeda dengan ID OutletTransfer.
+  if (isDeliveryReceivedNotification(item)) {
+    const explicitDetailLink = String(item.link ?? item.href ?? "").trim();
+
+    if (/^\/outlet\/barang-masuk\/TRANSFER-\d+$/i.test(explicitDetailLink)) {
+      return explicitDetailLink;
+    }
+
+    const transferId = item.transferId ?? item.transfer?.id;
+    if (transferId !== null && transferId !== undefined && String(transferId).trim() !== "") {
+      return `/outlet/barang-masuk/${encodeURIComponent(
+        normalizeTransferId(transferId)
+      )}`;
+    }
+
+    // Jangan fallback ke halaman daftar. Jika ID transfer belum tersedia,
+    // lebih aman tidak melakukan navigasi daripada membuka halaman yang salah.
+    return null;
+  }
+
   if (isDeliveryNotification(item) || isTransferNotification(item)) {
     const transferId = item.transferId ?? item.transfer?.id;
 
@@ -286,6 +334,8 @@ function getNotificationLink(item: NotificationItem): string | null {
       )}`;
     }
 
+    if (item.link) return item.link;
+    if (item.href) return item.href;
     return "/outlet/barang-masuk";
   }
 
@@ -394,7 +444,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
   const [userRole, setUserRole] = useState<string | null>(null);
   const [userRoleLoading, setUserRoleLoading] = useState(true);
-  const [isUserOnline, setIsUserOnline] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const currentUserIdRef = useRef<string | null>(null);
 
@@ -605,7 +654,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
     const interval = window.setInterval(() => {
       setCurrentDateTime(new Date());
-    }, 1000);
+    }, 15_000);
 
     return () => window.clearInterval(interval);
   }, []);
@@ -615,10 +664,9 @@ export default function Header({ onMenuClick }: HeaderProps) {
         timeZone: "Asia/Jakarta",
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit",
         hour12: false,
       }).format(currentDateTime)
-    : "--:--:--";
+    : "--:--";
 
   const digitalDate = currentDateTime
     ? new Intl.DateTimeFormat("id-ID", {
@@ -706,7 +754,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
       if (cancelled || requestInProgress) return;
 
       if (typeof navigator !== "undefined" && !navigator.onLine) {
-        setIsUserOnline(false);
         return;
       }
 
@@ -725,34 +772,13 @@ export default function Header({ onMenuClick }: HeaderProps) {
         });
 
         if (!response.ok) {
-          if (!cancelled) setIsUserOnline(false);
-          return;
+          throw new Error(`Heartbeat gagal: HTTP ${response.status}`);
         }
-
-        let payload: {
-          success?: boolean;
-          online?: boolean;
-          user?: { active?: boolean };
-        } | null = null;
-
-        const contentType = response.headers.get("content-type") ?? "";
-
-        if (contentType.includes("application/json")) {
-          payload = await response.json();
-        }
-
-        const confirmedOnline =
-          payload?.success !== false &&
-          payload?.online !== false &&
-          payload?.user?.active !== false;
-
-        if (!cancelled) setIsUserOnline(confirmedOnline);
       } catch (error) {
         const isAbort =
           controller.signal.aborted ||
           (error instanceof Error && error.name === "AbortError");
 
-        if (!cancelled && !isAbort) setIsUserOnline(false);
         if (!cancelled && !isAbort) {
           console.error("[Header] Gagal mengirim heartbeat:", error);
         }
@@ -770,7 +796,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
     };
 
     const onOnline = () => void sendHeartbeat();
-    const onOffline = () => setIsUserOnline(false);
 
     void sendHeartbeat();
 
@@ -780,7 +805,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
 
     return () => {
       cancelled = true;
@@ -789,7 +813,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
       activeController = null;
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
     };
   }, []);
 
@@ -2060,17 +2083,17 @@ export default function Header({ onMenuClick }: HeaderProps) {
                   "relative isolate flex items-center justify-center overflow-hidden",
                   "rounded-full border border-white/[0.07]",
                   "bg-[#030504] text-white",
-                  "shadow-[0_5px_18px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.07)]",
-                  "ring-1 ring-black/20 transition-all duration-500",
+                  "shadow-[0_8px_28px_rgba(0,0,0,0.32),inset_0_1px_1px_rgba(255,255,255,0.09)]",
+                  "ring-1 ring-black/20 transition-[width,height,border-radius,box-shadow] duration-500",
                   "ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96]",
                   "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70",
                   islandAlertExpanded && pushNotification
-                    ? "h-[62px] w-[min(350px,calc(100vw-30px))] rounded-[24px] px-4"
+                    ? "h-[68px] w-[min(520px,calc(100vw-28px))] rounded-[26px] px-5"
                     : notificationOpen
-                      ? "h-[42px] w-[174px] px-3"
+                      ? "h-[46px] w-[min(284px,calc(100vw-28px))] px-4"
                       : islandHovered
-                        ? "h-[40px] w-[175px] px-3"
-                        : "h-[32px] w-[96px] px-2",
+                        ? "h-[44px] w-[min(258px,calc(100vw-28px))] px-4"
+                        : "h-[36px] w-[116px] px-3",
                 ].join(" ")}
               >
                 <span className="pointer-events-none absolute inset-[2px] rounded-full bg-gradient-to-b from-white/[0.045] via-transparent to-transparent" />
@@ -2078,10 +2101,10 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 {!islandAlertExpanded && (
                   <span
                     className={[
-                      "absolute right-[11px] top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full",
+                      "absolute right-[14px] top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full",
                       "bg-[#101613] shadow-[inset_0_1px_3px_rgba(0,0,0,0.9)]",
                       "transition-all duration-500",
-                      islandExpanded ? "h-[24px] w-[24px]" : "h-[20px] w-[20px]",
+                      islandExpanded ? "h-[26px] w-[26px]" : "h-[21px] w-[21px]",
                     ].join(" ")}
                   >
                     <span className="relative h-[11px] w-[11px] rounded-full bg-[#080D0B] ring-1 ring-white/[0.04]">
@@ -2092,7 +2115,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 )}
 
                 {!islandAlertExpanded && (islandHovered || notificationOpen) && (
-                  <span className="absolute left-[15px] top-1/2 flex -translate-y-1/2 items-center gap-2 animate-in fade-in slide-in-from-left-1 duration-300">
+                  <span className="absolute left-[18px] top-1/2 flex -translate-y-1/2 items-center gap-2.5 animate-in fade-in slide-in-from-left-1 duration-300">
                     <span className="flex items-center gap-[4px]">
                       <span className="h-[5px] w-[5px] rounded-full bg-emerald-300 shadow-[0_0_7px_rgba(110,231,183,0.9)]" />
                       <span className="h-[5px] w-[5px] rounded-full bg-emerald-300/55" />
@@ -2631,134 +2654,100 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
           {/* RIGHT SIDE */}
           <div className="flex min-w-0 shrink-0 items-center gap-2">
-            {/* DIGITAL CLOCK */}
+            {/* JAM & TANGGAL */}
             <div
-              className="hidden items-center gap-2.5 px-1 sm:flex"
+              className="hidden items-center gap-3 rounded-2xl border border-emerald-200/70 bg-white/65 px-3 py-2 shadow-[0_8px_24px_rgba(15,118,110,0.07)] backdrop-blur-xl sm:flex dark:border-emerald-500/15 dark:bg-slate-900/45"
               aria-label={`Jam ${digitalTime} WIB, ${digitalDate}`}
               title={`${digitalDate} — Waktu Indonesia Barat`}
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-[13px] border border-white/30 bg-white/15 text-emerald-700 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/20 dark:text-emerald-400">
-                <Clock size={16} />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-[0_5px_14px_rgba(16,185,129,0.25)]">
+                <Clock size={17} strokeWidth={2.2} />
               </div>
-
-              <div className="flex min-w-0 flex-col justify-center gap-0.5">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-mono text-[15px] font-black tabular-nums tracking-tight text-slate-800 dark:text-slate-100">
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[19px] font-extrabold leading-none tracking-tight text-slate-800 tabular-nums dark:text-slate-100">
                     {digitalTime}
                   </span>
-                  <span className="text-[9px] font-black uppercase text-emerald-700 dark:text-emerald-400">
+                  <span className="rounded-md bg-emerald-100 px-1.5 py-1 text-[8px] font-black tracking-wide text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
                     WIB
                   </span>
                 </div>
-                <span className="hidden max-w-[190px] truncate text-[9px] font-medium capitalize text-slate-500 dark:text-slate-400 xl:block">
+                <span className="max-w-[150px] truncate text-[9px] font-semibold capitalize text-slate-500 dark:text-slate-400">
                   {digitalDate}
                 </span>
               </div>
-
-              <span className="ml-1 hidden h-7 w-px bg-slate-300/40 dark:bg-white/10 xl:block" />
             </div>
 
-            {/* ONLINE USERS */}
+            {/* ANGGOTA YANG SEDANG AKTIF */}
             <div
-              className="flex max-w-[min(44vw,330px)] items-center gap-2 rounded-[17px] border border-white/35 bg-white/20 px-2 py-1.5 shadow-[0_8px_25px_rgba(15,118,110,0.07)] backdrop-blur-2xl transition-all duration-300 hover:bg-white/30 sm:px-3 dark:border-white/10 dark:bg-slate-900/25 dark:hover:bg-slate-800/40"
-              title="User lain yang sedang online"
+              className="flex min-w-0 max-w-[min(48vw,310px)] items-center gap-2.5 rounded-2xl border border-emerald-200/70 bg-white/65 px-2.5 py-2 shadow-[0_8px_24px_rgba(15,118,110,0.07)] backdrop-blur-xl transition-all duration-300 hover:border-emerald-300 hover:bg-white/85 sm:px-3 dark:border-emerald-500/15 dark:bg-slate-900/45 dark:hover:border-emerald-500/30 dark:hover:bg-slate-900/70"
+              title="Anggota lain yang sedang aktif di ERP"
+              aria-label={`${onlineUsers.length} anggota lain sedang aktif`}
             >
-              <div className="hidden items-center gap-1.5 text-emerald-700 dark:text-emerald-400 sm:flex">
-                <Users size={14} />
-                <span className="whitespace-nowrap text-[9px] font-black uppercase tracking-[0.1em]">
-                  Online
+              <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+                <Users size={17} strokeWidth={2.1} />
+                <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500 dark:border-slate-900">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-50" />
                 </span>
               </div>
 
-              <div className="flex min-w-0 items-center">
+              <div className="flex min-w-0 flex-col gap-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="whitespace-nowrap text-[9px] font-extrabold uppercase tracking-[0.11em] text-slate-500 dark:text-slate-400">
+                    Tim aktif
+                  </span>
+                  <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[9px] font-black leading-none tabular-nums text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+                    {onlineUsersLoading ? "…" : onlineUsers.length}
+                  </span>
+                </div>
+
                 {onlineUsersLoading ? (
-                  <span className="px-1.5 text-[10px] font-semibold text-slate-400">
-                    Memuat...
+                  <span className="text-[10px] font-medium text-slate-400">
+                    Memuat anggota...
                   </span>
                 ) : onlineUsers.length === 0 ? (
-                  <span className="whitespace-nowrap px-1.5 text-[10px] font-semibold text-slate-400">
-                    Tidak ada user lain
+                  <span className="whitespace-nowrap text-[10px] font-medium text-slate-400">
+                    Belum ada anggota lain
                   </span>
                 ) : (
-                  <>
+                  <div className="flex items-center gap-1.5">
                     <div className="flex items-center -space-x-2">
-                      {onlineUsers.slice(0, 5).map((user) => {
+                      {onlineUsers.slice(0, 4).map((user) => {
                         const name = getUserName(user);
 
                         return (
                           <div
                             key={String(user.id)}
-                            className="group relative shrink-0"
-                            title={`${name} — Online${
-                              user.outlet?.name
-                                ? ` • ${user.outlet.name}`
-                                : ""
-                            }`}
+                            className="group relative h-6 w-6 shrink-0 rounded-full bg-white p-[1.5px] ring-1 ring-emerald-300 ring-offset-1 ring-offset-white transition-all duration-200 hover:z-10 hover:scale-110 dark:bg-slate-900 dark:ring-emerald-500/60 dark:ring-offset-slate-900"
+                            title={`${name}${user.outlet?.name ? ` • ${user.outlet.name}` : ""}`}
                           >
-                            <div className="h-8 w-8 rounded-full bg-white p-[2px] shadow-[0_0_12px_rgba(16,185,129,0.15)] ring-2 ring-emerald-500 ring-offset-1 ring-offset-white transition-transform duration-300 group-hover:z-10 group-hover:scale-110 dark:bg-slate-900 dark:ring-offset-slate-950">
-                              {user.photo ? (
-                                <img
-                                  src={user.photo}
-                                  alt={name}
-                                  className="h-full w-full rounded-full object-cover"
-                                  referrerPolicy="no-referrer"
-                                  onError={(event) => {
-                                    event.currentTarget.style.display = "none";
-                                  }}
-                                />
-                              ) : (
-                                <div className="flex h-full w-full items-center justify-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">
-                                  {getUserInitials(user)}
-                                </div>
-                              )}
-                            </div>
-                            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500 dark:border-slate-950" />
+                            {user.photo ? (
+                              <img
+                                src={user.photo}
+                                alt={name}
+                                className="h-full w-full rounded-full object-cover"
+                                referrerPolicy="no-referrer"
+                                onError={(event) => {
+                                  event.currentTarget.style.display = "none";
+                                }}
+                              />
+                            ) : (
+                              <span className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-emerald-100 to-teal-200 text-[8px] font-extrabold text-emerald-900 dark:from-emerald-900 dark:to-teal-800 dark:text-emerald-100">
+                                {getUserInitials(user)}
+                              </span>
+                            )}
                           </div>
                         );
                       })}
                     </div>
-
-                    {onlineUsers.length > 5 && (
-                      <span className="ml-2 whitespace-nowrap rounded-full bg-emerald-100 px-2 py-1 text-[9px] font-black text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">
-                        +{onlineUsers.length - 5}
+                    {onlineUsers.length > 4 && (
+                      <span className="whitespace-nowrap text-[9px] font-bold text-slate-500 dark:text-slate-400">
+                        +{onlineUsers.length - 4} lainnya
                       </span>
                     )}
-
-                    <span className="ml-2 whitespace-nowrap text-[10px] font-black tabular-nums text-emerald-700 dark:text-emerald-400">
-                      {onlineUsers.length}
-                    </span>
-                  </>
+                  </div>
                 )}
               </div>
-            </div>
-
-            {/* LOGIN STATUS */}
-            <div
-              aria-live="polite"
-              aria-label={isUserOnline ? "User online" : "User offline"}
-              title={
-                isUserOnline
-                  ? "Koneksi user aktif"
-                  : "Koneksi user tidak aktif"
-              }
-              className={[
-                "hidden items-center gap-2 rounded-full px-3 py-2 transition-all duration-300 lg:flex",
-                isUserOnline
-                  ? "border border-emerald-300/60 bg-emerald-50/50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-400/10 dark:text-emerald-300"
-                  : "border border-transparent bg-transparent text-slate-400 dark:text-slate-500",
-              ].join(" ")}
-            >
-              <span
-                className={[
-                  "h-2 w-2 rounded-full",
-                  isUserOnline
-                    ? "bg-emerald-500 shadow-[0_0_9px_rgba(16,185,129,0.65)]"
-                    : "bg-slate-300 dark:bg-slate-600",
-                ].join(" ")}
-              />
-              <span className="text-[9px] font-black uppercase tracking-[0.13em]">
-                {isUserOnline ? "Online" : "Offline"}
-              </span>
             </div>
 
             {/* SECURITY */}

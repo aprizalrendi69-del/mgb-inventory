@@ -333,10 +333,20 @@ export async function GET(req: NextRequest) {
       qtyOut: { gt: 0 },
     };
 
-    stockCardWhere.trxDate = {
-      ...(fromDate ? { gte: fromDate } : {}),
-      ...(toDate ? { lte: toDate } : {}),
-    };
+    // Transaksi biasa difilter memakai tanggal StockCard.
+    // Stock Opname sengaja diambil tanpa filter trxDate karena tanggal
+    // jurnal lama bisa mengikuti waktu approval/edit; tanggal yang benar
+    // akan diambil dari StockOpname.date setelah dokumen dipetakan.
+    stockCardWhere.OR = [
+      {
+        trxType: { not: "STOCK_OPNAME_OUT" },
+        trxDate: {
+          ...(fromDate ? { gte: fromDate } : {}),
+          ...(toDate ? { lte: toDate } : {}),
+        },
+      },
+      { trxType: "STOCK_OPNAME_OUT" },
+    ];
 
     const stockCards = await prisma.stockCard.findMany({
       where: stockCardWhere,
@@ -356,6 +366,51 @@ export async function GET(req: NextRequest) {
         { id: "desc" },
       ],
     });
+
+    // Pemetaan dokumen Stock Opname untuk memperbaiki tanggal histori,
+    // termasuk jurnal edit yang nomor transaksinya memakai akhiran -EDIT.
+    const stockOpnameReferenceIds = Array.from(
+      new Set(
+        stockCards
+          .filter((card) => card.trxType === "STOCK_OPNAME_OUT")
+          .map((card) => card.referenceId)
+          .filter((id): id is number => id !== null && id !== undefined)
+      )
+    );
+
+    const stockOpnameCodes = Array.from(
+      new Set(
+        stockCards
+          .filter((card) => card.trxType === "STOCK_OPNAME_OUT")
+          .map((card) => String(card.trxNumber ?? "").trim().replace(/-EDIT$/i, ""))
+          .filter(Boolean)
+      )
+    );
+
+    const stockOpnameWhere: any[] = [];
+    if (stockOpnameReferenceIds.length) {
+      stockOpnameWhere.push({ id: { in: stockOpnameReferenceIds } });
+    }
+    if (stockOpnameCodes.length) {
+      stockOpnameWhere.push({ code: { in: stockOpnameCodes } });
+    }
+
+    const stockOpnames = stockOpnameWhere.length
+      ? await prisma.stockOpname.findMany({
+          where: { OR: stockOpnameWhere },
+          select: { id: true, code: true, date: true },
+        })
+      : [];
+
+    const stockOpnameById = new Map(
+      stockOpnames.map((opname) => [opname.id, opname])
+    );
+    const stockOpnameByCode = new Map(
+      stockOpnames.map((opname) => [String(opname.code).toUpperCase(), opname])
+    );
+    const stockOpnameCodeSet = new Set(
+      stockOpnames.map((opname) => String(opname.code).toUpperCase())
+    );
 
     // =================================================
     // OUTLET MAP
@@ -448,6 +503,8 @@ export async function GET(req: NextRequest) {
     // STOCK MUTATION
     // =================================================
 
+    // StockMutation ADJUSTMENT_OUT tetap dibaca untuk adjustment biasa.
+    // Pasangan jurnal Stock Opname akan dikecualikan saat membangun rows.
     const mutationWhere: any = {
       type: "ADJUSTMENT_OUT",
       qty: { gt: 0 },
@@ -547,6 +604,28 @@ export async function GET(req: NextRequest) {
 
       if (source && source !== sourceInfo.source) continue;
 
+      // Tanggal Stock Opname selalu mengikuti tanggal dokumen,
+      // bukan trxDate jurnal saat approval atau edit dilakukan.
+      let effectiveTrxDate = card.trxDate;
+      if (card.trxType === "STOCK_OPNAME_OUT") {
+        const cardCode = String(card.trxNumber ?? "")
+          .trim()
+          .replace(/-EDIT$/i, "")
+          .toUpperCase();
+        const opname =
+          (card.referenceId != null
+            ? stockOpnameById.get(card.referenceId)
+            : undefined) ?? stockOpnameByCode.get(cardCode);
+
+        if (opname?.date) {
+          effectiveTrxDate = opname.date;
+        }
+
+        // Filter periode dilakukan setelah tanggal dokumen ditemukan.
+        if (fromDate && effectiveTrxDate < fromDate) continue;
+        if (toDate && effectiveTrxDate > toDate) continue;
+      }
+
       const qtyOut = Math.abs(safeNumber(card.qtyOut));
       if (qtyOut <= 0) continue;
 
@@ -560,7 +639,7 @@ export async function GET(req: NextRequest) {
 
       rows.push({
         id: `SC-${card.id}`,
-        date: card.trxDate.toISOString(),
+        date: effectiveTrxDate.toISOString(),
         number: card.trxNumber,
         outletId: outlet.id,
         outletCode: outlet.code,
@@ -591,6 +670,18 @@ export async function GET(req: NextRequest) {
 
     for (const mutation of mutations) {
       if (!mutation.outlet) continue;
+
+      // Stock Opname dan koreksi editnya sudah direpresentasikan oleh
+      // STOCK_OPNAME_OUT pada StockCard. StockMutation pasangannya tidak
+      // boleh ditampilkan lagi sebagai Adjustment MINUS (double count).
+      const mutationReference = String(mutation.reference ?? "")
+        .trim()
+        .toUpperCase();
+      const baseMutationReference = mutationReference.replace(/-EDIT$/i, "");
+      const isStockOpnameMutation =
+        stockOpnameCodeSet.has(baseMutationReference) ||
+        /stock\s*opname/i.test(String(mutation.description ?? ""));
+      if (isStockOpnameMutation) continue;
 
       if (!selectedOutletIds.includes(mutation.outlet.id)) {
         continue;
@@ -761,6 +852,8 @@ export async function GET(req: NextRequest) {
         stockMutationTypes: ["ADJUSTMENT_OUT"],
         cancelledTransferExcluded: true,
         doubleCountProtection: true,
+        stockOpnameDateSource: "StockOpname.date",
+        stockOpnameMutationExcluded: true,
         paginationDisabled: true,
       },
     });

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { notifyPurchasePayable } from "@/lib/purchase-payable-notifications";
 
 /**
  * ============================================================
@@ -496,7 +497,8 @@ export async function POST(req: NextRequest) {
        *
        * HANYA UNTUK TEMPO.
        *
-       * Tempo dimulai dari receiptDate.
+       * Tempo dihitung dari purchaseDate (tanggal dokumen PO),
+       * bukan dari tanggal penerimaan sistem.
        */
 
       let payable = null;
@@ -515,12 +517,12 @@ export async function POST(req: NextRequest) {
         );
 
         /**
-         * Jatuh tempo:
-         *
-         * receiptDate + tempoDays
+         * Jatuh tempo dihitung dari tanggal dokumen Purchase Order,
+         * bukan tanggal penerimaan sistem.
          */
 
-        const dueDate = addDays(receiptDate, tempoDays);
+        const documentDate = purchase.purchaseDate;
+        const dueDate = addDays(documentDate, tempoDays);
 
         /**
          * Pastikan belum ada payable.
@@ -540,7 +542,7 @@ export async function POST(req: NextRequest) {
             outletId: null,
 
             invoiceNumber,
-            invoiceDate: receiptDate,
+            invoiceDate: documentDate,
             dueDate,
 
             amount: roundMoney(Number(purchase.total ?? 0)),
@@ -570,6 +572,18 @@ export async function POST(req: NextRequest) {
      * SUCCESS
      * ========================================================
      */
+
+    // Notifikasi hutang baru ke Finance dan Admin setelah commit.
+    if (result.payable && result.purchase?.paymentMethod === "TEMPO") {
+      await notifyPurchasePayable({
+        kind: "CREATED", scope: "CENTRAL",
+        purchaseId: result.purchase.id, purchaseNumber: result.purchase.number,
+        payableId: result.payable.id,
+        supplierName: result.purchase.supplier?.name ?? null,
+        invoiceNumber: result.payable.invoiceNumber ?? null,
+        amount: Number(result.payable.amount ?? 0),
+      });
+    }
 
     return NextResponse.json({
       success: true,

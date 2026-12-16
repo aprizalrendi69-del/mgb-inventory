@@ -1188,7 +1188,7 @@ export default function PurchaseOutletNewPage() {
 
       const res =
         await fetch(
-          `/api/outlet/master-barang?${params.toString()}`,
+          `/api/outlet/master-barang?usedOnly=1&${params.toString()}`,
           {
             cache: "no-store",
           }

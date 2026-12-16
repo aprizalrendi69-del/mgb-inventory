@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { barangPernahDipakaiWhere } from "@/lib/barang-dropdown";
 import { cookies } from "next/headers";
 
 /*
@@ -217,6 +218,15 @@ export async function GET(req: NextRequest) {
 
     if (category) {
       where.category = category;
+    }
+
+    // Hanya aktifkan untuk endpoint pemilih barang. Halaman Master Barang
+    // tetap dapat melihat seluruh master melalui request tanpa usedOnly=1.
+    if (searchParams.get("usedOnly") === "1") {
+      where.AND = [
+        ...(Array.isArray(where.AND) ? where.AND : []),
+        barangPernahDipakaiWhere(),
+      ];
     }
 
     /*

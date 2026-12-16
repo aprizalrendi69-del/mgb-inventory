@@ -191,8 +191,8 @@ export default function BarangKeluarDetailPage() {
       const keyword = searchBarang.trim();
 
       const url = keyword
-        ? `/api/master/barang?search=${encodeURIComponent(keyword)}`
-        : `/api/master/barang`;
+        ? `/api/master/barang?usedOnly=1&search=${encodeURIComponent(keyword)}`
+        : `/api/master/barang?usedOnly=1`;
 
       const res = await fetch(url, {
         cache: "no-store",

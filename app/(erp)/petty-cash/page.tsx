@@ -33,9 +33,9 @@ import {
 } from "lucide-react";
 
 /*
-===========================================================
+\===========================================================
 TYPES
-===========================================================
+\===========================================================
 */
 
 type Role =
@@ -190,9 +190,9 @@ interface PettyCashResponse {
 }
 
 /*
-===========================================================
+\===========================================================
 HELPERS
-===========================================================
+\===========================================================
 */
 
 function formatRupiah(
@@ -242,14 +242,14 @@ function parseRupiah(value: string) {
 }
 
 /*
-===========================================================
+\===========================================================
 DATE
 
 Untuk response API DateTime ISO, kita tetap menggunakan
 tanggal transaksi dari trxDate.
 
 Frontend TIDAK PERNAH menggunakan createdAt.
-===========================================================
+\===========================================================
 */
 
 function formatDateOnly(
@@ -369,9 +369,9 @@ function isOutletRole(role?: string) {
 }
 
 /*
-===========================================================
+\===========================================================
 STATUS BADGE
-===========================================================
+\===========================================================
 */
 
 function StatusBadge({
@@ -414,16 +414,16 @@ function StatusBadge({
 }
 
 /*
-===========================================================
+\===========================================================
 PAGE
-===========================================================
+\===========================================================
 */
 
 export default function PettyCashPage() {
   /*
-  =========================================================
+  \=========================================================
   USER
-  =========================================================
+  \=========================================================
   */
 
   const [user, setUser] =
@@ -433,9 +433,9 @@ export default function PettyCashPage() {
     useState(true);
 
   /*
-  =========================================================
+  \=========================================================
   DATA
-  =========================================================
+  \=========================================================
   */
 
   const [transactions, setTransactions] =
@@ -463,11 +463,11 @@ export default function PettyCashPage() {
     useState(true);
 
   /*
-  =========================================================
+  \=========================================================
   LOCATION
   null = PUSAT
   number = OUTLET
-  =========================================================
+  \=========================================================
   */
 
   const [
@@ -481,9 +481,9 @@ export default function PettyCashPage() {
   ] = useState(false);
 
   /*
-  =========================================================
+  \=========================================================
   FILTER
-  =========================================================
+  \=========================================================
   */
 
   const [search, setSearch] =
@@ -493,15 +493,15 @@ export default function PettyCashPage() {
     useState("ALL");
 
   const [tanggalMulai, setTanggalMulai] =
-    useState("");
+    useState(() => getTodayInput());
 
   const [tanggalSelesai, setTanggalSelesai] =
-    useState("");
+    useState(() => getTodayInput());
 
   /*
-  =========================================================
+  \=========================================================
   MODALS
-  =========================================================
+  \=========================================================
   */
 
   const [showManual, setShowManual] =
@@ -511,9 +511,9 @@ export default function PettyCashPage() {
     useState(false);
 
   /*
-  =========================================================
+  \=========================================================
   MANUAL OUT
-  =========================================================
+  \=========================================================
   */
 
   const [manualCategory, setManualCategory] =
@@ -535,9 +535,9 @@ export default function PettyCashPage() {
     useState(false);
 
   /*
-  =========================================================
+  \=========================================================
   TOP UP
-  =========================================================
+  \=========================================================
   */
 
   const [topUpAmount, setTopUpAmount] =
@@ -564,9 +564,9 @@ export default function PettyCashPage() {
     useState(false);
 
   /*
-  =========================================================
+  \=========================================================
   APPROVAL
-  =========================================================
+  \=========================================================
   */
 
   const [approvingId, setApprovingId] =
@@ -579,9 +579,9 @@ export default function PettyCashPage() {
     useState<number | null>(null);
 
   /*
-  =========================================================
+  \=========================================================
   LOAD USER
-  =========================================================
+  \=========================================================
   */
 
   const loadUser = useCallback(
@@ -659,9 +659,9 @@ export default function PettyCashPage() {
   );
 
   /*
-  =========================================================
+  \=========================================================
   LOAD PETTY CASH
-  =========================================================
+  \=========================================================
   */
 
   const loadPettyCash =
@@ -770,9 +770,9 @@ export default function PettyCashPage() {
     }, []);
 
   /*
-  =========================================================
+  \=========================================================
   INITIAL LOAD
-  =========================================================
+  \=========================================================
   */
 
   useEffect(() => {
@@ -784,9 +784,9 @@ export default function PettyCashPage() {
   }, [loadPettyCash]);
 
   /*
-  =========================================================
+  \=========================================================
   DEFAULT LOCATION
-  =========================================================
+  \=========================================================
   */
 
   useEffect(() => {
@@ -821,9 +821,9 @@ export default function PettyCashPage() {
   ]);
 
   /*
-  =========================================================
+  \=========================================================
   ACCESS
-  =========================================================
+  \=========================================================
   */
 
   const isCentralAdmin =
@@ -844,9 +844,9 @@ export default function PettyCashPage() {
     isCentralAdmin;
 
   /*
-  =========================================================
+  \=========================================================
   LOCATION DATA
-  =========================================================
+  \=========================================================
   */
 
   const selectedOutlet =
@@ -884,9 +884,9 @@ export default function PettyCashPage() {
           : "Outlet";
 
   /*
-  =========================================================
+  \=========================================================
   CURRENT BALANCE
-  =========================================================
+  \=========================================================
   */
 
   const pettyCashBalance =
@@ -911,9 +911,9 @@ export default function PettyCashPage() {
           : 0;
 
   /*
-  =========================================================
+  \=========================================================
   LOCATION TRANSACTIONS
-  =========================================================
+  \=========================================================
   */
 
   const locationTransactions =
@@ -950,9 +950,9 @@ export default function PettyCashPage() {
     ]);
 
   /*
-  =========================================================
+  \=========================================================
   FILTER
-  =========================================================
+  \=========================================================
   */
 
   const filteredTransactions =
@@ -1052,9 +1052,9 @@ export default function PettyCashPage() {
     ]);
 
   /*
-  =========================================================
+  \=========================================================
   APPROVED TOTALS
-  =========================================================
+  \=========================================================
   */
 
   const totalApprovedIn =
@@ -1135,22 +1135,22 @@ export default function PettyCashPage() {
     ]);
 
   /*
-  =========================================================
+  \=========================================================
   RESET
-  =========================================================
+  \=========================================================
   */
 
   function resetFilter() {
     setSearch("");
     setStatusFilter("ALL");
-    setTanggalMulai("");
-    setTanggalSelesai("");
+    setTanggalMulai(getTodayInput());
+    setTanggalSelesai(getTodayInput());
   }
 
   /*
-  =========================================================
+  \=========================================================
   LOCATION CHANGE
-  =========================================================
+  \=========================================================
   */
 
   function handleLocationChange(
@@ -1179,9 +1179,9 @@ export default function PettyCashPage() {
   }
 
   /*
-  =========================================================
+  \=========================================================
   OPEN MANUAL
-  =========================================================
+  \=========================================================
   */
 
   function openManualTransaction() {
@@ -1201,9 +1201,9 @@ export default function PettyCashPage() {
   }
 
   /*
-  =========================================================
+  \=========================================================
   OPEN TOP UP
-  =========================================================
+  \=========================================================
   */
 
   function openTopUp() {
@@ -1235,9 +1235,9 @@ export default function PettyCashPage() {
   }
 
   /*
-  =========================================================
+  \=========================================================
   SUBMIT MANUAL
-  =========================================================
+  \=========================================================
   */
 
   async function submitManualTransaction() {
@@ -1352,9 +1352,9 @@ export default function PettyCashPage() {
   }
 
   /*
-  =========================================================
+  \=========================================================
   SUBMIT TOP UP
-  =========================================================
+  \=========================================================
   */
 
   async function submitTopUp() {
@@ -1520,9 +1520,9 @@ export default function PettyCashPage() {
   }
 
   /*
-  =========================================================
+  \=========================================================
   APPROVE
-  =========================================================
+  \=========================================================
   */
 
   async function approveTransaction(
@@ -1620,9 +1620,9 @@ export default function PettyCashPage() {
   }
 
   /*
-  =========================================================
+  \=========================================================
   REJECT
-  =========================================================
+  \=========================================================
   */
 
   async function rejectTransaction(
@@ -1718,9 +1718,9 @@ export default function PettyCashPage() {
   }
 
 /*
-=========================================================
+\=========================================================
 DELETE MANUAL / TOP UP
-=========================================================
+\=========================================================
 */
 
 function isManualOrTopUpTransaction(transaction: PettyCashTransaction) {
@@ -1789,9 +1789,9 @@ async function deleteManualOrTopUpTransaction(transaction: PettyCashTransaction)
 }
 
 /*
-=========================================================
+\=========================================================
 EXPORT PDF
-=========================================================
+\=========================================================
 */
 
 function exportPettyCashPDF() {
@@ -2260,7 +2260,7 @@ function exportPettyCashPDF() {
 
   const safeLocation =
     locationName
-      .replace(/[<>:"/\\|?*]+/g, "")
+      .replace(/[<>:"\/\\|?*]+/g, "")
       .replace(/\s+/g, "-")
       .trim() || "Pusat";
 
@@ -2280,17 +2280,17 @@ function exportPettyCashPDF() {
 }
 
   /*
-  =========================================================
+  \=========================================================
   RENDER
-  =========================================================
+  \=========================================================
   */
 
   return (
-    <div className="petty-cash-page min-h-screen bg-[radial-gradient(circle_at_top_right,_rgba(0,82,156,0.08),_transparent_28%),linear-gradient(180deg,#F7FAFC_0%,#EEF4F8_100%)] text-[#173D59]">
+    <div className="petty-cash-page min-h-screen bg-[radial-gradient(circle_at_top_right,\_rgba(0,82,156,0.08),\_transparent_28%),linear-gradient(180deg,#F7FAFC_0%,#EEF4F8_100%)] text-[#173D59]">
 
       {/* =================================================
           TOP HEADER
-          ================================================= */}
+          \================================================= */}
 
       <header className="sticky top-0 z-30 border-b border-[#D7E5ED] bg-white/95 backdrop-blur-xl">
 
@@ -2462,13 +2462,13 @@ function exportPettyCashPDF() {
 
       {/* =================================================
           MAIN
-          ================================================= */}
+          \================================================= */}
 
       <main className="px-4 py-6 sm:px-5 lg:px-8 lg:py-7">
 
         {/* =================================================
             HERO / BALANCE
-            ================================================= */}
+            \================================================= */}
 
         <section className="grid gap-4 xl:grid-cols-[1.65fr_1fr_1fr_1fr]">
 
@@ -2571,7 +2571,7 @@ function exportPettyCashPDF() {
 
           {/* TOTAL IN */}
 
-          <div className="group rounded-2xl border border-[#D8E6EE] bg-white p-5 shadow-[0_8px_28px_rgba(22,75,110,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(22,75,110,0.09)]">
+          <div className="group rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
 
             <div className="flex items-start justify-between">
 
@@ -2581,7 +2581,7 @@ function exportPettyCashPDF() {
                   Total Masuk
                 </div>
 
-                <div className="mt-4 text-[21px] font-extrabold tracking-tight text-[#123B5D]">
+                <div className="mt-4 text-[21px] font-extrabold tracking-tight text-[#00BFFF]">
                   {formatRupiahSigned(
                     totalApprovedIn
                   )}
@@ -2605,7 +2605,7 @@ function exportPettyCashPDF() {
                 Transaksi approved
               </span>
 
-              <span className="text-[9px] font-bold text-[#00529C]">
+              <span className="text-[9px] font-extrabold text-[#0284C7]">
                 Masuk
               </span>
 
@@ -2615,7 +2615,7 @@ function exportPettyCashPDF() {
 
           {/* TOTAL OUT */}
 
-          <div className="group rounded-2xl border border-[#D8E6EE] bg-white p-5 shadow-[0_8px_28px_rgba(22,75,110,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(22,75,110,0.09)]">
+          <div className="group rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
 
             <div className="flex items-start justify-between">
 
@@ -2659,7 +2659,7 @@ function exportPettyCashPDF() {
 
           {/* PENDING */}
 
-          <div className="group rounded-2xl border border-[#D8E6EE] bg-white p-5 shadow-[0_8px_28px_rgba(22,75,110,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(22,75,110,0.09)]">
+          <div className="group rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
 
             <div className="flex items-start justify-between">
 
@@ -2703,11 +2703,11 @@ function exportPettyCashPDF() {
 
         {/* =================================================
             MINI STAT BAR
-            ================================================= */}
+            \================================================= */}
 
         <section className="mt-4 grid gap-3 sm:grid-cols-3">
 
-          <div className="flex items-center justify-between rounded-2xl border border-[#D7E4EC] bg-white/95 px-4 py-3.5 shadow-[0_8px_24px_rgba(18,59,93,0.06)] backdrop-blur-sm">
+          <div className="flex items-center justify-between rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#BBF7D0] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
 
             <div className="flex items-center gap-2.5">
 
@@ -2733,7 +2733,7 @@ function exportPettyCashPDF() {
 
           </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-[#D7E4EC] bg-white/95 px-4 py-3.5 shadow-[0_8px_24px_rgba(18,59,93,0.06)] backdrop-blur-sm">
+          <div className="flex items-center justify-between rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#BBF7D0] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
 
             <div className="flex items-center gap-2.5">
 
@@ -2759,7 +2759,7 @@ function exportPettyCashPDF() {
 
           </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-[#D7E4EC] bg-white/95 px-4 py-3.5 shadow-[0_8px_24px_rgba(18,59,93,0.06)] backdrop-blur-sm">
+          <div className="flex items-center justify-between rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#BBF7D0] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
 
             <div className="flex items-center gap-2.5">
 
@@ -2789,9 +2789,9 @@ function exportPettyCashPDF() {
 
         {/* =================================================
             REKENING KORAN
-            ================================================= */}
+            \================================================= */}
 
-        <section className="mt-5 overflow-hidden rounded-[22px] border border-[#D2E0E8] bg-white shadow-[0_18px_55px_rgba(18,59,93,0.09)] ring-1 ring-white">
+        <section className="pc-statement mt-5 overflow-hidden rounded-[22px] border border-[#D2E0E8] bg-white shadow-[0_18px_55px_rgba(18,59,93,0.09)] ring-1 ring-white">
 
           {/* SECTION HEADER */}
 
@@ -3080,11 +3080,11 @@ function exportPettyCashPDF() {
 
           {/* =================================================
               TABLE
-              ================================================= */}
+              \================================================= */}
 
           <div className="overflow-x-auto bg-[#F9FBFC]">
 
-            <table className="min-w-[1280px] w-full border-separate border-spacing-0">
+            <table className="pc-statement-table min-w-[1280px] w-full border-separate border-spacing-0">
 
               <thead>
 
@@ -3260,7 +3260,7 @@ function exportPettyCashPDF() {
                           className={
                             "group border-b border-[#DCE7ED] transition-all duration-200 " +
                             (isPending
-                              ? "bg-[#EEF8FC] hover:bg-[#E5F3F9] shadow-[inset_3px_0_0_#00529C]"
+                              ? "bg-[#EEF8FC] hover:bg-[#E5F3F9] shadow-[inset_3px_0_0\_#00529C]"
                               : index %
                                     2 ===
                                   0
@@ -3506,7 +3506,7 @@ function exportPettyCashPDF() {
                                     "text-[11px] font-extrabold tabular-nums " +
                                     (transaction.status ===
                                     "APPROVED"
-                                      ? "text-[#006BBA]"
+                                      ? "text-[#00BFFF]"
                                       : "text-[#A7B6C0]")
                                   }
                                 >
@@ -3544,8 +3544,8 @@ function exportPettyCashPDF() {
                                     "text-[11px] font-extrabold tabular-nums " +
                                     (transactionBalance <
                                     0
-                                      ? "text-[#C62828]"
-                                      : "text-[#173D59]")
+                                      ? "text-[#EF4444]"
+                                      : "text-[#00BFFF]")
                                   }
                                 >
                                   {formatRupiahSigned(
@@ -3698,7 +3698,7 @@ function exportPettyCashPDF() {
 
       {/* ===================================================
           MODAL TRANSAKSI KELUAR
-          =================================================== */}
+          \=================================================== */}
 
       {showManual && (
         <div
@@ -4118,7 +4118,7 @@ function exportPettyCashPDF() {
 
       {/* ===================================================
           TOP UP MODAL
-          =================================================== */}
+          \=================================================== */}
 
       {showTopUp && (
         <div
@@ -4512,7 +4512,7 @@ function exportPettyCashPDF() {
         }
         .dark .petty-cash-page table tbody tr,
         .dark .petty-cash-page table tbody td { border-color: #2b3b34 !important; }
-        .dark .petty-cash-page [class*="hover:bg-[#"]:hover { background-color: #202d26 !important; }
+        .dark .petty-cash-page [class*="hover:bg-[#"]\:hover { background-color: #202d26 !important; }
         .dark .petty-cash-page [class*="bg-gradient-to-br from-[#F"],
         .dark .petty-cash-page [class*="bg-gradient-to-r from-[#F"] { background-image: linear-gradient(135deg, #17251e, #111a15) !important; }
         .dark .petty-cash-page [class*="bg-[#FFF"],
@@ -4542,19 +4542,19 @@ function exportPettyCashPDF() {
         }
 
         /* Replace remaining light surfaces (cards, tables, modal bodies and footers). */
-        html.dark .petty-cash-page [class~="bg-white"],
+        html.dark .petty-cash-page [class\~="bg-white"],
         html.dark .petty-cash-page [class*="bg-white/"],
         html.dark .petty-cash-page [class*="bg-[#F"],
         html.dark .petty-cash-page [class*="bg-[#E"],
         html.dark .petty-cash-page [class*="bg-[#D"],
         html.dark .petty-cash-page [class*="bg-[#C"],
-        body.dark .petty-cash-page [class~="bg-white"],
+        body.dark .petty-cash-page [class\~="bg-white"],
         body.dark .petty-cash-page [class*="bg-white/"],
         body.dark .petty-cash-page [class*="bg-[#F"],
         body.dark .petty-cash-page [class*="bg-[#E"],
         body.dark .petty-cash-page [class*="bg-[#D"],
         body.dark .petty-cash-page [class*="bg-[#C"],
-        [data-theme="dark"] .petty-cash-page [class~="bg-white"],
+        [data-theme="dark"] .petty-cash-page [class\~="bg-white"],
         [data-theme="dark"] .petty-cash-page [class*="bg-white/"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#F"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#E"],
@@ -4611,9 +4611,9 @@ function exportPettyCashPDF() {
           border-color: #2b3b34 !important;
         }
 
-        html.dark .petty-cash-page [class*="hover:bg-[#"]:hover,
-        body.dark .petty-cash-page [class*="hover:bg-[#"]:hover,
-        [data-theme="dark"] .petty-cash-page [class*="hover:bg-[#"]:hover {
+        html.dark .petty-cash-page [class*="hover:bg-[#"]\:hover,
+        body.dark .petty-cash-page [class*="hover:bg-[#"]\:hover,
+        [data-theme="dark"] .petty-cash-page [class*="hover:bg-[#"]\:hover {
           background-color: #202d26 !important;
         }
 
@@ -4631,7 +4631,7 @@ function exportPettyCashPDF() {
           color-scheme: dark;
         }
 
-        html.dark .petty-cash-page [class~="bg-white"],
+        html.dark .petty-cash-page [class\~="bg-white"],
         html.dark .petty-cash-page [class*="bg-white/"],
         html.dark .petty-cash-page [class*="bg-slate-50"],
         html.dark .petty-cash-page [class*="bg-slate-100"],
@@ -4661,7 +4661,7 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page [class*="bg-yellow-100"],
         html.dark .petty-cash-page [class*="bg-orange-50"],
         html.dark .petty-cash-page [class*="bg-orange-100"],
-        body.dark .petty-cash-page [class~="bg-white"],
+        body.dark .petty-cash-page [class\~="bg-white"],
         body.dark .petty-cash-page [class*="bg-white/"],
         body.dark .petty-cash-page [class*="bg-slate-50"],
         body.dark .petty-cash-page [class*="bg-slate-100"],
@@ -4691,7 +4691,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="bg-yellow-100"],
         body.dark .petty-cash-page [class*="bg-orange-50"],
         body.dark .petty-cash-page [class*="bg-orange-100"],
-        [data-theme="dark"] .petty-cash-page [class~="bg-white"],
+        [data-theme="dark"] .petty-cash-page [class\~="bg-white"],
         [data-theme="dark"] .petty-cash-page [class*="bg-white/"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-100"],
@@ -4803,22 +4803,22 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page [class*="divide-"],
         body.dark .petty-cash-page [class*="divide-"],
         [data-theme="dark"] .petty-cash-page [class*="divide-"] {
-          --tw-divide-opacity: 1 !important;
-          --tw-divide-color: #2b3b31 !important;
+          \--tw-divide-opacity: 1 !important;
+          \--tw-divide-color: #2b3b31 !important;
         }
 
         html.dark .petty-cash-page [class*="shadow-"],
         body.dark .petty-cash-page [class*="shadow-"],
         [data-theme="dark"] .petty-cash-page [class*="shadow-"] {
-          --tw-shadow-color: rgb(0 0 0 / 0.25) !important;
+          \--tw-shadow-color: rgb(0 0 0 / 0.25) !important;
         }
 
-        html.dark .petty-cash-page [class*="hover:bg-white"]:hover,
-        html.dark .petty-cash-page [class*="hover:bg-[#"]:hover,
-        body.dark .petty-cash-page [class*="hover:bg-white"]:hover,
-        body.dark .petty-cash-page [class*="hover:bg-[#"]:hover,
-        [data-theme="dark"] .petty-cash-page [class*="hover:bg-white"]:hover,
-        [data-theme="dark"] .petty-cash-page [class*="hover:bg-[#"]:hover {
+        html.dark .petty-cash-page [class*="hover:bg-white"]\:hover,
+        html.dark .petty-cash-page [class*="hover:bg-[#"]\:hover,
+        body.dark .petty-cash-page [class*="hover:bg-white"]\:hover,
+        body.dark .petty-cash-page [class*="hover:bg-[#"]\:hover,
+        [data-theme="dark"] .petty-cash-page [class*="hover:bg-white"]\:hover,
+        [data-theme="dark"] .petty-cash-page [class*="hover:bg-[#"]\:hover {
           background-color: #24352a !important;
         }
 
@@ -4855,7 +4855,7 @@ function exportPettyCashPDF() {
         }
 
         /* Replace hard-coded light card, panel, filter, modal and footer surfaces. */
-        .dark .petty-cash-page [class~="bg-white"],
+        .dark .petty-cash-page [class\~="bg-white"],
         .dark .petty-cash-page [class*="bg-white/"],
         .dark .petty-cash-page [class*="bg-slate-50"],
         .dark .petty-cash-page [class*="bg-slate-100"],
@@ -4873,7 +4873,7 @@ function exportPettyCashPDF() {
         .dark .petty-cash-page [class*="bg-amber-50"],
         .dark .petty-cash-page [class*="bg-yellow-50"],
         .dark .petty-cash-page [class*="bg-orange-50"],
-        html.dark .petty-cash-page [class~="bg-white"],
+        html.dark .petty-cash-page [class\~="bg-white"],
         html.dark .petty-cash-page [class*="bg-white/"],
         html.dark .petty-cash-page [class*="bg-slate-50"],
         html.dark .petty-cash-page [class*="bg-gray-50"],
@@ -4881,7 +4881,7 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page [class*="bg-emerald-50"],
         html.dark .petty-cash-page [class*="bg-green-50"],
         html.dark .petty-cash-page [class*="bg-red-50"],
-        body.dark .petty-cash-page [class~="bg-white"],
+        body.dark .petty-cash-page [class\~="bg-white"],
         body.dark .petty-cash-page [class*="bg-white/"],
         body.dark .petty-cash-page [class*="bg-slate-50"],
         body.dark .petty-cash-page [class*="bg-gray-50"],
@@ -4889,7 +4889,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="bg-emerald-50"],
         body.dark .petty-cash-page [class*="bg-green-50"],
         body.dark .petty-cash-page [class*="bg-red-50"],
-        [data-theme="dark"] .petty-cash-page [class~="bg-white"],
+        [data-theme="dark"] .petty-cash-page [class\~="bg-white"],
         [data-theme="dark"] .petty-cash-page [class*="bg-white/"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-gray-50"],
@@ -5058,7 +5058,7 @@ function exportPettyCashPDF() {
           border-color: #2a3a50 !important;
         }
 
-        .dark .petty-cash-page [class~="bg-white"],
+        .dark .petty-cash-page [class\~="bg-white"],
         .dark .petty-cash-page [class*="bg-white/"],
         .dark .petty-cash-page [class*="bg-slate-50"],
         .dark .petty-cash-page [class*="bg-slate-100"],
@@ -5070,7 +5070,7 @@ function exportPettyCashPDF() {
         .dark .petty-cash-page [class*="bg-[#E"],
         .dark .petty-cash-page [class*="bg-[#D"],
         .dark .petty-cash-page [class*="bg-[#C"],
-        html.dark .petty-cash-page [class~="bg-white"],
+        html.dark .petty-cash-page [class\~="bg-white"],
         html.dark .petty-cash-page [class*="bg-white/"],
         html.dark .petty-cash-page [class*="bg-slate-50"],
         html.dark .petty-cash-page [class*="bg-slate-100"],
@@ -5080,7 +5080,7 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page [class*="bg-[#E"],
         html.dark .petty-cash-page [class*="bg-[#D"],
         html.dark .petty-cash-page [class*="bg-[#C"],
-        body.dark .petty-cash-page [class~="bg-white"],
+        body.dark .petty-cash-page [class\~="bg-white"],
         body.dark .petty-cash-page [class*="bg-white/"],
         body.dark .petty-cash-page [class*="bg-slate-50"],
         body.dark .petty-cash-page [class*="bg-slate-100"],
@@ -5090,7 +5090,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="bg-[#E"],
         body.dark .petty-cash-page [class*="bg-[#D"],
         body.dark .petty-cash-page [class*="bg-[#C"],
-        [data-theme="dark"] .petty-cash-page [class~="bg-white"],
+        [data-theme="dark"] .petty-cash-page [class\~="bg-white"],
         [data-theme="dark"] .petty-cash-page [class*="bg-white/"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-100"],
@@ -5100,7 +5100,7 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page [class*="bg-[#E"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#D"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#C"],
-        [data-mode="dark"] .petty-cash-page [class~="bg-white"],
+        [data-mode="dark"] .petty-cash-page [class\~="bg-white"],
         [data-mode="dark"] .petty-cash-page [class*="bg-white/"],
         [data-mode="dark"] .petty-cash-page [class*="bg-slate-50"],
         [data-mode="dark"] .petty-cash-page [class*="bg-slate-100"],
@@ -5179,7 +5179,7 @@ function exportPettyCashPDF() {
             border-color: #2a3a50 !important;
           }
 
-          .petty-cash-page [class~="bg-white"],
+          .petty-cash-page [class\~="bg-white"],
           .petty-cash-page [class*="bg-white/"],
           .petty-cash-page [class*="bg-slate-50"],
           .petty-cash-page [class*="bg-slate-100"],
@@ -5214,7 +5214,360 @@ function exportPettyCashPDF() {
           }
         }
 
-      `}</style>
+
+
+        /*
+         * REKENING KORAN — premium emerald dark mode.
+         * Hanya mengubah warna workspace Rekening Koran pada dark mode.
+         * Tampilan badge/status transaksi tetap mengikuti warna aslinya.
+         */
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement {
+          color: #f0fdf4 !important;
+          background: linear-gradient(145deg, #101d17 0%, #0d1712 58%, #14251b 100%) !important;
+          background-image: none !important;
+          border: 1px solid #166534 !important;
+          box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(16, 185, 129, .10) !important;
+          ring-color: #10b981 !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement > div:first-child {
+          color: #ffffff !important;
+          background: linear-gradient(120deg, #064e3b 0%, #047857 48%, #10b981 100%) !important;
+          border-color: #34d399 !important;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement > div:first-child > div:last-child {
+          background: rgba(2, 44, 34, .42) !important;
+          border-color: rgba(209, 250, 229, .32) !important;
+          color: #ffffff !important;
+          backdrop-filter: blur(10px);
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement > div:nth-child(2) {
+          background: linear-gradient(145deg, #17291f 0%, #122219 100%) !important;
+          border-color: #24543b !important;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.035) !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement > div:last-child {
+          background: #101c15 !important;
+          border-color: #24543b !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement h2 {
+          color: #ffffff !important;
+          font-weight: 900 !important;
+          letter-spacing: -.025em !important;
+          text-shadow: 0 1px 12px rgba(0, 0, 0, .18) !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement > div:first-child p,
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement > div:first-child label {
+          color: #ecfdf5 !important;
+          opacity: 1 !important;
+          font-weight: 650 !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement input,
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement select,
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement option {
+          background-color: #102219 !important;
+          color: #f0fdf4 !important;
+          border-color: #28734e !important;
+          font-weight: 650 !important;
+          color-scheme: dark;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement input::placeholder {
+          color: #a7c8b4 !important;
+          opacity: 1 !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement button {
+          border-color: #28734e !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table {
+          border-color: #24543b !important;
+          border-collapse: separate !important;
+          border-spacing: 0 !important;
+          overflow: hidden;
+          border-radius: 14px;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table thead tr {
+          background: linear-gradient(105deg, #065f46 0%, #047857 54%, #059669 100%) !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table thead th {
+          color: #ffffff !important;
+          background: transparent !important;
+          font-size: 10px !important;
+          font-weight: 900 !important;
+          letter-spacing: .105em !important;
+          text-transform: uppercase;
+          border-bottom: 1px solid #34d399 !important;
+          padding-top: 14px !important;
+          padding-bottom: 14px !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody tr {
+          background: #122219 !important;
+          transition: background-color .18s ease, box-shadow .18s ease;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody tr:nth-child(even) {
+          background: #172a20 !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td {
+          color: #ecfdf5 !important;
+          background: transparent !important;
+          border-color: #294b37 !important;
+          font-size: 11px !important;
+          font-weight: 650 !important;
+          padding-top: 12px !important;
+          padding-bottom: 12px !important;
+        }
+
+
+
+
+        /*
+         * KARTU RINGKASAN + MINI MUTASI
+         * Disamakan dengan permukaan area mutasi Rekening Koran:
+         * light mode #F9FBFC (warna area tabel mutasi, bukan putih polos/hijau).
+         * dark mode memakai gradien dasar panel Rekening Koran.
+         * Kartu pertama (Saldo Tersedia) sengaja dikecualikan.
+         */
+        .petty-cash-page main > section.grid > div:not(:first-child),
+        .petty-cash-page main > section.mt-4.grid > div {
+          border-color: #D2E0E8 !important;
+          background: #F9FBFC !important;
+          background-image: none !important;
+          box-shadow: 0 18px 55px rgba(18, 59, 93, .09) !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page main > section.grid > div:not(:first-child),
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page main > section.mt-4.grid > div {
+          border-color: #166534 !important;
+          background: linear-gradient(145deg, #101d17 0%, #0d1712 58%, #14251b 100%) !important;
+          background-image: none !important;
+          box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(16, 185, 129, .10) !important;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page main > section.grid > div:not(:first-child),
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page main > section.mt-4.grid > div {
+            border-color: #166534 !important;
+            background: linear-gradient(145deg, #101d17 0%, #0d1712 58%, #14251b 100%) !important;
+            background-image: none !important;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(16, 185, 129, .10) !important;
+          }
+        }
+
+        /* Light mode Rekening Koran:
+           teks transaksi yang sebelumnya biru muda dibuat hitam pekat.
+           Kolom Status dikecualikan agar warna badge tidak berubah.
+           Dark mode tetap memakai warna biru muda dari rule khusus di bawah. */
+        .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#00529C]"],
+        .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#173D59]"],
+        .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#243F50]"],
+        .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#245675]"],
+        .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#42647A]"] {
+          color: #000000 !important;
+          font-weight: 800 !important;
+        }
+
+        /* Teks transaksi yang sebelumnya biru/biru muda dibuat terang di dark mode.
+           Kolom status (kolom ke-9) sengaja tidak disentuh agar warna badge tetap sama. */
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#00529C]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#006BBA]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#173D59]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#243F50]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#6C8291]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#62849A]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#5C7484]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#657D8D]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#617C8E]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#8AA0AE"] {
+          color: #F0FDF4 !important;
+        }
+
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#00529C]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#173D59]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#243F50]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#245675]"],
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+          [class*="text-[#42647A]"] {
+          color: #00BFFF !important;
+          font-weight: 800 !important;
+        }
+
+        /* Jangan menimpa warna badge APPROVED / PENDING / REJECTED. */
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td:nth-child(9) {
+          color: inherit !important;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody td a {
+          color: #6ee7b7 !important;
+          font-weight: 850 !important;
+          text-decoration: underline;
+          text-decoration-color: rgba(110, 231, 183, .55);
+          text-underline-offset: 3px;
+        }
+
+        :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
+          .petty-cash-page .pc-statement-table tbody tr:hover {
+          background: #1d3b2b !important;
+          box-shadow: inset 3px 0 0 #10b981;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement {
+            background: linear-gradient(145deg, #1e7941 0%, #0a4022 58%, #045e28 100%) !important;
+            border-color: #166534 !important;
+            color: #f0fdf4 !important;
+          }
+
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement > div:first-child {
+            background: linear-gradient(120deg, #064e3b 0%, #047857 48%, #10b981 100%) !important;
+            border-color: #34d399 !important;
+          }
+
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement h2 {
+            color: #ffffff !important;
+            font-weight: 900 !important;
+          }
+
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table thead tr {
+            background: linear-gradient(105deg, #065f46 0%, #047857 54%, #059669 100%) !important;
+          }
+
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody tr {
+            background: #122219 !important;
+          }
+
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody tr:nth-child(even) {
+            background: #172a20 !important;
+          }
+
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td {
+            background: transparent !important;
+            color: #ecfdf5 !important;
+            border-color: #294b37 !important;
+          }
+
+
+          /* Teks biru pada rincian transaksi menjadi putih terang; status tetap asli. */
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#00529C]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#006BBA]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#173D59]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#243F50]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#6C8291]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#62849A]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#5C7484]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#657D8D]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#617C8E]"],
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
+            [class*="text-[#8AA0AE]"] {
+            color: #F0FDF4 !important;
+          }
+
+          html:not(.light):not([data-theme="light"]):not([data-mode="light"])
+            .petty-cash-page .pc-statement-table tbody td:nth-child(9) {
+            color: inherit !important;
+          }
+        }
+`}
+      </style>
 
     </div>
   );

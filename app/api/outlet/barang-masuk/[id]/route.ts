@@ -368,6 +368,14 @@ function validateTransferItems(
     // RECEIVED QTY
     // =================================================
 
+    const rawVoidedQty = Number(item.voidedQty ?? 0);
+    const voidedQty = roundQty(
+      Math.min(
+        qty,
+        Math.max(0, rawVoidedQty || (item.voided === true ? qty : 0))
+      )
+    );
+    const activeQty = roundQty(Math.max(0, qty - voidedQty));
     const receivedQty = Number(
       item.receivedQty ?? 0
     );
@@ -384,9 +392,9 @@ function validateTransferItems(
     // =================================================
 
     if (
-      receivedQty > qty
+      receivedQty > activeQty + 0.000001
     ) {
-      return `Received qty barang ${item.barang.name} melebihi qty transfer`;
+      return `Received qty barang ${item.barang.name} melebihi qty aktif setelah VOID (${activeQty})`;
     }
   }
 
@@ -688,14 +696,31 @@ async function buildTransferItems(
         select: {
           id: true,
           number: true,
+          // Jangan filter voided:false. Item yang sudah di-void sebagian
+          // tetap diperlukan untuk mencocokkan harga sumber dengan transfer.
+          // Qty aktif dihitung dari qty - voidedQty di bawah.
           items: {
-            where: { voided: false },
             select: {
               id: true,
               barangId: true,
               qty: true,
+              voided: true,
+              voidedQty: true,
               price: true,
               subtotal: true,
+              barang: {
+                select: {
+                  purchasePrice: true,
+                  priceSummary: { select: { lastPrice: true } },
+                  inventory: { select: { lastPurchase: true, averageCost: true } },
+                  stockCards: {
+                    where: { warehouse: "MAIN", unitPrice: { gt: 0 } },
+                    orderBy: [{ trxDate: "desc" }, { id: "desc" }],
+                    take: 1,
+                    select: { unitPrice: true },
+                  },
+                },
+              },
             },
           },
         },
@@ -710,6 +735,11 @@ async function buildTransferItems(
       const qty = roundQty(
         Number(item.qty ?? 0)
       );
+
+      const voidedQty = roundQty(
+        Math.min(qty, Math.max(0, Number(item.voidedQty ?? 0) || (item.voided === true ? qty : 0)))
+      );
+      const activeQty = roundQty(Math.max(0, qty - voidedQty));
 
       const receivedQty = roundQty(
         Number(
@@ -740,9 +770,30 @@ async function buildTransferItems(
             Number(deliveryItem.barangId) === Number(item.barangId)
         );
 
-      const deliveryPrice = roundMoney(
+      const storedDeliveryPrice = roundMoney(
         Number(sourceDeliveryItem?.price ?? 0)
       );
+      const summaryDeliveryPrice = roundMoney(
+        Number(sourceDeliveryItem?.barang?.priceSummary?.lastPrice ?? 0)
+      );
+      const purchaseDeliveryPrice = roundMoney(
+        Number(sourceDeliveryItem?.barang?.purchasePrice ?? 0)
+      );
+      const stockCardDeliveryPrice = roundMoney(
+        Number(sourceDeliveryItem?.barang?.stockCards?.[0]?.unitPrice ?? 0)
+      );
+      const inventoryLastPurchase = roundMoney(
+        Number(sourceDeliveryItem?.barang?.inventory?.lastPurchase ?? 0)
+      );
+      const inventoryAverageCost = roundMoney(
+        Number(sourceDeliveryItem?.barang?.inventory?.averageCost ?? 0)
+      );
+      const deliveryPrice = storedDeliveryPrice > 0 ? storedDeliveryPrice
+        : summaryDeliveryPrice > 0 ? summaryDeliveryPrice
+        : stockCardDeliveryPrice > 0 ? stockCardDeliveryPrice
+        : inventoryLastPurchase > 0 ? inventoryLastPurchase
+        : inventoryAverageCost > 0 ? inventoryAverageCost
+        : purchaseDeliveryPrice;
 
       // DeliveryItem.price hanya dipakai sebagai sumber utama jika
       // nilainya benar-benar tersedia (> 0). Pada data transfer lama,
@@ -763,7 +814,7 @@ async function buildTransferItems(
               );
 
       const subtotal = roundMoney(
-        qty * price
+        activeQty * price
       );
 
       const receivedSubtotal =
@@ -772,7 +823,7 @@ async function buildTransferItems(
         );
 
       const voided =
-        Boolean(item.voided);
+        Boolean(item.voided) || activeQty <= 0;
 
       return {
         id: item.id,
@@ -784,18 +835,10 @@ async function buildTransferItems(
 
         receivedQty,
 
+        voidedQty,
+        activeQty,
         remainingQty:
-          roundQty(
-            Math.max(
-              qty -
-                (
-                  voided
-                    ? 0
-                    : receivedQty
-                ),
-              0
-            )
-          ),
+          roundQty(Math.max(activeQty - receivedQty, 0)),
 
         price,
 
@@ -832,22 +875,19 @@ async function buildTransferItems(
         // =================================================
 
         itemStatus:
-          voided
+          activeQty <= 0
             ? "VOID"
-            : receivedQty >= qty
+            : receivedQty >= activeQty
               ? "RECEIVED"
               : receivedQty > 0
                 ? "PARTIAL"
                 : "PENDING",
 
         isReceived:
-          !voided &&
-          receivedQty >= qty,
+          activeQty > 0 && receivedQty >= activeQty,
 
         isPartial:
-          !voided &&
-          receivedQty > 0 &&
-          receivedQty < qty,
+          activeQty > 0 && receivedQty > 0 && receivedQty < activeQty,
       };
     })
   );
@@ -1833,147 +1873,17 @@ async function createTransferResponse(
         );
 
       // =================================================
-      // TOTAL QTY DOKUMEN
-      //
-      // SEMUA ITEM.
-      // TERMASUK VOID.
-      // =================================================
+      // Qty aktif = qty asli dikurangi qty void parsial.
+      const totalOriginalQty = roundQty(items.reduce((total, item) => total + item.qty, 0));
+      const totalQty = roundQty(items.reduce((total, item) => total + Math.max(0, item.activeQty ?? item.qty), 0));
+      const totalReceivedQty = roundQty(items.reduce((total, item) => total + (item.activeQty <= 0 ? 0 : item.receivedQty), 0));
+      const totalRemainingQty = roundQty(items.reduce((total, item) => total + Math.max(0, (item.activeQty ?? item.qty) - item.receivedQty), 0));
+      const totalValue = roundMoney(items.reduce((total, item) => total + item.subtotal, 0));
+      const totalReceivedValue = roundMoney(items.reduce((total, item) => total + (item.activeQty <= 0 ? 0 : item.receivedSubtotal), 0));
+      const totalVoidedItems = items.filter((item) => Number(item.voidedQty || 0) > 0).length;
+      const totalVoidedQty = roundQty(items.reduce((total, item) => total + Number(item.voidedQty || 0), 0));
 
-      const totalQty =
-        roundQty(
-          items.reduce(
-            (
-              total,
-              item
-            ) =>
-              total +
-              item.qty,
-            0
-          )
-        );
-
-      // =================================================
-      // TOTAL RECEIVED
-      //
-      // VOID = 0
-      // =================================================
-
-      const totalReceivedQty =
-        roundQty(
-          items.reduce(
-            (
-              total,
-              item
-            ) =>
-              total +
-              (
-                item.voided
-                  ? 0
-                  : item.receivedQty
-              ),
-            0
-          )
-        );
-
-      // =================================================
-      // TOTAL REMAINING
-      //
-      // VOID TIDAK MENJADI REMAINING.
-      // =================================================
-
-      const totalRemainingQty =
-        roundQty(
-          items.reduce(
-            (
-              total,
-              item
-            ) =>
-              total +
-              (
-                item.voided
-                  ? 0
-                  : Math.max(
-                      item.qty -
-                        item.receivedQty,
-                      0
-                    )
-              ),
-            0
-          )
-        );
-
-      // =================================================
-      // TOTAL VALUE
-      // =================================================
-
-      const totalValue =
-        roundMoney(
-          items.reduce(
-            (
-              total,
-              item
-            ) =>
-              total +
-              item.subtotal,
-            0
-          )
-        );
-
-      // =================================================
-      // TOTAL RECEIVED VALUE
-      //
-      // VOID = 0
-      // =================================================
-
-      const totalReceivedValue =
-        roundMoney(
-          items.reduce(
-            (
-              total,
-              item
-            ) =>
-              total +
-              (
-                item.voided
-                  ? 0
-                  : item.receivedSubtotal
-              ),
-            0
-          )
-        );
-
-      // =================================================
-      // VOID
-      // =================================================
-
-      const totalVoidedItems =
-        items.filter(
-          (item) =>
-            item.voided
-        ).length;
-
-      const totalVoidedQty =
-        roundQty(
-          items.reduce(
-            (
-              total,
-              item
-            ) =>
-              total +
-              (
-                item.voided
-                  ? item.qty
-                  : 0
-              ),
-            0
-          )
-        );
-
-      const activeItems =
-        items.filter(
-          (item) =>
-            !item.voided
-        );
+      const activeItems = items.filter((item) => Number(item.activeQty ?? item.qty) > 0);
 
       const fullyReceived =
         activeItems.length >
@@ -1981,7 +1891,7 @@ async function createTransferResponse(
         activeItems.every(
           (item) =>
             item.receivedQty >=
-            item.qty
+            Number(item.activeQty ?? item.qty)
         );
 
       const partiallyReceived =
@@ -2150,6 +2060,8 @@ async function createTransferResponse(
           // =================================================
           // TOTAL
           // =================================================
+
+          totalOriginalQty,
 
           totalQty,
 
@@ -2666,10 +2578,10 @@ export async function PATCH(
       // "Pengiriman dari gudang - {nomor Delivery}".
       const deliveryMatch =
         remarks.match(
-          /^Pengiriman\\s+(.+?)\\s+dari\\s+gudang(?:\\s+pusat)?$/i
+          /^Pengiriman\s+(.+?)\s+dari\s+gudang(?:\s+pusat)?$/i
         ) ??
         remarks.match(
-          /^Pengiriman\\s+dari\\s+gudang(?:\\s+pusat)?\\s*-\\s*(.+)$/i
+          /^Pengiriman\s+dari\s+gudang(?:\s+pusat)?\s*-\s*(.+)$/i
         );
 
       if (!transferItem.transfer.sourceOutletId && deliveryMatch?.[1]) {
@@ -2691,15 +2603,27 @@ export async function PATCH(
               deliveryId: delivery.id,
               barangId: transferItem.barangId,
             },
+            orderBy: { id: "asc" },
             select: { id: true, qty: true },
           });
 
-          for (const deliveryItem of deliveryItems) {
+          // Cocokkan baris berdasarkan barang + qty agar item barang
+          // yang sama pada dokumen tidak ikut berubah seluruhnya.
+          const matchedDeliveryItem =
+            deliveryItems.find(
+              (deliveryItem) =>
+                Math.abs(
+                  roundQty(Number(deliveryItem.qty || 0)) -
+                  roundQty(Number(transferItem.qty || 0))
+                ) <= 0.000001
+            ) ?? deliveryItems[0];
+
+          if (matchedDeliveryItem) {
             await tx.deliveryItem.update({
-              where: { id: deliveryItem.id },
+              where: { id: matchedDeliveryItem.id },
               data: {
                 price: effectivePrice,
-                subtotal: roundMoney(Number(deliveryItem.qty || 0) * effectivePrice),
+                subtotal: roundMoney(Number(matchedDeliveryItem.qty || 0) * effectivePrice),
               },
             });
           }
@@ -2709,6 +2633,9 @@ export async function PATCH(
               referenceId: delivery.id,
               barangId: transferItem.barangId,
               qtyOut: { gt: 0 },
+              ...(matchedDeliveryItem
+                ? { qtyOut: matchedDeliveryItem.qty }
+                : {}),
             },
             select: { id: true, qtyOut: true },
           });

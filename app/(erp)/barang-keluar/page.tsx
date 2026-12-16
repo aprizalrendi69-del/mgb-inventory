@@ -235,7 +235,8 @@ export default function BarangKeluarPage() {
       const data = Array.isArray(json.data) ? json.data : [];
 
       // REQUEST YANG SUDAH MASUK PROSES / SELESAI TIDAK DITAMPILKAN.
-      // APPROVED tetap ditampilkan karena masih perlu diproses menjadi Delivery Order.
+      // PENDING adalah request baru yang menunggu tindakan Gudang Pusat.
+      // APPROVED hanya ditampilkan untuk kompatibilitas data lama; keduanya dapat langsung diproses.
       const visibleData = data.filter(
         (request: any) =>
           request?.status !== "PROCESSING" &&
@@ -557,52 +558,6 @@ export default function BarangKeluarPage() {
 
   function hapus(index: number) {
     setCart((prev) => prev.filter((_, i) => i !== index));
-  }
-
-  // =========================================================
-  // APPROVE DELIVERY REQUEST
-  // =========================================================
-
-  async function approveDeliveryRequest(id: number) {
-    // Approve langsung dijalankan tanpa confirm/alert bawaan browser.
-    // Approve tidak mengurangi stock pusat, termasuk ketika stock kurang/kosong.
-    if (processingRequestId !== null) return;
-
-    setRequestActionFeedback(null);
-
-    try {
-      setProcessingRequestId(id);
-
-      const res = await fetch(`/api/delivery-request/${id}/approve`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-
-      const json = await res.json();
-
-      if (!res.ok || !json.success) {
-        throw new Error(
-          json.message || "Gagal approve Delivery Request"
-        );
-      }
-
-      setRequestActionFeedback({
-        type: "success",
-        message: json.message || "Delivery Request berhasil di-approve.",
-      });
-
-      await loadDeliveryRequests();
-    } catch (error: any) {
-      console.error("APPROVE DELIVERY REQUEST ERROR:", error);
-      setRequestActionFeedback({
-        type: "error",
-        message: error?.message || "Gagal approve Delivery Request",
-      });
-    } finally {
-      setProcessingRequestId(null);
-    }
   }
 
   // =========================================================
@@ -1000,7 +955,7 @@ export default function BarangKeluarPage() {
           wrapper: "border-amber-200 bg-amber-50",
           text: "text-amber-700",
           dot: "bg-amber-500",
-          label: "PENDING",
+          label: "MENUNGGU PROSES",
         };
 
       case "APPROVED":
@@ -1283,7 +1238,7 @@ export default function BarangKeluarPage() {
 
     // WhatsApp hanya mengirim request yang masih aktif:
     // DRAFT atau PENDING.
-    // APPROVED / PROCESSING / COMPLETED /
+    // APPROVED (data lama) / PROCESSING / COMPLETED /
     // REJECTED / CANCELLED tidak ikut dikirim.
     const eligibleRequests = allRequests.filter(
       (request: any) =>
@@ -3008,11 +2963,11 @@ export default function BarangKeluarPage() {
                   </option>
 
                   <option value="PENDING">
-                    Pending
+                    Menunggu Proses Pusat
                   </option>
 
                   <option value="APPROVED">
-                    Approved
+                    Siap Diproses (Request Lama)
                   </option>
 
                   <option value="PROCESSING">
@@ -3315,33 +3270,7 @@ export default function BarangKeluarPage() {
                             Detail
                           </button>
 
-                          {request.status ===
-                            "PENDING" && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                approveDeliveryRequest(
-                                  request.id
-                                )
-                              }
-                              disabled={busy}
-                              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#173A2F] px-4 text-xs font-bold text-white transition hover:bg-[#285744] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#356B58] dark:hover:bg-[#43806A]"
-                            >
-                              {busy ? (
-                                <RefreshCw
-                                  size={14}
-                                  className="animate-spin"
-                                />
-                              ) : (
-                                <Check size={14} />
-                              )}
-
-                              Approve
-                            </button>
-                          )}
-
-                          {request.status ===
-                            "APPROVED" && (
+                          {["PENDING", "APPROVED"].includes(request.status) && (
                             <button
                               type="button"
                               onClick={() =>
@@ -3555,7 +3484,7 @@ export default function BarangKeluarPage() {
                     {loadingRequests ? "Memeriksa permintaan outlet..." : deliveryRequests.length > 0 ? `${deliveryRequests.length} Delivery Request menunggu dibuka` : "Keranjang Delivery Request kosong"}
                   </span>
                   <span className="mt-1 block text-xs text-gray-500 dark:text-[#93A69D]">
-                    {deliveryRequests.length > 0 ? "Tekan untuk melihat detail, validasi stock, approve, dan proses Delivery." : "Permintaan baru dari outlet akan muncul otomatis di keranjang ini."}
+                    {deliveryRequests.length > 0 ? "Tekan untuk melihat detail, memeriksa stock, dan memproses Delivery Request menjadi Delivery Order." : "Permintaan baru dari outlet akan muncul otomatis di keranjang ini."}
                   </span>
                 </span>
               </span>
@@ -5500,32 +5429,7 @@ export default function BarangKeluarPage() {
                       </>
                     ) : (
                       <>
-                        {requestDetail.status ===
-                          "PENDING" && (
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              setShowRequestDetail(
-                                false
-                              );
-
-                              await approveDeliveryRequest(
-                                requestDetail.id
-                              );
-                            }}
-                            disabled={
-                              processingRequestId ===
-                              requestDetail.id
-                            }
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#173A2F] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#285744] disabled:opacity-50 dark:bg-[#356B58] dark:hover:bg-[#43806A]"
-                          >
-                            <Check size={15} />
-                            Approve Request
-                          </button>
-                        )}
-
-                        {requestDetail.status ===
-                          "APPROVED" && (
+                        {["PENDING", "APPROVED"].includes(requestDetail.status) && (
                           <button
                             type="button"
                             onClick={async () => {

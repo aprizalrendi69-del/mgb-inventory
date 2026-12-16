@@ -42,6 +42,11 @@ type Item = {
   price: number;
   subtotal: number;
   voided?: boolean | null;
+  /** Qty yang di-VOID sebagian dari qty awal item (satuan transaksi). */
+  voidedQty?: number | null;
+  voidQty?: number | null;
+  quantityVoided?: number | null;
+  voided_quantity?: number | null;
   isVoided?: boolean | null;
   voidStatus?: string | null;
   status?: string | null;
@@ -298,41 +303,66 @@ export default function OutletBarangMasukDetailPage() {
     });
   };
 
-  const isItemVoided = (
-    item: Item
-  ) => {
+  /**
+   * Qty VOID parsial dibaca terpisah dari qty transaksi.
+   * Backend dapat mengirim salah satu nama field berikut agar tetap
+   * kompatibel dengan beberapa versi API.
+   */
+  const getItemVoidedQty = (item: Item) => {
+    const raw =
+      item.voidedQty ??
+      item.voidQty ??
+      item.quantityVoided ??
+      item.voided_quantity;
+    const value = Number(raw ?? 0);
+    return Number.isFinite(value) ? Math.max(0, value) : 0;
+  };
+
+  const getItemActiveQty = (item: Item) => {
+    const orderedQty = Math.max(0, Number(item.qty || 0));
+    const voidedQty = Math.min(orderedQty, getItemVoidedQty(item));
+    return Math.max(0, orderedQty - voidedQty);
+  };
+
+  const isItemPartiallyVoided = (item: Item) => {
+    const orderedQty = Math.max(0, Number(item.qty || 0));
+    const voidedQty = getItemVoidedQty(item);
+    if (voidedQty > 0 && voidedQty < orderedQty) return true;
+
+    const status = normalizeStatus(
+      item.voidStatus ?? item.void_status ?? item.status
+    );
+    return ["PARTIAL_VOID", "VOID_PARTIAL", "PARTIALLY_VOIDED"].includes(status);
+  };
+
+  const isItemVoided = (item: Item) => {
+    const orderedQty = Math.max(0, Number(item.qty || 0));
+    const voidedQty = getItemVoidedQty(item);
+
+    // Void sebagian tidak boleh memblokir sisa qty yang masih aktif.
+    if (voidedQty > 0 && voidedQty < orderedQty) return false;
+    if (orderedQty > 0 && voidedQty >= orderedQty) return true;
+
+    const status = normalizeStatus(
+      item.voidStatus ?? item.void_status ?? item.status
+    );
+    if (["PARTIAL_VOID", "VOID_PARTIAL", "PARTIALLY_VOIDED"].includes(status)) {
+      return false;
+    }
+
     if (
       item.voided === true ||
       item.isVoided === true ||
-      item.is_voided === true
+      item.is_voided === true ||
+      ["VOID", "VOIDED", "CANCELLED", "CANCELED"].includes(status)
     ) {
       return true;
     }
 
-    const status = normalizeStatus(
-      item.voidStatus ??
-        item.void_status ??
-        item.status
-    );
-
-    if (
-      status === "VOID" ||
-      status === "VOIDED" ||
-      status === "CANCELLED" ||
-      status === "CANCELED"
-    ) {
+    // Metadata void tanpa qty parsial tetap dianggap VOID penuh (legacy API).
+    if (item.voidedAt || item.voided_at || item.voidReason || item.void_reason) {
       return true;
     }
-
-    if (
-      item.voidedAt ||
-      item.voided_at ||
-      item.voidReason ||
-      item.void_reason
-    ) {
-      return true;
-    }
-
     return false;
   };
 
@@ -1294,6 +1324,9 @@ export default function OutletBarangMasukDetailPage() {
               return {
                 ...item,
                 receivedQty: normalizedReceivedQty,
+                voidedQty: Math.max(0, Number(
+                  raw.voidedQty ?? raw.voidQty ?? raw.quantityVoided ?? raw.voided_quantity ?? 0
+                )),
                 voided:
                   item.voided ??
                   item.isVoided ??
@@ -1345,10 +1378,7 @@ export default function OutletBarangMasukDetailPage() {
             return;
           }
 
-          const orderedQty = Math.max(
-            0,
-            Number(item.qty || 0)
-          );
+          const orderedQty = getItemActiveQty(item);
 
           // PURCHASE: Qty Diterima boleh melebihi Qty PO.
           // TRANSFER: tetap dibatasi maksimal Qty Kirim.
@@ -1573,8 +1603,7 @@ export default function OutletBarangMasukDetailPage() {
   const totalQty = useMemo(
     () =>
       receivableItems.reduce(
-        (sum, item) =>
-          sum + Number(item.qty || 0),
+        (sum, item) => sum + getItemActiveQty(item),
         0
       ),
     [receivableItems]
@@ -1622,7 +1651,7 @@ export default function OutletBarangMasukDetailPage() {
       receivableItems.reduce(
         (sum, item) =>
           sum +
-          Number(item.qty || 0) *
+          getItemActiveQty(item) *
             Number(item.price || 0),
         0
       ),
@@ -1706,7 +1735,7 @@ export default function OutletBarangMasukDetailPage() {
   // Qty Diterima tetap tidak boleh melebihi Qty Kirim.
   const receiveQtyValid = useMemo(() => {
     return receivableItems.every((item) => {
-      const qtyKirim = Number(item.qty || 0);
+      const qtyKirim = getItemActiveQty(item);
       const qtyDiterima = Number(receivedQty[item.id] ?? 0);
 
       if (!Number.isFinite(qtyDiterima) || qtyDiterima < 0) {
@@ -1874,7 +1903,7 @@ export default function OutletBarangMasukDetailPage() {
     // PURCHASE boleh menerima lebih dari Qty PO.
     // TRANSFER tetap dibatasi maksimal Qty Kirim.
     if (isTransfer) {
-      const maxQty = Number(item.qty || 0);
+      const maxQty = getItemActiveQty(item);
 
       qty = Math.min(
         qty,
@@ -3730,10 +3759,10 @@ export default function OutletBarangMasukDetailPage() {
                       const isVoided =
                         isItemVoided(item);
 
-                      const qtyKirim =
-                        Number(
-                          item.qty || 0
-                        );
+                      const qtyAwal = Math.max(0, Number(item.qty || 0));
+                      const qtyVoid = Math.min(qtyAwal, getItemVoidedQty(item));
+                      const qtyKirim = getItemActiveQty(item);
+                      const isPartialVoid = isItemPartiallyVoided(item);
 
                       const qtyDiterima =
                         isVoided
@@ -3905,6 +3934,21 @@ export default function OutletBarangMasukDetailPage() {
                                     )}
                                   </div>
                                 )}
+
+                                {isPartialVoid && !isVoided && (
+                                  <div className="mt-3 max-w-md rounded-xl border border-amber-200 bg-amber-50 p-3">
+                                    <div className="flex items-center gap-2">
+                                      <AlertTriangle size={14} className="text-amber-600" />
+                                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">
+                                        VOID Sebagian
+                                      </span>
+                                    </div>
+                                    <p className="mt-1 text-[11px] leading-5 text-amber-700">
+                                      Qty {formatNumber(qtyVoid)} di-void. Sisa {formatNumber(qtyKirim)} masih dapat diterima.
+                                    </p>
+                                    {voidReason && <p className="mt-2 text-[10px] font-semibold text-amber-800">Alasan: {voidReason}</p>}
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </td>
@@ -3918,9 +3962,15 @@ export default function OutletBarangMasukDetailPage() {
                               }
                             >
                               {formatNumber(
-                                qtyKirim
+                                isVoided ? qtyAwal : qtyKirim
                               )}
                             </span>
+
+                            {isPartialVoid && !isVoided && (
+                              <div className="mt-1 text-[10px] font-bold text-amber-700">
+                                Dari {formatNumber(qtyAwal)} · VOID {formatNumber(qtyVoid)}
+                              </div>
+                            )}
 
                             {isVoided && (
                               <div className="mt-1">
@@ -3995,9 +4045,7 @@ export default function OutletBarangMasukDetailPage() {
                                     {isPurchase
                                       ? "Purchase Order: "
                                       : "Maks. "}
-                                    {formatNumber(
-                                      qtyKirim
-                                    )}
+                                    {formatNumber(qtyKirim)}
                                     {isPurchase && " · Boleh lebih"}
                                   </div>
 

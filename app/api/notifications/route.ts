@@ -375,11 +375,18 @@ export async function GET() {
           createdAt: true,
           readAt: true,
           whatsappStatus: true,
+          payable: {
+            select: {
+              id: true,
+              purchaseId: true,
+              outletPurchaseId: true,
+            },
+          },
         },
       }),
 
       // -----------------------------------------------------
-      // PURCHASE APPROVAL / TRANSFER RELEASE EVENTS
+      // NOTIFICATION EVENTS
       // -----------------------------------------------------
 
       prisma.notificationEvent.findMany({
@@ -426,6 +433,7 @@ export async function GET() {
         let link = "/purchase";
 
         if (outletPurchase?.id) {
+          // Mention komentar tetap menuju detail Purchase Outlet.
           link = `/outlet/purchase/${outletPurchase.id}`;
         } else if (purchase?.id) {
           link = `/purchase/${purchase.id}`;
@@ -584,10 +592,19 @@ export async function GET() {
         createdAt: reminder.createdAt,
         read: Boolean(reminder.readAt),
         readAt: reminder.readAt,
-        link: "/purchase-payable",
+        link: reminder.payable?.outletPurchaseId
+          ? `/outlet/purchase/${reminder.payable.outletPurchaseId}`
+          : reminder.payable?.purchaseId
+            ? `/purchase/${reminder.payable.purchaseId}`
+            : `/purchase-payable?payableId=${reminder.payable?.id ?? ""}`,
+        purchaseId: reminder.payable?.purchaseId ?? null,
+        outletPurchaseId: reminder.payable?.outletPurchaseId ?? null,
         meta: {
           source: "PAYABLE_REMINDER",
-          payableId: reminder.id,
+          reminderId: reminder.id,
+          payableId: reminder.payable?.id ?? null,
+          purchaseId: reminder.payable?.purchaseId ?? null,
+          outletPurchaseId: reminder.payable?.outletPurchaseId ?? null,
           stage: reminder.stage,
           outstanding: reminder.outstanding,
           dueDate: reminder.dueDate,
@@ -600,31 +617,204 @@ export async function GET() {
     // TRANSFORM EVENT NOTIFICATIONS
     // =======================================================
 
-    const eventNotificationItems = eventNotifications.map(
-      (event) => ({
-        // Keep both identifiers prefixed. The notification API uses the
-        // prefix to distinguish NotificationEvent IDs from numeric IDs in
-        // PurchaseCommentMention / TransferCommentMention tables.
-        id: `event-notification-${event.id}`,
-        mentionId: `event-notification-${event.id}`,
-        notificationId: `event-notification-${event.id}`,
-        type: event.type,
-        title: event.title,
-        message: event.message,
-        description: event.message,
-        createdAt: event.createdAt,
-        read: Boolean(event.readAt),
-        readAt: event.readAt,
-        link: event.link,
-        outletPurchaseId: event.outletPurchaseId,
-        transferId: event.transferId,
-        meta: {
-          source: "NOTIFICATION_EVENT",
-          eventType: event.type,
-        },
-        actor: event.actorId
-          ? { id: event.actorId }
-          : null,
+    const eventNotificationItems = await Promise.all(
+      eventNotifications.map(async (event) => {
+        let resolvedTransferId = event.transferId;
+        let resolvedLink = event.link;
+
+        const eventType = String(
+          event.type ?? ""
+        ).toUpperCase();
+
+        // ---------------------------------------------------
+        // PURCHASE OUTLET APPROVED
+        //
+        // Purchase Outlet yang sudah disetujui harus membuka:
+        // /outlet/barang-masuk/[outletPurchaseId]
+        //
+        // Tidak lagi menuju:
+        // /outlet/purchase/[outletPurchaseId]
+        //
+        // Hanya berlaku untuk event persetujuan Purchase.
+        // ---------------------------------------------------
+
+        const isOutletPurchaseApproval =
+          Boolean(event.outletPurchaseId) &&
+          eventType.includes("PURCHASE") &&
+          (
+            eventType.includes("APPROV") ||
+            eventType.includes("APPROVE")
+          );
+
+        if (isOutletPurchaseApproval) {
+          resolvedLink =
+            `/outlet/barang-masuk/PURCHASE-${event.outletPurchaseId}`;
+        }
+
+        // ---------------------------------------------------
+        // PAYABLE PAYMENT
+        //
+        // Notifikasi pembayaran hutang membuka PO sumber.
+        // ---------------------------------------------------
+
+        if (eventType === "PAYABLE_PAYMENT") {
+          if (event.outletPurchaseId) {
+            resolvedLink =
+              `/outlet/purchase/${event.outletPurchaseId}`;
+          } else if (
+            !resolvedLink ||
+            /^\/purchase-payable(?:[/?#]|$)/i.test(resolvedLink)
+          ) {
+            const parts = String(
+              event.message ?? ""
+            ).split("•");
+
+            const purchaseNumber =
+              parts.length >= 2
+                ? parts[1].trim()
+                : "";
+
+            if (purchaseNumber) {
+              const sourcePurchase =
+                await prisma.purchase.findUnique({
+                  where: {
+                    number: purchaseNumber,
+                  },
+                  select: {
+                    id: true,
+                  },
+                });
+
+              if (sourcePurchase?.id) {
+                resolvedLink =
+                  `/purchase/${sourcePurchase.id}`;
+              }
+            }
+          }
+        }
+
+        // ---------------------------------------------------
+        // DELIVERY RECEIVED
+        //
+        // Kompatibilitas notifikasi lama yang belum memiliki
+        // transferId.
+        // ---------------------------------------------------
+
+        if (
+          eventType === "DELIVERY_RECEIVED" &&
+          !resolvedTransferId
+        ) {
+          let delivery: {
+            id: number;
+            number: string;
+            outletId: number | null;
+          } | null = null;
+
+          const oldSuratJalanMatch = String(
+            event.link ?? ""
+          ).match(
+            /^\/surat-jalan\/(\d+)(?:[/?#]|$)/i
+          );
+
+          if (oldSuratJalanMatch) {
+            const deliveryId = Number(
+              oldSuratJalanMatch[1]
+            );
+
+            if (
+              Number.isInteger(deliveryId) &&
+              deliveryId > 0
+            ) {
+              delivery =
+                await prisma.delivery.findUnique({
+                  where: {
+                    id: deliveryId,
+                  },
+                  select: {
+                    id: true,
+                    number: true,
+                    outletId: true,
+                  },
+                });
+            }
+          }
+
+          // Fallback kedua: cari nomor Delivery dari pesan.
+          if (!delivery) {
+            const deliveryNumberMatch = String(
+              event.message ?? ""
+            ).match(
+              /\bDelivery\s+([A-Za-z0-9._/-]+?)(?:\s|\.|,|$)/i
+            );
+
+            const deliveryNumber =
+              deliveryNumberMatch?.[1]?.trim();
+
+            if (deliveryNumber) {
+              delivery =
+                await prisma.delivery.findFirst({
+                  where: {
+                    number: deliveryNumber,
+                  },
+                  select: {
+                    id: true,
+                    number: true,
+                    outletId: true,
+                  },
+                });
+            }
+          }
+
+          if (delivery?.outletId) {
+            const linkedTransfer =
+              await prisma.outletTransfer.findFirst({
+                where: {
+                  number: `TRF-${delivery.number}`,
+                  outletId: delivery.outletId,
+                },
+                select: {
+                  id: true,
+                },
+              });
+
+            if (linkedTransfer) {
+              resolvedTransferId =
+                linkedTransfer.id;
+
+              resolvedLink =
+                `/outlet/barang-masuk/TRANSFER-${linkedTransfer.id}`;
+            }
+          }
+        }
+
+        // ---------------------------------------------------
+        // RETURN EVENT NOTIFICATION
+        // ---------------------------------------------------
+
+        return {
+          id: `event-notification-${event.id}`,
+          mentionId: `event-notification-${event.id}`,
+          notificationId: `event-notification-${event.id}`,
+          type: event.type,
+          title: event.title,
+          message: event.message,
+          description: event.message,
+          createdAt: event.createdAt,
+          read: Boolean(event.readAt),
+          readAt: event.readAt,
+          link: resolvedLink,
+          outletPurchaseId: event.outletPurchaseId,
+          transferId: resolvedTransferId,
+          meta: {
+            source: "NOTIFICATION_EVENT",
+            eventType: event.type,
+          },
+          actor: event.actorId
+            ? {
+                id: event.actorId,
+              }
+            : null,
+        };
       })
     );
 
@@ -655,7 +845,10 @@ export async function GET() {
       total: notifications.length,
     });
   } catch (error) {
-    console.error("[GET /api/notifications] Error:", error);
+    console.error(
+      "[GET /api/notifications] Error:",
+      error
+    );
 
     return NextResponse.json(
       {
@@ -954,7 +1147,10 @@ export async function POST(request: Request) {
       unreadCount,
     });
   } catch (error) {
-    console.error("[POST /api/notifications] Error:", error);
+    console.error(
+      "[POST /api/notifications] Error:",
+      error
+    );
 
     return NextResponse.json(
       {
@@ -992,9 +1188,6 @@ export async function DELETE(request: Request) {
 
     // -------------------------------------------------------
     // BACA BODY
-    //
-    // Body kosong = bersihkan semua.
-    // Body berisi notificationId = hapus satu.
     // -------------------------------------------------------
 
     const rawBody = await request.text();
@@ -1044,10 +1237,7 @@ export async function DELETE(request: Request) {
 
       let result: { count: number };
 
-      // -----------------------------------------------------
       // EVENT
-      // -----------------------------------------------------
-
       if (type === "EVENT") {
         result = await prisma.notificationEvent.updateMany({
           where: {
@@ -1061,10 +1251,7 @@ export async function DELETE(request: Request) {
         });
       }
 
-      // -----------------------------------------------------
       // PAYABLE REMINDER
-      // -----------------------------------------------------
-
       else if (type === "PAYABLE_REMINDER") {
         result = await prisma.payableReminderLog.updateMany({
           where: {
@@ -1078,10 +1265,7 @@ export async function DELETE(request: Request) {
         });
       }
 
-      // -----------------------------------------------------
       // TRANSFER COMMENT MENTION
-      // -----------------------------------------------------
-
       else if (type === "TRANSFER") {
         result =
           await prisma.outletTransferCommentMention.updateMany({
@@ -1096,10 +1280,7 @@ export async function DELETE(request: Request) {
           });
       }
 
-      // -----------------------------------------------------
       // PURCHASE COMMENT MENTION
-      // -----------------------------------------------------
-
       else {
         result = await prisma.purchaseCommentMention.updateMany({
           where: {
@@ -1113,10 +1294,7 @@ export async function DELETE(request: Request) {
         });
       }
 
-      // -----------------------------------------------------
       // VALIDASI HASIL
-      // -----------------------------------------------------
-
       if (result.count === 0) {
         return NextResponse.json(
           {
@@ -1140,8 +1318,6 @@ export async function DELETE(request: Request) {
 
     // =======================================================
     // DELETE ALL NOTIFICATIONS
-    //
-    // Hanya berjalan jika body kosong / tanpa notificationId.
     // =======================================================
 
     const hiddenAt = new Date();
@@ -1197,7 +1373,10 @@ export async function DELETE(request: Request) {
       message: "Semua notifikasi berhasil dibersihkan.",
     });
   } catch (error) {
-    console.error("[DELETE /api/notifications] Error:", error);
+    console.error(
+      "[DELETE /api/notifications] Error:",
+      error
+    );
 
     return NextResponse.json(
       {

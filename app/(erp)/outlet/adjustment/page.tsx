@@ -427,7 +427,7 @@ export default function OutletAdjustmentPage() {
     try {
       const response =
         await fetch(
-          `/api/master/barang?search=${encodeURIComponent(
+          `/api/master/barang?usedOnly=1&search=${encodeURIComponent(
             keyword
           )}`,
           {

@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
@@ -97,11 +98,16 @@ async function getCurrentUser() {
   }
 }
 
+// =========================================================
+// ACCESS CONTROL PURCHASE PUSAT
+// =========================================================
+
 function canAccessCentralPurchase(role: Role) {
   return (
     role === Role.ADMIN ||
     role === Role.MANAGER ||
-    role === Role.PURCHASING
+    role === Role.PURCHASING ||
+    role === Role.FINANCE
   );
 }
 

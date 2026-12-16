@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { PurchaseStatus } from "@prisma/client";
+import { notifyPurchasePayable } from "@/lib/purchase-payable-notifications";
 
 // =====================================================
 // HELPERS
@@ -1514,6 +1515,18 @@ export async function POST(req: NextRequest) {
     // =====================================================
     // RESPONSE
     // =====================================================
+
+    // Notifikasi hutang baru dikirim setelah transaksi penerimaan commit.
+    if (result.payable && result.purchase?.paymentMethod === "TEMPO") {
+      await notifyPurchasePayable({
+        kind: "CREATED", scope: "CENTRAL",
+        purchaseId: result.purchase.id, purchaseNumber: result.purchase.number,
+        payableId: result.payable.id,
+        supplierName: result.purchase.supplier?.name ?? null,
+        invoiceNumber: result.payable.invoiceNumber ?? null,
+        amount: Number(result.payable.amount ?? 0),
+      });
+    }
 
     return NextResponse.json({
       success: true,

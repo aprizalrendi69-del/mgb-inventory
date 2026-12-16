@@ -130,6 +130,81 @@ function roundQty(
 }
 
 // =====================================================
+// VOID HELPERS
+// =====================================================
+
+/**
+ * Menghitung qty yang masih aktif dan boleh diterima.
+ *
+ * Contoh:
+ *
+ * qty         = 10
+ * voidedQty   = 5
+ * qtyAktif    = 5
+ *
+ * Catatan kompatibilitas:
+ *
+ * Data lama yang memiliki voided=true dan voidedQty=0
+ * dianggap VOID seluruhnya.
+ *
+ * Jika voidedQty > 0, nilai voidedQty menjadi acuan
+ * jumlah yang dibatalkan. Flag voided tidak otomatis
+ * membuat seluruh item dianggap VOID.
+ */
+function getActiveQty(
+  qty: unknown,
+  voidedQty: unknown,
+  voided: boolean
+) {
+  const normalizedQty = toNumber(qty);
+
+  const normalizedVoidedQty =
+    toNumber(voidedQty ?? 0);
+
+  if (
+    !Number.isFinite(normalizedQty) ||
+    normalizedQty < 0
+  ) {
+    throw new Error(
+      "Qty transfer tidak valid"
+    );
+  }
+
+  if (
+    !Number.isFinite(normalizedVoidedQty) ||
+    normalizedVoidedQty < 0
+  ) {
+    throw new Error(
+      "Qty VOID transfer tidak valid"
+    );
+  }
+
+  // Kompatibilitas data lama:
+  // voided=true tetapi belum memiliki voidedQty.
+  if (
+    voided === true &&
+    normalizedVoidedQty === 0
+  ) {
+    return 0;
+  }
+
+  if (
+    normalizedVoidedQty > normalizedQty
+  ) {
+    throw new Error(
+      "Qty VOID tidak boleh lebih besar dari qty kirim"
+    );
+  }
+
+  return roundQty(
+    Math.max(
+      0,
+      normalizedQty - normalizedVoidedQty
+    )
+  );
+}
+
+// =====================================================
 // TYPES
 // =====================================================
 
@@ -149,10 +224,15 @@ type ReceiveItemInput = {
 // OUTLET_ADMIN
 // -> hanya boleh menerima transfer untuk outlet sendiri
 //
-// ITEM VOID
+// ITEM VOID PENUH
 // -> tidak masuk stock
 // -> tidak membuat stock mutation
 // -> receivedQty tidak diubah
+//
+// ITEM VOID SEBAGIAN
+// -> qty aktif tetap boleh diterima
+// -> batas penerimaan = qty - voidedQty
+// -> hanya qty aktif yang masuk stock
 //
 // ITEM NORMAL
 // -> stock outlet bertambah sesuai qty aktual
@@ -170,6 +250,14 @@ type ReceiveItemInput = {
 // input baru      = 5
 //
 // stock bertambah = 2
+//
+// Contoh PARTIAL VOID:
+//
+// qty kirim       = 10
+// voidedQty       = 5
+// qty aktif       = 5
+//
+// qty diterima    = maksimal 5
 //
 // STATUS:
 //
@@ -719,6 +807,8 @@ export async function POST(
             barangId: number;
             barang: string;
             qtyKirim: number;
+            qtyVoid: number;
+            qtyAktif: number;
             qtyDiterima: number;
             qtyBaruMasuk: number;
             stockBefore: number;
@@ -730,6 +820,8 @@ export async function POST(
             barangId: number;
             barang: string;
             qty: number;
+            qtyVoid: number;
+            qtyAktif: number;
             voidedAt: Date | null;
             voidReason: string | null;
           }> = [];
@@ -742,18 +834,72 @@ export async function POST(
             const item of currentItems
           ) {
             // ===============================================
-            // VOID ITEM
+            // QTY KIRIM DAN VOID
+            // ===============================================
+
+            const qtyKirim =
+              toNumber(
+                item.qty
+              );
+
+            if (
+              !Number.isFinite(
+                qtyKirim
+              ) ||
+              qtyKirim <= 0
+            ) {
+              throw new Error(
+                `Qty ${item.barang?.name ?? item.barangId} tidak valid`
+              );
+            }
+
+            const normalizedQtyKirim =
+              roundQty(
+                qtyKirim
+              );
+
+            const rawVoidedQty =
+              roundQty(
+                toNumber(
+                  (item as any).voidedQty ?? 0
+                )
+              );
+
+            if (
+              !Number.isFinite(
+                rawVoidedQty
+              ) ||
+              rawVoidedQty < 0
+            ) {
+              throw new Error(
+                `Qty VOID ${item.barang?.name ?? item.barangId} tidak valid`
+              );
+            }
+
+            const qtyAktif =
+              getActiveQty(
+                normalizedQtyKirim,
+                rawVoidedQty,
+                item.voided === true
+              );
+
+            const qtyVoid =
+              roundQty(
+                normalizedQtyKirim -
+                  qtyAktif
+              );
+
+            // ===============================================
+            // VOID ITEM PENUH
             // ===============================================
 
             if (
-              item.voided === true
+              qtyAktif <= 0
             ) {
               voidItemCount++;
 
               skippedTotalQty +=
-                Number(
-                  item.qty || 0
-                );
+                normalizedQtyKirim;
 
               voidItems.push({
                 itemId:
@@ -767,9 +913,13 @@ export async function POST(
                   `Barang ${item.barangId}`,
 
                 qty:
-                  Number(
-                    item.qty || 0
-                  ),
+                  normalizedQtyKirim,
+
+                qtyVoid:
+                  qtyVoid,
+
+                qtyAktif:
+                  0,
 
                 voidedAt:
                   item.voidedAt,
@@ -805,22 +955,22 @@ export async function POST(
             }
 
             // ===============================================
-            // QTY KIRIM
+            // PREVIOUS RECEIVED
             // ===============================================
 
-            const qtyKirim =
+            const previousReceivedQty =
               toNumber(
-                item.qty
+                item.receivedQty
               );
 
             if (
               !Number.isFinite(
-                qtyKirim
+                previousReceivedQty
               ) ||
-              qtyKirim <= 0
+              previousReceivedQty < 0
             ) {
               throw new Error(
-                `Qty ${item.barang.name} tidak valid`
+                `Qty diterima sebelumnya untuk ${item.barang.name} tidak valid`
               );
             }
 
@@ -843,33 +993,8 @@ export async function POST(
             }
 
             // ===============================================
-            // PREVIOUS RECEIVED
-            // ===============================================
-
-            const previousReceivedQty =
-              toNumber(
-                item.receivedQty
-              );
-
-            if (
-              !Number.isFinite(
-                previousReceivedQty
-              ) ||
-              previousReceivedQty < 0
-            ) {
-              throw new Error(
-                `Qty diterima sebelumnya untuk ${item.barang.name} tidak valid`
-              );
-            }
-
-            // ===============================================
             // NORMALIZE
             // ===============================================
-
-            const normalizedQtyKirim =
-              roundQty(
-                qtyKirim
-              );
 
             const normalizedPrevious =
               roundQty(
@@ -880,6 +1005,19 @@ export async function POST(
               roundQty(
                 requestedQty
               );
+
+            // ===============================================
+            // PREVIOUS RECEIVED CANNOT EXCEED ACTIVE QTY
+            // ===============================================
+
+            if (
+              normalizedPrevious >
+              qtyAktif
+            ) {
+              throw new Error(
+                `Qty yang sudah diterima untuk ${item.barang.name} melebihi qty aktif setelah VOID (${qtyAktif}). Periksa riwayat penerimaan dan VOID item ini.`
+              );
+            }
 
             // ===============================================
             // REQUEST CANNOT DECREASE
@@ -895,15 +1033,15 @@ export async function POST(
             }
 
             // ===============================================
-            // REQUEST CANNOT EXCEED SENT QTY
+            // REQUEST CANNOT EXCEED ACTIVE QTY
             // ===============================================
 
             if (
               normalizedRequested >
-              normalizedQtyKirim
+              qtyAktif
             ) {
               throw new Error(
-                `Qty diterima ${item.barang.name} tidak boleh lebih besar dari qty kirim (${normalizedQtyKirim})`
+                `Qty diterima ${item.barang.name} tidak boleh lebih besar dari qty aktif setelah VOID (${qtyAktif})`
               );
             }
 
@@ -912,7 +1050,7 @@ export async function POST(
             // ===============================================
 
             totalActiveQty +=
-              normalizedQtyKirim;
+              qtyAktif;
 
             // ===============================================
             // QTY BARU MASUK
@@ -1178,7 +1316,7 @@ export async function POST(
 
             if (
               normalizedRequested >=
-              normalizedQtyKirim
+              qtyAktif
             ) {
               receivedItemCount++;
             } else if (
@@ -1203,6 +1341,12 @@ export async function POST(
                 qtyKirim:
                   normalizedQtyKirim,
 
+                qtyVoid:
+                  qtyVoid,
+
+                qtyAktif:
+                  qtyAktif,
+
                 qtyDiterima:
                   normalizedRequested,
 
@@ -1212,6 +1356,45 @@ export async function POST(
                 stockBefore,
 
                 stockAfter,
+              });
+            }
+
+            // ===============================================
+            // TRACKING PARTIAL VOID
+            // ===============================================
+
+            if (
+              qtyVoid > 0
+            ) {
+              voidItemCount++;
+
+              skippedTotalQty +=
+                qtyVoid;
+
+              voidItems.push({
+                itemId:
+                  item.id,
+
+                barangId:
+                  item.barangId,
+
+                barang:
+                  item.barang.name,
+
+                qty:
+                  normalizedQtyKirim,
+
+                qtyVoid:
+                  qtyVoid,
+
+                qtyAktif:
+                  qtyAktif,
+
+                voidedAt:
+                  item.voidedAt,
+
+                voidReason:
+                  item.voidReason,
               });
             }
           }
@@ -1245,6 +1428,7 @@ export async function POST(
                   qty: true,
                   receivedQty: true,
                   voided: true,
+                  voidedQty: true,
                 },
 
                 orderBy: {
@@ -1265,23 +1449,34 @@ export async function POST(
 
           let finalTotalQty = 0;
           let finalTotalReceivedQty = 0;
+          let finalTotalActiveQty = 0;
+          let finalTotalVoidedQty = 0;
 
           let activeItemCount = 0;
 
           for (
             const item of finalItems
           ) {
-            if (
-              item.voided === true
-            ) {
-              continue;
-            }
-
-            activeItemCount++;
-
             const qty =
               Number(
                 item.qty || 0
+              );
+
+            const voidedQty =
+              Number(
+                item.voidedQty ?? 0
+              );
+
+            const qtyAktif =
+              getActiveQty(
+                qty,
+                voidedQty,
+                item.voided === true
+              );
+
+            const qtyVoid =
+              roundQty(
+                qty - qtyAktif
               );
 
             const received =
@@ -1311,11 +1506,41 @@ export async function POST(
               );
             }
 
+            if (
+              received > qtyAktif
+            ) {
+              throw new Error(
+                `Qty diterima item ${item.id} melebihi qty aktif setelah VOID`
+              );
+            }
+
             finalTotalQty +=
               qty;
 
+            finalTotalVoidedQty +=
+              qtyVoid;
+
+            finalTotalActiveQty +=
+              qtyAktif;
+
             finalTotalReceivedQty +=
               received;
+
+            // ===============================================
+            // FULL VOID ITEM
+            // ===============================================
+
+            if (
+              qtyAktif <= 0
+            ) {
+              continue;
+            }
+
+            activeItemCount++;
+
+            // ===============================================
+            // RECEIVED CHECK
+            // ===============================================
 
             if (
               received > 0
@@ -1325,7 +1550,7 @@ export async function POST(
 
             if (
               received <
-              qty
+              qtyAktif
             ) {
               allActiveFullyReceived =
                 false;
@@ -1430,6 +1655,16 @@ export async function POST(
                 totalReceivedAfter
               ),
 
+            finalTotalActiveQty:
+              roundQty(
+                finalTotalActiveQty
+              ),
+
+            finalTotalVoidedQty:
+              roundQty(
+                finalTotalVoidedQty
+              ),
+
             finalStatus,
 
             transactionDate:
@@ -1441,6 +1676,93 @@ export async function POST(
           };
         }
       );
+
+    // =====================================================
+    // SINKRONISASI DELIVERY ORDER + DELIVERY REQUEST
+    // =====================================================
+
+    let linkedDelivery: any = null;
+    const remarksText = String(transfer.remarks ?? "").trim();
+    const linkedDeliveryNumberFromRemarks =
+      remarksText.match(/^pengiriman\s+dari\s+gudang(?:\s+pusat)?\s*-\s*(.+)$/i)?.[1]?.trim() ??
+      remarksText.match(/^pengiriman\s+(.+?)\s+dari\s+gudang(?:\s+pusat)?$/i)?.[1]?.trim() ??
+      null;
+
+    // Nomor transfer yang dibuat oleh release Delivery selalu TRF-{nomor DO}.
+    // Ini menjadi kunci utama karena remarks manual bisa berisi catatan bebas.
+    const linkedDeliveryNumberFromTransfer = String(transfer.number ?? "")
+      .trim()
+      .match(/^TRF-(.+)$/i)?.[1]?.trim() ?? null;
+    const linkedDeliveryNumber =
+      linkedDeliveryNumberFromTransfer || linkedDeliveryNumberFromRemarks;
+
+    if (linkedDeliveryNumber) {
+      linkedDelivery = await prisma.delivery.findFirst({
+        where: {
+          number: linkedDeliveryNumber,
+          outletId: transfer.outletId,
+        },
+        select: { id: true, number: true, outletId: true, status: true },
+      });
+    }
+
+    if (linkedDelivery) {
+      const receivedAt = new Date();
+      await prisma.$transaction(async (tx) => {
+        if (result.finalStatus === OutletTransferStatus.RECEIVED) {
+          await tx.delivery.update({
+            where: { id: linkedDelivery.id },
+            data: { status: "DELIVERED" },
+          });
+          await tx.deliveryRequest.updateMany({
+            where: { deliveryId: linkedDelivery.id },
+            data: { status: "COMPLETED" },
+          });
+        }
+
+        await tx.suratJalan.updateMany({
+          where: { deliveryId: linkedDelivery.id },
+          data: {
+            receiver: user.fullname || user.username || "User Outlet",
+            receiveDate: receivedAt,
+          },
+        });
+      });
+
+      // Notifikasi hanya untuk Admin dan Gudang pusat.
+      // Kegagalan notifikasi tidak membatalkan penerimaan stok.
+      try {
+        const centralUsers = await prisma.user.findMany({
+          where: {
+            active: true,
+            role: { in: ["ADMIN", "GUDANG"] },
+          },
+          select: { id: true },
+        });
+
+        if (centralUsers.length > 0) {
+          await prisma.notificationEvent.createMany({
+            data: centralUsers.map((target) => ({
+              userId: target.id,
+              actorId: user.id,
+              type: "DELIVERY_RECEIVED",
+              title: "Barang Diterima Outlet",
+              message: result.finalStatus === OutletTransferStatus.RECEIVED
+                ? `Outlet ${transfer.outlet.name} telah menerima seluruh barang Delivery ${linkedDelivery.number}.`
+                : `Outlet ${transfer.outlet.name} telah menerima sebagian barang Delivery ${linkedDelivery.number}.`,
+              // Simpan ID OutletTransfer secara eksplisit. Header menggunakan
+              // transferId untuk membuka halaman detail Barang Masuk Outlet.
+              // Jangan gunakan linkedDelivery.id karena itu ID Delivery,
+              // bukan ID dokumen OutletTransfer.
+              transferId: transfer.id,
+              link: `/outlet/barang-masuk/TRANSFER-${transfer.id}`,
+            })),
+          });
+        }
+      } catch (notificationError) {
+        console.error("DELIVERY RECEIVED NOTIFICATION ERROR:", notificationError);
+      }
+    }
 
     // =====================================================
     // SUCCESS MESSAGE
@@ -1520,6 +1842,12 @@ export async function POST(
         totalReceivedAfter:
           result.totalReceivedAfter,
 
+        totalActiveQtyFinal:
+          result.finalTotalActiveQty,
+
+        totalVoidedQtyFinal:
+          result.finalTotalVoidedQty,
+
         receivedItems:
           result.receivedItems,
 
@@ -1560,6 +1888,9 @@ export async function POST(
       "Anda tidak boleh menerima",
       "Selisih qty penerimaan",
       "belum memiliki tanggal transaksi",
+      "Qty VOID",
+      "Qty yang sudah diterima",
+      "Qty diterima item",
     ];
 
     const isBusinessError =

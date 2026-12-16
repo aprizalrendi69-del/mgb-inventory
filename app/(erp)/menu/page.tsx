@@ -815,7 +815,7 @@ export default function MenuPage() {
             cache: "no-store",
           }),
 
-          fetch("/api/master/barang", {
+          fetch("/api/master/barang?usedOnly=1", {
             cache: "no-store",
           }),
 

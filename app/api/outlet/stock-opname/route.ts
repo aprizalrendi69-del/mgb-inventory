@@ -194,7 +194,6 @@ async function getTransactedBarangIds(outletId: number) {
     outletStockOuts,
     stockMutations,
     deliveryItems,
-    deliveryRequestItems,
     outletAdjustmentItems,
     manufactureOrderItems,
     cuttingProcesses,
@@ -202,262 +201,162 @@ async function getTransactedBarangIds(outletId: number) {
     stockWastes,
     wasteDocumentItems,
   ] = await Promise.all([
-    // Pembelian outlet.
+    // Pembelian outlet yang sudah benar-benar diterima.
     prisma.outletPurchaseItem.findMany({
       where: {
-        purchase: {
-          is: { outletId },
-        },
+        purchase: { is: { outletId } },
+        receivedQty: { gt: 0 },
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
 
-    // Penerimaan barang dari supplier.
+    // Penerimaan supplier yang sudah tercatat sebagai receipt.
     prisma.outletReceiptItem.findMany({
-      where: {
-        receipt: {
-          is: { outletId },
-        },
-      },
-      select: {
-        barangId: true,
-      },
+      where: { receipt: { is: { outletId } } },
+      select: { barangId: true },
     }),
 
-    // Penjualan barang outlet.
+    // Penjualan yang sudah dibayar; penjualan VOID tidak dihitung.
     prisma.outletSaleItem.findMany({
       where: {
-        sale: {
-          is: { outletId },
-        },
-        barangId: {
-          not: null,
-        },
+        sale: { is: { outletId, status: "PAID" } },
+        barangId: { not: null },
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
 
-    // Transfer antar outlet, termasuk barang yang pernah dikirim
-    // atau diterima oleh outlet tujuan.
+    // Transfer antar-outlet:
+    // - sumber: barang sudah keluar saat transfer dikirim;
+    // - tujuan: barang baru dihitung setelah ada qty yang diterima.
     prisma.outletTransferItem.findMany({
       where: {
-        transfer: {
-          is: { outletId },
-        },
+        voided: false,
+        OR: [
+          { transfer: { is: { sourceOutletId: outletId } } },
+          {
+            transfer: { is: { outletId } },
+            receivedQty: { gt: 0 },
+          },
+        ],
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
 
-    // Transfer dari gudang pusat ke outlet.
+    // Transfer Gudang Pusat ke outlet yang sudah diterima sebagian/penuh.
     prisma.outletWarehouseTransferItem.findMany({
       where: {
         transfer: {
-          is: { outletId },
+          is: {
+            outletId,
+            status: { in: ["PARTIAL", "RECEIVED"] },
+          },
         },
+        receivedQty: { gt: 0 },
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
 
-    // Pengeluaran stok outlet.
+    // Pengeluaran stok outlet yang sudah disetujui.
     prisma.outletStockOut.findMany({
-      where: {
-        outletId,
-      },
-      select: {
-        barangId: true,
-      },
+      where: { outletId, status: "APPROVED" },
+      select: { barangId: true },
     }),
 
-    // Mutasi stok yang tercatat atas outlet.
+    // Ledger mutasi adalah sumber utama untuk semua gerakan stok outlet.
     prisma.stockMutation.findMany({
-      where: {
-        outletId,
-      },
-      select: {
-        barangId: true,
-      },
+      where: { outletId },
+      select: { barangId: true },
     }),
 
-    // Delivery yang terhubung ke outlet.
+    // Barang keluar melalui delivery yang sudah selesai; item void dikecualikan.
     prisma.deliveryItem.findMany({
       where: {
+        voided: false,
         delivery: {
-          is: { outletId },
+          is: { outletId, status: "DELIVERED" },
         },
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
 
-    // Permintaan barang outlet.
-    prisma.deliveryRequestItem.findMany({
-      where: {
-        deliveryRequest: {
-          is: { outletId },
-        },
-      },
-      select: {
-        barangId: true,
-      },
-    }),
-
-    // Penyesuaian stok outlet.
+    // Adjustment hanya dihitung setelah disetujui, bukan saat masih draft.
     prisma.outletAdjustmentItem.findMany({
       where: {
-        adjustment: {
-          is: { outletId },
-        },
+        adjustment: { is: { outletId, status: "APPROVED" } },
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
 
-    // Pemakaian barang pada proses produksi outlet.
+    // Pemakaian bahan produksi yang sudah selesai dan benar-benar terpakai.
     prisma.manufactureOrderItem.findMany({
       where: {
-        order: {
-          is: { outletId },
-        },
+        order: { is: { outletId, status: "COMPLETED" } },
+        actualQty: { gt: 0 },
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
 
-    // Barang input pada proses cutting.
+    // Cutting: barang input merupakan transaksi pemakaian stok.
     prisma.cuttingProcess.findMany({
-      where: {
-        outletId,
-      },
-      select: {
-        inputBarangId: true,
-      },
+      where: { outletId },
+      select: { inputBarangId: true },
     }),
 
-    // Barang hasil/output proses cutting.
+    // Cutting: seluruh barang output/byproduct yang dihasilkan.
     prisma.cuttingProcessLine.findMany({
-      where: {
-        process: {
-          is: { outletId },
-        },
-      },
-      select: {
-        barangId: true,
-      },
+      where: { process: { is: { outletId } } },
+      select: { barangId: true },
     }),
 
-    // Waste outlet yang dibuat oleh user yang terhubung
-    // ke outlet tersebut.
+    // Waste hanya dihitung jika sudah disetujui.
     prisma.stockWaste.findMany({
       where: {
-        user: {
-          is: { outletId },
-        },
+        status: "APPROVED",
+        user: { is: { outletId } },
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
 
-    // Detail dokumen waste yang terhubung dengan StockWaste
-    // milik user outlet.
+    // Detail waste yang sudah disetujui dan berasal dari user outlet terkait.
     prisma.wasteDocumentItem.findMany({
       where: {
         document: {
           is: {
+            status: "APPROVED",
             stockWaste: {
               is: {
-                user: {
-                  is: { outletId },
-                },
+                user: { is: { outletId } },
               },
             },
           },
         },
       },
-      select: {
-        barangId: true,
-      },
+      select: { barangId: true },
     }),
   ]);
 
   const ids = new Set<number>();
+  const add = (value: unknown) => {
+    const id = Number(value);
+    if (Number.isInteger(id) && id > 0) ids.add(id);
+  };
 
-  for (const item of outletPurchaseItems) {
-    ids.add(Number(item.barangId));
-  }
+  for (const item of outletPurchaseItems) add(item.barangId);
+  for (const item of outletReceiptItems) add(item.barangId);
+  for (const item of outletSaleItems) add(item.barangId);
+  for (const item of outletTransferItems) add(item.barangId);
+  for (const item of outletWarehouseTransferItems) add(item.barangId);
+  for (const item of outletStockOuts) add(item.barangId);
+  for (const item of stockMutations) add(item.barangId);
+  for (const item of deliveryItems) add(item.barangId);
+  for (const item of outletAdjustmentItems) add(item.barangId);
+  for (const item of manufactureOrderItems) add(item.barangId);
+  for (const item of cuttingProcesses) add(item.inputBarangId);
+  for (const item of cuttingProcessLines) add(item.barangId);
+  for (const item of stockWastes) add(item.barangId);
+  for (const item of wasteDocumentItems) add(item.barangId);
 
-  for (const item of outletReceiptItems) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of outletSaleItems) {
-    if (item.barangId != null) {
-      ids.add(Number(item.barangId));
-    }
-  }
-
-  for (const item of outletTransferItems) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of outletWarehouseTransferItems) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of outletStockOuts) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of stockMutations) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of deliveryItems) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of deliveryRequestItems) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of outletAdjustmentItems) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of manufactureOrderItems) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of cuttingProcesses) {
-    ids.add(Number(item.inputBarangId));
-  }
-
-  for (const item of cuttingProcessLines) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of stockWastes) {
-    ids.add(Number(item.barangId));
-  }
-
-  for (const item of wasteDocumentItems) {
-    ids.add(Number(item.barangId));
-  }
-
-  return Array.from(ids).filter(
-    (id) => Number.isInteger(id) && id > 0
-  );
+  return Array.from(ids);
 }
 
 // GET: daftar dokumen + stok master outlet aktif + detail dokumen terpilih.
@@ -734,61 +633,48 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Ambil Master Barang Outlet aktif.
-    const masters = await prisma.outletBarang.findMany({
-      where: {
-        outletId: outlet.id,
-        aktif: true,
-      },
-      select: {
-        barangId: true,
-      },
-    });
+    // Susun snapshot hanya dari barang yang benar-benar pernah terlibat
+    // dalam transaksi persediaan outlet ini. Tidak menggunakan seluruh master
+    // barang dan tidak membatasi status aktif master, karena barang historis
+    // tetap perlu dihitung walaupun sekarang dinonaktifkan.
+    const transactedBarangIds = await getTransactedBarangIds(outlet.id);
 
-    const masterBarangIds = Array.from(
-      new Set(
-        masters
-          .map((x) => Number(x.barangId))
-          .filter(
-            (id) => Number.isInteger(id) && id > 0
-          )
-      )
-    );
-
-    if (!masterBarangIds.length) {
+    if (!transactedBarangIds.length) {
       return NextResponse.json(
         {
           success: false,
           message:
-            "Master Barang Outlet aktif masih kosong. Tambahkan barang terlebih dahulu.",
+            "Belum ada riwayat transaksi persediaan pada outlet ini. Dokumen Stock Opname belum dapat dibuat.",
+          meta: {
+            transactionBarangCount: 0,
+            itemCount: 0,
+          },
         },
         { status: 400 }
       );
     }
 
-    // Ambil seluruh barang yang pernah memiliki transaksi outlet.
-    const transactedBarangIds =
-      await getTransactedBarangIds(outlet.id);
+    // Pastikan ID masih merujuk ke master Barang yang valid. Tidak ada filter
+    // active/OutletBarang aktif agar riwayat barang lama tidak hilang.
+    const existingBarangs = await prisma.barang.findMany({
+      where: {
+        id: { in: transactedBarangIds },
+      },
+      select: { id: true },
+    });
 
-    const transactedSet = new Set(
-      transactedBarangIds
-    );
-
-    // Irisan Master Outlet aktif dengan barang yang pernah bertransaksi.
-    const validBarangIds = masterBarangIds
-      .filter((id) => transactedSet.has(id))
-      .sort((a, b) => a - b);
+    const validBarangIds = Array.from(
+      new Set(existingBarangs.map((item) => Number(item.id)))
+    ).sort((a, b) => a - b);
 
     if (!validBarangIds.length) {
       return NextResponse.json(
         {
           success: false,
           message:
-            "Belum ada barang Master Outlet aktif yang memiliki riwayat transaksi. Barang yang belum pernah bertransaksi tidak dimasukkan ke Stock Opname.",
+            "Riwayat transaksi ditemukan, tetapi tidak ada master barang valid yang dapat dimasukkan ke Stock Opname.",
           meta: {
-            masterBarangCount: masterBarangIds.length,
-            transactedBarangCount:
-              transactedBarangIds.length,
+            transactionBarangCount: transactedBarangIds.length,
             itemCount: 0,
           },
         },
@@ -867,9 +753,7 @@ export async function POST(req: NextRequest) {
         data: created,
         meta: {
           status: "DRAFT",
-          masterBarangCount: masterBarangIds.length,
-          transactedBarangCount:
-            transactedBarangIds.length,
+          transactionBarangCount: validBarangIds.length,
           itemCount: created.items.length,
           stockChanged: false,
         },

@@ -264,11 +264,11 @@ export function exportSuratJalanPDF(data: any) {
     : [];
 
   const activeItems = items.filter(
-    (item: any) => !item?.voided
+    (item: any) => Number(item?.qty ?? 0) - Number(item?.voidedQty ?? (item?.voided ? item.qty : 0)) > 0.000001
   );
 
   const voidItems = items.filter(
-    (item: any) => Boolean(item?.voided)
+    (item: any) => Number(item?.voidedQty ?? (item?.voided ? item.qty : 0)) > 0
   );
 
   // =========================================================
@@ -277,7 +277,7 @@ export function exportSuratJalanPDF(data: any) {
 
   const total = activeItems.reduce(
     (acc: number, item: any) => {
-      const qty = Number(item?.qty ?? 0);
+      const qty = Math.max(0, Number(item?.qty ?? 0) - Number(item?.voidedQty ?? (item?.voided ? item.qty : 0)));
       const price = Number(item?.price ?? 0);
 
       const subtotal =
@@ -293,13 +293,13 @@ export function exportSuratJalanPDF(data: any) {
 
   const activeQty = activeItems.reduce(
     (acc: number, item: any) =>
-      acc + Number(item?.qty ?? 0),
+      acc + Math.max(0, Number(item?.qty ?? 0) - Number(item?.voidedQty ?? (item?.voided ? item.qty : 0))),
     0
   );
 
   const voidQty = voidItems.reduce(
     (acc: number, item: any) =>
-      acc + Number(item?.qty ?? 0),
+      acc + Number(item?.voidedQty ?? (item?.voided ? item.qty : 0)),
     0
   );
 
@@ -1010,25 +1010,16 @@ export function exportSuratJalanPDF(data: any) {
               item: any,
               index: number
             ) => {
-              const qty =
-                Number(
-                  item?.qty ?? 0
-                );
+              const qty = Math.max(0,
+                Number(item?.qty ?? 0) - Number(item?.voidedQty ?? (item?.voided ? item.qty : 0))
+              );
 
               const price =
                 Number(
                   item?.price ?? 0
                 );
 
-              const subtotal =
-                item?.subtotal != null &&
-                Number(
-                  item.subtotal
-                ) > 0
-                  ? Number(
-                      item.subtotal
-                    )
-                  : qty * price;
+              const subtotal = qty * price;
 
               return [
                 String(index + 1),
@@ -1078,7 +1069,7 @@ export function exportSuratJalanPDF(data: any) {
 
       // VOID ROW
 
-      if (item?.voided) {
+      if (Number(item?.voidedQty ?? (item?.voided ? item.qty : 0)) > 0) {
         hookData.cell.styles.fillColor =
           COLORS.dangerLight;
 
@@ -1157,7 +1148,7 @@ export function exportSuratJalanPDF(data: any) {
       const item =
         items[rowIndex];
 
-      if (!item?.voided) {
+      if (Number(item?.voidedQty ?? (item?.voided ? item.qty : 0)) <= 0) {
         return;
       }
 
@@ -1171,7 +1162,7 @@ export function exportSuratJalanPDF(data: any) {
       );
 
       doc.text(
-        "VOID",
+        `VOID ${Number(item?.voidedQty ?? (item?.voided ? item.qty : 0)).toLocaleString("id-ID")}`,
         cell.x +
           cell.width -
           2,

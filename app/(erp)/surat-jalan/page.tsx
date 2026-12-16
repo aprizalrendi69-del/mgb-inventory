@@ -398,6 +398,8 @@ export default function SuratJalanPage() {
         "PROCESS",
         "PROCESSING",
         "DIKIRIM",
+        "RELEASED",
+        "PARTIAL",
       ].includes(String(item.status ?? "").toUpperCase())
   ).length;
 
@@ -501,8 +503,10 @@ export default function SuratJalanPage() {
   function getStatusLabel(value: any) {
     const current = String(value || "").toUpperCase();
 
-    if (current === "DELIVERED") return "Delivered";
-    if (current === "RECEIVED") return "Received";
+    if (current === "RELEASED") return "Dalam Pengiriman";
+    if (current === "PARTIAL") return "Diterima Sebagian";
+    if (current === "DELIVERED") return "Diterima";
+    if (current === "RECEIVED") return "Diterima";
     if (current === "SELESAI") return "Selesai";
     if (current === "PENDING") return "Pending";
     if (current === "PROCESS") return "Process";
@@ -543,6 +547,8 @@ export default function SuratJalanPage() {
         "PROCESS",
         "PROCESSING",
         "DIKIRIM",
+        "RELEASED",
+        "PARTIAL",
       ].includes(current)
     ) {
       return (

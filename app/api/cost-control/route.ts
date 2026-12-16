@@ -669,6 +669,22 @@ export async function GET(
         )
       );
 
+    // Net Sales tersimpan menjadi sumber nilai default per outlet/periode.
+    // Input yang dikirim frontend tetap dapat meng-override untuk simulasi,
+    // tetapi nilai tersimpan tidak pernah bercampur antarperiode.
+    const salesPeriodDate = new Date(`${month}-01T00:00:00.000Z`);
+    const savedSalesRows = await prisma.netSalesRecord.findMany({
+      where: {
+        periodDate: salesPeriodDate,
+        ...(!outletAdmin && requestedOutlet > 0 ? { outletId: requestedOutlet } : {}),
+      },
+      select: { outletId: true, netSales: true },
+    });
+    const savedSalesByOutlet: Record<string, number> = {};
+    for (const row of savedSalesRows) {
+      savedSalesByOutlet[String(row.outletId)] = num(row.netSales);
+    }
+
     /*
      * =======================================================
      * RESOLVE OUTLET
@@ -1935,14 +1951,10 @@ export async function GET(
          */
 
         const outletSales =
-          salesByOutlet[
-            String(
-              outlet.id
-            )
-          ] ??
-          (allowedOutletId > 0
-            ? oldNetSales
-            : 0);
+          Object.prototype.hasOwnProperty.call(salesByOutlet, String(outlet.id))
+            ? num(salesByOutlet[String(outlet.id)])
+            : (savedSalesByOutlet[String(outlet.id)] ??
+                (allowedOutletId > 0 ? oldNetSales : 0));
 
         /*
          * TOTAL
@@ -2410,14 +2422,10 @@ export async function GET(
        */
 
       const outletNetSales =
-        salesByOutlet[
-          String(
-            outlet.id
-          )
-        ] ??
-        (allowedOutletId > 0
-          ? oldNetSales
-          : 0);
+        Object.prototype.hasOwnProperty.call(salesByOutlet, String(outlet.id))
+          ? num(salesByOutlet[String(outlet.id)])
+          : (savedSalesByOutlet[String(outlet.id)] ??
+              (allowedOutletId > 0 ? oldNetSales : 0));
 
       /*
        * =====================================================

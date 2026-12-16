@@ -1486,8 +1486,8 @@ export async function POST(req: NextRequest) {
                 : `Purchase Outlet${outletName ? ` ${outletName}` : ""}`;
 
               const notificationLink = isOutletPurchase
-                ? `/purchase-payable?outletPurchaseId=${currentPayable.outletPurchase!.id}`
-                : "/purchase-payable";
+                ? `/outlet/purchase/${currentPayable.outletPurchase!.id}`
+                : `/purchase/${currentPayable.purchase!.id}`;
 
               await tx.notificationEvent.createMany({
                 data: notificationRecipients.map(

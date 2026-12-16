@@ -82,7 +82,7 @@ export default function PurchaseOutletNewPage() {
             cache: "no-store",
           }),
 
-          fetch("/api/master/barang?search=", {
+          fetch("/api/master/barang?usedOnly=1&search=", {
             cache: "no-store",
           }),
         ]);

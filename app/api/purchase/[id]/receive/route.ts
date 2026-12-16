@@ -161,26 +161,11 @@ export async function POST(
       );
     }
 
-    const body = await req.json();
-
-    const receiveItems = body.items;
-
-    if (
-      !Array.isArray(receiveItems) ||
-      receiveItems.length === 0
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Item receive kosong",
-        },
-        { status: 400 }
-      );
-    }
-
     // =====================================================
-    // AMBIL PURCHASE
+    // AMBIL PURCHASE SEBELUM VALIDASI PAYLOAD
     // =====================================================
+    // Status RECEIVED dari versi sebelumnya perlu direkonsiliasi
+    // tanpa membuat Receipt / menambah stok untuk kedua kalinya.
 
     const purchase =
       await prisma.purchase.findUnique({
@@ -208,15 +193,93 @@ export async function POST(
     }
 
     // =====================================================
-    // CEK STATUS
+    // REKONSILIASI STATUS RECEIVED LAMA
     // =====================================================
-
+    // Versi sebelumnya menyimpan semua PO yang selesai diterima
+    // sebagai RECEIVED. Untuk PO non-TEMPO, status harus COMPLETED.
+    // Cabang ini hanya memperbaiki status; tidak menyentuh stok,
+    // Receipt, ReceiptItem, BatchStock, atau riwayat transaksi.
     if (purchase.status === "RECEIVED") {
+      const allReceived =
+        purchase.items.length > 0 &&
+        purchase.items.every(
+          (item) =>
+            Number(item.receivedQty ?? 0) + 0.000001 >=
+            Number(item.qty ?? 0)
+        );
+
+      if (!allReceived) {
+        return NextResponse.json(
+          {
+            success: false,
+            message:
+              "Status Purchase sudah RECEIVED, tetapi masih ada qty barang yang belum terpenuhi. Periksa rincian penerimaan PO.",
+          },
+          { status: 409 }
+        );
+      }
+
+      const isTempo =
+        String(purchase.paymentMethod ?? "").trim().toUpperCase() === "TEMPO";
+
+      let nextStatus: "RECEIVED" | "COMPLETED" = "RECEIVED";
+
+      if (!isTempo) {
+        nextStatus = "COMPLETED";
+      } else {
+        const payable = await prisma.purchasePayable.findUnique({
+          where: { purchaseId: purchase.id },
+          select: { outstanding: true, status: true },
+        });
+        const outstanding = Number(payable?.outstanding ?? 0);
+        const payableStatus = String(payable?.status ?? "").trim().toUpperCase();
+        if (
+          payable &&
+          outstanding <= 0.01 &&
+          ["PAID", "LUNAS", "SETTLED"].includes(payableStatus)
+        ) {
+          nextStatus = "COMPLETED";
+        }
+      }
+
+      if (purchase.status !== nextStatus) {
+        await prisma.purchase.update({
+          where: { id: purchase.id },
+          data: { status: nextStatus },
+        });
+      }
+
+      return NextResponse.json({
+        success: true,
+        message:
+          nextStatus === "COMPLETED"
+            ? "Status Purchase berhasil diperbarui menjadi COMPLETED. Tidak ada stok yang ditambahkan ulang."
+            : "Barang sudah diterima. Purchase TEMPO menunggu pelunasan.",
+        data: { purchaseId: purchase.id, status: nextStatus },
+      });
+    }
+
+    if (purchase.status === "COMPLETED") {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Purchase sudah selesai diterima",
+          message: "Purchase sudah COMPLETED.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // =====================================================
+    // VALIDASI PAYLOAD RECEIVE
+    // =====================================================
+    const body = await req.json();
+    const receiveItems = body.items;
+
+    if (!Array.isArray(receiveItems) || receiveItems.length === 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Item receive kosong",
         },
         { status: 400 }
       );
@@ -789,26 +852,52 @@ export async function POST(
           }
 
           const allReceived =
+            updatedPurchase.items.length > 0 &&
             updatedPurchase.items.every(
               (item) =>
-                Number(
-                  item.receivedQty || 0
-                ) >=
-                Number(
-                  item.qty || 0
-                )
+                Number(item.receivedQty ?? 0) + 0.000001 >=
+                Number(item.qty ?? 0)
             );
 
           if (allReceived) {
-            await tx.purchase.update({
-              where: {
-                id:
-                  purchase.id,
-              },
+            const currentPurchase = await tx.purchase.findUnique({
+              where: { id: purchase.id },
+              include: { payable: true },
+            });
 
+            const paidAggregate = await tx.payment.aggregate({
+              where: {
+                purchaseId: purchase.id,
+                status: "PAID",
+              },
+              _sum: { amount: true },
+            });
+
+            const totalPaid = Number(paidAggregate._sum.amount ?? 0);
+            const payableOutstanding = Number(
+              currentPurchase?.payable?.outstanding ?? 0
+            );
+            const payableStatus = String(
+              currentPurchase?.payable?.status ?? ""
+            ).toUpperCase();
+
+            const isTempo =
+              String(purchase.paymentMethod ?? "").toUpperCase() === "TEMPO";
+
+            // Purchase non-TEMPO (CASH / TRANSFER / COD / CBD)
+            // dianggap dibayar langsung sesuai metode PO.
+            // Setelah seluruh barang diterima, status langsung COMPLETED.
+            // Hanya TEMPO yang menunggu pelunasan Purchase Payable.
+            const isFullyPaid = isTempo
+              ? Boolean(currentPurchase?.payable) &&
+                payableOutstanding <= 0.01 &&
+                ["PAID", "LUNAS", "SETTLED"].includes(payableStatus)
+              : true;
+
+            await tx.purchase.update({
+              where: { id: purchase.id },
               data: {
-                status:
-                  "RECEIVED",
+                status: isFullyPaid ? "COMPLETED" : "RECEIVED",
               },
             });
           }

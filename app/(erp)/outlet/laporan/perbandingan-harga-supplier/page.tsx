@@ -334,8 +334,9 @@ export default function PerbandinganHargaSupplierOutletPage() {
   }, [allRows, search]);
 
   // =========================================================
-  // PESAN WHATSAPP PREMIUM
-  // Hanya menyalin pesan ke clipboard.
+  // PESAN WHATSAPP UNTUK OWNER
+  // Hanya ringkasan perbandingan total dua periode, tanpa rincian barang.
+  // Tombol hanya menyalin pesan; tidak mengirim otomatis.
   // =========================================================
 
   const whatsappMessage = useMemo(() => {
@@ -356,92 +357,53 @@ export default function PerbandinganHargaSupplierOutletPage() {
           .filter((s) => supplierIds.includes(String(s.id)))
           .map((s) => s.name)
           .join(", ")
-      : "Semua Supplier";
+      : "Semua supplier";
 
     const outletLabel =
       report.outlet.code === "ALL"
-        ? "Mitra Garam Bogatama - Semua Outlet termasuk Central Kitchen"
+        ? "Semua outlet termasuk Central Kitchen"
         : `${report.outlet.name} (${report.outlet.code})`;
 
-    const status =
+    const percentage =
+      summary.changePct === null
+        ? ""
+        : ` (${Math.abs(summary.changePct).toFixed(2)}%)`;
+
+    let conclusion = "";
+    if (summary.diff > 0) {
+      conclusion = `Total pembelian bulan ${b} mengalami kenaikan sebesar ${rupiah(summary.diff)}${percentage} dibandingkan bulan ${a}.`;
+    } else if (summary.diff < 0) {
+      conclusion = `Total pembelian bulan ${b} mengalami penurunan sebesar ${rupiah(Math.abs(summary.diff))}${percentage} dibandingkan bulan ${a}.`;
+    } else {
+      conclusion = `Total pembelian bulan ${b} tidak mengalami perubahan dibandingkan bulan ${a}.`;
+    }
+
+    const signedDifference =
       summary.diff > 0
-        ? "🔴 NAIK / LEBIH MAHAL"
+        ? `Naik ${rupiah(summary.diff)}`
         : summary.diff < 0
-          ? "🟢 TURUN / LEBIH MURAH"
-          : "⚪ TIDAK ADA PERUBAHAN";
-
-    const detailRows = allRows.map((r, i) => {
-      const itemStatus =
-        r.diff > 0
-          ? "🔴 Naik"
-          : r.diff < 0
-            ? "🟢 Turun"
-            : "⚪ Tetap";
-
-      return [
-        `${i + 1}. *${r.name}*`,
-        `   Kode: ${r.code || "-"}`,
-        `   Qty: ${qty(r.qtyRef)} ${r.unit}`,
-        `   Harga ${a}: ${rupiah(r.priceA)}`,
-        `   Harga ${b}: ${rupiah(r.priceB)}`,
-        `   Total ${a}: ${rupiah(r.totalA)}`,
-        `   Total ${b}: ${rupiah(r.totalB)}`,
-        `   Selisih: ${r.diff > 0 ? "+" : r.diff < 0 ? "-" : ""}${rupiah(Math.abs(r.diff))}`,
-        `   Status: ${itemStatus}`,
-      ].join("\n");
-    });
+          ? `Turun ${rupiah(Math.abs(summary.diff))}`
+          : "Tidak ada perubahan";
 
     return [
-      "━━━━━━━━━━━━━━━━━━━━━━",
-      "📊 *MGB INVENTORY*",
-      "*LAPORAN PERBANDINGAN PRICELIST*",
-      "━━━━━━━━━━━━━━━━━━━━━━",
+      "*LAPORAN PERBANDINGAN PEMBELIAN*",
+      "MGB Inventory",
       "",
-      "🏢 *INFORMASI LAPORAN*",
-      `Outlet: ${outletLabel}`,
+      `Lokasi: ${outletLabel}`,
       `Supplier: ${supplierLabel}`,
-      `Periode A: ${a}`,
-      `Periode B: ${b}`,
       "",
-      "━━━━━━━━━━━━━━━━━━━━━━",
-      "💰 *RINGKASAN PERBANDINGAN*",
-      "━━━━━━━━━━━━━━━━━━━━━━",
-      `Total Periode ${a}: *${rupiah(summary.totalA)}*`,
-      `Total Periode ${b}: *${rupiah(summary.totalB)}*`,
-      `Total Selisih: *${summary.diff > 0 ? "+" : summary.diff < 0 ? "-" : ""}${rupiah(Math.abs(summary.diff))}*`,
-      `Perubahan: *${summary.changePct === null ? "—" : `${summary.changePct > 0 ? "+" : ""}${summary.changePct.toFixed(2)}%`}*`,
-      `Status: ${status}`,
+      `*Perbandingan: ${a} dan ${b}*`,
       "",
-      `Total Qty Acuan: *${qty(summary.qtyRef)}*`,
-      `Jumlah Jenis Barang: *${summary.itemCount}*`,
+      `Total pembelian ${a}: *${rupiah(summary.totalA)}*`,
+      `Total pembelian ${b}: *${rupiah(summary.totalB)}*`,
+      `Selisih: *${signedDifference}*`,
       "",
-      "━━━━━━━━━━━━━━━━━━━━━━",
-      "📦 *RINCIAN PER BARANG*",
-      "━━━━━━━━━━━━━━━━━━━━━━",
+      `*Kesimpulan:* ${conclusion}`,
       "",
-      detailRows.length
-        ? detailRows.join("\n\n")
-        : "Tidak ada data barang.",
-      "",
-      "━━━━━━━━━━━━━━━━━━━━━━",
-      "📝 *KETERANGAN PERHITUNGAN*",
-      "━━━━━━━━━━━━━━━━━━━━━━",
-      "• Qty acuan dapat disesuaikan secara manual.",
-      "• Total A = Qty Acuan × Harga A.",
-      "• Total B = Qty Acuan × Harga B.",
-      "• Selisih = Total B − Total A.",
-      "",
-      "_Laporan dibuat melalui MGB Inventory._",
-      "_Data mengikuti filter dan penyesuaian manual pada halaman laporan._",
-      "━━━━━━━━━━━━━━━━━━━━━━",
+      "Laporan ini dibuat sebagai bahan pemantauan dan evaluasi biaya pembelian.",
+      "_Dibuat melalui MGB Inventory._",
     ].join("\n");
-  }, [
-    report,
-    suppliers,
-    supplierIds,
-    allRows,
-    summary,
-  ]);
+  }, [report, suppliers, supplierIds, summary]);
 
   const copyWhatsAppMessage = async () => {
     if (!whatsappMessage) return;

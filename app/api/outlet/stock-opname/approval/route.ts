@@ -877,6 +877,21 @@ export async function POST(
             );
           }
 
+          // Tanggal Stock Card wajib mengikuti tanggal dokumen,
+          // bukan tanggal approval atau tanggal edit.
+          const opnameTrxDate = currentOpname.date
+            ? new Date(currentOpname.date)
+            : null;
+
+          if (
+            !opnameTrxDate ||
+            Number.isNaN(opnameTrxDate.getTime())
+          ) {
+            throw new Error(
+              `Tanggal dokumen Stock Opname ${currentOpname.code} tidak valid. Stock Card tidak dibuat agar tanggal transaksi tidak keliru.`
+            );
+          }
+
           if (
             !currentOpname.outletId
           ) {
@@ -1020,9 +1035,7 @@ export async function POST(
                   data: {
                     barangId,
 
-                    trxDate:
-                      currentOpname.date ??
-                      new Date(),
+                    trxDate: opnameTrxDate,
 
                     trxType:
                       "STOCK_OPNAME_IN",
@@ -1123,9 +1136,7 @@ export async function POST(
                 data: {
                   barangId,
 
-                  trxDate:
-                    currentOpname.date ??
-                    new Date(),
+                  trxDate: opnameTrxDate,
 
                   trxType:
                     "STOCK_OPNAME_OUT",
@@ -1168,6 +1179,9 @@ export async function POST(
                     ),
 
                   barangId,
+
+                  // Tanggal jurnal mengikuti tanggal dokumen Stock Opname.
+                  trxDate: opnameTrxDate,
 
                   type:
                     "ADJUSTMENT_OUT",
@@ -1219,9 +1233,7 @@ export async function POST(
                 data: {
                   barangId,
 
-                  trxDate:
-                    currentOpname.date ??
-                    new Date(),
+                  trxDate: opnameTrxDate,
 
                   trxType:
                     "STOCK_OPNAME_IN",
@@ -1262,6 +1274,9 @@ export async function POST(
                     ),
 
                   barangId,
+
+                  // Tanggal jurnal mengikuti tanggal dokumen Stock Opname.
+                  trxDate: opnameTrxDate,
 
                   type:
                     "ADJUSTMENT_IN",
@@ -1320,40 +1335,55 @@ export async function POST(
                 status: "APPROVED",
                 approvedBy: user.id,
               },
-
-              include: {
-                outlet: {
-                  select: {
-                    id: true,
-                    code: true,
-                    name: true,
-                  },
-                },
-
-                items: {
-                  include: {
-                    barang: {
-                      select: {
-                        id: true,
-                        code: true,
-                        name: true,
-                        category: true,
-                        unit: true,
-                        baseUnit: true,
-                        conversionRate: true,
-                      },
-                    },
-                  },
-                },
-              },
             });
 
           return {
             opname: approved,
             movementSummary,
           };
+        },
+        {
+          // Approval dapat memproses ratusan item dengan beberapa ledger
+          // per item. Beri waktu transaksi yang cukup agar tidak terputus
+          // di tengah proses update stok dan pencatatan histori.
+          maxWait: 10000,
+          timeout: 30000,
         }
       );
+
+    // Ambil detail lengkap setelah transaksi selesai. Query relasi ini
+    // tidak perlu menahan transaksi write yang sedang memperbarui stok.
+    const approvedOpname = await prisma.stockOpname.findUnique({
+      where: { id: result.opname.id },
+      include: {
+        outlet: {
+          select: {
+            id: true,
+            code: true,
+            name: true,
+          },
+        },
+        items: {
+          include: {
+            barang: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+                category: true,
+                unit: true,
+                baseUnit: true,
+                conversionRate: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!approvedOpname) {
+      throw new Error("Stock Opname berhasil diproses tetapi detailnya gagal dimuat");
+    }
 
     return NextResponse.json({
       success: true,
@@ -1361,10 +1391,10 @@ export async function POST(
       message:
         "Stock Opname berhasil disetujui dan stock outlet telah diperbarui",
 
-      data: result.opname,
+      data: approvedOpname,
 
       outlet:
-        result.opname.outlet,
+        approvedOpname.outlet,
 
       meta: {
         type: opnameType,
@@ -1815,6 +1845,20 @@ export async function PUT(
             );
           }
 
+          // Tanggal koreksi Stock Card mengikuti tanggal dokumen opname.
+          const opnameTrxDate = currentOpname.date
+            ? new Date(currentOpname.date)
+            : null;
+
+          if (
+            !opnameTrxDate ||
+            Number.isNaN(opnameTrxDate.getTime())
+          ) {
+            throw new Error(
+              `Tanggal dokumen Stock Opname ${currentOpname.code} tidak valid. Koreksi Stock Card tidak dibuat.`
+            );
+          }
+
           // =============================================
           // WAJIB STOCK OPNAME OUTLET
           // =============================================
@@ -1933,6 +1977,59 @@ export async function PUT(
             ) {
               existingBarangIdSet.add(
                 barangId
+              );
+            }
+          }
+
+          // =============================================
+          // VALIDASI SNAPSHOT DOKUMEN
+          // =============================================
+          // Item Stock Opname merupakan snapshot saat dokumen
+          // dibuat. Edit hanya boleh mengubah qty fisik/catatan
+          // dari item yang sudah tersimpan; tidak boleh
+          // menambah atau menghilangkan barang dari Master
+          // Barang terkini.
+          // =============================================
+
+          if (requestedItems.length !== currentOpname.items.length) {
+            throw new Error(
+              `Jumlah item yang dikirim (${requestedItems.length}) tidak sesuai dengan snapshot dokumen (${currentOpname.items.length}). Muat ulang detail Stock Opname sebelum menyimpan.`
+            );
+          }
+
+          const requestedItemIds = new Set<number>();
+
+          for (const requestedItem of requestedItems) {
+            if (!requestedItem.itemId) {
+              throw new Error(
+                "Penambahan barang baru tidak diizinkan pada dokumen Stock Opname. Hanya item yang sudah tercatat saat dokumen dibuat yang dapat diedit."
+              );
+            }
+
+            const currentItem = currentItemMap.get(requestedItem.itemId);
+
+            if (!currentItem) {
+              throw new Error(
+                `Detail Stock Opname ${requestedItem.itemId} bukan bagian dari snapshot dokumen ${currentOpname.code}.`
+              );
+            }
+
+            if (
+              requestedItem.barangId &&
+              Number(currentItem.barangId) !== Number(requestedItem.barangId)
+            ) {
+              throw new Error(
+                `Barang pada detail Stock Opname ${requestedItem.itemId} tidak sesuai dengan dokumen.`
+              );
+            }
+
+            requestedItemIds.add(requestedItem.itemId);
+          }
+
+          for (const currentItem of currentOpname.items) {
+            if (!requestedItemIds.has(Number(currentItem.id))) {
+              throw new Error(
+                `Item ${currentItem.barang?.name || currentItem.barangId} tidak boleh dihilangkan dari snapshot Stock Opname.`
               );
             }
           }
@@ -2193,7 +2290,9 @@ export async function PUT(
                 await tx.stockCard.create({
                   data: {
                     barangId: Number(currentItem.barangId),
-                    trxDate: new Date(),
+                    // Koreksi tetap melekat pada tanggal dokumen opname,
+                    // bukan tanggal saat Admin melakukan edit.
+                    trxDate: opnameTrxDate,
                     trxType: isIn ? "STOCK_OPNAME_IN" : "STOCK_OPNAME_OUT",
                     trxNumber: `${currentOpname.code}-EDIT`,
                     referenceId: currentOpname.id,
@@ -2211,6 +2310,8 @@ export async function PUT(
                   data: {
                     outletId,
                     barangId: Number(currentItem.barangId),
+                    // Koreksi jurnal tetap menggunakan tanggal dokumen Stock Opname.
+                    trxDate: opnameTrxDate,
                     type: isIn ? "ADJUSTMENT_IN" : "ADJUSTMENT_OUT",
                     qty,
                     stockBefore,
@@ -2401,6 +2502,12 @@ export async function PUT(
           }
 
           return updated;
+        },
+        {
+          // Edit dokumen dengan banyak item dapat memerlukan beberapa
+          // pembacaan dan penulisan stok/ledger. Hindari timeout default 5s.
+          maxWait: 10000,
+          timeout: 30000,
         }
       );
 

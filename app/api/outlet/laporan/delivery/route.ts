@@ -102,27 +102,27 @@ export async function GET(request: NextRequest) {
       const items = delivery.items.map((item) => {
         const voided = Boolean(item.voided);
         const qty = Number(item.qty ?? 0);
+        const voidedQty = Number((item as any).voidedQty ?? 0) || (voided ? qty : 0);
+        const activeQty = Math.max(0, qty - voidedQty);
         // Snapshot transaksi adalah sumber laporan historis.
         // Jangan memakai sellingPrice/purchasePrice master saat snapshot 0.
         const price = Number(item.price ?? 0);
         const storedSubtotal = Number(item.subtotal ?? 0);
-        const subtotal = Number.isFinite(storedSubtotal) && storedSubtotal !== 0
-          ? storedSubtotal
-          : qty * price;
+        const subtotal = activeQty * price;
 
-        if (!voided) {
-          total += subtotal;
-          totalQty += qty;
-        }
+        total += subtotal;
+        totalQty += activeQty;
 
         return {
           id: item.id,
           barangId: item.barangId,
           qty,
+          activeQty,
+          voidedQty,
           price,
           subtotal,
           note: item.note,
-          voided,
+          voided: activeQty <= 0.000001,
           voidedAt: item.voidedAt ?? null,
           voidReason: item.voidReason ?? null,
           barang: {

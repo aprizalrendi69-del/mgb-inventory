@@ -326,7 +326,7 @@ tasks.push(
                 x.suratJalan?.number || x.number,
                 `Delivery · ${x.outlet?.name || x.customer?.name || "Pengiriman"} · ${x.status}`,
                 "Delivery",
-                `/barang-keluar/${x.id}`,
+                `/surat-jalan/${x.id}`,
                 x.deliveryDate,
               );
             }),

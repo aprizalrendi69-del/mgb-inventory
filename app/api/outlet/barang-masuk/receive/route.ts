@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { notifyPurchasePayable } from "@/lib/purchase-payable-notifications";
 import {
   roundQty,
   roundMoney,
@@ -1007,6 +1008,19 @@ export async function POST(req: NextRequest) {
     } else if (result.invoiceNumber) {
       successMessage =
         "Barang berhasil diterima dan Invoice Supplier berhasil disimpan.";
+    }
+
+    // Notifikasi hutang outlet setelah payable berhasil tersimpan.
+    if (result.payable && result.paymentMethod === "TEMPO") {
+      await notifyPurchasePayable({
+        kind: "CREATED", scope: "OUTLET",
+        purchaseId: purchase.id, purchaseNumber: purchase.number,
+        payableId: result.payable.id,
+        supplierName: purchase.supplier?.name ?? null,
+        invoiceNumber: result.payable.invoiceNumber ?? result.invoiceNumber ?? null,
+        amount: Number(result.payable.amount ?? 0),
+        outletId: purchase.outletId, outletName: purchase.outlet?.name ?? null,
+      });
     }
 
     return NextResponse.json({

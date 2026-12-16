@@ -7,6 +7,7 @@ import GlobalChat from "@/components/GlobalChat";
 import Loading from "@/components/loading";
 import UserActivityTracker from "@/components/UserActivityTracker";
 import OnlineHeartbeat from "@/components/OnlineHeartbeat";
+import GlobalDialogHost from "@/components/GlobalDialogHost";
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -376,6 +377,7 @@ export default function ERPLayout({
         dark:bg-[#080f1e] dark:text-slate-100
       "
     >
+      <GlobalDialogHost />
       <OnlineHeartbeat />
       <UserActivityTracker />
 

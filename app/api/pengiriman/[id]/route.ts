@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+const QTY_EPSILON = 0.000001;
+
 export async function GET(
   req: NextRequest,
   context: {
@@ -77,26 +79,68 @@ export async function GET(
      *
      * Contoh:
      *
-     * Ayam 10
-     * -> void
+     * Qty awal 10
+     * -> VOID 3
      *
-     * tetap tampil:
-     * Ayam 10 | VOID
+     * tetap tampil di histori:
+     * Qty awal 10 | Aktif 7 | VOID 3
      *
-     * sehingga histori Surat Jalan tetap utuh.
+     * Jika seluruh qty di-VOID:
+     * Qty awal 10 | Aktif 0 | VOID 10
+     *
+     * Catatan kompatibilitas:
+     * - Data baru menggunakan field voidedQty.
+     * - Data lama yang hanya memiliki voided=true tetap dianggap
+     *   VOID seluruhnya.
+     * - voided tetap dikirim sebagai boolean "fully voided" agar
+     *   konsumen API lama tidak salah menganggap partial VOID
+     *   sebagai VOID penuh.
      */
 
     let totalQtyAktif = 0;
     let totalQtyVoid = 0;
 
     const items = data.items.map((item) => {
-      const qty = Number(item.qty) || 0;
+      const qty = Math.max(0, Number(item.qty) || 0);
 
-      if (item.voided) {
-        totalQtyVoid += qty;
-      } else {
-        totalQtyAktif += qty;
-      }
+      /*
+       * Ambil jumlah VOID sebagian dari database.
+       * Fallback untuk record lama:
+       * jika voided=true dan belum ada voidedQty, berarti
+       * seluruh qty lama memang sudah di-VOID.
+       */
+      const rawVoidedQty = Number(
+        (item as any).voidedQty ??
+          (item as any).voided_qty ??
+          (item as any).quantityVoided ??
+          (item as any).voidQty ??
+          0
+      );
+
+      const normalizedVoidedQty =
+        Number.isFinite(rawVoidedQty) && rawVoidedQty > 0
+          ? rawVoidedQty
+          : 0;
+
+      const voidedQty = Math.min(
+        qty,
+        item.voided && normalizedVoidedQty <= QTY_EPSILON
+          ? qty
+          : normalizedVoidedQty
+      );
+
+      const activeQty = Math.max(0, qty - voidedQty);
+
+      const price = Number(item.price) || 0;
+      const activeSubtotal = activeQty * price;
+      const voidedSubtotal = voidedQty * price;
+
+      const isFullyVoided = activeQty <= QTY_EPSILON;
+      const isPartiallyVoided =
+        voidedQty > QTY_EPSILON && !isFullyVoided;
+
+      totalQtyAktif += activeQty;
+      totalQtyVoid += voidedQty;
 
       return {
         id: item.id,
@@ -107,11 +151,17 @@ export async function GET(
 
         barang: item.barang,
 
+        // Qty asli pada dokumen pengiriman tetap dipertahankan.
         qty,
 
-        price: Number(item.price) || 0,
+        // Qty yang masih dapat diterima dan qty yang sudah VOID.
+        activeQty,
+        voidedQty,
 
-        subtotal: Number(item.subtotal) || 0,
+        price,
+
+        // Subtotal penerimaan hanya berdasarkan qty aktif.
+        subtotal: activeSubtotal,
 
         note: item.note,
 
@@ -121,7 +171,13 @@ export async function GET(
          * ========================================================
          */
 
-        voided: Boolean(item.voided),
+        // Boolean ini berarti VOID penuh, bukan sekadar pernah VOID.
+        voided: isFullyVoided,
+
+        // Penanda tambahan agar frontend dapat mendeteksi partial VOID.
+        hasVoid: voidedQty > QTY_EPSILON,
+
+        isPartiallyVoided,
 
         voidedAt: item.voidedAt,
 
@@ -143,25 +199,15 @@ export async function GET(
          * ========================================================
          */
 
-        status: item.voided
+        status: isFullyVoided
           ? "VOID"
-          : "ACTIVE",
+          : isPartiallyVoided
+            ? "PARTIAL_VOID"
+            : "ACTIVE",
 
-        activeQty: item.voided
-          ? 0
-          : qty,
+        activeSubtotal,
 
-        voidedQty: item.voided
-          ? qty
-          : 0,
-
-        activeSubtotal: item.voided
-          ? 0
-          : Number(item.subtotal) || 0,
-
-        voidedSubtotal: item.voided
-          ? Number(item.subtotal) || 0
-          : 0,
+        voidedSubtotal,
       };
     });
 
@@ -170,6 +216,24 @@ export async function GET(
      * RESPONSE
      * ============================================================
      */
+
+    const totalItemsAktif = items.filter(
+      (item) => item.activeQty > QTY_EPSILON
+    ).length;
+
+    const totalItemsVoid = items.filter(
+      (item) => item.voidedQty > QTY_EPSILON
+    ).length;
+
+    const hasActiveItems = items.some(
+      (item) => item.activeQty > QTY_EPSILON
+    );
+
+    const allItemsVoided =
+      items.length > 0 &&
+      items.every(
+        (item) => item.activeQty <= QTY_EPSILON
+      );
 
     return NextResponse.json({
       success: true,
@@ -181,7 +245,7 @@ export async function GET(
          * Jangan kirim items mentah.
          * Gunakan items yang sudah dinormalisasi
          * agar frontend langsung bisa membedakan
-         * ACTIVE / VOID.
+         * ACTIVE / PARTIAL_VOID / VOID.
          */
 
         items,
@@ -194,31 +258,14 @@ export async function GET(
 
         totalQtyVoid,
 
-        totalItemsAktif: items.filter(
-          (item) => !item.voided
-        ).length,
+        totalItemsAktif,
 
-        totalItemsVoid: items.filter(
-          (item) => item.voided
-        ).length,
+        // Menghitung item yang memiliki VOID, termasuk partial VOID.
+        totalItemsVoid,
 
-        /*
-         * Apakah masih ada barang aktif?
-         */
+        hasActiveItems,
 
-        hasActiveItems: items.some(
-          (item) => !item.voided
-        ),
-
-        /*
-         * Apakah semua item sudah VOID?
-         */
-
-        allItemsVoided:
-          items.length > 0 &&
-          items.every(
-            (item) => item.voided
-          ),
+        allItemsVoided,
       },
     });
   } catch (error) {

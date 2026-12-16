@@ -223,6 +223,11 @@ export async function PUT(
           body?.voidReason ??
           ""
       ).trim();
+    const requestedQty = Number(body?.qty ?? body?.voidQty);
+
+    if (!Number.isFinite(requestedQty) || requestedQty <= 0) {
+      return fail("Qty void harus lebih besar dari 0.", 400);
+    }
 
     if (!reason) {
       return fail(
@@ -303,18 +308,21 @@ export async function PUT(
           // SUDAH VOID
           // =================================================
 
-          if (item.voided) {
-            throw new Error(
-              "Item ini sudah pernah di-void."
-            );
+          // =================================================
+          // QTY VOID PARSIAL
+          // =================================================
+
+          const originalQty = num(item.qty);
+          const alreadyVoidedQty = num((item as any).voidedQty);
+          const remainingQtyItem = Math.max(0, originalQty - alreadyVoidedQty);
+          const qty = requestedQty;
+
+          if (item.voided || remainingQtyItem <= 0) {
+            throw new Error("Seluruh quantity item ini sudah di-void.");
           }
-
-          // =================================================
-          // QTY
-          // =================================================
-
-          const qty =
-            num(item.qty);
+          if (qty > remainingQtyItem + 0.000001) {
+            throw new Error(`Qty void melebihi sisa yang dapat di-void (${remainingQtyItem}).`);
+          }
 
           if (!(qty > 0)) {
             throw new Error(
@@ -387,6 +395,7 @@ export async function PUT(
                 barangId: number;
                 qty: number;
                 receivedQty: number;
+                voidedQty: number;
                 voided: boolean;
               }
             | null = null;
@@ -408,6 +417,7 @@ export async function PUT(
                   barangId: true,
                   qty: true,
                   receivedQty: true,
+                  voidedQty: true,
                   voided: true,
                 },
               });
@@ -435,9 +445,7 @@ export async function PUT(
 
           if (
             transferItem &&
-            num(
-              transferItem.receivedQty
-            ) > 0
+            num(transferItem.receivedQty) > 0
           ) {
             throw new Error(
               `Item ${barang.name} sudah diterima outlet sebanyak ${transferItem.receivedQty}. Item yang sudah diterima outlet tidak dapat di-void dari Delivery.`
@@ -697,23 +705,25 @@ export async function PUT(
           const voidedAt =
             new Date();
 
-          await tx.deliveryItem.update({
-            where: {
-              id:
-                item.id,
-            },
-
+          const cumulativeVoidedQty = alreadyVoidedQty + qty;
+          const fullyVoided = cumulativeVoidedQty >= originalQty - 0.000001;
+          await tx.deliveryItemVoid.create({
             data: {
-              voided:
-                true,
-
+              deliveryItemId: item.id,
+              qty,
+              reason,
+              userId: user.id,
+              createdAt: voidedAt,
+            },
+          });
+          await tx.deliveryItem.update({
+            where: { id: item.id },
+            data: {
+              voidedQty: cumulativeVoidedQty,
+              voided: fullyVoided,
               voidedAt,
-
-              voidedById:
-                user.id,
-
-              voidReason:
-                reason,
+              voidedById: user.id,
+              voidReason: reason,
             },
           });
 
@@ -746,16 +756,14 @@ export async function PUT(
               },
 
               data: {
-                voided:
-                  true,
-
+                voidedQty: Math.min(
+                  num(transferItem.qty),
+                  num(transferItem.voidedQty) + qty
+                ),
+                voided: num(transferItem.voidedQty) + qty >= num(transferItem.qty) - 0.000001,
                 voidedAt,
-
-                voidedById:
-                  user.id,
-
-                voidReason:
-                  reason,
+                voidedById: user.id,
+                voidReason: reason,
               },
             });
           }
@@ -778,21 +786,14 @@ export async function PUT(
 
               select: {
                 qty: true,
+                voidedQty: true,
               },
             });
 
-          const remainingQty =
-            activeItems.reduce(
-              (
-                total,
-                current
-              ) =>
-                total +
-                num(
-                  current.qty
-                ),
-              0
-            );
+          const remainingQty = activeItems.reduce(
+            (total, current) => total + Math.max(0, num(current.qty) - num(current.voidedQty)),
+            0
+          );
 
           // =================================================
           // UPDATE TOTAL DELIVERY
@@ -832,6 +833,11 @@ export async function PUT(
               barang.name,
 
             qty,
+            originalQty,
+            alreadyVoidedQty,
+            cumulativeVoidedQty,
+            remainingItemQty: Math.max(0, originalQty - cumulativeVoidedQty),
+            fullyVoided,
 
             stockBefore,
 
@@ -914,8 +920,8 @@ export async function PUT(
       success: true,
 
       message:
-        `Item ${result.barangName} berhasil di-void. ` +
-        `Stock bertambah ${result.qty}.` +
+        `Item ${result.barangName} berhasil di-void sebanyak ${result.qty}. ` +
+        `Sisa item ${result.remainingItemQty}. Stock bertambah ${result.qty}.` +
         batchMessage +
         transferMessage,
 

@@ -86,6 +86,7 @@ export async function GET() {
             qty: true,
             price: true,
             voided: true,
+            voidedQty: true,
             voidedAt: true,
             voidedById: true,
             voidReason: true,
@@ -100,9 +101,17 @@ export async function GET() {
                 unit: true,
 
                 priceSummary: {
-                  select: {
-                    lastPrice: true,
-                  },
+                  select: { lastPrice: true },
+                },
+                purchasePrice: true,
+                inventory: {
+                  select: { lastPurchase: true, averageCost: true },
+                },
+                stockCards: {
+                  where: { warehouse: "MAIN", unitPrice: { gt: 0 } },
+                  orderBy: [{ trxDate: "desc" }, { id: "desc" }],
+                  take: 1,
+                  select: { unitPrice: true },
                 },
               },
             },
@@ -130,25 +139,19 @@ export async function GET() {
         */
 
         const items = delivery.items.map((item) => {
-          const dbPrice = Number(item.price ?? 0);
-
-          const summaryPrice = Number(
-            item.barang?.priceSummary?.lastPrice ?? 0
+          // Gunakan harga yang tersimpan pada dokumen transaksi DeliveryItem.
+          // Jangan substitusi dengan harga master/average cost yang bisa berubah.
+          const price = Number(item.price ?? 0);
+          const qty = Number(item.qty ?? 0);
+          const voidedQty = Math.min(
+            qty,
+            Math.max(0, Number(item.voidedQty ?? 0) || (item.voided ? qty : 0))
           );
+          const activeQty = Math.max(0, qty - voidedQty);
+          const subtotal = qty * price;
+          const activeSubtotal = activeQty * price;
 
-          const price =
-            dbPrice > 0
-              ? dbPrice
-              : summaryPrice;
-
-          const subtotal =
-            Number(item.qty ?? 0) * price;
-
-          return {
-            ...item,
-            price,
-            subtotal,
-          };
+          return { ...item, qty, voidedQty, activeQty, price, subtotal, activeSubtotal };
         });
 
         /*
@@ -158,8 +161,7 @@ export async function GET() {
         */
 
         const totalValue = items.reduce(
-          (sum, item) =>
-            sum + Number(item.subtotal ?? 0),
+          (sum, item) => sum + Number(item.subtotal ?? 0),
           0
         );
 
@@ -188,10 +190,9 @@ export async function GET() {
           outletTransfer =
             await prisma.outletTransfer.findFirst({
               where: {
-                remarks: {
-                  contains: delivery.number,
-                },
+                number: `TRF-${delivery.number}`,
               },
+              orderBy: { id: "desc" },
 
               include: {
                 outlet: {
@@ -280,7 +281,11 @@ export async function GET() {
           deliveryDate:
             delivery.deliveryDate,
 
-          status: delivery.status,
+          status: String(outletTransfer?.status ?? "").toUpperCase() === "RECEIVED"
+            ? "DELIVERED"
+            : String(outletTransfer?.status ?? "").toUpperCase() === "PARTIAL"
+              ? "PARTIAL"
+              : delivery.status,
 
           totalQty:
             delivery.totalQty,

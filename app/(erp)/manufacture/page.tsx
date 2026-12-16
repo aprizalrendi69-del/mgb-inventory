@@ -816,7 +816,7 @@ export default function ManufacturePage() {
         ).then((x) => x.json()),
 
         fetch(
-          "/api/master/barang",
+          "/api/master/barang?usedOnly=1",
           {
             cache: "no-store",
           }

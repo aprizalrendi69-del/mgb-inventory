@@ -18,6 +18,8 @@ import {
   Save,
   FileDown,
   SlidersHorizontal,
+  Copy,
+  Check,
 } from "lucide-react";
 
 type Outlet = {
@@ -88,7 +90,6 @@ export default function OutletStockOpnameApprovalPage() {
   const [selected, setSelected] = useState<StockOpname | null>(null);
   const [editing, setEditing] = useState(false);
   const [savingEdit, setSavingEdit] = useState(false);
-  const [loadingOutletMaster, setLoadingOutletMaster] = useState(false);
 
   const [editItems, setEditItems] = useState<
     Record<number, { physicalQty: string; note: string }>
@@ -97,6 +98,7 @@ export default function OutletStockOpnameApprovalPage() {
   const [detailSearch, setDetailSearch] = useState("");
   const [detailCategory, setDetailCategory] = useState("");
   const [pdfGenerating, setPdfGenerating] = useState(false);
+  const [copiedOpnameId, setCopiedOpnameId] = useState<number | null>(null);
 
   // =====================================================
   // ROLE
@@ -455,6 +457,109 @@ export default function OutletStockOpnameApprovalPage() {
   ).length;
 
   // =====================================================
+  // WHATSAPP REVIEW MESSAGE
+  // =====================================================
+
+  function buildWhatsAppReviewMessage(opname: StockOpname) {
+    const items = Array.isArray(opname.items) ? opname.items : [];
+    const totalSystem = getTotalSystem(opname);
+    const totalPhysical = getTotalPhysical(opname);
+    const totalDifference = getTotalDifference(opname);
+    const shortages = items.filter((item) => Number(item.difference || 0) < 0);
+    const excesses = items.filter((item) => Number(item.difference || 0) > 0);
+    const matched = items.filter((item) => Number(item.difference || 0) === 0);
+    const discrepancies = items.filter((item) => Number(item.difference || 0) !== 0);
+    const status = String(opname.status || "").toUpperCase();
+
+    const statusText =
+      status === "APPROVED"
+        ? "Dokumen telah disetujui Admin Pusat. Hasil fisik menjadi acuan penyesuaian stok outlet sesuai proses sistem."
+        : status === "COMPLETED"
+        ? "Dokumen telah selesai diproses."
+        : status === "COUNTING"
+        ? "Dokumen masih menunggu verifikasi dan persetujuan Admin Pusat. Hasil ini belum berstatus final."
+        : `Status dokumen saat ini: ${statusLabel(opname.status)}.`;
+
+    const signed = (value: number) =>
+      `${value > 0 ? "+" : ""}${formatNumber(value)}`;
+
+    const detailLines = discrepancies.length
+      ? discrepancies.slice(0, 15).map((item, index) => {
+          const diff = Number(item.difference || 0);
+          const unit = item.barang?.unit || "";
+          const direction = diff < 0 ? "KURANG" : "LEBIH";
+          return [
+            `${index + 1}. *${item.barang?.name || item.barang?.code || "Barang"}*`,
+            `   Kode: ${item.barang?.code || "-"}`,
+            `   Sistem: ${formatNumber(item.systemQty)} ${unit} | Fisik: ${formatNumber(item.physicalQty)} ${unit}`,
+            `   Selisih: *${signed(diff)} ${unit} (${direction})*`,
+            item.note ? `   Catatan: ${item.note}` : "",
+          ].filter(Boolean).join("\n");
+        }).join("\n\n")
+      : "Seluruh item menunjukkan kesesuaian antara stok sistem dan hasil hitung fisik.";
+
+    const remaining = discrepancies.length > 15
+      ? `\n\n...dan ${formatNumber(discrepancies.length - 15)} item selisih lainnya. Mohon lihat PDF/lampiran detail Stock Opname untuk rincian lengkap.`
+      : "";
+
+    return [
+      "*PT. MITRA GARAM BOGATAMA*",
+      "*LAPORAN HASIL STOCK OPNAME OUTLET*",
+      "━━━━━━━━━━━━━━━━━━━━",
+      `*Outlet* : ${opname.outlet?.code || "-"} — ${opname.outlet?.name || "-"}`,
+      `*No. Dokumen* : ${opname.code || "-"}`,
+      `*Tanggal* : ${formatDate(opname.date)}`,
+      `*Periode* : ${typeLabel(opname.type)}`,
+      `*Status* : ${statusLabel(opname.status)}`,
+      "",
+      "📊 *RINGKASAN PEMERIKSAAN*",
+      `• Total item diperiksa : ${formatNumber(items.length)} barang`,
+      `• Total stok sistem : ${formatNumber(totalSystem)}`,
+      `• Total stok fisik : ${formatNumber(totalPhysical)}`,
+      `• Selisih bersih : *${signed(totalDifference)}*`,
+      `• Item sesuai : ${formatNumber(matched.length)}`,
+      `• Item selisih kurang : ${formatNumber(shortages.length)}`,
+      `• Item selisih lebih : ${formatNumber(excesses.length)}`,
+      "",
+      "🔎 *RINCIAN ITEM SELISIH*",
+      detailLines + remaining,
+      "",
+      "📝 *STATUS & TINDAK LANJUT*",
+      statusText,
+      "",
+      "Mohon Manager dan tim outlet melakukan pengecekan atas setiap selisih, termasuk menelusuri transaksi masuk/keluar, pemakaian operasional, transfer, serta pencatatan barang yang terkait.",
+      "Apabila terdapat selisih, mohon berikan klarifikasi dan catatan pendukung agar proses verifikasi dapat dilakukan secara akurat. Pastikan seluruh informasi sesuai dengan kondisi fisik dan dokumen transaksi.",
+      "",
+      "Terima kasih atas perhatian, ketelitian, dan kerja sama seluruh tim.",
+      "*MGB Inventory Control*",
+    ].join("\n");
+  }
+
+  async function copyWhatsAppReview(opname: StockOpname) {
+    const message = buildWhatsAppReviewMessage(opname);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(message);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = message;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (!copied) throw new Error("Browser tidak mengizinkan penyalinan otomatis.");
+      }
+      setCopiedOpnameId(opname.id);
+      window.setTimeout(() => setCopiedOpnameId((current) => current === opname.id ? null : current), 2200);
+    } catch (error) {
+      console.error("COPY WHATSAPP STOCK OPNAME ERROR:", error);
+      alert("Pesan WhatsApp belum dapat disalin. Silakan coba kembali.");
+    }
+  }
+
+  // =====================================================
   // DETAIL SUMMARY
   // =====================================================
 
@@ -490,200 +595,18 @@ export default function OutletStockOpnameApprovalPage() {
   }
 
   // =====================================================
-  // MASTER BARANG OUTLET
+  // DETAIL STOCK OPNAME
   // =====================================================
+  // Detail selalu menggunakan snapshot item yang tersimpan
+  // pada dokumen. Master Barang terkini tidak boleh menambah
+  // item ke dokumen lama ketika detail dibuka.
 
-  function normalizeBarang(raw: any): Barang | null {
-    const id = Number(raw?.id ?? raw?.barangId);
-
-    if (!Number.isFinite(id) || id <= 0) {
-      return null;
-    }
-
-    return {
-      id,
-      code: String(
-        raw?.code ??
-          raw?.barang?.code ??
-          "-"
-      ),
-      name: String(
-        raw?.name ??
-          raw?.barang?.name ??
-          "-"
-      ),
-      unit: String(
-        raw?.unit ??
-          raw?.barang?.unit ??
-          "-"
-      ),
-      category:
-        raw?.category ??
-        raw?.kategori ??
-        raw?.barang?.category ??
-        raw?.barang?.kategori ??
-        null,
-      purchasePrice: Number(
-        raw?.purchasePrice ??
-          raw?.barang?.purchasePrice ??
-          0
-      ),
-      sellingPrice: Number(
-        raw?.sellingPrice ??
-          raw?.barang?.sellingPrice ??
-          0
-      ),
-      stock:
-        raw?.stock != null
-          ? Number(raw.stock)
-          : raw?.outletStock?.stock != null
-          ? Number(raw.outletStock.stock)
-          : raw?.stockQty != null
-          ? Number(raw.stockQty)
-          : null,
-    };
-  }
-
-  async function getOutletMasterBarang(
-    opname: StockOpname
-  ) {
-    const outletId = Number(opname.outlet?.id);
-
-    if (!outletId) {
-      return [];
-    }
-
-    const params = new URLSearchParams({
-      source: "OUTLET",
-      outletId: String(outletId),
-    });
-
-    const res = await fetch(
-      `/api/master/barang?${params.toString()}`,
-      {
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) {
-      throw new Error(
-        "Gagal mengambil Master Barang Outlet."
-      );
-    }
-
-    const json = await res.json();
-
-    const rows = Array.isArray(json?.data)
-      ? json.data
-      : Array.isArray(json?.barang)
-      ? json.barang
-      : Array.isArray(json?.items)
-      ? json.items
-      : [];
-
-    return rows
-      .map(normalizeBarang)
-      .filter(Boolean) as Barang[];
-  }
-
-  function mergeOutletMasterIntoOpname(
-    opname: StockOpname,
-    masterBarang: Barang[]
-  ): StockOpname {
-    if (!isWaitingApproval(opname)) {
-      return opname;
-    }
-
-    const existingByBarangId = new Map(
-      opname.items.map((item) => [
-        Number(item.barangId),
-        item,
-      ])
-    );
-
-    const mergedItems = [...opname.items];
-
-    for (const barang of masterBarang) {
-      if (existingByBarangId.has(barang.id)) {
-        continue;
-      }
-
-      const stockFromMaster =
-        barang.stock != null &&
-        Number.isFinite(Number(barang.stock))
-          ? Number(barang.stock)
-          : 0;
-
-      mergedItems.push({
-        id: -Math.abs(barang.id),
-        opnameId: opname.id,
-        barangId: barang.id,
-        systemQty: stockFromMaster,
-        physicalQty: 0,
-        difference: -stockFromMaster,
-        note: "",
-        barang,
-      });
-    }
-
-    return {
-      ...opname,
-      items: mergedItems,
-      updatedAt: new Date().toISOString(),
-    };
-  }
-
-  async function openDetail(
-    opname: StockOpname
-  ) {
+  async function openDetail(opname: StockOpname) {
     setDetailSearch("");
     setDetailCategory("");
     setEditing(false);
     setEditItems({});
     setSelected(opname);
-
-    if (!isWaitingApproval(opname)) {
-      return;
-    }
-
-    try {
-      setLoadingOutletMaster(true);
-
-      const masterBarang =
-        await getOutletMasterBarang(opname);
-
-      if (!masterBarang.length) {
-        return;
-      }
-
-      const merged =
-        mergeOutletMasterIntoOpname(
-          opname,
-          masterBarang
-        );
-
-      setSelected(merged);
-
-      setData((current) =>
-        current.map((item) =>
-          item.id === merged.id
-            ? merged
-            : item
-        )
-      );
-    } catch (error: any) {
-      console.error(
-        "LOAD MASTER BARANG OUTLET DETAIL ERROR:",
-        error
-      );
-
-      alert(
-        error?.message ||
-          "Master Barang Outlet tidak dapat dimuat. Detail lama tetap ditampilkan."
-      );
-    } finally {
-      setLoadingOutletMaster(false);
-    }
   }
 
   const detailCategories = useMemo(() => {
@@ -1034,640 +957,338 @@ export default function OutletStockOpnameApprovalPage() {
   }
 
   // =====================================================
-  // PREMIUM PDF DETAIL
+  // PREMIUM PDF DETAIL — jsPDF + AutoTable
   // =====================================================
 
-  function escapeHtml(value: unknown) {
-    return String(value ?? "")
-      .replaceAll(
-        "&",
-        "&amp;"
-      )
-      .replaceAll(
-        "<",
-        "&lt;"
-      )
-      .replaceAll(
-        ">",
-        "&gt;"
-      )
-      .replaceAll(
-        '"',
-        "&quot;"
-      )
-      .replaceAll(
-        "'",
-        "&#039;"
-      );
-  }
-
-  function printDetailPdf(
-    opname: StockOpname
-  ) {
-    if (!opname) {
-      return;
-    }
+  async function printDetailPdf(opname: StockOpname) {
+    if (!opname || pdfGenerating) return;
 
     try {
       setPdfGenerating(true);
 
-      const rows =
-        filteredDetailItems
-          .map(
-            (item, index) => {
-              const difference =
-                Number(
-                  item.difference || 0
-                );
+      // Dynamic import keeps the PDF libraries out of the initial page bundle.
+      const [{ default: jsPDF }, autoTableModule] = await Promise.all([
+        import("jspdf"),
+        import("jspdf-autotable"),
+      ]);
 
-              const category =
-                item.barang
-                  ?.category || "-";
+      const autoTable =
+        (autoTableModule as any).default ||
+        (autoTableModule as any).autoTable;
 
-              return `
-                <tr>
-                  <td class="center">${index + 1}</td>
-                  <td>
-                    <div class="code">${escapeHtml(
-                      item.barang?.code
-                    )}</div>
-                    <div class="name">${escapeHtml(
-                      item.barang?.name
-                    )}</div>
-                  </td>
-                  <td>${escapeHtml(
-                    category
-                  )}</td>
-                  <td class="center">${escapeHtml(
-                    item.barang?.unit
-                  )}</td>
-                  <td class="right">${formatNumber(
-                    item.systemQty
-                  )}</td>
-                  <td class="right">${formatNumber(
-                    item.physicalQty
-                  )}</td>
-                  <td class="right ${
-                    difference < 0
-                      ? "minus"
-                      : difference > 0
-                      ? "plus"
-                      : ""
-                  }">
-                    ${
-                      difference > 0
-                        ? "+"
-                        : ""
-                    }${formatNumber(
-                      difference
-                    )}
-                  </td>
-                  <td>${escapeHtml(
-                    item.note || "-"
-                  )}</td>
-                </tr>
-              `;
-            }
-          )
-          .join("");
+      const doc = new jsPDF({
+        orientation: "landscape",
+        unit: "mm",
+        format: "a4",
+        compress: true,
+      });
 
-      const totalSystem =
-        getTotalSystem(opname);
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 12;
+      const contentWidth = pageWidth - margin * 2;
 
-      const totalPhysical =
-        getTotalPhysical(opname);
+      const colors = {
+        forest: [24, 53, 45] as [number, number, number],
+        green: [73, 127, 112] as [number, number, number],
+        mint: [235, 244, 239] as [number, number, number],
+        pale: [248, 250, 248] as [number, number, number],
+        ink: [38, 59, 51] as [number, number, number],
+        muted: [111, 128, 120] as [number, number, number],
+        line: [220, 231, 224] as [number, number, number],
+        red: [183, 69, 69] as [number, number, number],
+        amber: [166, 119, 44] as [number, number, number],
+      };
 
-      const totalDifference =
-        getTotalDifference(opname);
+      const safeFilePart = (value: string) =>
+        String(value || "stock-opname")
+          .normalize("NFKD")
+          .replace(/[^\w.-]+/g, "-")
+          .replace(/-+/g, "-")
+          .replace(/^-|-$/g, "")
+          .slice(0, 70);
 
-      const printWindow =
-        window.open(
-          "",
-          "_blank",
-          "width=1200,height=900"
+      const rows = filteredDetailItems.map((item, index) => {
+        const diff = Number(item.difference || 0);
+        return [
+          String(index + 1),
+          `${item.barang?.code || "-"}\n${item.barang?.name || "-"}`,
+          item.barang?.category || "-",
+          item.barang?.unit || "-",
+          formatNumber(Number(item.systemQty || 0)),
+          formatNumber(Number(item.physicalQty || 0)),
+          `${diff > 0 ? "+" : ""}${formatNumber(diff)}`,
+          item.note || "-",
+        ];
+      });
+
+      const totalSystem = filteredDetailItems.reduce(
+        (sum, item) => sum + Number(item.systemQty || 0), 0
+      );
+      const totalPhysical = filteredDetailItems.reduce(
+        (sum, item) => sum + Number(item.physicalQty || 0), 0
+      );
+      const totalDifference = filteredDetailItems.reduce(
+        (sum, item) => sum + Number(item.difference || 0), 0
+      );
+      const matchedCount = filteredDetailItems.filter(
+        (item) => Number(item.difference || 0) === 0
+      ).length;
+      const shortageCount = filteredDetailItems.filter(
+        (item) => Number(item.difference || 0) < 0
+      ).length;
+      const excessCount = filteredDetailItems.filter(
+        (item) => Number(item.difference || 0) > 0
+      ).length;
+
+      const drawCard = (
+        x: number,
+        y: number,
+        w: number,
+        label: string,
+        value: string,
+        accent: [number, number, number] = colors.forest
+      ) => {
+        doc.setFillColor(255, 255, 255);
+        doc.setDrawColor(...colors.line);
+        doc.roundedRect(x, y, w, 17, 2, 2, "FD");
+        doc.setFillColor(...accent);
+        doc.roundedRect(x, y, 1.4, 17, 0.5, 0.5, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(6.5);
+        doc.setTextColor(...colors.muted);
+        doc.text(label.toUpperCase(), x + 4, y + 5.5);
+        doc.setFontSize(11);
+        doc.setTextColor(...accent);
+        doc.text(value, x + 4, y + 12.5);
+      };
+
+      const drawHeader = () => {
+        // Brand strip and identity
+        doc.setFillColor(...colors.forest);
+        doc.rect(0, 0, pageWidth, 3, "F");
+
+        doc.setFillColor(...colors.mint);
+        doc.roundedRect(margin, 8, 17, 17, 2.5, 2.5, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.setTextColor(...colors.green);
+        doc.text("MGB", margin + 8.5, 18.5, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7);
+        doc.setTextColor(...colors.green);
+        doc.text("PT. MITRA GARAM BOGATAMA", margin + 22, 11.5);
+
+        doc.setFontSize(16);
+        doc.setTextColor(...colors.forest);
+        doc.text("LAPORAN STOCK OPNAME", margin + 22, 18.5);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7);
+        doc.setTextColor(...colors.muted);
+        doc.text(
+          `${opname.outlet?.code || "-"} — ${opname.outlet?.name || "-"}  |  Kontrol Persediaan Outlet`,
+          margin + 22,
+          23
         );
 
-      if (!printWindow) {
-        throw new Error(
-          "Popup diblokir browser. Izinkan popup untuk mencetak PDF."
+        const boxX = pageWidth - margin - 66;
+        doc.setFillColor(...colors.pale);
+        doc.setDrawColor(...colors.line);
+        doc.roundedRect(boxX, 8, 66, 17, 2, 2, "FD");
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6);
+        doc.setTextColor(...colors.muted);
+        doc.text("NOMOR DOKUMEN", boxX + 4, 13);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.setTextColor(...colors.forest);
+        doc.text(String(opname.code || "-"), boxX + 4, 18);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6);
+        doc.setTextColor(...colors.muted);
+        doc.text(
+          `${formatDate(opname.date)}  •  ${typeLabel(opname.type)}  •  ${statusLabel(opname.status)}`,
+          boxX + 4,
+          22
         );
+
+        doc.setDrawColor(...colors.line);
+        doc.line(margin, 29, pageWidth - margin, 29);
+      };
+
+      const drawFooter = (pageNumber: number, pageCount: number) => {
+        doc.setDrawColor(...colors.line);
+        doc.line(margin, pageHeight - 10, pageWidth - margin, pageHeight - 10);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.5);
+        doc.setTextColor(...colors.muted);
+        doc.text("MGB INVENTORY CONTROL  •  DOKUMEN INTERNAL", margin, pageHeight - 6);
+        doc.text(
+          `Dicetak ${new Date().toLocaleString("id-ID")}  |  Halaman ${pageNumber}/${pageCount}`,
+          pageWidth - margin,
+          pageHeight - 6,
+          { align: "right" }
+        );
+      };
+
+      drawHeader();
+
+      const cardGap = 3;
+      const cardWidth = (contentWidth - cardGap * 4) / 5;
+      const cardY = 33;
+      drawCard(margin, cardY, cardWidth, "Total Item", formatNumber(filteredDetailItems.length));
+      drawCard(margin + (cardWidth + cardGap), cardY, cardWidth, "Stok Sistem", formatNumber(totalSystem));
+      drawCard(margin + (cardWidth + cardGap) * 2, cardY, cardWidth, "Stok Fisik", formatNumber(totalPhysical));
+      drawCard(
+        margin + (cardWidth + cardGap) * 3,
+        cardY,
+        cardWidth,
+        "Selisih Bersih",
+        `${totalDifference > 0 ? "+" : ""}${formatNumber(totalDifference)}`,
+        totalDifference < 0 ? colors.red : totalDifference > 0 ? colors.green : colors.forest
+      );
+      drawCard(margin + (cardWidth + cardGap) * 4, cardY, cardWidth, "Item Selisih", formatNumber(shortageCount + excessCount), colors.amber);
+
+      // Small breakdown band
+      doc.setFillColor(...colors.pale);
+      doc.roundedRect(margin, 53, contentWidth, 8, 1.5, 1.5, "F");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7);
+      doc.setTextColor(...colors.green);
+      doc.text(`SESUAI  ${formatNumber(matchedCount)}`, margin + 4, 58.2);
+      doc.setTextColor(...colors.red);
+      doc.text(`KURANG  ${formatNumber(shortageCount)}`, margin + 48, 58.2);
+      doc.setTextColor(...colors.green);
+      doc.text(`LEBIH  ${formatNumber(excessCount)}`, margin + 100, 58.2);
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(...colors.muted);
+      const filterText = [
+        detailCategory ? `Kategori: ${detailCategory}` : "Semua kategori",
+        detailSearch ? `Pencarian: ${detailSearch}` : "",
+      ].filter(Boolean).join("  |  ");
+      doc.text(filterText, pageWidth - margin - 4, 58.2, { align: "right" });
+
+      autoTable(doc, {
+        startY: 65,
+        head: [[
+          "NO",
+          "KODE / NAMA BARANG",
+          "KATEGORI",
+          "SATUAN",
+          "STOK SISTEM",
+          "STOK FISIK",
+          "SELISIH",
+          "CATATAN",
+        ]],
+        body: rows.length ? rows : [["-", "Tidak ada data untuk filter ini", "-", "-", "-", "-", "-", "-"]],
+        theme: "grid",
+        margin: { left: margin, right: margin, top: 34, bottom: 17 },
+        styles: {
+          font: "helvetica",
+          fontSize: 7,
+          cellPadding: 2.4,
+          textColor: colors.ink,
+          lineColor: colors.line,
+          lineWidth: 0.15,
+          overflow: "linebreak",
+          valign: "middle",
+        },
+        headStyles: {
+          fillColor: colors.forest,
+          textColor: [255, 255, 255],
+          fontStyle: "bold",
+          fontSize: 6.5,
+          cellPadding: 3,
+          lineColor: colors.forest,
+        },
+        alternateRowStyles: { fillColor: colors.pale },
+        columnStyles: {
+          0: { cellWidth: 9, halign: "center" },
+          1: { cellWidth: 55, fontStyle: "bold" },
+          2: { cellWidth: 29 },
+          3: { cellWidth: 17, halign: "center" },
+          4: { cellWidth: 23, halign: "right" },
+          5: { cellWidth: 23, halign: "right" },
+          6: { cellWidth: 21, halign: "right", fontStyle: "bold" },
+          7: { cellWidth: "auto" },
+        },
+        didParseCell: (hookData: any) => {
+          if (hookData.section === "body" && hookData.column.index === 6) {
+            const raw = String(hookData.cell.raw || "");
+            if (raw.startsWith("-")) hookData.cell.styles.textColor = colors.red;
+            else if (raw.startsWith("+")) hookData.cell.styles.textColor = colors.green;
+          }
+          if (hookData.section === "body" && hookData.column.index === 1) {
+            hookData.cell.styles.fontStyle = "bold";
+          }
+        },
+        didDrawPage: () => {
+          // Keep the corporate report identity on every continuation page.
+          if (doc.internal.getNumberOfPages() > 1) drawHeader();
+        },
+      });
+
+      const finalY = (doc as any).lastAutoTable?.finalY || 70;
+      let signatureY = finalY + 12;
+
+      if (signatureY + 26 > pageHeight - 14) {
+        doc.addPage();
+        drawHeader();
+        signatureY = 39;
       }
 
-      printWindow.document.write(`
-        <!doctype html>
-        <html lang="id">
-          <head>
-            <meta charset="utf-8" />
-            <title>${escapeHtml(
-              opname.code
-            )} - Detail Stock Opname</title>
-            <style>
-              @page {
-                size: A4 landscape;
-                margin: 12mm 10mm 14mm;
-              }
-
-              * {
-                box-sizing: border-box;
-              }
-
-              body {
-                margin: 0;
-                color: #18352D;
-                font-family: Arial, Helvetica, sans-serif;
-                background: #ffffff;
-                font-size: 10px;
-              }
-
-              .page {
-                width: 100%;
-              }
-
-              .topbar {
-                height: 7px;
-                background: #497F70;
-                border-radius: 5px 5px 0 0;
-              }
-
-              .header {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                padding: 18px 0 14px;
-                border-bottom: 1px solid #DDE9E4;
-              }
-
-              .brand {
-                display: flex;
-                gap: 12px;
-                align-items: center;
-              }
-
-              .brand-icon {
-                width: 42px;
-                height: 42px;
-                border-radius: 10px;
-                background: #EAF3EF;
-                color: #497F70;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 19px;
-                font-weight: 800;
-              }
-
-              .eyebrow {
-                color: #6D827A;
-                font-size: 8px;
-                font-weight: 700;
-                letter-spacing: 1.5px;
-                text-transform: uppercase;
-                margin-bottom: 4px;
-              }
-
-              h1 {
-                margin: 0;
-                font-size: 21px;
-                line-height: 1.15;
-                color: #18352D;
-              }
-
-              .subtitle {
-                margin-top: 5px;
-                color: #71817B;
-                font-size: 9px;
-              }
-
-              .document-box {
-                min-width: 190px;
-                padding: 10px 12px;
-                border: 1px solid #DDE9E4;
-                border-radius: 9px;
-                background: #FAFCFB;
-              }
-
-              .document-row {
-                display: flex;
-                justify-content: space-between;
-                gap: 14px;
-                margin: 3px 0;
-              }
-
-              .document-row span:first-child {
-                color: #7A8983;
-              }
-
-              .document-row span:last-child {
-                font-weight: 700;
-                color: #18352D;
-              }
-
-              .summary {
-                display: grid;
-                grid-template-columns: repeat(5, 1fr);
-                gap: 8px;
-                margin: 12px 0;
-              }
-
-              .card {
-                border: 1px solid #DDE9E4;
-                border-radius: 8px;
-                padding: 9px 10px;
-                background: #fff;
-              }
-
-              .card-label {
-                font-size: 7px;
-                color: #7A8983;
-                text-transform: uppercase;
-                letter-spacing: .7px;
-                font-weight: 700;
-              }
-
-              .card-value {
-                margin-top: 5px;
-                font-size: 14px;
-                font-weight: 800;
-                color: #18352D;
-              }
-
-              .table-wrap {
-                border: 1px solid #DDE9E4;
-                border-radius: 8px;
-                overflow: hidden;
-              }
-
-              table {
-                width: 100%;
-                border-collapse: collapse;
-              }
-
-              thead {
-                display: table-header-group;
-              }
-
-              th {
-                background: #18352D;
-                color: #fff;
-                padding: 8px 7px;
-                text-align: left;
-                font-size: 8px;
-                text-transform: uppercase;
-                letter-spacing: .4px;
-              }
-
-              td {
-                border-bottom: 1px solid #EDF2EF;
-                padding: 7px;
-                vertical-align: top;
-                color: #35564C;
-              }
-
-              tr:nth-child(even) td {
-                background: #FAFCFB;
-              }
-
-              .center {
-                text-align: center;
-              }
-
-              .right {
-                text-align: right;
-              }
-
-              .code {
-                font-size: 8px;
-                color: #497F70;
-                font-weight: 700;
-              }
-
-              .name {
-                margin-top: 2px;
-                font-weight: 700;
-                color: #18352D;
-              }
-
-              .plus {
-                color: #2F7A4F;
-                font-weight: 800;
-              }
-
-              .minus {
-                color: #C84B4B;
-                font-weight: 800;
-              }
-
-              .footer {
-                margin-top: 12px;
-                padding-top: 8px;
-                border-top: 1px solid #DDE9E4;
-                display: flex;
-                justify-content: space-between;
-                color: #7A8983;
-                font-size: 7.5px;
-              }
-
-              .signature {
-                margin-top: 22px;
-                display: grid;
-                grid-template-columns: 1fr 1fr 1fr;
-                gap: 20px;
-                page-break-inside: avoid;
-              }
-
-              .signature-box {
-                min-height: 55px;
-                border-bottom: 1px solid #B8C8C1;
-                position: relative;
-              }
-
-              .signature-label {
-                position: absolute;
-                bottom: -15px;
-                width: 100%;
-                text-align: center;
-                font-size: 8px;
-                color: #667770;
-              }
-
-              .note {
-                margin-top: 8px;
-                color: #7A8983;
-                font-size: 7.5px;
-              }
-            </style>
-          </head>
-
-          <body>
-            <div class="page">
-              <div class="topbar"></div>
-
-              <div class="header">
-                <div class="brand">
-                  <div class="brand-icon">MGB</div>
-
-                  <div>
-                    <div class="eyebrow">
-                      Inventory Control • Stock Opname
-                    </div>
-
-                    <h1>
-                      Detail Stock Opname
-                    </h1>
-
-                    <div class="subtitle">
-                      ${escapeHtml(
-                        opname.code
-                      )} •
-                      ${escapeHtml(
-                        opname.outlet?.code
-                      )} -
-                      ${escapeHtml(
-                        opname.outlet?.name
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="document-box">
-                  <div class="document-row">
-                    <span>Nomor</span>
-                    <span>${escapeHtml(
-                      opname.code
-                    )}</span>
-                  </div>
-
-                  <div class="document-row">
-                    <span>Tanggal</span>
-                    <span>${escapeHtml(
-                      formatDate(
-                        opname.date
-                      )
-                    )}</span>
-                  </div>
-
-                  <div class="document-row">
-                    <span>Jenis</span>
-                    <span>${escapeHtml(
-                      typeLabel(
-                        opname.type
-                      )
-                    )}</span>
-                  </div>
-
-                  <div class="document-row">
-                    <span>Status</span>
-                    <span>${escapeHtml(
-                      statusLabel(
-                        opname.status
-                      )
-                    )}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="summary">
-                <div class="card">
-                  <div class="card-label">
-                    Total Barang
-                  </div>
-                  <div class="card-value">
-                    ${formatNumber(
-                      filteredDetailItems.length
-                    )}
-                  </div>
-                </div>
-
-                <div class="card">
-                  <div class="card-label">
-                    Total Sistem
-                  </div>
-                  <div class="card-value">
-                    ${formatNumber(
-                      totalSystem
-                    )}
-                  </div>
-                </div>
-
-                <div class="card">
-                  <div class="card-label">
-                    Total Fisik
-                  </div>
-                  <div class="card-value">
-                    ${formatNumber(
-                      totalPhysical
-                    )}
-                  </div>
-                </div>
-
-                <div class="card">
-                  <div class="card-label">
-                    Total Selisih
-                  </div>
-                  <div class="card-value">
-                    ${
-                      totalDifference > 0
-                        ? "+"
-                        : ""
-                    }${formatNumber(
-                      totalDifference
-                    )}
-                  </div>
-                </div>
-
-                <div class="card">
-                  <div class="card-label">
-                    Filter
-                  </div>
-
-                  <div
-                    class="card-value"
-                    style="font-size:10px"
-                  >
-                    ${
-                      detailCategory
-                        ? escapeHtml(
-                            detailCategory
-                          )
-                        : "Semua Kategori"
-                    }
-
-                    ${
-                      detailSearch
-                        ? ` • "${escapeHtml(
-                            detailSearch
-                          )}"`
-                        : ""
-                    }
-                  </div>
-                </div>
-              </div>
-
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th style="width:4%">
-                        No
-                      </th>
-
-                      <th style="width:22%">
-                        Barang
-                      </th>
-
-                      <th style="width:13%">
-                        Kategori
-                      </th>
-
-                      <th style="width:8%">
-                        Satuan
-                      </th>
-
-                      <th style="width:10%;text-align:right">
-                        Sistem
-                      </th>
-
-                      <th style="width:10%;text-align:right">
-                        Fisik
-                      </th>
-
-                      <th style="width:10%;text-align:right">
-                        Selisih
-                      </th>
-
-                      <th>
-                        Catatan
-                      </th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    ${
-                      rows ||
-                      `
-                        <tr>
-                          <td
-                            colspan="8"
-                            class="center"
-                          >
-                            Tidak ada data.
-                          </td>
-                        </tr>
-                      `
-                    }
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="note">
-                Dokumen dibuat dari detail Stock Opname pada saat dicetak.
-
-                ${
-                  isWaitingApproval(
-                    opname
-                  )
-                    ? " Data yang masih menunggu approval dapat berubah sebelum approval final."
-                    : ""
-                }
-              </div>
-
-              <div class="signature">
-                <div class="signature-box">
-                  <div class="signature-label">
-                    Dihitung / Dicek
-                  </div>
-                </div>
-
-                <div class="signature-box">
-                  <div class="signature-label">
-                    Manager Outlet
-                  </div>
-                </div>
-
-                <div class="signature-box">
-                  <div class="signature-label">
-                    Approval Pusat
-                  </div>
-                </div>
-              </div>
-
-              <div class="footer">
-                <span>
-                  MGB Inventory Control
-                </span>
-
-                <span>
-                  Dicetak ${escapeHtml(
-                    new Date().toLocaleString(
-                      "id-ID"
-                    )
-                  )}
-                </span>
-              </div>
-            </div>
-
-            <script>
-              window.onload = function () {
-                setTimeout(function () {
-                  window.print();
-                }, 250);
-              };
-            </script>
-          </body>
-        </html>
-      `);
-
-      printWindow.document.close();
-      printWindow.focus();
-    } catch (error: any) {
-      console.error(
-        "PRINT STOCK OPNAME PDF ERROR:",
-        error
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7);
+      doc.setTextColor(...colors.forest);
+      doc.text("PERNYATAAN PEMERIKSAAN", margin, signatureY);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(6.5);
+      doc.setTextColor(...colors.muted);
+      doc.text(
+        "Dokumen ini merupakan ringkasan hasil pencocokan stok sistem dengan perhitungan fisik pada outlet.",
+        margin,
+        signatureY + 4.5
       );
 
+      const signGap = 9;
+      const signWidth = (contentWidth - signGap * 2) / 3;
+      const signTop = signatureY + 9;
+      [
+        "Dihitung / Dicek",
+        "Manager Outlet",
+        "Verifikasi Admin Pusat",
+      ].forEach((label, index) => {
+        const x = margin + index * (signWidth + signGap);
+        doc.setDrawColor(...colors.line);
+        doc.roundedRect(x, signTop, signWidth, 16, 1.5, 1.5, "S");
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.5);
+        doc.setTextColor(...colors.muted);
+        doc.text(label, x + signWidth / 2, signTop + 21, { align: "center" });
+      });
+
+      const pageCount = doc.internal.getNumberOfPages();
+      for (let page = 1; page <= pageCount; page++) {
+        doc.setPage(page);
+        drawFooter(page, pageCount);
+      }
+
+      const fileName = [
+        "MGB",
+        "Stock-Opname",
+        safeFilePart(opname.outlet?.code || "Outlet"),
+        safeFilePart(opname.code || String(opname.id)),
+        new Date().toISOString().slice(0, 10),
+      ].join("_") + ".pdf";
+
+      doc.save(fileName);
+    } catch (error: any) {
+      console.error("GENERATE STOCK OPNAME PDF ERROR:", error);
       alert(
         error?.message ||
-          "Gagal membuat PDF detail stock opname."
+          "Gagal membuat PDF. Pastikan paket jspdf dan jspdf-autotable sudah terpasang."
       );
     } finally {
       setPdfGenerating(false);
@@ -2702,6 +2323,16 @@ export default function OutletStockOpnameApprovalPage() {
 
                             <button
                               type="button"
+                              onClick={() => copyWhatsAppReview(opname)}
+                              title="Salin pesan review untuk WhatsApp"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#BFD6CC] bg-[#F3F8F5] px-3 py-2 text-xs font-semibold text-[#356B55] hover:bg-[#E7F1EB]"
+                            >
+                              {copiedOpnameId === opname.id ? <Check size={14} /> : <Copy size={14} />}
+                              {copiedOpnameId === opname.id ? "Tersalin" : "Pesan WA"}
+                            </button>
+
+                            <button
+                              type="button"
                               onClick={() =>
                                 openDetail(
                                   opname
@@ -3092,9 +2723,7 @@ export default function OutletStockOpnameApprovalPage() {
                   </p>
 
                   <p className="mt-1 text-xs text-gray-400">
-                    {loadingOutletMaster
-                      ? "Memuat Master Barang Outlet terbaru..."
-                      : `${filteredDetailItems.length} dari ${selected.items.length} barang ditampilkan`}
+                    {`${filteredDetailItems.length} dari ${selected.items.length} barang ditampilkan`}
                   </p>
 
                 </div>
@@ -3456,7 +3085,16 @@ export default function OutletStockOpnameApprovalPage() {
 
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+
+                <button
+                  type="button"
+                  onClick={() => copyWhatsAppReview(selected)}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#BFD6CC] bg-[#F3F8F5] px-4 py-2.5 text-sm font-semibold text-[#356B55] hover:bg-[#E7F1EB]"
+                >
+                  {copiedOpnameId === selected.id ? <Check size={16} /> : <Copy size={16} />}
+                  {copiedOpnameId === selected.id ? "Pesan Tersalin" : "Salin Pesan WhatsApp"}
+                </button>
 
                 {/* PDF */}
 
@@ -3662,7 +3300,7 @@ export default function OutletStockOpnameApprovalPage() {
                         />
                       )}
 
-                      Approve Stock Opname
+                      Approve
 
                     </button>
                   )}

@@ -24,6 +24,7 @@ model User {
   chatMessages            ChatMessage[]
   chatParticipants        ChatParticipant[]
   deliveryItemVoids       DeliveryItem[]           @relation("DeliveryItemVoidedBy")
+  deliveryItemVoidEvents  DeliveryItemVoid[]
   deliveryRequests        DeliveryRequest[]        @relation("DeliveryRequestCreatedBy")
   histories               History[]
   manufactureOrders       ManufactureOrder[]
@@ -89,6 +90,7 @@ model Outlet {
   outletAdjustments OutletAdjustment[]
   inventoryMonthly  OutletInventoryMonthly[]
   financialEntries  FinancialManualEntry[]
+  netSalesRecords   NetSalesRecord[]
   cuttingProcesses  CuttingProcess[]
   warehouseTransfers OutletWarehouseTransfer[]
 }
@@ -768,10 +770,12 @@ model DeliveryItem {
   subtotal   Float     @default(0)
   note       String?
   voided     Boolean   @default(false)
+  voidedQty  Float     @default(0)
   voidedAt   DateTime?
   voidedById Int?
   voidReason String?
   voidedBy   User?     @relation("DeliveryItemVoidedBy", fields: [voidedById], references: [id])
+  voidHistory DeliveryItemVoid[]
   barang     Barang    @relation(fields: [barangId], references: [id])
   delivery   Delivery  @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
 
@@ -779,6 +783,21 @@ model DeliveryItem {
   @@index([barangId])
   @@index([voided])
   @@index([voidedById])
+}
+
+model DeliveryItemVoid {
+  id             Int      @id @default(autoincrement())
+  deliveryItemId Int
+  qty            Float
+  reason         String
+  createdAt      DateTime @default(now())
+  userId         Int?
+  deliveryItem   DeliveryItem @relation(fields: [deliveryItemId], references: [id], onDelete: Cascade)
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([deliveryItemId])
+  @@index([createdAt])
+  @@index([userId])
 }
 
 model SuratJalan {
@@ -844,6 +863,22 @@ model Inventory {
   averageCost    Float    @default(0)
   updatedAt      DateTime @updatedAt
   barang         Barang   @relation(fields: [barangId], references: [id])
+}
+
+model NetSalesRecord {
+  id          Int      @id @default(autoincrement())
+  outletId    Int
+  periodDate  DateTime
+  netSales    Float    @default(0)
+  note        String?
+  createdBy   Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  outlet Outlet @relation(fields: [outletId], references: [id], onDelete: Cascade)
+
+  @@unique([outletId, periodDate])
+  @@index([periodDate])
 }
 
 model StockOpname {
@@ -1212,6 +1247,7 @@ model PriceSummary {
   @@index([supplierId])
 }
 
+
 model OutletTransferItem {
   id          Int   @id @default(autoincrement())
   transferId  Int
@@ -1220,11 +1256,12 @@ model OutletTransferItem {
   unitPrice   Float @default(0)
   receivedQty Float @default(0)
 
-  // VOID ITEM
-  voided     Boolean   @default(false)
-  voidedAt   DateTime?
-  voidedById Int?
-  voidReason String?
+  // VOID PARSIAL
+  voidedQty   Float     @default(0)
+  voided      Boolean   @default(false)
+  voidedAt    DateTime?
+  voidedById  Int?
+  voidReason  String?
 
   barang   Barang         @relation(fields: [barangId], references: [id])
   transfer OutletTransfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
@@ -1233,6 +1270,7 @@ model OutletTransferItem {
   @@index([barangId])
   @@index([voided])
 }
+
 
 model ChatConversation {
   id           Int               @id @default(autoincrement())
@@ -1585,6 +1623,7 @@ enum PurchaseStatus {
   DRAFT
   APPROVED
   RECEIVED
+  COMPLETED
 }
 
 enum DeliveryStatus {
@@ -1883,4 +1922,52 @@ model WasteDocumentItem {
 
   @@index([documentId])
   @@index([barangId])
+}
+
+model DailyPaymentPlan {
+  id        Int      @id @default(autoincrement())
+  planDate  DateTime
+  title     String   @default("Rencana Pembayaran Harian")
+  note      String?
+  status    String   @default("DRAFT")
+  createdBy Int?
+  approvedBy Int?
+  approvedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items DailyPaymentPlanItem[]
+
+  @@index([planDate])
+  @@index([status])
+}
+
+model DailyPaymentPlanItem {
+  id               Int      @id @default(autoincrement())
+  planId           Int
+  payableId        Int?
+  sourceType       String   @default("MANUAL")
+  supplierName     String
+  description      String
+  referenceNumber  String?
+  dueDate          DateTime?
+  invoiceDate      DateTime?
+  outletId         Int?
+  outletName       String?
+  plannedAmount    Float    @default(0)
+  paidAmount       Float    @default(0)
+  status           String   @default("PLANNED")
+  paymentDate      DateTime?
+  paymentMethod    String?
+  paymentReference String?
+  paymentNote      String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  plan DailyPaymentPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+  @@index([payableId])
+  @@index([sourceType])
+  @@index([status])
 }

@@ -17,94 +17,165 @@ type PayableNoticeInput = {
 };
 
 /**
- * Create role-targeted notifications without changing payable/payment data.
- * Outlet payable events are delivered only to active OUTLET_ADMIN users
- * belonging to the payable's outlet.
+ * Membuat notifikasi hutang Purchase kepada user sesuai scope dan role.
+ *
+ * CENTRAL:
+ * - CREATED -> FINANCE dan ADMIN aktif.
+ * - PAYMENT / PAID -> ADMIN aktif.
+ *
+ * OUTLET:
+ * - CREATED -> FINANCE dan ADMIN aktif.
+ * - PAYMENT / PAID -> ADMIN aktif dan OUTLET_ADMIN aktif milik outlet terkait.
+ *
+ * Fungsi ini hanya membuat notificationEvent. Tidak mengubah Purchase,
+ * PurchasePayable, pembayaran, maupun saldo hutang.
  */
-export async function notifyPurchasePayable(input: PayableNoticeInput) {
-  if (
-    input.scope === "OUTLET" &&
-    (!Number.isInteger(input.outletId) || Number(input.outletId) <= 0)
-  ) {
-    console.error(
-      "[notifyPurchasePayable] Outlet notification skipped: invalid outletId",
-      input.outletId
-    );
-    return;
-  }
+export async function notifyPurchasePayable(
+  input: PayableNoticeInput
+): Promise<void> {
+  try {
+    if (
+      input.scope === "OUTLET" &&
+      (!Number.isInteger(input.outletId) || Number(input.outletId) <= 0)
+    ) {
+      console.error(
+        "[notifyPurchasePayable] Outlet notification skipped: invalid outletId",
+        input.outletId
+      );
+      return;
+    }
 
-  const isCreated = input.kind === "CREATED";
-  const isPayment = input.kind === "PAYMENT";
+    if (
+      !Number.isInteger(input.purchaseId) ||
+      input.purchaseId <= 0 ||
+      !Number.isInteger(input.payableId) ||
+      input.payableId <= 0
+    ) {
+      console.error("[notifyPurchasePayable] Invalid purchase/payable ID", {
+        purchaseId: input.purchaseId,
+        payableId: input.payableId,
+      });
+      return;
+    }
 
-  const recipients = await prisma.user.findMany({
-    where: {
+    const isCreated = input.kind === "CREATED";
+    const isPayment = input.kind === "PAYMENT";
+
+    // Hutang baru pusat/outlet harus diketahui FINANCE dan ADMIN.
+    // Pembayaran pusat diketahui ADMIN; pembayaran outlet juga diketahui
+    // OUTLET_ADMIN milik outlet yang bersangkutan.
+    const recipientWhere: any = {
       active: true,
       ...(isCreated
-        ? { role: "FINANCE" as any }
+        ? { role: { in: ["FINANCE", "ADMIN"] } }
         : input.scope === "CENTRAL"
-          ? { role: "ADMIN" as any }
+          ? { role: "ADMIN" }
           : {
               OR: [
-                { role: "ADMIN" as any },
+                { role: "ADMIN" },
                 {
-                  role: "OUTLET_ADMIN" as any,
+                  role: "OUTLET_ADMIN",
                   outletId: Number(input.outletId),
                 },
               ],
             }),
-    },
-    select: { id: true },
-  });
+    };
 
-  if (!recipients.length) {
-    console.warn(
-      "[notifyPurchasePayable] No notification recipients found",
-      { kind: input.kind, scope: input.scope, outletId: input.outletId }
-    );
-    return;
-  }
+    const recipients = await prisma.user.findMany({
+      where: recipientWhere,
+      select: { id: true },
+    });
 
-  const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("id-ID", {
-      style: "currency",
-      currency: "IDR",
-      maximumFractionDigits: 0,
-    }).format(Number.isFinite(value) ? value : 0);
+    if (recipients.length === 0) {
+      console.warn(
+        "[notifyPurchasePayable] No active notification recipients found",
+        {
+          kind: input.kind,
+          scope: input.scope,
+          outletId: input.outletId ?? null,
+        }
+      );
+      return;
+    }
 
-  const purchaseLabel =
-    input.scope === "CENTRAL"
-      ? "Purchase Pusat"
-      : `Purchase Outlet${input.outletName ? ` ${input.outletName}` : ""}`;
+    const formatCurrency = (value: number) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0,
+      }).format(Number.isFinite(Number(value)) ? Number(value) : 0);
 
-  let title: string;
-  let message: string;
+    const purchaseLabel =
+      input.scope === "CENTRAL"
+        ? "Purchase Pusat"
+        : `Purchase Outlet${input.outletName ? ` ${input.outletName}` : ""}`;
 
-  if (isCreated) {
-    title = "Hutang Purchase Baru";
-    message = `${purchaseLabel} ${input.purchaseNumber} dari ${input.supplierName ?? "supplier"} tercatat sebagai hutang ${formatCurrency(input.amount)}. Invoice: ${input.invoiceNumber ?? "-"}.`;
-  } else if (isPayment) {
-    const remaining = Math.max(0, Number(input.outstanding ?? 0));
-    title = remaining <= 0.01
-      ? "Hutang Purchase Lunas"
-      : "Pembayaran Hutang Purchase";
-    message = `${purchaseLabel} ${input.purchaseNumber} menerima pembayaran ${formatCurrency(input.amount)}. Sisa hutang: ${formatCurrency(remaining)}. Invoice: ${input.invoiceNumber ?? "-"}.`;
-  } else {
-    title = "Hutang Purchase Lunas";
-    message = `${purchaseLabel} ${input.purchaseNumber} telah dibayar lunas sebesar ${formatCurrency(input.amount)}. Invoice: ${input.invoiceNumber ?? "-"}.`;
-  }
+    let title: string;
+    let message: string;
 
-  await prisma.notificationEvent.createMany({
-    data: recipients.map((user) => ({
-      userId: user.id,
-      type: "PAYABLE_REMINDER",
-      title,
-      message,
-      link: input.scope === "OUTLET"
+    if (isCreated) {
+      title = "Hutang Purchase Baru";
+      message =
+        `${purchaseLabel} ${input.purchaseNumber} dari ` +
+        `${input.supplierName ?? "supplier"} tercatat sebagai hutang ` +
+        `${formatCurrency(input.amount)}. ` +
+        `Invoice: ${input.invoiceNumber ?? "-"}.`;
+    } else if (isPayment) {
+      const remaining = Math.max(0, Number(input.outstanding ?? 0));
+
+      title =
+        remaining <= 0.01
+          ? "Hutang Purchase Lunas"
+          : "Pembayaran Hutang Purchase";
+
+      message =
+        `${purchaseLabel} ${input.purchaseNumber} menerima pembayaran ` +
+        `${formatCurrency(input.amount)}. ` +
+        `Sisa hutang: ${formatCurrency(remaining)}. ` +
+        `Invoice: ${input.invoiceNumber ?? "-"}.`;
+    } else {
+      title = "Hutang Purchase Lunas";
+      message =
+        `${purchaseLabel} ${input.purchaseNumber} telah dibayar lunas ` +
+        `sebesar ${formatCurrency(input.amount)}. ` +
+        `Invoice: ${input.invoiceNumber ?? "-"}.`;
+    }
+
+    const link =
+      input.scope === "OUTLET"
         ? `/purchase-payable?outletPurchaseId=${input.purchaseId}`
-        : "/purchase-payable",
-      ...(input.scope === "OUTLET"
-        ? { outletPurchaseId: input.purchaseId }
-        : {}),
-    })),
-  });
+        : "/purchase-payable";
+
+    await prisma.notificationEvent.createMany({
+      data: recipients.map((user) => ({
+        userId: user.id,
+        type: "PAYABLE_REMINDER",
+        title,
+        message,
+        link,
+        ...(input.scope === "OUTLET"
+          ? { outletPurchaseId: input.purchaseId }
+          : {}),
+      })),
+    });
+
+    console.info("[notifyPurchasePayable] Notifications created", {
+      kind: input.kind,
+      scope: input.scope,
+      purchaseId: input.purchaseId,
+      payableId: input.payableId,
+      recipientCount: recipients.length,
+    });
+  } catch (error) {
+    // Penerimaan/pembayaran sudah dapat berhasil commit sebelum fungsi ini
+    // dipanggil. Error notifikasi tidak boleh membuat user mengira transaksi
+    // utamanya gagal atau mengulang transaksi yang sudah tersimpan.
+    console.error("[notifyPurchasePayable] Failed to create notifications", {
+      kind: input.kind,
+      scope: input.scope,
+      purchaseId: input.purchaseId,
+      payableId: input.payableId,
+      error,
+    });
+  }
 }

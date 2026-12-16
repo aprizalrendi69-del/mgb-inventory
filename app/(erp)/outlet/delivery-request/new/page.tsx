@@ -15,7 +15,6 @@ import {
   CheckCircle2,
   CalendarDays,
   ClipboardList,
-  FileCheck2,
   Info,
   Loader2,
   Package,
@@ -1184,7 +1183,232 @@ export default function DeliveryRequestNewPage() {
         @media (prefers-reduced-motion: reduce) {
           .dr-premium *, .dr-confirm-modal * { transition-duration: .01ms !important; }
         }
-      `}</style>
+
+        /*
+         * MGB DELIVERY REQUEST — browser-aware dark palette.
+         * Follows the operating-system/browser color preference and also
+         * supports the application's html.dark class. No manual theme toggle.
+         */
+        @media (prefers-color-scheme: dark) {
+          :global(html:not(.light)) .dr-premium {
+            color-scheme: dark;
+            --dr-ink: #e8f0f7;
+            --dr-muted: #a8b8c8;
+            --dr-line: #2b403d;
+            --dr-surface: #14231f;
+            --dr-canvas: #091510;
+            color: #e8f0f7 !important;
+            background:
+              radial-gradient(ellipse at 90% 0%, rgba(68, 143, 116, .17), transparent 34%),
+              #091510 !important;
+          }
+          :global(html:not(.light)) .dr-premium section,
+          :global(html:not(.light)) .dr-premium [class~="bg-white"],
+          :global(html:not(.light)) .dr-premium [class~="bg-slate-50"],
+          :global(html:not(.light)) .dr-premium [class~="bg-slate-50/60"],
+          :global(html:not(.light)) .dr-premium [class~="bg-slate-50/70"] {
+            background-color: #14231f !important;
+            border-color: #2b403d !important;
+            box-shadow: 0 16px 42px rgba(0, 0, 0, .22) !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-slate-100"],
+          :global(html:not(.light)) .dr-premium [class~="bg-gray-100"] {
+            background-color: #20342e !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-emerald-50"],
+          :global(html:not(.light)) .dr-premium [class~="bg-emerald-50/70"],
+          :global(html:not(.light)) .dr-premium [class~="bg-emerald-50/60"] {
+            background-color: #18352d !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-emerald-100"] {
+            background-color: #24463b !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-amber-50"] {
+            background-color: #392d1b !important;
+            border-color: #71552b !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-amber-100"] {
+            background-color: #4a381f !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-red-50"] {
+            background-color: #3b2024 !important;
+            border-color: #71363e !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-red-100"] {
+            background-color: #51282e !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="border-slate-100"],
+          :global(html:not(.light)) .dr-premium [class~="border-slate-200"],
+          :global(html:not(.light)) .dr-premium [class~="border-emerald-100"],
+          :global(html:not(.light)) .dr-premium [class~="border-emerald-200"] {
+            border-color: #2b403d !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="border-amber-200"] {
+            border-color: #71552b !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="text-slate-900"],
+          :global(html:not(.light)) .dr-premium [class~="text-slate-800"],
+          :global(html:not(.light)) .dr-premium [class~="text-slate-700"],
+          :global(html:not(.light)) .dr-premium [class~="text-slate-600"],
+          :global(html:not(.light)) .dr-premium [class~="text-gray-900"],
+          :global(html:not(.light)) .dr-premium [class~="text-gray-800"],
+          :global(html:not(.light)) .dr-premium [class~="text-gray-700"],
+          :global(html:not(.light)) .dr-premium [class~="text-gray-600"],
+          :global(html:not(.light)) .dr-premium [class~="text-zinc-900"],
+          :global(html:not(.light)) .dr-premium [class~="text-zinc-800"],
+          :global(html:not(.light)) .dr-premium [class~="text-neutral-900"],
+          :global(html:not(.light)) .dr-premium [class~="text-neutral-800"],
+          :global(html:not(.light)) .dr-premium [class~="text-black"] {
+            color: #e6f0eb !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="text-slate-500"],
+          :global(html:not(.light)) .dr-premium [class~="text-slate-400"],
+          :global(html:not(.light)) .dr-premium [class~="text-gray-500"],
+          :global(html:not(.light)) .dr-premium [class~="text-gray-400"],
+          :global(html:not(.light)) .dr-premium [class~="text-zinc-500"],
+          :global(html:not(.light)) .dr-premium [class~="text-neutral-500"] {
+            color: #a5b8ae !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="text-emerald-950"],
+          :global(html:not(.light)) .dr-premium [class~="text-emerald-900"] {
+            color: #f4a65d !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="text-emerald-800"],
+          :global(html:not(.light)) .dr-premium [class~="text-emerald-700"],
+          :global(html:not(.light)) .dr-premium [class~="text-emerald-600"] {
+            color: #91cbb1 !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="text-amber-800"],
+          :global(html:not(.light)) .dr-premium [class~="text-amber-700"] {
+            color: #f5c77e !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="text-red-700"] {
+            color: #ffabb2 !important;
+          }
+          :global(html:not(.light)) .dr-premium input,
+          :global(html:not(.light)) .dr-premium textarea,
+          :global(html:not(.light)) .dr-premium select {
+            color: #edf6f1 !important;
+            background-color: #0d1c16 !important;
+            border-color: #365247 !important;
+            color-scheme: dark;
+          }
+          :global(html:not(.light)) .dr-premium input::placeholder,
+          :global(html:not(.light)) .dr-premium textarea::placeholder {
+            color: #82998d !important;
+          }
+          :global(html:not(.light)) .dr-premium select option {
+            color: #edf6f1;
+            background: #14231f;
+          }
+          :global(html:not(.light)) .dr-premium button:not([class~="bg-emerald-700"]) {
+            color: inherit;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-emerald-700"] {
+            background-color: #397a63 !important;
+            color: #ffffff !important;
+          }
+          :global(html:not(.light)) .dr-premium [class~="bg-white/10"],
+          :global(html:not(.light)) .dr-premium [class~="bg-white/[0.06]"] {
+            background-color: rgba(255, 255, 255, .07) !important;
+          }
+          :global(html:not(.light)) .dr-premium .dr-confirm-modal,
+          :global(html:not(.light)) .dr-premium .dr-confirm-modal [class~="bg-white"] {
+            background-color: #14231f !important;
+            border-color: #2b403d !important;
+            color: #e6f0eb !important;
+          }
+          :global(html:not(.light)) .dr-premium h1,
+          :global(html:not(.light)) .dr-premium h2,
+          :global(html:not(.light)) .dr-premium h3,
+          :global(html:not(.light)) .dr-premium h4 {
+            color: #f0f7f3;
+          }
+          :global(html:not(.light)) .dr-premium [class~="placeholder:text-slate-400"]::placeholder {
+            color: #82998d !important;
+          }
+        }
+
+        /* Explicit app theme class takes precedence when the app controls theme. */
+        :global(html.dark) .dr-premium,
+        :global(.dark) .dr-premium {
+          color-scheme: dark;
+          background:
+            radial-gradient(ellipse at 90% 0%, rgba(68, 143, 116, .17), transparent 34%),
+            #091510 !important;
+          color: #e8f0f7 !important;
+        }
+        :global(html.dark) .dr-premium section,
+        :global(.dark) .dr-premium section,
+        :global(html.dark) .dr-premium [class~="bg-white"],
+        :global(.dark) .dr-premium [class~="bg-white"],
+        :global(html.dark) .dr-premium [class~="bg-slate-50"],
+        :global(.dark) .dr-premium [class~="bg-slate-50"],
+        :global(html.dark) .dr-premium [class~="bg-slate-50/60"],
+        :global(.dark) .dr-premium [class~="bg-slate-50/60"],
+        :global(html.dark) .dr-premium [class~="bg-slate-50/70"],
+        :global(.dark) .dr-premium [class~="bg-slate-50/70"] {
+          background-color: #14231f !important;
+          border-color: #2b403d !important;
+          box-shadow: 0 16px 42px rgba(0, 0, 0, .22) !important;
+        }
+        :global(html.dark) .dr-premium [class~="bg-slate-100"],
+        :global(.dark) .dr-premium [class~="bg-slate-100"] { background-color: #20342e !important; }
+        :global(html.dark) .dr-premium [class~="bg-emerald-50"],
+        :global(.dark) .dr-premium [class~="bg-emerald-50"],
+        :global(html.dark) .dr-premium [class~="bg-emerald-50/70"],
+        :global(.dark) .dr-premium [class~="bg-emerald-50/70"],
+        :global(html.dark) .dr-premium [class~="bg-emerald-50/60"],
+        :global(.dark) .dr-premium [class~="bg-emerald-50/60"] { background-color: #18352d !important; }
+        :global(html.dark) .dr-premium [class~="bg-emerald-100"],
+        :global(.dark) .dr-premium [class~="bg-emerald-100"] { background-color: #24463b !important; }
+        :global(html.dark) .dr-premium [class~="bg-amber-50"],
+        :global(.dark) .dr-premium [class~="bg-amber-50"] { background-color: #392d1b !important; border-color: #71552b !important; }
+        :global(html.dark) .dr-premium [class~="bg-red-50"],
+        :global(.dark) .dr-premium [class~="bg-red-50"] { background-color: #3b2024 !important; border-color: #71363e !important; }
+        :global(html.dark) .dr-premium [class~="border-slate-100"],
+        :global(.dark) .dr-premium [class~="border-slate-100"],
+        :global(html.dark) .dr-premium [class~="border-slate-200"],
+        :global(.dark) .dr-premium [class~="border-slate-200"],
+        :global(html.dark) .dr-premium [class~="border-emerald-100"],
+        :global(.dark) .dr-premium [class~="border-emerald-100"] { border-color: #2b403d !important; }
+        :global(html.dark) .dr-premium [class~="text-slate-900"],
+        :global(.dark) .dr-premium [class~="text-slate-900"],
+        :global(html.dark) .dr-premium [class~="text-slate-800"],
+        :global(.dark) .dr-premium [class~="text-slate-800"],
+        :global(html.dark) .dr-premium [class~="text-slate-700"],
+        :global(.dark) .dr-premium [class~="text-slate-700"],
+        :global(html.dark) .dr-premium [class~="text-slate-600"],
+        :global(.dark) .dr-premium [class~="text-slate-600"],
+        :global(html.dark) .dr-premium [class~="text-gray-900"],
+        :global(.dark) .dr-premium [class~="text-gray-900"],
+        :global(html.dark) .dr-premium [class~="text-gray-800"],
+        :global(.dark) .dr-premium [class~="text-gray-800"],
+        :global(html.dark) .dr-premium [class~="text-gray-700"],
+        :global(.dark) .dr-premium [class~="text-gray-700"],
+        :global(html.dark) .dr-premium [class~="text-black"],
+        :global(.dark) .dr-premium [class~="text-black"] { color: #e6f0eb !important; }
+        :global(html.dark) .dr-premium [class~="text-slate-500"],
+        :global(.dark) .dr-premium [class~="text-slate-500"],
+        :global(html.dark) .dr-premium [class~="text-slate-400"],
+        :global(.dark) .dr-premium [class~="text-slate-400"] { color: #a5b8ae !important; }
+        :global(html.dark) .dr-premium [class~="text-emerald-950"],
+        :global(.dark) .dr-premium [class~="text-emerald-950"],
+        :global(html.dark) .dr-premium [class~="text-emerald-900"],
+        :global(.dark) .dr-premium [class~="text-emerald-900"] { color: #f4a65d !important; }
+        :global(html.dark) .dr-premium input,
+        :global(html.dark) .dr-premium textarea,
+        :global(html.dark) .dr-premium select,
+        :global(.dark) .dr-premium input,
+        :global(.dark) .dr-premium textarea,
+        :global(.dark) .dr-premium select {
+          color: #edf6f1 !important;
+          background-color: #0d1c16 !important;
+          border-color: #365247 !important;
+          color-scheme: dark;
+        }
+
+            `}</style>
 
       <main className="dr-premium min-h-screen bg-slate-50 px-3 py-4 md:px-6 md:py-7 lg:px-8">
         <div className="mx-auto w-full max-w-[1320px] space-y-5">
@@ -2957,31 +3181,18 @@ export default function DeliveryRequestNewPage() {
                       <FlowStep
                         number="02"
                         icon={
-                          <FileCheck2
+                          <Warehouse
                             size={15}
                           />
                         }
-                        title="Approval"
-                        description="Pusat melakukan approval"
+                        title="Proses Gudang Pusat"
+                        description="Pusat memeriksa request dan membuat Delivery Order"
                       />
 
                       <FlowLine />
 
                       <FlowStep
                         number="03"
-                        icon={
-                          <Warehouse
-                            size={15}
-                          />
-                        }
-                        title="Process"
-                        description="Pusat membuat Delivery Order"
-                      />
-
-                      <FlowLine />
-
-                      <FlowStep
-                        number="04"
                         icon={
                           <Truck size={15} />
                         }
@@ -2992,7 +3203,7 @@ export default function DeliveryRequestNewPage() {
                       <FlowLine />
 
                       <FlowStep
-                        number="05"
+                        number="04"
                         icon={
                           <Store size={15} />
                         }
