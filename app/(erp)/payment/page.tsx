@@ -1276,8 +1276,8 @@ export default function PaymentPage() {
     const getReceiptPageHeight = (receipt: PaidReceiptDocument) => {
       const refs = receipt.relatedPayments.map((item) => item.referenceNumber).filter((value): value is string => Boolean(value?.trim()));
       const remarks = receipt.relatedPayments.map((item) => item.remarks).filter((value): value is string => Boolean(value?.trim()));
-      const textLength = [...refs, ...remarks].join(" ").length;
-      return Math.max(190, Math.min(480, 184 + receipt.relatedPayments.length * 9 + Math.ceil(textLength / 55) * 3.2));
+      const infoLength = [receipt.invoiceNumber, receipt.supplierName, receipt.supplierCode, receipt.purchaseNumber, ...refs, ...remarks].join(" ").length;
+      return Math.max(205, Math.min(520, 190 + receipt.relatedPayments.length * 10 + Math.ceil(infoLength / 48) * 3.2));
     };
 
     const pdf = new jsPDF({
@@ -1292,89 +1292,98 @@ export default function PaymentPage() {
       if (index > 0) pdf.addPage([80, pageHeight], "portrait");
 
       const centerX = 40;
-      const left = 5;
-      const right = 75;
-      let y = 10;
+      const left = 6;
+      const right = 74;
+      let y = 11;
 
-      // Watermark LUNAS merah muda transparan secara visual dan berulang.
-      pdf.setFillColor(255, 255, 255);
+      // Kertas struk thermal: putih hangat, garis potong tipis, tanpa bingkai tebal.
+      pdf.setFillColor(255, 255, 252);
       pdf.rect(0, 0, 80, pageHeight, "F");
+      pdf.setDrawColor(224, 231, 225);
+      pdf.setLineWidth(0.18);
+      pdf.setLineDashPattern([1.1, 1.1], 0);
+      pdf.line(4, 4, 76, 4);
+      pdf.line(4, pageHeight - 4, 76, pageHeight - 4);
+      pdf.setLineDashPattern([], 0);
+
+      // Watermark dibuat seperti tinta cap yang sangat tipis, bukan blok merah.
       pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(19);
-      pdf.setTextColor(255, 222, 222);
-      for (let watermarkY = 52; watermarkY < pageHeight - 8; watermarkY += 31) {
-        for (const watermarkX of [8, 40, 72]) {
-          pdf.text("LUNAS", watermarkX, watermarkY, { align: "center", angle: -28 });
-        }
+      pdf.setFontSize(25);
+      pdf.setTextColor(240, 245, 240);
+      for (let watermarkY = 78; watermarkY < pageHeight - 18; watermarkY += 62) {
+        pdf.text("LUNAS", centerX, watermarkY, { align: "center", angle: -24 });
       }
-      pdf.setDrawColor(235, 190, 190);
-      pdf.setLineWidth(0.35);
-      pdf.roundedRect(2.2, 2.2, 75.6, pageHeight - 4.4, 2, 2, "S");
 
-      // Header premium MGB.
-      pdf.setFillColor(10, 65, 57);
-      pdf.roundedRect(4, 5, 72, 31, 2.5, 2.5, "F");
-      pdf.setTextColor(255, 255, 255);
+      // Header sederhana seperti struk kasir profesional.
+      pdf.setTextColor(24, 53, 45);
       pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(17);
-      pdf.text("MGB", centerX, 16, { align: "center" });
+      pdf.setFontSize(15);
+      pdf.text("MGB", centerX, y + 4, { align: "center" });
+      y += 10;
       pdf.setFontSize(7.2);
-      pdf.text("MITRA GARAM BOGATAMA", centerX, 22, { align: "center" });
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(5.8);
-      pdf.setTextColor(220, 241, 232);
-      pdf.text("BUKTI PEMBAYARAN RESMI - SUPPLIER", centerX, 28, { align: "center" });
-
-      y = 43;
-      pdf.setFillColor(255, 238, 238);
-      pdf.setDrawColor(225, 145, 145);
-      pdf.roundedRect(18, y - 5, 44, 15, 2, 2, "FD");
-      pdf.setTextColor(190, 45, 55);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(10);
-      pdf.text("LUNAS", centerX, y + 1, { align: "center" });
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(5.5);
-      pdf.text("PEMBAYARAN TELAH DISELESAIKAN", centerX, y + 6, { align: "center" });
-      y += 17;
-
-      pdf.setTextColor(26, 45, 39);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(7);
-      pdf.text("RINGKASAN DOKUMEN", left, y);
+      pdf.text("MITRA GARAM BOGATAMA", centerX, y, { align: "center" });
       y += 4;
-      pdf.setDrawColor(183, 211, 195);
-      pdf.setLineWidth(0.35);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(5.6);
+      pdf.setTextColor(104, 119, 109);
+      pdf.text("FINANCE & ACCOUNTING", centerX, y, { align: "center" });
+      y += 7;
+
+      pdf.setDrawColor(170, 190, 176);
+      pdf.setLineWidth(0.25);
+      pdf.setLineDashPattern([1.2, 1], 0);
       pdf.line(left, y, right, y);
+      pdf.setLineDashPattern([], 0);
+      y += 7;
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(8);
+      pdf.setTextColor(35, 51, 42);
+      pdf.text("BUKTI PEMBAYARAN", centerX, y, { align: "center" });
       y += 5;
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(5.6);
+      pdf.setTextColor(112, 124, 114);
+      pdf.text("SUPPLIER PAYMENT RECEIPT", centerX, y, { align: "center" });
+      y += 8;
+
+      const drawSection = (label: string) => {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(6.4);
+        pdf.setTextColor(38, 64, 48);
+        pdf.text(label, left, y);
+        y += 3;
+        pdf.setDrawColor(207, 218, 208);
+        pdf.setLineWidth(0.2);
+        pdf.line(left, y, right, y);
+        y += 5;
+      };
+
+      drawSection("INFORMASI TRANSAKSI");
 
       const infoRows: [string, string][] = [
         ["No. Invoice", receipt.invoiceNumber || "-"],
         ["Supplier", receipt.supplierName || "-"],
         ["Kode Supplier", receipt.supplierCode || "-"],
-        ["Jenis Pembelian", receipt.scope === "PUSAT" ? "Pembelian Pusat" : receipt.scope === "OUTLET" ? "Pembelian Outlet" : "Transaksi"],
+        ["Pembelian", receipt.scope === "PUSAT" ? "Pembelian Pusat" : receipt.scope === "OUTLET" ? "Pembelian Outlet" : "Transaksi"],
         ["Lokasi", receipt.scope === "PUSAT" ? "Gudang / Pusat" : receipt.outletName || "-"],
         ["No. PO", receipt.purchaseNumber || "-"],
       ];
 
       for (const [label, value] of infoRows) {
         pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(6);
-        pdf.setTextColor(104, 123, 113);
+        pdf.setFontSize(5.8);
+        pdf.setTextColor(112, 123, 114);
         pdf.text(label, left, y);
         pdf.setFont("helvetica", "bold");
-        pdf.setTextColor(35, 55, 45);
-        const wrapped = pdf.splitTextToSize(String(value), 43);
+        pdf.setTextColor(45, 59, 48);
+        const wrapped = pdf.splitTextToSize(String(value), 42);
         pdf.text(wrapped, right, y, { align: "right" });
         y += Math.max(4.2, wrapped.length * 3.1);
       }
 
-      y += 2;
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(7);
-      pdf.setTextColor(26, 45, 39);
-      pdf.text("RIWAYAT PEMBAYARAN", left, y);
-      y += 2;
+      y += 3;
+      drawSection("RIWAYAT PEMBAYARAN");
 
       const paymentRows = receipt.relatedPayments.map((item) => [
         formatDate(item.paymentDate),
@@ -1384,100 +1393,128 @@ export default function PaymentPage() {
 
       autoTable(pdf, {
         startY: y,
-        margin: { left, right: 5 },
-        tableWidth: 70,
+        margin: { left, right: 6 },
+        tableWidth: 68,
         head: [["TANGGAL", "METODE", "NOMINAL"]],
         body: paymentRows.length ? paymentRows : [["-", "-", `Rp ${formatRupiah(receipt.paidAmount)}`]],
-        theme: "grid",
+        theme: "plain",
         styles: {
           font: "helvetica",
-          fontSize: 5.7,
-          cellPadding: 1.5,
-          textColor: [43, 62, 51],
-          lineColor: [218, 232, 222],
-          lineWidth: 0.15,
+          fontSize: 5.5,
+          cellPadding: { top: 1.7, right: 1, bottom: 1.7, left: 1 },
+          textColor: [54, 67, 57],
+          lineColor: [218, 226, 218],
+          lineWidth: 0.12,
           overflow: "linebreak",
         },
         headStyles: {
           fontStyle: "bold",
-          fontSize: 5.2,
-          textColor: [255, 255, 255],
-          fillColor: [25, 92, 72],
-          lineColor: [25, 92, 72],
+          fontSize: 5.1,
+          textColor: [83, 108, 88],
+          fillColor: [242, 247, 241],
+          lineColor: [218, 226, 218],
+          lineWidth: 0.15,
         },
-        alternateRowStyles: { fillColor: [246, 251, 247] },
+        alternateRowStyles: { fillColor: [250, 252, 249] },
         columnStyles: {
           0: { cellWidth: 19 },
-          1: { cellWidth: 19 },
-          2: { cellWidth: 32, halign: "right" },
+          1: { cellWidth: 18 },
+          2: { cellWidth: 31, halign: "right" },
         },
       });
 
       let finalY = (pdf as any).lastAutoTable?.finalY ?? y + 18;
       finalY += 5;
-      pdf.setFillColor(239, 248, 242);
-      pdf.roundedRect(left, finalY, 70, 28, 2, 2, "F");
+      pdf.setDrawColor(197, 211, 198);
+      pdf.setLineWidth(0.25);
+      pdf.line(left, finalY, right, finalY);
+      finalY += 6;
+
       const totals: [string, string, boolean][] = [
         ["Total Invoice", `Rp ${formatRupiah(receipt.invoiceAmount)}`, false],
         ["Total Dibayarkan", `Rp ${formatRupiah(receipt.paidAmount)}`, true],
         ["Sisa Tagihan", `Rp ${formatRupiah(Math.max(0, receipt.invoiceAmount - receipt.paidAmount))}`, false],
       ];
-      let totalY = finalY + 6;
       totals.forEach(([label, value, emphasis]) => {
         pdf.setFont("helvetica", emphasis ? "bold" : "normal");
         pdf.setFontSize(emphasis ? 7 : 6);
-        pdf.setTextColor(emphasis ? 15 : 91, emphasis ? 102 : 111, emphasis ? 61 : 98);
-        pdf.text(label, left + 3, totalY);
-        pdf.text(value, right - 3, totalY, { align: "right" });
-        totalY += 7;
+        pdf.setTextColor(emphasis ? 42 : 99, emphasis ? 91 : 109, emphasis ? 53 : 99);
+        pdf.text(label, left, finalY);
+        pdf.text(value, right, finalY, { align: "right" });
+        finalY += 6;
       });
 
-      finalY += 34;
+      finalY += 2;
       const refs = receipt.relatedPayments.map((item) => item.referenceNumber).filter((value): value is string => Boolean(value?.trim()));
       const uniqueRefs = Array.from(new Set(refs));
       const remarks = receipt.relatedPayments.map((item) => item.remarks).filter((value): value is string => Boolean(value?.trim()));
       const detailBlocks: [string, string][] = [
-        ["REFERENSI PEMBAYARAN", uniqueRefs.length ? uniqueRefs.join(", ") : "-"],
+        ["REFERENSI", uniqueRefs.length ? uniqueRefs.join(", ") : "-"],
         ...(remarks.length ? [["CATATAN", Array.from(new Set(remarks)).join(" / ")] as [string, string]] : []),
       ];
 
       for (const [label, value] of detailBlocks) {
         pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(5.8);
-        pdf.setTextColor(73, 101, 84);
+        pdf.setFontSize(5.6);
+        pdf.setTextColor(91, 112, 94);
         pdf.text(label, left, finalY);
-        finalY += 3.2;
+        finalY += 3.1;
         pdf.setFont("helvetica", "normal");
-        pdf.setTextColor(63, 79, 69);
-        const wrapped = pdf.splitTextToSize(value, 70);
+        pdf.setFontSize(5.7);
+        pdf.setTextColor(76, 88, 78);
+        const wrapped = pdf.splitTextToSize(value, 68);
         pdf.text(wrapped, left, finalY);
         finalY += Math.max(4, wrapped.length * 3);
       }
 
-      finalY += 5;
-      pdf.setDrawColor(183, 211, 195);
+      finalY += 4;
+      pdf.setDrawColor(170, 190, 176);
+      pdf.setLineDashPattern([1.2, 1], 0);
       pdf.line(left, finalY, right, finalY);
-      finalY += 6;
+      pdf.setLineDashPattern([], 0);
+      finalY += 7;
       pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(7);
-      pdf.setTextColor(25, 92, 72);
-      pdf.text("TERIMA KASIH ATAS KERJA SAMA ANDA", centerX, finalY, { align: "center" });
+      pdf.setFontSize(6.2);
+      pdf.setTextColor(48, 79, 55);
+      pdf.text("TERIMA KASIH", centerX, finalY, { align: "center" });
       finalY += 4;
       pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(5.4);
-      pdf.setTextColor(91, 111, 98);
-      pdf.text("Pembayaran invoice ini telah kami selesaikan", centerX, finalY, { align: "center" });
-      finalY += 3;
-      pdf.text("dan bukti ini dapat digunakan sebagai konfirmasi.", centerX, finalY, { align: "center" });
-      finalY += 6;
-      pdf.setFontSize(5);
-      pdf.setTextColor(126, 143, 132);
+      pdf.setFontSize(5.2);
+      pdf.setTextColor(112, 124, 114);
+      pdf.text("Pembayaran invoice telah diselesaikan.", centerX, finalY, { align: "center" });
+      finalY += 4;
+      pdf.setFontSize(4.8);
+      pdf.setTextColor(137, 147, 138);
       pdf.text(`Dicetak ${formatDateTime(new Date().toISOString())}`, centerX, finalY, { align: "center" });
-      finalY += 5;
+      finalY += 7;
       pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(6);
-      pdf.setTextColor(190, 45, 55);
-      pdf.text("STATUS AKHIR: LUNAS", centerX, finalY, { align: "center" });
+      pdf.setFontSize(6.3);
+      pdf.setTextColor(91, 126, 99);
+      pdf.text("STATUS PEMBAYARAN: LUNAS", centerX, finalY, { align: "center" });
+
+      // Large translucent ink seal, centered over the receipt content.
+      // Draw last so the underlying receipt remains readable through the ink.
+      const stampY = pageHeight / 2;
+      pdf.saveGraphicsState();
+      pdf.setGState(new pdf.GState({ opacity: 0.34 }));
+      pdf.setDrawColor(190, 24, 36);
+      pdf.setTextColor(190, 24, 36);
+      pdf.setLineWidth(1.05);
+      pdf.circle(centerX, stampY, 25, "S");
+      pdf.setLineWidth(0.38);
+      pdf.circle(centerX, stampY, 22.8, "S");
+      pdf.circle(centerX, stampY, 20.8, "S");
+      pdf.setLineWidth(0.65);
+      pdf.line(centerX - 17, stampY - 5.8, centerX + 17, stampY - 5.8);
+      pdf.line(centerX - 17, stampY + 7.5, centerX + 17, stampY + 7.5);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(26);
+      pdf.text("PAID", centerX, stampY + 3.8, { align: "center" });
+      pdf.setFontSize(7.5);
+      pdf.text("LUNAS", centerX, stampY + 13, { align: "center" });
+      pdf.setFontSize(6.2);
+      pdf.text("PAYMENT", centerX, stampY - 12, { align: "center" });
+      pdf.restoreGraphicsState();
     });
 
     const suffix = mode === "SINGLE" ? "dokumen" : mode === "ALL" ? "semua-lunas" : "filter-lunas";

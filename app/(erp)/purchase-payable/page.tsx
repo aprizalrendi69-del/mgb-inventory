@@ -192,6 +192,8 @@ type PayableRow = {
 
   invoiceDate: string | null;
 
+  tempoBasis?: string | null;
+  invoiceExchangeDate?: string | null;
   tempoDays: number | null;
 
   dueDate: string | null;
@@ -1174,6 +1176,11 @@ export default function PurchasePayablePage() {
       : null;
   }, [searchParams]);
 
+  const [exchangeRow, setExchangeRow] = useState<PayableRow | null>(null);
+  const [exchangeDate, setExchangeDate] = useState("");
+  const [exchangeError, setExchangeError] = useState("");
+  const [savingExchange, setSavingExchange] = useState(false);
+
   const [
     payables,
     setPayables,
@@ -1530,6 +1537,25 @@ export default function PurchasePayablePage() {
     setPaymentReference("");
     setPaymentRemarks("");
     setPaymentError("");
+  }
+
+  async function saveExchange() {
+    if (!exchangeRow || !exchangeDate || savingExchange) return;
+    setSavingExchange(true);
+    setExchangeError("");
+    try {
+      const response = await fetch(`/api/purchase-payable/${exchangeRow.payableId}/invoice-exchange`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ invoiceExchangeDate: exchangeDate }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Gagal menyimpan tukar faktur.");
+      setExchangeRow(null);
+      setExchangeDate("");
+      await loadData(true);
+    } catch (error) {
+      setExchangeError(error instanceof Error ? error.message : "Gagal menyimpan tukar faktur.");
+    } finally { setSavingExchange(false); }
   }
 
   function openPaymentModal(row: PayableRow) {
@@ -1905,6 +1931,8 @@ export default function PurchasePayablePage() {
           dueDate,
 
           paidAt: getFinalPaymentDate(payable),
+          tempoBasis: payable.tempoBasis,
+          invoiceExchangeDate: payable.invoiceExchangeDate,
 
           total:
             amount,
@@ -2038,6 +2066,8 @@ export default function PurchasePayablePage() {
           ) {
             return false;
           }
+
+          if (requestedPayableId !== null) return true;
 
           const purchase =
             row.purchase;
@@ -2330,6 +2360,71 @@ export default function PurchasePayablePage() {
     outletAdmin,
   ]);
 
+  // Struk per dokumen: ringkasan pembayaran terakumulasi dari payable.
+  async function downloadReceipt(row: PayableRow) {
+    if (row.paid <= 0 || (row.status !== "LUNAS" && row.status !== "SEBAGIAN")) return;
+    try {
+      const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+        import("jspdf"), import("jspdf-autotable"),
+      ]);
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: [80, 155] });
+      const full = row.status === "LUNAS" && row.remaining <= 0;
+      const money = (n: number) => `Rp ${formatNumber(n)}`;
+      const w = 80, m = 5;
+      doc.setFillColor(20, 59, 45); doc.rect(0, 0, w, 29, "F");
+      doc.setFillColor(46, 133, 94); doc.rect(0, 27.5, w, 1.5, "F");
+      doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold");
+      doc.setFontSize(10); doc.text("MITRA GARAM BOGATAMA", 40, 8, { align: "center" });
+      doc.setFontSize(13); doc.text("BUKTI PEMBAYARAN", 40, 16, { align: "center" });
+      doc.setFontSize(7); doc.setFont("helvetica", "normal");
+      doc.text(full ? "PELUNASAN PURCHASE" : "PEMBAYARAN SEBAGIAN", 40, 22, { align: "center" });
+      autoTable(doc, {
+        startY: 33, margin: { left: m, right: m }, theme: "plain",
+        styles: { font: "helvetica", fontSize: 8, cellPadding: 1.5, textColor: [35, 53, 44], overflow: "linebreak" },
+        columnStyles: { 0: { cellWidth: 25, fontStyle: "bold" }, 1: { cellWidth: 45 } },
+        body: [
+          ["Dokumen", row.purchase.number || "-"],
+          ["Sumber", row.source === "PUSAT" ? "Gudang Pusat" : (row.outlet?.name || "Outlet")],
+          ["Supplier", row.supplier?.name || "-"],
+          ["No. invoice", row.invoiceNumber || "-"],
+          ["Tgl. invoice", formatDate(row.invoiceDate)],
+          ["Jatuh tempo", formatDate(row.dueDate)],
+          ["Tgl. terakhir", formatDate(row.paidAt)],
+        ],
+      });
+      const afterInfo = (doc as any).lastAutoTable.finalY as number;
+      autoTable(doc, {
+        startY: afterInfo + 3, margin: { left: m, right: m }, theme: "grid",
+        head: [["RINCIAN", "NOMINAL"]],
+        body: [["Total tagihan", money(row.total)], ["Total dibayar", money(row.paid)], ["Sisa tagihan", money(row.remaining)]],
+        styles: { font: "helvetica", fontSize: 8, cellPadding: 2.2, textColor: [32, 52, 42], lineColor: [214, 226, 218], lineWidth: 0.15 },
+        headStyles: { fillColor: [25, 76, 53], textColor: [255, 255, 255], fontStyle: "bold" },
+        columnStyles: { 1: { halign: "right", fontStyle: "bold" } },
+        alternateRowStyles: { fillColor: [242, 248, 244] },
+      });
+      let y = (doc as any).lastAutoTable.finalY as number;
+      // Area khusus agar stempel tidak menutupi rincian dan tetap terbaca.
+      if (y + 39 > doc.internal.pageSize.getHeight() - 5) { doc.addPage([80, 155]); y = 8; }
+      doc.setDrawColor(214, 226, 218); doc.setLineWidth(0.25); doc.line(m, y + 4, 75, y + 4);
+      doc.saveGraphicsState();
+      doc.setGState(new doc.GState({ opacity: 0.62 }));
+      doc.setDrawColor(190, 24, 40); doc.setTextColor(190, 24, 40);
+      doc.setLineWidth(0.8); doc.circle(40, y + 19, 11, "S");
+      doc.setLineWidth(0.3); doc.circle(40, y + 19, 9.7, "S");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("PAID", 40, y + 19.5, { align: "center" });
+      doc.setFontSize(5.5); doc.text(full ? "LUNAS" : "SEBAGIAN", 40, y + 23.5, { align: "center" });
+      doc.restoreGraphicsState();
+      doc.setTextColor(85, 103, 92); doc.setFont("helvetica", "normal"); doc.setFontSize(6.5);
+      doc.text("Ringkasan pembayaran kumulatif", 40, y + 34, { align: "center" });
+      doc.text("Dokumen dihasilkan oleh sistem ERP", 40, y + 38, { align: "center" });
+      const safe = String(row.purchase.number || row.payableId).replace(/[^a-zA-Z0-9_-]/g, "_");
+      doc.save(`Struk-${full ? "Lunas" : "Sebagian"}-${safe}.pdf`);
+    } catch (error) {
+      console.error("DOWNLOAD STRUK ERROR:", error);
+      setPdfError("Gagal mengunduh struk pembayaran. Silakan coba kembali.");
+    }
+  }
+
   async function exportPaidPdf() {
     try {
       setExportingPdf(true);
@@ -2391,7 +2486,7 @@ export default function PurchasePayablePage() {
 
       autoTable(doc, {
         startY: 76,
-        head: [["NO", "TGL. LUNAS", "NO. DOKUMEN", "SUMBER", "SUPPLIER", "OUTLET", "NO. INVOICE", "NILAI PURCHASE", "DIBAYAR"]],
+        head: [["NO", "TGL. LUNAS", "NO. DOKUMEN", "SUMBER", "SUPPLIER", "OUTLET", "NO. INVOICE", "NILAI PURCHASE", "DIBAYAR", "STATUS"]],
         body: rows.map((row, index) => [
           String(index + 1).padStart(2, "0"),
           formatDate(row.paidAt),
@@ -2402,6 +2497,7 @@ export default function PurchasePayablePage() {
           row.invoiceNumber || "-",
           formatRupiah(row.total),
           formatRupiah(row.paid),
+          "PAID",
         ]),
         theme: "grid",
         styles: { font: "helvetica", fontSize: 7.2, cellPadding: 2.8, textColor: [47, 61, 55], lineColor: [224, 231, 226], lineWidth: 0.15 },
@@ -2409,6 +2505,26 @@ export default function PurchasePayablePage() {
         alternateRowStyles: { fillColor: [247, 250, 248] },
         columnStyles: { 0: { halign: "center", cellWidth: 10 }, 1: { cellWidth: 23 }, 2: { cellWidth: 31 }, 3: { cellWidth: 18 }, 7: { halign: "right" }, 8: { halign: "right" } },
         margin: { left: 14, right: 14, bottom: 18 },
+        didDrawCell: (data) => {
+          if (data.section !== "body" || data.column.index !== 9) return;
+          const { x, y, width, height } = data.cell;
+          const w = Math.min(17, width - 2);
+          const h = Math.min(6, height - 1);
+          const sx = x + (width - w) / 2;
+          const sy = y + (height - h) / 2;
+          doc.saveGraphicsState();
+          doc.setGState(new doc.GState({ opacity: 0.55 }));
+          doc.setDrawColor(190, 24, 36);
+          doc.setTextColor(190, 24, 36);
+          doc.setLineWidth(0.35);
+          doc.rect(sx, sy, w, h, "S");
+          doc.setLineWidth(0.15);
+          doc.rect(sx + 0.6, sy + 0.6, w - 1.2, h - 1.2, "S");
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(6);
+          doc.text("PAID", sx + w / 2, sy + h / 2 + 0.7, { align: "center" });
+          doc.restoreGraphicsState();
+        },
         didDrawPage: () => {
           const pageHeight = doc.internal.pageSize.getHeight();
           doc.setDrawColor(220, 228, 222);
@@ -3322,12 +3438,19 @@ export default function PurchasePayablePage() {
                           key={
                             row.sourceKey
                           }
-                          className="group transition duration-200 hover:bg-[#FFF9F1] dark:bg-[#102A22] dark:hover:bg-[#49391F]/45"
+                          className="group relative transition duration-200 hover:bg-[#FFF9F1] dark:bg-[#102A22] dark:hover:bg-[#49391F]/45"
                         >
 
-                          {/* NO */}
-
+                          {/* PAID: overlay centered across the entire document row. */}
                           <td className="whitespace-nowrap px-5 py-4">
+                            {row.status === "LUNAS" && (
+                              <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden">
+                                <div className="flex -rotate-12 flex-col items-center justify-center rounded-md border-[3px] border-double border-red-700 px-5 py-1 text-red-700 opacity-40 dark:border-red-400 dark:text-red-400 dark:opacity-50">
+                                  <span className="text-3xl font-black leading-none tracking-[0.16em]">PAID</span>
+                                  <span className="text-[9px] font-extrabold leading-tight tracking-[0.22em]">LUNAS</span>
+                                </div>
+                              </div>
+                            )}
 
                             <span className="text-xs font-extrabold text-slate-300 dark:text-[#668575] group-hover:text-[#C8792A]">
                               {String(
@@ -3503,6 +3626,14 @@ export default function PurchasePayablePage() {
                             <p className="mt-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-400 dark:text-[#8DA99A]">
                               Invoice
                             </p>
+                            {row.tempoBasis === "INVOICE_EXCHANGE_DATE" && (
+                              <div className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1.5 dark:border-emerald-800 dark:bg-emerald-950/40">
+                                <p className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                                  {row.invoiceExchangeDate ? formatDate(row.invoiceExchangeDate) : "Menunggu tukar faktur"}
+                                </p>
+                                <p className="text-[9px] font-semibold text-emerald-700 dark:text-emerald-400">Tukar Faktur</p>
+                              </div>
+                            )}
 
                           </td>
 
@@ -3688,19 +3819,33 @@ export default function PurchasePayablePage() {
 
                           <td className="whitespace-nowrap px-5 py-4 text-center">
 
-                            <StatusBadge
-                              status={
-                                row.status
-                              }
-                            />
+                            <div className="flex flex-col items-center gap-2">
+                              <StatusBadge status={row.status} />
+                            </div>
 
                           </td>
 
                           {/* AKSI */}
 
                           <td className="whitespace-nowrap px-5 py-4 text-center">
+                            <div className="flex flex-col items-center gap-2">
+                            {row.paid > 0 && (row.status === "LUNAS" || row.status === "SEBAGIAN") && (
+                              <button type="button" onClick={() => void downloadReceipt(row)}
+                                title="Unduh struk ringkasan pembayaran"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-200 dark:hover:bg-emerald-900">
+                                <ReceiptText size={14} /> Struk <FileDown size={13} />
+                              </button>
+                            )}
 
-                            {row.remaining <=
+                            {row.tempoBasis === "INVOICE_EXCHANGE_DATE" && !row.invoiceExchangeDate && row.remaining > 0 ? (
+                              <div className="flex flex-col items-center gap-2">
+                                <span className="rounded-lg bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-200">Menunggu Tukar Faktur</span>
+                                {["ADMIN", "ADMIN_PUSAT", "FINANCE", "OUTLET_ADMIN"].includes(userContext.role) && (
+                                  <button type="button" onClick={() => { setExchangeRow(row); setExchangeDate(""); setExchangeError(""); }}
+                                    className="rounded-xl bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">Catat Tukar Faktur</button>
+                                )}
+                              </div>
+                            ) : row.remaining <=
                             0 ? (
                               <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/35 px-3 py-2 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
                                 <CheckCircle2
@@ -3729,6 +3874,7 @@ export default function PurchasePayablePage() {
                               </button>
                             )}
 
+                            </div>
                           </td>
 
                         </tr>
@@ -3869,6 +4015,24 @@ export default function PurchasePayablePage() {
       {/* ==================================================
           PREMIUM PAYMENT MODAL
       ================================================== */}
+      {exchangeRow && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-label="Catat Tukar Faktur">
+          <div className="w-full max-w-md rounded-2xl border border-emerald-200 bg-white p-6 shadow-2xl dark:border-emerald-900 dark:bg-[#10291f] dark:text-emerald-50">
+            <h2 className="text-xl font-bold">Catat Tukar Faktur</h2>
+            <p className="mt-2 text-sm">Invoice {exchangeRow.invoiceNumber} · {exchangeRow.tempoDays} hari tempo</p>
+            <label className="mt-4 block text-sm font-semibold">Tanggal Tukar Faktur
+              <input type="date" value={exchangeDate} onChange={(e) => setExchangeDate(e.target.value)}
+                className="mt-2 block w-full rounded-xl border border-emerald-300 bg-transparent p-3" />
+            </label>
+            {exchangeError && <p className="mt-2 text-sm text-red-600">{exchangeError}</p>}
+            <div className="mt-5 flex justify-end gap-3">
+              <button type="button" disabled={savingExchange} onClick={() => setExchangeRow(null)} className="rounded-xl border px-4 py-2">Batal</button>
+              <button type="button" disabled={!exchangeDate || savingExchange} onClick={saveExchange} className="rounded-xl bg-emerald-700 px-4 py-2 font-bold text-white disabled:opacity-50">{savingExchange ? "Menyimpan..." : "Simpan Tukar Faktur"}</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {paymentModalRow && canPay && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center bg-[#071B2D]/60 p-3 backdrop-blur-md sm:p-5"

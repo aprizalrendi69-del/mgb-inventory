@@ -14,7 +14,6 @@ CheckCircle2,
 Copy,
 Clock3,
 CreditCard,
-ChevronRight,
 Edit,
 FileSpreadsheet,
 FileText,
@@ -1451,6 +1450,16 @@ isTempoPurchase &&
 hasPayable &&
 !hasOutstanding;
 
+// TEMPO harus benar-benar lunas; metode langsung tidak menunggu payable.
+const showPaidStamp =
+  !!purchase &&
+  purchase.status !== "DRAFT" &&
+  purchase.status !== "CANCELLED" &&
+  (isTempoPurchase
+    ? hasPayable && (payableStatus === "PAID" ||
+        (Number.isFinite(payableOutstanding) && payableOutstanding <= 0.01))
+    : ["CASH", "TRANSFER", "COD", "CBD"].includes(purchasePaymentMethod));
+
 const pettyCashPaymentMethods = [
 "CASH",
 "COD",
@@ -2301,6 +2310,34 @@ return (
 <div className={`${isDarkMode ? "dark" : ""} dark-theme-scope purchase-detail-premium min-h-screen bg-[#F2F6F4] dark:bg-[#07110E]`}>
 
   <style jsx global>{`
+    .purchase-detail-premium .purchase-paid-stamp {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      width: clamp(116px, 14vw, 190px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(-15deg);
+      color: #c62828;
+      opacity: .28;
+      pointer-events: none;
+      user-select: none;
+    }
+    .purchase-detail-premium .purchase-paid-stamp svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .purchase-detail-premium.dark .purchase-paid-stamp {
+      color: #ff6262;
+      opacity: .38;
+    }
+    @media print {
+      .purchase-detail-premium .purchase-paid-stamp {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
     .purchase-detail-premium {
       --pd-bg: #f2f6f4; --pd-panel: #ffffff; --pd-panel-soft: #f7faf8;
       --pd-line: #dce7e1; --pd-text: #17372d; --pd-muted: #71847b;
@@ -2475,6 +2512,23 @@ return (
 
     <div className="mb-6 overflow-hidden rounded-[28px] border border-[#D5E3DE] dark:border-[#29483F] bg-[white] dark:bg-[#101815] shadow-[0_16px_50px_rgba(24,53,45,0.07)]">
       <div className="relative overflow-hidden">
+        {/* Stempel pelunasan: hanya tampil untuk TEMPO yang sudah lunas,
+            atau metode non-TEMPO yang sudah dipilih (bukan draft/cancelled). */}
+        {showPaidStamp && (
+          <div className="purchase-paid-stamp" aria-label="Lunas" role="img">
+            <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <circle cx="100" cy="100" r="94" stroke="currentColor" strokeWidth="3" />
+              <circle cx="100" cy="100" r="87" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="100" cy="100" r="78" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
+              <path d="M43 76H157 M43 124H157" stroke="currentColor" strokeWidth="2" />
+              <path d="M100 35l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z M100 145l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="currentColor" />
+              <text x="100" y="68" textAnchor="middle" fill="currentColor" fontSize="11" fontWeight="800" letterSpacing="3">PAID</text>
+              <text x="100" y="111" textAnchor="middle" fill="currentColor" fontSize="32" fontWeight="900" letterSpacing="2">LUNAS</text>
+              <text x="100" y="139" textAnchor="middle" fill="currentColor" fontSize="8" fontWeight="800" letterSpacing="2">VERIFIED</text>
+            </svg>
+          </div>
+        )}
+
 
         <div className="absolute -right-24 -top-32 h-72 w-72 rounded-full bg-[#5FA18E]/8 blur-3xl" />
 
@@ -2551,7 +2605,7 @@ return (
 
             </div>
 
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
+            <div className="flex flex-wrap items-center justify-end gap-2">
 
               {isDraft && canEditPurchase && (
                 <button
@@ -2560,10 +2614,11 @@ return (
                       `/purchase/${purchase.id}/edit`
                     )
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-800/60 bg-amber-950/35 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:border-amber-300 hover:bg-amber-900/50"
+                  title="Edit Purchase Order"
+                  aria-label="Edit Purchase Order"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/40 bg-amber-50 text-amber-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-amber-100 dark:border-amber-400/25 dark:bg-amber-950/35 dark:text-amber-300 dark:hover:bg-amber-900/50"
                 >
-                  <Edit size={16} />
-                  Edit
+                  <Edit size={18} />
                 </button>
               )}
 
@@ -2611,15 +2666,11 @@ return (
                     disabled={
                       deleting
                     }
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-800/60 bg-red-950/35 px-4 py-2.5 text-sm font-bold text-red-300 transition hover:border-red-300 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60"
+                    title={deleting ? "Menghapus Purchase Order..." : "Hapus Purchase Order"}
+                    aria-label={deleting ? "Menghapus Purchase Order" : "Hapus Purchase Order"}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/35 bg-red-50 text-red-600 shadow-sm transition hover:-translate-y-0.5 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-400/25 dark:bg-red-950/35 dark:text-red-300 dark:hover:bg-red-900/50"
                   >
-                    <Trash2
-                      size={16}
-                    />
-
-                    {deleting
-                      ? "Menghapus..."
-                      : "Hapus"}
+                    <Trash2 size={18} />
                   </button>
                 )}
 
@@ -2627,22 +2678,12 @@ return (
                 <button
                   type="button"
                   onClick={openPaymentModal}
-                  className="group relative inline-flex min-w-[168px] items-center justify-between gap-3 overflow-hidden rounded-2xl border border-emerald-300/40 bg-gradient-to-br from-[#238267] via-[#17664F] to-[#104735] px-4 py-2.5 text-left text-white shadow-[0_14px_32px_rgba(24,110,80,.25)] hover:shadow-[0_18px_38px_rgba(24,110,80,.32)]"
+                  title={`${paymentButtonLabel}${isTempoSettlement && hasOutstanding ? ` · Sisa Rp ${formatRupiah(payableOutstanding)}` : ""}`}
+                  aria-label={`${paymentButtonLabel}${isTempoSettlement && hasOutstanding ? `, sisa Rp ${formatRupiah(payableOutstanding)}` : ""}`}
+                  className="group relative inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-emerald-300/40 bg-gradient-to-br from-[#238267] via-[#17664F] to-[#104735] text-white shadow-[0_10px_24px_rgba(24,110,80,.22)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(24,110,80,.3)]"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 transition duration-500 group-hover:translate-x-full group-hover:opacity-100" />
-                  <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20">
-                    <CreditCard size={18} />
-                  </span>
-                  <span className="relative flex min-w-0 flex-1 flex-col">
-                    <span className="text-[9px] font-extrabold uppercase tracking-[.18em] text-emerald-100/75">
-                      {isTempoSettlement ? "Purchase Payable" : "Transaksi"}
-                    </span>
-                    <span className="text-sm font-black tracking-tight">{paymentButtonLabel}</span>
-                    {isTempoSettlement && hasOutstanding && (
-                      <span className="mt-0.5 text-[10px] font-semibold text-white/75">Sisa Rp {formatRupiah(payableOutstanding)}</span>
-                    )}
-                  </span>
-                  <ChevronRight size={16} className="relative shrink-0 text-white/70 transition group-hover:translate-x-0.5" />
+                  <CreditCard size={19} className="relative" />
                 </button>
               )}
 
@@ -2651,7 +2692,9 @@ return (
                 onClick={
                   sendPurchaseWhatsApp
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-green-500/10 transition hover:-translate-y-0.5 hover:bg-[#20BD5B]"
+                title="Kirim Purchase Order melalui WhatsApp"
+                aria-label="Kirim Purchase Order melalui WhatsApp"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-lg shadow-green-500/10 transition hover:-translate-y-0.5 hover:bg-[#20BD5B]"
               >
                 <WhatsAppIcon />
 
@@ -2663,7 +2706,9 @@ return (
                   copyPurchaseWhatsAppMessage
                 }
                 disabled={copyingWhatsApp}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                title={copyingWhatsApp ? "Sedang menyalin pesan" : whatsappCopied ? "Pesan berhasil disalin" : "Salin pesan Purchase Order"}
+                aria-label={copyingWhatsApp ? "Sedang menyalin pesan" : whatsappCopied ? "Pesan berhasil disalin" : "Salin pesan Purchase Order"}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition disabled:cursor-not-allowed disabled:opacity-60 ${
                   whatsappCopied
                     ? "border-emerald-800/60 bg-emerald-950/35 text-emerald-300"
                     : "border-[#315A4E] bg-[white] dark:bg-[#101815] text-[#3D7565] dark:text-[#9AC8B7] hover:border-[#5FA18E] hover:bg-[#EAF2EF] dark:bg-[#182722]"
@@ -2674,11 +2719,7 @@ return (
                 ) : (
                   <Copy size={16} />
                 )}
-                {copyingWhatsApp
-                  ? "Menyalin..."
-                  : whatsappCopied
-                  ? "Tersalin"
-                  : "Salin Pesan"}
+                <span className="sr-only">{copyingWhatsApp ? "Menyalin..." : whatsappCopied ? "Tersalin" : "Salin Pesan"}</span>
               </button>
 
               <button
@@ -2687,12 +2728,11 @@ return (
                     purchase
                   )
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-800/60 bg-[white] dark:bg-[#101815] px-4 py-2.5 text-sm font-bold text-red-400 transition hover:bg-red-950/35"
+                title="Unduh Purchase Order PDF"
+                aria-label="Unduh Purchase Order PDF"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/35 bg-red-50 text-red-600 shadow-sm transition hover:-translate-y-0.5 hover:bg-red-100 dark:border-red-400/25 dark:bg-[#101815] dark:text-red-300 dark:hover:bg-red-950/35"
               >
-                <FileText
-                  size={16}
-                />
-                PDF
+                <FileText size={18} />
               </button>
 
               <button
@@ -2701,24 +2741,22 @@ return (
                     purchase
                   )
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-800/60 bg-[white] dark:bg-[#101815] px-4 py-2.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-950/35"
+                title="Unduh Purchase Order Excel"
+                aria-label="Unduh Purchase Order Excel"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-50 text-emerald-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-100 dark:border-emerald-400/25 dark:bg-[#101815] dark:text-emerald-300 dark:hover:bg-emerald-950/35"
               >
-                <FileSpreadsheet
-                  size={16}
-                />
-                Excel
+                <FileSpreadsheet size={18} />
               </button>
 
               <a
                 href={`/purchase/print?id=${purchase.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-800/60 bg-[white] dark:bg-[#101815] px-4 py-2.5 text-sm font-bold text-blue-300 transition hover:bg-blue-950/40"
+                title="Cetak Purchase Order"
+                aria-label="Cetak Purchase Order"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-blue-500/35 bg-blue-50 text-blue-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-100 dark:border-blue-400/25 dark:bg-[#101815] dark:text-blue-300 dark:hover:bg-blue-950/40"
               >
-                <Printer
-                  size={16}
-                />
-                Print
+                <Printer size={18} />
               </a>
 
             </div>

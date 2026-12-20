@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { barangPernahDipakaiWhere } from "@/lib/barang-dropdown";
+import { filterBarangDropdown, enrichBarangTransactionStats } from "@/lib/barang-dropdown";
 import { cookies } from "next/headers";
 
 /*
@@ -210,7 +210,6 @@ export async function GET(
         .get("search")
         ?.trim() || "";
 
-    const usedOnly = searchParams.get("usedOnly") === "1";
 
     /*
      * mode:
@@ -351,10 +350,6 @@ export async function GET(
       }
     }
 
-    if (usedOnly) {
-      barangWhere.AND = [barangPernahDipakaiWhere()];
-    }
-
     if (search) {
       barangWhere.AND = [
         ...(Array.isArray(barangWhere.AND) ? barangWhere.AND : []),
@@ -481,6 +476,16 @@ export async function GET(
         ],
       });
 
+    const dropdownBarangData =
+      searchParams.get("usedOnly") === "1"
+        ? await filterBarangDropdown(barangData)
+        : barangData;
+    const barangWithStats =
+      await enrichBarangTransactionStats(dropdownBarangData);
+    const statsById = new Map(
+      barangWithStats.map((item) => [item.id, item])
+    );
+
     /*
      * =====================================================
      * BARANG IDS
@@ -488,7 +493,7 @@ export async function GET(
      */
 
     const barangIds =
-      barangData.map(
+      dropdownBarangData.map(
         (item) => item.id
       );
 
@@ -922,7 +927,7 @@ export async function GET(
      */
 
     const formattedData =
-      barangData.map(
+      dropdownBarangData.map(
         (barang) => {
           const conversionRate =
             Number(
@@ -1093,67 +1098,23 @@ export async function GET(
                 ? centralPurchasePrice
                 : 0;
 
-            hargaPembelian =
-              hargaReceiptTerakhir !==
-              null
-                ? hargaReceiptTerakhir
-                : hargaPurchaseTerakhir !==
-                  null
-                ? hargaPurchaseTerakhir
-                : masterPurchasePrice;
+            // Harga default PO: hanya penerimaan aktual, lalu master outlet / pusat.
+            // PO yang belum diterima bukan histori penerimaan.
+            const outletMasterPrice = Number(currentMapping?.harga ?? 0);
+            const validOutletMaster = Number.isFinite(outletMasterPrice) && outletMasterPrice > 0;
+            hargaPembelian = hargaReceiptTerakhir ??
+              (validOutletMaster ? outletMasterPrice : masterPurchasePrice);
+            hargaSource = hargaReceiptTerakhir !== null
+              ? "OUTLET_RECEIPT_TERAKHIR"
+              : validOutletMaster ? "OUTLET_MASTER_PRICE"
+              : masterPurchasePrice > 0 ? "CENTRAL_MASTER_PURCHASE_PRICE" : "NONE";
+            hargaTerakhirTanggal = hargaReceiptTerakhir !== null
+              ? latestReceiptPrice?.receiptDate?.toISOString() ?? null : null;
+            hargaTerakhirPurchase = hargaReceiptTerakhir !== null
+              ? latestReceiptPrice?.purchaseNumber ?? null : null;
 
-            hargaSource =
-              hargaReceiptTerakhir !==
-              null
-                ? "OUTLET_RECEIPT_TERAKHIR"
-                : hargaPurchaseTerakhir !==
-                  null
-                ? "OUTLET_PURCHASE_TERAKHIR"
-                : masterPurchasePrice >
-                  0
-                ? "CENTRAL_MASTER_PURCHASE_PRICE"
-                : "NONE";
-
-            hargaTerakhirTanggal =
-              hargaReceiptTerakhir !==
-              null
-                ? latestReceiptPrice
-                    ?.receiptDate
-                    ?.toISOString() ??
-                  null
-                : hargaPurchaseTerakhir !==
-                  null
-                ? latestPurchasePrice
-                    ?.purchaseDate
-                    ?.toISOString() ??
-                  null
-                : null;
-
-            hargaTerakhirPurchase =
-              hargaReceiptTerakhir !==
-              null
-                ? latestReceiptPrice
-                    ?.purchaseNumber ??
-                  null
-                : hargaPurchaseTerakhir !==
-                  null
-                ? latestPurchasePrice
-                    ?.purchaseNumber ??
-                  null
-                : null;
-
-            hargaTerakhirPurchaseId =
-              hargaReceiptTerakhir !==
-              null
-                ? latestReceiptPrice
-                    ?.purchaseId ??
-                  null
-                : hargaPurchaseTerakhir !==
-                  null
-                ? latestPurchasePrice
-                    ?.purchaseId ??
-                  null
-                : null;
+            hargaTerakhirPurchaseId = hargaReceiptTerakhir !== null
+              ? latestReceiptPrice?.purchaseId ?? null : null;
           }
 
           const centralPurchasePrice =
@@ -1263,9 +1224,7 @@ export async function GET(
                 hargaPembelian,
 
               lastPurchasePrice:
-                hargaPembelian > 0
-                  ? hargaPembelian
-                  : null,
+                hargaReceiptTerakhir,
 
               lastReceiptPrice:
                 hargaReceiptTerakhir,
@@ -1318,6 +1277,12 @@ export async function GET(
 
             barang: {
               id: barang.id,
+
+              transactionCount:
+                statsById.get(barang.id)?.transactionCount ?? 0,
+
+              lastTransactionAt:
+                statsById.get(barang.id)?.lastTransactionAt?.toISOString() ?? null,
 
               code:
                 barang.code,

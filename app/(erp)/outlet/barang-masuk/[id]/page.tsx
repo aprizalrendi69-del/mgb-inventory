@@ -32,7 +32,6 @@ import {
   AtSign,
   UserRound,
   Loader2,
-  MoreHorizontal,
 } from "lucide-react";
 
 type Item = {
@@ -219,6 +218,8 @@ export default function OutletBarangMasukDetailPage() {
 
   const [invoiceNumber, setInvoiceNumber] =
     useState("");
+  const [tempoBasis, setTempoBasis] = useState<"PO_DATE" | "INVOICE_EXCHANGE_DATE">("PO_DATE");
+  const [invoiceExchangeDate, setInvoiceExchangeDate] = useState("");
 
   // =====================================================
   // CUSTOM MODAL
@@ -2074,6 +2075,8 @@ export default function OutletBarangMasukDetailPage() {
             },
             body: JSON.stringify({
               purchaseId: data.sourceId,
+              tempoBasis,
+              invoiceExchangeDate: tempoBasis === "INVOICE_EXCHANGE_DATE" ? invoiceExchangeDate || null : null,
               invoiceNumber:
                 invoiceNumberTrimmed || null,
               items: receivableItems.map((item) => ({
@@ -3206,6 +3209,30 @@ export default function OutletBarangMasukDetailPage() {
           </div>
         </div>
 
+        {data.sumber === "PURCHASE" && !alreadyReceived && isTempoPurchase && (
+          <section className="mb-6 rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm dark:border-emerald-900 dark:bg-[#10291f]">
+            <h2 className="text-lg font-bold text-emerald-900 dark:text-emerald-100">Dasar Penghitungan Tempo</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-emerald-200">Tanggal input penerimaan tidak digunakan sebagai awal tempo.</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {(["PO_DATE", "INVOICE_EXCHANGE_DATE"] as const).map((basis) => (
+                <button key={basis} type="button" disabled={receiving} onClick={() => setTempoBasis(basis)}
+                  className={`rounded-xl border p-4 text-left transition ${tempoBasis === basis ? "border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500 dark:bg-emerald-950" : "border-slate-200 dark:border-emerald-900"}`}>
+                  <span className="block font-bold">{basis === "PO_DATE" ? "Sesuai Tanggal PO Outlet" : "Sesuai Tukar Faktur"}</span>
+                  <span className="mt-1 block text-xs text-slate-600 dark:text-emerald-200">{basis === "PO_DATE" ? "Jatuh tempo dihitung dari tanggal dokumen PO." : "Jatuh tempo dihitung dari tanggal tukar faktur."}</span>
+                </button>
+              ))}
+            </div>
+            {tempoBasis === "INVOICE_EXCHANGE_DATE" && (
+              <label className="mt-4 block text-sm font-semibold">
+                Tanggal Tukar Faktur (opsional)
+                <input type="date" value={invoiceExchangeDate} onChange={(e) => setInvoiceExchangeDate(e.target.value)}
+                  className="mt-2 block rounded-xl border border-emerald-300 bg-white p-3 text-slate-900 dark:border-emerald-800 dark:bg-[#071b14] dark:text-emerald-100" />
+                <span className="mt-1 block text-xs font-normal">Jika belum ditukar, catat kemudian melalui Purchase Payable.</span>
+              </label>
+            )}
+          </section>
+        )}
+
         {/* INVOICE SUPPLIER */}
         {data.sumber === "PURCHASE" &&
           !alreadyReceived && (
@@ -4263,68 +4290,62 @@ export default function OutletBarangMasukDetailPage() {
         {/* =====================================================
             PREMIUM DISCUSSION
             ===================================================== */}
-        <section className="mb-6 overflow-hidden rounded-[28px] border border-[#DDE9E4] bg-white shadow-[0_16px_50px_rgba(38,73,58,0.07)]">
-          <div className="relative overflow-hidden border-b border-[#E7EFEB] bg-gradient-to-br from-[#F8FCFA] via-white to-[#EEF7F2] px-5 py-5 md:px-7 md:py-6">
-            <div className="absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[#497F70]/5" />
-            <div className="absolute -bottom-20 right-20 h-40 w-40 rounded-full bg-[#6A9C8B]/5" />
+        <section className="mb-6 overflow-hidden rounded-[26px] border border-emerald-100/80 bg-white shadow-[0_18px_55px_rgba(15,55,39,0.07)] transition-colors dark:border-emerald-900/60 dark:bg-[#101B17] dark:shadow-[0_18px_55px_rgba(0,0,0,0.22)]">
+          {/* Discussion header */}
+          <div className="relative isolate overflow-hidden border-b border-emerald-100/80 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.13),transparent_38%),linear-gradient(135deg,#F7FCF9_0%,#FFFFFF_52%,#EFF8F3_100%)] px-5 py-5 dark:border-emerald-900/60 dark:bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.13),transparent_38%),linear-gradient(135deg,#14251E_0%,#101B17_55%,#14271F_100%)] md:px-7 md:py-6">
+            <div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full border border-emerald-600/10 dark:border-emerald-300/10" />
+            <div className="pointer-events-none absolute -right-2 -top-10 h-36 w-36 rounded-full bg-emerald-400/10 blur-2xl dark:bg-emerald-400/10" />
 
             <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#497F70] to-[#355F4F] text-white shadow-[0_8px_20px_rgba(73,127,112,0.22)]">
-                  <MessageCircle size={20} />
+              <div className="flex min-w-0 items-start gap-3.5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-800 text-white shadow-lg shadow-emerald-900/15 ring-1 ring-white/60 dark:from-emerald-500 dark:to-emerald-800 dark:ring-emerald-300/10">
+                  <MessageCircle size={21} strokeWidth={2.2} />
                 </div>
-
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-lg font-extrabold tracking-tight text-[#18352D]">
+                    <h2 className="text-base font-black tracking-tight text-[#18352D] dark:text-emerald-50 md:text-lg">
                       Diskusi Transaksi
                     </h2>
-
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#D5E5DC] bg-white px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#497F70]">
-                      <AtSign size={10} />
-                      Mention
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/90 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-emerald-800 shadow-sm dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                      <AtSign size={11} /> Mention aktif
                     </span>
                   </div>
-
-                  <p className="mt-1 text-xs leading-5 text-gray-400">
-                    Tambahkan catatan, koordinasi, atau mention
-                    tim langsung pada transaksi ini.
+                  <p className="mt-1 max-w-xl text-xs leading-5 text-slate-500 dark:text-slate-400">
+                    Ruang koordinasi untuk catatan, lampiran foto, dan komunikasi tim pada transaksi ini.
                   </p>
                 </div>
               </div>
 
-              <div className="inline-flex items-center gap-2 self-start rounded-xl border border-[#DDE9E4] bg-white/80 px-3 py-2 text-[10px] font-bold text-[#60776E] shadow-sm">
-                <ShieldCheck size={13} className="text-[#497F70]" />
-                Konteks transaksi tersimpan
+              <div className="flex shrink-0 items-center gap-2 self-start rounded-xl border border-emerald-100 bg-white/80 px-3 py-2 dark:border-emerald-900/70 dark:bg-[#172820]/90">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
+                  <MessageCircle size={14} />
+                </span>
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">Total diskusi</p>
+                  <p className="text-xs font-black tabular-nums text-[#24483B] dark:text-emerald-100">{comments.length} komentar</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="p-5 md:p-7">
-            <div className="mb-5 max-h-[430px] space-y-3 overflow-y-auto pr-1">
+          <div className="space-y-5 p-4 sm:p-5 md:p-7">
+            {/* Conversation timeline */}
+            <div className="max-h-[480px] min-h-[150px] space-y-4 overflow-y-auto rounded-2xl bg-slate-50/75 p-3 dark:bg-[#0B1411]/70 sm:p-4">
               {commentsLoading ? (
-                <div className="flex min-h-[130px] items-center justify-center gap-2 text-xs font-semibold text-gray-400">
-                  <Loader2
-                    size={16}
-                    className="animate-spin text-[#497F70]"
-                  />
-                  Memuat diskusi...
+                <div className="flex min-h-[150px] flex-col items-center justify-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-emerald-700 shadow-sm dark:bg-[#172820] dark:text-emerald-300">
+                    <Loader2 size={18} className="animate-spin" />
+                  </span>
+                  Memuat percakapan...
                 </div>
               ) : comments.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#D7E5DE] bg-[#FAFCFB] px-5 py-10 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EDF5F1] text-[#497F70]">
-                    <MessageCircle size={21} />
+                <div className="flex min-h-[210px] flex-col items-center justify-center rounded-xl border border-dashed border-emerald-200/90 bg-white/80 px-5 py-9 text-center dark:border-emerald-900/80 dark:bg-[#111E18]/80">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-900/70">
+                    <MessageCircle size={23} />
                   </div>
-
-                  <p className="mt-3 text-sm font-extrabold text-[#18352D]">
-                    Belum ada diskusi
-                  </p>
-
-                  <p className="mx-auto mt-1 max-w-md text-xs leading-5 text-gray-400">
-                    Jadikan area ini sebagai ruang koordinasi
-                    untuk transaksi {data.nomor}.
-                    Gunakan <strong>@mention</strong> untuk
-                    memanggil rekan satu tim.
+                  <p className="mt-4 text-sm font-extrabold text-slate-800 dark:text-slate-100">Belum ada diskusi</p>
+                  <p className="mt-1 max-w-md text-xs leading-5 text-slate-500 dark:text-slate-400">
+                    Mulai percakapan untuk transaksi <span className="font-bold text-emerald-800 dark:text-emerald-300">{data.nomor}</span>. Gunakan <strong className="text-emerald-700 dark:text-emerald-300">@mention</strong> untuk melibatkan rekan tim.
                   </p>
                 </div>
               ) : (
@@ -4332,122 +4353,92 @@ export default function OutletBarangMasukDetailPage() {
                   const isMine =
                     currentUser?.id != null &&
                     comment.user?.id != null &&
-                    Number(currentUser.id) ===
-                      Number(comment.user.id);
+                    Number(currentUser.id) === Number(comment.user.id);
+
+                  const displayName = comment.user?.name || "User";
+                  const initials = displayName
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((part) => part.charAt(0).toUpperCase())
+                    .join("") || "U";
 
                   return (
                     <div
                       key={comment.id}
-                      className={`group flex gap-3 ${
-                        isMine
-                          ? "justify-end"
-                          : "justify-start"
-                      }`}
+                      className={`group flex w-full items-end gap-2.5 sm:gap-3 ${isMine ? "justify-end" : "justify-start"}`}
                     >
                       {!isMine && (
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#EDF5F1] to-[#DCEBE4] text-[#497F70]">
-                          <UserRound size={16} />
+                        <div className="mb-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-100 to-teal-100 text-[10px] font-black text-emerald-800 ring-1 ring-emerald-200/70 dark:from-emerald-950 dark:to-[#19372A] dark:text-emerald-300 dark:ring-emerald-900">
+                          {initials}
                         </div>
                       )}
 
-                      <div
-                        className={`max-w-[min(780px,88%)] rounded-2xl border px-4 py-3 shadow-sm ${
-                          isMine
-                            ? "border-[#BFD7CC] bg-gradient-to-br from-[#F0F8F4] to-white"
-                            : "border-[#E1EAE6] bg-white"
-                        }`}
-                      >
-                        <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-extrabold text-[#18352D]">
-                            {comment.user?.name ||
-                              "User"}
-                          </span>
-
+                      <div className={`min-w-0 max-w-[min(780px,88%)] overflow-hidden rounded-[20px] border shadow-sm transition-colors ${
+                        isMine
+                          ? "rounded-br-md border-emerald-200 bg-gradient-to-br from-emerald-50 to-white dark:border-emerald-800/80 dark:from-[#173629] dark:to-[#14251D]"
+                          : "rounded-bl-md border-slate-200 bg-white dark:border-[#293B32] dark:bg-[#17221D]"
+                      }`}>
+                        <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 border-b px-3.5 py-2.5 sm:px-4 ${isMine ? "border-emerald-100/80 dark:border-emerald-900/70" : "border-slate-100 dark:border-[#26372F]"}`}>
+                          <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">{displayName}</span>
                           {comment.user?.role && (
-                            <span className="rounded-full bg-[#F3F7F5] px-2 py-0.5 text-[8px] font-extrabold uppercase tracking-wider text-[#789087]">
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[8px] font-extrabold uppercase tracking-[0.1em] text-slate-500 dark:bg-[#26372F] dark:text-slate-300">
                               {comment.user.role}
                             </span>
                           )}
-
                           {comment.createdAt && (
-                            <span className="text-[9px] font-medium text-gray-400">
-                              {formatCommentTime(
-                                comment.createdAt
-                              )}
+                            <span className="ml-auto text-[9px] font-medium text-slate-400 dark:text-slate-500">
+                              {formatCommentTime(comment.createdAt)}
                             </span>
-                          )}
-
-                          {!isMine && (
-                            <MoreHorizontal
-                              size={14}
-                              className="ml-auto text-gray-300"
-                            />
                           )}
                         </div>
 
-                        {(() => {
-                          const legacyContent =
-                            extractCommentImage(comment.content);
+                        <div className="px-3.5 py-3 sm:px-4">
+                          {(() => {
+                            const legacyContent = extractCommentImage(comment.content);
+                            const visibleContent = legacyContent.text;
+                            const imageUrl = normalizeCommentImageUrl(comment.imageUrl || legacyContent.imageUrl);
 
-                          const visibleContent =
-                            legacyContent.text;
-
-                          const imageUrl = normalizeCommentImageUrl(
-                            comment.imageUrl || legacyContent.imageUrl
-                          );
-
-                          return (
-                            <>
-                              {visibleContent && (
-                                <p className="whitespace-pre-wrap break-words text-xs leading-6 text-[#496158]">
-                                  {highlightMentions(
-                                    visibleContent,
-                                    comment.mentions || []
-                                  )}
-                                </p>
-                              )}
-
-                              {imageUrl && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    openImageViewer(imageUrl)
-                                  }
-                                  className={`group/image mt-2 block overflow-hidden rounded-2xl border text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
-                                    isMine
-                                      ? "border-[#C5DED2] bg-white"
-                                      : "border-[#E2EBE6] bg-[#FAFCFB]"
-                                  }`}
-                                  title="Klik untuk memperbesar foto"
-                                >
-                                  <img
-                                    src={imageUrl}
-                                    alt="Lampiran komentar"
-                                    loading="lazy"
-                                    decoding="async"
-                                    referrerPolicy="no-referrer"
-                                    onError={(event) => {
-                                      // Hindari broken-image icon jika path lama
-                                      // memang sudah tidak tersedia.
-                                      event.currentTarget.style.display = "none";
-                                    }}
-                                    className="max-h-[280px] max-w-full object-contain transition-transform duration-300 group-hover/image:scale-[1.02]"
-                                  />
-
-                                  <span className="flex items-center gap-1.5 border-t border-black/5 px-3 py-2 text-[9px] font-bold text-[#789087]">
-                                    <ImagePlus size={11} />
-                                    Klik untuk melihat lebih besar
-                                  </span>
-                                </button>
-                              )}
-                            </>
-                          );
-                        })()}
+                            return (
+                              <>
+                                {visibleContent && (
+                                  <p className="whitespace-pre-wrap break-words text-[12px] leading-[1.8] text-slate-700 dark:text-slate-200 sm:text-[13px]">
+                                    {highlightMentions(visibleContent, comment.mentions || [])}
+                                  </p>
+                                )}
+                                {imageUrl && (
+                                  <button
+                                    type="button"
+                                    onClick={() => openImageViewer(imageUrl)}
+                                    className="group/image mt-3 block max-w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left shadow-sm transition hover:border-emerald-300 hover:shadow-md dark:border-[#35483E] dark:bg-[#0D1712] dark:hover:border-emerald-700"
+                                    title="Klik untuk memperbesar foto"
+                                  >
+                                    <img
+                                      src={imageUrl}
+                                      alt="Lampiran komentar"
+                                      loading="lazy"
+                                      decoding="async"
+                                      referrerPolicy="no-referrer"
+                                      onError={(event) => {
+                                        // Hindari broken-image icon jika path lama memang sudah tidak tersedia.
+                                        event.currentTarget.style.display = "none";
+                                      }}
+                                      className="max-h-[300px] max-w-full object-contain transition-transform duration-300 group-hover/image:scale-[1.015]"
+                                    />
+                                    <span className="flex items-center gap-1.5 border-t border-slate-200 bg-white/90 px-3 py-2 text-[9px] font-bold text-slate-500 dark:border-[#35483E] dark:bg-[#17221D] dark:text-slate-400">
+                                      <ImagePlus size={11} className="text-emerald-600 dark:text-emerald-400" /> Lihat lampiran
+                                    </span>
+                                  </button>
+                                )}
+                              </>
+                            );
+                          })()}
+                        </div>
                       </div>
 
                       {isMine && (
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#497F70] to-[#355F4F] text-white">
-                          <UserRound size={16} />
+                        <div className="mb-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 text-[10px] font-black text-white shadow-sm shadow-emerald-900/15 ring-1 ring-emerald-300/50 dark:ring-emerald-700/60">
+                          {initials}
                         </div>
                       )}
                     </div>
@@ -4456,68 +4447,39 @@ export default function OutletBarangMasukDetailPage() {
               )}
             </div>
 
+            {/* Composer and mention picker */}
             <div className="relative">
               {mentionOpen && (
-                <div className="absolute bottom-[calc(100%+10px)] left-0 z-30 w-full max-w-[420px] overflow-hidden rounded-2xl border border-[#D5E5DC] bg-white shadow-[0_20px_55px_rgba(25,60,45,0.16)]">
-                  <div className="flex items-center justify-between border-b border-[#EDF2EF] px-4 py-3">
+                <div className="absolute bottom-[calc(100%+12px)] left-0 z-30 w-full max-w-[440px] overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-[0_22px_60px_rgba(15,55,39,0.18)] dark:border-emerald-900 dark:bg-[#17231D] dark:shadow-[0_22px_60px_rgba(0,0,0,0.48)]">
+                  <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-4 py-3 dark:border-[#2A3C32] dark:bg-[#1C2B23]">
                     <div className="flex items-center gap-2">
-                      <AtSign size={14} className="text-[#497F70]" />
-                      <span className="text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#60776E]">
-                        Mention anggota
-                      </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300"><AtSign size={13} /></span>
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300">Pilih anggota tim</span>
                     </div>
-
-                    {mentionLoading && (
-                      <Loader2
-                        size={13}
-                        className="animate-spin text-[#497F70]"
-                      />
-                    )}
+                    {mentionLoading && <Loader2 size={14} className="animate-spin text-emerald-600 dark:text-emerald-400" />}
                   </div>
-
                   <div className="max-h-64 overflow-y-auto p-1.5">
                     {mentionLoading && filteredMentionUsers.length === 0 ? (
-                      <div className="flex items-center gap-2 px-3 py-4 text-xs text-gray-400">
-                        <Loader2 size={14} className="animate-spin text-[#497F70]" />
-                        Memuat anggota...
-                      </div>
+                      <div className="flex items-center gap-2 px-3 py-4 text-xs text-slate-500 dark:text-slate-400"><Loader2 size={14} className="animate-spin text-emerald-600" /> Memuat anggota...</div>
                     ) : filteredMentionUsers.length === 0 ? (
-                      <div className="px-3 py-4 text-xs text-gray-400">
-                        Tidak ada anggota yang cocok.
-                      </div>
+                      <div className="px-3 py-5 text-center text-xs text-slate-500 dark:text-slate-400">Tidak ada anggota yang cocok.</div>
                     ) : (
                       filteredMentionUsers.map((user) => (
                         <button
                           key={user.id}
                           type="button"
-                          onMouseDown={(event) =>
-                            event.preventDefault()
-                          }
-                          onClick={() =>
-                            insertMention(user)
-                          }
-                          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-[#F3F8F5]"
+                          onMouseDown={(event) => event.preventDefault()}
+                          onClick={() => insertMention(user)}
+                          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-emerald-50 focus:bg-emerald-50 focus:outline-none dark:hover:bg-emerald-950/50 dark:focus:bg-emerald-950/50"
                         >
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EDF5F1] text-[#497F70]">
-                            <UserRound size={15} />
-                          </div>
-
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-extrabold text-[#18352D]">
-                              {user.name}
-                            </p>
-
-                            <p className="truncate text-[10px] text-gray-400">
-                              @{user.username ||
-                                user.name.replace(
-                                  /\s+/g,
-                                  "_"
-                                )}
-                              {user.role
-                                ? ` · ${user.role}`
-                                : ""}
-                            </p>
-                          </div>
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300"><UserRound size={15} /></span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-xs font-extrabold text-slate-800 dark:text-slate-100">{user.name}</span>
+                            <span className="mt-0.5 block truncate text-[10px] text-slate-400 dark:text-slate-500">
+                              @{user.username || user.name.replace(/\s+/g, "_")}{user.role ? ` · ${user.role}` : ""}
+                            </span>
+                          </span>
+                          <AtSign size={13} className="text-emerald-600 dark:text-emerald-400" />
                         </button>
                       ))
                     )}
@@ -4525,7 +4487,7 @@ export default function OutletBarangMasukDetailPage() {
                 </div>
               )}
 
-              <div className="overflow-hidden rounded-[22px] border border-[#D6E4DE] bg-[#FBFDFC] shadow-inner transition-all focus-within:border-[#8FB7A7] focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgba(73,127,112,0.08)]">
+              <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_8px_28px_rgba(15,55,39,0.05)] transition focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-500/10 dark:border-[#34483D] dark:bg-[#131F19] dark:shadow-[0_8px_28px_rgba(0,0,0,0.2)] dark:focus-within:border-emerald-700 dark:focus-within:ring-emerald-500/10">
                 <input
                   ref={commentImageInputRef}
                   type="file"
@@ -4535,48 +4497,31 @@ export default function OutletBarangMasukDetailPage() {
                 />
 
                 {commentImage && (
-                  <div className="border-b border-[#E8EFEB] bg-white/80 px-3 py-3">
+                  <div className="border-b border-slate-100 bg-slate-50/80 p-3 dark:border-[#2B3D33] dark:bg-[#182820]">
                     <div className="flex items-start gap-3">
                       <button
                         type="button"
-                        onClick={() =>
-                          openImageViewer(commentImage.url)
-                        }
-                        className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#D6E4DE] bg-[#F5F8F6]"
+                        onClick={() => openImageViewer(commentImage.url)}
+                        className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-[#3A5145] dark:bg-[#0D1712]"
                         title="Klik untuk memperbesar foto"
                       >
-                        <img
-                          src={commentImage.url}
-                          alt="Foto yang akan dikirim"
-                          className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                        />
+                        <img src={commentImage.url} alt="Foto yang akan dikirim" className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
                       </button>
-
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#497F70]">
-                              Foto terlampir
-                            </p>
-                            <p className="mt-1 truncate text-xs font-semibold text-[#496158]">
-                              {commentImage.name || "Foto"}
-                            </p>
+                            <p className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-emerald-700 dark:text-emerald-400">Lampiran siap dikirim</p>
+                            <p className="mt-1 truncate text-xs font-semibold text-slate-700 dark:text-slate-200">{commentImage.name || "Foto"}</p>
                           </div>
-
                           <button
                             type="button"
                             onClick={removeCommentImage}
                             disabled={commentSending}
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DDE9E4] bg-white text-gray-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#3A5145] dark:bg-[#1C2B23] dark:text-slate-400 dark:hover:border-red-900 dark:hover:bg-red-950/50 dark:hover:text-red-400"
                             title="Hapus foto"
-                          >
-                            <X size={14} />
-                          </button>
+                          ><X size={14} /></button>
                         </div>
-
-                        <p className="mt-2 text-[10px] leading-4 text-gray-400">
-                          Foto siap dikirim. Komentar teks bersifat opsional.
-                        </p>
+                        <p className="mt-2 text-[10px] leading-4 text-slate-500 dark:text-slate-400">Foto dapat dikirim dengan atau tanpa teks komentar.</p>
                       </div>
                     </div>
                   </div>
@@ -4585,105 +4530,65 @@ export default function OutletBarangMasukDetailPage() {
                 <textarea
                   value={commentText}
                   maxLength={COMMENT_MAX_LENGTH}
-                  onChange={(event) =>
-                    handleCommentChange(
-                      event.target.value
-                    )
-                  }
+                  onChange={(event) => handleCommentChange(event.target.value)}
                   onFocus={() => {
-                    if (!mentionUsers.length) {
-                      void loadMentionUsers();
-                    }
+                    if (!mentionUsers.length) void loadMentionUsers();
                   }}
                   onKeyDown={(event) => {
-                    if (
-                      event.key === "Enter" &&
-                      !event.shiftKey
-                    ) {
-                      if (
-                        mentionOpen &&
-                        filteredMentionUsers.length > 0
-                      ) {
+                    if (event.key === "Enter" && !event.shiftKey) {
+                      if (mentionOpen && filteredMentionUsers.length > 0) {
                         event.preventDefault();
                         insertMention(filteredMentionUsers[0]);
                         return;
                       }
-
                       event.preventDefault();
                       void submitComment();
                     }
-
-                    if (
-                      event.key === "Escape"
-                    ) {
-                      setMentionOpen(false);
-                    }
+                    if (event.key === "Escape") setMentionOpen(false);
                   }}
-                  placeholder="Tulis komentar atau gunakan @ untuk mention..."
+                  placeholder="Tulis pesan untuk tim... gunakan @ untuk mention"
                   rows={3}
-                  className="block w-full resize-none border-0 bg-transparent px-4 py-4 text-sm leading-6 text-[#18352D] outline-none placeholder:text-gray-400"
+                  className="block min-h-[112px] w-full resize-y border-0 bg-transparent px-4 py-4 text-[13px] leading-6 text-slate-800 outline-none placeholder:text-slate-400 focus:ring-0 dark:text-slate-100 dark:placeholder:text-slate-500"
                 />
 
-                <div className="flex flex-col gap-3 border-t border-[#E8EFEB] bg-white/70 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/75 px-3 py-3 dark:border-[#2B3D33] dark:bg-[#182820]/80 sm:flex-row sm:items-center sm:justify-between sm:px-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={openMentionPicker}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#D8E6E0] bg-white px-3 py-2 text-[10px] font-extrabold text-[#497F70] shadow-sm transition hover:border-[#B9CEC3] hover:bg-[#F4F9F6]"
-                    >
-                      <AtSign size={13} />
-                      Mention
-                    </button>
-
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-emerald-200 bg-white px-3 text-[10px] font-extrabold text-emerald-800 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50 dark:border-emerald-900 dark:bg-[#1B2C23] dark:text-emerald-300 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/50"
+                    ><AtSign size={13} /> Mention</button>
                     <button
                       type="button"
                       onClick={openCommentImagePicker}
                       disabled={commentSending || commentImageLoading}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#D8E6E0] bg-white px-3 py-2 text-[10px] font-extrabold text-[#497F70] shadow-sm transition hover:border-[#B9CEC3] hover:bg-[#F4F9F6] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[10px] font-extrabold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#3A5145] dark:bg-[#1B2C23] dark:text-slate-300 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300"
                     >
-                      {commentImageLoading ? (
-                        <Loader2 size={13} className="animate-spin" />
-                      ) : (
-                        <ImagePlus size={13} />
-                      )}
-                      {commentImageLoading ? "Memproses..." : "Foto"}
+                      {commentImageLoading ? <Loader2 size={13} className="animate-spin" /> : <ImagePlus size={13} />}
+                      {commentImageLoading ? "Memproses..." : "Lampirkan foto"}
                     </button>
-
-                    <span className="hidden text-[10px] font-medium text-gray-400 sm:inline">
-                      Enter untuk kirim · Shift + Enter untuk
-                      baris baru
-                    </span>
+                    <span className="px-1 text-[9px] font-medium text-slate-400 dark:text-slate-500">Enter kirim · Shift + Enter baris baru</span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      void submitComment()
-                    }
-                    disabled={
-                      (!commentText.trim() && !commentImage) ||
-                      commentSending ||
-                      commentImageLoading
-                    }
-                    className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#497F70] to-[#355F4F] px-5 text-xs font-extrabold text-white shadow-[0_8px_22px_rgba(73,127,112,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(73,127,112,0.3)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
-                  >
-                    {commentSending ? (
-                      <Loader2
-                        size={15}
-                        className="animate-spin"
-                      />
-                    ) : (
-                      <Send
-                        size={15}
-                        className="transition-transform group-hover:translate-x-0.5"
-                      />
-                    )}
-                    {commentSending
-                      ? "Mengirim..."
-                      : "Kirim Komentar"}
-                  </button>
+                  <div className="flex items-center justify-between gap-3 sm:justify-end">
+                    <span className={`text-[10px] font-semibold tabular-nums ${commentText.length >= COMMENT_MAX_LENGTH ? "text-amber-600 dark:text-amber-400" : "text-slate-400 dark:text-slate-500"}`}>
+                      {commentText.length}/{COMMENT_MAX_LENGTH}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void submitComment()}
+                      disabled={(!commentText.trim() && !commentImage) || commentSending || commentImageLoading}
+                      className="group inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 px-5 text-xs font-extrabold text-white shadow-lg shadow-emerald-900/15 transition duration-200 hover:-translate-y-0.5 hover:from-emerald-500 hover:to-emerald-700 hover:shadow-emerald-900/25 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0"
+                    >
+                      {commentSending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} className="transition-transform group-hover:translate-x-0.5" />}
+                      {commentSending ? "Mengirim..." : "Kirim pesan"}
+                    </button>
+                  </div>
                 </div>
               </div>
+              <p className="mt-2 px-1 text-[10px] leading-4 text-slate-400 dark:text-slate-500">
+                Diskusi tersimpan pada transaksi ini. Hindari membagikan informasi sensitif yang tidak diperlukan.
+              </p>
             </div>
           </div>
         </section>

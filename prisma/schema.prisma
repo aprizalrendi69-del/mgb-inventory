@@ -1194,6 +1194,10 @@ model PurchasePayable {
   invoiceNumber    String
   invoiceDate      DateTime
   dueDate          DateTime?
+  // Outlet-only terms; null preserves legacy and central payable behavior.
+  tempoBasis       String?
+  tempoDays        Int?
+  invoiceExchangeDate DateTime?
   amount           Float                @default(0)
   paidAmount       Float                @default(0)
   outstanding      Float                @default(0)

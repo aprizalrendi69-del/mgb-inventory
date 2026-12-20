@@ -240,42 +240,261 @@ export default function OutletStockOpnamePage() {
     finally { setSaving(false); }
   }
 
-  async function exportManualPdfFor(opname: Opname, sourceItems: OpnameItem[]) {
-    if (exportingPdf || sourceItems.length === 0) return;
-    setExportingPdf(true);
-    try {
-      const { jsPDF } = await import("jspdf");
-      const tableModule: any = await import("jspdf-autotable");
-      const autoTable = tableModule.default ?? tableModule.autoTable ?? tableModule;
-      if (typeof autoTable !== "function") throw new Error("Plugin tabel PDF tidak berhasil dimuat.");
-      const pdf = new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
-      const w=pdf.internal.pageSize.getWidth(), h=pdf.internal.pageSize.getHeight(), m=12;
-      const dark=[31,76,63], border=[218,231,224], muted=[123,139,132];
-      pdf.setProperties({title:`Form Hitung Manual ${opname.code}`,author:"MGB Inventory",creator:"MGB Inventory"});
-      pdf.setFillColor(...dark); pdf.roundedRect(m,9,w-m*2,32,4,4,"F");
-      pdf.setTextColor(255,255,255); pdf.setFont("helvetica","bold"); pdf.setFontSize(15); pdf.text("FORM PENGHITUNGAN MANUAL",m+7,20);
-      pdf.setFont("helvetica","normal"); pdf.setFontSize(7); pdf.text("Lembar kerja staff untuk penghitungan fisik barang",m+7,27);
-      pdf.setFont("helvetica","bold"); pdf.setFontSize(7); pdf.text("MGB INVENTORY",m+7,35);
-      let y=48;
-      pdf.setFillColor(247,251,249); pdf.setDrawColor(...border); pdf.roundedRect(m,y,w-m*2,27,3,3,"FD");
-      pdf.setTextColor(...muted); pdf.setFontSize(6); pdf.text("OUTLET",m+6,y+7); pdf.text("NOMOR DOKUMEN",m+95,y+7); pdf.text("TANGGAL",m+180,y+7);
-      pdf.setTextColor(...dark); pdf.setFont("helvetica","bold"); pdf.setFontSize(8);
-      pdf.text(`${opname.outlet?.code||""} - ${opname.outlet?.name||`Outlet #${opname.outletId}`}`,m+6,y+14);
-      pdf.text(opname.code,m+95,y+14); pdf.text(dateLabel(String(opname.date).slice(0,10)),m+180,y+14);
-      pdf.setFont("helvetica","normal"); pdf.setFontSize(7); pdf.text(`PERIODE: ${opname.type}   •   TOTAL ITEM: ${sourceItems.length}`,m+6,y+22);
-      y+=36;
-      pdf.setTextColor(...dark); pdf.setFont("helvetica","bold"); pdf.setFontSize(8); pdf.text("DAFTAR REFERENSI BARANG",m,y);
-      autoTable(pdf,{startY:y+4,tableWidth:w-2*m,margin:{left:m,right:m,top:10,bottom:18},head:[["No","Kode Barang","Kategori","Nama Barang","Unit Pengisian","Stock Sistem","Ending / Qty Fisik (Unit)","Catatan"]],body:sourceItems.map((it,i)=>[String(i+1),it.barang?.code||"-",categoryName(it.barang?.category),it.barang?.name||"-",it.barang?.unit||"-",qty(it.systemQty),""," "]),theme:"grid",showHead:"everyPage",styles:{font:"helvetica",fontSize:6,cellPadding:2.2,textColor:[52,72,65],lineColor:border,lineWidth:.18,minCellHeight:12,valign:"middle"},headStyles:{fillColor:dark,textColor:[255,255,255],fontStyle:"bold",fontSize:6,halign:"center"},alternateRowStyles:{fillColor:[249,251,250]},columnStyles:{0:{cellWidth:9,halign:"center"},1:{cellWidth:25},2:{cellWidth:29},3:{cellWidth:58},4:{cellWidth:17,halign:"center"},5:{cellWidth:25,halign:"right"},6:{cellWidth:48},7:{cellWidth:62}},didDrawPage:()=>{const n=pdf.getNumberOfPages();pdf.setDrawColor(...border);pdf.line(m,h-10,w-m,h-10);pdf.setFont("helvetica","normal");pdf.setFontSize(6);pdf.setTextColor(...muted);pdf.text(`MGB Inventory • Form Hitung Manual • ${opname.code}`,m,h-6);pdf.text(`Halaman ${n}`,w-m,h-6,{align:"right"});}});
-      const finalY=(pdf as any).lastAutoTable?.finalY||y+20;
-      if(finalY+38>h-14) pdf.addPage();
-      const sy=finalY+((finalY+38>h-14)?12:9);
-      pdf.setTextColor(82,101,94);pdf.setFont("helvetica","normal");pdf.setFontSize(7);pdf.text("Staff Penghitung",m+35,sy);pdf.text("Supervisor / Checker",w-m-65,sy);
-      pdf.setDrawColor(180,194,187);pdf.line(m+10,sy+22,m+65,sy+22);pdf.line(w-m-75,sy+22,w-m-20,sy+22);
-      const safe=opname.code.replace(/[^a-zA-Z0-9-_]/g,"-");
-      pdf.save(`form-hitung-manual-${safe}.pdf`);
-    } catch(e:any) { console.error("EXPORT MANUAL PDF",e); setError(e?.message||"Gagal membuat PDF Form Hitung Manual."); }
-    finally { setExportingPdf(false); }
+  
+async function exportManualPdfFor(opname: Opname, sourceItems: OpnameItem[]) {
+  if (exportingPdf || sourceItems.length === 0) return;
+  setExportingPdf(true);
+  try {
+    const { jsPDF } = await import("jspdf");
+    const tableModule: any = await import("jspdf-autotable");
+    const autoTable = tableModule.default ?? tableModule.autoTable ?? tableModule;
+    if (typeof autoTable !== "function") {
+      throw new Error("Plugin tabel PDF tidak berhasil dimuat.");
+    }
+
+    // Form manual menggunakan A4 portrait agar nyaman dicetak dan diisi.
+    const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    const w = pdf.internal.pageSize.getWidth();
+    const h = pdf.internal.pageSize.getHeight();
+    const m = 12;
+    const contentW = w - m * 2;
+
+    const dark: [number, number, number] = [24, 61, 49];
+    const green: [number, number, number] = [57, 119, 101];
+    const gold: [number, number, number] = [190, 157, 91];
+    const border: [number, number, number] = [143, 166, 153];
+    const lightBorder: [number, number, number] = [197, 211, 202];
+    const muted: [number, number, number] = [91, 112, 101];
+    const safe = opname.code.replace(/[^a-zA-Z0-9-_]/g, "-");
+
+    pdf.setProperties({
+      title: `Form Hitung Manual ${opname.code}`,
+      subject: "Form penghitungan fisik barang outlet",
+      author: "PT. Mitra Garam Bogatama",
+      creator: "MGB Inventory",
+    });
+
+    // Header premium dengan aksen emas.
+    pdf.setFillColor(...dark);
+    pdf.roundedRect(m, 9, contentW, 29, 3, 3, "F");
+    pdf.setFillColor(...gold);
+    pdf.roundedRect(m, 9, 2.2, 29, 1, 1, "F");
+
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(13);
+    pdf.text("FORM PENGHITUNGAN MANUAL", m + 8, 20);
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(7);
+    pdf.setTextColor(222, 237, 228);
+    pdf.text("LEMBAR KERJA PENGHITUNGAN FISIK BARANG OUTLET", m + 8, 26);
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(6.5);
+    pdf.setTextColor(226, 197, 137);
+    pdf.text("PT. MITRA GARAM BOGATAMA  |  MGB INVENTORY", m + 8, 33);
+
+    // Informasi dokumen.
+    let y = 44;
+    pdf.setFillColor(246, 250, 247);
+    pdf.setDrawColor(...lightBorder);
+    pdf.setLineWidth(0.35);
+    pdf.roundedRect(m, y, contentW, 30, 2.5, 2.5, "FD");
+
+    const col1 = m + 6;
+    const col2 = m + 68;
+    const col3 = m + 132;
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(6);
+    pdf.setTextColor(...muted);
+    pdf.text("OUTLET", col1, y + 8);
+    pdf.text("NOMOR DOKUMEN", col2, y + 8);
+    pdf.text("TANGGAL", col3, y + 8);
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(7.2);
+    pdf.setTextColor(...dark);
+
+    const outletText = `${opname.outlet?.code || ""} - ${opname.outlet?.name || `Outlet #${opname.outletId}`}`;
+
+    pdf.text(pdf.splitTextToSize(outletText, 57), col1, y + 14);
+    pdf.text(pdf.splitTextToSize(opname.code || "-", 58), col2, y + 14);
+    pdf.text(
+      pdf.splitTextToSize(dateLabel(String(opname.date).slice(0, 10)), 40),
+      col3,
+      y + 14
+    );
+
+    pdf.setDrawColor(211, 223, 215);
+    pdf.setLineWidth(0.25);
+    pdf.line(m + 6, y + 22, w - m - 6, y + 22);
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(6.5);
+    pdf.setTextColor(...muted);
+    pdf.text(`PERIODE: ${opname.type === "WEEKLY" ? "WEEKLY" : "MONTHLY"}`, col1, y + 27);
+    pdf.text(`TOTAL ITEM: ${sourceItems.length} BARANG`, col2, y + 27);
+
+    y += 38;
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(8);
+    pdf.setTextColor(...dark);
+    pdf.text("DAFTAR REFERENSI BARANG", m, y);
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(6);
+    pdf.setTextColor(...muted);
+    pdf.text(
+      "Isi kolom Qty Fisik dan Catatan secara manual saat pemeriksaan.",
+      m,
+      y + 4
+    );
+
+    // TABEL PDF MANUAL
+    // Lebar seluruh kolom = 186 mm, sama dengan contentW.
+    // Margin kiri dan kanan masing-masing 12 mm.
+    // Tinggi baris otomatis mengikuti isi tulisan.
+    autoTable(pdf, {
+      startY: y + 8,
+      tableWidth: contentW,
+      margin: {
+        left: m,
+        right: m,
+        top: 10,
+        bottom: 31,
+      },
+      head: [[
+        "No",
+        "Kode Barang",
+        "Kategori",
+        "Nama Barang",
+        "Unit",
+        "Qty Fisik",
+        "Catatan",
+      ]],
+      body: sourceItems.map((it, i) => [
+        String(i + 1),
+        it.barang?.code || "-",
+        categoryName(it.barang?.category),
+        it.barang?.name || "-",
+        it.barang?.unit || "-",
+        "",
+        "",
+      ]),
+      theme: "grid",
+      showHead: "everyPage",
+      styles: {
+        font: "helvetica",
+        fontSize: 6.4,
+
+        // Padding vertikal lebih kecil agar tinggi baris tidak berlebihan.
+        cellPadding: {
+          top: 1.8,
+          right: 1.8,
+          bottom: 1.8,
+          left: 1.8,
+        },
+
+        textColor: [43, 61, 52],
+        lineColor: border,
+        lineWidth: 0.35,
+
+        // Tidak menggunakan minCellHeight.
+        // Baris akan menyesuaikan tinggi teks secara otomatis.
+        valign: "middle",
+        overflow: "linebreak",
+      },
+      headStyles: {
+        fillColor: dark,
+        textColor: [255, 255, 255],
+        fontStyle: "bold",
+        fontSize: 6.2,
+        halign: "center",
+        valign: "middle",
+        lineColor: [103, 139, 119],
+        lineWidth: 0.45,
+        cellPadding: {
+          top: 2.2,
+          right: 1.5,
+          bottom: 2.2,
+          left: 1.5,
+        },
+      },
+      alternateRowStyles: {
+        fillColor: [244, 249, 246],
+      },
+      columnStyles: {
+        0: { cellWidth: 9, halign: "center" },
+        1: { cellWidth: 25 },
+        2: { cellWidth: 27 },
+        3: { cellWidth: 52 },
+        4: { cellWidth: 17, halign: "center" },
+        5: { cellWidth: 27, halign: "center" },
+        6: { cellWidth: 29 },
+      },
+      didDrawPage: () => {
+        const pageNo = pdf.getNumberOfPages();
+
+        pdf.setDrawColor(...green);
+        pdf.setLineWidth(0.45);
+        pdf.line(m, h - 11, w - m, h - 11);
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(5.8);
+        pdf.setTextColor(...dark);
+        pdf.text("MGB INVENTORY", m, h - 6.5);
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setTextColor(...muted);
+        pdf.text(`Form Hitung Manual • ${opname.code}`, m + 31, h - 6.5);
+        pdf.text(`Halaman ${pageNo}`, w - m, h - 6.5, {
+          align: "right",
+        });
+      },
+    });
+
+    // Posisi tanda tangan mengikuti tinggi tabel aktual.
+    const finalY = (pdf as any).lastAutoTable?.finalY || y + 20;
+    let signY = finalY + 10;
+
+    if (signY + 27 > h - 14) {
+      pdf.addPage();
+      signY = 24;
+    }
+
+    pdf.setFillColor(247, 250, 248);
+    pdf.setDrawColor(...lightBorder);
+    pdf.setLineWidth(0.3);
+    pdf.roundedRect(m, signY, contentW, 25, 2, 2, "FD");
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(6.5);
+    pdf.setTextColor(...dark);
+    pdf.text("PETUGAS PENGHITUNG", m + 8, signY + 6);
+    pdf.text("SUPERVISOR / CHECKER", w - m - 68, signY + 6);
+
+    pdf.setDrawColor(113, 139, 122);
+    pdf.setLineWidth(0.35);
+    pdf.line(m + 8, signY + 19, m + 62, signY + 19);
+    pdf.line(w - m - 68, signY + 19, w - m - 8, signY + 19);
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(5.5);
+    pdf.setTextColor(...muted);
+    pdf.text("Nama & tanda tangan", m + 8, signY + 23);
+    pdf.text("Nama & tanda tangan", w - m - 68, signY + 23);
+
+    pdf.save(`form-hitung-manual-${safe}.pdf`);
+  } catch (e: any) {
+    console.error("EXPORT MANUAL PDF", e);
+    setError(e?.message || "Gagal membuat PDF Form Hitung Manual.");
+  } finally {
+    setExportingPdf(false);
   }
+}
 
   async function exportManualPdf() {
     if (!activeOpname) return;

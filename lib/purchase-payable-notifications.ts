@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 
 type PayableNoticeInput = {
-  kind: "CREATED" | "PAYMENT" | "PAID";
+  kind: "CREATED" | "PAYMENT" | "PAID" | "EXCHANGE";
   scope: "CENTRAL" | "OUTLET";
   purchaseId: number;
   purchaseNumber: string;
@@ -14,6 +14,8 @@ type PayableNoticeInput = {
   outstanding?: number | null;
   outletId?: number | null;
   outletName?: string | null;
+  invoiceExchangeDate?: Date | null;
+  dueDate?: Date | null;
 };
 
 /**
@@ -66,7 +68,7 @@ export async function notifyPurchasePayable(
     // OUTLET_ADMIN milik outlet yang bersangkutan.
     const recipientWhere: any = {
       active: true,
-      ...(isCreated
+      ...((isCreated || input.kind === "EXCHANGE")
         ? { role: { in: ["FINANCE", "ADMIN"] } }
         : input.scope === "CENTRAL"
           ? { role: "ADMIN" }
@@ -113,7 +115,13 @@ export async function notifyPurchasePayable(
     let title: string;
     let message: string;
 
-    if (isCreated) {
+    if (input.kind === "EXCHANGE") {
+      title = "Tukar Faktur Purchase Outlet Dicatat";
+      const dateLabel = (date?: Date | null) => date
+        ? new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "long" }).format(date) : "-";
+      message = `${purchaseLabel} ${input.purchaseNumber}: tukar faktur ${dateLabel(input.invoiceExchangeDate)}. ` +
+        `Jatuh tempo ${dateLabel(input.dueDate)}. Invoice: ${input.invoiceNumber ?? "-"}. Hutang ${formatCurrency(input.amount)}.`;
+    } else if (isCreated) {
       title = "Hutang Purchase Baru";
       message =
         `${purchaseLabel} ${input.purchaseNumber} dari ` +
@@ -141,15 +149,14 @@ export async function notifyPurchasePayable(
         `Invoice: ${input.invoiceNumber ?? "-"}.`;
     }
 
-    const link =
-      input.scope === "OUTLET"
-        ? `/purchase-payable?outletPurchaseId=${input.purchaseId}`
-        : "/purchase-payable";
+    const link = `/purchase-payable?payableId=${input.payableId}`;
 
     await prisma.notificationEvent.createMany({
       data: recipients.map((user) => ({
         userId: user.id,
-        type: "PAYABLE_REMINDER",
+        type: input.kind === "PAYMENT" || input.kind === "PAID"
+          ? "PAYABLE_PAYMENT"
+          : "PAYABLE_REMINDER",
         title,
         message,
         link,

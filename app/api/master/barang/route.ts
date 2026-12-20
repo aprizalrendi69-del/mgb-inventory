@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { barangPernahDipakaiWhere } from "@/lib/barang-dropdown";
+import { filterBarangDropdown } from "@/lib/barang-dropdown";
 import { cookies } from "next/headers";
 
 /*
@@ -220,14 +220,9 @@ export async function GET(req: NextRequest) {
       where.category = category;
     }
 
-    // Hanya aktifkan untuk endpoint pemilih barang. Halaman Master Barang
-    // tetap dapat melihat seluruh master melalui request tanpa usedOnly=1.
-    if (searchParams.get("usedOnly") === "1") {
-      where.AND = [
-        ...(Array.isArray(where.AND) ? where.AND : []),
-        barangPernahDipakaiWhere(),
-      ];
-    }
+    // Filter usedOnly diterapkan oleh filterBarangDropdown(result) di bawah.
+    // Jangan menambahkan barangPernahDipakaiWhere() di query Prisma karena
+    // fungsi tersebut tidak didefinisikan dan menyebabkan endpoint HTTP 500.
 
     /*
      * =====================================================
@@ -874,10 +869,15 @@ export async function GET(req: NextRequest) {
      * =====================================================
      */
 
+    const dropdownResult =
+      searchParams.get("usedOnly") === "1"
+        ? await filterBarangDropdown(result)
+        : result;
+
     return NextResponse.json({
       success: true,
 
-      data: result,
+      data: dropdownResult,
 
       meta: {
         source,
@@ -885,7 +885,7 @@ export async function GET(req: NextRequest) {
         outletId,
 
         total:
-          result.length,
+          dropdownResult.length,
       },
     });
   } catch (error) {

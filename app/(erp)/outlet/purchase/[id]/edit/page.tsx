@@ -410,33 +410,16 @@ export default function PurchaseOutletDetailPage() {
    * 8. hargaDefault
    * 9. purchasePrice
    */
-  function getEffectivePurchasePrice(
-    item?: Barang | null
-  ): number {
-    if (!item) {
-      return 0;
-    }
-
-    const candidates = [
-      item.hargaPembelian,
-      item.hargaTerakhir,
-      item.lastPurchasePrice,
-      item.hargaReceiptTerakhir,
-      item.hargaPurchaseTerakhir,
-      item.priceInfo?.purchasePrice,
-      item.priceInfo?.lastPurchasePrice,
-      item.hargaDefault,
-      item.purchasePrice,
-    ];
-
+  function getEffectivePurchasePrice(item?: Barang | null): number {
+    if (!item) return 0;
+    // Gunakan harga efektif dari API yang sama dengan PO baru.
+    // Harga item PO yang sudah tersimpan tidak ditimpa oleh fungsi ini.
+    const candidates = [item.hargaReceiptTerakhir, item.hargaPembelian,
+      item.hargaTerakhir, item.hargaDefault, item.purchasePrice];
     for (const candidate of candidates) {
       const value = toNumber(candidate);
-
-      if (value > 0) {
-        return value;
-      }
+      if (value > 0) return value;
     }
-
     return 0;
   }
 
@@ -2370,7 +2353,7 @@ export default function PurchaseOutletDetailPage() {
                   type="button"
                   onClick={() =>
                     router.push(
-                      "/outlet/purchase"
+                      `/outlet/purchase/${id}`
                     )
                   }
                   className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#DDE9E4] bg-[#FAFCFB] text-gray-500 transition hover:border-[#BFD3CA] hover:bg-[#F0F6F3] hover:text-[#18352D]"
@@ -4440,7 +4423,7 @@ export default function PurchaseOutletDetailPage() {
                   type="button"
                   onClick={() =>
                     router.push(
-                      "/outlet/purchase"
+                      `/outlet/purchase/${id}`
                     )
                   }
                   className="h-11 w-full rounded-2xl border border-[#D5E5DC] bg-white text-sm font-bold text-gray-600 transition hover:bg-[#F5F8F6]"

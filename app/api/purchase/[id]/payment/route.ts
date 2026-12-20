@@ -552,7 +552,7 @@ export async function POST(
                 type: "PAYABLE_REMINDER",
                 title: "Hutang Purchase Pusat Baru",
                 message: `Purchase Pusat ${purchase.number} dari ${supplier?.name ?? "supplier"} tercatat sebagai hutang ${formatIDR(total)}.`,
-                link: "/purchase-payable",
+                link: `/purchase/${purchase.id}`,
               })),
             });
           }
@@ -777,7 +777,7 @@ export async function POST(
               data: adminUsers.map((recipient) => ({
                 userId: recipient.id,
                 actorId: user.id,
-                type: "PAYABLE_REMINDER",
+                type: "PAYABLE_PAYMENT",
                 title: isPaid
                   ? "Hutang Purchase Pusat Lunas"
                   : "Pembayaran Hutang Purchase Pusat",
@@ -785,7 +785,7 @@ export async function POST(
                   `Purchase Pusat ${purchase.number} dari ${supplier?.name ?? "supplier"} ` +
                   `dibayar ${formatIDR(amount)}. ` +
                   `Sisa hutang: ${formatIDR(remaining)}.`,
-                link: "/purchase-payable",
+                link: `/purchase-payable?payableId=${result.payable!.id}`,
               })),
             });
           }

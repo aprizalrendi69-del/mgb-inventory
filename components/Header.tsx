@@ -195,16 +195,166 @@ function normalizeTransferId(value: number | string): string {
     : `TRANSFER-${id}`;
 }
 
+
+function getProfessionalNotificationCopy(
+  item: NotificationItem
+): Pick<NotificationItem, "title" | "message"> {
+  const type = String(item.type ?? "").trim().toUpperCase();
+  const originalTitle = String(item.title ?? "").trim();
+  const originalMessage = String(item.message ?? item.description ?? "").trim();
+  switch (type) {
+    case "PURCHASE_COMMENT_MENTION":
+      return {
+        title: "Anda Disebut dalam Diskusi Purchase",
+        message: originalMessage
+          ? `Ada komentar baru yang menyebut Anda pada ${getPurchaseLabel(item) || "dokumen Purchase"}. ${originalMessage}`
+          : `Silakan tinjau diskusi pada ${getPurchaseLabel(item) || "dokumen Purchase"}.`,
+      };
+
+    case "TRANSFER_COMMENT_MENTION":
+      return {
+        title: "Anda Disebut dalam Diskusi Transfer",
+        message: originalMessage
+          ? `Ada komentar baru yang menyebut Anda pada ${getTransferLabel(item) || "dokumen Transfer"}. ${originalMessage}`
+          : `Silakan tinjau diskusi pada ${getTransferLabel(item) || "dokumen Transfer"}.`,
+      };
+
+    case "DELIVERY_RELEASED":
+    case "DELIVERY_RELEASE":
+    case "DO_RELEASED":
+    case "DELIVERY_ORDER_RELEASED":
+    case "SHIPMENT_RELEASED":
+      return {
+        title: "Pengiriman Gudang Pusat Siap Diterima",
+        message: originalMessage
+          ? `Pengiriman dari Gudang Pusat telah diselesaikan dan siap diproses penerimaannya. ${originalMessage}`
+          : "Pengiriman dari Gudang Pusat telah disiapkan dan menunggu proses penerimaan di outlet.",
+      };
+
+    case "DELIVERY_RECEIVED":
+      return {
+        title: "Pengiriman Telah Diterima",
+        message: originalMessage
+          ? `Penerimaan pengiriman telah berhasil dicatat. ${originalMessage}`
+          : "Barang dari pengiriman telah diterima dan tercatat pada sistem persediaan.",
+      };
+
+    case "DELIVERY_PARTIALLY_RECEIVED":
+      return {
+        title: "Penerimaan Pengiriman Sebagian",
+        message: originalMessage
+          ? `Penerimaan barang telah dicatat sebagian. ${originalMessage}`
+          : "Sebagian barang telah diterima. Silakan periksa jumlah penerimaan dan sisa barang yang masih dalam proses.",
+      };
+
+    case "TRANSFER_RELEASED":
+      return {
+        title: "Transfer Antar Outlet Dikirim",
+        message: originalMessage
+          ? `Transfer barang telah dikirim dan menunggu konfirmasi penerimaan outlet tujuan. ${originalMessage}`
+          : "Transfer barang telah dikirim. Silakan lakukan pemeriksaan dan konfirmasi penerimaan.",
+      };
+
+    case "OUTLET_PURCHASE_APPROVED":
+      return {
+        title: "Purchase Outlet Telah Disetujui",
+        message: originalMessage
+          ? `Permintaan Purchase Outlet telah memperoleh persetujuan dan dapat dilanjutkan ke proses berikutnya. ${originalMessage}`
+          : "Purchase Outlet telah disetujui dan siap diproses lebih lanjut.",
+      };
+
+    case "PAYABLE_REMINDER": {
+      const lowerTitle = originalTitle.toLowerCase();
+      const reminderTitle = lowerTitle.includes("terlambat") || lowerTitle.includes("overdue") || lowerTitle.includes("lewat")
+        ? "Peringatan: Pembayaran Telah Melewati Jatuh Tempo"
+        : lowerTitle.includes("hari ini") || lowerTitle.includes("due")
+          ? "Pengingat: Pembayaran Jatuh Tempo Hari Ini"
+          : "Pengingat Pembayaran Purchase";
+      return {
+        title: reminderTitle,
+        message: originalMessage
+          ? `Mohon tinjau kewajiban pembayaran berikut dan tindak lanjuti sesuai jadwal. ${originalMessage}`
+          : "Terdapat kewajiban pembayaran yang perlu ditinjau. Silakan periksa detail Purchase dan tanggal jatuh temponya.",
+      };
+    }
+
+    case "PAYABLE_PAYMENT":
+    case "PAYABLE_SETTLEMENT":
+      return {
+        title: "Pembayaran Purchase Berhasil Dicatat",
+        message: originalMessage
+          ? `Pembayaran kewajiban Purchase telah tercatat pada sistem. ${originalMessage}`
+          : "Pembayaran utang Purchase telah berhasil dicatat.",
+      };
+
+    case "INITIAL_PO_PAYMENT":
+      return {
+        title: "Pembayaran Awal Purchase Telah Dicatat",
+        message: originalMessage
+          ? `Pembayaran awal untuk dokumen Purchase telah tercatat. ${originalMessage}`
+          : "Pembayaran awal Purchase telah berhasil dicatat.",
+      };
+
+    case "PAYMENT":
+      return {
+        title: "Transaksi Pembayaran Diperbarui",
+        message: originalMessage
+          ? `Terdapat pembaruan pada transaksi pembayaran. ${originalMessage}`
+          : "Transaksi pembayaran telah diperbarui pada sistem.",
+      };
+
+    case "STOCK_OPNAME":
+      return {
+        title: "Aktivitas Stock Opname",
+        message: originalMessage
+          ? `Terdapat pembaruan proses pemeriksaan persediaan. ${originalMessage}`
+          : "Terdapat aktivitas baru pada proses Stock Opname.",
+      };
+
+    case "STOCK_MUTATION":
+      return {
+        title: "Mutasi Persediaan Tercatat",
+        message: originalMessage
+          ? `Perubahan persediaan telah tercatat pada sistem. ${originalMessage}`
+          : "Terdapat transaksi mutasi persediaan yang tercatat pada sistem.",
+      };
+
+    case "WASTE":
+    case "WASTE_CENTRAL":
+    case "WASTE_OUT":
+    case "WASTE_REJECT_IN":
+      return {
+        title: "Pembaruan Transaksi Waste",
+        message: originalMessage
+          ? `Terdapat pembaruan pada pencatatan Waste. ${originalMessage}`
+          : "Transaksi Waste telah mengalami pembaruan.",
+      };
+
+    default:
+      // Event lain tetap mempertahankan konteks asli agar informasi
+      // transaksi tidak berubah atau hilang.
+      return {
+        title: originalTitle || "Pembaruan Aktivitas ERP",
+        message: originalMessage || "Terdapat pembaruan aktivitas pada sistem ERP MGB.",
+      };
+  }
+}
+
 function normalizeNotification(item: NotificationItem): NotificationItem {
-  if (!isDeliveryNotification(item)) return item;
+  const delivery = isDeliveryNotification(item);
+  const normalized = delivery
+    ? {
+        ...item,
+        type: "DELIVERY_RELEASED",
+      }
+    : item;
+
+  const copy = getProfessionalNotificationCopy(normalized);
 
   return {
-    ...item,
-    type: "DELIVERY_RELEASED",
-    title: "Pengiriman dari Gudang Pusat",
-    message:
-      item.message?.trim() ||
-      "Pengiriman dari Gudang Pusat telah direlease dan siap diterima.",
+    ...normalized,
+    title: copy.title,
+    message: copy.message,
   };
 }
 
@@ -281,26 +431,67 @@ function isDeliveryReceivedNotification(item: NotificationItem): boolean {
   return type === "DELIVERY_RECEIVED" || type === "DELIVERY_PARTIALLY_RECEIVED";
 }
 
+// ID dokumen harus berasal dari relasi Purchase, bukan ID notifikasi/payable.
+function getPurchaseDetailLink(item: NotificationItem): string | null {
+  const validId = (value: unknown): string | null => {
+    const id = String(value ?? "").trim();
+    return /^[1-9]\d*$/.test(id) ? id : null;
+  };
+  const outletId = validId(item.outletPurchaseId) ?? validId(item.outletPurchase?.id);
+  const centralId = validId(item.purchaseId) ?? validId(item.purchase?.id);
+  if (outletId) return `/outlet/purchase/${outletId}`;
+  if (centralId) return `/purchase/${centralId}`;
+
+  // Hanya terima link detail Purchase yang valid dari API.
+  for (const raw of [item.link, item.href]) {
+    const link = String(raw ?? "").trim();
+    const match = link.match(/^\/(outlet\/purchase|purchase)\/([1-9]\d*)\/?(?:[?#].*)?$/i);
+    if (match) return `/${match[1].toLowerCase()}/${match[2]}`;
+  }
+  return null;
+}
+
+function isPayableReminderNotification(item: NotificationItem): boolean {
+  return String(item.type ?? "").trim().toUpperCase() === "PAYABLE_REMINDER";
+}
+
+function isPayablePaymentNotification(item: NotificationItem): boolean {
+  const type = String(item.type ?? "").trim().toUpperCase();
+  return type === "PAYABLE_PAYMENT" || type === "PAYABLE_SETTLEMENT";
+}
+
+function isPayableNotification(item: NotificationItem): boolean {
+  return isPayableReminderNotification(item) || isPayablePaymentNotification(item);
+}
+
+function getNotificationDestination(item: NotificationItem): string | null {
+  const link = getNotificationLink(item);
+  if (!link) return null;
+  if (/^\/outlet\/purchase\/\d+/.test(link)) return "Detail Purchase Outlet";
+  if (/^\/purchase\/\d+/.test(link)) return "Detail Purchase Pusat";
+  if (link.startsWith("/outlet/barang-masuk")) return "Barang Masuk Outlet";
+  if (link.startsWith("/purchase-payable")) return "Purchase Payable • Dokumen terkait";
+  return "Halaman terkait";
+}
+
 function getNotificationLink(item: NotificationItem): string | null {
-  // Pengingat tempo dan notifikasi pembayaran hutang selalu menuju
-  // detail Purchase sesuai sumber dokumen (pusat atau outlet).
-  const notificationType = String(item.type ?? "").trim().toUpperCase();
-  if (
-    notificationType === "PAYABLE_REMINDER" ||
-    notificationType === "PAYABLE_PAYMENT"
-  ) {
-    if (item.outletPurchaseId !== null && item.outletPurchaseId !== undefined) {
-      return `/outlet/purchase/${encodeURIComponent(String(item.outletPurchaseId))}`;
+  // Pengingat jatuh tempo membuka detail Purchase sumber (OP ke outlet,
+  // PO ke pusat). Notifikasi pembayaran berhasil justru membuka Purchase
+  // Payable dan mempertahankan filter payableId dokumen yang dibayar.
+  if (isPayableReminderNotification(item)) {
+    const detail = getPurchaseDetailLink(item);
+    if (detail) return detail;
+    return null;
+  }
+
+  if (isPayablePaymentNotification(item)) {
+    for (const raw of [item.link, item.href]) {
+      const link = String(raw ?? "").trim();
+      const match = link.match(/^\/purchase-payable\?payableId=([1-9]\d*)(?:&|$)/i);
+      if (match) return `/purchase-payable?payableId=${match[1]}`;
+      if (link === "/purchase-payable") return link;
     }
-    if (item.purchaseId !== null && item.purchaseId !== undefined) {
-      return `/purchase/${encodeURIComponent(String(item.purchaseId))}`;
-    }
-    // Untuk event pembayaran versi lama, gunakan link hasil resolusi API.
-    const explicitLink = String(item.link ?? item.href ?? "").trim();
-    if (/^\/(?:purchase|outlet\/purchase)\/\d+(?:[/?#]|$)/i.test(explicitLink)) {
-      return explicitLink;
-    }
-    return explicitLink || null;
+    return getPurchaseDetailLink(item);
   }
 
   // Notifikasi penerimaan harus membuka DETAIL transfer, bukan daftar.
@@ -2445,6 +2636,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                           const isUnread = item.read !== true && !item.readAt;
                           const transferLabel = getTransferLabel(item);
                           const purchaseLabel = getPurchaseLabel(item);
+                          const destination = getNotificationDestination(item);
 
                           return (
                             <div
@@ -2517,6 +2709,18 @@ export default function Header({ onMenuClick }: HeaderProps) {
                                     {formatRelativeTime(item.createdAt)}
                                   </span>
                                 </div>
+
+                                {destination && (
+                                  <p className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                                    <ChevronRight size={12} />
+                                    Buka {destination}
+                                  </p>
+                                )}
+                                {!destination && isPayableNotification(item) && (
+                                  <p className="mt-2 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                                    Detail Purchase belum tersedia. ID dokumen belum dikirim oleh sistem.
+                                  </p>
+                                )}
 
                                 {(transferLabel || purchaseLabel) && (
                                   <div className="mt-2.5 flex flex-wrap gap-1.5">

@@ -779,125 +779,117 @@ export default function FinanceDashboardPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <Eyebrow>Finance analytics</Eyebrow>
-
                 <h1 className="finance-text mt-1 text-[16px] font-semibold tracking-tight text-white">
                   Supplier payable exposure
                 </h1>
-
-                <p className="finance-muted mt-1 text-[9px] text-slate-400">
+                <p className="finance-muted mt-1 text-[10px] text-slate-400">
                   Distribusi sisa kewajiban berdasarkan supplier
                 </p>
               </div>
-
               <Link
                 href="/purchase-payable"
-                className="finance-action-link rounded-lg border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[8px] font-semibold text-emerald-200 transition hover:border-emerald-300/30 hover:bg-emerald-300/10"
+                className="finance-action-link shrink-0 rounded-lg border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[9px] font-semibold text-emerald-200 transition hover:border-emerald-300/30 hover:bg-emerald-300/10"
               >
-                Detail payable{" "}
-                <ArrowUpRight className="ml-1 inline h-3 w-3" />
+                Detail payable <ArrowUpRight className="ml-1 inline h-3 w-3" />
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1.5 text-[8px] text-emerald-200">
-                Outstanding
-              </span>
-
-              <span className="rounded-full border border-white/10 px-3 py-1.5 text-[8px] text-slate-500">
-                Top {topSuppliers.length} supplier
-              </span>
-
-              <span className="ml-auto text-[8px] text-slate-500">
-                {todayLabel}
-              </span>
+            <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-medium text-slate-400">Total outstanding</p>
+                <p className="mt-1 text-[clamp(23px,2.1vw,34px)] font-bold leading-tight tracking-tight text-emerald-200">
+                  {shortMoney(summary.outstanding)}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-200">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+                  Outstanding
+                </p>
+                <p className="mt-1 text-[9px] text-slate-500">{todayLabel}</p>
+              </div>
             </div>
 
-            <div className="mt-5 flex-1 space-y-5">
-              {topSuppliers.length ? (
-                topSuppliers.map((supplier, index) => {
-                  const width = Math.max(
-                    2,
-                    (supplier.total / maxSupplier) * 100
-                  );
-
-                  const share =
-                    summary.outstanding > 0
-                      ? (supplier.total / summary.outstanding) * 100
-                      : 0;
-
-                  return (
-                    <div key={supplier.id} className="group">
-                      <div className="mb-2 flex items-center justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-300/10 bg-emerald-300/[.07] text-[10px] font-bold text-emerald-100">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-
-                          <div className="min-w-0">
-                            <p className="truncate text-[11px] font-semibold text-white">
-                              {supplier.name}
-                            </p>
-
-                            <p className="mt-0.5 text-[8px] text-slate-500">
-                              {number(supplier.count)} dokumen terbuka
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="shrink-0 text-right">
-                          <p className="text-[10px] font-semibold tabular-nums text-slate-100">
-                            {money(supplier.total)}
-                          </p>
-
-                          <p className="mt-0.5 text-[8px] text-slate-500">
-                            {share.toFixed(1)}% dari total
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="finance-progress-track ml-11 h-2 overflow-hidden rounded-full bg-white/[.06]">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-emerald-700 via-emerald-400 to-teal-200 transition-all duration-1000 ease-out group-hover:brightness-125"
-                          style={{ width: `${width}%` }}
-                        />
-                      </div>
+            <div className="mt-4 flex flex-1 flex-col justify-center rounded-2xl border border-emerald-300/15 bg-emerald-400/[.035] p-3">
+              {topSuppliers.length ? (() => {
+                const chartSuppliers = [...topSuppliers].sort((a, b) => a.name.localeCompare(b.name, "id"));
+                const points = chartSuppliers.map((supplier, index) => ({
+                  x: topSuppliers.length === 1 ? 180 : 28 + index * 304 / (topSuppliers.length - 1),
+                  y: 130 - (supplier.total / maxSupplier) * 108,
+                }));
+                const line = points.reduce((path, point, index) => {
+                  if (!index) return `M ${point.x} ${point.y}`;
+                  const prev = points[index - 1];
+                  const mid = (prev.x + point.x) / 2;
+                  return `${path} C ${mid} ${prev.y}, ${mid} ${point.y}, ${point.x} ${point.y}`;
+                }, "");
+                const area = `${line} L ${points[points.length - 1].x} 140 L ${points[0].x} 140 Z`;
+                return (
+                  <>
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-[10px] font-semibold text-emerald-200">Supplier exposure</span>
+                      <span className="text-[9px] text-slate-500">Top {topSuppliers.length} supplier</span>
                     </div>
-                  );
-                })
-              ) : (
-                <EmptyState message="Belum ada hutang supplier terbuka." />
-              )}
+                    <svg viewBox="0 0 360 162" className="w-full overflow-visible" role="img" aria-label="Kurva outstanding per supplier, diurutkan berdasarkan nama; nomor sesuai peringkat">
+                      <defs>
+                        <linearGradient id="financeExposureArea" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#34d399" stopOpacity=".42" />
+                          <stop offset="100%" stopColor="#10b981" stopOpacity=".025" />
+                        </linearGradient>
+                        <linearGradient id="financeExposureLine" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stopColor="#059669" />
+                          <stop offset="55%" stopColor="#34d399" />
+                          <stop offset="100%" stopColor="#5eead4" />
+                        </linearGradient>
+                      </defs>
+                      {[22, 58, 94, 130].map((y) => (
+                        <line key={y} x1="12" x2="348" y1={y} y2={y} stroke="#10b981" strokeOpacity=".19" strokeDasharray="3 5" />
+                      ))}
+                      {points.length > 1 && <>
+                        <path d={area} fill="url(#financeExposureArea)" />
+                        <path d={line} fill="none" stroke="#34d399" strokeWidth="7" opacity=".13" strokeLinecap="round" />
+                        <path d={line} fill="none" stroke="url(#financeExposureLine)" strokeWidth="3" strokeLinecap="round" />
+                      </>}
+                      {points.map((point, index) => (
+                        <g key={chartSuppliers[index].id}>
+                          <title>{chartSuppliers[index].name}: {money(chartSuppliers[index].total)}</title>
+                          <circle cx={point.x} cy={point.y} r="6" fill="#10b981" opacity=".2" />
+                          <circle cx={point.x} cy={point.y} r="3.5" fill="#6ee7b7" stroke="#047857" strokeWidth="1.5" />
+                          <text x={point.x} y="157" textAnchor="middle" fontSize="9" fill="currentColor" opacity=".7">{String(topSuppliers.findIndex((s) => s.id === chartSuppliers[index].id) + 1).padStart(2, "0")}</text>
+                        </g>
+                      ))}
+                    </svg>
+                  </>
+                );
+              })() : <EmptyState message="Belum ada hutang supplier terbuka." />}
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
+              {topSuppliers.map((supplier, index) => (
+                <div key={supplier.id} className="flex min-w-0 items-center gap-2">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-emerald-300/20 bg-emerald-400/10 text-[9px] font-bold text-emerald-200">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-[10px] font-semibold text-white" title={supplier.name}>{supplier.name}</p>
+                    <p className="text-[9px] text-slate-400">{shortMoney(supplier.total)} · {summary.outstanding > 0 ? (supplier.total / summary.outstanding * 100).toFixed(1) : "0"}%</p>
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="finance-divider mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
               <div>
-                <p className="text-[8px] text-slate-500">
-                  Supplier aktif
-                </p>
-
-                <p className="mt-1 text-[15px] font-semibold text-emerald-200">
-                  {number(summary.supplierCount)}
-                </p>
+                <p className="text-[8px] text-slate-500">Supplier aktif</p>
+                <p className="mt-1 text-[15px] font-semibold text-emerald-200">{number(summary.supplierCount)}</p>
               </div>
-
               <div>
-                <p className="text-[8px] text-slate-500">
-                  Dokumen lunas
-                </p>
-
-                <p className="mt-1 text-[15px] font-semibold text-sky-200">
-                  {number(summary.settledCount)}
-                </p>
+                <p className="text-[8px] text-slate-500">Dokumen lunas</p>
+                <p className="mt-1 text-[15px] font-semibold text-sky-200">{number(summary.settledCount)}</p>
               </div>
-
               <div>
-                <p className="text-[8px] text-slate-500">
-                  Total dokumen
-                </p>
-
-                <p className="mt-1 text-[15px] font-semibold text-white">
-                  {number(rows.length)}
-                </p>
+                <p className="text-[8px] text-slate-500">Total dokumen</p>
+                <p className="mt-1 text-[15px] font-semibold text-white">{number(rows.length)}</p>
               </div>
             </div>
           </Panel>

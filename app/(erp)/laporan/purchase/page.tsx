@@ -74,32 +74,72 @@ type DatePreset =
 // DATE HELPERS
 // =====================================================
 
-function getLocalDateString(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+const REPORT_TIME_ZONE = "Asia/Jakarta";
 
+function getJakartaDateParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: REPORT_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return {
+    year: values.year ?? "",
+    month: values.month ?? "",
+    day: values.day ?? "",
+  };
+}
+
+function getLocalDateString(date = new Date()) {
+  const { year, month, day } = getJakartaDateParts(date);
   return `${year}-${month}-${day}`;
 }
 
+/**
+ * Menghasilkan tanggal kalender untuk laporan berdasarkan WIB.
+ *
+ * Nilai date-only (YYYY-MM-DD) dipertahankan apa adanya.
+ * Timestamp ISO dikonversi ke tanggal Asia/Jakarta terlebih dahulu.
+ * Contoh: 2026-12-15T17:00:00.000Z adalah 2026-12-16 pukul 00:00 WIB,
+ * bukan tanggal 15 Desember.
+ */
 function getDateKey(value?: string | null) {
   if (!value) return "";
 
-  const directMatch = String(value).match(/^(\d{4}-\d{2}-\d{2})/);
+  const raw = String(value).trim();
+  const dateOnlyMatch = raw.match(/^(\d{4}-\d{2}-\d{2})$/);
+  if (dateOnlyMatch) return dateOnlyMatch[1];
 
-  if (directMatch) return directMatch[1];
-
-  const parsed = new Date(value);
-
+  const parsed = new Date(raw);
   if (Number.isNaN(parsed.getTime())) return "";
 
   return getLocalDateString(parsed);
 }
 
+function formatJakartaDate(value: string, month: "short" | "long" = "short") {
+  if (!value) return "-";
+
+  // Date-only dibuat sebagai UTC supaya tidak bergeser ke hari sebelumnya.
+  const dateOnly = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const parsed = dateOnly
+    ? new Date(Date.UTC(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]), 12))
+    : new Date(value);
+
+  if (Number.isNaN(parsed.getTime())) return "-";
+
+  return parsed.toLocaleDateString("id-ID", {
+    timeZone: REPORT_TIME_ZONE,
+    day: "2-digit",
+    month,
+    year: "numeric",
+  });
+}
+
 function getStartOfMonth(date = new Date()) {
-  return `${date.getFullYear()}-${String(
-    date.getMonth() + 1
-  ).padStart(2, "0")}-01`;
+  const { year, month } = getJakartaDateParts(date);
+  return `${year}-${month}-01`;
 }
 
 function getPresetDates(preset: DatePreset) {
@@ -111,11 +151,12 @@ function getPresetDates(preset: DatePreset) {
   }
 
   if (preset === "LAST_7_DAYS") {
-    const start = new Date(today);
-    start.setDate(start.getDate() - 6);
+    // Manipulasi kalender menggunakan UTC agar tidak bergantung timezone browser.
+    const start = new Date(`${todayString}T12:00:00.000Z`);
+    start.setUTCDate(start.getUTCDate() - 6);
 
     return {
-      start: getLocalDateString(start),
+      start: start.toISOString().slice(0, 10),
       end: todayString,
     };
   }
@@ -221,45 +262,15 @@ export default function LaporanPurchase() {
   }
 
   function formatDate(value: string) {
-    if (!value) return "-";
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) return "-";
-
-    return date.toLocaleDateString("id-ID", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
+    return formatJakartaDate(value, "short");
   }
 
   function formatDateLong(value: string) {
-    if (!value) return "-";
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) return "-";
-
-    return date.toLocaleDateString("id-ID", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-    });
+    return formatJakartaDate(value, "long");
   }
 
   function formatDateWhatsApp(value: string) {
-    if (!value) return "-";
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) return "-";
-
-    return date.toLocaleDateString("id-ID", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
+    return formatJakartaDate(value, "short");
   }
 
   // =====================================================

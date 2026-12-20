@@ -62,6 +62,8 @@ type Barang = {
   baseUnit?: string | null;
 
   purchasePrice?: number | null;
+  transactionCount?: number;
+  lastTransactionAt?: string | Date | null;
 };
 
 type OutletBarang = {
@@ -72,6 +74,8 @@ type OutletBarang = {
 
   harga?: number | null;
   hargaTerakhir?: number | null;
+  hargaReceiptTerakhir?: number | null;
+  hargaSource?: string | null;
   hargaTerakhirTanggal?: string | null;
   hargaTerakhirPurchase?: string | null;
 
@@ -750,6 +754,12 @@ function BarangDropdown({
                       )}
                     </div>
 
+                    <div className="mt-1 text-[10px] font-semibold text-emerald-700">
+                      {Number(item.barang.transactionCount ?? 0).toLocaleString("id-ID")} transaksi
+                      <span className="mx-1.5 text-slate-300">•</span>
+                      Terakhir: {item.barang.lastTransactionAt ? new Date(item.barang.lastTransactionAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "Belum ada transaksi"}
+                    </div>
+
                     {!item.terdaftarDiOutlet && (
                       <div className="mt-1">
                         <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-600">
@@ -1407,51 +1417,14 @@ export default function PurchaseOutletNewPage() {
       selectedBarangId,
     ]);
 
-  function getDefaultPurchasePrice(
-    item: OutletBarang
-  ) {
-    const hargaTerakhir =
-      Number(
-        item.hargaTerakhir ?? 0
-      );
-
-    const hargaMasterOutlet =
-      Number(
-        item.harga ?? 0
-      );
-
-    const hargaMasterPusat =
-      Number(
-        item.barang.purchasePrice ?? 0
-      );
-
-    if (
-      Number.isFinite(
-        hargaTerakhir
-      ) &&
-      hargaTerakhir > 0
-    ) {
-      return hargaTerakhir;
+  function getDefaultPurchasePrice(item: OutletBarang): number {
+    // API mengirim hargaTerakhir sebagai harga efektif; histori receipt diprioritaskan.
+    const candidates = [item.hargaReceiptTerakhir, item.hargaTerakhir,
+      item.harga, item.barang.purchasePrice];
+    for (const candidate of candidates) {
+      const value = Number(candidate ?? 0);
+      if (Number.isFinite(value) && value > 0) return value;
     }
-
-    if (
-      Number.isFinite(
-        hargaMasterOutlet
-      ) &&
-      hargaMasterOutlet > 0
-    ) {
-      return hargaMasterOutlet;
-    }
-
-    if (
-      Number.isFinite(
-        hargaMasterPusat
-      ) &&
-      hargaMasterPusat > 0
-    ) {
-      return hargaMasterPusat;
-    }
-
     return 0;
   }
 

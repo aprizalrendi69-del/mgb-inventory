@@ -1,22 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { barangPernahDipakaiWhere } from "@/lib/barang-dropdown";
+import { filterBarangDropdown, enrichBarangTransactionStats } from "@/lib/barang-dropdown";
 
 export async function GET() {
   try {
     const data = await prisma.barang.findMany({
       where: {
         active: true,
-        ...barangPernahDipakaiWhere(),
       },
       orderBy: {
         name: "asc",
       },
     });
 
+    const dropdownData = await filterBarangDropdown(data);
+    const dataWithStats = await enrichBarangTransactionStats(dropdownData);
+
     return NextResponse.json({
       success: true,
-      data,
+      data: dataWithStats,
     });
   } catch (e) {
     console.error(e);

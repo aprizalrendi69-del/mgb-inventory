@@ -295,7 +295,7 @@ const menus: Menu[] = [
 
   { title: "DELIVERY & DISTRIBUTION", header: true, sectionIcon: Truck },
   { title: "Barang Keluar Pusat & Delivery Request", url: "/barang-keluar", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: PackageMinus, iconTone: "orange", badgeKey: "barangKeluarPusat" },
-  { title: "Delivery Order", url: "/pengiriman", roles: ["ADMIN", "ADMIN_PUSAT"], icon: Send, iconTone: "cyan", badgeKey: "deliveryOrder" },
+  { title: "Delivery Order", url: "/pengiriman", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: Send, iconTone: "cyan", badgeKey: "deliveryOrder" },
   { title: "Surat Jalan", url: "/surat-jalan", roles: ["ADMIN", "ADMIN_PUSAT", "GUDANG"], icon: FileText, iconTone: "sky", badgeKey: "suratJalan" },
 
   { title: "MANUFACTURING & COST CONTROL", header: true, sectionIcon: CookingPot },
@@ -351,7 +351,7 @@ const menus: Menu[] = [
 
   { title: "REPORTS & ANALYTICS PUSAT", header: true, sectionIcon: ChartNoAxesCombined },
   { title: "Laporan To Owner", url: "/laporan/owner", roles: ["ADMIN", "MANAGER"], icon: TrendingUp, iconTone: "gold" },
-  { title: "Laporan Purchase", url: "/laporan/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING"], icon: ReceiptText, iconTone: "emerald" },
+  { title: "Laporan Purchase", url: "/laporan/purchase", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "PURCHASING", "GUDANG"], icon: ReceiptText, iconTone: "emerald" },
   { title: "Laporan Barang Masuk", url: "/laporan/barang-masuk", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: ArrowDownToLine, iconTone: "teal" },
   { title: "Laporan Barang Keluar", url: "/laporan/barang-keluar", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER", "GUDANG"], icon: PackageMinus, iconTone: "orange" },
   { title: "Laporan Inventory", url: "/laporan/inventory", roles: ["ADMIN", "ADMIN_PUSAT", "MANAGER"], icon: Boxes, iconTone: "emerald" },

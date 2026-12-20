@@ -45,6 +45,8 @@ type Barang = {
   // Stock Pusat
   stock?: number;
   minimumStock?: number;
+  transactionCount?: number;
+  lastTransactionAt?: string | Date | null;
 };
 
 type PaymentMethod =
@@ -1091,6 +1093,12 @@ export default function NewPurchasePage() {
                           {item.unit}
                         </span>
                       )}
+                    </div>
+
+                    <div className="mt-1 text-[10px] font-semibold text-emerald-700">
+                      {Number(item.transactionCount ?? 0).toLocaleString("id-ID")} transaksi
+                      <span className="mx-1.5 text-slate-300">•</span>
+                      Terakhir: {item.lastTransactionAt ? new Date(item.lastTransactionAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "Belum ada transaksi"}
                     </div>
 
                     {/* STOCK DETAIL */}

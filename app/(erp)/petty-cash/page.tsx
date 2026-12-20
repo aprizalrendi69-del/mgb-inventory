@@ -3,6 +3,7 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import {
+  Fragment,
   useCallback,
   useEffect,
   useMemo,
@@ -1050,6 +1051,50 @@ export default function PettyCashPage() {
       tanggalMulai,
       tanggalSelesai,
     ]);
+
+  // Tanggal mutasi untuk pengelompokan harian (bukan createdAt).
+  function mutationDay(value: string) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  // Saldo awal setiap tanggal = saldo akhir APPROVED terakhir sebelum tanggal itu.
+  // Riwayat lokasi dipakai sebelum filter tabel agar saldo bawaan tidak terputus.
+  const dailyOpeningBalances = useMemo(() => {
+    const ordered = [...locationTransactions].sort((a, b) =>
+      new Date(a.trxDate).getTime() - new Date(b.trxDate).getTime() ||
+      a.id - b.id
+    );
+    const openings = new Map<string, number>();
+    let lastBalance: number | undefined;
+    for (const transaction of ordered) {
+      const day = mutationDay(transaction.trxDate);
+      if (!day) continue;
+      if (lastBalance === undefined && transaction.balanceBefore != null) {
+        const before = Number(transaction.balanceBefore);
+        if (Number.isFinite(before)) lastBalance = before;
+      }
+      if (!openings.has(day) && lastBalance !== undefined) {
+        openings.set(day, lastBalance);
+      }
+      if (transaction.status === "APPROVED" && transaction.balanceAfter != null) {
+        const after = Number(transaction.balanceAfter);
+        if (Number.isFinite(after)) lastBalance = after;
+      }
+    }
+    return openings;
+  }, [locationTransactions]);
+
+  // Urutkan agar semua transaksi pada tanggal yang sama selalu berdekatan.
+  const dailyTransactions = useMemo(() =>
+    [...filteredTransactions].sort((a, b) =>
+      new Date(b.trxDate).getTime() - new Date(a.trxDate).getTime() ||
+      b.id - a.id
+    ), [filteredTransactions]);
 
   /*
   \=========================================================
@@ -2581,7 +2626,7 @@ function exportPettyCashPDF() {
                   Total Masuk
                 </div>
 
-                <div className="mt-4 text-[21px] font-extrabold tracking-tight text-[#00BFFF]">
+                <div className="mt-4 text-[21px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8]">
                   {formatRupiahSigned(
                     totalApprovedIn
                   )}
@@ -2605,7 +2650,7 @@ function exportPettyCashPDF() {
                 Transaksi approved
               </span>
 
-              <span className="text-[9px] font-extrabold text-[#0284C7]">
+              <span className="text-[9px] font-extrabold text-[#0284C7] dark:text-[#38BDF8]">
                 Masuk
               </span>
 
@@ -3218,7 +3263,7 @@ function exportPettyCashPDF() {
 
                   </tr>
                 ) : (
-                  filteredTransactions.map(
+                  dailyTransactions.map(
                     (
                       transaction,
                       index
@@ -3252,7 +3297,34 @@ function exportPettyCashPDF() {
                             0
                         );
 
+                      const day = mutationDay(transaction.trxDate);
+                      const isFirstRowOfDay =
+                        index === 0 ||
+                        mutationDay(dailyTransactions[index - 1].trxDate) !== day;
+                      const openingBalance = dailyOpeningBalances.get(day);
+
                       return (
+                        <Fragment key={transaction.id}>
+                        {isFirstRowOfDay && day && (
+                          <tr className="border-y border-sky-200 bg-sky-50 dark:border-sky-800 dark:bg-sky-950">
+                            <td colSpan={10} className="px-4 py-3">
+                              <div className="flex flex-wrap items-center justify-between gap-3">
+                                <span className="inline-flex items-center gap-2 text-xs font-extrabold text-sky-800 dark:text-sky-200">
+                                  <Wallet size={15} />
+                                  Saldo Awal Hari • {formatDateOnly(day)}
+                                </span>
+                                <span className={
+                                  "text-sm font-extrabold tabular-nums " +
+                                  (openingBalance !== undefined && openingBalance < 0
+                                    ? "text-red-600 dark:text-red-400"
+                                    : "text-[#0284C7] dark:text-[#38BDF8]")
+                                }>
+                                  {openingBalance === undefined ? "—" : formatRupiahSigned(openingBalance)}
+                                </span>
+                              </div>
+                            </td>
+                          </tr>
+                        )}
                         <tr
                           key={
                             transaction.id
@@ -3506,7 +3578,7 @@ function exportPettyCashPDF() {
                                     "text-[11px] font-extrabold tabular-nums " +
                                     (transaction.status ===
                                     "APPROVED"
-                                      ? "text-[#00BFFF]"
+                                      ? "text-[#0284C7] dark:text-[#38BDF8]"
                                       : "text-[#A7B6C0]")
                                   }
                                 >
@@ -3545,7 +3617,7 @@ function exportPettyCashPDF() {
                                     (transactionBalance <
                                     0
                                       ? "text-[#EF4444]"
-                                      : "text-[#00BFFF]")
+                                      : "text-[#0284C7] dark:text-[#38BDF8]")
                                   }
                                 >
                                   {formatRupiahSigned(
@@ -3631,6 +3703,7 @@ function exportPettyCashPDF() {
                           </td>
 
                         </tr>
+                        </Fragment>
                       );
                     }
                   )

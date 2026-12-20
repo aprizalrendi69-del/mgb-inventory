@@ -490,9 +490,7 @@ export async function POST(req: NextRequest) {
                 `Pembayaran ${currency(plan.allocation)} berhasil dicatat. ` +
                 `Sisa hutang ${currency(plan.newOutstanding)}.`;
 
-              const notificationLink = isOutletPurchase
-                ? `/purchase-payable?outletPurchaseId=${payable.outletPurchase.id}`
-                : "/purchase-payable";
+              const notificationLink = `/purchase-payable?payableId=${payable.id}`;
 
               await tx.notificationEvent.createMany({
                 data: notificationRecipients.map((recipient) => ({

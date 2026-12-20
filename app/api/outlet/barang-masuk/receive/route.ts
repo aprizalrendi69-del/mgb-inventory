@@ -1,3 +1,4 @@
+import { addCalendarDays, parseCalendarDate } from "@/lib/outlet-payable-terms";
 
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
@@ -312,6 +313,14 @@ export async function POST(req: NextRequest) {
 
     const purchaseId = Number(body?.purchaseId);
     const invoiceNumber = cleanString(body?.invoiceNumber);
+    const tempoBasis = body?.tempoBasis ?? "PO_DATE";
+    const exchangeInput = cleanString(body?.invoiceExchangeDate);
+    const exchangeDate = exchangeInput ? parseCalendarDate(exchangeInput) : null;
+    if (!["PO_DATE", "INVOICE_EXCHANGE_DATE"].includes(tempoBasis) ||
+        (exchangeInput && !exchangeDate) ||
+        (tempoBasis === "PO_DATE" && exchangeInput)) {
+      return NextResponse.json({ success: false, message: "Dasar atau tanggal tukar faktur tidak valid." }, { status: 400 });
+    }
     const remarks = cleanString(body?.remarks) || null;
 
     if (!Number.isInteger(purchaseId) || purchaseId <= 0) {
@@ -508,8 +517,8 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      dueDate = new Date(receiptDate);
-      dueDate.setDate(dueDate.getDate() + tempoDays);
+      const baseDate = tempoBasis === "PO_DATE" ? purchase.purchaseDate : exchangeDate;
+      dueDate = baseDate ? addCalendarDays(baseDate, tempoDays) : null;
     }
 
     const result = await prisma.$transaction(async (tx) => {
@@ -956,9 +965,15 @@ export async function POST(req: NextRequest) {
             where: { id: existingPayable.id },
             data: {
               invoiceNumber: finalInvoiceNumber,
-              invoiceDate:
-                existingPayable.invoiceDate ?? receiptDate,
-              dueDate: existingPayable.dueDate ?? dueDate,
+              // A payable may already exist after a partial receipt. Preserve its
+              // financial snapshot once paid; never silently replace paid terms.
+              invoiceDate: existingPayable.invoiceDate,
+              ...(existingPaidAmount > 0 ? {} : {
+                tempoBasis,
+                tempoDays,
+                invoiceExchangeDate: tempoBasis === "INVOICE_EXCHANGE_DATE" ? exchangeDate : null,
+                dueDate,
+              }),
               amount: existingPayable.amount,
               paidAmount: existingPaidAmount,
               outstanding,
@@ -974,7 +989,10 @@ export async function POST(req: NextRequest) {
               supplierId: currentPurchase.supplierId,
               outletId: currentPurchase.outletId,
               invoiceNumber,
-              invoiceDate: receiptDate,
+              invoiceDate: currentPurchase.purchaseDate,
+              tempoBasis,
+              tempoDays: Number(currentPurchase.supplier.tempoDays ?? 0),
+              invoiceExchangeDate: tempoBasis === "INVOICE_EXCHANGE_DATE" ? exchangeDate : null,
               dueDate,
               amount: currentReceivedTotal,
               paidAmount: 0,
@@ -1021,6 +1039,17 @@ export async function POST(req: NextRequest) {
         amount: Number(result.payable.amount ?? 0),
         outletId: purchase.outletId, outletName: purchase.outlet?.name ?? null,
       });
+      if (result.payable.tempoBasis === "INVOICE_EXCHANGE_DATE" && result.payable.invoiceExchangeDate) {
+        await notifyPurchasePayable({
+          kind: "EXCHANGE", scope: "OUTLET", purchaseId: purchase.id,
+          purchaseNumber: purchase.number, payableId: result.payable.id,
+          supplierName: purchase.supplier?.name ?? null,
+          invoiceNumber: result.payable.invoiceNumber ?? null,
+          amount: Number(result.payable.amount ?? 0), outletId: purchase.outletId,
+          outletName: purchase.outlet?.name ?? null,
+          invoiceExchangeDate: result.payable.invoiceExchangeDate, dueDate: result.payable.dueDate,
+        });
+      }
     }
 
     return NextResponse.json({

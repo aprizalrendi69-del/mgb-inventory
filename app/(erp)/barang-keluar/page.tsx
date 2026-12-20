@@ -4261,6 +4261,11 @@ export default function BarangKeluarPage() {
                                         }
                                       </p>
                                     )}
+                                    <p className="mt-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                                      {Number(b.transactionCount ?? 0).toLocaleString("id-ID")} transaksi
+                                      <span className="mx-1.5 text-slate-300">•</span>
+                                      Terakhir: {b.lastTransactionAt ? new Date(b.lastTransactionAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "Belum ada transaksi"}
+                                    </p>
                                   </div>
 
                                   <span

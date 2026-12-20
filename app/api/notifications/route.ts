@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
@@ -155,6 +154,173 @@ function getNotificationTypeAndId(
   const id = parsePositiveId(value);
 
   return id ? { type: "PURCHASE", id } : null;
+}
+
+// =========================================================
+// NEW: RESOLVE PURCHASE PAYMENT NOTIFICATION LINK
+//
+// Purchase Pusat:
+//   /purchase/{id}
+//
+// Purchase Outlet:
+//   /outlet/purchase/{id}
+//
+// Pengingat pembayaran tidak lagi diarahkan ke
+// halaman daftar Purchase Payable apabila ID sumber ada.
+// =========================================================
+
+function getPurchasePaymentLink(
+  purchaseId?: number | null,
+  outletPurchaseId?: number | null
+): string {
+  if (outletPurchaseId && outletPurchaseId > 0) {
+    return `/outlet/purchase/${outletPurchaseId}`;
+  }
+
+  if (purchaseId && purchaseId > 0) {
+    return `/purchase/${purchaseId}`;
+  }
+
+  // Fallback apabila dokumen sumber tidak tersedia.
+  return "/purchase-payable";
+}
+
+// =========================================================
+// NEW: RESOLVE PAYABLE EVENT LINK
+//
+// Mendukung notifikasi lama yang masih menggunakan
+// link /purchase-payable?payableId=...
+// =========================================================
+
+async function resolvePayableEventLink(event: {
+  type: string;
+  link: string | null;
+  message: string;
+  outletPurchaseId: number | null;
+}): Promise<string> {
+  const link = String(event.link ?? "").trim();
+  const match = link.match(/[?&]payableId=(\d+)(?:[&#]|$)/i);
+  if (match && parsePositiveId(match[1])) {
+    return `/purchase-payable?payableId=${match[1]}`;
+  }
+  const outletMatch = link.match(/[?&]outletPurchaseId=(\d+)(?:[&#]|$)/i)
+    || link.match(/^\/outlet\/purchase\/(\d+)(?:[/?#]|$)/i);
+  const outletId = event.outletPurchaseId || (outletMatch ? parsePositiveId(outletMatch[1]) : null);
+  const centralMatch = link.match(/^\/purchase\/(\d+)(?:[/?#]|$)/i);
+  const centralId = centralMatch ? parsePositiveId(centralMatch[1]) : null;
+  if (outletId || centralId) {
+    const payable = await prisma.purchasePayable.findFirst({
+      where: outletId ? { outletPurchaseId: outletId } : { purchaseId: centralId! },
+      select: { id: true }, orderBy: { id: "desc" },
+    });
+    if (payable) return `/purchase-payable?payableId=${payable.id}`;
+  }
+  const parts = String(event.message ?? "").split(" • ");
+  const centralNumber = String(event.message ?? "").match(/^Purchase Pusat (.+?) dari /)?.[1];
+  const number = centralNumber || (parts.length >= 2 ? parts[1].trim() : "");
+  if (number && !outletId) {
+    const purchase = await prisma.purchase.findUnique({ where: { number }, select: { id: true } });
+    if (purchase) {
+      const payable = await prisma.purchasePayable.findFirst({
+        where: { purchaseId: purchase.id }, select: { id: true }, orderBy: { id: "desc" },
+      });
+      if (payable) return `/purchase-payable?payableId=${payable.id}`;
+    }
+  }
+  return link.startsWith("/purchase-payable") ? link : "/purchase-payable";
+}
+
+async function resolvePayableReminderLink(event: {
+  type: string;
+  link: string | null;
+  message: string;
+  outletPurchaseId: number | null;
+}): Promise<string> {
+  const eventLink = String(event.link ?? "").trim();
+
+  // PRIORITAS 1:
+  // Purchase Outlet dari relasi langsung.
+  if (event.outletPurchaseId) {
+    return `/outlet/purchase/${event.outletPurchaseId}`;
+  }
+
+  // PRIORITAS 2:
+  // Link yang sudah mengarah ke detail Purchase Outlet.
+  const outletMatch = eventLink.match(
+    /^\/outlet\/purchase\/(\d+)(?:[/?#]|$)/i
+  );
+
+  if (outletMatch) {
+    return `/outlet/purchase/${outletMatch[1]}`;
+  }
+
+  // PRIORITAS 3:
+  // Link yang sudah mengarah ke detail Purchase Pusat.
+  const centralMatch = eventLink.match(
+    /^\/purchase\/(\d+)(?:[/?#]|$)/i
+  );
+
+  if (centralMatch) {
+    return `/purchase/${centralMatch[1]}`;
+  }
+
+  // PRIORITAS 4:
+  // Cari dokumen sumber melalui payableId.
+  const payableMatch = eventLink.match(
+    /[?&]payableId=(\d+)/i
+  );
+
+  if (payableMatch) {
+    const payableId = parsePositiveId(payableMatch[1]);
+
+    if (payableId) {
+      const payable = await prisma.purchasePayable.findUnique({
+        where: { id: payableId },
+        select: {
+          purchaseId: true,
+          outletPurchaseId: true,
+        },
+      });
+
+      if (payable) {
+        return getPurchasePaymentLink(
+          payable.purchaseId,
+          payable.outletPurchaseId
+        );
+      }
+    }
+  }
+
+  // PRIORITAS 5:
+  // Kompatibilitas notifikasi lama yang tidak menyimpan payableId
+  // maupun purchaseId. Notifikasi pusat dari proses pembayaran awal
+  // memuat nomor PO di dalam kalimat, bukan format "• PO-...".
+  const messageText = `${String(event.title ?? "")} ${String(event.message ?? "")}`;
+  const parts = String(event.message ?? "").split("•");
+  const legacyNumber = parts.length >= 2 ? parts[1].trim() : "";
+  const purchaseNumber =
+    legacyNumber ||
+    messageText.match(/\bPO[-/]?[A-Z0-9._/-]+\b/i)?.[0] ||
+    messageText.match(/\bPurchase\s+Pusat\s+([A-Z0-9._/-]+)\b/i)?.[1] ||
+    "";
+
+  if (purchaseNumber) {
+    const sourcePurchase = await prisma.purchase.findUnique({
+      where: { number: purchaseNumber },
+      select: { id: true },
+    });
+
+    if (sourcePurchase?.id) {
+      return `/purchase/${sourcePurchase.id}`;
+    }
+  }
+
+  // Fallback jika dokumen sumber tidak ditemukan.
+  if (payableMatch) {
+    return `/purchase-payable?payableId=${payableMatch[1]}`;
+  }
+
+  return "/purchase-payable";
 }
 
 async function getUnreadCount(userId: number): Promise<number> {
@@ -433,7 +599,6 @@ export async function GET() {
         let link = "/purchase";
 
         if (outletPurchase?.id) {
-          // Mention komentar tetap menuju detail Purchase Outlet.
           link = `/outlet/purchase/${outletPurchase.id}`;
         } else if (purchase?.id) {
           link = `/purchase/${purchase.id}`;
@@ -573,6 +738,13 @@ export async function GET() {
 
     // =======================================================
     // TRANSFORM PAYABLE REMINDERS
+    //
+    // REVISI:
+    // Pengingat pembayaran Purchase Pusat:
+    //   /purchase/{purchaseId}
+    //
+    // Pengingat pembayaran Purchase Outlet:
+    //   /outlet/purchase/{outletPurchaseId}
     // =======================================================
 
     const payableReminderNotifications =
@@ -592,19 +764,23 @@ export async function GET() {
         createdAt: reminder.createdAt,
         read: Boolean(reminder.readAt),
         readAt: reminder.readAt,
-        link: reminder.payable?.outletPurchaseId
-          ? `/outlet/purchase/${reminder.payable.outletPurchaseId}`
-          : reminder.payable?.purchaseId
-            ? `/purchase/${reminder.payable.purchaseId}`
-            : `/purchase-payable?payableId=${reminder.payable?.id ?? ""}`,
+
+        // NEW: Langsung menuju detail PO sumber.
+        link: getPurchasePaymentLink(
+          reminder.payable?.purchaseId,
+          reminder.payable?.outletPurchaseId
+        ),
+
         purchaseId: reminder.payable?.purchaseId ?? null,
-        outletPurchaseId: reminder.payable?.outletPurchaseId ?? null,
+        outletPurchaseId:
+          reminder.payable?.outletPurchaseId ?? null,
         meta: {
           source: "PAYABLE_REMINDER",
           reminderId: reminder.id,
           payableId: reminder.payable?.id ?? null,
           purchaseId: reminder.payable?.purchaseId ?? null,
-          outletPurchaseId: reminder.payable?.outletPurchaseId ?? null,
+          outletPurchaseId:
+            reminder.payable?.outletPurchaseId ?? null,
           stage: reminder.stage,
           outstanding: reminder.outstanding,
           dueDate: reminder.dueDate,
@@ -622,18 +798,17 @@ export async function GET() {
         let resolvedTransferId = event.transferId;
         let resolvedLink = event.link;
 
-        const eventType = String(
-          event.type ?? ""
-        ).toUpperCase();
+        const storedEventType = String(event.type ?? "").toUpperCase();
+        // Kompatibilitas pembayaran pusat lama yang tersimpan sebagai reminder.
+        const legacyPayment = storedEventType === "PAYABLE_REMINDER" &&
+          /^(Hutang Purchase Pusat Lunas|Pembayaran Hutang Purchase Pusat)$/i.test(event.title ?? "");
+        const eventType = legacyPayment ? "PAYABLE_PAYMENT" : storedEventType;
 
         // ---------------------------------------------------
         // PURCHASE OUTLET APPROVED
         //
         // Purchase Outlet yang sudah disetujui harus membuka:
-        // /outlet/barang-masuk/[outletPurchaseId]
-        //
-        // Tidak lagi menuju:
-        // /outlet/purchase/[outletPurchaseId]
+        // /outlet/barang-masuk/PURCHASE-{id}
         //
         // Hanya berlaku untuk event persetujuan Purchase.
         // ---------------------------------------------------
@@ -657,40 +832,8 @@ export async function GET() {
         // Notifikasi pembayaran hutang membuka PO sumber.
         // ---------------------------------------------------
 
-        if (eventType === "PAYABLE_PAYMENT") {
-          if (event.outletPurchaseId) {
-            resolvedLink =
-              `/outlet/purchase/${event.outletPurchaseId}`;
-          } else if (
-            !resolvedLink ||
-            /^\/purchase-payable(?:[/?#]|$)/i.test(resolvedLink)
-          ) {
-            const parts = String(
-              event.message ?? ""
-            ).split("•");
-
-            const purchaseNumber =
-              parts.length >= 2
-                ? parts[1].trim()
-                : "";
-
-            if (purchaseNumber) {
-              const sourcePurchase =
-                await prisma.purchase.findUnique({
-                  where: {
-                    number: purchaseNumber,
-                  },
-                  select: {
-                    id: true,
-                  },
-                });
-
-              if (sourcePurchase?.id) {
-                resolvedLink =
-                  `/purchase/${sourcePurchase.id}`;
-              }
-            }
-          }
+        if (eventType === "PAYABLE_PAYMENT" || eventType === "PAYABLE_SETTLEMENT") {
+          resolvedLink = await resolvePayableEventLink(event);
         }
 
         // ---------------------------------------------------
@@ -725,17 +868,16 @@ export async function GET() {
               Number.isInteger(deliveryId) &&
               deliveryId > 0
             ) {
-              delivery =
-                await prisma.delivery.findUnique({
-                  where: {
-                    id: deliveryId,
-                  },
-                  select: {
-                    id: true,
-                    number: true,
-                    outletId: true,
-                  },
-                });
+              delivery = await prisma.delivery.findUnique({
+                where: {
+                  id: deliveryId,
+                },
+                select: {
+                  id: true,
+                  number: true,
+                  outletId: true,
+                },
+              });
             }
           }
 
@@ -751,17 +893,16 @@ export async function GET() {
               deliveryNumberMatch?.[1]?.trim();
 
             if (deliveryNumber) {
-              delivery =
-                await prisma.delivery.findFirst({
-                  where: {
-                    number: deliveryNumber,
-                  },
-                  select: {
-                    id: true,
-                    number: true,
-                    outletId: true,
-                  },
-                });
+              delivery = await prisma.delivery.findFirst({
+                where: {
+                  number: deliveryNumber,
+                },
+                select: {
+                  id: true,
+                  number: true,
+                  outletId: true,
+                },
+              });
             }
           }
 
@@ -778,13 +919,32 @@ export async function GET() {
               });
 
             if (linkedTransfer) {
-              resolvedTransferId =
-                linkedTransfer.id;
+              resolvedTransferId = linkedTransfer.id;
 
               resolvedLink =
                 `/outlet/barang-masuk/TRANSFER-${linkedTransfer.id}`;
             }
           }
+        }
+
+        // ---------------------------------------------------
+        // PAYABLE EVENTS
+        //
+        // REVISI:
+        // Semua event terkait hutang diarahkan ke detail PO.
+        //
+        // Purchase Pusat:
+        //   /purchase/{id}
+        //
+        // Purchase Outlet:
+        //   /outlet/purchase/{id}
+        //
+        // Termasuk notifikasi lama yang sebelumnya membuka
+        // halaman Purchase Payable.
+        // ---------------------------------------------------
+
+        if (eventType.startsWith("PAYABLE") && eventType !== "PAYABLE_PAYMENT" && eventType !== "PAYABLE_SETTLEMENT") {
+          resolvedLink = await resolvePayableReminderLink(event);
         }
 
         // ---------------------------------------------------
@@ -795,7 +955,7 @@ export async function GET() {
           id: `event-notification-${event.id}`,
           mentionId: `event-notification-${event.id}`,
           notificationId: `event-notification-${event.id}`,
-          type: event.type,
+          type: eventType,
           title: event.title,
           message: event.message,
           description: event.message,
@@ -807,7 +967,7 @@ export async function GET() {
           transferId: resolvedTransferId,
           meta: {
             source: "NOTIFICATION_EVENT",
-            eventType: event.type,
+            eventType,
           },
           actor: event.actorId
             ? {
@@ -820,6 +980,7 @@ export async function GET() {
 
     // =======================================================
     // MERGE ALL NOTIFICATIONS
+    //
     // Tidak ada pembatas jumlah notifikasi.
     // =======================================================
 

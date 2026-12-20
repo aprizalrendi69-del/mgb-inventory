@@ -1,3 +1,4 @@
+import { addCalendarDays, parseCalendarDate } from "@/lib/outlet-payable-terms";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { notifyPurchasePayable } from "@/lib/purchase-payable-notifications";
@@ -208,6 +209,14 @@ export async function POST(
       body = await req.json();
     } catch {
       body = {};
+    }
+
+    const tempoBasis = body?.tempoBasis ?? "PO_DATE";
+    const exchangeInput = typeof body?.invoiceExchangeDate === "string" ? body.invoiceExchangeDate.trim() : "";
+    const exchangeDate = exchangeInput ? parseCalendarDate(exchangeInput) : null;
+    if (!["PO_DATE", "INVOICE_EXCHANGE_DATE"].includes(tempoBasis) ||
+        (exchangeInput && !exchangeDate) || (tempoBasis === "PO_DATE" && exchangeInput)) {
+      return NextResponse.json({ success: false, message: "Dasar atau tanggal tukar faktur tidak valid." }, { status: 400 });
     }
 
     const invoiceNumberInput =
@@ -847,11 +856,8 @@ export async function POST(
             const documentDate =
               purchase.purchaseDate;
 
-            const dueDate =
-              addDays(
-                documentDate,
-                tempoDays
-              );
+            const baseDate = tempoBasis === "PO_DATE" ? documentDate : exchangeDate;
+            const dueDate = baseDate ? addCalendarDays(baseDate, tempoDays) : null;
 
             // =========================================
             // TOTAL PAYABLE
@@ -905,6 +911,9 @@ export async function POST(
                     documentDate,
 
                   dueDate,
+                  tempoBasis,
+                  tempoDays,
+                  invoiceExchangeDate: tempoBasis === "INVOICE_EXCHANGE_DATE" ? exchangeDate : null,
 
                   amount,
 

@@ -336,6 +336,7 @@ async function runReminderCheck() {
 
     if (
       !dueDate &&
+      !payable.tempoBasis &&
       payable.invoiceDate &&
       payable.supplier?.tempoDays != null
     ) {
@@ -378,9 +379,10 @@ async function runReminderCheck() {
           : `jatuh tempo ${daysLeft} hari lagi`;
 
     const message =
-      `Pengingat hutang ${stage}: ${supplierName}, ` +
-      `invoice ${invoiceNumber}, sisa ${money(outstanding)}, ` +
-      `jatuh tempo ${dueLabel} (${timing}). Sumber: ${source}.`;
+      `Pengingat pembayaran ${source}: ${supplierName} • ` +
+      `Invoice ${invoiceNumber} • Sisa kewajiban ${money(outstanding)}. ` +
+      `Jatuh tempo ${dueLabel} (${timing}). Silakan tinjau dokumen terkait.`;
+
 
     for (const recipient of recipients) {
       let log = await prisma.payableReminderLog.findFirst({
@@ -592,6 +594,7 @@ export async function GET() {
 
         if (
           !due &&
+          !p.tempoBasis &&
           p.invoiceDate &&
           p.supplier?.tempoDays != null
         ) {

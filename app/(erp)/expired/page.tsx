@@ -7,6 +7,8 @@ import {
   CheckCircle2,
   Clock3,
   FileDown,
+  History,
+  Plus,
   Package,
   Pencil,
   RefreshCw,
@@ -172,6 +174,12 @@ export default function ExpiredPage() {
 
   const [loading, setLoading] = useState(true);
 
+  const [historyData, setHistoryData] = useState<ExpiredItem[]>([]);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [restoreItem, setRestoreItem] = useState<ExpiredItem | null>(null);
+  const [restoreQty, setRestoreQty] = useState("1");
+  const [restoreLoading, setRestoreLoading] = useState(false);
+
   const [editOpen, setEditOpen] = useState(false);
   const [editLoading, setEditLoading] = useState(false);
 
@@ -197,18 +205,19 @@ export default function ExpiredPage() {
       const json = await res.json();
 
       if (json.success) {
-        // Tampilkan hanya batch yang masih memiliki stok aktual.
-        // Batch dengan qty 0 atau negatif tidak ditampilkan di halaman Expired.
-        const activeBatches = (json.data ?? []).filter(
-          (item: ExpiredItem) => Number(item.qty ?? 0) > 0
-        );
-        setData(activeBatches);
+        // Batch dengan qty positif tampil pada daftar expired.
+        // Batch qty nol tetap disimpan di Catatan Transaksi dan tidak dihapus.
+        const allBatches = (json.data ?? []) as ExpiredItem[];
+        setData(allBatches.filter((item) => Number(item.qty ?? 0) > 0));
+        setHistoryData(allBatches.filter((item) => Number(item.qty ?? 0) <= 0));
       } else {
         setData([]);
+        setHistoryData([]);
       }
     } catch (error) {
       console.error("Gagal mengambil data expired:", error);
       setData([]);
+      setHistoryData([]);
     } finally {
       setLoading(false);
     }
@@ -785,6 +794,48 @@ export default function ExpiredPage() {
     }
   }
 
+  function openRestore(item: ExpiredItem) {
+    setRestoreItem(item);
+    setRestoreQty("1");
+  }
+
+  async function handleRestore() {
+    if (!restoreItem) return;
+    const amount = Number(restoreQty);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      alert("Jumlah barang yang ditambahkan harus lebih dari 0.");
+      return;
+    }
+
+    try {
+      setRestoreLoading(true);
+      const res = await fetch(`/api/barang-batch/${restoreItem.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          batchNumber: restoreItem.batchNumber ?? "",
+          qty: Number(restoreItem.qty || 0) + amount,
+          expiredDate: restoreItem.expiredDate
+            ? new Date(restoreItem.expiredDate).toISOString().split("T")[0]
+            : "",
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || "Gagal menambahkan stok barang.");
+      }
+
+      setRestoreItem(null);
+      await load();
+      alert("Stok berhasil ditambahkan. Batch kembali ke daftar monitoring expired.");
+    } catch (error: any) {
+      console.error("Gagal menambahkan stok dari catatan transaksi:", error);
+      alert(error?.message || "Terjadi kesalahan saat menambahkan stok.");
+    } finally {
+      setRestoreLoading(false);
+    }
+  }
+
   async function handleDelete(item: ExpiredItem) {
     const yakin = window.confirm(
       `Hapus batch "${
@@ -900,6 +951,18 @@ export default function ExpiredPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(true)}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 px-4 text-sm font-bold text-amber-800 dark:text-amber-300 shadow-sm transition hover:bg-amber-100 dark:hover:bg-amber-900/40"
+              >
+                <History className="h-4 w-4" />
+                Catatan Transaksi Barang
+                <span className="rounded-full bg-amber-200/80 dark:bg-amber-900/70 px-2 py-0.5 text-[10px] font-black text-amber-900 dark:text-amber-200">
+                  {historyData.length}
+                </span>
+              </button>
+
               <button
                 type="button"
                 onClick={load}
@@ -1564,6 +1627,87 @@ export default function ExpiredPage() {
           )}
         </section>
       </main>
+
+      {/* =====================================================
+          CATATAN TRANSAKSI BARANG QTY NOL
+      ====================================================== */}
+      {historyOpen && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(e) => { if (e.target === e.currentTarget) setHistoryOpen(false); }}>
+          <section className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-[26px] border border-slate-200 dark:border-[#30483c] bg-white dark:bg-[#101c16] shadow-2xl">
+            <header className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-[#293d32] bg-slate-50 dark:bg-[#15251c] px-5 py-5 sm:px-7">
+              <div className="flex items-start gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300"><History className="h-5 w-5" /></div>
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">Inventory History</p>
+                  <h2 className="mt-1 text-lg font-black text-slate-900 dark:text-white sm:text-xl">Catatan Transaksi Barang</h2>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Batch yang stoknya sudah nol disimpan di sini. Tambahkan stok untuk mengembalikannya ke daftar expired.</p>
+                </div>
+              </div>
+              <button type="button" onClick={() => setHistoryOpen(false)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-[#263a2e]" aria-label="Tutup catatan"><X className="h-5 w-5" /></button>
+            </header>
+
+            <div className="overflow-auto p-4 sm:p-6">
+              {historyData.length === 0 ? (
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 dark:border-[#30483c] bg-slate-50 dark:bg-[#14231a] px-5 py-14 text-center">
+                  <Package className="h-9 w-9 text-slate-300 dark:text-slate-600" />
+                  <h3 className="mt-3 text-sm font-black text-slate-800 dark:text-slate-100">Belum ada catatan barang kosong</h3>
+                  <p className="mt-1 max-w-md text-xs leading-5 text-slate-500 dark:text-slate-400">Batch akan otomatis masuk ke catatan ini ketika quantity pada batch menjadi nol.</p>
+                </div>
+              ) : (
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#30483c]">
+                  <table className="w-full min-w-[760px] text-left">
+                    <thead className="bg-slate-100 dark:bg-[#1b3024]">
+                      <tr className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-300">
+                        <th className="px-4 py-3">Barang</th><th className="px-4 py-3">Batch</th><th className="px-4 py-3 text-right">Qty</th><th className="px-4 py-3">Tanggal Expired</th><th className="px-4 py-3 text-center">Status</th><th className="px-4 py-3 text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-[#293d32]">
+                      {historyData.map((item) => (
+                        <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-[#17291f]">
+                          <td className="px-4 py-4"><p className="text-sm font-bold text-slate-800 dark:text-slate-100">{item.namaBarang}</p><p className="mt-1 font-mono text-[10px] text-slate-500 dark:text-slate-400">{item.kodeBarang || "-"}</p></td>
+                          <td className="px-4 py-4 font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">{item.batchNumber || "-"}</td>
+                          <td className="px-4 py-4 text-right text-sm font-black tabular-nums text-amber-700 dark:text-amber-300">{formatNumber(item.qty)}</td>
+                          <td className="px-4 py-4 text-xs font-semibold text-slate-600 dark:text-slate-300">{formatDate(item.expiredDate)}</td>
+                          <td className="px-4 py-4 text-center"><span className="inline-flex rounded-full border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 text-[10px] font-black text-amber-700 dark:text-amber-300">STOK KOSONG</span></td>
+                          <td className="px-4 py-4 text-center"><button type="button" onClick={() => openRestore(item)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#18352D] px-3 text-xs font-bold text-white transition hover:bg-[#285344]"><Plus className="h-3.5 w-3.5" /> Tambah Barang</button></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+            <footer className="flex items-center justify-between gap-3 border-t border-slate-100 dark:border-[#293d32] bg-slate-50 dark:bg-[#15251c] px-5 py-4">
+              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total batch tersimpan: <strong className="text-slate-800 dark:text-slate-100">{historyData.length}</strong></p>
+              <button type="button" onClick={() => setHistoryOpen(false)} className="h-10 rounded-xl border border-slate-200 dark:border-[#30483c] bg-white dark:bg-[#1a2b21] px-4 text-xs font-bold text-slate-700 dark:text-slate-200">Tutup</button>
+            </footer>
+          </section>
+        </div>
+      )}
+
+      {restoreItem && (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget && !restoreLoading) setRestoreItem(null); }}>
+          <section className="w-full max-w-md overflow-hidden rounded-[24px] border border-slate-200 dark:border-[#30483c] bg-white dark:bg-[#101c16] shadow-2xl">
+            <header className="flex items-start justify-between border-b border-slate-100 dark:border-[#293d32] bg-slate-50 dark:bg-[#15251c] p-5">
+              <div><p className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Tambah Stok Batch</p><h3 className="mt-1 text-lg font-black text-slate-900 dark:text-white">Kembalikan ke Monitoring</h3></div>
+              <button type="button" disabled={restoreLoading} onClick={() => setRestoreItem(null)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-[#263a2e]"><X className="h-5 w-5" /></button>
+            </header>
+            <div className="space-y-4 p-5">
+              <div className="rounded-xl border border-slate-200 dark:border-[#30483c] bg-slate-50 dark:bg-[#17291f] p-4">
+                <p className="text-sm font-black text-slate-800 dark:text-slate-100">{restoreItem.namaBarang}</p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Kode: {restoreItem.kodeBarang || "-"} · Batch: {restoreItem.batchNumber || "-"}</p>
+                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Tanggal expired: <strong className="text-slate-700 dark:text-slate-200">{formatDate(restoreItem.expiredDate)}</strong></p>
+              </div>
+              <div><label className="mb-2 block text-xs font-black uppercase tracking-wide text-slate-600 dark:text-slate-300">Jumlah barang yang ditambahkan</label><input autoFocus type="number" min="0.0001" step="any" value={restoreQty} onChange={(e) => setRestoreQty(e.target.value)} disabled={restoreLoading} className="h-12 w-full rounded-xl border border-slate-200 dark:border-[#365143] bg-white dark:bg-[#17291f] px-4 text-base font-black text-slate-900 dark:text-white outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/15" placeholder="Masukkan qty" /></div>
+              <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">Qty akan ditambahkan ke batch yang sama. Data batch dan tanggal expired tetap dipertahankan. Setelah berhasil, batch otomatis muncul kembali pada daftar monitoring.</p>
+            </div>
+            <footer className="flex justify-end gap-2 border-t border-slate-100 dark:border-[#293d32] bg-slate-50 dark:bg-[#15251c] p-4">
+              <button type="button" disabled={restoreLoading} onClick={() => setRestoreItem(null)} className="h-10 rounded-xl border border-slate-200 dark:border-[#30483c] bg-white dark:bg-[#1a2b21] px-4 text-xs font-bold text-slate-700 dark:text-slate-200">Batal</button>
+              <button type="button" disabled={restoreLoading || !Number.isFinite(Number(restoreQty)) || Number(restoreQty) <= 0} onClick={handleRestore} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#18352D] px-5 text-xs font-bold text-white hover:bg-[#285344] disabled:cursor-not-allowed disabled:opacity-50">{restoreLoading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}{restoreLoading ? "Menyimpan..." : "Tambah Stok"}</button>
+            </footer>
+          </section>
+        </div>
+      )}
 
       {/* =====================================================
           EDIT MODAL

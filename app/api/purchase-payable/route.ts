@@ -152,7 +152,7 @@ export async function GET() {
       const supplierName = supplier?.name ?? "-";
       const supplierId = supplier?.id ?? payable.supplierId;
       const tempoDays =
-        supplier?.tempoDays != null
+        payable.tempoDays != null ? Number(payable.tempoDays) : supplier?.tempoDays != null
           ? Number(supplier.tempoDays)
           : null;
 
@@ -168,6 +168,7 @@ export async function GET() {
       if (payable.dueDate) {
         dueDateSource = "PAYABLE";
       } else if (
+        !payable.tempoBasis &&
         invoiceDate &&
         tempoDays != null &&
         Number.isFinite(tempoDays)
