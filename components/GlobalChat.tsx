@@ -750,6 +750,46 @@ export default function GlobalChat({
   const previousLatestRef = useRef<Record<number, number>>({});
   const initializedLatestRef = useRef(false);
 
+  // Chat requests share a lifetime. A 401 means the session has ended
+  // (including logout in another tab); stop all chat polling and requests.
+  const chatSessionEndedRef = useRef(false);
+  const chatControllerRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    chatControllerRef.current = controller;
+    chatSessionEndedRef.current = false;
+
+    const stop = () => {
+      chatSessionEndedRef.current = true;
+      controller.abort();
+    };
+
+    window.addEventListener("pagehide", stop);
+    return () => {
+      window.removeEventListener("pagehide", stop);
+      stop();
+    };
+  }, []);
+
+  const chatFetch = useCallback(async (
+    input: RequestInfo | URL,
+    init?: RequestInit,
+  ): Promise<Response> => {
+    const controller = chatControllerRef.current;
+    if (chatSessionEndedRef.current || !controller || controller.signal.aborted) {
+      throw new DOMException("Chat session ended", "AbortError");
+    }
+
+    const response = await fetch(input, { ...init, signal: controller.signal });
+    if (response.status === 401) {
+      chatSessionEndedRef.current = true;
+      controller.abort();
+      throw new DOMException("Chat session ended", "AbortError");
+    }
+    return response;
+  }, []);
+
   const usersRequestInFlightRef = useRef(false);
   const conversationsRequestInFlightRef = useRef(false);
 
@@ -904,7 +944,7 @@ export default function GlobalChat({
     try {
       if (!silent) setLoadingUsers(true);
 
-      const response = await fetch("/api/chat/users", {
+      const response = await chatFetch("/api/chat/users", {
         method: "GET",
         cache: "no-store",
       });
@@ -927,6 +967,7 @@ export default function GlobalChat({
 
       if (!silent) setError("");
     } catch (err) {
+      if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
       console.error("loadUsers:", err);
 
       if (!silent) {
@@ -939,7 +980,7 @@ export default function GlobalChat({
         setLoadingUsers(false);
       }
     }
-  }, []);
+  }, [chatFetch]);
 
   // ===================================================
   // LOAD CONVERSATIONS
@@ -952,7 +993,7 @@ export default function GlobalChat({
       conversationsRequestInFlightRef.current = true;
 
       try {
-        const response = await fetch(
+        const response = await chatFetch(
           "/api/chat/conversations",
           {
             method: "GET",
@@ -1038,6 +1079,7 @@ export default function GlobalChat({
 
         if (!silent) setError("");
       } catch (err) {
+        if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
         console.error("loadConversations:", err);
 
         if (!silent) {
@@ -1047,7 +1089,7 @@ export default function GlobalChat({
         conversationsRequestInFlightRef.current = false;
       }
     },
-    [],
+    [chatFetch],
   );
 
   // ===================================================
@@ -1071,7 +1113,7 @@ export default function GlobalChat({
       }
 
       try {
-        const response = await fetch("/api/chat/read", {
+        const response = await chatFetch("/api/chat/read", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1112,10 +1154,11 @@ export default function GlobalChat({
           return next;
         });
       } catch (err) {
+        if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
         console.error("markAsRead:", err);
       }
     },
-    [],
+    [chatFetch],
   );
 
   // ===================================================
@@ -1133,7 +1176,7 @@ export default function GlobalChat({
       try {
         if (!silent) setLoadingMessages(true);
 
-        const response = await fetch(
+        const response = await chatFetch(
           `/api/chat/messages?conversationId=${conversationId}`,
           {
             method: "GET",
@@ -1170,6 +1213,7 @@ export default function GlobalChat({
           );
         }
       } catch (err) {
+        if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
         console.error("loadMessages:", err);
 
         if (!silent) {
@@ -1184,7 +1228,7 @@ export default function GlobalChat({
         }
       }
     },
-    [scrollToBottom],
+    [chatFetch, scrollToBottom],
   );
 
   // ===================================================
@@ -1207,7 +1251,7 @@ export default function GlobalChat({
       try {
         setLoadingMessages(true);
 
-        const response = await fetch(
+        const response = await chatFetch(
           `/api/chat/messages?conversationId=${conversationId}`,
           {
             method: "GET",
@@ -1254,6 +1298,7 @@ export default function GlobalChat({
           );
         }
       } catch (err) {
+        if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
         console.error("openConversation:", err);
 
         if (
@@ -1275,7 +1320,7 @@ export default function GlobalChat({
         }
       }
     },
-    [markAsRead, scrollToBottom],
+    [chatFetch, markAsRead, scrollToBottom],
   );
 
   // ===================================================
@@ -1299,7 +1344,7 @@ export default function GlobalChat({
           return;
         }
 
-        const response = await fetch(
+        const response = await chatFetch(
           "/api/chat/conversations",
           {
             method: "POST",
@@ -1341,6 +1386,7 @@ export default function GlobalChat({
         await loadConversations(true);
         await openConversation(conversation.id);
       } catch (err) {
+        if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
         console.error("startConversation:", err);
 
         setError(
@@ -1350,7 +1396,7 @@ export default function GlobalChat({
         );
       }
     },
-    [conversations, loadConversations, openConversation],
+    [chatFetch, conversations, loadConversations, openConversation],
   );
 
   // ===================================================
@@ -1367,7 +1413,7 @@ export default function GlobalChat({
       setSending(true);
       setError("");
 
-      const response = await fetch("/api/chat/messages", {
+      const response = await chatFetch("/api/chat/messages", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1417,6 +1463,7 @@ export default function GlobalChat({
 
       window.setTimeout(() => scrollToBottom(), 30);
     } catch (err) {
+      if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
       console.error("sendMessage:", err);
 
       setError(
@@ -1428,6 +1475,7 @@ export default function GlobalChat({
       setSending(false);
     }
   }, [
+      chatFetch,
     messageInput,
     selectedConversationId,
     sending,
@@ -1473,7 +1521,7 @@ export default function GlobalChat({
         setDeletingMessageId(message.id);
         setError("");
 
-        const response = await fetch(
+        const response = await chatFetch(
           `/api/chat/messages?messageId=${message.id}&conversationId=${conversationId}`,
           {
             method: "DELETE",
@@ -1495,6 +1543,7 @@ export default function GlobalChat({
 
         await loadConversations(true);
       } catch (err) {
+        if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
         console.error("deleteMessage:", err);
 
         setError(
@@ -1507,6 +1556,7 @@ export default function GlobalChat({
       }
     },
     [
+      chatFetch,
       selectedConversationId,
       deletingMessageId,
       currentUser?.id,
@@ -1541,7 +1591,7 @@ export default function GlobalChat({
       setClearingChat(true);
       setError("");
 
-      const response = await fetch(
+      const response = await chatFetch(
         `/api/chat/messages?conversationId=${conversationId}&clear=true`,
         {
           method: "DELETE",
@@ -1563,6 +1613,7 @@ export default function GlobalChat({
 
       await loadConversations(true);
     } catch (err) {
+      if (chatSessionEndedRef.current || (err instanceof Error && err.name === "AbortError")) return;
       console.error("clearConversation:", err);
 
       setError(
@@ -1575,6 +1626,7 @@ export default function GlobalChat({
     }
   }, [
     selectedConversationId,
+      chatFetch,
     clearingChat,
     messages.length,
     loadMessages,
@@ -1616,7 +1668,7 @@ export default function GlobalChat({
     let timeout: ReturnType<typeof setTimeout> | null = null;
 
     const poll = async () => {
-      if (!active) return;
+      if (!active || chatSessionEndedRef.current) return;
 
       if (document.visibilityState === "visible") {
         await Promise.all([
@@ -1625,7 +1677,7 @@ export default function GlobalChat({
         ]);
       }
 
-      if (active) {
+      if (active && !chatSessionEndedRef.current) {
         timeout = setTimeout(poll, POLLING_INTERVAL);
       }
     };
@@ -1670,7 +1722,7 @@ export default function GlobalChat({
     const conversationId = selectedConversationId;
 
     const poll = async () => {
-      if (!active) return;
+      if (!active || chatSessionEndedRef.current) return;
 
       if (
         document.visibilityState === "visible" &&
@@ -1686,7 +1738,7 @@ export default function GlobalChat({
         }
       }
 
-      if (active) {
+      if (active && !chatSessionEndedRef.current) {
         timeout = setTimeout(poll, POLLING_INTERVAL);
       }
     };
