@@ -2818,7 +2818,7 @@ export default function BarangKeluarPage() {
 
   return (
     <div
-      className="min-h-full bg-[#F3F7F4] dark:bg-[#18241F]"
+      className="min-h-full bg-[#F3F7F4] dark:bg-[var(--erp-tone-1e1a22)]"
       style={{
         backgroundImage:
           "radial-gradient(circle at 8% 0%, rgba(111,128,108,0.07), transparent 26%), radial-gradient(circle at 92% 18%, rgba(183,154,99,0.055), transparent 22%)",
@@ -2828,19 +2828,19 @@ export default function BarangKeluarPage() {
           PAGE HEADER
       ===================================================== */}
 
-      <div className="border-b border-[#DDE8E1] bg-[#F8FBF9] dark:border-[#2E4038] dark:bg-[#13211C] dark:border-[#34453D] dark:bg-[#18241F]">
+      <div className="border-b border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-faf9fa)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1b151f)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
         <div className="mx-auto max-w-[1600px] px-5 py-6 md:px-8 md:py-7">
           <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-start gap-4">
               <div className="relative">
-                <div className="flex h-14 w-14 items-center justify-center rounded-[22px] bg-[#173A2F] text-white shadow-[0_12px_28px_rgba(28,40,34,0.12)] dark:bg-[#356B58]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-[22px] bg-[var(--erp-tone-2a1f32)] text-white shadow-[0_12px_28px_rgba(28,40,34,0.12)] dark:bg-[var(--erp-tone-523e62)]">
                   <PackageMinus
                     size={25}
                     strokeWidth={2}
                   />
                 </div>
 
-                <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#5F8A72] dark:bg-[#4F8F73] dark:border-[#34453D]">
+                <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[var(--erp-tone-866380)] dark:bg-[var(--erp-tone-895580)] dark:border-[var(--erp-tone-3d3742)]">
                   <ArrowRight
                     size={10}
                     className="text-white"
@@ -2850,7 +2850,7 @@ export default function BarangKeluarPage() {
 
               <div>
                 <div className="mb-1 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#EEF1EA] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                  <span className="rounded-full bg-[#EEF1EA] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                     Inventory
                   </span>
 
@@ -2863,7 +2863,7 @@ export default function BarangKeluarPage() {
                   </span>
                 </div>
 
-                <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#173A2F] md:text-3xl dark:text-[#E5F1EB]">
+                <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#2A1F32] md:text-3xl dark:text-[#EBE9ED]">
                   Barang Keluar
                 </h1>
 
@@ -2879,13 +2879,13 @@ export default function BarangKeluarPage() {
               <button
                 type="button"
                 onClick={() => setShowDeliveryRequestCart(true)}
-                className="group relative flex items-center gap-3 rounded-[22px] border border-[#CFE0D5] bg-white px-4 py-3 text-left shadow-[0_8px_30px_rgba(23,58,47,0.07)] transition hover:-translate-y-0.5 hover:border-[#8FB49C] hover:shadow-[0_14px_35px_rgba(23,58,47,0.12)] dark:border-[#344F42] dark:bg-[#14221C]"
+                className="group relative flex items-center gap-3 rounded-[22px] border border-[var(--erp-tone-d8d3dc)] bg-card px-4 py-3 text-left shadow-[0_8px_30px_rgba(23,58,47,0.07)] transition hover:-translate-y-0.5 hover:border-[#8FB49C] hover:shadow-[0_14px_35px_rgba(23,58,47,0.12)] dark:border-[var(--erp-tone-43394a)] dark:bg-[var(--erp-tone-1c1620)]"
                 aria-label="Buka keranjang Delivery Request"
               >
-                <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3ED] text-[#386A52] dark:bg-[#20372C] dark:text-[#8ED0AA]">
+                <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[#534161] dark:bg-[var(--erp-tone-2c2433)] dark:text-[#8ED0AA]">
                   <ShoppingCart size={18} />
                   {deliveryRequests.length > 0 && (
-                    <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-[#D97735] px-1 text-[9px] font-black text-white dark:border-[#14221C]">
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-[#D97735] px-1 text-[9px] font-black text-white dark:border-[var(--erp-tone-1c1620)]">
                       {deliveryRequests.length > 99 ? "99+" : deliveryRequests.length}
                     </span>
                   )}
@@ -2895,17 +2895,17 @@ export default function BarangKeluarPage() {
                   <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#789184] dark:text-[#91A99B]">
                     Keranjang Request
                   </span>
-                  <span className="mt-0.5 block text-sm font-black text-[#173A2F] dark:text-[#E5F1EB]">
+                  <span className="mt-0.5 block text-sm font-black text-[#2A1F32] dark:text-[#EBE9ED]">
                     {loadingRequests ? "Memuat..." : `${deliveryRequests.length} permintaan`}
                   </span>
                 </span>
                 <ArrowRight size={15} className="ml-1 text-[#8BA596] transition group-hover:translate-x-0.5" />
               </button>
 
-              <div className="flex items-center gap-2 rounded-[22px] border border-[#DDE8E1] bg-white px-4 py-3 shadow-[0_8px_30px_rgba(23,58,47,0.055)] dark:border-[#2E4038] dark:bg-[#101A16] dark:border-[#34453D]">
-                <div className="h-2 w-2 rounded-full bg-[#5F8A72] dark:bg-[#4F8F73]" />
+              <div className="flex items-center gap-2 rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-card px-4 py-3 shadow-[0_8px_30px_rgba(23,58,47,0.055)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
+                <div className="h-2 w-2 rounded-full bg-[var(--erp-tone-866380)] dark:bg-[var(--erp-tone-895580)]" />
 
-                <span className="text-xs font-semibold text-[#44564A] dark:text-[#B8CAC1]">
+                <span className="text-xs font-semibold text-[#4E4753] dark:text-[#B8CAC1]">
                   Gudang Pusat
                 </span>
               </div>
@@ -2919,16 +2919,16 @@ export default function BarangKeluarPage() {
             DELIVERY REQUEST OUTLET
         ===================================================== */}
 
-        <section className="overflow-hidden rounded-[22px] border border-[#DDE8E1] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] dark:border-[#2E4038] dark:border-[#34453D] dark:bg-[#101A16]/95">
-          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[#2C3933] dark:border-[#34453D]">
+        <section className="overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] dark:border-[var(--erp-tone-38313d)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-151218)]/95">
+          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)]">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#173A2F] text-white dark:bg-[#356B58]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-tone-2a1f32)] text-white dark:bg-[var(--erp-tone-523e62)]">
                   <ClipboardList size={20} />
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                  <h2 className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                     Keranjang Delivery Request
                   </h2>
 
@@ -2942,7 +2942,7 @@ export default function BarangKeluarPage() {
                 <button
                   type="button"
                   onClick={() => setShowDeliveryRequestCart((value) => !value)}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#173A2F] px-4 text-xs font-black text-white shadow-[0_8px_20px_rgba(23,58,47,0.13)] transition hover:bg-[#285744] dark:bg-[#356B58] dark:hover:bg-[#43806A]"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-2a1f32)] px-4 text-xs font-black text-white shadow-[0_8px_20px_rgba(23,58,47,0.13)] transition hover:bg-[var(--erp-tone-41304f)] dark:bg-[var(--erp-tone-523e62)] dark:hover:bg-[var(--erp-tone-7a4972)]"
                 >
                   <ShoppingCart size={14} />
                   {showDeliveryRequestCart ? "Tutup Keranjang" : "Buka Keranjang"}
@@ -2956,7 +2956,7 @@ export default function BarangKeluarPage() {
                   onChange={(e) =>
                     setRequestStatusFilter(e.target.value)
                   }
-                  className="h-10 rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-3 text-xs font-semibold text-[#44564A] outline-none transition focus:border-[#5F8A72] focus:bg-white focus:ring-4 focus:ring-[#5F8A72]/10 dark:border-[#3A4A43] dark:bg-[#111B17] dark:text-[#B8CAC1] dark:focus:bg-[#16231E] dark:border-[#34453D] dark:bg-[#18241F]"
+                  className="h-10 rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-3 text-xs font-semibold text-[#4E4753] outline-none transition focus:border-[var(--erp-tone-866380)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-866380)]/10 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-161319)] dark:text-[#B8CAC1] dark:focus:bg-[var(--erp-tone-1d1821)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                 >
                   <option value="ALL">
                     Semua Status
@@ -2991,7 +2991,7 @@ export default function BarangKeluarPage() {
                   type="button"
                   onClick={loadDeliveryRequests}
                   disabled={loadingRequests}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#DDE8E1] bg-white px-4 text-xs font-bold text-[#44564A] transition hover:bg-[#F3F7F4] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#2E4038] dark:bg-[#101A16] dark:text-[#B8CAC1] dark:border-[#34453D]"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-card px-4 text-xs font-bold text-[#4E4753] transition hover:bg-[#F3F7F4] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:text-[#B8CAC1] dark:border-[var(--erp-tone-3d3742)]"
                 >
                   <RefreshCw
                     size={14}
@@ -3009,7 +3009,7 @@ export default function BarangKeluarPage() {
                   type="button"
                   onClick={openWhatsAppAllDeliveryRequests}
                   disabled={loadingRequests}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-xs font-bold text-emerald-700 shadow-[0_8px_20px_rgba(16,185,129,0.08)] transition hover:border-emerald-300 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#245B47] dark:bg-[#123128] dark:text-[#6FE0B0] dark:hover:bg-[#1C4B3D]"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-xs font-bold text-emerald-700 shadow-[0_8px_20px_rgba(16,185,129,0.08)] transition hover:border-emerald-300 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[var(--erp-tone-41304f)] dark:bg-[var(--erp-tone-22192a)] dark:text-[#6FE0B0] dark:hover:bg-[var(--erp-tone-352740)]"
                   title="Kirim seluruh Delivery Request dari semua outlet ke WhatsApp Web"
                 >
                   <MessageCircle size={14} />
@@ -3020,7 +3020,7 @@ export default function BarangKeluarPage() {
                   type="button"
                   onClick={downloadDraftDeliveryRequestsPDF}
                   disabled={loadingRequests}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#173A2F] px-4 text-xs font-bold text-white shadow-[0_8px_20px_rgba(23,58,47,0.12)] transition hover:bg-[#285744] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#356B58] dark:hover:bg-[#43806A]"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-2a1f32)] px-4 text-xs font-bold text-white shadow-[0_8px_20px_rgba(23,58,47,0.12)] transition hover:bg-[var(--erp-tone-41304f)] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[var(--erp-tone-523e62)] dark:hover:bg-[var(--erp-tone-7a4972)]"
                   title="Download semua Delivery Request yang masih Draft / Pending dari seluruh outlet yang dapat diakses"
                 >
                   <Download size={14} />
@@ -3059,17 +3059,17 @@ export default function BarangKeluarPage() {
 
           {showDeliveryRequestCart ? (
           <div className="p-5 md:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DDE8E1] bg-[#F7FAF8] px-4 py-3 dark:border-[#34453D] dark:bg-[#17241F]">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f9f8f9)] px-4 py-3 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1922)]">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F0E9] text-[#386A52] dark:bg-[#20372C] dark:text-[#8ED0AA]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-ebe9ed)] text-[#534161] dark:bg-[var(--erp-tone-2c2433)] dark:text-[#8ED0AA]">
                   <ClipboardList size={16} />
                 </span>
                 <div>
-                  <p className="text-xs font-black text-[#173A2F] dark:text-[#E5F1EB]">Permintaan masuk</p>
+                  <p className="text-xs font-black text-[#2A1F32] dark:text-[#EBE9ED]">Permintaan masuk</p>
                   <p className="text-[10px] text-[#789184] dark:text-[#91A99B]">Diperbarui otomatis setiap 20 detik</p>
                 </div>
               </div>
-              <span className="rounded-full border border-[#CFE0D5] bg-white px-3 py-1.5 text-[10px] font-black text-[#386A52] dark:border-[#344F42] dark:bg-[#14221C] dark:text-[#8ED0AA]">
+              <span className="rounded-full border border-[var(--erp-tone-d8d3dc)] bg-card px-3 py-1.5 text-[10px] font-black text-[#534161] dark:border-[var(--erp-tone-43394a)] dark:bg-[var(--erp-tone-1c1620)] dark:text-[#8ED0AA]">
                 {deliveryRequests.length} request aktif
               </span>
             </div>
@@ -3078,19 +3078,19 @@ export default function BarangKeluarPage() {
                 <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-[#93A69D]">
                   <RefreshCw
                     size={17}
-                    className="animate-spin text-[#5F8A72] dark:text-[#73B99A]"
+                    className="animate-spin text-[#866380] dark:text-[#73B99A]"
                   />
 
                   Memuat Delivery Request...
                 </div>
               </div>
             ) : deliveryRequests.length === 0 ? (
-              <div className="rounded-[20px] border border-dashed border-[#DDE8E1] bg-[#F8FAF8] px-6 py-12 text-center dark:border-[#2E4038] dark:border-[#34453D] dark:bg-[#18241F] dark:bg-[#17241F]">
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+              <div className="rounded-[20px] border border-dashed border-[var(--erp-tone-e3dfe6)] bg-[#F8FAF8] px-6 py-12 text-center dark:border-[var(--erp-tone-38313d)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:bg-[var(--erp-tone-1e1922)]">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF1EA] text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                   <ClipboardList size={24} />
                 </div>
 
-                <p className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                <p className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                   Belum ada Delivery Request
                 </p>
 
@@ -3128,17 +3128,17 @@ export default function BarangKeluarPage() {
                   return (
                     <div
                       key={request.id}
-                      className="overflow-hidden rounded-[20px] border border-[#E1E7E3] bg-white transition hover:border-[#BFD1C5] hover:shadow-sm dark:bg-[#101A16] dark:border-[#34453D]"
+                      className="overflow-hidden rounded-[20px] border border-[var(--erp-tone-e4e2e6)] bg-card transition hover:border-[#BFD1C5] hover:shadow-sm dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]"
                     >
                       <div className="flex flex-col gap-4 p-4 md:p-5 xl:flex-row xl:items-center">
                         <div className="flex min-w-0 flex-1 items-start gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                             <Truck size={19} />
                           </div>
 
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                              <p className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                                 {getRequestNumber(
                                   request
                                 )}
@@ -3206,7 +3206,7 @@ export default function BarangKeluarPage() {
                             </div>
 
                             {request.delivery?.number && (
-                              <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-700 dark:bg-[#261D38] dark:text-[#C6A5FF]">
+                              <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-700 dark:bg-[var(--erp-tone-261d38)] dark:text-[#C6A5FF]">
                                 <Truck size={12} />
                                 Delivery:{" "}
                                 {
@@ -3232,7 +3232,7 @@ export default function BarangKeluarPage() {
                                 );
                               }
                             }}
-                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#DDE8E1] bg-white px-3 text-xs font-bold text-[#44564A] transition hover:bg-[#F3F7F4] dark:border-[#2E4038] dark:bg-[#101A16] dark:text-[#B8CAC1] dark:border-[#34453D]"
+                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-card px-3 text-xs font-bold text-[#4E4753] transition hover:bg-[#F3F7F4] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:text-[#B8CAC1] dark:border-[var(--erp-tone-3d3742)]"
                           >
                             {isExpanded ? (
                               <ChevronUp size={14} />
@@ -3251,7 +3251,7 @@ export default function BarangKeluarPage() {
                                )
                              }
                              title="Kirim detail Delivery Request ke WhatsApp Web"
-                             className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-100 dark:border-[#245B47] dark:bg-[#123128] dark:text-[#6FE0B0] dark:hover:bg-[#1C4B3D]"
+                             className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-100 dark:border-[var(--erp-tone-41304f)] dark:bg-[var(--erp-tone-22192a)] dark:text-[#6FE0B0] dark:hover:bg-[var(--erp-tone-352740)]"
                            >
                              <MessageCircle size={14} />
                              WhatsApp
@@ -3264,7 +3264,7 @@ export default function BarangKeluarPage() {
                                 request
                               )
                             }
-                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#DDE8E1] bg-[#F7F9F7] px-3 text-xs font-bold text-[#44564A] transition hover:bg-[#EEF1EA] dark:border-[#2E4038] dark:bg-[#15231E] dark:text-[#B8CAC1] dark:border-[#34453D] dark:bg-[#18241F]"
+                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-[#F7F9F7] px-3 text-xs font-bold text-[#4E4753] transition hover:bg-[#EEF1EA] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1d1721)] dark:text-[#B8CAC1] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                           >
                             <Eye size={14} />
                             Detail
@@ -3279,7 +3279,7 @@ export default function BarangKeluarPage() {
                                 )
                               }
                               disabled={busy}
-                              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#5F8A72] px-4 text-xs font-bold text-white transition hover:bg-[#285744] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4F8F73] dark:hover:bg-[#43806A]"
+                              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[var(--erp-tone-866380)] px-4 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-41304f)] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[var(--erp-tone-895580)] dark:hover:bg-[var(--erp-tone-7a4972)]"
                             >
                               {busy ? (
                                 <RefreshCw
@@ -3302,7 +3302,7 @@ export default function BarangKeluarPage() {
                                   request.deliveryId
                                 )
                               }
-                              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#BFD1C5] bg-[#EEF1EA] px-4 text-xs font-bold text-[#285744] transition hover:bg-[#DCEAE1] dark:bg-[#1B2B24] dark:border-[#34453D] dark:bg-[#18241F]"
+                              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#BFD1C5] bg-[#EEF1EA] px-4 text-xs font-bold text-[#41304F] transition hover:bg-[var(--erp-panel-tone-e3e0e6)] dark:bg-[var(--erp-tone-241e28)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                             >
                               <ArrowRight
                                 size={14}
@@ -3314,10 +3314,10 @@ export default function BarangKeluarPage() {
                       </div>
 
                       {isExpanded && (
-                        <div className="border-t border-[#E7E3DB] bg-[#FAFBFA] px-4 py-4 md:px-5 dark:border-[#2C3933] dark:border-[#34453D] dark:bg-[#18241F]">
-                          <div className="overflow-x-auto rounded-xl border border-[#E3E9E5] bg-white dark:bg-[#101A16] dark:border-[#34453D]">
+                        <div className="border-t border-[#E7E3DB] bg-[#FAFBFA] px-4 py-4 md:px-5 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
+                          <div className="overflow-x-auto rounded-xl border border-[var(--erp-tone-e6e4e8)] bg-card dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
                             <table className="min-w-[980px] w-full text-xs">
-                              <thead className="bg-[#F4F6F3] dark:bg-[#18241F]">
+                              <thead className="bg-[#F4F6F3] dark:bg-[var(--erp-tone-1e1a22)]">
                                 <tr>
                                   <th className="px-4 py-3 text-left font-bold uppercase tracking-wide text-gray-400 dark:text-[#788C83]">
                                     Barang
@@ -3366,9 +3366,9 @@ export default function BarangKeluarPage() {
                                         key={
                                           item.id
                                         }
-                                        className="border-t border-[#EDF1EE] dark:border-[#34453D]"
+                                        className="border-t border-[#EDF1EE] dark:border-[var(--erp-tone-3d3742)]"
                                       >
-                                        <td className="px-4 py-3 font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                                        <td className="px-4 py-3 font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                                           {item.barang
                                             ?.name ||
                                             `Barang #${item.barangId}`}
@@ -3381,7 +3381,7 @@ export default function BarangKeluarPage() {
                                         </td>
 
                                         <td className="px-4 py-3 text-center">
-                                          <span className="inline-flex min-w-[60px] justify-center rounded-lg bg-[#EEF1EA] px-2.5 py-1.5 font-bold text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                                          <span className="inline-flex min-w-[60px] justify-center rounded-lg bg-[#EEF1EA] px-2.5 py-1.5 font-bold text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                                             {formatNumber(
                                               item.qty
                                             )}
@@ -3410,7 +3410,7 @@ export default function BarangKeluarPage() {
                                         </td>
 
                                         <td className="px-4 py-3">
-                                          <span className="inline-flex min-w-[60px] justify-center rounded-lg bg-[#F5F4F0] px-2.5 py-1.5 font-semibold text-[#44564A] dark:bg-[#1B2420] dark:text-[#B8CAC1] dark:bg-[#18241F]">
+                                          <span className="inline-flex min-w-[60px] justify-center rounded-lg bg-[#F5F4F0] px-2.5 py-1.5 font-semibold text-[#4E4753] dark:bg-[var(--erp-tone-201d22)] dark:text-[#B8CAC1] dark:bg-[var(--erp-tone-1e1a22)]">
                                             {getRequestItemUnit(
                                               item
                                             )}
@@ -3453,8 +3453,8 @@ export default function BarangKeluarPage() {
                             </div>
 
                             {request.remarks && (
-                              <div className="rounded-xl border border-[#E4E9E5] bg-white px-3 py-2 text-[11px] text-gray-500 dark:bg-[#101A16] dark:text-[#93A69D] dark:border-[#34453D]">
-                                <b className="text-[#44564A] dark:text-[#B8CAC1]">
+                              <div className="rounded-xl border border-[#E4E9E5] bg-card px-3 py-2 text-[11px] text-gray-500 dark:bg-[var(--erp-tone-151218)] dark:text-[#93A69D] dark:border-[var(--erp-tone-3d3742)]">
+                                <b className="text-[#4E4753] dark:text-[#B8CAC1]">
                                   Keterangan:
                                 </b>{" "}
                                 {request.remarks}
@@ -3473,14 +3473,14 @@ export default function BarangKeluarPage() {
             <button
               type="button"
               onClick={() => setShowDeliveryRequestCart(true)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-[#F8FAF8] dark:hover:bg-[#17241F] md:px-6"
+              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-[#F8FAF8] dark:hover:bg-[var(--erp-tone-1e1922)] md:px-6"
             >
               <span className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3ED] text-[#386A52] dark:bg-[#20372C] dark:text-[#8ED0AA]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[#534161] dark:bg-[var(--erp-tone-2c2433)] dark:text-[#8ED0AA]">
                   <ShoppingCart size={18} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-black text-[#173A2F] dark:text-[#E5F1EB]">
+                  <span className="block text-sm font-black text-[#2A1F32] dark:text-[#EBE9ED]">
                     {loadingRequests ? "Memeriksa permintaan outlet..." : deliveryRequests.length > 0 ? `${deliveryRequests.length} Delivery Request menunggu dibuka` : "Keranjang Delivery Request kosong"}
                   </span>
                   <span className="mt-1 block text-xs text-gray-500 dark:text-[#93A69D]">
@@ -3488,7 +3488,7 @@ export default function BarangKeluarPage() {
                   </span>
                 </span>
               </span>
-              <span className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#CFE0D5] bg-white px-3.5 py-2.5 text-xs font-black text-[#386A52] transition hover:bg-[#EEF6F0] dark:border-[#344F42] dark:bg-[#14221C] dark:text-[#8ED0AA]">
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[var(--erp-tone-d8d3dc)] bg-card px-3.5 py-2.5 text-xs font-black text-[#534161] transition hover:bg-[#EEF6F0] dark:border-[var(--erp-tone-43394a)] dark:bg-[var(--erp-tone-1c1620)] dark:text-[#8ED0AA]">
                 Buka <ArrowRight size={14} />
               </span>
             </button>
@@ -3501,17 +3501,17 @@ export default function BarangKeluarPage() {
 
         {showWhatsAppCenter && (
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#10261F]/55 px-4 py-6 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--erp-tone-1c1521)]/55 px-4 py-6 backdrop-blur-md"
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) {
                 closeWhatsAppCenter();
               }
             }}
           >
-            <div className="w-full max-w-2xl overflow-hidden rounded-[28px] border border-white/70 bg-[#F8FAF8] shadow-[0_35px_100px_rgba(15,45,35,0.28)] dark:bg-[#18241F] dark:bg-[#17241F]">
-              <div className="relative overflow-hidden bg-[#173A2F] px-6 py-6 text-white md:px-7 dark:bg-[#356B58]">
+            <div className="w-full max-w-2xl overflow-hidden rounded-[28px] border border-white/70 bg-[#F8FAF8] shadow-[0_35px_100px_rgba(15,45,35,0.28)] dark:bg-[var(--erp-tone-1e1a22)] dark:bg-[var(--erp-tone-1e1922)]">
+              <div className="relative overflow-hidden bg-[var(--erp-tone-2a1f32)] px-6 py-6 text-white md:px-7 dark:bg-[var(--erp-tone-523e62)]">
                 <div className="absolute -right-12 -top-16 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
-                <div className="absolute -bottom-20 left-20 h-36 w-36 rounded-full bg-[#A9C6B5]/15 blur-3xl dark:bg-[#18241F]/15" />
+                <div className="absolute -bottom-20 left-20 h-36 w-36 rounded-full bg-[#A9C6B5]/15 blur-3xl dark:bg-[var(--erp-tone-1e1a22)]/15" />
 
                 <div className="relative flex items-start justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-4">
@@ -3520,7 +3520,7 @@ export default function BarangKeluarPage() {
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C8DCCF] dark:text-[#D8E6DF]">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D3CDD7] dark:text-[#DFDBE3]">
                         MGB • ERP
                       </p>
 
@@ -3575,7 +3575,7 @@ export default function BarangKeluarPage() {
                     <p className="text-[9px] font-bold uppercase tracking-wider text-white/50">
                       Stock Kosong
                     </p>
-                    <p className="mt-1 text-sm font-black text-[#F6B6B6] dark:text-[#D8E6DF]">
+                    <p className="mt-1 text-sm font-black text-[#F6B6B6] dark:text-[#DFDBE3]">
                       {loadingWhatsAppRequests
                         ? "…"
                         : getUnfulfilledItems(whatsAppRequests).length}
@@ -3586,12 +3586,12 @@ export default function BarangKeluarPage() {
 
               <div className="p-5 md:p-6">
                 {loadingWhatsAppRequests ? (
-                  <div className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#DDE8E1] bg-white dark:border-[#2E4038] dark:bg-[#101A16] dark:border-[#34453D]">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF4F0] text-[#5F8A72] dark:text-[#73B99A] dark:bg-[#18241F]">
+                  <div className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--erp-tone-e3dfe6)] bg-card dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f1eff3)] text-[#866380] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                       <RefreshCw size={23} className="animate-spin" />
                     </div>
 
-                    <p className="mt-4 text-sm font-black text-[#173A2F] dark:text-[#E5F1EB]">
+                    <p className="mt-4 text-sm font-black text-[#2A1F32] dark:text-[#EBE9ED]">
                       Menyiapkan pesan WhatsApp...
                     </p>
 
@@ -3601,8 +3601,8 @@ export default function BarangKeluarPage() {
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <div className="group relative overflow-hidden rounded-[24px] border border-[#D8E7DD] bg-white p-3 shadow-[0_12px_40px_rgba(23,58,47,0.065)] transition hover:-translate-y-0.5 hover:border-[#A8C5B2] hover:shadow-[0_20px_55px_rgba(23,58,47,0.10)] dark:bg-[#101A16] dark:border-[#34453D]">
-                      <div className="absolute -right-12 -top-12 h-28 w-28 rounded-full bg-[#EAF7EF] blur-2xl dark:bg-[#18241F]" />
+                    <div className="group relative overflow-hidden rounded-[24px] border border-[var(--erp-tone-e0dce3)] bg-card p-3 shadow-[0_12px_40px_rgba(23,58,47,0.065)] transition hover:-translate-y-0.5 hover:border-[#A8C5B2] hover:shadow-[0_20px_55px_rgba(23,58,47,0.10)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
+                      <div className="absolute -right-12 -top-12 h-28 w-28 rounded-full bg-[var(--erp-panel-tone-f1eff2)] blur-2xl dark:bg-[var(--erp-tone-1e1a22)]" />
 
                       <div className="relative flex items-center gap-3">
                         <button
@@ -3611,17 +3611,17 @@ export default function BarangKeluarPage() {
                           className="min-w-0 flex-1 rounded-[19px] p-2 text-left transition hover:bg-[#F7FBF8]"
                         >
                           <div className="flex items-center gap-4">
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EAF7EF] text-[#159447] shadow-sm transition group-hover:scale-105 dark:bg-[#18241F]">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f1eff2)] text-[#159447] shadow-sm transition group-hover:scale-105 dark:bg-[var(--erp-tone-1e1a22)]">
                               <MessageCircle size={22} />
                             </div>
 
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <h4 className="text-sm font-black text-[#173A2F] dark:text-[#E5F1EB]">
+                                <h4 className="text-sm font-black text-[#2A1F32] dark:text-[#EBE9ED]">
                                   WhatsApp Request
                                 </h4>
 
-                                <span className="rounded-full bg-[#EEF4F0] px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-[#5F8A72] dark:text-[#73B99A] dark:bg-[#18241F]">
+                                <span className="rounded-full bg-[var(--erp-panel-tone-f1eff3)] px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-[#866380] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                                   Semua Request
                                 </span>
                               </div>
@@ -3634,17 +3634,17 @@ export default function BarangKeluarPage() {
 
                             <ArrowRight
                               size={18}
-                              className="shrink-0 text-[#A2B3A9] transition group-hover:translate-x-1 group-hover:text-[#5F8A72] dark:text-[#82988E] dark:text-[#D8E6DF]"
+                              className="shrink-0 text-[#A2B3A9] transition group-hover:translate-x-1 group-hover:text-[#866380] dark:text-[#82988E] dark:text-[#DFDBE3]"
                             />
                           </div>
                         </button>
 
-                        <div className="h-11 w-px shrink-0 bg-[#E7EEE9] dark:bg-[#18241F]" />
+                        <div className="h-11 w-px shrink-0 bg-[var(--erp-panel-tone-ebe9ec)] dark:bg-[var(--erp-tone-1e1a22)]" />
 
                         <button
                           type="button"
                           onClick={() => copyWhatsAppMessage("all")}
-                          className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-[16px] border border-[#DCE9E0] bg-[#F7FBF8] px-3.5 text-[11px] font-black text-[#386A52] shadow-sm transition hover:border-[#AFCBB8] hover:bg-[#EDF7F0] active:scale-[0.98] md:px-4 dark:border-[#2B4A3C] dark:bg-[#14231D] dark:text-[#78C8A5] dark:hover:border-[#46775F] dark:hover:bg-[#1B392E] dark:border-[#34453D] dark:bg-[#18241F]"
+                          className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-[16px] border border-[var(--erp-tone-e3dfe6)] bg-[#F7FBF8] px-3.5 text-[11px] font-black text-[#534161] shadow-sm transition hover:border-[#AFCBB8] hover:bg-[var(--erp-panel-tone-f2f0f4)] active:scale-[0.98] md:px-4 dark:border-[var(--erp-tone-3c3045)] dark:bg-[var(--erp-tone-1c1720)] dark:text-[#78C8A5] dark:hover:border-[var(--erp-tone-724b6c)] dark:hover:bg-[var(--erp-tone-2b2034)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                           title="Salin pesan WhatsApp Request"
                           aria-label="Salin pesan WhatsApp Request"
                         >
@@ -3676,7 +3676,7 @@ export default function BarangKeluarPage() {
 
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <h4 className="text-sm font-black text-[#173A2F] dark:text-[#E5F1EB]">
+                                <h4 className="text-sm font-black text-[#2A1F32] dark:text-[#EBE9ED]">
                                   WhatsApp Tidak Fulfill
                                 </h4>
 
@@ -3693,7 +3693,7 @@ export default function BarangKeluarPage() {
 
                             <ArrowRight
                               size={18}
-                              className="shrink-0 text-[#C7A7A7] transition group-hover:translate-x-1 group-hover:text-red-500 dark:text-[#D8E6DF]"
+                              className="shrink-0 text-[#C7A7A7] transition group-hover:translate-x-1 group-hover:text-red-500 dark:text-[#DFDBE3]"
                             />
                           </div>
                         </button>
@@ -3703,7 +3703,7 @@ export default function BarangKeluarPage() {
                         <button
                           type="button"
                           onClick={() => copyWhatsAppMessage("unfulfilled")}
-                          className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-[16px] border border-red-100 bg-white/80 px-3.5 text-[11px] font-black text-red-600 shadow-sm transition hover:border-red-200 hover:bg-red-50 active:scale-[0.98] md:px-4 dark:border-[#5A2B2F] dark:text-[#FF7E86] dark:bg-[#101A16]/80"
+                          className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-[16px] border border-red-100 bg-white/80 px-3.5 text-[11px] font-black text-red-600 shadow-sm transition hover:border-red-200 hover:bg-red-50 active:scale-[0.98] md:px-4 dark:border-[#5A2B2F] dark:text-[#FF7E86] dark:bg-[var(--erp-tone-151218)]/80"
                           title="Salin pesan WhatsApp Tidak Fulfill"
                           aria-label="Salin pesan WhatsApp Tidak Fulfill"
                         >
@@ -3721,14 +3721,14 @@ export default function BarangKeluarPage() {
                       </div>
                     </div>
 
-                    <div className="mt-4 rounded-2xl border border-[#E4E9E5] bg-[#F5F8F5] px-4 py-3.5 dark:border-[#34453D] dark:bg-[#18241F]">
+                    <div className="mt-4 rounded-2xl border border-[#E4E9E5] bg-[#F5F8F5] px-4 py-3.5 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
                       <div className="flex items-start gap-3">
-                        <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#5F8A72] shadow-sm dark:bg-[#101A16] dark:text-[#73B99A]">
+                        <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-card text-[#866380] shadow-sm dark:bg-[var(--erp-tone-151218)] dark:text-[#73B99A]">
                           <ShieldCheck size={15} />
                         </div>
 
                         <div>
-                          <p className="text-[11px] font-black text-[#44564A] dark:text-[#B8CAC1]">
+                          <p className="text-[11px] font-black text-[#4E4753] dark:text-[#B8CAC1]">
                             Preview pesan
                           </p>
 
@@ -3744,7 +3744,7 @@ export default function BarangKeluarPage() {
                     <button
                       type="button"
                       onClick={closeWhatsAppCenter}
-                      className="mt-1 w-full rounded-xl border border-[#DDD8CE] bg-white px-4 py-3 text-xs font-bold text-gray-500 transition hover:bg-[#F5F3EE] hover:text-[#44564A] dark:border-[#3A4A43] dark:bg-[#101A16] dark:text-[#93A69D] dark:border-[#34453D]"
+                      className="mt-1 w-full rounded-xl border border-[#DDD8CE] bg-card px-4 py-3 text-xs font-bold text-gray-500 transition hover:bg-[#F5F3EE] hover:text-[#4E4753] dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-151218)] dark:text-[#93A69D] dark:border-[var(--erp-tone-3d3742)]"
                     >
                       Tutup
                     </button>
@@ -3759,50 +3759,50 @@ export default function BarangKeluarPage() {
             TRANSACTION FLOW
         ===================================================== */}
 
-        <div className="grid grid-cols-1 overflow-hidden rounded-[22px] border border-[#DDE8E1] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] backdrop-blur-[2px] md:grid-cols-3 dark:border-[#2E4038] dark:border-[#34453D] dark:bg-[#101A16]/95">
-          <div className="relative flex items-center gap-4 border-b border-[#ECE8E0] p-4 md:border-b-0 md:border-r md:p-5 dark:border-[#303D37] dark:border-[#34453D]">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#173A2F] text-sm font-bold text-white dark:bg-[#356B58]">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] backdrop-blur-[2px] md:grid-cols-3 dark:border-[var(--erp-tone-38313d)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-151218)]/95">
+          <div className="relative flex items-center gap-4 border-b border-[#ECE8E0] p-4 md:border-b-0 md:border-r md:p-5 dark:border-[var(--erp-tone-37323b)] dark:border-[var(--erp-tone-3d3742)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-tone-2a1f32)] text-sm font-bold text-white dark:bg-[var(--erp-tone-523e62)]">
               01
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#5F8A72] dark:text-[#73B99A]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#866380] dark:text-[#73B99A]">
                 Informasi
               </p>
 
-              <p className="mt-0.5 text-sm font-semibold text-[#173A2F] dark:text-[#E5F1EB]">
+              <p className="mt-0.5 text-sm font-semibold text-[#2A1F32] dark:text-[#EBE9ED]">
                 Tentukan tujuan transaksi
               </p>
             </div>
           </div>
 
-          <div className="relative flex items-center gap-4 border-b border-[#ECE8E0] p-4 md:border-b-0 md:border-r md:p-5 dark:border-[#303D37] dark:border-[#34453D]">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF1EA] text-sm font-bold text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+          <div className="relative flex items-center gap-4 border-b border-[#ECE8E0] p-4 md:border-b-0 md:border-r md:p-5 dark:border-[var(--erp-tone-37323b)] dark:border-[var(--erp-tone-3d3742)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF1EA] text-sm font-bold text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
               02
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#5F8A72] dark:text-[#73B99A]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#866380] dark:text-[#73B99A]">
                 Barang
               </p>
 
-              <p className="mt-0.5 text-sm font-semibold text-[#173A2F] dark:text-[#E5F1EB]">
+              <p className="mt-0.5 text-sm font-semibold text-[#2A1F32] dark:text-[#EBE9ED]">
                 Tambahkan item keluar
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-4 p-4 md:p-5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF1EA] text-sm font-bold text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF1EA] text-sm font-bold text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
               03
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#5F8A72] dark:text-[#73B99A]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#866380] dark:text-[#73B99A]">
                 Finalisasi
               </p>
 
-              <p className="mt-0.5 text-sm font-semibold text-[#173A2F] dark:text-[#E5F1EB]">
+              <p className="mt-0.5 text-sm font-semibold text-[#2A1F32] dark:text-[#EBE9ED]">
                 Simpan sebagai draft
               </p>
             </div>
@@ -3813,15 +3813,15 @@ export default function BarangKeluarPage() {
             INFORMASI TRANSAKSI
         ===================================================== */}
 
-        <section className="overflow-hidden rounded-[22px] border border-[#DDE8E1] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] backdrop-blur-[2px] dark:border-[#2E4038] dark:border-[#34453D] dark:bg-[#101A16]/95">
-          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[#2C3933] dark:border-[#34453D]">
+        <section className="overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] backdrop-blur-[2px] dark:border-[var(--erp-tone-38313d)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-151218)]/95">
+          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                 <User size={19} />
               </div>
 
               <div>
-                <h2 className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                <h2 className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                   Informasi Pengeluaran
                 </h2>
 
@@ -3836,7 +3836,7 @@ export default function BarangKeluarPage() {
           <div className="p-5 md:p-6">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#44564A] dark:text-[#B8CAC1]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#4E4753] dark:text-[#B8CAC1]">
                   Tanggal Barang Keluar
                   <span className="ml-1 text-red-500">
                     *
@@ -3855,7 +3855,7 @@ export default function BarangKeluarPage() {
                     onChange={(e) =>
                       setDeliveryDate(e.target.value)
                     }
-                    className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] py-3 pl-11 pr-4 text-sm font-medium text-gray-700 outline-none transition placeholder:text-gray-400 hover:border-[#9DB9A8] focus:border-[#5F8A72] focus:bg-white focus:ring-4 focus:ring-[#5F8A72]/10 dark:border-[#3A4A43] dark:bg-[#111B17] dark:text-[#D4E1DB] dark:placeholder:text-[#70847A] dark:focus:bg-[#16231E] dark:border-[#34453D] dark:bg-[#18241F]"
+                    className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] py-3 pl-11 pr-4 text-sm font-medium text-gray-700 outline-none transition placeholder:text-gray-400 hover:border-[#9DB9A8] focus:border-[var(--erp-tone-866380)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-866380)]/10 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-161319)] dark:text-[#DBD7DE] dark:placeholder:text-[#82727F] dark:focus:bg-[var(--erp-tone-1d1821)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                   />
                 </div>
 
@@ -3866,7 +3866,7 @@ export default function BarangKeluarPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#44564A] dark:text-[#B8CAC1]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#4E4753] dark:text-[#B8CAC1]">
                   Customer
                   <span className="ml-1 text-red-500">
                     *
@@ -3880,7 +3880,7 @@ export default function BarangKeluarPage() {
                   />
 
                   <select
-                    className="h-12 w-full appearance-none rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 pl-11 pr-10 text-sm font-medium text-gray-700 outline-none transition hover:border-[#9DB9A8] focus:border-[#5F8A72] focus:bg-white focus:ring-4 focus:ring-[#5F8A72]/10 dark:border-[#3A4A43] dark:bg-[#111B17] dark:text-[#D4E1DB] dark:focus:bg-[#16231E] dark:border-[#34453D] dark:bg-[#18241F]"
+                    className="h-12 w-full appearance-none rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 pl-11 pr-10 text-sm font-medium text-gray-700 outline-none transition hover:border-[#9DB9A8] focus:border-[var(--erp-tone-866380)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-866380)]/10 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-161319)] dark:text-[#DBD7DE] dark:focus:bg-[var(--erp-tone-1d1821)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                     value={customer}
                     onChange={(e) =>
                       setCustomer(e.target.value)
@@ -3907,7 +3907,7 @@ export default function BarangKeluarPage() {
                 </div>
 
                 {selectedCustomer && (
-                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-[#5F8A72] dark:text-[#73B99A]">
+                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-[#866380] dark:text-[#73B99A]">
                     <CircleCheck size={12} />
                     Customer terpilih
                   </div>
@@ -3915,7 +3915,7 @@ export default function BarangKeluarPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#44564A] dark:text-[#B8CAC1]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#4E4753] dark:text-[#B8CAC1]">
                   Outlet Tujuan
                   <span className="ml-1 text-red-500">
                     *
@@ -3929,7 +3929,7 @@ export default function BarangKeluarPage() {
                   />
 
                   <select
-                    className="h-12 w-full appearance-none rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 pl-11 pr-10 text-sm font-medium text-gray-700 outline-none transition hover:border-[#9DB9A8] focus:border-[#5F8A72] focus:bg-white focus:ring-4 focus:ring-[#5F8A72]/10 dark:border-[#3A4A43] dark:bg-[#111B17] dark:text-[#D4E1DB] dark:focus:bg-[#16231E] dark:border-[#34453D] dark:bg-[#18241F]"
+                    className="h-12 w-full appearance-none rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 pl-11 pr-10 text-sm font-medium text-gray-700 outline-none transition hover:border-[#9DB9A8] focus:border-[var(--erp-tone-866380)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-866380)]/10 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-161319)] dark:text-[#DBD7DE] dark:focus:bg-[var(--erp-tone-1d1821)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                     value={outlet}
                     onChange={(e) =>
                       setOutlet(e.target.value)
@@ -3960,7 +3960,7 @@ export default function BarangKeluarPage() {
                 </div>
 
                 {selectedOutlet && (
-                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-[#5F8A72] dark:text-[#73B99A]">
+                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-[#866380] dark:text-[#73B99A]">
                     <CircleCheck size={12} />
                     Outlet tujuan terpilih
                   </div>
@@ -3968,7 +3968,7 @@ export default function BarangKeluarPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#44564A] dark:text-[#B8CAC1]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#4E4753] dark:text-[#B8CAC1]">
                   Keterangan
                 </label>
 
@@ -3979,7 +3979,7 @@ export default function BarangKeluarPage() {
                   />
 
                   <input
-                    className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] py-3 pl-11 pr-4 text-sm font-medium text-gray-700 outline-none transition placeholder:text-gray-400 hover:border-[#9DB9A8] focus:border-[#5F8A72] focus:bg-white focus:ring-4 focus:ring-[#5F8A72]/10 dark:border-[#3A4A43] dark:bg-[#111B17] dark:text-[#D4E1DB] dark:placeholder:text-[#70847A] dark:focus:bg-[#16231E] dark:border-[#34453D] dark:bg-[#18241F]"
+                    className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] py-3 pl-11 pr-4 text-sm font-medium text-gray-700 outline-none transition placeholder:text-gray-400 hover:border-[#9DB9A8] focus:border-[var(--erp-tone-866380)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-866380)]/10 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-161319)] dark:text-[#DBD7DE] dark:placeholder:text-[#82727F] dark:focus:bg-[var(--erp-tone-1d1821)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                     placeholder="Contoh: Pengiriman ke outlet..."
                     value={note}
                     onChange={(e) =>
@@ -4000,16 +4000,16 @@ export default function BarangKeluarPage() {
             SCANNER
         ===================================================== */}
 
-        <section className="overflow-hidden rounded-[22px] border border-[#DDE8E1] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] backdrop-blur-[2px] dark:border-[#2E4038] dark:border-[#34453D] dark:bg-[#101A16]/95">
-          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[#2C3933] dark:border-[#34453D]">
+        <section className="overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] backdrop-blur-[2px] dark:border-[var(--erp-tone-38313d)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-151218)]/95">
+          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)]">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                   <ScanLine size={19} />
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                  <h2 className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                     Scan Barcode
                   </h2>
 
@@ -4020,7 +4020,7 @@ export default function BarangKeluarPage() {
                 </div>
               </div>
 
-              <div className="rounded-full border border-[#DED5C3] bg-[#F8F3E8] px-3 py-1.5 text-[11px] font-semibold text-[#756A55] dark:border-[#34453D] dark:bg-[#18241F]">
+              <div className="rounded-full border border-[#DED5C3] bg-[#F8F3E8] px-3 py-1.5 text-[11px] font-semibold text-[#756A55] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
                 Fast Entry
               </div>
             </div>
@@ -4028,7 +4028,7 @@ export default function BarangKeluarPage() {
 
           <div className="p-5 md:p-6">
             <div className="flex flex-col gap-3 lg:flex-row">
-              <div className="min-w-0 flex-1 [&_button]:!border-[#9DB9A8] [&_button]:!bg-[#173A2F] [&_button]:!text-white [&_button:hover]:!bg-[#285744] [&_button]:!shadow-none [&_button]:!ring-0">
+              <div className="min-w-0 flex-1 [&_button]:!border-[#9DB9A8] [&_button]:!bg-[var(--erp-tone-2a1f32)] [&_button]:!text-white [&_button:hover]:!bg-[var(--erp-tone-41304f)] [&_button]:!shadow-none [&_button]:!ring-0">
                 <BarcodeInputScanner
                   onScan={scanBarcode}
                 />
@@ -4039,17 +4039,17 @@ export default function BarangKeluarPage() {
                 onClick={() =>
                   setOpenCamera(true)
                 }
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#86A995] bg-[#E8F1EB] px-6 text-sm font-bold text-[#254D3D] shadow-[0_6px_18px_rgba(82,70,45,0.08)] transition duration-200 hover:border-[#9E8C69] hover:bg-[#DCEAE1] hover:shadow-[0_10px_24px_rgba(82,70,45,0.12)] active:scale-[0.99] dark:border-[#34453D] dark:bg-[#18241F]"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#86A995] bg-[var(--erp-panel-tone-edeaef)] px-6 text-sm font-bold text-[#3B2C46] shadow-[0_6px_18px_rgba(82,70,45,0.08)] transition duration-200 hover:border-[#9E8C69] hover:bg-[var(--erp-panel-tone-e3e0e6)] hover:shadow-[0_10px_24px_rgba(82,70,45,0.12)] active:scale-[0.99] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
               >
                 <Camera size={18} />
                 Scan dengan Kamera
               </button>
             </div>
 
-            <div className="mt-4 flex items-start gap-3 rounded-xl border border-[#E5E1D8] bg-[#F5F4F0] p-3.5 dark:border-[#35433D] dark:bg-[#1B2420] dark:border-[#34453D] dark:bg-[#18241F]">
+            <div className="mt-4 flex items-start gap-3 rounded-xl border border-[#E5E1D8] bg-[#F5F4F0] p-3.5 dark:border-[var(--erp-tone-3d3741)] dark:bg-[var(--erp-tone-201d22)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
               <ScanLine
                 size={16}
-                className="mt-0.5 shrink-0 text-[#5F8A72] dark:text-[#73B99A]"
+                className="mt-0.5 shrink-0 text-[#866380] dark:text-[#73B99A]"
               />
 
               <p className="text-xs leading-5 text-gray-500 dark:text-[#93A69D]">
@@ -4061,7 +4061,7 @@ export default function BarangKeluarPage() {
             </div>
 
             {openCamera && (
-              <div className="mt-5 overflow-hidden rounded-[22px] border border-[#4A584E] bg-[#202A24] shadow-xl">
+              <div className="mt-5 overflow-hidden rounded-[22px] border border-[var(--erp-tone-524c56)] bg-[var(--erp-tone-252228)] shadow-xl">
                 <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                   <div className="flex items-center gap-3">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white">
@@ -4117,15 +4117,15 @@ export default function BarangKeluarPage() {
             TAMBAH BARANG
         ===================================================== */}
 
-        <section className="overflow-visible rounded-[22px] border border-[#DDE8E1] bg-white shadow-[0_8px_30px_rgba(23,58,47,0.055)] dark:border-[#2E4038] dark:bg-[#101A16] dark:border-[#34453D]">
-          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[#2C3933] dark:border-[#34453D]">
+        <section className="overflow-visible rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_8px_30px_rgba(23,58,47,0.055)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
+          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                 <Boxes size={19} />
               </div>
 
               <div>
-                <h2 className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                <h2 className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                   Tambah Barang
                 </h2>
 
@@ -4139,7 +4139,7 @@ export default function BarangKeluarPage() {
           <div className="p-5 md:p-6">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
               <div className="relative min-w-0 flex-1">
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#44564A] dark:text-[#B8CAC1]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#4E4753] dark:text-[#B8CAC1]">
                   Cari Barang
                 </label>
 
@@ -4150,7 +4150,7 @@ export default function BarangKeluarPage() {
                   />
 
                   <input
-                    className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] py-3 pl-11 pr-10 text-sm font-medium outline-none transition placeholder:text-gray-400 hover:border-[#9DB9A8] focus:border-[#5F8A72] focus:bg-white focus:ring-4 focus:ring-[#5F8A72]/10 dark:border-[#3A4A43] dark:bg-[#111B17] dark:placeholder:text-[#70847A] dark:focus:bg-[#16231E] dark:border-[#34453D] dark:bg-[#18241F]"
+                    className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] py-3 pl-11 pr-10 text-sm font-medium outline-none transition placeholder:text-gray-400 hover:border-[#9DB9A8] focus:border-[var(--erp-tone-866380)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-866380)]/10 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-161319)] dark:placeholder:text-[#82727F] dark:focus:bg-[var(--erp-tone-1d1821)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                     placeholder="Ketik kode, nama, atau barcode..."
                     value={searchBarang}
                     onFocus={() =>
@@ -4173,7 +4173,7 @@ export default function BarangKeluarPage() {
                         setSelectedBarang(null);
                         setShowBarang(false);
                       }}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:text-[#788C83] dark:hover:bg-[#24332D]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:text-[#788C83] dark:hover:bg-[var(--erp-tone-2c2730)]"
                     >
                       <X size={15} />
                     </button>
@@ -4181,14 +4181,14 @@ export default function BarangKeluarPage() {
                 </div>
 
                 {showBarang && searchBarang && (
-                  <div className="absolute left-0 right-0 z-40 mt-2 max-h-80 overflow-y-auto rounded-[22px] border border-[#DDE8E1] bg-white shadow-2xl shadow-black/5 dark:border-[#2E4038] dark:bg-[#101A16] dark:border-[#34453D]">
-                    <div className="sticky top-0 border-b border-[#ECE8E0] bg-white px-4 py-3 dark:border-[#303D37] dark:bg-[#101A16] dark:border-[#34453D]">
+                  <div className="absolute left-0 right-0 z-40 mt-2 max-h-80 overflow-y-auto rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-2xl shadow-black/5 dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
+                    <div className="sticky top-0 border-b border-[#ECE8E0] bg-card px-4 py-3 dark:border-[var(--erp-tone-37323b)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
                           Hasil Pencarian
                         </span>
 
-                        <span className="rounded-full bg-[#EEF1EA] px-2 py-1 text-[10px] font-bold text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                        <span className="rounded-full bg-[#EEF1EA] px-2 py-1 text-[10px] font-bold text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                           {
                             filteredBarang.length
                           }{" "}
@@ -4201,14 +4201,14 @@ export default function BarangKeluarPage() {
                       <div className="flex items-center justify-center gap-2 p-7 text-sm text-gray-500 dark:text-[#93A69D]">
                         <RefreshCw
                           size={16}
-                          className="animate-spin text-[#5F8A72] dark:text-[#73B99A]"
+                          className="animate-spin text-[#866380] dark:text-[#73B99A]"
                         />
                         Memuat barang...
                       </div>
                     ) : filteredBarang.length ===
                       0 ? (
                       <div className="p-8 text-center">
-                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3F1EB] text-gray-300 dark:bg-[#202C27] dark:bg-[#18241F]">
+                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3F1EB] text-gray-300 dark:bg-[var(--erp-tone-26222a)] dark:bg-[var(--erp-tone-1e1a22)]">
                           <PackageMinus size={23} />
                         </div>
 
@@ -4238,17 +4238,17 @@ export default function BarangKeluarPage() {
                             onClick={() =>
                               pilihBarang(b)
                             }
-                            className="group w-full border-b border-[#EEEAE2] p-4 text-left transition last:border-0 hover:bg-[#F5F4F0] dark:border-[#34453D]"
+                            className="group w-full border-b border-[#EEEAE2] p-4 text-left transition last:border-0 hover:bg-[#F5F4F0] dark:border-[var(--erp-tone-3d3742)]"
                           >
                             <div className="flex items-start gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0EEE7] text-[#5F8A72] transition group-hover:bg-[#EEF1EA] dark:text-[#73B99A] dark:bg-[#18241F]">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0EEE7] text-[#866380] transition group-hover:bg-[#EEF1EA] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                                 <PackageMinus size={17} />
                               </div>
 
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="min-w-0">
-                                    <p className="truncate text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                                    <p className="truncate text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                                       {b.code} -{" "}
                                       {b.name}
                                     </p>
@@ -4272,7 +4272,7 @@ export default function BarangKeluarPage() {
                                     className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${
                                       stockEmpty
                                         ? "bg-red-50 text-red-500"
-                                        : "bg-[#EEF1EA] text-[#5F8A72]"
+                                        : "bg-[#EEF1EA] text-[#866380]"
                                     }`}
                                   >
                                     {stockEmpty
@@ -4286,7 +4286,7 @@ export default function BarangKeluarPage() {
                                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-gray-500 dark:text-[#93A69D]">
                                   <span>
                                     Satuan:{" "}
-                                    <b className="text-[#44564A] dark:text-[#B8CAC1]">
+                                    <b className="text-[#4E4753] dark:text-[#B8CAC1]">
                                       {b.unit ||
                                         "-"}
                                     </b>
@@ -4294,7 +4294,7 @@ export default function BarangKeluarPage() {
 
                                   <span>
                                     Harga:{" "}
-                                    <b className="text-[#44564A] dark:text-[#B8CAC1]">
+                                    <b className="text-[#4E4753] dark:text-[#B8CAC1]">
                                       Rp{" "}
                                       {formatNumber(
                                         b.purchasePrice
@@ -4313,14 +4313,14 @@ export default function BarangKeluarPage() {
               </div>
 
               <div className="w-full lg:w-36">
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#44564A] dark:text-[#B8CAC1]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#4E4753] dark:text-[#B8CAC1]">
                   Qty
                 </label>
 
                 <input
                   type="number"
                   min="1"
-                  className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 text-sm font-semibold outline-none transition placeholder:text-gray-400 hover:border-[#9DB9A8] focus:border-[#5F8A72] focus:bg-white focus:ring-4 focus:ring-[#5F8A72]/10 dark:border-[#3A4A43] dark:bg-[#111B17] dark:placeholder:text-[#70847A] dark:focus:bg-[#16231E] dark:border-[#34453D] dark:bg-[#18241F]"
+                  className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 text-sm font-semibold outline-none transition placeholder:text-gray-400 hover:border-[#9DB9A8] focus:border-[var(--erp-tone-866380)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-866380)]/10 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-161319)] dark:placeholder:text-[#82727F] dark:focus:bg-[var(--erp-tone-1d1821)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                   placeholder="0"
                   value={qty}
                   onChange={(e) =>
@@ -4332,7 +4332,7 @@ export default function BarangKeluarPage() {
               <button
                 type="button"
                 onClick={tambahManual}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#173A2F] px-7 text-sm font-bold text-white shadow-[0_8px_30px_rgba(23,58,47,0.055)] transition hover:bg-[#285744] hover:shadow-md active:scale-[0.99] dark:bg-[#356B58] dark:hover:bg-[#43806A]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-2a1f32)] px-7 text-sm font-bold text-white shadow-[0_8px_30px_rgba(23,58,47,0.055)] transition hover:bg-[var(--erp-tone-41304f)] hover:shadow-md active:scale-[0.99] dark:bg-[var(--erp-tone-523e62)] dark:hover:bg-[var(--erp-tone-7a4972)]"
               >
                 <Plus size={18} />
                 Tambah Barang
@@ -4345,16 +4345,16 @@ export default function BarangKeluarPage() {
             CART
         ===================================================== */}
 
-        <section className="overflow-hidden rounded-[22px] border border-[#DDE8E1] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] backdrop-blur-[2px] dark:border-[#2E4038] dark:border-[#34453D] dark:bg-[#101A16]/95">
-          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[#2C3933] dark:border-[#34453D]">
+        <section className="overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-white/95 shadow-[0_8px_30px_rgba(23,58,47,0.055)] backdrop-blur-[2px] dark:border-[var(--erp-tone-38313d)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-151218)]/95">
+          <div className="border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)]">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#173A2F] text-white dark:bg-[#356B58]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-tone-2a1f32)] text-white dark:bg-[var(--erp-tone-523e62)]">
                   <ShoppingCart size={18} />
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                  <h2 className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                     Daftar Barang Keluar
                   </h2>
 
@@ -4365,11 +4365,11 @@ export default function BarangKeluarPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="rounded-full border border-[#DED5C3] bg-[#F8F3E8] px-3 py-1.5 text-[11px] font-semibold text-[#756A55] dark:border-[#34453D] dark:bg-[#18241F]">
+                <div className="rounded-full border border-[#DED5C3] bg-[#F8F3E8] px-3 py-1.5 text-[11px] font-semibold text-[#756A55] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
                   {formatNumber(totalQty)} Qty
                 </div>
 
-                <div className="rounded-full bg-[#EEF1EA] px-3 py-1.5 text-[11px] font-bold text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                <div className="rounded-full bg-[#EEF1EA] px-3 py-1.5 text-[11px] font-bold text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                   {cart.length} Item
                 </div>
               </div>
@@ -4378,8 +4378,8 @@ export default function BarangKeluarPage() {
 
           <div className="overflow-x-auto">
             <table className="min-w-[900px] w-full text-sm">
-              <thead className="bg-[#F6F4EF] dark:bg-[#18241F]">
-                <tr className="border-b border-[#E7E3DB] dark:border-[#2C3933] dark:border-[#34453D]">
+              <thead className="bg-[#F6F4EF] dark:bg-[var(--erp-tone-1e1a22)]">
+                <tr className="border-b border-[#E7E3DB] dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)]">
                   <th className="px-6 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#657167] dark:text-[#9FB0A8]">
                     Barang
                   </th>
@@ -4414,11 +4414,11 @@ export default function BarangKeluarPage() {
                       className="px-6 py-16 text-center"
                     >
                       <div className="mx-auto flex max-w-sm flex-col items-center">
-                        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF1EA] text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                           <ShoppingCart size={27} />
                         </div>
 
-                        <p className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                        <p className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                           Keranjang masih kosong
                         </p>
 
@@ -4434,16 +4434,16 @@ export default function BarangKeluarPage() {
                   cart.map((item, index) => (
                     <tr
                       key={`${item.barangId}-${index}`}
-                      className="group border-b border-[#EEEAE2] transition hover:bg-[#FCFAF6] dark:border-[#34453D]"
+                      className="group border-b border-[#EEEAE2] transition hover:bg-[#FCFAF6] dark:border-[var(--erp-tone-3d3742)]"
                     >
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1EFE9] text-[#5F8A72] dark:text-[#73B99A] dark:bg-[#18241F]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1EFE9] text-[#866380] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                             <PackageMinus size={17} />
                           </div>
 
                           <div className="min-w-0">
-                            <p className="truncate font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                            <p className="truncate font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                               {item.name}
                             </p>
 
@@ -4472,7 +4472,7 @@ export default function BarangKeluarPage() {
                       </td>
 
                       <td className="px-5 py-4 text-center">
-                        <span className="inline-flex min-w-[64px] justify-center rounded-lg bg-[#EEF1EA] px-3 py-1.5 text-xs font-bold text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                        <span className="inline-flex min-w-[64px] justify-center rounded-lg bg-[#EEF1EA] px-3 py-1.5 text-xs font-bold text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                           {formatNumber(
                             item.stock
                           )}
@@ -4480,7 +4480,7 @@ export default function BarangKeluarPage() {
                       </td>
 
                       <td className="px-5 py-4 text-center">
-                        <span className="inline-flex min-w-[50px] justify-center rounded-lg bg-[#F3F7F4] px-3 py-1.5 text-xs font-bold text-[#173A2F] dark:text-[#E5F1EB] dark:bg-[#18241F]">
+                        <span className="inline-flex min-w-[50px] justify-center rounded-lg bg-[#F3F7F4] px-3 py-1.5 text-xs font-bold text-[#2A1F32] dark:text-[#EBE9ED] dark:bg-[var(--erp-tone-1e1a22)]">
                           {formatNumber(
                             item.qty
                           )}
@@ -4495,7 +4495,7 @@ export default function BarangKeluarPage() {
                       </td>
 
                       <td className="whitespace-nowrap px-5 py-4 text-right">
-                        <p className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                        <p className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                           Rp{" "}
                           {formatNumber(
                             item.subtotal
@@ -4528,14 +4528,14 @@ export default function BarangKeluarPage() {
         ===================================================== */}
 
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_420px]">
-          <div className="rounded-[22px] border border-[#DDE8E1] bg-white p-5 shadow-[0_8px_30px_rgba(23,58,47,0.055)] md:p-6 dark:border-[#2E4038] dark:bg-[#101A16] dark:border-[#34453D]">
+          <div className="rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-card p-5 shadow-[0_8px_30px_rgba(23,58,47,0.055)] md:p-6 dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
             <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                 <ReceiptText size={19} />
               </div>
 
               <div>
-                <h2 className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                <h2 className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                   Ringkasan Transaksi
                 </h2>
 
@@ -4547,7 +4547,7 @@ export default function BarangKeluarPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-[22px] border border-[#E7E3DB] bg-[#F7F5F0] p-5 dark:border-[#2C3933] dark:border-[#34453D] dark:bg-[#18241F]">
+              <div className="rounded-[22px] border border-[#E7E3DB] bg-[#F7F5F0] p-5 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#788C83]">
                     Total Jenis Barang
@@ -4555,11 +4555,11 @@ export default function BarangKeluarPage() {
 
                   <Boxes
                     size={17}
-                    className="text-[#5F8A72] dark:text-[#73B99A]"
+                    className="text-[#866380] dark:text-[#73B99A]"
                   />
                 </div>
 
-                <p className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#173A2F] dark:text-[#E5F1EB]">
+                <p className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#2A1F32] dark:text-[#EBE9ED]">
                   {formatNumber(
                     cart.length
                   )}
@@ -4570,7 +4570,7 @@ export default function BarangKeluarPage() {
                 </p>
               </div>
 
-              <div className="rounded-[22px] border border-[#E7E3DB] bg-[#F7F5F0] p-5 dark:border-[#2C3933] dark:border-[#34453D] dark:bg-[#18241F]">
+              <div className="rounded-[22px] border border-[#E7E3DB] bg-[#F7F5F0] p-5 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#788C83]">
                     Total Quantity
@@ -4578,11 +4578,11 @@ export default function BarangKeluarPage() {
 
                   <PackageMinus
                     size={17}
-                    className="text-[#5F8A72] dark:text-[#73B99A]"
+                    className="text-[#866380] dark:text-[#73B99A]"
                   />
                 </div>
 
-                <p className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#173A2F] dark:text-[#E5F1EB]">
+                <p className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#2A1F32] dark:text-[#EBE9ED]">
                   {formatNumber(totalQty)}
                 </p>
 
@@ -4593,10 +4593,10 @@ export default function BarangKeluarPage() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-[22px] bg-[#173A2F] p-6 text-white shadow-[0_18px_45px_rgba(28,40,34,0.16)] dark:bg-[#356B58]">
+          <div className="relative overflow-hidden rounded-[22px] bg-[var(--erp-tone-2a1f32)] p-6 text-white shadow-[0_18px_45px_rgba(28,40,34,0.16)] dark:bg-[var(--erp-tone-523e62)]">
             <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/5" />
 
-            <div className="absolute -bottom-20 -left-16 h-44 w-44 rounded-full bg-[#5F8A72]/20" />
+            <div className="absolute -bottom-20 -left-16 h-44 w-44 rounded-full bg-[var(--erp-tone-866380)]/20" />
 
             <div className="relative">
               <div className="mb-6 flex items-center justify-between">
@@ -4616,7 +4616,7 @@ export default function BarangKeluarPage() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-[22px] bg-white/10">
                   <Warehouse
                     size={20}
-                    className="text-[#C9D2C5] dark:text-[#D8E6DF]"
+                    className="text-[#C9D2C5] dark:text-[#DFDBE3]"
                   />
                 </div>
               </div>
@@ -4651,8 +4651,8 @@ export default function BarangKeluarPage() {
                     Status
                   </span>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-semibold text-[#D8DFD3] dark:text-[#D8E6DF]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#8BC4B2] dark:bg-[#18241F]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-semibold text-[#D8DFD3] dark:text-[#DFDBE3]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#8BC4B2] dark:bg-[var(--erp-tone-1e1a22)]" />
                     Draft
                   </span>
                 </div>
@@ -4665,7 +4665,7 @@ export default function BarangKeluarPage() {
                   saving ||
                   cart.length === 0
                 }
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D8C9A8] bg-[#E8F1EB] px-5 py-3.5 text-sm font-bold text-[#254D3D] shadow-[0_8px_24px_rgba(82,70,45,0.10)] transition hover:border-[#BBAA86] hover:bg-[#DCEAE1] hover:shadow-[0_12px_28px_rgba(82,70,45,0.14)] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#34453D] dark:bg-[#18241F]"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D8C9A8] bg-[var(--erp-panel-tone-edeaef)] px-5 py-3.5 text-sm font-bold text-[#3B2C46] shadow-[0_8px_24px_rgba(82,70,45,0.10)] transition hover:border-[#BBAA86] hover:bg-[var(--erp-panel-tone-e3e0e6)] hover:shadow-[0_12px_28px_rgba(82,70,45,0.14)] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
               >
                 {saving ? (
                   <>
@@ -4699,18 +4699,18 @@ export default function BarangKeluarPage() {
 
       {showRequestDetail &&
         requestDetail && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#141B17]/65 p-4 backdrop-blur-sm dark:bg-[#050A08]/80">
-            <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-[24px] border border-[#DDE8E1] bg-white shadow-2xl dark:border-[#2E4038] dark:bg-[#101A16] dark:border-[#34453D]">
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[var(--erp-tone-18151a)]/65 p-4 backdrop-blur-sm dark:bg-[var(--erp-tone-080609)]/80">
+            <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-2xl dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
               {/* HEADER */}
 
-              <div className="flex items-center justify-between border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[#2C3933] dark:border-[#34453D]">
+              <div className="flex items-center justify-between border-b border-[#E7E3DB] px-5 py-5 md:px-6 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#173A2F] text-white dark:bg-[#356B58]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-tone-2a1f32)] text-white dark:bg-[var(--erp-tone-523e62)]">
                     <ClipboardList size={19} />
                   </div>
 
                   <div>
-                    <p className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <p className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       Detail Delivery Request
                     </p>
 
@@ -4734,7 +4734,7 @@ export default function BarangKeluarPage() {
                       setRequestDetail(null);
                       setEditingRequest(false);
                     }}
-                    className="rounded-xl p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:text-[#788C83] dark:hover:bg-[#24332D]"
+                    className="rounded-xl p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:text-[#788C83] dark:hover:bg-[var(--erp-tone-2c2730)]"
                   >
                     <X size={19} />
                   </button>
@@ -4745,43 +4745,43 @@ export default function BarangKeluarPage() {
                 {/* INFO */}
 
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
-                  <div className="rounded-xl border border-[#E5EAE7] bg-[#F8FAF8] p-4 dark:border-[#34453D] dark:bg-[#18241F] dark:border-[#2E4038] dark:bg-[#17241F]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e8e6e9)] bg-[#F8FAF8] p-4 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1e1922)]">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
                       Request
                     </p>
 
-                    <p className="mt-1.5 text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <p className="mt-1.5 text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       {getRequestNumber(
                         requestDetail
                       )}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#E5EAE7] bg-[#F8FAF8] p-4 dark:border-[#34453D] dark:bg-[#18241F] dark:border-[#2E4038] dark:bg-[#17241F]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e8e6e9)] bg-[#F8FAF8] p-4 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1e1922)]">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
                       Outlet
                     </p>
 
-                    <p className="mt-1.5 text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <p className="mt-1.5 text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       {getRequestOutlet(
                         requestDetail
                       )}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#E5EAE7] bg-[#F8FAF8] p-4 dark:border-[#34453D] dark:bg-[#18241F] dark:border-[#2E4038] dark:bg-[#17241F]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e8e6e9)] bg-[#F8FAF8] p-4 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1e1922)]">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
                       Tanggal
                     </p>
 
-                    <p className="mt-1.5 text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <p className="mt-1.5 text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       {formatDate(
                         requestDetail.requestDate
                       )}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#E5EAE7] bg-[#F8FAF8] p-4 dark:border-[#34453D] dark:bg-[#18241F] dark:border-[#2E4038] dark:bg-[#17241F]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e8e6e9)] bg-[#F8FAF8] p-4 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1e1922)]">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
                       Status
                     </p>
@@ -4812,10 +4812,10 @@ export default function BarangKeluarPage() {
                 {/* STOCK SUMMARY */}
 
                 {!editingRequest && (
-                  <div className="mt-5 rounded-[20px] border border-[#DDE8E1] bg-[#F8FAF8] p-4 dark:border-[#2E4038] dark:border-[#34453D] dark:bg-[#18241F] dark:bg-[#17241F]">
+                  <div className="mt-5 rounded-[20px] border border-[var(--erp-tone-e3dfe6)] bg-[#F8FAF8] p-4 dark:border-[var(--erp-tone-38313d)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:bg-[var(--erp-tone-1e1922)]">
                     <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#5F8A72] dark:text-[#73B99A]">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#866380] dark:text-[#73B99A]">
                           Validasi Stock Pusat
                         </p>
 
@@ -4827,7 +4827,7 @@ export default function BarangKeluarPage() {
                       </div>
 
                       <div className="flex flex-wrap gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[10px] font-bold text-emerald-700 dark:border-[#245B47] dark:bg-[#123128] dark:text-[#6FE0B0]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[10px] font-bold text-emerald-700 dark:border-[var(--erp-tone-41304f)] dark:bg-[var(--erp-tone-22192a)] dark:text-[#6FE0B0]">
                           <PackageCheck size={12} />
                           Stock Cukup
                         </span>
@@ -4851,10 +4851,10 @@ export default function BarangKeluarPage() {
                 {/* EDIT MODE */}
 
                 {editingRequest ? (
-                  <div className="mt-5 overflow-hidden rounded-[20px] border border-[#BFD1C5] dark:border-[#34453D]">
-                    <div className="flex flex-col gap-3 border-b border-[#DDE8E1] bg-[#F3F8F5] px-4 py-4 md:flex-row md:items-center md:justify-between dark:border-[#2E4038] dark:border-[#34453D] dark:bg-[#18241F]">
+                  <div className="mt-5 overflow-hidden rounded-[20px] border border-[#BFD1C5] dark:border-[var(--erp-tone-3d3742)]">
+                    <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f6f4f7)] px-4 py-4 md:flex-row md:items-center md:justify-between dark:border-[var(--erp-tone-38313d)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#285744]">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#41304F]">
                           Edit Delivery Request
                         </p>
 
@@ -4864,14 +4864,14 @@ export default function BarangKeluarPage() {
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-[#C9DCCF] bg-white px-3 py-2 text-[11px] font-semibold text-[#285744] dark:bg-[#101A16] dark:border-[#34453D]">
+                      <div className="rounded-xl border border-[var(--erp-tone-d3cdd8)] bg-card px-3 py-2 text-[11px] font-semibold text-[#41304F] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
                         Stock pusat tidak boleh terlewati
                       </div>
                     </div>
 
-                    <div className="overflow-x-auto bg-white dark:bg-[#101A16]">
+                    <div className="overflow-x-auto bg-card dark:bg-[var(--erp-tone-151218)]">
                       <table className="min-w-[900px] w-full text-xs">
-                        <thead className="bg-[#F8FAF8] dark:bg-[#18241F] dark:bg-[#17241F]">
+                        <thead className="bg-[#F8FAF8] dark:bg-[var(--erp-tone-1e1a22)] dark:bg-[var(--erp-tone-1e1922)]">
                           <tr>
                             <th className="px-4 py-3 text-left font-bold uppercase tracking-wide text-gray-400 dark:text-[#788C83]">
                               Barang
@@ -4940,11 +4940,11 @@ export default function BarangKeluarPage() {
                                   key={
                                     editItem.id
                                   }
-                                  className="border-t border-[#EDF1EE] dark:border-[#34453D]"
+                                  className="border-t border-[#EDF1EE] dark:border-[var(--erp-tone-3d3742)]"
                                 >
                                   <td className="px-4 py-4">
                                     <div>
-                                      <p className="font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                                      <p className="font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                                         {originalItem
                                           ?.barang
                                           ?.name ||
@@ -4965,7 +4965,7 @@ export default function BarangKeluarPage() {
                                       className={`inline-flex min-w-[80px] justify-center rounded-lg px-3 py-2 font-bold ${
                                         stockEmpty
                                           ? "bg-red-50 text-red-600"
-                                          : "bg-[#EEF1EA] text-[#5F8A72]"
+                                          : "bg-[#EEF1EA] text-[#866380]"
                                       }`}
                                     >
                                       {formatNumber(
@@ -4998,13 +4998,13 @@ export default function BarangKeluarPage() {
                                               .value
                                           )
                                         }
-                                        className={`h-10 w-full rounded-xl border bg-white px-3 text-center text-sm font-bold outline-none transition focus:ring-4 ${
+                                        className={`h-10 w-full rounded-xl border bg-card px-3 text-center text-sm font-bold outline-none transition focus:ring-4 ${
                                           stockEmpty
                                             ? "border-red-200 text-red-600 focus:border-red-400 focus:ring-red-100"
                                             : qtyValue >
                                                 stock
                                               ? "border-amber-300 text-amber-700 focus:border-amber-400 focus:ring-amber-100"
-                                              : "border-[#DDE8E1] text-[#173A2F] focus:border-[#5F8A72] focus:ring-[#5F8A72]/10"
+                                              : "border-[var(--erp-tone-e3dfe6)] text-[#2A1F32] focus:border-[var(--erp-tone-866380)] focus:ring-[var(--erp-tone-866380)]/10"
                                         }`}
                                       />
                                     </div>
@@ -5019,7 +5019,7 @@ export default function BarangKeluarPage() {
                                   </td>
 
                                   <td className="px-4 py-4 text-center">
-                                    <span className="inline-flex rounded-lg bg-[#F5F4F0] px-3 py-1.5 font-semibold text-[#44564A] dark:bg-[#1B2420] dark:text-[#B8CAC1] dark:bg-[#18241F]">
+                                    <span className="inline-flex rounded-lg bg-[#F5F4F0] px-3 py-1.5 font-semibold text-[#4E4753] dark:bg-[var(--erp-tone-201d22)] dark:text-[#B8CAC1] dark:bg-[var(--erp-tone-1e1a22)]">
                                       {getRequestItemUnit(
                                         originalItem
                                       )}
@@ -5035,7 +5035,7 @@ export default function BarangKeluarPage() {
                                         KOSONG
                                       </span>
                                     ) : enough ? (
-                                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[10px] font-bold text-emerald-700 dark:border-[#245B47] dark:bg-[#123128] dark:text-[#6FE0B0]">
+                                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[10px] font-bold text-emerald-700 dark:border-[var(--erp-tone-41304f)] dark:bg-[var(--erp-tone-22192a)] dark:text-[#6FE0B0]">
                                         <PackageCheck
                                           size={
                                             11
@@ -5088,10 +5088,10 @@ export default function BarangKeluarPage() {
                 ) : (
                   /* NORMAL DETAIL TABLE */
 
-                  <div className="mt-5 overflow-hidden rounded-[20px] border border-[#E2E8E4] dark:border-[#34453D]">
-                    <div className="border-b border-[#E7EDE9] bg-[#F5F7F5] px-4 py-3 dark:border-[#34453D] dark:bg-[#18241F] dark:bg-[#18251F]">
+                  <div className="mt-5 overflow-hidden rounded-[20px] border border-[var(--erp-tone-e5e3e7)] dark:border-[var(--erp-tone-3d3742)]">
+                    <div className="border-b border-[var(--erp-tone-eae8ec)] bg-[#F5F7F5] px-4 py-3 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:bg-[var(--erp-tone-1f1a23)]">
                       <div className="flex items-center justify-between gap-3">
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#5F8A72] dark:text-[#73B99A]">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#866380] dark:text-[#73B99A]">
                           Daftar Barang & Stock Pusat
                         </p>
 
@@ -5104,7 +5104,7 @@ export default function BarangKeluarPage() {
                     <div className="overflow-x-auto">
                       <table className="min-w-[850px] w-full text-xs">
                         <thead>
-                          <tr className="border-b border-[#E7EDE9] bg-white dark:bg-[#101A16] dark:border-[#34453D]">
+                          <tr className="border-b border-[var(--erp-tone-eae8ec)] bg-card dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
                             <th className="px-4 py-3 text-left font-bold text-gray-400 dark:text-[#788C83]">
                               Barang
                             </th>
@@ -5155,9 +5155,9 @@ export default function BarangKeluarPage() {
                               return (
                                 <tr
                                   key={item.id}
-                                  className="border-t border-[#EDF1EE] dark:border-[#34453D]"
+                                  className="border-t border-[#EDF1EE] dark:border-[var(--erp-tone-3d3742)]"
                                 >
-                                  <td className="px-4 py-3 font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                                  <td className="px-4 py-3 font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                                     {item.barang
                                       ?.name ||
                                       `Barang #${item.barangId}`}
@@ -5170,7 +5170,7 @@ export default function BarangKeluarPage() {
                                   </td>
 
                                   <td className="px-4 py-3 text-center">
-                                    <span className="inline-flex min-w-[65px] justify-center rounded-lg bg-[#EEF1EA] px-2.5 py-1.5 font-bold text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                                    <span className="inline-flex min-w-[65px] justify-center rounded-lg bg-[#EEF1EA] px-2.5 py-1.5 font-bold text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                                       {formatNumber(
                                         item.qty
                                       )}
@@ -5199,7 +5199,7 @@ export default function BarangKeluarPage() {
                                   </td>
 
                                   <td className="px-4 py-3 text-center">
-                                    <span className="inline-flex min-w-[60px] justify-center rounded-lg bg-[#F5F4F0] px-2.5 py-1.5 font-semibold text-[#44564A] dark:bg-[#1B2420] dark:text-[#B8CAC1] dark:bg-[#18241F]">
+                                    <span className="inline-flex min-w-[60px] justify-center rounded-lg bg-[#F5F4F0] px-2.5 py-1.5 font-semibold text-[#4E4753] dark:bg-[var(--erp-tone-201d22)] dark:text-[#B8CAC1] dark:bg-[var(--erp-tone-1e1a22)]">
                                       {getRequestItemUnit(
                                         item
                                       )}
@@ -5239,24 +5239,24 @@ export default function BarangKeluarPage() {
                 {/* CREATED INFO */}
 
                 <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
-                  <div className="rounded-xl border border-[#E5EAE7] bg-[#F8FAF8] p-4 dark:border-[#34453D] dark:bg-[#18241F] dark:border-[#2E4038] dark:bg-[#17241F]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e8e6e9)] bg-[#F8FAF8] p-4 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1e1922)]">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
                       Dibuat Oleh
                     </p>
 
-                    <p className="mt-1.5 text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <p className="mt-1.5 text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       {getRequestCreator(
                         requestDetail
                       )}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#E5EAE7] bg-[#F8FAF8] p-4 dark:border-[#34453D] dark:bg-[#18241F] dark:border-[#2E4038] dark:bg-[#17241F]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e8e6e9)] bg-[#F8FAF8] p-4 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1e1922)]">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
                       Total Quantity
                     </p>
 
-                    <p className="mt-1.5 text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <p className="mt-1.5 text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       {formatNumber(
                         editingRequest
                           ? editItems.reduce(
@@ -5283,7 +5283,7 @@ export default function BarangKeluarPage() {
                 {/* REMARKS */}
 
                 {requestDetail.remarks && (
-                  <div className="mt-4 rounded-xl border border-[#E5EAE7] bg-[#F8FAF8] p-4 dark:border-[#34453D] dark:bg-[#18241F] dark:border-[#2E4038] dark:bg-[#17241F]">
+                  <div className="mt-4 rounded-xl border border-[var(--erp-tone-e8e6e9)] bg-[#F8FAF8] p-4 dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)] dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-1e1922)]">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#788C83]">
                       Keterangan
                     </p>
@@ -5297,7 +5297,7 @@ export default function BarangKeluarPage() {
                 {/* DELIVERY */}
 
                 {requestDetail.delivery && (
-                  <div className="mt-4 rounded-xl border border-violet-200 bg-violet-50 p-4 dark:border-[#49356D] dark:bg-[#261D38]">
+                  <div className="mt-4 rounded-xl border border-violet-200 bg-violet-50 p-4 dark:border-[var(--erp-tone-49356d)] dark:bg-[var(--erp-tone-261d38)]">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <p className="text-[10px] font-bold uppercase tracking-wider text-violet-500">
@@ -5354,7 +5354,7 @@ export default function BarangKeluarPage() {
                           onClick={
                             startEditRequest
                           }
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#BFD1C5] bg-[#EEF1EA] px-5 py-3 text-xs font-bold text-[#285744] transition hover:bg-[#DCEAE1] dark:bg-[#1B2B24] dark:border-[#34453D] dark:bg-[#18241F]"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#BFD1C5] bg-[#EEF1EA] px-5 py-3 text-xs font-bold text-[#41304F] transition hover:bg-[var(--erp-panel-tone-e3e0e6)] dark:bg-[var(--erp-tone-241e28)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                         >
                           <Pencil size={14} />
                           Edit Request
@@ -5404,7 +5404,7 @@ export default function BarangKeluarPage() {
                           disabled={
                             savingRequestEdit
                           }
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDD8CE] bg-white px-5 py-3 text-xs font-bold text-gray-600 transition hover:bg-[#F3F1EB] disabled:opacity-50 dark:border-[#3A4A43] dark:bg-[#101A16] dark:text-[#B7C7BF] dark:hover:bg-[#27342F] dark:border-[#34453D]"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDD8CE] bg-card px-5 py-3 text-xs font-bold text-gray-600 transition hover:bg-[#F3F1EB] disabled:opacity-50 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-151218)] dark:text-[#B7C7BF] dark:hover:bg-[var(--erp-tone-2e2932)] dark:border-[var(--erp-tone-3d3742)]"
                         >
                           <X size={14} />
                           Batal
@@ -5418,7 +5418,7 @@ export default function BarangKeluarPage() {
                           disabled={
                             savingRequestEdit
                           }
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#173A2F] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#285744] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#356B58] dark:hover:bg-[#43806A]"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-2a1f32)] px-5 py-3 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-41304f)] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[var(--erp-tone-523e62)] dark:hover:bg-[var(--erp-tone-7a4972)]"
                         >
                           {savingRequestEdit ? (
                             <RefreshCw
@@ -5450,7 +5450,7 @@ export default function BarangKeluarPage() {
                               processingRequestId ===
                               requestDetail.id
                             }
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5F8A72] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#285744] disabled:opacity-50 dark:bg-[#4F8F73] dark:hover:bg-[#43806A]"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-866380)] px-5 py-3 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-41304f)] disabled:opacity-50 dark:bg-[var(--erp-tone-895580)] dark:hover:bg-[var(--erp-tone-7a4972)]"
                           >
                             <Truck size={15} />
                             Proses Delivery
@@ -5468,7 +5468,7 @@ export default function BarangKeluarPage() {
                               requestDetail
                             )
                           }
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-xs font-bold text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-100 dark:border-[#245B47] dark:bg-[#123128] dark:text-[#6FE0B0] dark:hover:bg-[#1C4B3D]"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-xs font-bold text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-100 dark:border-[var(--erp-tone-41304f)] dark:bg-[var(--erp-tone-22192a)] dark:text-[#6FE0B0] dark:hover:bg-[var(--erp-tone-352740)]"
                         >
                           <MessageCircle size={15} />
                           WhatsApp
@@ -5482,7 +5482,7 @@ export default function BarangKeluarPage() {
                           );
                           setRequestDetail(null);
                         }}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDD8CE] bg-white px-5 py-3 text-xs font-bold text-gray-600 transition hover:bg-[#F3F1EB] dark:border-[#3A4A43] dark:bg-[#101A16] dark:text-[#B7C7BF] dark:hover:bg-[#27342F] dark:border-[#34453D]"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDD8CE] bg-card px-5 py-3 text-xs font-bold text-gray-600 transition hover:bg-[#F3F1EB] dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-151218)] dark:text-[#B7C7BF] dark:hover:bg-[var(--erp-tone-2e2932)] dark:border-[var(--erp-tone-3d3742)]"
                       >
                         Tutup
                       </button>
@@ -5500,17 +5500,17 @@ export default function BarangKeluarPage() {
       ===================================================== */}
 
       {scanBarang && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141B17]/65 p-4 backdrop-blur-sm dark:bg-[#050A08]/80">
-          <div className="w-full max-w-md overflow-hidden rounded-[22px] border border-[#DDE8E1] bg-white shadow-2xl dark:border-[#2E4038] dark:bg-[#101A16] dark:border-[#34453D]">
-            <div className="border-b border-[#E7E3DB] px-5 py-5 dark:border-[#2C3933] dark:border-[#34453D]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--erp-tone-18151a)]/65 p-4 backdrop-blur-sm dark:bg-[var(--erp-tone-080609)]/80">
+          <div className="w-full max-w-md overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-2xl dark:border-[var(--erp-tone-38313d)] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
+            <div className="border-b border-[#E7E3DB] px-5 py-5 dark:border-[var(--erp-tone-332e37)] dark:border-[var(--erp-tone-3d3742)]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#5F8A72] dark:bg-[#1B2B24] dark:text-[#73B99A] dark:bg-[#18241F]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF1EA] text-[#866380] dark:bg-[var(--erp-tone-241e28)] dark:text-[#73B99A] dark:bg-[var(--erp-tone-1e1a22)]">
                     <ScanLine size={19} />
                   </div>
 
                   <div>
-                    <p className="text-sm font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <p className="text-sm font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       Barang Ditemukan
                     </p>
 
@@ -5525,7 +5525,7 @@ export default function BarangKeluarPage() {
                   onClick={() =>
                     setScanBarang(null)
                   }
-                  className="rounded-xl p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:text-[#788C83] dark:hover:bg-[#24332D]"
+                  className="rounded-xl p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:text-[#788C83] dark:hover:bg-[var(--erp-tone-2c2730)]"
                 >
                   <X size={18} />
                 </button>
@@ -5533,27 +5533,27 @@ export default function BarangKeluarPage() {
             </div>
 
             <div className="p-5">
-              <div className="overflow-hidden rounded-[22px] border border-[#E5E1D8] dark:border-[#35433D] dark:border-[#34453D]">
-                <div className="border-b border-[#ECE8E0] bg-[#F5F4F0] px-4 py-3 dark:border-[#303D37] dark:bg-[#1B2420] dark:border-[#34453D] dark:bg-[#18241F]">
+              <div className="overflow-hidden rounded-[22px] border border-[#E5E1D8] dark:border-[var(--erp-tone-3d3741)] dark:border-[var(--erp-tone-3d3742)]">
+                <div className="border-b border-[#ECE8E0] bg-[#F5F4F0] px-4 py-3 dark:border-[var(--erp-tone-37323b)] dark:bg-[var(--erp-tone-201d22)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]">
                   <div className="flex items-center gap-2">
                     <PackageMinus
                       size={15}
-                      className="text-[#5F8A72] dark:text-[#73B99A]"
+                      className="text-[#866380] dark:text-[#73B99A]"
                     />
 
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#5F8A72] dark:text-[#73B99A]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#866380] dark:text-[#73B99A]">
                       Detail Barang
                     </span>
                   </div>
                 </div>
 
-                <div className="divide-y divide-[#EDF2EF] dark:divide-[#293A33] dark:divide-[#2B3B34]">
+                <div className="divide-y divide-[#F0EEF1] dark:divide-[#322C37] dark:divide-[#342E38]">
                   <div className="flex justify-between gap-4 px-4 py-3.5">
                     <span className="text-xs text-gray-400 dark:text-[#788C83]">
                       Kode
                     </span>
 
-                    <span className="text-right text-xs font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <span className="text-right text-xs font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       {scanBarang.code ||
                         "-"}
                     </span>
@@ -5575,7 +5575,7 @@ export default function BarangKeluarPage() {
                       Nama
                     </span>
 
-                    <span className="max-w-[230px] text-right text-xs font-bold text-[#173A2F] dark:text-[#E5F1EB]">
+                    <span className="max-w-[230px] text-right text-xs font-bold text-[#2A1F32] dark:text-[#EBE9ED]">
                       {scanBarang.name ||
                         "-"}
                     </span>
@@ -5586,7 +5586,7 @@ export default function BarangKeluarPage() {
                       Stock Tersedia
                     </span>
 
-                    <span className="text-right text-xs font-bold text-[#5F8A72] dark:text-[#73B99A]">
+                    <span className="text-right text-xs font-bold text-[#866380] dark:text-[#73B99A]">
                       {formatNumber(
                         getCentralStock(scanBarang)
                       )}{" "}
@@ -5597,14 +5597,14 @@ export default function BarangKeluarPage() {
               </div>
 
               <div className="mt-5">
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#44564A] dark:text-[#B8CAC1]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#4E4753] dark:text-[#B8CAC1]">
                   Qty Keluar
                 </label>
 
                 <input
                   type="number"
                   min="1"
-                  className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 text-sm font-semibold outline-none transition focus:border-[#5F8A72] focus:bg-white focus:ring-4 focus:ring-[#5F8A72]/10 dark:border-[#3A4A43] dark:bg-[#111B17] dark:focus:bg-[#16231E] dark:border-[#34453D] dark:bg-[#18241F]"
+                  className="h-12 w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 text-sm font-semibold outline-none transition focus:border-[var(--erp-tone-866380)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-866380)]/10 dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-161319)] dark:focus:bg-[var(--erp-tone-1d1821)] dark:border-[var(--erp-tone-3d3742)] dark:bg-[var(--erp-tone-1e1a22)]"
                   value={scanQty}
                   onChange={(e) =>
                     setScanQty(e.target.value)
@@ -5618,7 +5618,7 @@ export default function BarangKeluarPage() {
                   onClick={() =>
                     setScanBarang(null)
                   }
-                  className="rounded-xl border border-[#DDD8CE] bg-white px-4 py-3 text-sm font-bold text-gray-600 transition hover:bg-[#F3F1EB] dark:border-[#3A4A43] dark:bg-[#101A16] dark:text-[#B7C7BF] dark:hover:bg-[#27342F] dark:border-[#34453D]"
+                  className="rounded-xl border border-[#DDD8CE] bg-card px-4 py-3 text-sm font-bold text-gray-600 transition hover:bg-[#F3F1EB] dark:border-[var(--erp-tone-433d47)] dark:bg-[var(--erp-tone-151218)] dark:text-[#B7C7BF] dark:hover:bg-[var(--erp-tone-2e2932)] dark:border-[var(--erp-tone-3d3742)]"
                 >
                   Batal
                 </button>
@@ -5626,7 +5626,7 @@ export default function BarangKeluarPage() {
                 <button
                   type="button"
                   onClick={tambahDariScan}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5F8A72] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#285744] dark:bg-[#4F8F73] dark:hover:bg-[#43806A]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-866380)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--erp-tone-41304f)] dark:bg-[var(--erp-tone-895580)] dark:hover:bg-[var(--erp-tone-7a4972)]"
                 >
                   <Plus size={17} />
                   Tambahkan

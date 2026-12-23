@@ -51,7 +51,7 @@ export default function Barcode({
         items-center
         justify-center
         overflow-hidden
-        bg-white
+        bg-card
         text-black
       "
     >

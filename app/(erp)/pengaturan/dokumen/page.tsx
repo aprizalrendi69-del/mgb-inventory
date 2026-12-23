@@ -199,7 +199,7 @@ export default function DokumenPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f8f7] px-4 py-5 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] px-4 py-5 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1400px]">
         {error && <div role="alert" className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">{error}</div>}
         <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -214,23 +214,23 @@ export default function DokumenPage() {
           <div>
             <Link
               href="/pengaturan"
-              className="mb-4 inline-flex items-center gap-2 text-xs font-bold text-slate-400 transition hover:text-[#497F70]"
+              className="mb-4 inline-flex items-center gap-2 text-xs font-bold text-slate-400 transition hover:text-[var(--erp-legacy-7a4e73)]"
             >
               <ArrowLeft size={14} />
               Pengaturan
             </Link>
 
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] bg-[#18352D] text-[#b9d7cd] shadow-lg shadow-[#18352D]/15">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] bg-[var(--erp-tone-281d30)] text-[#b9d7cd] shadow-lg shadow-[var(--erp-arb-281d30)]/15">
                 <FileText size={27} />
               </div>
 
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#497F70]">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--erp-legacy-7a4e73)]">
                   System Configuration
                 </p>
 
-                <h1 className="mt-1 text-3xl font-black tracking-tight text-[#18352D] sm:text-4xl">
+                <h1 className="mt-1 text-3xl font-black tracking-tight text-[var(--erp-arb-281d30)] sm:text-4xl">
                   Pengaturan Nomor Dokumen
                 </h1>
 
@@ -246,7 +246,7 @@ export default function DokumenPage() {
             <button
               type="button"
               onClick={resetDefaults}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[#dce7e2] bg-white px-4 text-sm font-bold text-[#18352D] shadow-sm transition hover:border-[#a9c6bd] hover:bg-[#f8faf9]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card px-4 text-sm font-bold text-[var(--erp-arb-281d30)] shadow-sm transition hover:border-[#a9c6bd] hover:bg-[var(--erp-panel-tone-f9f8fa)]"
             >
               <RotateCcw size={16} />
               Reset
@@ -256,7 +256,7 @@ export default function DokumenPage() {
               type="button"
               onClick={handleSave}
               disabled={saving || loading}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[#18352D] px-5 text-sm font-bold text-white shadow-lg shadow-[#18352D]/15 transition hover:-translate-y-0.5 hover:bg-[#24493f] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--erp-tone-281d30)] px-5 text-sm font-bold text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15 transition hover:-translate-y-0.5 hover:bg-[var(--erp-tone-382a43)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? (
                 <>
@@ -289,7 +289,7 @@ export default function DokumenPage() {
         {/* INFO */}
         {/* ================================================= */}
 
-        <div className="mb-6 rounded-[24px] border border-[#dce7e2] bg-[#18352D] p-5 text-white shadow-[0_18px_50px_rgba(24,53,45,0.10)] sm:p-6">
+        <div className="mb-6 rounded-[24px] border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-tone-281d30)] p-5 text-white shadow-[0_18px_50px_rgba(24,53,45,0.10)] sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#b9d7cd]">
               <Hash size={21} />
@@ -329,11 +329,11 @@ export default function DokumenPage() {
         <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
           {/* DOCUMENT TABLE */}
 
-          <section className="overflow-hidden rounded-[28px] border border-[#dce7e2] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
-            <div className="border-b border-[#edf1ef] p-5 sm:p-6">
+          <section className="overflow-hidden rounded-[28px] border border-[var(--erp-tone-e2dee5)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
+            <div className="border-b border-[var(--erp-tone-efeef0)] p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="text-lg font-black text-[#18352D]">
+                  <h2 className="text-lg font-black text-[var(--erp-arb-281d30)]">
                     Format Dokumen
                   </h2>
 
@@ -357,7 +357,7 @@ export default function DokumenPage() {
                       )
                     }
                     placeholder="Cari dokumen..."
-                    className="h-10 w-full rounded-xl border border-[#dfe8e4] bg-[#f8faf9] pl-10 pr-3 text-xs font-medium text-[#18352D] outline-none transition focus:border-[#82a99e] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-10 w-full rounded-xl border border-[var(--erp-tone-e4e1e6)] bg-[var(--erp-panel-tone-f9f8fa)] pl-10 pr-3 text-xs font-medium text-[var(--erp-arb-281d30)] outline-none transition focus:border-[#82a99e] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
                 </div>
               </div>
@@ -368,7 +368,7 @@ export default function DokumenPage() {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[720px]">
                 <thead>
-                  <tr className="border-b border-[#edf1ef] bg-[#fafcfb]">
+                  <tr className="border-b border-[var(--erp-tone-efeef0)] bg-[#FBFBFB]">
                     <th className="px-6 py-4 text-left text-[10px] font-black uppercase tracking-[0.15em] text-slate-400">
                       Dokumen
                     </th>
@@ -388,7 +388,7 @@ export default function DokumenPage() {
                     (document) => (
                       <tr
                         key={document.id}
-                        className="border-b border-[#f0f3f2] transition hover:bg-[#fbfdfc]"
+                        className="border-b border-[var(--erp-tone-f2f1f2)] transition hover:bg-[#FCFCFC]"
                       >
                         <td className="px-6 py-5">
                           <div className="flex items-center gap-3">
@@ -399,7 +399,7 @@ export default function DokumenPage() {
                             </div>
 
                             <div>
-                              <p className="text-sm font-black text-[#18352D]">
+                              <p className="text-sm font-black text-[var(--erp-arb-281d30)]">
                                 {document.name}
                               </p>
 
@@ -430,14 +430,14 @@ export default function DokumenPage() {
                                 )
                               }
                               maxLength={10}
-                              className="h-10 w-[110px] rounded-xl border border-[#dfe8e4] bg-[#f8faf9] px-3 text-sm font-black uppercase tracking-wider text-[#18352D] outline-none transition focus:border-[#82a99e] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                              className="h-10 w-[110px] rounded-xl border border-[var(--erp-tone-e4e1e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 text-sm font-black uppercase tracking-wider text-[var(--erp-arb-281d30)] outline-none transition focus:border-[#82a99e] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                             />
                           </div>
                         </td>
 
                         <td className="px-6 py-5">
-                          <div className="inline-flex items-center rounded-xl border border-[#e2ebe7] bg-[#f8faf9] px-4 py-2.5">
-                            <span className="font-mono text-xs font-bold tracking-wide text-[#497F70]">
+                          <div className="inline-flex items-center rounded-xl border border-[var(--erp-tone-e7e4e9)] bg-[var(--erp-panel-tone-f9f8fa)] px-4 py-2.5">
+                            <span className="font-mono text-xs font-bold tracking-wide text-[var(--erp-legacy-7a4e73)]">
                               {
                                 document.example
                               }
@@ -453,7 +453,7 @@ export default function DokumenPage() {
 
             {/* MOBILE CARDS */}
 
-            <div className="divide-y divide-[#edf1ef] md:hidden">
+            <div className="divide-y divide-[var(--erp-arb-efeef0)] md:hidden">
               {filteredDocuments.map(
                 (document) => (
                   <div
@@ -468,7 +468,7 @@ export default function DokumenPage() {
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-[#18352D]">
+                        <p className="text-sm font-black text-[var(--erp-arb-281d30)]">
                           {document.name}
                         </p>
 
@@ -498,7 +498,7 @@ export default function DokumenPage() {
                                 )
                               }
                               maxLength={10}
-                              className="h-10 w-full rounded-xl border border-[#dfe8e4] bg-[#f8faf9] px-3 text-sm font-black uppercase text-[#18352D] outline-none focus:border-[#82a99e] focus:bg-white"
+                              className="h-10 w-full rounded-xl border border-[var(--erp-tone-e4e1e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 text-sm font-black uppercase text-[var(--erp-arb-281d30)] outline-none focus:border-[#82a99e] focus:bg-white"
                             />
                           </div>
 
@@ -507,8 +507,8 @@ export default function DokumenPage() {
                               Contoh
                             </p>
 
-                            <div className="flex h-10 items-center overflow-hidden rounded-xl border border-[#e2ebe7] bg-[#f8faf9] px-3">
-                              <span className="truncate font-mono text-[10px] font-bold text-[#497F70]">
+                            <div className="flex h-10 items-center overflow-hidden rounded-xl border border-[var(--erp-tone-e7e4e9)] bg-[var(--erp-panel-tone-f9f8fa)] px-3">
+                              <span className="truncate font-mono text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                                 {
                                   document.example
                                 }
@@ -531,7 +531,7 @@ export default function DokumenPage() {
                   className="mx-auto text-slate-300"
                 />
 
-                <p className="mt-3 text-sm font-black text-[#18352D]">
+                <p className="mt-3 text-sm font-black text-[var(--erp-arb-281d30)]">
                   Dokumen tidak ditemukan
                 </p>
 
@@ -541,11 +541,11 @@ export default function DokumenPage() {
               </div>
             )}
 
-            <div className="border-t border-[#edf1ef] bg-[#fafcfb] px-5 py-4 sm:px-6">
+            <div className="border-t border-[var(--erp-tone-efeef0)] bg-[#FBFBFB] px-5 py-4 sm:px-6">
               <div className="flex items-start gap-2">
                 <Info
                   size={15}
-                  className="mt-0.5 shrink-0 text-[#497F70]"
+                  className="mt-0.5 shrink-0 text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 <p className="text-[10px] leading-5 text-slate-400">
@@ -563,15 +563,15 @@ export default function DokumenPage() {
           {/* PREVIEW PANEL */}
 
           <aside className="space-y-5">
-            <div className="overflow-hidden rounded-[28px] border border-[#dce7e2] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
-              <div className="border-b border-[#edf1ef] p-5">
+            <div className="overflow-hidden rounded-[28px] border border-[var(--erp-tone-e2dee5)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
+              <div className="border-b border-[var(--erp-tone-efeef0)] p-5">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf5f2] text-[#497F70]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
                     <Hash size={19} />
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-black text-[#18352D]">
+                    <h3 className="text-sm font-black text-[var(--erp-arb-281d30)]">
                       Preview Format
                     </h3>
 
@@ -587,20 +587,20 @@ export default function DokumenPage() {
                   (document) => (
                     <div
                       key={document.id}
-                      className="rounded-2xl border border-[#e5ece9] bg-[#f8faf9] p-4"
+                      className="rounded-2xl border border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-panel-tone-f9f8fa)] p-4"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
                           {document.name}
                         </span>
 
-                        <span className="rounded-lg bg-white px-2 py-1 text-[9px] font-black text-[#497F70] shadow-sm">
+                        <span className="rounded-lg bg-card px-2 py-1 text-[9px] font-black text-[var(--erp-legacy-7a4e73)] shadow-sm">
                           {document.prefix ||
                             "DOC"}
                         </span>
                       </div>
 
-                      <p className="mt-3 truncate font-mono text-xs font-bold text-[#18352D]">
+                      <p className="mt-3 truncate font-mono text-xs font-bold text-[var(--erp-arb-281d30)]">
                         {document.example}
                       </p>
                     </div>
@@ -609,7 +609,7 @@ export default function DokumenPage() {
               </div>
             </div>
 
-            <div className="rounded-[28px] border border-[#dce7e2] bg-[#18352D] p-6 text-white shadow-[0_18px_60px_rgba(24,53,45,0.12)]">
+            <div className="rounded-[28px] border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-tone-281d30)] p-6 text-white shadow-[0_18px_60px_rgba(24,53,45,0.12)]">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#b9d7cd]">
                 <CheckCircle2 size={19} />
               </div>
@@ -642,7 +642,7 @@ export default function DokumenPage() {
         {/* FOOTER */}
         {/* ================================================= */}
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-[#dce7e2] pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-2 border-t border-[var(--erp-tone-e2dee5)] pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-slate-400">
             MGB ERP • Document Number Configuration
           </p>

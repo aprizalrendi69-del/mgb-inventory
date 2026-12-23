@@ -48,10 +48,10 @@ import autoTable from "jspdf-autotable";
  * MGB ERP / Surat Jalan premium reference.
  *
  * Primary:
- *   #497F70
+ *   var(--erp-legacy-7a4e73)
  *
  * Dark:
- *   #18352D
+ *   #281D30
  *
  * PDF:
  *   jsPDF + AutoTable
@@ -151,9 +151,9 @@ type ApiResponse = {
   summary?: Summary;
 };
 
-const PRIMARY = "#497F70";
-const PRIMARY_DARK = "#3D6D60";
-const DARK = "#18352D";
+const PRIMARY = "var(--erp-legacy-7a4e73)";
+const PRIMARY_DARK = "#574565";
+const DARK = "#281D30";
 
 const DEFAULT_SUMMARY: Summary = {
   totalItems: 0,
@@ -2435,14 +2435,14 @@ export default function OutletInventoryPage() {
    */
 
   return (
-    <div className="min-h-screen bg-[#f4f8f6] text-slate-800 transition-colors dark:bg-[#071310] dark:text-slate-100">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f6f5f7)] text-slate-800 transition-colors dark:bg-[var(--erp-tone-0d0a10)] dark:text-slate-100">
       <div className="mx-auto max-w-[1920px] px-4 py-5 sm:px-6 lg:px-8">
 
         {/* ================================================= */}
         {/* PREMIUM HERO */}
         {/* ================================================= */}
 
-        <section className="relative overflow-hidden rounded-[30px] border border-[#dcebe5] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.08)] dark:border-emerald-900/50 dark:bg-[#0c1d18] dark:shadow-[0_18px_70px_rgba(0,0,0,0.28)]">
+        <section className="relative overflow-hidden rounded-[30px] border border-[var(--erp-tone-e4e0e7)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.08)] dark:border-emerald-900/50 dark:bg-[var(--erp-tone-151019)] dark:shadow-[0_18px_70px_rgba(0,0,0,0.28)]">
 
           <div
             className="absolute inset-0 opacity-[0.07] dark:opacity-[0.12]"
@@ -2583,7 +2583,7 @@ export default function OutletInventoryPage() {
                   onClick={() =>
                     setShowInfo(true)
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <IconInfo />
                   Info Inventory
@@ -2597,7 +2597,7 @@ export default function OutletInventoryPage() {
                     refreshing ||
                     !outletId
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <span
                     className={
@@ -2657,7 +2657,7 @@ export default function OutletInventoryPage() {
         {/* FILTER */}
         {/* ================================================= */}
 
-        <section className="mt-5 rounded-[26px] border border-slate-200 bg-white p-4 shadow-[0_8px_30px_rgba(24,53,45,0.05)] dark:border-slate-800 dark:bg-[#0d1b18] sm:p-5">
+        <section className="mt-5 rounded-[26px] border border-slate-200 bg-card p-4 shadow-[0_8px_30px_rgba(24,53,45,0.05)] dark:border-slate-800 dark:bg-[var(--erp-tone-150f19)] sm:p-5">
 
           <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
 
@@ -2726,7 +2726,7 @@ export default function OutletInventoryPage() {
                   className={`h-12 w-full appearance-none rounded-xl border px-3 pr-10 text-sm font-bold outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30 ${
                     !canSelectOutlet
                       ? "cursor-not-allowed border-amber-200 bg-amber-50/70 text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-emerald-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                      : "border-slate-200 bg-card text-slate-700 hover:border-emerald-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                   }`}
                 >
                   <option value="">
@@ -2780,7 +2780,7 @@ export default function OutletInventoryPage() {
                     event.target.value,
                   )
                 }
-                className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 outline-none transition hover:border-emerald-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30"
+                className="h-12 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm font-bold text-slate-700 outline-none transition hover:border-emerald-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30"
               />
             </div>
 
@@ -2802,7 +2802,7 @@ export default function OutletInventoryPage() {
                     );
                               }}
                   placeholder="Kode, nama, atau kategori..."
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-3 text-sm outline-none transition placeholder:text-slate-400 hover:border-emerald-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-600 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30"
+                  className="h-12 w-full rounded-xl border border-slate-200 bg-card pl-11 pr-3 text-sm outline-none transition placeholder:text-slate-400 hover:border-emerald-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-600 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30"
                 />
               </div>
             </div>
@@ -2820,7 +2820,7 @@ export default function OutletInventoryPage() {
                       event.target.value,
                     );
                               }}
-                  className="h-12 w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 pr-10 text-sm font-bold text-slate-700 outline-none transition hover:border-emerald-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30"
+                  className="h-12 w-full appearance-none rounded-xl border border-slate-200 bg-card px-3 pr-10 text-sm font-bold text-slate-700 outline-none transition hover:border-emerald-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-600 dark:focus:ring-emerald-900/30"
                 >
                   <option value="ALL">
                     Semua Kategori
@@ -2873,7 +2873,7 @@ export default function OutletInventoryPage() {
                   ),
                 )
               }
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-lg border border-slate-200 bg-card px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               ← Bulan Sebelumnya
             </button>
@@ -2892,7 +2892,7 @@ export default function OutletInventoryPage() {
                 month >=
                 getDefaultMonth()
               }
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-lg border border-slate-200 bg-card px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Bulan Berikutnya →
             </button>
@@ -2903,7 +2903,7 @@ export default function OutletInventoryPage() {
         {/* RULE BANNER */}
         {/* ================================================= */}
 
-        <section className="mt-5 overflow-hidden rounded-[24px] border border-emerald-100 bg-gradient-to-r from-[#edf7f2] via-white to-white shadow-sm dark:border-emerald-900/50 dark:from-emerald-950/30 dark:via-[#0d1b18] dark:to-[#0d1b18]">
+        <section className="mt-5 overflow-hidden rounded-[24px] border border-emerald-100 bg-gradient-to-r from-[var(--erp-tone-f2f0f4)] via-white to-white shadow-sm dark:border-emerald-900/50 dark:from-emerald-950/30 dark:via-[var(--erp-tone-150f19)] dark:to-[var(--erp-tone-150f19)]">
 
           <div className="flex flex-col gap-5 p-5 lg:flex-row lg:items-center lg:justify-between">
 
@@ -2979,7 +2979,7 @@ export default function OutletInventoryPage() {
                   outletId,
                 )
               }
-              className="rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-black text-red-700 shadow-sm dark:border-red-900/60 dark:bg-slate-900 dark:text-red-300"
+              className="rounded-lg border border-red-200 bg-card px-3 py-1.5 text-xs font-black text-red-700 shadow-sm dark:border-red-900/60 dark:bg-slate-900 dark:text-red-300"
             >
               Coba Lagi
             </button>
@@ -2992,7 +2992,7 @@ export default function OutletInventoryPage() {
 
         <section className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-          <div className="group relative overflow-hidden rounded-[24px] border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(24,53,45,0.05)] transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-[#0d1b18]">
+          <div className="group relative overflow-hidden rounded-[24px] border border-slate-200 bg-card p-5 shadow-[0_8px_28px_rgba(24,53,45,0.05)] transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-[var(--erp-tone-150f19)]">
 
             <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-50 dark:bg-emerald-950/30" />
 
@@ -3028,7 +3028,7 @@ export default function OutletInventoryPage() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-[24px] border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(24,53,45,0.05)] transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-[#0d1b18]">
+          <div className="group relative overflow-hidden rounded-[24px] border border-slate-200 bg-card p-5 shadow-[0_8px_28px_rgba(24,53,45,0.05)] transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-[var(--erp-tone-150f19)]">
 
             <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-50 dark:bg-emerald-950/30" />
 
@@ -3061,7 +3061,7 @@ export default function OutletInventoryPage() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-[24px] border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(24,53,45,0.05)] transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-[#0d1b18]">
+          <div className="group relative overflow-hidden rounded-[24px] border border-slate-200 bg-card p-5 shadow-[0_8px_28px_rgba(24,53,45,0.05)] transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-[var(--erp-tone-150f19)]">
 
             <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-slate-100 dark:bg-slate-800" />
 
@@ -3091,7 +3091,7 @@ export default function OutletInventoryPage() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-[24px] border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(24,53,45,0.05)] transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-[#0d1b18]">
+          <div className="group relative overflow-hidden rounded-[24px] border border-slate-200 bg-card p-5 shadow-[0_8px_28px_rgba(24,53,45,0.05)] transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-[var(--erp-tone-150f19)]">
 
             <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-50 dark:bg-emerald-950/30" />
 
@@ -3148,7 +3148,7 @@ export default function OutletInventoryPage() {
 
               {transactionLowStockCount > 0 && (
                 <div className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/60 dark:bg-amber-950/30">
-                  <div className="rounded-xl bg-white p-2.5 text-amber-600 shadow-sm dark:bg-slate-900 dark:text-amber-300">
+                  <div className="rounded-xl bg-card p-2.5 text-amber-600 shadow-sm dark:bg-slate-900 dark:text-amber-300">
                     <IconWarning />
                   </div>
 
@@ -3168,7 +3168,7 @@ export default function OutletInventoryPage() {
 
               {transactionEmptyStockCount > 0 && (
                 <div className="flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 dark:border-red-900/60 dark:bg-red-950/30">
-                  <div className="rounded-xl bg-white p-2.5 text-red-600 shadow-sm dark:bg-slate-900 dark:text-red-300">
+                  <div className="rounded-xl bg-card p-2.5 text-red-600 shadow-sm dark:bg-slate-900 dark:text-red-300">
                     <svg
                       width="19"
                       height="19"
@@ -3206,7 +3206,7 @@ export default function OutletInventoryPage() {
         {/* TABLE */}
         {/* ================================================= */}
 
-        <section className="mt-5 overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-[0_10px_35px_rgba(24,53,45,0.06)] dark:border-slate-800 dark:bg-[#0b1714]">
+        <section className="mt-5 overflow-hidden rounded-[26px] border border-slate-200 bg-card shadow-[0_10px_35px_rgba(24,53,45,0.06)] dark:border-slate-800 dark:bg-[var(--erp-tone-110d15)]">
 
           <div className="border-b border-slate-100 px-5 py-5 dark:border-slate-800">
 
@@ -3331,13 +3331,13 @@ export default function OutletInventoryPage() {
                 <table className="min-w-[1780px] w-full border-collapse">
 
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/90 dark:border-slate-800 dark:bg-[#101f1b]">
+                    <tr className="border-b border-slate-200 bg-slate-50/90 dark:border-slate-800 dark:bg-[var(--erp-tone-18131c)]">
 
-                      <th className="sticky left-0 z-30 min-w-[65px] border-r border-slate-200 bg-slate-50 px-3 py-3 text-left text-[10px] font-black uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-[#101f1b] dark:text-slate-400">
+                      <th className="sticky left-0 z-30 min-w-[65px] border-r border-slate-200 bg-slate-50 px-3 py-3 text-left text-[10px] font-black uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-[var(--erp-tone-18131c)] dark:text-slate-400">
                         #
                       </th>
 
-                      <th className="sticky left-[65px] z-30 min-w-[125px] border-r border-slate-200 bg-slate-50 px-3 py-3 text-left text-[10px] font-black uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-[#101f1b] dark:text-slate-400">
+                      <th className="sticky left-[65px] z-30 min-w-[125px] border-r border-slate-200 bg-slate-50 px-3 py-3 text-left text-[10px] font-black uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-[var(--erp-tone-18131c)] dark:text-slate-400">
                         Kode
                       </th>
 
@@ -3416,11 +3416,11 @@ export default function OutletInventoryPage() {
                             className="group border-b border-slate-100 transition hover:bg-emerald-50/40 dark:border-slate-800 dark:hover:bg-emerald-950/20"
                           >
 
-                            <td className="sticky left-0 z-10 border-r border-slate-100 bg-white px-3 py-3 text-xs font-bold text-slate-400 group-hover:bg-emerald-50/40 dark:border-slate-800 dark:bg-[#0b1714] dark:text-slate-600 dark:group-hover:bg-emerald-950/20">
+                            <td className="sticky left-0 z-10 border-r border-slate-100 bg-card px-3 py-3 text-xs font-bold text-slate-400 group-hover:bg-emerald-50/40 dark:border-slate-800 dark:bg-[var(--erp-tone-110d15)] dark:text-slate-600 dark:group-hover:bg-emerald-950/20">
                               {rowNumber}
                             </td>
 
-                            <td className="sticky left-[65px] z-10 border-r border-slate-100 bg-white px-3 py-3 group-hover:bg-emerald-50/40 dark:border-slate-800 dark:bg-[#0b1714] dark:group-hover:bg-emerald-950/20">
+                            <td className="sticky left-[65px] z-10 border-r border-slate-100 bg-card px-3 py-3 group-hover:bg-emerald-50/40 dark:border-slate-800 dark:bg-[var(--erp-tone-110d15)] dark:group-hover:bg-emerald-950/20">
                               <div className="font-mono text-xs font-black text-slate-700 dark:text-slate-300">
                                 {row.code}
                               </div>
@@ -3502,7 +3502,7 @@ export default function OutletInventoryPage() {
                             </td>
 
                             <td className="px-3 py-3 text-right">
-                              <div className="text-sm font-black text-[#18352D] dark:text-emerald-200">
+                              <div className="text-sm font-black text-[var(--erp-arb-281d30)] dark:text-emerald-200">
                                 {formatNumber(
                                   row.endingStock,
                                 )}
@@ -3657,7 +3657,7 @@ export default function OutletInventoryPage() {
         {/* FOOTNOTE */}
         {/* ================================================= */}
 
-        <section className="mt-4 rounded-[22px] border border-slate-200 bg-white px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-[#0d1b18]">
+        <section className="mt-4 rounded-[22px] border border-slate-200 bg-card px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-[var(--erp-tone-150f19)]">
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
@@ -3703,7 +3703,7 @@ export default function OutletInventoryPage() {
           }
         >
           <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[30px] border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-[#0d1b18]"
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[30px] border border-slate-200 bg-card shadow-2xl dark:border-slate-700 dark:bg-[var(--erp-tone-150f19)]"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
@@ -3759,7 +3759,7 @@ export default function OutletInventoryPage() {
 
                 <div className="flex items-start gap-3">
 
-                  <div className="rounded-xl bg-white p-2.5 text-blue-700 shadow-sm dark:bg-slate-900 dark:text-blue-300">
+                  <div className="rounded-xl bg-card p-2.5 text-blue-700 shadow-sm dark:bg-slate-900 dark:text-blue-300">
                     <IconUser />
                   </div>
 
@@ -3812,7 +3812,7 @@ export default function OutletInventoryPage() {
 
                 <div className="flex items-center gap-2">
 
-                  <div className="rounded-lg bg-white p-2 text-emerald-700 shadow-sm dark:bg-slate-900 dark:text-emerald-300">
+                  <div className="rounded-lg bg-card p-2 text-emerald-700 shadow-sm dark:bg-slate-900 dark:text-emerald-300">
                     <IconPackage />
                   </div>
 
@@ -3946,7 +3946,7 @@ export default function OutletInventoryPage() {
 
                 <div className="flex items-start gap-3">
 
-                  <div className="rounded-lg bg-white p-2 text-slate-600 shadow-sm dark:bg-slate-800 dark:text-slate-300">
+                  <div className="rounded-lg bg-card p-2 text-slate-600 shadow-sm dark:bg-slate-800 dark:text-slate-300">
                     {canSelectOutlet ? (
                       <IconBuilding />
                     ) : (
@@ -3994,11 +3994,11 @@ export default function OutletInventoryPage() {
 
       <style jsx global>{`
         :root {
-          --inventory-heading: #18352d;
+          --inventory-heading: var(--erp-legacy-281d30);
         }
 
         .dark {
-          --inventory-heading: #d7f4e8;
+          --inventory-heading: var(--erp-legacy-e6e2e9);
         }
 
         select,

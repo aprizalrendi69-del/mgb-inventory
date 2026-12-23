@@ -451,8 +451,8 @@ export default function SupplierPage() {
             rounded-lg
             border
             border-dashed
-            border-[#D9E5DE]
-            bg-[#FAFCFB]
+            border-[var(--erp-tone-dfdce2)]
+            bg-[#FBFBFB]
             px-2.5
             py-1.5
             text-[11px]
@@ -477,8 +477,8 @@ export default function SupplierPage() {
             items-center
             justify-center
             rounded-lg
-            bg-[#EDF6F1]
-            text-[#497F70]
+            bg-[var(--erp-panel-tone-f2f0f3)]
+            text-[var(--erp-legacy-7a4e73)]
           "
         >
           <CreditCard size={15} />
@@ -491,7 +491,7 @@ export default function SupplierPage() {
             text-xs
             font-bold
             tracking-wide
-            text-[#29483A]
+            text-[var(--erp-arb-3a2e43)]
           "
         >
           {number}
@@ -521,7 +521,7 @@ export default function SupplierPage() {
             truncate
             text-xs
             font-bold
-            text-[#29483A]
+            text-[var(--erp-arb-3a2e43)]
           "
           title={name}
         >
@@ -568,13 +568,13 @@ export default function SupplierPage() {
           gap-1.5
           rounded-full
           border
-          border-[#D8E6DE]
-          bg-[#F3F8F5]
+          border-[var(--erp-tone-dfdbe3)]
+          bg-[var(--erp-panel-tone-f6f4f7)]
           px-3
           py-1.5
           text-[11px]
           font-bold
-          text-[#497F70]
+          text-[var(--erp-legacy-7a4e73)]
         "
       >
         <Landmark size={12} />
@@ -591,8 +591,8 @@ export default function SupplierPage() {
     <div
       className="
         min-h-screen
-        bg-[#F5F8F6]
-        text-[#29483A]
+        bg-[var(--erp-panel-tone-f7f6f7)]
+        text-[var(--erp-arb-3a2e43)]
       "
     >
       <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
@@ -630,16 +630,16 @@ export default function SupplierPage() {
                 gap-2
                 rounded-xl
                 border
-                border-[#DCE7E1]
-                bg-white
+                border-[var(--erp-tone-e2dee5)]
+                bg-card
                 px-3.5
                 py-2.5
                 font-semibold
-                text-[#497F70]
+                text-[var(--erp-legacy-7a4e73)]
                 shadow-[0_4px_14px_rgba(41,72,58,0.04)]
                 transition
                 hover:border-[#BFD5C9]
-                hover:bg-[#F3F8F5]
+                hover:bg-[var(--erp-panel-tone-f6f4f7)]
                 active:scale-[0.98]
               "
             >
@@ -668,7 +668,7 @@ export default function SupplierPage() {
               className="text-[#B3C1BA]"
             />
 
-            <span className="font-semibold text-[#29483A]">
+            <span className="font-semibold text-[var(--erp-arb-3a2e43)]">
               Supplier
             </span>
           </div>
@@ -680,19 +680,19 @@ export default function SupplierPage() {
               gap-2
               rounded-full
               border
-              border-[#DCE7E1]
-              bg-white
+              border-[var(--erp-tone-e2dee5)]
+              bg-card
               px-3
               py-1.5
               text-[11px]
               font-semibold
-              text-[#6F8178]
+              text-[var(--erp-arb-7f717d)]
               sm:flex
             "
           >
             <ShieldCheck
               size={14}
-              className="text-[#497F70]"
+              className="text-[var(--erp-legacy-7a4e73)]"
             />
 
             Master Data Terverifikasi
@@ -710,8 +710,8 @@ export default function SupplierPage() {
             overflow-hidden
             rounded-[28px]
             border
-            border-[#D7E5DD]
-            bg-white
+            border-[var(--erp-tone-dedae2)]
+            bg-card
             shadow-[0_14px_45px_rgba(41,72,58,0.07)]
           "
         >
@@ -724,7 +724,7 @@ export default function SupplierPage() {
               h-72
               w-72
               rounded-full
-              bg-[#E9F4ED]
+              bg-[var(--erp-panel-tone-efedf0)]
               blur-2xl
             "
           />
@@ -738,7 +738,7 @@ export default function SupplierPage() {
               h-56
               w-56
               rounded-full
-              bg-[#F0F7F3]
+              bg-[var(--erp-panel-tone-f4f2f5)]
               blur-3xl
             "
           />
@@ -768,9 +768,9 @@ export default function SupplierPage() {
                   justify-center
                   rounded-2xl
                   bg-gradient-to-br
-                  from-[#E9F5EE]
-                  to-[#DCEDE4]
-                  text-[#497F70]
+                  from-[var(--erp-tone-efedf1)]
+                  to-[var(--erp-tone-e5e1e8)]
+                  text-[var(--erp-legacy-7a4e73)]
                   shadow-inner
                 "
               >
@@ -792,14 +792,14 @@ export default function SupplierPage() {
                       items-center
                       gap-1
                       rounded-full
-                      bg-[#EDF7F1]
+                      bg-[var(--erp-panel-tone-f2f0f4)]
                       px-2.5
                       py-1
                       text-[10px]
                       font-bold
                       uppercase
                       tracking-[0.12em]
-                      text-[#497F70]
+                      text-[var(--erp-legacy-7a4e73)]
                     "
                   >
                     <Sparkles size={11} />
@@ -812,7 +812,7 @@ export default function SupplierPage() {
                     text-2xl
                     font-extrabold
                     tracking-tight
-                    text-[#29483A]
+                    text-[var(--erp-arb-3a2e43)]
                     sm:text-3xl
                   "
                 >
@@ -825,7 +825,7 @@ export default function SupplierPage() {
                     max-w-2xl
                     text-sm
                     leading-6
-                    text-[#71827A]
+                    text-[var(--erp-arb-80737e)]
                   "
                 >
                   Kelola informasi supplier,
@@ -857,17 +857,17 @@ export default function SupplierPage() {
                   gap-2
                   rounded-xl
                   border
-                  border-[#CFE0D7]
-                  bg-white
+                  border-[var(--erp-tone-d8d3dc)]
+                  bg-card
                   px-4
                   py-3
                   text-sm
                   font-bold
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                   shadow-[0_5px_16px_rgba(41,72,58,0.05)]
                   transition
                   hover:border-[#AFC9BC]
-                  hover:bg-[#F5FAF7]
+                  hover:bg-[var(--erp-panel-tone-f8f7f8)]
                   active:scale-[0.98]
                 "
               >
@@ -891,7 +891,7 @@ export default function SupplierPage() {
                   justify-center
                   gap-2
                   rounded-xl
-                  bg-[#29483A]
+                  bg-[var(--erp-tone-3a2e43)]
                   px-5
                   py-3
                   text-sm
@@ -899,7 +899,7 @@ export default function SupplierPage() {
                   text-white
                   shadow-[0_8px_22px_rgba(41,72,58,0.18)]
                   transition
-                  hover:bg-[#203B30]
+                  hover:bg-[var(--erp-tone-2f2536)]
                   hover:shadow-[0_10px_26px_rgba(41,72,58,0.23)]
                   active:scale-[0.98]
                 "
@@ -938,8 +938,8 @@ export default function SupplierPage() {
             className="
               rounded-2xl
               border
-              border-[#DCE7E1]
-              bg-white
+              border-[var(--erp-tone-e2dee5)]
+              bg-card
               p-5
               shadow-[0_5px_20px_rgba(41,72,58,0.045)]
             "
@@ -964,7 +964,7 @@ export default function SupplierPage() {
                     text-3xl
                     font-extrabold
                     tracking-tight
-                    text-[#29483A]
+                    text-[var(--erp-arb-3a2e43)]
                   "
                 >
                   {statistics.total}
@@ -983,8 +983,8 @@ export default function SupplierPage() {
                   items-center
                   justify-center
                   rounded-xl
-                  bg-[#EAF4EE]
-                  text-[#497F70]
+                  bg-[var(--erp-panel-tone-efedf1)]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
                 <Database size={19} />
@@ -998,8 +998,8 @@ export default function SupplierPage() {
             className="
               rounded-2xl
               border
-              border-[#DCE7E1]
-              bg-white
+              border-[var(--erp-tone-e2dee5)]
+              bg-card
               p-5
               shadow-[0_5px_20px_rgba(41,72,58,0.045)]
             "
@@ -1058,8 +1058,8 @@ export default function SupplierPage() {
             className="
               rounded-2xl
               border
-              border-[#DCE7E1]
-              bg-white
+              border-[var(--erp-tone-e2dee5)]
+              bg-card
               p-5
               shadow-[0_5px_20px_rgba(41,72,58,0.045)]
             "
@@ -1118,8 +1118,8 @@ export default function SupplierPage() {
             className="
               rounded-2xl
               border
-              border-[#DCE7E1]
-              bg-white
+              border-[var(--erp-tone-e2dee5)]
+              bg-card
               p-5
               shadow-[0_5px_20px_rgba(41,72,58,0.045)]
             "
@@ -1178,8 +1178,8 @@ export default function SupplierPage() {
             className="
               rounded-2xl
               border
-              border-[#DCE7E1]
-              bg-white
+              border-[var(--erp-tone-e2dee5)]
+              bg-card
               p-5
               shadow-[0_5px_20px_rgba(41,72,58,0.045)]
             "
@@ -1204,7 +1204,7 @@ export default function SupplierPage() {
                     text-3xl
                     font-extrabold
                     tracking-tight
-                    text-[#497F70]
+                    text-[var(--erp-legacy-7a4e73)]
                   "
                 >
                   {statistics.withAccount}
@@ -1223,8 +1223,8 @@ export default function SupplierPage() {
                   items-center
                   justify-center
                   rounded-xl
-                  bg-[#EAF4EE]
-                  text-[#497F70]
+                  bg-[var(--erp-panel-tone-efedf1)]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
                 <WalletCards size={19} />
@@ -1243,8 +1243,8 @@ export default function SupplierPage() {
             overflow-hidden
             rounded-2xl
             border
-            border-[#D7E5DD]
-            bg-white
+            border-[var(--erp-tone-dedae2)]
+            bg-card
             shadow-[0_5px_20px_rgba(41,72,58,0.045)]
           "
         >
@@ -1270,8 +1270,8 @@ export default function SupplierPage() {
                   items-center
                   justify-center
                   rounded-xl
-                  bg-[#EAF4EE]
-                  text-[#497F70]
+                  bg-[var(--erp-panel-tone-efedf1)]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
                 <Clock3 size={20} />
@@ -1282,7 +1282,7 @@ export default function SupplierPage() {
                   className="
                     text-sm
                     font-extrabold
-                    text-[#29483A]
+                    text-[var(--erp-arb-3a2e43)]
                   "
                 >
                   Ketentuan Tempo Pembayaran
@@ -1294,7 +1294,7 @@ export default function SupplierPage() {
                     max-w-2xl
                     text-xs
                     leading-5
-                    text-[#71827A]
+                    text-[var(--erp-arb-80737e)]
                   "
                 >
                   Tempo dihitung sejak tanggal
@@ -1309,18 +1309,18 @@ export default function SupplierPage() {
               className="
                 rounded-xl
                 border
-                border-[#E1EAE5]
-                bg-[#F7FAF8]
+                border-[var(--erp-tone-e6e3e8)]
+                bg-[var(--erp-panel-tone-f9f8f9)]
                 px-4
                 py-3
                 text-xs
                 leading-5
-                text-[#71827A]
+                text-[var(--erp-arb-80737e)]
                 sm:min-w-[330px]
                 sm:text-right
               "
             >
-              <span className="font-bold text-[#497F70]">
+              <span className="font-bold text-[var(--erp-legacy-7a4e73)]">
                 Contoh:
               </span>{" "}
               barang diterima 5 September dengan
@@ -1338,8 +1338,8 @@ export default function SupplierPage() {
             mb-6
             rounded-2xl
             border
-            border-[#D7E5DD]
-            bg-white
+            border-[var(--erp-tone-dedae2)]
+            bg-card
             p-5
             shadow-[0_5px_20px_rgba(41,72,58,0.045)]
             sm:p-6
@@ -1365,8 +1365,8 @@ export default function SupplierPage() {
                   items-center
                   justify-center
                   rounded-lg
-                  bg-[#EAF4EE]
-                  text-[#497F70]
+                  bg-[var(--erp-panel-tone-efedf1)]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
                 <Search size={18} />
@@ -1377,7 +1377,7 @@ export default function SupplierPage() {
                   className="
                     text-sm
                     font-extrabold
-                    text-[#29483A]
+                    text-[var(--erp-arb-3a2e43)]
                   "
                 >
                   Filter & Pencarian
@@ -1404,16 +1404,16 @@ export default function SupplierPage() {
                   gap-1.5
                   rounded-full
                   border
-                  border-[#CDE1D5]
-                  bg-[#EDF7F1]
+                  border-[var(--erp-tone-d8d2dc)]
+                  bg-[var(--erp-panel-tone-f2f0f4)]
                   px-3
                   py-1.5
                   text-[11px]
                   font-bold
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
                 Filter aktif
               </span>
             )}
@@ -1469,19 +1469,19 @@ export default function SupplierPage() {
                     w-full
                     rounded-xl
                     border
-                    border-[#D7E5DD]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-dedae2)]
+                    bg-[#FBFBFB]
                     pl-10
                     pr-10
                     text-sm
-                    text-[#29483A]
+                    text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A1AEA8]
                     focus:border-[#6D9D8C]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/8
+                    focus:ring-[var(--erp-legacy-7a4e73)]/8
                   "
                 />
 
@@ -1503,8 +1503,8 @@ export default function SupplierPage() {
                       p-1
                       text-[#91A39A]
                       transition
-                      hover:bg-[#EDF4F0]
-                      hover:text-[#29483A]
+                      hover:bg-[var(--erp-panel-tone-f1eff2)]
+                      hover:text-[var(--erp-arb-3a2e43)]
                     "
                   >
                     <X size={16} />
@@ -1556,18 +1556,18 @@ export default function SupplierPage() {
                     appearance-none
                     rounded-xl
                     border
-                    border-[#D7E5DD]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-dedae2)]
+                    bg-[#FBFBFB]
                     px-10
                     text-sm
                     font-medium
-                    text-[#29483A]
+                    text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     focus:border-[#6D9D8C]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/8
+                    focus:ring-[var(--erp-legacy-7a4e73)]/8
                   "
                 >
                   <option value="ALL">
@@ -1622,15 +1622,15 @@ export default function SupplierPage() {
                 gap-2
                 rounded-xl
                 border
-                border-[#D7E5DD]
-                bg-white
+                border-[var(--erp-tone-dedae2)]
+                bg-card
                 px-5
                 text-sm
                 font-bold
-                text-[#497F70]
+                text-[var(--erp-legacy-7a4e73)]
                 shadow-sm
                 transition
-                hover:bg-[#F3F8F5]
+                hover:bg-[var(--erp-panel-tone-f6f4f7)]
                 active:scale-[0.98]
                 disabled:cursor-not-allowed
                 disabled:opacity-35
@@ -1652,7 +1652,7 @@ export default function SupplierPage() {
               justify-between
               gap-2
               border-t
-              border-[#EDF2EF]
+              border-[var(--erp-tone-f0eef1)]
               pt-4
               text-xs
               text-[#829189]
@@ -1660,11 +1660,11 @@ export default function SupplierPage() {
           >
             <span>
               Menampilkan{" "}
-              <strong className="font-extrabold text-[#29483A]">
+              <strong className="font-extrabold text-[var(--erp-arb-3a2e43)]">
                 {filteredSupplier.length}
               </strong>{" "}
               dari{" "}
-              <strong className="font-extrabold text-[#29483A]">
+              <strong className="font-extrabold text-[var(--erp-arb-3a2e43)]">
                 {supplier.length}
               </strong>{" "}
               supplier
@@ -1676,9 +1676,9 @@ export default function SupplierPage() {
                 onClick={resetFilter}
                 className="
                   font-bold
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                   transition
-                  hover:text-[#29483A]
+                  hover:text-[var(--erp-arb-3a2e43)]
                   hover:underline
                 "
               >
@@ -1697,8 +1697,8 @@ export default function SupplierPage() {
             overflow-hidden
             rounded-2xl
             border
-            border-[#D7E5DD]
-            bg-white
+            border-[var(--erp-tone-dedae2)]
+            bg-card
             shadow-[0_8px_28px_rgba(41,72,58,0.055)]
           "
         >
@@ -1710,7 +1710,7 @@ export default function SupplierPage() {
               flex-col
               gap-4
               border-b
-              border-[#E8EFEB]
+              border-[var(--erp-tone-eceaed)]
               p-5
               sm:flex-row
               sm:items-center
@@ -1727,8 +1727,8 @@ export default function SupplierPage() {
                   items-center
                   justify-center
                   rounded-xl
-                  bg-[#EAF4EE]
-                  text-[#497F70]
+                  bg-[var(--erp-panel-tone-efedf1)]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
                 <Users size={19} />
@@ -1739,7 +1739,7 @@ export default function SupplierPage() {
                   className="
                     text-sm
                     font-extrabold
-                    text-[#29483A]
+                    text-[var(--erp-arb-3a2e43)]
                   "
                 >
                   Data Supplier
@@ -1769,15 +1769,15 @@ export default function SupplierPage() {
                 gap-2
                 rounded-xl
                 border
-                border-[#D7E5DD]
-                bg-[#FAFCFB]
+                border-[var(--erp-tone-dedae2)]
+                bg-[#FBFBFB]
                 px-3.5
                 py-2.5
                 text-xs
                 font-bold
-                text-[#497F70]
+                text-[var(--erp-legacy-7a4e73)]
                 transition
-                hover:bg-[#F0F6F3]
+                hover:bg-[var(--erp-panel-tone-f3f2f4)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
               "
@@ -1803,7 +1803,7 @@ export default function SupplierPage() {
                 <tr
                   className="
                     border-b
-                    border-[#DDE9E2]
+                    border-[var(--erp-tone-e3e0e6)]
                     bg-[#F4F8F5]
                   "
                 >
@@ -1817,7 +1817,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#71827A]
+                      text-[var(--erp-arb-80737e)]
                     "
                   >
                     Kode
@@ -1833,7 +1833,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#71827A]
+                      text-[var(--erp-arb-80737e)]
                     "
                   >
                     Supplier
@@ -1849,7 +1849,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#71827A]
+                      text-[var(--erp-arb-80737e)]
                     "
                   >
                     Kota
@@ -1865,7 +1865,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#71827A]
+                      text-[var(--erp-arb-80737e)]
                     "
                   >
                     Contact
@@ -1881,7 +1881,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#71827A]
+                      text-[var(--erp-arb-80737e)]
                     "
                   >
                     Telepon
@@ -1897,7 +1897,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#71827A]
+                      text-[var(--erp-arb-80737e)]
                     "
                   >
                     Email
@@ -1917,7 +1917,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#497F70]
+                      text-[var(--erp-legacy-7a4e73)]
                     "
                   >
                     No. Rekening
@@ -1933,7 +1933,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#497F70]
+                      text-[var(--erp-legacy-7a4e73)]
                     "
                   >
                     Nama Rekening
@@ -1949,7 +1949,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#497F70]
+                      text-[var(--erp-legacy-7a4e73)]
                     "
                   >
                     Jenis Rekening
@@ -1965,7 +1965,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#71827A]
+                      text-[var(--erp-arb-80737e)]
                     "
                   >
                     Tempo
@@ -1981,7 +1981,7 @@ export default function SupplierPage() {
                       font-extrabold
                       uppercase
                       tracking-[0.1em]
-                      text-[#71827A]
+                      text-[var(--erp-arb-80737e)]
                     "
                   >
                     Aksi
@@ -2015,8 +2015,8 @@ export default function SupplierPage() {
                             items-center
                             justify-center
                             rounded-2xl
-                            bg-[#EAF4EE]
-                            text-[#497F70]
+                            bg-[var(--erp-panel-tone-efedf1)]
+                            text-[var(--erp-legacy-7a4e73)]
                           "
                         >
                           <Loader2
@@ -2030,7 +2030,7 @@ export default function SupplierPage() {
                             className="
                               text-sm
                               font-bold
-                              text-[#29483A]
+                              text-[var(--erp-arb-3a2e43)]
                             "
                           >
                             Memuat data supplier
@@ -2076,7 +2076,7 @@ export default function SupplierPage() {
                             items-center
                             justify-center
                             rounded-2xl
-                            bg-[#F0F5F2]
+                            bg-[var(--erp-panel-tone-f3f1f4)]
                             text-[#91A39A]
                           "
                         >
@@ -2091,7 +2091,7 @@ export default function SupplierPage() {
                           className="
                             text-base
                             font-extrabold
-                            text-[#29483A]
+                            text-[var(--erp-arb-3a2e43)]
                           "
                         >
                           {supplier.length === 0
@@ -2122,14 +2122,14 @@ export default function SupplierPage() {
                               items-center
                               gap-2
                               rounded-xl
-                              bg-[#29483A]
+                              bg-[var(--erp-tone-3a2e43)]
                               px-4
                               py-2.5
                               text-xs
                               font-bold
                               text-white
                               transition
-                              hover:bg-[#203B30]
+                              hover:bg-[var(--erp-tone-2f2536)]
                             "
                           >
                             <Plus size={15} />
@@ -2148,15 +2148,15 @@ export default function SupplierPage() {
                               gap-2
                               rounded-xl
                               border
-                              border-[#D7E5DD]
-                              bg-white
+                              border-[var(--erp-tone-dedae2)]
+                              bg-card
                               px-4
                               py-2.5
                               text-xs
                               font-bold
-                              text-[#497F70]
+                              text-[var(--erp-legacy-7a4e73)]
                               transition
-                              hover:bg-[#F2F7F4]
+                              hover:bg-[var(--erp-panel-tone-f5f3f6)]
                             "
                           >
                             <RefreshCw
@@ -2176,10 +2176,10 @@ export default function SupplierPage() {
                         className="
                           group
                           border-b
-                          border-[#EDF2EF]
+                          border-[var(--erp-tone-f0eef1)]
                           transition
                           last:border-b-0
-                          hover:bg-[#FAFCFB]
+                          hover:bg-[#FBFBFB]
                         "
                       >
                         {/* KODE */}
@@ -2190,14 +2190,14 @@ export default function SupplierPage() {
                               inline-flex
                               rounded-lg
                               border
-                              border-[#DDE8E2]
-                              bg-[#F7FAF8]
+                              border-[var(--erp-tone-e3dfe6)]
+                              bg-[var(--erp-panel-tone-f9f8f9)]
                               px-2.5
                               py-1.5
                               font-mono
                               text-xs
                               font-bold
-                              text-[#497F70]
+                              text-[var(--erp-legacy-7a4e73)]
                             "
                           >
                             {item.code}
@@ -2217,10 +2217,10 @@ export default function SupplierPage() {
                                 items-center
                                 justify-center
                                 rounded-xl
-                                bg-[#EAF4EE]
+                                bg-[var(--erp-panel-tone-efedf1)]
                                 text-sm
                                 font-extrabold
-                                text-[#497F70]
+                                text-[var(--erp-legacy-7a4e73)]
                               "
                             >
                               {item.name
@@ -2235,7 +2235,7 @@ export default function SupplierPage() {
                                   truncate
                                   text-sm
                                   font-extrabold
-                                  text-[#29483A]
+                                  text-[var(--erp-arb-3a2e43)]
                                 "
                               >
                                 {item.name}
@@ -2270,7 +2270,7 @@ export default function SupplierPage() {
                               items-center
                               gap-2
                               text-sm
-                              text-[#53675D]
+                              text-[#655562]
                             "
                           >
                             <MapPin
@@ -2293,7 +2293,7 @@ export default function SupplierPage() {
                               items-center
                               gap-2
                               text-sm
-                              text-[#53675D]
+                              text-[#655562]
                             "
                           >
                             <UserRound
@@ -2317,7 +2317,7 @@ export default function SupplierPage() {
                               items-center
                               gap-2
                               text-sm
-                              text-[#53675D]
+                              text-[#655562]
                             "
                           >
                             <Phone
@@ -2342,7 +2342,7 @@ export default function SupplierPage() {
                               items-center
                               gap-2
                               text-sm
-                              text-[#53675D]
+                              text-[#655562]
                             "
                           >
                             <Mail
@@ -2499,8 +2499,8 @@ export default function SupplierPage() {
                   flex-col
                   gap-2
                   border-t
-                  border-[#E8EFEB]
-                  bg-[#FAFCFB]
+                  border-[var(--erp-tone-eceaed)]
+                  bg-[#FBFBFB]
                   px-5
                   py-3.5
                   text-[11px]
@@ -2512,7 +2512,7 @@ export default function SupplierPage() {
               >
                 <span>
                   Menampilkan{" "}
-                  <strong className="text-[#29483A]">
+                  <strong className="text-[var(--erp-arb-3a2e43)]">
                     {filteredSupplier.length}
                   </strong>{" "}
                   supplier
@@ -2521,7 +2521,7 @@ export default function SupplierPage() {
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck
                     size={13}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   Data supplier, rekening,

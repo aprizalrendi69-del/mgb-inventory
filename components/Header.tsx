@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  LayoutGrid,
   ArrowLeft,
   Bell,
   Check,
@@ -1114,7 +1115,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
     void loadOnlineUsers();
 
     const interval = window.setInterval(() => {
-      void loadOnlineUsers();
+      if (!document.hidden && navigator.onLine) void loadOnlineUsers();
     }, 15_000);
 
     const onVisibilityChange = () => {
@@ -1543,8 +1544,8 @@ export default function Header({ onMenuClick }: HeaderProps) {
     void pollStatusActivity();
 
     const interval = window.setInterval(() => {
-      void pollStatusActivity();
-    }, 5_000);
+      if (!document.hidden && navigator.onLine) void pollStatusActivity();
+    }, 15_000);
 
     return () => {
       cancelled = true;
@@ -2029,7 +2030,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-[74px] w-full bg-transparent">
+      <header className="mgb-app-header sticky top-0 z-40 h-[74px] w-full bg-transparent">
         <div className="relative flex h-full items-center justify-between gap-2 px-3 md:px-6">
           {/* LEFT SIDE */}
           <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
@@ -2052,7 +2053,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                         : "Tidak ada halaman sebelumnya"
               }
               className={[
-                "group flex h-10 w-10 shrink-0 items-center justify-center",
+                "mgb-header-control group flex h-10 w-10 shrink-0 items-center justify-center",
                 "rounded-[15px] border backdrop-blur-2xl",
                 "shadow-[0_4px_18px_rgba(15,23,42,0.04)]",
                 "transition-all duration-300 active:scale-95",
@@ -2076,10 +2077,20 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
             <button
               type="button"
+              onClick={() => router.push("/home")}
+              aria-label="Portal aplikasi"
+              title="Portal aplikasi"
+              className="mgb-header-control flex h-10 w-10 shrink-0 items-center justify-center rounded-[15px] border border-white/40 bg-white/25 text-emerald-700 transition hover:bg-white/60 dark:border-white/10 dark:bg-slate-900/25 dark:text-emerald-400"
+            >
+              <LayoutGrid size={19} />
+            </button>
+
+            <button
+              type="button"
               onClick={onMenuClick}
               aria-label="Buka menu"
               title="Menu"
-              className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-[15px] border border-white/40 bg-white/25 text-emerald-700 shadow-[0_4px_18px_rgba(15,23,42,0.04)] backdrop-blur-2xl transition-all duration-300 hover:border-emerald-300 hover:bg-white/50 active:scale-95 dark:border-white/10 dark:bg-slate-900/25 dark:text-emerald-400 dark:hover:bg-slate-800/60"
+              className="mgb-header-control group flex h-10 w-10 shrink-0 items-center justify-center rounded-[15px] border border-white/40 bg-white/25 text-emerald-700 shadow-[0_4px_18px_rgba(15,23,42,0.04)] backdrop-blur-2xl transition-all duration-300 hover:border-emerald-300 hover:bg-white/50 active:scale-95 dark:border-white/10 dark:bg-slate-900/25 dark:text-emerald-400 dark:hover:bg-slate-800/60"
             >
               <Menu
                 size={19}
@@ -2271,9 +2282,9 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 aria-label="Dynamic Island. Klik untuk membuka pemberitahuan."
                 title="Klik untuk pemberitahuan • Klik dua kali untuk Status"
                 className={[
-                  "relative isolate flex items-center justify-center overflow-hidden",
+                  "mgb-dynamic-island relative isolate flex items-center justify-center overflow-hidden",
                   "rounded-full border border-white/[0.07]",
-                  "bg-[#030504] text-white",
+                  "bg-[var(--erp-tone-040305)] text-white",
                   "shadow-[0_8px_28px_rgba(0,0,0,0.32),inset_0_1px_1px_rgba(255,255,255,0.09)]",
                   "ring-1 ring-black/20 transition-[width,height,border-radius,box-shadow] duration-500",
                   "ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96]",
@@ -2293,13 +2304,13 @@ export default function Header({ onMenuClick }: HeaderProps) {
                   <span
                     className={[
                       "absolute right-[14px] top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full",
-                      "bg-[#101613] shadow-[inset_0_1px_3px_rgba(0,0,0,0.9)]",
+                      "mgb-island-lens bg-[var(--erp-tone-131115)] shadow-[inset_0_1px_3px_rgba(0,0,0,0.9)]",
                       "transition-all duration-500",
                       islandExpanded ? "h-[26px] w-[26px]" : "h-[21px] w-[21px]",
                     ].join(" ")}
                   >
-                    <span className="relative h-[11px] w-[11px] rounded-full bg-[#080D0B] ring-1 ring-white/[0.04]">
-                      <span className="absolute left-[2px] top-[2px] h-[3px] w-[3px] rounded-full bg-[#29483C]/80 blur-[0.3px]" />
+                    <span className="relative h-[11px] w-[11px] rounded-full bg-[var(--erp-tone-0b090c)] ring-1 ring-white/[0.04]">
+                      <span className="absolute left-[2px] top-[2px] h-[3px] w-[3px] rounded-full bg-[var(--erp-tone-3a2e43)]/80 blur-[0.3px]" />
                       <span className="absolute bottom-[1px] right-[1px] h-[3px] w-[3px] rounded-full bg-emerald-300/20" />
                     </span>
                   </span>
@@ -2322,7 +2333,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                   <span className="relative flex w-full min-w-0 items-center gap-3 animate-in fade-in zoom-in-[0.98] duration-300">
                     <span className="relative flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[13px] border border-emerald-200/20 bg-gradient-to-br from-emerald-300 to-emerald-700 shadow-[0_2px_12px_rgba(16,185,129,0.3)]">
                       <Bell size={17} className="text-white" />
-                      <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[#030504] bg-emerald-300" />
+                      <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[var(--erp-tone-040305)] bg-emerald-300" />
                     </span>
 
                     <span className="min-w-0 flex-1 text-left">
@@ -2353,7 +2364,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
               {unreadCount + statusUnreadIds.size > 0 &&
                 !islandAlertExpanded && (
-                  <span className="pointer-events-none absolute -right-[13px] -top-[9px] z-30 flex h-[19px] min-w-[19px] items-center justify-center rounded-full border-[1.5px] border-[#030504] bg-gradient-to-b from-white to-slate-200 px-[5px] text-[9px] font-black tabular-nums text-emerald-800 shadow-[0_2px_8px_rgba(0,0,0,0.25)] ring-1 ring-white/40 animate-in zoom-in duration-300">
+                  <span className="pointer-events-none absolute -right-[13px] -top-[9px] z-30 flex h-[19px] min-w-[19px] items-center justify-center rounded-full border-[1.5px] border-[var(--erp-tone-040305)] bg-gradient-to-b from-white to-slate-200 px-[5px] text-[9px] font-black tabular-nums text-emerald-800 shadow-[0_2px_8px_rgba(0,0,0,0.25)] ring-1 ring-white/40 animate-in zoom-in duration-300">
                     {unreadCount + statusUnreadIds.size > 99
                       ? "99+"
                       : unreadCount + statusUnreadIds.size}
@@ -2363,7 +2374,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
             {/* PANEL ARROW */}
             {notificationOpen && (
-              <div className="pointer-events-none absolute left-1/2 top-[calc(100%+0px)] z-[89] h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-slate-200 bg-white dark:border-slate-700 dark:bg-[#111D29]" />
+              <div className="pointer-events-none absolute left-1/2 top-[calc(100%+0px)] z-[89] h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-slate-200 bg-card dark:border-slate-700 dark:bg-[#111D29]" />
             )}
 
             {/* ================================================= */}
@@ -2381,7 +2392,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                   "flex max-h-[min(680px,calc(100dvh-90px))]",
                   "w-[min(540px,calc(100vw-20px))] -translate-x-1/2",
                   "flex-col overflow-hidden rounded-[28px]",
-                  "border border-slate-200/90 bg-[#F8FAFC] text-slate-800",
+                  "mgb-header-popover border border-slate-200/90 bg-[#F8FAFC] text-slate-800",
                   "shadow-[0_28px_90px_rgba(15,23,42,0.22)]",
                   "backdrop-blur-3xl animate-in fade-in slide-in-from-top-2 zoom-in-[0.98] duration-200",
                   "dark:border-slate-700/80 dark:bg-[#101923] dark:text-slate-100",
@@ -2389,7 +2400,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 ].join(" ")}
               >
                 {/* PANEL HEADER */}
-                <div className="relative shrink-0 overflow-hidden border-b border-slate-200/80 bg-white px-5 pb-5 pt-5 dark:border-slate-700/80 dark:bg-[#14212D] sm:px-6">
+                <div className="relative shrink-0 overflow-hidden border-b border-slate-200/80 bg-card px-5 pb-5 pt-5 dark:border-slate-700/80 dark:bg-[#14212D] sm:px-6">
                   <div className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-emerald-300/20 blur-3xl dark:bg-emerald-400/10" />
                   <div className="pointer-events-none absolute -bottom-16 left-20 h-32 w-32 rounded-full bg-cyan-200/30 blur-3xl dark:bg-cyan-400/5" />
 
@@ -2520,7 +2531,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                           "shrink-0 rounded-xl border px-3 py-2 text-[9px] font-extrabold transition-all",
                           dateFilter === value
                             ? "border-emerald-700 bg-emerald-700 text-white shadow-[0_4px_12px_rgba(4,120,87,0.18)] dark:border-emerald-500 dark:bg-emerald-600 dark:text-white"
-                            : "border-slate-200 bg-white text-slate-500 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-400 dark:hover:border-emerald-500/30 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300",
+                            : "border-slate-200 bg-card text-slate-500 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-400 dark:hover:border-emerald-500/30 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300",
                         ].join(" ")}
                       >
                         {label}
@@ -2581,7 +2592,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                         aktivitas ditampilkan
                       </p>
                     </div>
-                    <span className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[9px] font-bold text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <span className="rounded-lg border border-slate-200 bg-card px-2 py-1 text-[9px] font-bold text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
                       {dateFilterLabel}
                     </span>
                   </div>
@@ -2650,7 +2661,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50",
                                 isUnread
                                   ? "border-emerald-200/90 bg-gradient-to-r from-emerald-50/90 to-white dark:border-emerald-500/25 dark:from-emerald-500/[0.09] dark:to-[#172431]"
-                                  : "border-slate-200/80 bg-white hover:bg-slate-50 dark:border-slate-700/80 dark:bg-[#172431] dark:hover:bg-[#1B2B3A]",
+                                  : "border-slate-200/80 bg-card hover:bg-slate-50 dark:border-slate-700/80 dark:bg-[#172431] dark:hover:bg-[#1B2B3A]",
                               ].join(" ")}
                             >
                               {isUnread && (
@@ -2823,7 +2834,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 </div>
 
                 {/* PANEL FOOTER */}
-                <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200/80 bg-white px-5 py-3.5 dark:border-slate-700/80 dark:bg-[#14212D] sm:px-6">
+                <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200/80 bg-card px-5 py-3.5 dark:border-slate-700/80 dark:bg-[#14212D] sm:px-6">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                       <Clock size={13} />
@@ -2922,7 +2933,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                         return (
                           <div
                             key={String(user.id)}
-                            className="group relative h-6 w-6 shrink-0 rounded-full bg-white p-[1.5px] ring-1 ring-emerald-300 ring-offset-1 ring-offset-white transition-all duration-200 hover:z-10 hover:scale-110 dark:bg-slate-900 dark:ring-emerald-500/60 dark:ring-offset-slate-900"
+                            className="group relative h-6 w-6 shrink-0 rounded-full bg-card p-[1.5px] ring-1 ring-emerald-300 ring-offset-1 ring-offset-white transition-all duration-200 hover:z-10 hover:scale-110 dark:bg-slate-900 dark:ring-emerald-500/60 dark:ring-offset-slate-900"
                             title={`${name}${user.outlet?.name ? ` • ${user.outlet.name}` : ""}`}
                           >
                             {user.photo ? (
@@ -2996,7 +3007,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
             }
           }}
         >
-          <div className="relative w-full max-w-[410px] overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-[0_30px_100px_rgba(2,44,34,0.28)] animate-in fade-in zoom-in-95 slide-in-from-bottom-3 duration-300 dark:border-slate-700 dark:bg-[#14212D] dark:shadow-[0_30px_100px_rgba(0,0,0,0.65)]">
+          <div className="relative w-full max-w-[410px] overflow-hidden rounded-[28px] border border-white/80 bg-card shadow-[0_30px_100px_rgba(2,44,34,0.28)] animate-in fade-in zoom-in-95 slide-in-from-bottom-3 duration-300 dark:border-slate-700 dark:bg-[#14212D] dark:shadow-[0_30px_100px_rgba(0,0,0,0.65)]">
             <div className="relative overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#047857] to-[#022C22] px-6 pb-7 pt-7 text-white">
               <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
               <div className="pointer-events-none absolute -bottom-12 left-10 h-32 w-32 rounded-full bg-emerald-300/10 blur-2xl" />
@@ -3041,7 +3052,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 <button
                   type="button"
                   onClick={() => setClearConfirmOpen(false)}
-                  className="h-11 flex-1 rounded-[13px] border border-slate-200 bg-white text-[11px] font-extrabold text-slate-600 transition hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                  className="h-11 flex-1 rounded-[13px] border border-slate-200 bg-card text-[11px] font-extrabold text-slate-600 transition hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                 >
                   Batal
                 </button>

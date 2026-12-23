@@ -153,23 +153,23 @@ export default function LaporanAttendance() {
   return (
     <div className="min-h-full space-y-6 pb-10 text-slate-800 dark:text-slate-100">
       {/* PAGE HEADER */}
-      <section className="relative overflow-hidden rounded-[26px] border border-[#DCE9E2] bg-gradient-to-br from-white via-[#FBFDFC] to-[#EEF6F1] p-5 shadow-[0_8px_30px_rgba(24,53,45,0.045)] sm:p-7 dark:border-[#2B4038] dark:from-[#111C19] dark:via-[#14211C] dark:to-[#182820]">
-        <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-[#DCEFE4]/70 blur-3xl dark:bg-[#294B3B]/35" />
+      <section className="relative overflow-hidden rounded-[26px] border border-[var(--erp-tone-e3dfe6)] bg-gradient-to-br from-white via-[#FCFCFC] to-[var(--erp-tone-f2f0f4)] p-5 shadow-[0_8px_30px_rgba(24,53,45,0.045)] sm:p-7 dark:border-[var(--erp-tone-362f3c)] dark:from-[var(--erp-tone-17131a)] dark:via-[var(--erp-tone-1b161f)] dark:to-[var(--erp-tone-211b25)]">
+        <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-[var(--erp-panel-tone-e6e2e9)]/70 blur-3xl dark:bg-[var(--erp-tone-3b2f45)]/35" />
         <div className="pointer-events-none absolute bottom-0 right-1/3 h-24 w-24 rounded-full bg-white/80 blur-2xl dark:bg-[#A8D6B8]/10" />
 
         <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#214F40] to-[#497F70] text-white shadow-lg shadow-[#214F40]/15">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-3a2b45)] to-[var(--erp-tone-7a4e73)] text-white shadow-lg shadow-[var(--erp-legacy-3a2b45)]/15">
               <CalendarDays size={25} strokeWidth={1.9} />
             </div>
             <div>
               <div className="mb-1 flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-[#D6E8DD] bg-white/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#497F70] dark:bg-[#17251F]/80 dark:border-[#304A3D] dark:text-[#8BC5A2]">
+                <span className="rounded-full border border-[var(--erp-tone-dfdbe3)] bg-white/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-1f1923)]/80 dark:border-[var(--erp-tone-3e3545)] dark:text-[#8BC5A2]">
                   Human Resources
                 </span>
                 <span className="text-xs font-medium text-slate-400 dark:text-slate-500">Laporan & Analitik</span>
               </div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-[#18352D] sm:text-[30px] dark:text-[#E2EEE7]">
+              <h1 className="text-2xl font-extrabold tracking-tight text-[var(--erp-arb-281d30)] sm:text-[30px] dark:text-[var(--erp-arb-e8e5eb)]">
                 Laporan Attendance
               </h1>
               <p className="mt-1.5 max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400">
@@ -182,7 +182,7 @@ export default function LaporanAttendance() {
             type="button"
             onClick={() => void load()}
             disabled={loading}
-            className="inline-flex h-11 items-center justify-center gap-2 self-start rounded-xl border border-[#D7E5DD] bg-white px-4 text-sm font-bold text-[#355E4E] shadow-sm transition hover:border-[#AFCDBB] hover:bg-[#F6FAF7] disabled:cursor-not-allowed disabled:opacity-60 md:self-center dark:border-[#30483D] dark:bg-[#111C19] dark:text-[#A8D6B8] dark:hover:border-[#527A62] dark:hover:bg-[#1B2B23]"
+            className="inline-flex h-11 items-center justify-center gap-2 self-start rounded-xl border border-[var(--erp-tone-dedae2)] bg-card px-4 text-sm font-bold text-[var(--erp-arb-4b3c57)] shadow-sm transition hover:border-[#AFCDBB] hover:bg-[#F6FAF7] disabled:cursor-not-allowed disabled:opacity-60 md:self-center dark:border-[var(--erp-tone-3d3444)] dark:bg-[var(--erp-tone-17131a)] dark:text-[#A8D6B8] dark:hover:border-[var(--erp-tone-765671)] dark:hover:bg-[var(--erp-tone-241e28)]"
           >
             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
             {loading ? "Memuat..." : "Refresh Data"}
@@ -223,11 +223,11 @@ export default function LaporanAttendance() {
       </section>
 
       {/* PERIOD & EXPORT */}
-      <section className="overflow-hidden rounded-[22px] border border-[#DDE9E2] bg-white shadow-[0_5px_22px_rgba(24,53,45,0.04)] dark:bg-[#111C19] dark:border-[#2B4038]">
+      <section className="overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_5px_22px_rgba(24,53,45,0.04)] dark:bg-[var(--erp-tone-17131a)] dark:border-[var(--erp-tone-362f3c)]">
         <div className="grid gap-6 p-5 lg:grid-cols-[1fr_auto] lg:items-end lg:p-6">
           <div>
             <div className="mb-4">
-              <h2 className="text-sm font-extrabold text-[#18352D] dark:text-[#E2EEE7]">Periode Laporan</h2>
+              <h2 className="text-sm font-extrabold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e8e5eb)]">Periode Laporan</h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Tentukan bulan dan tahun attendance yang ingin ditampilkan.</p>
             </div>
 
@@ -237,10 +237,10 @@ export default function LaporanAttendance() {
                 <select
                   value={month}
                   onChange={(e) => setMonth(Number(e.target.value))}
-                  className="h-11 min-w-[180px] rounded-xl border border-[#D8E5DD] bg-[#FAFCFA] px-3.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#30483D] dark:bg-[#17231E] dark:text-slate-200 dark:focus:bg-[#1B2B23]"
+                  className="h-11 min-w-[180px] rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[#FAFCFA] px-3.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-3d3444)] dark:bg-[var(--erp-tone-1d1921)] dark:text-slate-200 dark:focus:bg-[var(--erp-tone-241e28)]"
                 >
                   {months.map((monthName, index) => (
-                    <option className="bg-white text-slate-800 dark:bg-[#17231E] dark:text-slate-100" key={monthName} value={index + 1}>{monthName}</option>
+                    <option className="bg-card text-slate-800 dark:bg-[var(--erp-tone-1d1921)] dark:text-slate-100" key={monthName} value={index + 1}>{monthName}</option>
                   ))}
                 </select>
               </label>
@@ -253,7 +253,7 @@ export default function LaporanAttendance() {
                   min={2000}
                   max={2100}
                   onChange={(e) => setYear(Number(e.target.value))}
-                  className="h-11 w-full min-w-[130px] rounded-xl border border-[#D8E5DD] bg-[#FAFCFA] px-3.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#30483D] dark:bg-[#17231E] dark:text-slate-200 dark:focus:bg-[#1B2B23]"
+                  className="h-11 w-full min-w-[130px] rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[#FAFCFA] px-3.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-3d3444)] dark:bg-[var(--erp-tone-1d1921)] dark:text-slate-200 dark:focus:bg-[var(--erp-tone-241e28)]"
                 />
               </label>
             </div>
@@ -261,7 +261,7 @@ export default function LaporanAttendance() {
 
           <div>
             <div className="mb-4">
-              <h2 className="text-sm font-extrabold text-[#18352D] dark:text-[#E2EEE7]">Export & Cetak</h2>
+              <h2 className="text-sm font-extrabold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e8e5eb)]">Export & Cetak</h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Unduh atau cetak rekap periode terpilih.</p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -269,7 +269,7 @@ export default function LaporanAttendance() {
                 type="button"
                 onClick={handleExportPdf}
                 disabled={exportDisabled}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[#285B49] to-[#497F70] px-4 text-sm font-bold text-white shadow-md shadow-[#285B49]/15 transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-433251)] to-[var(--erp-tone-7a4e73)] px-4 text-sm font-bold text-white shadow-md shadow-[var(--erp-arb-433251)]/15 transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0"
               >
                 <FileDown size={16} /> PDF
               </button>
@@ -277,7 +277,7 @@ export default function LaporanAttendance() {
                 type="button"
                 onClick={handleExportExcel}
                 disabled={exportDisabled}
-                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#D7E5DD] bg-white px-4 text-sm font-bold text-[#355E4E] transition hover:border-[#AFCDBB] hover:bg-[#F5F9F6] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#30483D] dark:bg-[#111C19] dark:text-[#A8D6B8] dark:hover:border-[#527A62] dark:hover:bg-[#1B2B23]"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--erp-tone-dedae2)] bg-card px-4 text-sm font-bold text-[var(--erp-arb-4b3c57)] transition hover:border-[#AFCDBB] hover:bg-[#F5F9F6] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[var(--erp-tone-3d3444)] dark:bg-[var(--erp-tone-17131a)] dark:text-[#A8D6B8] dark:hover:border-[var(--erp-tone-765671)] dark:hover:bg-[var(--erp-tone-241e28)]"
               >
                 <FileSpreadsheet size={16} /> Excel
               </button>
@@ -285,7 +285,7 @@ export default function LaporanAttendance() {
                 type="button"
                 onClick={handlePrint}
                 disabled={exportDisabled}
-                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#D7E5DD] bg-white px-4 text-sm font-bold text-[#355E4E] transition hover:border-[#AFCDBB] hover:bg-[#F5F9F6] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#30483D] dark:bg-[#111C19] dark:text-[#A8D6B8] dark:hover:border-[#527A62] dark:hover:bg-[#1B2B23]"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--erp-tone-dedae2)] bg-card px-4 text-sm font-bold text-[var(--erp-arb-4b3c57)] transition hover:border-[#AFCDBB] hover:bg-[#F5F9F6] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[var(--erp-tone-3d3444)] dark:bg-[var(--erp-tone-17131a)] dark:text-[#A8D6B8] dark:hover:border-[var(--erp-tone-765671)] dark:hover:bg-[var(--erp-tone-241e28)]"
               >
                 <Printer size={16} /> Print
               </button>
@@ -293,23 +293,23 @@ export default function LaporanAttendance() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-[#EDF2EF] bg-[#FAFCFA] px-5 py-3.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:bg-[#17231E] dark:border-[#293B32]">
+        <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-f0eef1)] bg-[#FAFCFA] px-5 py-3.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:bg-[var(--erp-tone-1d1921)] dark:border-[var(--erp-tone-332c38)]">
           <p className="text-slate-500 dark:text-slate-400">
-            Periode aktif: <span className="font-bold text-[#355E4E] dark:text-[#A8D6B8]">{months[month - 1]} {year}</span>
+            Periode aktif: <span className="font-bold text-[var(--erp-arb-4b3c57)] dark:text-[#A8D6B8]">{months[month - 1]} {year}</span>
           </p>
           <p className="text-slate-500 dark:text-slate-400">
-            <span className="font-bold text-[#355E4E] dark:text-[#A8D6B8]">{formatNumber(data.length)}</span> karyawan ditemukan
+            <span className="font-bold text-[var(--erp-arb-4b3c57)] dark:text-[#A8D6B8]">{formatNumber(data.length)}</span> karyawan ditemukan
           </p>
         </div>
       </section>
 
       {/* ATTENDANCE TABLE */}
-      <section className="overflow-hidden rounded-[22px] border border-[#DDE9E2] bg-white shadow-[0_5px_22px_rgba(24,53,45,0.04)] dark:bg-[#111C19] dark:border-[#2B4038]">
-        <div className="flex flex-col gap-4 border-b border-[#E8EFEB] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6 dark:border-[#293B32]">
+      <section className="overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_5px_22px_rgba(24,53,45,0.04)] dark:bg-[var(--erp-tone-17131a)] dark:border-[var(--erp-tone-362f3c)]">
+        <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-eceaed)] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6 dark:border-[var(--erp-tone-332c38)]">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-base font-extrabold tracking-tight text-[#18352D] dark:text-[#E2EEE7]">Rekap Attendance</h2>
-              <span className="rounded-full bg-[#EAF3EF] px-2.5 py-1 text-[10px] font-extrabold text-[#497F70] dark:text-[#8BC5A2] dark:bg-[#20392C]">
+              <h2 className="text-base font-extrabold tracking-tight text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e8e5eb)]">Rekap Attendance</h2>
+              <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[10px] font-extrabold text-[var(--erp-legacy-7a4e73)] dark:text-[#8BC5A2] dark:bg-[var(--erp-tone-2d2435)]">
                 {formatNumber(filteredData.length)} DATA
               </span>
             </div>
@@ -323,7 +323,7 @@ export default function LaporanAttendance() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama, NIK, jabatan..."
-              className="h-10 w-full rounded-xl border border-[#DCE7E0] bg-[#FAFCFA] pl-10 pr-10 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#30483D] dark:bg-[#17231E] dark:text-slate-200 dark:focus:bg-[#1B2B23]"
+              className="h-10 w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[#FAFCFA] pl-10 pr-10 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-3d3444)] dark:bg-[var(--erp-tone-1d1921)] dark:text-slate-200 dark:focus:bg-[var(--erp-tone-241e28)]"
             />
             {search && (
               <button
@@ -349,14 +349,14 @@ export default function LaporanAttendance() {
 
         <div className="relative overflow-x-auto">
           {loading && data.length > 0 && (
-            <div className="absolute inset-x-0 top-0 z-10 h-1 overflow-hidden bg-[#EAF3EF] dark:bg-[#20392C]">
-              <div className="h-full w-1/3 animate-[loadingbar_1.2s_ease-in-out_infinite] rounded-full bg-[#497F70]" />
+            <div className="absolute inset-x-0 top-0 z-10 h-1 overflow-hidden bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-2d2435)]">
+              <div className="h-full w-1/3 animate-[loadingbar_1.2s_ease-in-out_infinite] rounded-full bg-[var(--erp-tone-7a4e73)]" />
             </div>
           )}
 
           <table className="w-full min-w-[1040px] text-sm">
             <thead>
-              <tr className="bg-[#F5F8F6] text-[11px] uppercase tracking-[0.08em] text-[#567064] dark:text-[#A6C5B1] dark:bg-[#1B2A23]">
+              <tr className="bg-[var(--erp-panel-tone-f7f6f7)] text-[11px] uppercase tracking-[0.08em] text-[var(--erp-arb-6d596a)] dark:text-[#A6C5B1] dark:bg-[var(--erp-tone-231e27)]">
                 <th className="w-16 px-5 py-4 text-center font-extrabold">No</th>
                 <th className="px-5 py-4 text-left font-extrabold">NIK</th>
                 <th className="min-w-[245px] px-5 py-4 text-left font-extrabold">Nama Karyawan</th>
@@ -368,12 +368,12 @@ export default function LaporanAttendance() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#EDF2EF] dark:divide-[#293B32]">
+            <tbody className="divide-y divide-[var(--erp-arb-f0eef1)] dark:divide-[var(--erp-arb-332c38)]">
               {loading && data.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="px-5 py-16 text-center">
                     <div className="flex flex-col items-center gap-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] dark:text-[#8BC5A2] dark:bg-[#20392C]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:text-[#8BC5A2] dark:bg-[var(--erp-tone-2d2435)]">
                         <RefreshCw size={21} className="animate-spin" />
                       </div>
                       <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">Memuat data attendance...</span>
@@ -384,7 +384,7 @@ export default function LaporanAttendance() {
                 <tr>
                   <td colSpan={8} className="px-5 py-16 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center">
-                      <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] dark:text-[#8BC5A2] dark:bg-[#20392C]">
+                      <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:text-[#8BC5A2] dark:bg-[var(--erp-tone-2d2435)]">
                         {search ? <Search size={24} /> : <Users size={24} />}
                       </div>
                       <p className="font-bold text-slate-700 dark:text-slate-200">
@@ -407,7 +407,7 @@ export default function LaporanAttendance() {
                   return (
                     <tr
                       key={employee.id}
-                      className="group transition-colors hover:bg-[#F8FBF9] dark:hover:bg-[#1A2A22]"
+                      className="group transition-colors hover:bg-[var(--erp-panel-tone-faf9fa)] dark:hover:bg-[var(--erp-tone-231d27)]"
                     >
                       <td className="px-5 py-4 text-center text-xs font-semibold tabular-nums text-slate-400 dark:text-slate-500">
                         {index + 1}
@@ -424,14 +424,14 @@ export default function LaporanAttendance() {
                           href={`/laporan/attendance/${employee.id}`}
                           title={`Buka detail attendance ${employee.name ?? "karyawan"}`}
                           aria-label={`Buka detail attendance ${employee.name ?? "karyawan"}`}
-                          className="group/link inline-flex max-w-full items-center gap-3 rounded-xl py-1 pr-2 outline-none transition hover:bg-[#EAF4EE] focus-visible:ring-2 focus-visible:ring-[#497F70] focus-visible:ring-offset-2 dark:hover:bg-[#20392C]"
+                          className="group/link inline-flex max-w-full items-center gap-3 rounded-xl py-1 pr-2 outline-none transition hover:bg-[var(--erp-panel-tone-efedf1)] focus-visible:ring-2 focus-visible:ring-[var(--erp-tone-7a4e73)] focus-visible:ring-offset-2 dark:hover:bg-[var(--erp-tone-2d2435)]"
                         >
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5E8DC] bg-gradient-to-br from-[#F0F8F2] to-[#DDEFE3] text-xs font-extrabold tracking-wide text-[#32664F] shadow-sm transition group-hover/link:border-[#A8CEB5] group-hover/link:from-[#E4F3E8] group-hover/link:to-[#CFE8D7] dark:border-[#385744] dark:from-[#20382B] dark:to-[#294936] dark:text-[#B4DFC0] dark:group-hover/link:border-[#638E70] dark:group-hover/link:from-[#294936] dark:group-hover/link:to-[#31543C]">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-gradient-to-br from-[#F0F8F2] to-[var(--erp-tone-e6e3e9)] text-xs font-extrabold tracking-wide text-[var(--erp-arb-4e3b5d)] shadow-sm transition group-hover/link:border-[#A8CEB5] group-hover/link:from-[#E4F3E8] group-hover/link:to-[var(--erp-tone-dcd7e0)] dark:border-[var(--erp-tone-493d52)] dark:from-[var(--erp-tone-2d2434)] dark:to-[var(--erp-tone-3a2f43)] dark:text-[#B4DFC0] dark:group-hover/link:border-[var(--erp-tone-8a6784)] dark:group-hover/link:from-[var(--erp-tone-3a2f43)] dark:group-hover/link:to-[var(--erp-tone-44374e)]">
                             {initials(employee.name)}
                           </span>
                           <span className="min-w-0">
                             <span className="flex flex-wrap items-center gap-1.5">
-                              <span className="truncate font-extrabold text-[#287052] decoration-2 underline-offset-4 group-hover/link:text-[#174F39] group-hover/link:underline dark:text-[#A6D8B6] dark:group-hover/link:text-[#D0F0D8]">
+                              <span className="truncate font-extrabold text-[var(--erp-arb-4e3a5e)] decoration-2 underline-offset-4 group-hover/link:text-[var(--erp-arb-34273f)] group-hover/link:underline dark:text-[#A6D8B6] dark:group-hover/link:text-[#D0F0D8]">
                                 {employee.name ?? "-"}
                               </span>
                               <Link2 size={13} className="shrink-0 text-[#5C9A78] opacity-80 transition group-hover/link:translate-x-0.5 group-hover/link:opacity-100 dark:text-[#8BC5A2]" />
@@ -464,13 +464,13 @@ export default function LaporanAttendance() {
           </table>
         </div>
 
-        <footer className="flex flex-col gap-2 border-t border-[#E8EFEB] bg-[#FAFCFA] px-5 py-4 text-xs sm:flex-row sm:items-center sm:justify-between md:px-6 dark:bg-[#17231E] dark:border-[#293B32]">
+        <footer className="flex flex-col gap-2 border-t border-[var(--erp-tone-eceaed)] bg-[#FAFCFA] px-5 py-4 text-xs sm:flex-row sm:items-center sm:justify-between md:px-6 dark:bg-[var(--erp-tone-1d1921)] dark:border-[var(--erp-tone-332c38)]">
           <p className="text-slate-500 dark:text-slate-400">
-            Menampilkan <span className="font-extrabold text-[#355E4E] dark:text-[#A8D6B8]">{formatNumber(filteredData.length)}</span>
+            Menampilkan <span className="font-extrabold text-[var(--erp-arb-4b3c57)] dark:text-[#A8D6B8]">{formatNumber(filteredData.length)}</span>
             {search ? ` dari ${formatNumber(data.length)}` : ""} karyawan
           </p>
           <p className="font-semibold text-slate-500 dark:text-slate-400">
-            Periode: <span className="text-[#497F70] dark:text-[#8BC5A2]">{months[month - 1]} {year}</span>
+            Periode: <span className="text-[var(--erp-legacy-7a4e73)] dark:text-[#8BC5A2]">{months[month - 1]} {year}</span>
           </p>
         </footer>
       </section>
@@ -500,9 +500,9 @@ function SummaryCard({
 }) {
   const tones = {
     green: {
-      icon: "bg-[#EAF3EF] text-[#497F70] dark:bg-[#20392C] dark:text-[#8BC5A2]",
-      accent: "bg-[#497F70]",
-      value: "text-[#18352D] dark:text-[#E2EEE7]",
+      icon: "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2d2435)] dark:text-[#8BC5A2]",
+      accent: "bg-[var(--erp-tone-7a4e73)]",
+      value: "text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e8e5eb)]",
     },
     blue: {
       icon: "bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-300",
@@ -522,7 +522,7 @@ function SummaryCard({
   }[tone];
 
   return (
-    <div className="group relative overflow-hidden rounded-[20px] border border-[#DDE9E2] bg-white p-5 shadow-[0_5px_20px_rgba(24,53,45,0.035)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,53,45,0.08)] dark:border-[#2B4038] dark:bg-[#111C19]">
+    <div className="group relative overflow-hidden rounded-[20px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_5px_20px_rgba(24,53,45,0.035)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,53,45,0.08)] dark:border-[var(--erp-tone-362f3c)] dark:bg-[var(--erp-tone-17131a)]">
       <div className={`absolute inset-x-0 top-0 h-[3px] ${tones.accent}`} />
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -546,7 +546,7 @@ function MetricPill({
   tone: "green" | "blue" | "amber";
 }) {
   const styles = {
-    green: "border-[#D8EBDD] bg-[#EDF7EF] text-[#34734F] dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300",
+    green: "border-[#D8EBDD] bg-[#EDF7EF] text-[var(--erp-arb-563f68)] dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300",
     blue: "border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300",
     amber: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300",
   }[tone];

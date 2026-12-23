@@ -249,14 +249,14 @@ export default function ImportBarangOutletModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
 
-      <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+      <div className="w-full max-w-lg rounded-2xl bg-card p-6 shadow-xl">
 
         {/* HEADER */}
 
         <div className="mb-5 flex items-center justify-between">
 
           <div>
-            <h2 className="text-xl font-bold text-[#18352D]">
+            <h2 className="text-xl font-bold text-[#281D30]">
               Import Barang Outlet
             </h2>
 
@@ -281,11 +281,11 @@ export default function ImportBarangOutletModal({
 
         <div className="mb-5 rounded-xl border border-green-100 bg-green-50 p-4 text-sm text-gray-700">
 
-          <div className="font-semibold text-[#18352D]">
+          <div className="font-semibold text-[#281D30]">
             Format Excel
           </div>
 
-          <div className="mt-2 rounded-lg bg-white p-3 font-mono text-xs">
+          <div className="mt-2 rounded-lg bg-card p-3 font-mono text-xs">
             Kode Barang | Harga
           </div>
 
@@ -311,7 +311,7 @@ export default function ImportBarangOutletModal({
           </label>
 
           {isOutletAdmin ? (
-            <div className="rounded-xl border border-[#D5E5DC] bg-gray-100 px-4 py-3 text-sm text-gray-700">
+            <div className="rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-gray-100 px-4 py-3 text-sm text-gray-700">
 
               {outlets.find(
                 (outlet) =>
@@ -338,7 +338,7 @@ export default function ImportBarangOutletModal({
                 loadingData ||
                 loading
               }
-              className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] p-3 text-sm outline-none focus:border-[#497F70] disabled:bg-gray-100"
+              className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] p-3 text-sm outline-none focus:border-[var(--erp-tone-7a4e73)] disabled:bg-gray-100"
             >
 
               <option value="">
@@ -385,7 +385,7 @@ export default function ImportBarangOutletModal({
                   null
               )
             }
-            className="w-full rounded-xl border border-[#D5E5DC] bg-white p-2.5 text-sm"
+            className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card p-2.5 text-sm"
           />
 
         </div>
@@ -405,7 +405,7 @@ export default function ImportBarangOutletModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-[#F5F8F6] disabled:opacity-50"
+            className="rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:opacity-50"
           >
             Batal
           </button>
@@ -419,7 +419,7 @@ export default function ImportBarangOutletModal({
               !file ||
               !outletId
             }
-            className="rounded-xl bg-[#497F70] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3D6D60] disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--erp-tone-574565)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading
               ? "Mengimport..."

@@ -50,7 +50,7 @@ const monthLabel = (month: string) =>
 
 function Metric({ label, value, note, icon: Icon }: any) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-colors dark:border-slate-700 dark:bg-slate-900">
+    <div className="rounded-2xl border border-slate-200 bg-card p-4 shadow-sm transition-colors dark:border-slate-700 dark:bg-slate-900">
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {label}
@@ -73,7 +73,7 @@ function Metric({ label, value, note, icon: Icon }: any) {
 
 function Section({ title, icon: Icon, children }: any) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <section className="rounded-2xl border border-slate-200 bg-card p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <h3 className="mb-4 flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100">
         <Icon size={17} className="text-emerald-700 dark:text-emerald-400" />
         {title}
@@ -1527,7 +1527,7 @@ export default function OutletReviewPage() {
       } min-h-screen p-4 transition-colors md:p-7`}
     >
       <div className="mx-auto max-w-[1500px] space-y-6">
-        <header className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#18352D] via-[#245447] to-[#497F70] p-6 text-white shadow-lg md:p-8">
+        <header className="overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--erp-tone-281d30)] via-[var(--erp-tone-3e2e4a)] to-[var(--erp-tone-7a4e73)] p-6 text-white shadow-lg md:p-8">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div>
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold tracking-wider">
@@ -1586,7 +1586,7 @@ export default function OutletReviewPage() {
               <button
                 onClick={load}
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-[#18352D] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-card px-4 py-2 text-sm font-extrabold text-[#281D30] disabled:opacity-60"
               >
                 <RefreshCw
                   size={16}
@@ -1605,7 +1605,7 @@ export default function OutletReviewPage() {
         )}
 
         {loading && !data && (
-          <div className="rounded-2xl border bg-white p-10 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border bg-card p-10 text-center text-sm text-slate-500">
             Mengumpulkan data operasional outlet...
           </div>
         )}
@@ -1657,7 +1657,7 @@ export default function OutletReviewPage() {
             </div>
 
             {selected.length === 0 && (
-              <div className="rounded-2xl border bg-white p-8 text-center text-slate-500">
+              <div className="rounded-2xl border bg-card p-8 text-center text-slate-500">
                 Tidak ada outlet aktif atau data outlet tidak ditemukan.
               </div>
             )}
@@ -1676,7 +1676,7 @@ export default function OutletReviewPage() {
                     key={r.outlet.id}
                     className="space-y-4 rounded-3xl border border-slate-200 bg-slate-100/70 p-3 dark:border-slate-700 dark:bg-slate-900/70 md:p-5"
                   >
-                    <div className="flex flex-col justify-between gap-3 rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-900 md:flex-row md:items-center">
+                    <div className="flex flex-col justify-between gap-3 rounded-2xl bg-card p-5 shadow-sm dark:bg-slate-900 md:flex-row md:items-center">
                       <div>
                         <div className="text-xs font-bold uppercase tracking-widest text-slate-400">
                           Outlet {r.outlet.code}
@@ -1712,7 +1712,7 @@ export default function OutletReviewPage() {
                     <div className="flex flex-wrap gap-2">
                       <button
                         onClick={() => copyReview(r)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-extrabold text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                        className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2 text-xs font-extrabold text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                       >
                         {copiedOutlet === String(r.outlet.id) ? (
                           <Check size={15} />
@@ -1727,7 +1727,7 @@ export default function OutletReviewPage() {
 
                       <button
                         onClick={() => downloadReviewPdf(r)}
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#18352D] px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[#245447]"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[var(--erp-tone-3e2e4a)]"
                       >
                         <Download size={15} />
                         Download PDF Review
@@ -2283,7 +2283,7 @@ export default function OutletReviewPage() {
                         )}
                       </div>
 
-                      <div className="mt-4 rounded-xl bg-[#18352D] p-4 text-sm leading-6 text-white">
+                      <div className="mt-4 rounded-xl bg-[var(--erp-tone-281d30)] p-4 text-sm leading-6 text-white">
                         <b>Catatan manajemen:</b> Review ini disusun dari
                         transaksi yang tersimpan dan berstatus disetujui pada
                         periode terpilih. Pemakaian transaksi ERP dan selisih

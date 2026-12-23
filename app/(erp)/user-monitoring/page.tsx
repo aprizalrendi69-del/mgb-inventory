@@ -50,10 +50,10 @@ type Payload = {
 };
 
 const cls =
-  "rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/[0.07] dark:bg-[#111c2b]";
+  "rounded-2xl border border-slate-200/80 bg-card shadow-sm dark:border-white/[0.07] dark:bg-[#111c2b]";
 
 const inputCls =
-  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 outline-none transition-all placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-white/10 dark:bg-[#0c1725] dark:text-slate-100";
+  "h-10 w-full rounded-xl border border-slate-200 bg-card px-3 text-xs font-medium text-slate-700 outline-none transition-all placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-white/10 dark:bg-[#0c1725] dark:text-slate-100";
 
 const dateText = (value?: string) => {
   if (!value) return "-";
@@ -361,7 +361,7 @@ export default function UserMonitoringPage() {
     <div className="mx-auto w-full max-w-[1700px] space-y-6 pb-12">
 
       {/* PREMIUM HEADER */}
-      <section className="relative isolate overflow-hidden rounded-[30px] border border-emerald-900/20 bg-gradient-to-br from-[#173d35] via-[#155442] to-[#102b2b] p-6 text-white shadow-xl shadow-emerald-950/10 sm:p-8">
+      <section className="relative isolate overflow-hidden rounded-[30px] border border-emerald-900/20 bg-gradient-to-br from-[var(--erp-tone-2b2034)] via-[var(--erp-tone-362841)] to-[#102b2b] p-6 text-white shadow-xl shadow-emerald-950/10 sm:p-8">
 
         <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full bg-emerald-300/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-teal-300/[0.08] blur-3xl" />
@@ -505,7 +505,7 @@ export default function UserMonitoringPage() {
                 onClick={() => setTab(key)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3 py-2.5 text-[10px] font-bold transition-all ${
                   tab === key
-                    ? "bg-white text-emerald-800 shadow-sm dark:bg-[#1c2b3b] dark:text-emerald-300"
+                    ? "bg-card text-emerald-800 shadow-sm dark:bg-[#1c2b3b] dark:text-emerald-300"
                     : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
@@ -659,7 +659,7 @@ export default function UserMonitoringPage() {
               {onlineUsers.map((u: any) => (
                 <div
                   key={u.id}
-                  className="group rounded-2xl border border-slate-200/80 bg-white p-4 transition-all hover:border-emerald-500/40 hover:shadow-lg dark:border-white/[0.07] dark:bg-white/[0.015]"
+                  className="group rounded-2xl border border-slate-200/80 bg-card p-4 transition-all hover:border-emerald-500/40 hover:shadow-lg dark:border-white/[0.07] dark:bg-white/[0.015]"
                 >
                   <div className="flex items-start gap-3">
                     <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-sm font-black text-white shadow-lg shadow-emerald-900/10">
@@ -867,7 +867,7 @@ export default function UserMonitoringPage() {
                 {audits.map((r: any) => (
                   <div
                     key={r.id}
-                    className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all hover:border-violet-300 hover:shadow-md dark:border-white/[0.07] dark:bg-white/[0.015]"
+                    className="overflow-hidden rounded-2xl border border-slate-200/80 bg-card transition-all hover:border-violet-300 hover:shadow-md dark:border-white/[0.07] dark:bg-white/[0.015]"
                   >
                     <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex min-w-0 items-start gap-3">
@@ -933,7 +933,7 @@ export default function UserMonitoringPage() {
                     {selectedAudit?.id === r.id && (
                       <div className="border-t border-slate-200 bg-slate-50/70 p-4 dark:border-white/[0.07] dark:bg-[#0a1421]/60">
                         <div className="mb-4 grid gap-3 sm:grid-cols-3">
-                          <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/[0.02]">
+                          <div className="rounded-xl border border-slate-200 bg-card p-3 dark:border-white/10 dark:bg-white/[0.02]">
                             <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
                               Record ID
                             </p>
@@ -942,7 +942,7 @@ export default function UserMonitoringPage() {
                             </p>
                           </div>
 
-                          <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/[0.02]">
+                          <div className="rounded-xl border border-slate-200 bg-card p-3 dark:border-white/10 dark:bg-white/[0.02]">
                             <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
                               Entity Type
                             </p>
@@ -951,7 +951,7 @@ export default function UserMonitoringPage() {
                             </p>
                           </div>
 
-                          <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/[0.02]">
+                          <div className="rounded-xl border border-slate-200 bg-card p-3 dark:border-white/10 dark:bg-white/[0.02]">
                             <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
                               Entity ID
                             </p>

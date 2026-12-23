@@ -241,7 +241,7 @@ export default function AttendanceDetailPage({
     rounded-2xl
     border
     border-slate-200
-    bg-white
+    bg-card
     shadow-sm
     dark:border-slate-800
     dark:bg-slate-900
@@ -267,7 +267,7 @@ export default function AttendanceDetailPage({
     rounded-xl
     border
     border-slate-200
-    bg-white
+    bg-card
     px-4
     text-sm
     font-medium
@@ -1586,7 +1586,7 @@ export default function AttendanceDetailPage({
               overflow-hidden
               rounded-2xl
               border border-white/10
-              bg-white
+              bg-card
               shadow-2xl
               dark:bg-slate-900
             "

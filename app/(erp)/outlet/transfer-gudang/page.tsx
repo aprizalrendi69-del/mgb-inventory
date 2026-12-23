@@ -99,7 +99,7 @@ const statusClasses = (status: string) => {
     return "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300";
   if (status === "PARTIAL")
     return "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-300";
-  return "border-[#C9DDD3] bg-[#EAF3EF] text-[#315E50] dark:border-[#315E50] dark:bg-[#18352D]/60 dark:text-[#B8D7C8]";
+  return "border-[var(--erp-tone-d4ced8)] bg-[var(--erp-panel-tone-efedf0)] text-[#493956] dark:border-[var(--erp-tone-493956)] dark:bg-[var(--erp-tone-281d30)]/60 dark:text-[#B8D7C8]";
 };
 
 const safeFileName = (value: string) =>
@@ -697,8 +697,8 @@ export default function TransferGudangPage() {
   }
 
   return (
-    <main className="min-h-screen space-y-6 bg-[#F5F8F6] p-4 text-[#18352D] dark:bg-[#071B17] dark:text-[#EAF3EF] md:p-7">
-      <section className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#071B17] via-[#123A30] to-[#18352D] p-6 text-white shadow-xl shadow-slate-900/10 md:p-8">
+    <main className="min-h-screen space-y-6 bg-[var(--erp-panel-tone-f7f6f7)] p-4 text-[#281D30] dark:bg-[var(--erp-tone-110d15)] dark:text-[#EFEDF0] md:p-7">
+      <section className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--erp-tone-110d15)] via-[var(--erp-tone-271d2f)] to-[var(--erp-tone-281d30)] p-6 text-white shadow-xl shadow-slate-900/10 md:p-8">
         <div className="pointer-events-none absolute -right-16 -top-24 -z-10 h-72 w-72 rounded-full bg-[#A9D6BE]/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 right-1/3 -z-10 h-64 w-64 rounded-full bg-[#A9D6BE]/10 blur-3xl" />
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -728,7 +728,7 @@ export default function TransferGudangPage() {
               <button
                 type="button"
                 onClick={() => setShowForm((value) => !value)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#A9D6BE] px-4 py-2.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-950/20 transition hover:bg-[#C5E3D2]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#A9D6BE] px-4 py-2.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-950/20 transition hover:bg-[var(--erp-tone-d5cfd9)]"
               >
                 <Plus size={17} /> Transfer Baru
               </button>
@@ -783,14 +783,14 @@ export default function TransferGudangPage() {
       )}
 
       {isCentral && (
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <section className="rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-2 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
             <Building2 size={15} /> Filter outlet asal
           </div>
           <select
             value={outletId}
             onChange={(event) => setOutletId(event.target.value)}
-            className="w-full max-w-md rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full max-w-md rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">Semua outlet</option>
             {outlets.map((outlet) => (
@@ -803,7 +803,7 @@ export default function TransferGudangPage() {
       )}
 
       {showForm && isOutlet && (
-        <section className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-lg shadow-emerald-950/5 dark:border-slate-800 dark:bg-slate-900">
+        <section className="overflow-hidden rounded-3xl border border-emerald-100 bg-card shadow-lg shadow-emerald-950/5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-gradient-to-r from-emerald-50 to-white px-5 py-4 dark:border-slate-800 dark:from-emerald-950/40 dark:to-slate-900">
             <div>
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-600 dark:text-emerald-300">
@@ -819,7 +819,7 @@ export default function TransferGudangPage() {
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-xl border border-slate-200 bg-white p-2 text-slate-500 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700"
+              className="rounded-xl border border-slate-200 bg-card p-2 text-slate-500 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700"
               aria-label="Tutup form"
             >
               <X size={17} />
@@ -836,7 +836,7 @@ export default function TransferGudangPage() {
                     type="date"
                     value={date}
                     onChange={(event) => setDate(event.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm font-medium normal-case text-slate-800 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm font-medium normal-case text-slate-800 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </div>
               </label>
@@ -846,7 +846,7 @@ export default function TransferGudangPage() {
                   value={remarks}
                   onChange={(event) => setRemarks(event.target.value)}
                   placeholder="Contoh: Pengiriman stok ke gudang pusat"
-                  className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium normal-case text-slate-800 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium normal-case text-slate-800 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </label>
             </div>
@@ -857,7 +857,7 @@ export default function TransferGudangPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Cari kode atau nama barang..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/15 dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/15 dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
 
@@ -908,7 +908,7 @@ export default function TransferGudangPage() {
                                     : Math.min(Number(event.target.value), Number(stock.stock)),
                               }))
                             }
-                            className="w-28 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-right text-sm font-bold tabular-nums outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/15 dark:border-slate-700 dark:bg-slate-950"
+                            className="w-28 rounded-lg border border-slate-200 bg-card px-2.5 py-2 text-right text-sm font-bold tabular-nums outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/15 dark:border-slate-700 dark:bg-slate-950"
                           />
                         </td>
                       </tr>
@@ -939,7 +939,7 @@ export default function TransferGudangPage() {
                 type="button"
                 disabled={saving || !selectedItems.length}
                 onClick={() => void createTransfer()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3E6E61] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-[#315B4F] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-584666)] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-[var(--erp-tone-483854)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send size={16} /> {saving ? "Memproses..." : "Kirim Transfer"}
               </button>
@@ -948,7 +948,7 @@ export default function TransferGudangPage() {
         </section>
       )}
 
-      <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-card shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-4 border-b border-slate-100 p-5 dark:border-slate-800 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-600 dark:text-emerald-300">
@@ -967,7 +967,7 @@ export default function TransferGudangPage() {
               value={historySearch}
               onChange={(event) => setHistorySearch(event.target.value)}
               placeholder="Cari nomor, outlet, atau status..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/15 dark:border-slate-700 dark:bg-slate-950"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/15 dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
         </div>
@@ -1035,7 +1035,7 @@ export default function TransferGudangPage() {
                         onClick={() => createReceipt(transfer)}
                         disabled={generatingReceipt === transfer.id}
                         title="Unduh struk transfer 80mm"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-card px-3 py-2 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300"
                       >
                         {generatingReceipt === transfer.id ? (
                           <RefreshCw size={14} className="animate-spin" />
@@ -1054,7 +1054,7 @@ export default function TransferGudangPage() {
                           type="button"
                           disabled={saving}
                           onClick={() => openReceiveModal(transfer)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#3E6E61] px-3 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#315B4F] disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-tone-584666)] px-3 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[var(--erp-tone-483854)] disabled:opacity-50"
                         >
                           <CheckCircle2 size={14} /> Terima
                         </button>
@@ -1098,7 +1098,7 @@ export default function TransferGudangPage() {
 
       {batchCorrectionTarget && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm">
-          <section className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+          <section className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-2xl dark:border-slate-700 dark:bg-slate-900">
             <header className="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800">
               <div><h2 className="text-lg font-black text-slate-900 dark:text-white">Koreksi / Lengkapi Batch</h2><p className="mt-1 text-xs text-slate-500">{batchCorrectionTarget.number} · Data batch penerimaan gudang pusat</p></div>
               <button type="button" onClick={() => setBatchCorrectionTarget(null)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"><X size={20}/></button>
@@ -1109,25 +1109,25 @@ export default function TransferGudangPage() {
                   <article key={batch.rowKey || batch.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div className="font-extrabold text-slate-900 dark:text-white">{batch.barang?.name || `Barang #${batch.barangId}`} <span className="ml-1 text-xs font-semibold text-slate-400">{batch.barang?.code || ""}</span>{batch.isVirtual && <span className="ml-2 rounded-full bg-amber-100 px-2 py-1 text-[10px] font-extrabold text-amber-800 dark:bg-amber-950/50 dark:text-amber-300">Batch belum dibuat</span>}</div><div className="text-xs font-bold text-slate-500">Qty terkunci: {numberFormat(batch.qty)} {batch.barang?.unit || ""}</div></div>
                     <div className="grid gap-3 md:grid-cols-2">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Nomor Batch<input value={batch.draftBatchNumber} onChange={e => setCorrectionBatches(prev => prev.map(row => (row.rowKey || row.id) === (batch.rowKey || batch.id) ? {...row, draftBatchNumber:e.target.value} : row))} className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold normal-case text-slate-900 outline-none focus:border-[#497F70] dark:border-slate-700 dark:bg-slate-950 dark:text-white" placeholder="Isi nomor batch" /></label>
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Tanggal Expired<input type="date" value={batch.draftExpiredDate} onChange={e => setCorrectionBatches(prev => prev.map(row => (row.rowKey || row.id) === (batch.rowKey || batch.id) ? {...row, draftExpiredDate:e.target.value} : row))} className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold normal-case text-slate-900 outline-none focus:border-[#497F70] dark:border-slate-700 dark:bg-slate-950 dark:text-white" /></label>
+                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Nomor Batch<input value={batch.draftBatchNumber} onChange={e => setCorrectionBatches(prev => prev.map(row => (row.rowKey || row.id) === (batch.rowKey || batch.id) ? {...row, draftBatchNumber:e.target.value} : row))} className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold normal-case text-slate-900 outline-none focus:border-[var(--erp-tone-7a4e73)] dark:border-slate-700 dark:bg-slate-950 dark:text-white" placeholder="Isi nomor batch" /></label>
+                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Tanggal Expired<input type="date" value={batch.draftExpiredDate} onChange={e => setCorrectionBatches(prev => prev.map(row => (row.rowKey || row.id) === (batch.rowKey || batch.id) ? {...row, draftExpiredDate:e.target.value} : row))} className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold normal-case text-slate-900 outline-none focus:border-[var(--erp-tone-7a4e73)] dark:border-slate-700 dark:bg-slate-950 dark:text-white" /></label>
                     </div>
-                    <label className="mt-3 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Alasan koreksi / pelengkapan<input value={correctionReason[String(batch.rowKey || batch.id)] || ""} onChange={e => setCorrectionReason(prev => ({...prev, [String(batch.rowKey || batch.id)]:e.target.value}))} maxLength={500} placeholder="Contoh: label batch sebelumnya belum dicatat saat penerimaan" className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-medium normal-case text-slate-900 outline-none focus:border-[#497F70] dark:border-slate-700 dark:bg-slate-950 dark:text-white" /></label>
-                    <div className="mt-3 flex justify-end"><button type="button" onClick={() => void saveBatchCorrection(batch)} disabled={correctionSavingId === String(batch.rowKey || batch.id) || !canCorrectBatch} className="rounded-lg bg-[#3E6E61] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#315B4F] disabled:opacity-50">{correctionSavingId === String(batch.rowKey || batch.id) ? "Menyimpan..." : (batch.isVirtual ? "Buat Batch & Simpan" : "Simpan Koreksi")}</button></div>
+                    <label className="mt-3 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Alasan koreksi / pelengkapan<input value={correctionReason[String(batch.rowKey || batch.id)] || ""} onChange={e => setCorrectionReason(prev => ({...prev, [String(batch.rowKey || batch.id)]:e.target.value}))} maxLength={500} placeholder="Contoh: label batch sebelumnya belum dicatat saat penerimaan" className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-medium normal-case text-slate-900 outline-none focus:border-[var(--erp-tone-7a4e73)] dark:border-slate-700 dark:bg-slate-950 dark:text-white" /></label>
+                    <div className="mt-3 flex justify-end"><button type="button" onClick={() => void saveBatchCorrection(batch)} disabled={correctionSavingId === String(batch.rowKey || batch.id) || !canCorrectBatch} className="rounded-lg bg-[var(--erp-tone-584666)] px-4 py-2 text-xs font-extrabold text-white hover:bg-[var(--erp-tone-483854)] disabled:opacity-50">{correctionSavingId === String(batch.rowKey || batch.id) ? "Menyimpan..." : (batch.isVirtual ? "Buat Batch & Simpan" : "Simpan Koreksi")}</button></div>
                   </article>
                 ))}</div>
               )}
               <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">Qty batch dikunci. Proses ini hanya memperbarui nomor batch dan tanggal expired di BatchStock; tidak mengubah stok, receivedQty, StockMutation, StockCard, atau membuat transaksi penerimaan baru.</div>
               <div className="mt-6"><h3 className="mb-3 text-sm font-black text-slate-900 dark:text-white">Riwayat Koreksi</h3>{correctionHistory.length ? <div className="space-y-2">{correctionHistory.map((entry:any) => <div key={entry.id} className="rounded-lg border border-slate-100 p-3 text-xs dark:border-slate-800"><div className="flex flex-wrap justify-between gap-2 font-bold text-slate-800 dark:text-slate-100"><span>{entry.oldBatchNumber || "(kosong)"} → {entry.newBatchNumber || "(kosong)"}</span><span className="text-slate-400">{new Date(entry.createdAt).toLocaleString("id-ID")}</span></div><div className="mt-1 text-slate-500">Expired: {entry.oldExpiredDate ? formatDate(entry.oldExpiredDate) : "(kosong)"} → {entry.newExpiredDate ? formatDate(entry.newExpiredDate) : "(kosong)"}</div><div className="mt-1 text-slate-600 dark:text-slate-300">Alasan: {entry.reason}</div><div className="mt-1 text-slate-400">Oleh: {entry.correctedByName}</div></div>)}</div> : <p className="text-xs text-slate-400">Belum ada riwayat koreksi.</p>}</div>
             </div>
-            <footer className="flex justify-end border-t border-slate-100 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-950/60"><button type="button" onClick={() => setBatchCorrectionTarget(null)} className="rounded-xl border border-slate-200 bg-white px-5 py-2 text-sm font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Tutup</button></footer>
+            <footer className="flex justify-end border-t border-slate-100 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-950/60"><button type="button" onClick={() => setBatchCorrectionTarget(null)} className="rounded-xl border border-slate-200 bg-card px-5 py-2 text-sm font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Tutup</button></footer>
           </section>
         </div>
       )}
 
       {receiveTarget && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm sm:p-6">
-          <section className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl dark:bg-slate-900">
+          <section className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-card shadow-2xl dark:bg-slate-900">
             <header className="flex items-start justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-emerald-50 via-white to-white px-5 py-5 dark:border-slate-800 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 sm:px-7">
               <div>
                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
@@ -1144,7 +1144,7 @@ export default function TransferGudangPage() {
                 type="button"
                 onClick={() => !saving && setReceiveTarget(null)}
                 disabled={saving}
-                className="rounded-xl border border-slate-200 bg-white p-2 text-slate-500 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800"
+                className="rounded-xl border border-slate-200 bg-card p-2 text-slate-500 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800"
                 aria-label="Tutup penerimaan"
               >
                 <X size={18} />
@@ -1199,14 +1199,14 @@ export default function TransferGudangPage() {
 
                       <div className="space-y-3 p-4">
                         {(draft?.batches || []).map((batch, batchIndex) => (
-                          <div key={`${transferItem.id}-${batchIndex}`} className="grid gap-3 rounded-xl border border-slate-100 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 md:grid-cols-[1.2fr_1fr_0.7fr_auto]">
+                          <div key={`${transferItem.id}-${batchIndex}`} className="grid gap-3 rounded-xl border border-slate-100 bg-card p-3 dark:border-slate-800 dark:bg-slate-900 md:grid-cols-[1.2fr_1fr_0.7fr_auto]">
                             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                               Nomor batch manual
                               <input
                                 value={batch.batchNumber}
                                 onChange={(event) => updateReceiveBatch(transferItem.id, batchIndex, { batchNumber: event.target.value })}
                                 placeholder="Contoh: SP-CK-001"
-                                className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold normal-case text-slate-900 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                                className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold normal-case text-slate-900 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                               />
                             </label>
                             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -1215,7 +1215,7 @@ export default function TransferGudangPage() {
                                 type="date"
                                 value={batch.expiredDate}
                                 onChange={(event) => updateReceiveBatch(transferItem.id, batchIndex, { expiredDate: event.target.value })}
-                                className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold normal-case text-slate-900 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                                className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold normal-case text-slate-900 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                               />
                             </label>
                             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -1227,7 +1227,7 @@ export default function TransferGudangPage() {
                                 step="0.001"
                                 value={batch.qty}
                                 onChange={(event) => updateReceiveBatch(transferItem.id, batchIndex, { qty: event.target.value === "" ? "" : Number(event.target.value) })}
-                                className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-bold tabular-nums text-slate-900 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                                className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-bold tabular-nums text-slate-900 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                               />
                             </label>
                             <div className="flex items-end justify-end">
@@ -1254,15 +1254,15 @@ export default function TransferGudangPage() {
                 })}
               </div>
 
-              <div className="mt-5 flex items-start gap-2 rounded-xl border border-[#C9DDD3] bg-[#EAF3EF] px-4 py-3 text-xs leading-5 text-[#315E50] dark:border-[#315E50] dark:bg-[#18352D]/50 dark:text-[#C5E3D2]">
+              <div className="mt-5 flex items-start gap-2 rounded-xl border border-[var(--erp-tone-d4ced8)] bg-[var(--erp-panel-tone-efedf0)] px-4 py-3 text-xs leading-5 text-[#493956] dark:border-[var(--erp-tone-493956)] dark:bg-[var(--erp-tone-281d30)]/50 dark:text-[#D5CFD9]">
                 <CalendarDays size={16} className="mt-0.5 shrink-0" />
                 <p>Nomor batch dan tanggal expired dapat diisi saat penerimaan atau dilengkapi kemudian melalui Koreksi / Lengkapi Batch. Setiap batch terhubung ke dokumen {receiveTarget.number}. Penerimaan sebagian diperbolehkan.</p>
               </div>
             </div>
 
             <footer className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-950/60 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-              <button type="button" onClick={() => setReceiveTarget(null)} disabled={saving} className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Batal</button>
-              <button type="button" onClick={() => void submitReceive()} disabled={saving || !receiveDrafts.some((draft) => draft.batches.some((batch) => Number(batch.qty) > 0))} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3E6E61] px-6 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-[#315B4F] disabled:cursor-not-allowed disabled:opacity-50">
+              <button type="button" onClick={() => setReceiveTarget(null)} disabled={saving} className="rounded-xl border border-slate-200 bg-card px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Batal</button>
+              <button type="button" onClick={() => void submitReceive()} disabled={saving || !receiveDrafts.some((draft) => draft.batches.some((batch) => Number(batch.qty) > 0))} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-584666)] px-6 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-[var(--erp-tone-483854)] disabled:cursor-not-allowed disabled:opacity-50">
                 {saving ? <RefreshCw size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
                 {saving ? "Menyimpan penerimaan..." : "Konfirmasi Penerimaan & Buat Batch"}
               </button>

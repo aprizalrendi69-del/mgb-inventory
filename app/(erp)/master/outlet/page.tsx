@@ -318,16 +318,16 @@ export default function MasterOutletPage() {
   // =========================================================
 
   return (
-    <div className="min-h-full bg-[#F5F8F6]">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f7)]">
       <div className="mx-auto max-w-[1500px] space-y-6">
 
         {/* =================================================
             PREMIUM PAGE HEADER
         ================================================= */}
 
-        <section className="relative overflow-hidden rounded-[30px] border border-[#DCE9E3] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
+        <section className="relative overflow-hidden rounded-[30px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
 
-          <div className="pointer-events-none absolute -right-28 -top-32 h-80 w-80 rounded-full bg-[#497F70]/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-28 -top-32 h-80 w-80 rounded-full bg-[var(--erp-tone-7a4e73)]/10 blur-3xl" />
 
           <div className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-emerald-100/30 blur-3xl" />
 
@@ -348,7 +348,7 @@ export default function MasterOutletPage() {
 
               <div className="relative shrink-0">
 
-                <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#18352D] text-white shadow-[0_12px_30px_rgba(24,53,45,0.2)]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-[var(--erp-tone-281d30)] text-white shadow-[0_12px_30px_rgba(24,53,45,0.2)]">
                   <Store
                     size={26}
                     strokeWidth={1.8}
@@ -369,7 +369,7 @@ export default function MasterOutletPage() {
 
                 <div className="mb-1 flex flex-wrap items-center gap-2">
 
-                  <span className="text-[9px] font-bold uppercase tracking-[0.24em] text-[#497F70]">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.24em] text-[var(--erp-legacy-7a4e73)]">
                     MGB Master Data
                   </span>
 
@@ -381,7 +381,7 @@ export default function MasterOutletPage() {
 
                 </div>
 
-                <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-[30px]">
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-[30px]">
                   Master Outlet
                 </h1>
 
@@ -405,7 +405,7 @@ export default function MasterOutletPage() {
                 justify-center
                 gap-2.5
                 rounded-2xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 px-5
                 text-xs
                 font-bold
@@ -414,7 +414,7 @@ export default function MasterOutletPage() {
                 transition-all
                 duration-300
                 hover:-translate-y-0.5
-                hover:bg-[#3F6F62]
+                hover:bg-[var(--erp-tone-6a4464)]
                 hover:shadow-[0_16px_32px_rgba(73,127,112,0.25)]
               "
             >
@@ -479,13 +479,13 @@ export default function MasterOutletPage() {
             MAIN TABLE CARD
         ================================================= */}
 
-        <section className="overflow-hidden rounded-[30px] border border-[#DCE9E3] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.055)]">
+        <section className="overflow-hidden rounded-[30px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.055)]">
 
           {/* =================================================
               TOOLBAR
           ================================================= */}
 
-          <div className="border-b border-[#E8EFEC] p-5 md:p-6">
+          <div className="border-b border-[var(--erp-tone-eceaed)] p-5 md:p-6">
 
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
 
@@ -493,12 +493,12 @@ export default function MasterOutletPage() {
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <Store size={17} />
                   </div>
 
                   <div>
-                    <h2 className="text-sm font-bold tracking-tight text-[#18352D]">
+                    <h2 className="text-sm font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                       Daftar Outlet
                     </h2>
 
@@ -536,8 +536,8 @@ export default function MasterOutletPage() {
                       w-full
                       rounded-2xl
                       border
-                      border-[#D9E6E0]
-                      bg-[#F8FBF9]
+                      border-[var(--erp-tone-e0dce3)]
+                      bg-[var(--erp-panel-tone-faf9fa)]
                       pl-10
                       pr-10
                       text-xs
@@ -546,10 +546,10 @@ export default function MasterOutletPage() {
                       outline-none
                       transition-all
                       placeholder:text-slate-400
-                      focus:border-[#497F70]
+                      focus:border-[var(--erp-tone-7a4e73)]
                       focus:bg-white
                       focus:ring-4
-                      focus:ring-[#497F70]/8
+                      focus:ring-[var(--erp-legacy-7a4e73)]/8
                     "
                   />
 
@@ -579,17 +579,17 @@ export default function MasterOutletPage() {
                     gap-2
                     rounded-2xl
                     border
-                    border-[#D9E6E0]
-                    bg-[#F8FBF9]
+                    border-[var(--erp-tone-e0dce3)]
+                    bg-[var(--erp-panel-tone-faf9fa)]
                     px-4
                     text-[10px]
                     font-bold
                     uppercase
                     tracking-[0.12em]
-                    text-[#497F70]
+                    text-[var(--erp-legacy-7a4e73)]
                     transition
                     hover:border-[#BCD3C8]
-                    hover:bg-[#EFF7F3]
+                    hover:bg-[var(--erp-panel-tone-f3f2f4)]
                     disabled:cursor-not-allowed
                     disabled:opacity-50
                   "
@@ -616,13 +616,13 @@ export default function MasterOutletPage() {
 
               <div className="flex items-center gap-2">
 
-                <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                 <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-400">
                   Showing
                 </span>
 
-                <span className="text-[10px] font-bold text-[#18352D]">
+                <span className="text-[10px] font-bold text-[var(--erp-arb-281d30)]">
                   {filteredOutlets.length}
                 </span>
 
@@ -633,7 +633,7 @@ export default function MasterOutletPage() {
               </div>
 
               {search && (
-                <div className="rounded-full bg-[#EFF7F3] px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.13em] text-[#497F70]">
+                <div className="rounded-full bg-[var(--erp-panel-tone-f3f2f4)] px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.13em] text-[var(--erp-legacy-7a4e73)]">
                   Filter aktif
                 </div>
               )}
@@ -651,7 +651,7 @@ export default function MasterOutletPage() {
             <table className="w-full min-w-[950px]">
 
               <thead>
-                <tr className="border-b border-[#E8EFEC] bg-[#F8FAF9]">
+                <tr className="border-b border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-f9f8fa)]">
 
                   <th className="px-6 py-4 text-left text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
                     Outlet
@@ -723,13 +723,13 @@ export default function MasterOutletPage() {
 
           {!loading &&
             filteredOutlets.length > 0 && (
-              <div className="flex flex-col gap-2 border-t border-[#E8EFEC] bg-[#FBFCFB] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-eceaed)] bg-[#FBFCFB] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
 
                 <div className="flex items-center gap-2 text-[9px] text-slate-400">
 
                   <ShieldCheck
                     size={14}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   <span>
@@ -763,7 +763,7 @@ export default function MasterOutletPage() {
             flex
             items-center
             justify-center
-            bg-[#0B211B]/60
+            bg-[var(--erp-tone-17111b)]/60
             p-4
             backdrop-blur-sm
           "
@@ -785,25 +785,25 @@ export default function MasterOutletPage() {
               overflow-hidden
               rounded-[30px]
               border
-              border-[#DCE9E3]
-              bg-white
+              border-[var(--erp-tone-e3dfe6)]
+              bg-card
               shadow-[0_30px_100px_rgba(10,35,27,0.25)]
             "
           >
 
             {/* MODAL DECORATION */}
 
-            <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#497F70]/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[var(--erp-tone-7a4e73)]/10 blur-3xl" />
 
             {/* MODAL HEADER */}
 
-            <div className="relative border-b border-[#E7EFEB] px-6 py-5 md:px-7">
+            <div className="relative border-b border-[var(--erp-tone-ebe9ed)] px-6 py-5 md:px-7">
 
               <div className="flex items-start justify-between gap-4">
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     {editingId !== null ? (
                       <Pencil size={19} />
                     ) : (
@@ -813,13 +813,13 @@ export default function MasterOutletPage() {
 
                   <div>
 
-                    <div className="text-[8px] font-bold uppercase tracking-[0.22em] text-[#497F70]">
+                    <div className="text-[8px] font-bold uppercase tracking-[0.22em] text-[var(--erp-legacy-7a4e73)]">
                       {editingId !== null
                         ? "Update Master Data"
                         : "Create Master Data"}
                     </div>
 
-                    <h2 className="mt-0.5 text-base font-bold tracking-tight text-[#18352D]">
+                    <h2 className="mt-0.5 text-base font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                       {editingId !== null
                         ? "Edit Outlet"
                         : "Tambah Outlet"}
@@ -847,8 +847,8 @@ export default function MasterOutletPage() {
                     justify-center
                     rounded-xl
                     border
-                    border-[#E2EAE6]
-                    bg-[#F8FAF9]
+                    border-[var(--erp-tone-e6e4e8)]
+                    bg-[var(--erp-panel-tone-f9f8fa)]
                     text-slate-400
                     transition
                     hover:border-slate-200
@@ -874,16 +874,16 @@ export default function MasterOutletPage() {
 
               {/* BASIC INFO */}
 
-              <div className="rounded-[22px] border border-[#E3ECE7] bg-[#F8FAF9] p-4">
+              <div className="rounded-[22px] border border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-f9f8fa)] p-4">
 
                 <div className="mb-4 flex items-center gap-2">
 
                   <Hash
                     size={14}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
-                  <span className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#35564C]">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.17em] text-[var(--erp-arb-473b50)]">
                     Identitas Outlet
                   </span>
 
@@ -933,16 +933,16 @@ export default function MasterOutletPage() {
 
               {/* LOCATION */}
 
-              <div className="rounded-[22px] border border-[#E3ECE7] bg-white">
+              <div className="rounded-[22px] border border-[var(--erp-tone-e8e5ea)] bg-card">
 
-                <div className="flex items-center gap-2 border-b border-[#E8EFEC] px-4 py-3.5">
+                <div className="flex items-center gap-2 border-b border-[var(--erp-tone-eceaed)] px-4 py-3.5">
 
                   <MapPinned
                     size={14}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
-                  <span className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#35564C]">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.17em] text-[var(--erp-arb-473b50)]">
                     Lokasi
                   </span>
 
@@ -986,16 +986,16 @@ export default function MasterOutletPage() {
 
               {/* CONTACT */}
 
-              <div className="rounded-[22px] border border-[#E3ECE7] bg-white">
+              <div className="rounded-[22px] border border-[var(--erp-tone-e8e5ea)] bg-card">
 
-                <div className="flex items-center gap-2 border-b border-[#E8EFEC] px-4 py-3.5">
+                <div className="flex items-center gap-2 border-b border-[var(--erp-tone-eceaed)] px-4 py-3.5">
 
                   <Phone
                     size={14}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
-                  <span className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#35564C]">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.17em] text-[var(--erp-arb-473b50)]">
                     Informasi Kontak
                   </span>
 
@@ -1023,13 +1023,13 @@ export default function MasterOutletPage() {
 
               {/* FOOTER */}
 
-              <div className="flex flex-col-reverse gap-3 border-t border-[#E8EFEC] pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col-reverse gap-3 border-t border-[var(--erp-tone-eceaed)] pt-5 sm:flex-row sm:items-center sm:justify-between">
 
                 <div className="flex items-center gap-2">
 
                   <ShieldCheck
                     size={14}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   <span className="text-[9px] text-slate-400">
@@ -1048,15 +1048,15 @@ export default function MasterOutletPage() {
                     className="
                       rounded-2xl
                       border
-                      border-[#DDE7E2]
-                      bg-white
+                      border-[var(--erp-tone-e2dfe5)]
+                      bg-card
                       px-4
                       py-2.5
                       text-xs
                       font-bold
                       text-slate-600
                       transition
-                      hover:bg-[#F8FAF9]
+                      hover:bg-[var(--erp-panel-tone-f9f8fa)]
                       disabled:cursor-not-allowed
                       disabled:opacity-50
                     "
@@ -1074,7 +1074,7 @@ export default function MasterOutletPage() {
                       justify-center
                       gap-2
                       rounded-2xl
-                      bg-[#18352D]
+                      bg-[var(--erp-tone-281d30)]
                       px-5
                       py-2.5
                       text-xs
@@ -1083,7 +1083,7 @@ export default function MasterOutletPage() {
                       shadow-[0_10px_24px_rgba(24,53,45,0.16)]
                       transition-all
                       hover:-translate-y-0.5
-                      hover:bg-[#21473C]
+                      hover:bg-[var(--erp-tone-352840)]
                       disabled:cursor-not-allowed
                       disabled:opacity-50
                     "
@@ -1133,8 +1133,8 @@ const inputClass = `
   w-full
   rounded-2xl
   border
-  border-[#D9E6E0]
-  bg-[#F9FBFA]
+  border-[var(--erp-tone-e0dce3)]
+  bg-[var(--erp-panel-tone-faf9fb)]
   px-3.5
   text-xs
   font-medium
@@ -1142,10 +1142,10 @@ const inputClass = `
   outline-none
   transition-all
   placeholder:text-slate-400
-  focus:border-[#497F70]
+  focus:border-[var(--erp-tone-7a4e73)]
   focus:bg-white
   focus:ring-4
-  focus:ring-[#497F70]/8
+  focus:ring-[var(--erp-legacy-7a4e73)]/8
 `;
 
 // =============================================================
@@ -1201,7 +1201,7 @@ function SummaryCard({
 }) {
   const toneClass = {
     green:
-      "bg-[#EAF3EF] text-[#497F70]",
+      "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]",
     emerald:
       "bg-emerald-50 text-emerald-600",
     slate:
@@ -1211,7 +1211,7 @@ function SummaryCard({
   }[tone];
 
   return (
-    <div className="group relative overflow-hidden rounded-[24px] border border-[#DCE9E3] bg-white p-5 shadow-[0_10px_35px_rgba(24,53,45,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_15px_40px_rgba(24,53,45,0.07)]">
+    <div className="group relative overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3dfe6)] bg-card p-5 shadow-[0_10px_35px_rgba(24,53,45,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_15px_40px_rgba(24,53,45,0.07)]">
 
       <div className="flex items-start justify-between gap-3">
 
@@ -1233,7 +1233,7 @@ function SummaryCard({
           {label}
         </div>
 
-        <div className="mt-1 text-2xl font-bold tracking-tight text-[#18352D]">
+        <div className="mt-1 text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)]">
           {value}
         </div>
 
@@ -1264,7 +1264,7 @@ function OutletRow({
     outlet._count?.users || 0;
 
   return (
-    <tr className="group border-b border-[#EEF3F0] transition-colors last:border-0 hover:bg-[#FAFCFB]">
+    <tr className="group border-b border-[var(--erp-tone-f1eff2)] transition-colors last:border-0 hover:bg-[#FBFBFB]">
 
       {/* OUTLET */}
 
@@ -1272,7 +1272,7 @@ function OutletRow({
 
         <div className="flex items-center gap-3.5">
 
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-[#EAF3EF] text-[#497F70] transition-all duration-300 group-hover:bg-[#18352D] group-hover:text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] transition-all duration-300 group-hover:bg-[var(--erp-tone-281d30)] group-hover:text-white">
             <Store size={18} />
           </div>
 
@@ -1280,7 +1280,7 @@ function OutletRow({
 
             <div className="flex items-center gap-2">
 
-              <p className="truncate text-xs font-bold text-[#18352D]">
+              <p className="truncate text-xs font-bold text-[var(--erp-arb-281d30)]">
                 {outlet.name}
               </p>
 
@@ -1317,7 +1317,7 @@ function OutletRow({
 
           <MapPin
             size={14}
-            className="mt-0.5 shrink-0 text-[#497F70]"
+            className="mt-0.5 shrink-0 text-[var(--erp-legacy-7a4e73)]"
           />
 
           <div className="min-w-0">
@@ -1359,14 +1359,14 @@ function OutletRow({
 
       <td className="px-6 py-5 text-center">
 
-        <div className="inline-flex items-center gap-2 rounded-xl bg-[#F5F8F6] px-3 py-2">
+        <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-panel-tone-f7f6f7)] px-3 py-2">
 
           <UsersRound
             size={13}
-            className="text-[#497F70]"
+            className="text-[var(--erp-legacy-7a4e73)]"
           />
 
-          <span className="text-[10px] font-bold text-[#18352D]">
+          <span className="text-[10px] font-bold text-[var(--erp-arb-281d30)]">
             {adminCount}
           </span>
 
@@ -1410,13 +1410,13 @@ function OutletRow({
               justify-center
               rounded-xl
               border
-              border-[#DCE7E2]
-              bg-white
+              border-[var(--erp-tone-e2dee5)]
+              bg-card
               text-slate-400
               transition-all
               hover:border-[#BCD3C8]
-              hover:bg-[#EFF7F3]
-              hover:text-[#497F70]
+              hover:bg-[var(--erp-panel-tone-f3f2f4)]
+              hover:text-[var(--erp-legacy-7a4e73)]
             "
           >
             <Pencil size={14} />
@@ -1443,8 +1443,8 @@ function OutletRow({
               transition-all
               ${
                 outlet.active
-                  ? "border-red-100 bg-white text-red-400 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-                  : "border-emerald-100 bg-white text-emerald-500 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+                  ? "border-red-100 bg-card text-red-400 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                  : "border-emerald-100 bg-card text-emerald-500 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
               }
             `}
           >
@@ -1469,7 +1469,7 @@ function LoadingRows() {
       {[1, 2, 3, 4].map((item) => (
         <tr
           key={item}
-          className="border-b border-[#EEF3F0]"
+          className="border-b border-[var(--erp-tone-f1eff2)]"
         >
           <td
             colSpan={6}
@@ -1523,7 +1523,7 @@ function EmptyState({
 
           <div className="relative">
 
-            <div className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               {hasSearch ? (
                 <Search size={26} />
               ) : (
@@ -1540,7 +1540,7 @@ function EmptyState({
 
           </div>
 
-          <h3 className="mt-5 text-sm font-bold text-[#18352D]">
+          <h3 className="mt-5 text-sm font-bold text-[var(--erp-arb-281d30)]">
             {hasSearch
               ? "Outlet tidak ditemukan"
               : "Belum ada outlet"}
@@ -1558,7 +1558,7 @@ function EmptyState({
               <button
                 type="button"
                 onClick={onClear}
-                className="rounded-xl border border-[#DCE7E2] bg-white px-4 py-2.5 text-[10px] font-bold text-slate-600 transition hover:bg-[#F8FAF9]"
+                className="rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-4 py-2.5 text-[10px] font-bold text-slate-600 transition hover:bg-[var(--erp-panel-tone-f9f8fa)]"
               >
                 Reset Pencarian
               </button>
@@ -1568,7 +1568,7 @@ function EmptyState({
               <button
                 type="button"
                 onClick={onCreate}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-4 py-2.5 text-[10px] font-bold text-white transition hover:bg-[#3F6F62]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2.5 text-[10px] font-bold text-white transition hover:bg-[var(--erp-tone-6a4464)]"
               >
                 <Plus size={14} />
                 Tambah Outlet

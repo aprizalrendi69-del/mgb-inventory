@@ -180,14 +180,14 @@ function getStatusStyle(status: string, dark: boolean) {
 
   const styles: Record<string, string> = {
     APPROVED: dark
-      ? "bg-emerald-400/10 text-emerald-300 border-emerald-400/20"
-      : "bg-emerald-50 text-emerald-700 border-emerald-200",
+      ? "bg-purple-400/10 text-purple-300 border-purple-400/20"
+      : "bg-purple-50 text-purple-700 border-purple-200",
     RECEIVED: dark
-      ? "bg-emerald-400/10 text-emerald-300 border-emerald-400/20"
-      : "bg-emerald-50 text-emerald-700 border-emerald-200",
+      ? "bg-purple-400/10 text-purple-300 border-purple-400/20"
+      : "bg-purple-50 text-purple-700 border-purple-200",
     COMPLETED: dark
-      ? "bg-emerald-400/10 text-emerald-300 border-emerald-400/20"
-      : "bg-emerald-50 text-emerald-700 border-emerald-200",
+      ? "bg-purple-400/10 text-purple-300 border-purple-400/20"
+      : "bg-purple-50 text-purple-700 border-purple-200",
     DRAFT: dark
       ? "bg-amber-400/10 text-amber-300 border-amber-400/20"
       : "bg-amber-50 text-amber-700 border-amber-200",
@@ -217,7 +217,7 @@ function getStatusStyle(status: string, dark: boolean) {
   return (
     styles[normalized] ||
     (dark
-      ? "bg-[#17263a] text-slate-300 border-[#304258]"
+      ? "bg-[var(--erp-tone-302939)] text-slate-300 border-[var(--erp-tone-51445a)]"
       : "bg-slate-100 text-slate-600 border-slate-200")
   );
 }
@@ -317,11 +317,11 @@ function useDashboardTheme() {
 function getTheme(dark: boolean) {
   return {
     page: dark
-      ? "bg-[#071B17] text-slate-100"
-      : "bg-[#f3f7f5] text-slate-900",
+      ? "bg-[var(--erp-tone-18151e)] text-slate-100"
+      : "bg-[var(--erp-panel-tone-f5f3f6)] text-slate-900",
 
     header: dark
-      ? "border-[#245446]"
+      ? "border-[var(--erp-tone-514158)]"
       : "border-slate-200",
 
     muted: dark
@@ -333,11 +333,11 @@ function getTheme(dark: boolean) {
       : "text-slate-600",
 
     panel: dark
-      ? "border-[#245446] bg-[linear-gradient(145deg,#123A30,#0D2821)] shadow-[0_12px_35px_rgba(0,0,0,.32)]"
-      : "border-slate-200 bg-white shadow-[0_8px_30px_rgba(15,23,42,.045)]",
+      ? "border-[var(--erp-tone-514158)] bg-[linear-gradient(145deg,var(--erp-legacy-302939),var(--erp-legacy-292332))] shadow-[0_12px_35px_rgba(0,0,0,.32)]"
+      : "border-slate-200 bg-card shadow-[0_8px_30px_rgba(15,23,42,.045)]",
 
     panelAlt: dark
-      ? "border-[#245446] bg-[#0D2821]"
+      ? "border-[var(--erp-tone-514158)] bg-[var(--erp-tone-292332)]"
       : "border-slate-100 bg-slate-50",
 
     heading: dark
@@ -345,16 +345,16 @@ function getTheme(dark: boolean) {
       : "text-slate-900",
 
     line: dark
-      ? "border-[#245446]"
+      ? "border-[var(--erp-tone-514158)]"
       : "border-slate-200",
 
     subtle: dark
-      ? "bg-[#0D2821]"
+      ? "bg-[var(--erp-tone-292332)]"
       : "bg-slate-50",
 
     input: dark
-      ? "border-[#2B5B4D] bg-[#0D2821] text-slate-100"
-      : "border-slate-200 bg-white text-slate-800",
+      ? "border-[var(--erp-tone-5d4a64)] bg-[var(--erp-tone-292332)] text-slate-100"
+      : "border-slate-200 bg-card text-slate-800",
   };
 }
 
@@ -399,7 +399,7 @@ function ProfileAvatar({
 
   return (
     <div className="relative shrink-0">
-      <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-emerald-400/30 bg-gradient-to-br from-[#497F70] to-[#18352D] text-[10px] font-black text-white shadow-lg">
+      <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-purple-400/30 bg-gradient-to-br from-[var(--erp-tone-80618e)] to-[var(--erp-tone-302939)] text-[10px] font-black text-white shadow-lg">
         {photo && !imageError ? (
           <img
             src={photo}
@@ -413,7 +413,7 @@ function ProfileAvatar({
       </div>
 
       {online && (
-        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#17263a] bg-[#39d98a] shadow-[0_0_10px_rgba(57,217,138,.5)]" />
+        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[var(--erp-tone-302939)] bg-[var(--erp-tone-b995c7)] shadow-[0_0_10px_rgba(185,149,199,.5)]" />
       )}
     </div>
   );
@@ -475,15 +475,15 @@ function MetricCard({
 }) {
   const palette = {
     emerald: {
-      border: dark ? "border-[#438A70]" : "border-emerald-200",
+      border: dark ? "border-[var(--erp-tone-916b9c)]" : "border-purple-200",
       icon: dark
-        ? "bg-emerald-300/10 text-emerald-200"
-        : "bg-emerald-50 text-emerald-700",
-      value: dark ? "text-emerald-200" : "text-emerald-800",
-      line: dark ? "#FFD84D" : "#6EE7B7",
+        ? "bg-purple-300/10 text-purple-200"
+        : "bg-purple-50 text-purple-700",
+      value: dark ? "text-purple-200" : "text-purple-800",
+      line: dark ? "#FFD84D" : "var(--erp-legacy-c5a8d0)",
     },
     teal: {
-      border: dark ? "border-[#438A70]" : "border-teal-200",
+      border: dark ? "border-[var(--erp-tone-916b9c)]" : "border-teal-200",
       icon: dark
         ? "bg-teal-300/10 text-teal-200"
         : "bg-teal-50 text-teal-700",
@@ -491,7 +491,7 @@ function MetricCard({
       line: dark ? "#60A5FA" : "#5EEAD4",
     },
     blue: {
-      border: dark ? "border-[#438A70]" : "border-blue-200",
+      border: dark ? "border-[var(--erp-tone-916b9c)]" : "border-blue-200",
       icon: dark
         ? "bg-blue-300/10 text-blue-200"
         : "bg-blue-50 text-blue-700",
@@ -499,7 +499,7 @@ function MetricCard({
       line: dark ? "#38BDF8" : "#93C5FD",
     },
     amber: {
-      border: dark ? "border-[#438A70]" : "border-amber-200",
+      border: dark ? "border-[var(--erp-tone-916b9c)]" : "border-amber-200",
       icon: dark
         ? "bg-amber-300/10 text-amber-200"
         : "bg-amber-50 text-amber-700",
@@ -515,11 +515,11 @@ function MetricCard({
       className={`group relative min-h-[122px] overflow-hidden rounded-[19px] border p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${p.border} ${
   highlighted
     ? dark
-      ? "bg-[linear-gradient(145deg,#174437,#0D2821)] shadow-[0_0_24px_rgba(16,185,129,.15)]"
-      : "bg-gradient-to-br from-emerald-50 to-white shadow-[0_8px_28px_rgba(16,185,129,.08)]"
+      ? "bg-[linear-gradient(145deg,var(--erp-legacy-48384f),var(--erp-legacy-292332))] shadow-[0_0_24px_rgba(128,97,142,.15)]"
+      : "bg-gradient-to-br from-purple-50 to-white shadow-[0_8px_28px_rgba(128,97,142,.08)]"
     : dark
-      ? "bg-[linear-gradient(145deg,#123A30,#0D2821)] shadow-[0_12px_30px_rgba(0,0,0,.24)]"
-      : "bg-white shadow-[0_6px_22px_rgba(15,23,42,.035)]"
+      ? "bg-[linear-gradient(145deg,var(--erp-legacy-302939),var(--erp-legacy-292332))] shadow-[0_12px_30px_rgba(0,0,0,.24)]"
+      : "bg-card shadow-[0_6px_22px_rgba(15,23,42,.035)]"
 }`}
     >
       <div className="flex items-center justify-between gap-2">
@@ -669,14 +669,14 @@ function MovementChart({
     ].join(" ");
   };
 
-  const gridColor = dark ? "#31594E" : "#e2e8f0";
+  const gridColor = dark ? "#62536B" : "#e2e8f0";
   const labelColor = dark ? "#A7C4B8" : "#64748b";
-  const stockInColor = dark ? "#4ADEB5" : "#10b981";
+  const stockInColor = "var(--chart-1)";
   const stockOutColor = dark ? "#F6C66A" : "#3b82f6";
   const wasteColor = dark ? "#FB8295" : "#ef4444";
-  const tooltipBg = dark ? "#111d2e" : "#ffffff";
-  const tooltipBorder = dark ? "#34465c" : "#e2e8f0";
-  const tooltipText = dark ? "#f1f5f9" : "#0f172a";
+  const tooltipBg = "var(--erp-panel)";
+  const tooltipBorder = "var(--erp-line)";
+  const tooltipText = dark ? "#f1f5f9" : "var(--erp-tone-18151e)";
   const tooltipMuted = dark ? "#94a3b8" : "#64748b";
 
   const hovered =
@@ -689,7 +689,7 @@ function MovementChart({
     <div className="w-full">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className={`text-[10px] font-bold uppercase tracking-[.14em] ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
+          <p className={`text-[10px] font-bold uppercase tracking-[.14em] ${dark ? "text-purple-300" : "text-purple-700"}`}>
             Movement Trend
           </p>
           <p className={`mt-1 text-xs font-semibold ${dark ? "text-slate-300" : "text-slate-600"}`}>
@@ -722,7 +722,7 @@ function MovementChart({
       <div
         className={`overflow-x-auto rounded-[17px] border p-2 sm:p-3 ${
           dark
-            ? "border-[#304258] bg-[#0d1928]"
+            ? "border-[var(--erp-tone-51445a)] bg-[var(--erp-tone-18151e)]"
             : "border-slate-200 bg-gradient-to-b from-slate-50 to-white"
         }`}
       >
@@ -887,7 +887,7 @@ function MovementChart({
                     cx={x}
                     cy={getY(point.value)}
                     r={active ? 6 : 4}
-                    fill={dark ? "#0D2821" : "#ffffff"}
+                    fill={dark ? "var(--erp-legacy-292332)" : "#ffffff"}
                     stroke={point.color}
                     strokeWidth={active ? 3 : 2.5}
                     filter={active ? "url(#movementShadow)" : undefined}
@@ -987,8 +987,8 @@ function MovementChart({
             label: "Periode Terakhir",
             value: normalized[normalized.length - 1].stockIn,
             suffix: "masuk",
-            color: dark ? "text-emerald-200" : "text-emerald-800",
-            box: dark ? "border-emerald-400/20 bg-emerald-400/[.07]" : "border-emerald-100 bg-emerald-50/70",
+            color: dark ? "text-purple-200" : "text-purple-800",
+            box: dark ? "border-purple-400/20 bg-purple-400/[.07]" : "border-purple-100 bg-purple-50/70",
           },
           {
             label: "Barang Keluar",
@@ -1036,7 +1036,7 @@ function PurchaseChart({
   return (
     <div>
       <div className={`flex h-[190px] items-end gap-2 overflow-hidden rounded-b-lg border-b border-l px-2 pb-2 pt-3 ${
-        dark ? "border-[#34465c]" : "border-slate-300/20"
+        dark ? "border-[var(--erp-tone-5b4c63)]" : "border-slate-300/20"
       }`}>
         {items.length ? (
           items.map((item, index) => {
@@ -1050,7 +1050,7 @@ function PurchaseChart({
                 <div className="flex h-full w-full items-end justify-center">
                   <div
                     title={`${item.month}: ${formatCurrency(item.total)} · ${formatNumber(item.count)} transaksi`}
-                    className="relative w-[min(30px,78%)] rounded-t-lg bg-gradient-to-t from-emerald-700 via-emerald-500 to-teal-300 shadow-[0_0_14px_rgba(16,185,129,.15)] transition-all duration-300 group-hover:brightness-110"
+                    className="relative w-[min(30px,78%)] rounded-t-lg bg-gradient-to-t from-purple-700 via-purple-500 to-teal-300 shadow-[0_0_14px_rgba(128,97,142,.15)] transition-all duration-300 group-hover:brightness-110"
                     style={{
                       height: `${Math.max(3, percentage)}%`,
                     }}
@@ -1318,20 +1318,20 @@ export default function OutletDashboardPage() {
     return (
       <div className={`min-h-screen p-4 transition-colors duration-300 ${theme.page}`}>
         <div className="mx-auto max-w-[1840px]">
-          <div className={`h-16 animate-pulse rounded-2xl ${dark ? "bg-[#17263a]" : "bg-slate-200"}`} />
+          <div className={`h-16 animate-pulse rounded-2xl ${dark ? "bg-[var(--erp-tone-302939)]" : "bg-slate-200"}`} />
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className={`h-[125px] animate-pulse rounded-2xl ${dark ? "bg-[#17263a]" : "bg-slate-200"}`}
+                className={`h-[125px] animate-pulse rounded-2xl ${dark ? "bg-[var(--erp-tone-302939)]" : "bg-slate-200"}`}
               />
             ))}
           </div>
 
           <div className="mt-5 grid gap-4 xl:grid-cols-3">
-            <div className={`h-[480px] animate-pulse rounded-2xl xl:col-span-2 ${dark ? "bg-[#17263a]" : "bg-slate-200"}`} />
-            <div className={`h-[480px] animate-pulse rounded-2xl ${dark ? "bg-[#17263a]" : "bg-slate-200"}`} />
+            <div className={`h-[480px] animate-pulse rounded-2xl xl:col-span-2 ${dark ? "bg-[var(--erp-tone-302939)]" : "bg-slate-200"}`} />
+            <div className={`h-[480px] animate-pulse rounded-2xl ${dark ? "bg-[var(--erp-tone-302939)]" : "bg-slate-200"}`} />
           </div>
         </div>
       </div>
@@ -1362,7 +1362,7 @@ export default function OutletDashboardPage() {
             <button
               type="button"
               onClick={() => loadDashboard(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-purple-700"
             >
               <RefreshCw size={16} />
               Coba Lagi
@@ -1385,8 +1385,8 @@ export default function OutletDashboardPage() {
       <div
         className={`pointer-events-none fixed inset-0 ${
           dark
-            ? "bg-[radial-gradient(ellipse_at_48%_26%,rgba(16,185,129,.12),transparent_42%),radial-gradient(ellipse_at_5%_45%,rgba(45,212,191,.07),transparent_30%)]"
-            : "bg-[radial-gradient(ellipse_at_48%_0%,rgba(16,185,129,.07),transparent_45%)]"
+            ? "bg-[radial-gradient(ellipse_at_48%_26%,rgba(128,97,142,.12),transparent_42%),radial-gradient(ellipse_at_5%_45%,rgba(185,149,199,.07),transparent_30%)]"
+            : "bg-[radial-gradient(ellipse_at_48%_0%,rgba(128,97,142,.07),transparent_45%)]"
         }`}
       />
 
@@ -1401,7 +1401,7 @@ export default function OutletDashboardPage() {
             href="/dashboard"
             className="flex shrink-0 items-center gap-2.5"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/10 text-[10px] font-black tracking-tight text-emerald-500 shadow-[0_0_18px_rgba(16,185,129,.12)]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/10 text-[10px] font-black tracking-tight text-purple-500 shadow-[0_0_18px_rgba(128,97,142,.12)]">
               MGB
             </span>
 
@@ -1435,32 +1435,32 @@ export default function OutletDashboardPage() {
                   href={item.href}
                   aria-label={item.label}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[10px] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
+                  className={`group relative inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[10px] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 ${
                     active
                       ? dark
-                        ? "border-emerald-400/40 bg-gradient-to-br from-emerald-400/20 to-teal-400/10 text-emerald-100 shadow-[0_5px_18px_rgba(16,185,129,.12)]"
-                        : "border-emerald-300 bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-800 shadow-[0_5px_18px_rgba(16,185,129,.10)]"
+                        ? "border-purple-400/40 bg-gradient-to-br from-purple-400/20 to-teal-400/10 text-purple-100 shadow-[0_5px_18px_rgba(128,97,142,.12)]"
+                        : "border-purple-300 bg-gradient-to-br from-purple-50 to-teal-50 text-purple-800 shadow-[0_5px_18px_rgba(128,97,142,.10)]"
                       : dark
-                        ? "border-[#2B5B4D] bg-[#0D2821]/80 text-slate-300 shadow-sm hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-[#14392F] hover:text-emerald-100 hover:shadow-[0_7px_18px_rgba(0,0,0,.2)]"
-                        : "border-slate-200 bg-white text-slate-600 shadow-sm hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50/70 hover:text-emerald-800 hover:shadow-[0_7px_18px_rgba(15,23,42,.08)]"
+                        ? "border-[var(--erp-tone-5d4a64)] bg-[var(--erp-tone-292332)]/80 text-slate-300 shadow-sm hover:-translate-y-0.5 hover:border-purple-400/50 hover:bg-[var(--erp-tone-3b3043)] hover:text-purple-100 hover:shadow-[0_7px_18px_rgba(0,0,0,.2)]"
+                        : "border-slate-200 bg-card text-slate-600 shadow-sm hover:-translate-y-0.5 hover:border-purple-300 hover:bg-purple-50/70 hover:text-purple-800 hover:shadow-[0_7px_18px_rgba(15,23,42,.08)]"
                   }`}
                 >
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
                       active
                         ? dark
-                          ? "bg-emerald-300/15 text-emerald-200"
-                          : "bg-emerald-100 text-emerald-700"
+                          ? "bg-purple-300/15 text-purple-200"
+                          : "bg-purple-100 text-purple-700"
                         : dark
-                          ? "bg-[#183D32] text-slate-400 group-hover:bg-emerald-400/10 group-hover:text-emerald-200"
-                          : "bg-slate-100 text-slate-500 group-hover:bg-emerald-100 group-hover:text-emerald-700"
+                          ? "bg-[var(--erp-tone-3b3043)] text-slate-400 group-hover:bg-purple-400/10 group-hover:text-purple-200"
+                          : "bg-slate-100 text-slate-500 group-hover:bg-purple-100 group-hover:text-purple-700"
                     }`}
                   >
                     <Icon size={15} strokeWidth={2.2} />
                   </span>
                   <span>{item.label}</span>
                   {active && (
-                    <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,.65)]" />
+                    <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-purple-500 shadow-[0_0_8px_rgba(128,97,142,.65)]" />
                   )}
                 </Link>
               );
@@ -1486,8 +1486,8 @@ export default function OutletDashboardPage() {
               title="Refresh user online"
               className={`rounded-lg p-2 transition ${
                 dark
-                  ? "text-slate-400 hover:bg-[#24364b] hover:text-emerald-200"
-                  : "text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+                  ? "text-slate-400 hover:bg-[var(--erp-tone-3b3043)] hover:text-purple-200"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-purple-700"
               }`}
             >
               <Users className={`h-4 w-4 ${onlineLoading ? "animate-pulse" : ""}`} />
@@ -1500,8 +1500,8 @@ export default function OutletDashboardPage() {
               title="Refresh dashboard"
               className={`rounded-lg p-2 transition ${
                 dark
-                  ? "text-slate-400 hover:bg-[#24364b] hover:text-emerald-200"
-                  : "text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+                  ? "text-slate-400 hover:bg-[var(--erp-tone-3b3043)] hover:text-purple-200"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-purple-700"
               }`}
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
@@ -1567,7 +1567,7 @@ export default function OutletDashboardPage() {
           <Panel dark={dark} className="flex min-h-[490px] min-w-0 flex-col">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className={`text-[9px] font-black uppercase tracking-[.15em] ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
+                <p className={`text-[9px] font-black uppercase tracking-[.15em] ${dark ? "text-purple-300" : "text-purple-700"}`}>
                   Production Analytics
                 </p>
 
@@ -1583,7 +1583,7 @@ export default function OutletDashboardPage() {
               <div className="flex items-center gap-2">
                 <span className={`hidden rounded-lg border px-2 py-1 text-[9px] font-bold sm:inline-flex ${
                   dark
-                    ? "border-[#34465c] bg-[#111d2e] text-emerald-200"
+                    ? "border-[var(--erp-tone-5b4c63)] bg-[var(--erp-tone-292332)] text-purple-200"
                     : "border-slate-200 bg-slate-50 text-slate-600"
                 }`}>
                   {outletCode}
@@ -1595,8 +1595,8 @@ export default function OutletDashboardPage() {
                   title="Refresh"
                   className={`rounded-lg p-2 transition ${
                     dark
-                      ? "text-slate-400 hover:bg-[#24364b] hover:text-emerald-200"
-                      : "text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+                      ? "text-slate-400 hover:bg-[var(--erp-tone-3b3043)] hover:text-purple-200"
+                      : "text-slate-500 hover:bg-slate-100 hover:text-purple-700"
                   }`}
                 >
                   <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
@@ -1607,15 +1607,15 @@ export default function OutletDashboardPage() {
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className={`rounded-full border px-3 py-1.5 text-[9px] font-semibold ${
                 dark
-                  ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"
-                  : "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  ? "border-purple-400/20 bg-purple-400/10 text-purple-200"
+                  : "border-purple-200 bg-purple-50 text-purple-800"
               }`}>
                 Outlet Inventory
               </span>
 
               <span className={`rounded-full border px-3 py-1.5 text-[9px] ${
                 dark
-                  ? "border-[#34465c] text-slate-400"
+                  ? "border-[var(--erp-tone-5b4c63)] text-slate-400"
                   : "border-slate-200 text-slate-500"
               }`}>
                 {today}
@@ -1638,7 +1638,7 @@ export default function OutletDashboardPage() {
                 {
                   label: "Stock In",
                   value: stockIn,
-                  color: dark ? "text-emerald-200" : "text-emerald-700",
+                  color: dark ? "text-purple-200" : "text-purple-700",
                 },
                 {
                   label: "Stock Out",
@@ -1672,14 +1672,14 @@ export default function OutletDashboardPage() {
 
           <Panel dark={dark} className="flex min-h-[490px] min-w-0 flex-col">
             <div className="flex items-center justify-between">
-              <p className={`text-[9px] font-black uppercase tracking-[.13em] ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
+              <p className={`text-[9px] font-black uppercase tracking-[.13em] ${dark ? "text-purple-300" : "text-purple-700"}`}>
                 Supply Chain Status
               </p>
 
               <span className={`rounded-md border px-2 py-1 text-[8px] font-black ${
                 dark
-                  ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"
-                  : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  ? "border-purple-400/20 bg-purple-400/10 text-purple-200"
+                  : "border-purple-200 bg-purple-50 text-purple-700"
               }`}>
                 LIVE
               </span>
@@ -1706,7 +1706,7 @@ export default function OutletDashboardPage() {
                 <p className={`text-[9px] ${theme.muted}`}>
                   Total Purchase
                 </p>
-                <p className={`mt-1 text-lg font-black ${dark ? "text-emerald-200" : "text-emerald-700"}`}>
+                <p className={`mt-1 text-lg font-black ${dark ? "text-purple-200" : "text-purple-700"}`}>
                   {formatNumber(totalPurchase)}
                 </p>
               </div>
@@ -1726,14 +1726,14 @@ export default function OutletDashboardPage() {
                 <p className={`text-[9px] font-bold uppercase tracking-wider ${theme.muted}`}>
                   Purchase Completion
                 </p>
-                <p className={`text-[10px] font-black ${dark ? "text-emerald-200" : "text-emerald-700"}`}>
+                <p className={`text-[10px] font-black ${dark ? "text-purple-200" : "text-purple-700"}`}>
                   {purchaseCompletion.toFixed(1)}%
                 </p>
               </div>
 
-              <div className={`mt-2 h-2 overflow-hidden rounded-full ${dark ? "bg-[#29394d]" : "bg-slate-100"}`}>
+              <div className={`mt-2 h-2 overflow-hidden rounded-full ${dark ? "bg-[var(--erp-tone-483d50)]" : "bg-slate-100"}`}>
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-purple-500 to-teal-300 transition-all duration-500"
                   style={{ width: `${purchaseCompletion}%` }}
                 />
               </div>
@@ -1808,7 +1808,7 @@ export default function OutletDashboardPage() {
                   <p className={`mt-1 text-[27px] font-black leading-none ${theme.heading}`}>
                     {stockHealthPercent}%
                   </p>
-                  <p className={`mt-1 text-[8px] ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
+                  <p className={`mt-1 text-[8px] ${dark ? "text-purple-300" : "text-purple-700"}`}>
                     Healthy Items
                   </p>
                 </div>
@@ -1834,7 +1834,7 @@ export default function OutletDashboardPage() {
                 <p className={`text-[9px] font-black uppercase tracking-[.13em] ${theme.secondary}`}>
                   Task Queue
                 </p>
-                <ClipboardList size={16} className={dark ? "text-emerald-200" : "text-emerald-700"} />
+                <ClipboardList size={16} className={dark ? "text-purple-200" : "text-purple-700"} />
               </div>
 
               <div className="mt-4 space-y-4">
@@ -1854,8 +1854,8 @@ export default function OutletDashboardPage() {
                   {
                     label: "Goods Received",
                     count: totalReceipt,
-                    color: dark ? "text-emerald-200" : "text-emerald-700",
-                    border: "border-emerald-400",
+                    color: dark ? "text-purple-200" : "text-purple-700",
+                    border: "border-purple-400",
                   },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-2">
@@ -1887,9 +1887,9 @@ export default function OutletDashboardPage() {
                 </p>
 
                 <span className={`flex items-center gap-1 text-[8px] font-bold ${
-                  dark ? "text-emerald-200" : "text-emerald-700"
+                  dark ? "text-purple-200" : "text-purple-700"
                 }`}>
-                  <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-400" />
                   LIVE
                 </span>
               </div>
@@ -1953,8 +1953,8 @@ export default function OutletDashboardPage() {
                 href="/purchase"
                 className={`text-[9px] font-bold transition ${
                   dark
-                    ? "text-emerald-300 hover:text-emerald-100"
-                    : "text-emerald-700 hover:text-emerald-900"
+                    ? "text-purple-300 hover:text-purple-100"
+                    : "text-purple-700 hover:text-purple-900"
                 }`}
               >
                 View All <ChevronRight className="inline h-3 w-3" />
@@ -1966,7 +1966,7 @@ export default function OutletDashboardPage() {
                 <thead>
                   <tr className={`border-b text-[8px] uppercase tracking-wider ${
                     dark
-                      ? "border-[#34465c] text-slate-400"
+                      ? "border-[var(--erp-tone-5b4c63)] text-slate-400"
                       : "border-slate-200 text-slate-500"
                   }`}>
                     <th className="pb-3 font-bold">Document</th>
@@ -1983,8 +1983,8 @@ export default function OutletDashboardPage() {
                       key={purchase.id}
                       className={`border-b transition last:border-0 ${
                         dark
-                          ? "border-[#26384b] hover:bg-[#1d3045]"
-                          : "border-slate-100 hover:bg-emerald-50/50"
+                          ? "border-[var(--erp-tone-483d50)] hover:bg-[var(--erp-tone-3b3043)]"
+                          : "border-slate-100 hover:bg-purple-50/50"
                       }`}
                     >
                       <td className="py-3 pr-3">
@@ -2007,7 +2007,7 @@ export default function OutletDashboardPage() {
                       </td>
 
                       <td className={`py-3 text-right text-[10px] font-bold ${
-                        dark ? "text-emerald-200" : "text-emerald-800"
+                        dark ? "text-purple-200" : "text-purple-800"
                       }`}>
                         {formatCurrency(purchase.total)}
                       </td>
@@ -2047,7 +2047,7 @@ export default function OutletDashboardPage() {
 
               <Warehouse
                 size={19}
-                className={dark ? "text-emerald-300" : "text-emerald-700"}
+                className={dark ? "text-purple-300" : "text-purple-700"}
               />
             </div>
 
@@ -2057,17 +2057,17 @@ export default function OutletDashboardPage() {
                   Healthy Stock
                 </span>
                 <span className={`text-[10px] font-black ${
-                  dark ? "text-emerald-200" : "text-emerald-700"
+                  dark ? "text-purple-200" : "text-purple-700"
                 }`}>
                   {stockHealthPercent}%
                 </span>
               </div>
 
               <div className={`mt-2 h-2.5 overflow-hidden rounded-full ${
-                dark ? "bg-[#29394d]" : "bg-slate-100"
+                dark ? "bg-[var(--erp-tone-483d50)]" : "bg-slate-100"
               }`}>
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-teal-300 transition-all duration-700"
+                  className="h-full rounded-full bg-gradient-to-r from-purple-600 via-purple-400 to-teal-300 transition-all duration-700"
                   style={{ width: `${stockHealthPercent}%` }}
                 />
               </div>
@@ -2091,14 +2091,14 @@ export default function OutletDashboardPage() {
 
               <div className={`rounded-xl border p-3 ${
                 dark
-                  ? "border-emerald-400/15 bg-emerald-400/[.07]"
-                  : "border-emerald-100 bg-emerald-50"
+                  ? "border-purple-400/15 bg-purple-400/[.07]"
+                  : "border-purple-100 bg-purple-50"
               }`}>
-                <p className={`text-[8px] font-semibold ${dark ? "text-emerald-200/70" : "text-emerald-800"}`}>
+                <p className={`text-[8px] font-semibold ${dark ? "text-purple-200/70" : "text-purple-800"}`}>
                   Total Stock
                 </p>
                 <p className={`mt-1 text-xl font-black ${
-                  dark ? "text-emerald-200" : "text-emerald-800"
+                  dark ? "text-purple-200" : "text-purple-800"
                 }`}>
                   {formatNumber(totalStock)}
                 </p>
@@ -2124,7 +2124,7 @@ export default function OutletDashboardPage() {
                             Sent
                           </p>
                           <p className={`mt-0.5 text-[10px] font-bold ${
-                            dark ? "text-emerald-200" : "text-emerald-700"
+                            dark ? "text-purple-200" : "text-purple-700"
                           }`}>
                             {formatNumber(item.sent)}
                           </p>
@@ -2165,7 +2165,7 @@ export default function OutletDashboardPage() {
         <footer
           className={`mt-6 flex flex-wrap items-center justify-between gap-2 border-t py-4 text-[8px] ${
             dark
-              ? "border-[#26384b] text-slate-500"
+              ? "border-[var(--erp-tone-483d50)] text-slate-500"
               : "border-slate-200 text-slate-500"
           }`}
         >
@@ -2174,7 +2174,7 @@ export default function OutletDashboardPage() {
           </span>
 
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
             {outletName} ({outletCode}) · Operational Dashboard · {today}
           </span>
         </footer>
@@ -2195,17 +2195,17 @@ export default function OutletDashboardPage() {
 
   html:has([data-dashboard-theme="dark"]),
   body:has([data-dashboard-theme="dark"]) {
-    background: #071B17 !important;
+    background: var(--erp-tone-18151e) !important;
     color: #f1f5f9 !important;
     color-scheme: dark !important;
   }
 
   body:has([data-dashboard-theme="dark"]) > * {
-    background-color: #071B17;
+    background-color: var(--erp-tone-18151e);
   }
 
   [data-dashboard-theme="dark"] {
-    background-color: #071B17 !important;
+    background-color: var(--erp-tone-18151e) !important;
     color: #f1f5f9 !important;
     color-scheme: dark !important;
     isolation: isolate;
@@ -2216,7 +2216,7 @@ export default function OutletDashboardPage() {
      LIGHT BACKGROUND OVERRIDE
   ========================================== */
 
-  [data-dashboard-theme="dark"] .bg-white,
+  [data-dashboard-theme="dark"] .bg-card,
   [data-dashboard-theme="dark"] .bg-slate-50,
   [data-dashboard-theme="dark"] .bg-slate-100,
   [data-dashboard-theme="dark"] .bg-gray-50,
@@ -2225,14 +2225,14 @@ export default function OutletDashboardPage() {
   [data-dashboard-theme="dark"] .bg-neutral-100,
   [data-dashboard-theme="dark"] .bg-zinc-50,
   [data-dashboard-theme="dark"] .bg-zinc-100 {
-    background-color: #111d2e !important;
+    background-color: var(--erp-legacy-292332) !important;
     background-image: none;
   }
 
   /* Transparan putih */
   [data-dashboard-theme="dark"] [class*="bg-white/"],
-  [data-dashboard-theme="dark"] [class*="bg-white\\/"] {
-    background-color: rgb(17 29 46 / 85%) !important;
+  [data-dashboard-theme="dark"] [class*="bg-card\\/"] {
+    background-color: rgb(41 35 50 / 85%) !important;
   }
 
   /* ==========================================
@@ -2246,14 +2246,14 @@ export default function OutletDashboardPage() {
   [data-dashboard-theme="dark"] .from-gray-100,
   [data-dashboard-theme="dark"] .from-neutral-50,
   [data-dashboard-theme="dark"] .from-zinc-50 {
-    --tw-gradient-from: #17263a var(--tw-gradient-from-position) !important;
-    --tw-gradient-to: rgb(23 38 58 / 0%) var(--tw-gradient-to-position) !important;
+    --tw-gradient-from: var(--erp-legacy-302939) var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgb(48 41 57 / 0%) var(--tw-gradient-to-position) !important;
   }
 
   [data-dashboard-theme="dark"] .via-white,
   [data-dashboard-theme="dark"] .via-slate-50,
   [data-dashboard-theme="dark"] .via-gray-50 {
-    --tw-gradient-via: #142338 var(--tw-gradient-via-position) !important;
+    --tw-gradient-via: var(--erp-legacy-302939) var(--tw-gradient-via-position) !important;
   }
 
   [data-dashboard-theme="dark"] .to-white,
@@ -2263,7 +2263,7 @@ export default function OutletDashboardPage() {
   [data-dashboard-theme="dark"] .to-gray-100,
   [data-dashboard-theme="dark"] .to-neutral-50,
   [data-dashboard-theme="dark"] .to-zinc-50 {
-    --tw-gradient-to: #101b2b var(--tw-gradient-to-position) !important;
+    --tw-gradient-to: var(--erp-legacy-211c29) var(--tw-gradient-to-position) !important;
   }
 
   /* ==========================================
@@ -2279,7 +2279,7 @@ export default function OutletDashboardPage() {
   [data-dashboard-theme="dark"] .border-gray-200,
   [data-dashboard-theme="dark"] .border-neutral-100,
   [data-dashboard-theme="dark"] .border-zinc-100 {
-    border-color: #26384b !important;
+    border-color: var(--erp-legacy-483d50) !important;
   }
 
   /* ==========================================
@@ -2330,11 +2330,11 @@ export default function OutletDashboardPage() {
 
   [data-dashboard-theme="dark"] table th,
   [data-dashboard-theme="dark"] table td {
-    border-color: #26384b !important;
+    border-color: var(--erp-legacy-483d50) !important;
   }
 
   [data-dashboard-theme="dark"] table tbody tr:hover {
-    background-color: #1d3045 !important;
+    background-color: var(--erp-legacy-3b3043) !important;
   }
 
   /* ==========================================
@@ -2345,9 +2345,9 @@ export default function OutletDashboardPage() {
   [data-dashboard-theme="dark"] select,
   [data-dashboard-theme="dark"] textarea {
     color-scheme: dark;
-    background-color: #111d2e !important;
+    background-color: var(--erp-legacy-292332) !important;
     color: #f1f5f9 !important;
-    border-color: #34465c !important;
+    border-color: var(--erp-legacy-5b4c63) !important;
   }
 
   [data-dashboard-theme="dark"] input::placeholder,
@@ -2360,7 +2360,7 @@ export default function OutletDashboardPage() {
   ========================================== */
 
   [data-dashboard-theme="dark"] * {
-    scrollbar-color: #34465c #0d1928;
+    scrollbar-color: var(--erp-legacy-5b4c63) var(--erp-tone-18151e);
   }
 
   [data-dashboard-theme="dark"] *::-webkit-scrollbar {
@@ -2369,16 +2369,16 @@ export default function OutletDashboardPage() {
   }
 
   [data-dashboard-theme="dark"] *::-webkit-scrollbar-track {
-    background: #0d1928;
+    background: var(--erp-tone-18151e);
   }
 
   [data-dashboard-theme="dark"] *::-webkit-scrollbar-thumb {
-    background: #34465c;
+    background: var(--erp-legacy-5b4c63);
     border-radius: 20px;
   }
 
   [data-dashboard-theme="dark"] *::-webkit-scrollbar-thumb:hover {
-    background: #4b647f;
+    background: var(--erp-legacy-806d89);
   }
 
   /* ==========================================
@@ -2394,7 +2394,7 @@ export default function OutletDashboardPage() {
   ========================================== */
 
   [data-dashboard-theme="dark"] ::selection {
-    background-color: rgba(16, 185, 129, 0.3);
+    background-color: rgba(128, 97, 142, 0.3);
     color: #ffffff;
   }
 `}</style>

@@ -94,7 +94,7 @@ type MeApiResponse = {
 type Feedback = { type: "success" | "error"; message: string } | null;
 
 const panelClass =
-  "overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-[0_16px_48px_rgba(15,45,34,0.07)] dark:border-white/[0.09] dark:bg-[#111a16] dark:shadow-[0_18px_55px_rgba(0,0,0,0.24)]";
+  "overflow-hidden rounded-[24px] border border-slate-200/80 bg-card shadow-[0_16px_48px_rgba(15,45,34,0.07)] dark:border-white/[0.09] dark:bg-[var(--erp-tone-161318)] dark:shadow-[0_18px_55px_rgba(0,0,0,0.24)]";
 const mutedText = "text-slate-500 dark:text-slate-400";
 const subtleSurface =
   "border border-slate-200/80 bg-slate-50/90 dark:border-white/[0.08] dark:bg-white/[0.035]";
@@ -494,7 +494,7 @@ export default function PurchaseComments({
     <section className={panelClass}>
       <div className="h-[3px] bg-gradient-to-r from-emerald-200 via-emerald-500 to-teal-400 dark:from-emerald-950 dark:via-emerald-500 dark:to-teal-400" />
 
-      <header className="flex items-center justify-between gap-3 border-b border-slate-200/80 bg-gradient-to-r from-white via-emerald-50/50 to-white px-4 py-4 sm:px-5 dark:border-white/[0.08] dark:from-[#131e18] dark:via-[#14251c] dark:to-[#111a16]">
+      <header className="flex items-center justify-between gap-3 border-b border-slate-200/80 bg-gradient-to-r from-white via-emerald-50/50 to-white px-4 py-4 sm:px-5 dark:border-white/[0.08] dark:from-[var(--erp-tone-19151c)] dark:via-[var(--erp-tone-1d1722)] dark:to-[var(--erp-tone-161318)]">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-sm dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
             <MessageSquare size={19} strokeWidth={1.8} />
@@ -522,7 +522,7 @@ export default function PurchaseComments({
           disabled={loading}
           title="Muat ulang komentar"
           aria-label="Muat ulang komentar"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-emerald-400/30 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-card text-slate-600 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-emerald-400/30 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
         >
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
         </button>
@@ -545,7 +545,7 @@ export default function PurchaseComments({
         </div>
       )}
 
-      <div className="max-h-[460px] space-y-3 overflow-y-auto bg-slate-50/70 p-4 sm:p-5 dark:bg-[#0d1511]">
+      <div className="max-h-[460px] space-y-3 overflow-y-auto bg-slate-50/70 p-4 sm:p-5 dark:bg-[var(--erp-tone-110e14)]">
         {loading ? (
           <div className={`flex flex-col items-center justify-center rounded-2xl ${subtleSurface} py-12`}>
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
@@ -555,7 +555,7 @@ export default function PurchaseComments({
             <p className={`mt-1 text-[10px] ${mutedText}`}>Menyiapkan percakapan PO</p>
           </div>
         ) : comments.length === 0 ? (
-          <div className={`rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center dark:border-white/10 dark:bg-white/[0.02]`}>
+          <div className={`rounded-2xl border border-dashed border-slate-300 bg-card px-5 py-12 text-center dark:border-white/10 dark:bg-white/[0.02]`}>
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-300">
               <MessageSquare size={23} strokeWidth={1.7} />
             </div>
@@ -574,7 +574,7 @@ export default function PurchaseComments({
             return (
               <article
                 key={item.id}
-                className="group rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_18px_rgba(15,45,34,0.035)] transition duration-200 hover:border-emerald-200 hover:shadow-[0_10px_28px_rgba(15,45,34,0.07)] dark:border-white/[0.08] dark:bg-[#141f19] dark:shadow-none dark:hover:border-emerald-400/25"
+                className="group rounded-2xl border border-slate-200/90 bg-card p-4 shadow-[0_4px_18px_rgba(15,45,34,0.035)] transition duration-200 hover:border-emerald-200 hover:shadow-[0_10px_28px_rgba(15,45,34,0.07)] dark:border-white/[0.08] dark:bg-[var(--erp-tone-1a161d)] dark:shadow-none dark:hover:border-emerald-400/25"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -616,7 +616,7 @@ export default function PurchaseComments({
                   )}
                 </div>
 
-                <div className="mt-3 whitespace-pre-wrap break-words rounded-xl border border-slate-100 bg-slate-50/90 px-3.5 py-3 text-xs leading-[1.75] text-slate-700 dark:border-white/[0.05] dark:bg-[#0e1712] dark:text-slate-300">
+                <div className="mt-3 whitespace-pre-wrap break-words rounded-xl border border-slate-100 bg-slate-50/90 px-3.5 py-3 text-xs leading-[1.75] text-slate-700 dark:border-white/[0.05] dark:bg-[var(--erp-tone-131015)] dark:text-slate-300">
                   {renderCommentText(item.comment, item.mentions)}
                 </div>
 
@@ -642,12 +642,12 @@ export default function PurchaseComments({
 
       <form
         onSubmit={handleSubmit}
-        className="relative border-t border-slate-200/80 bg-white p-4 sm:p-5 dark:border-white/[0.08] dark:bg-[#111a16]"
+        className="relative border-t border-slate-200/80 bg-card p-4 sm:p-5 dark:border-white/[0.08] dark:bg-[var(--erp-tone-161318)]"
       >
         <div className="relative">
           {mentionOpen && (
             <div
-              className="absolute bottom-full left-0 right-0 z-[10020] mb-3 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_55px_rgba(15,45,34,0.18)] dark:border-white/10 dark:bg-[#17231c] dark:shadow-[0_20px_55px_rgba(0,0,0,0.45)]"
+              className="absolute bottom-full left-0 right-0 z-[10020] mb-3 overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-[0_20px_55px_rgba(15,45,34,0.18)] dark:border-white/10 dark:bg-[var(--erp-tone-1d1921)] dark:shadow-[0_20px_55px_rgba(0,0,0,0.45)]"
             >
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-slate-50 px-4 py-3 dark:border-white/[0.07] dark:bg-white/[0.035]">
                 <div className="flex items-center gap-2.5">
@@ -731,7 +731,7 @@ export default function PurchaseComments({
                 rows={3}
                 placeholder="Tulis komentar... ketik @ untuk mention user"
                 disabled={sending}
-                className="min-h-[88px] w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 pb-8 text-xs font-medium leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:bg-[#0d1511] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-[#101b15] dark:focus:ring-emerald-400/10"
+                className="min-h-[88px] w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 pb-8 text-xs font-medium leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:bg-[var(--erp-tone-110e14)] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-[var(--erp-tone-161219)] dark:focus:ring-emerald-400/10"
               />
               <div className="pointer-events-none absolute bottom-2.5 left-4 flex items-center gap-1.5 text-[9px] font-semibold text-slate-400 dark:text-slate-500">
                 <AtSign size={11} /> Ketik @ untuk mention
@@ -756,7 +756,7 @@ export default function PurchaseComments({
                 key={mention.id}
                 type="button"
                 onClick={() => removeSelectedMention(mention)}
-                className="group inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-emerald-800 transition hover:border-rose-200 hover:text-rose-600 dark:border-emerald-400/20 dark:bg-white/[0.04] dark:text-emerald-300 dark:hover:border-rose-400/20 dark:hover:text-rose-300"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-card px-2.5 py-1 text-[10px] font-semibold text-emerald-800 transition hover:border-rose-200 hover:text-rose-600 dark:border-emerald-400/20 dark:bg-white/[0.04] dark:text-emerald-300 dark:hover:border-rose-400/20 dark:hover:text-rose-300"
                 title="Hapus mention"
               >
                 <AtSign size={10} />
@@ -781,7 +781,7 @@ export default function PurchaseComments({
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-comment-title"
-            className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-white/10 dark:bg-[#17231c]"
+            className="w-full max-w-sm rounded-2xl border border-slate-200 bg-card p-5 shadow-2xl dark:border-white/10 dark:bg-[var(--erp-tone-1d1921)]"
           >
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-400/10 dark:text-rose-300">
               <Trash2 size={19} />

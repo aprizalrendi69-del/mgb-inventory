@@ -895,14 +895,24 @@ export async function POST(
                 purchase.purchaseDate
               );
 
+            // Tanggal mengikuti PO, jam mengikuti waktu transaksi WIB.
+            const now = new Date();
+            const wibClock = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+            const trxDate = new Date(purchase.purchaseDate);
+            trxDate.setUTCHours(
+              wibClock.getUTCHours() - 7,
+              wibClock.getUTCMinutes(),
+              wibClock.getUTCSeconds(),
+              wibClock.getUTCMilliseconds()
+            );
+
             pettyCash =
               await tx.pettyCash.create({
                 data: {
                   number:
                     pettyCashNumber,
 
-                  trxDate:
-                    purchase.purchaseDate,
+                  trxDate,
 
                   type:
                     PettyCashType.OUT,

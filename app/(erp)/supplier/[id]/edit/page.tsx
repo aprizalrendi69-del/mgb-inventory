@@ -51,16 +51,16 @@ const DEFAULT_FORM: SupplierForm = {
 const INPUT_CLASS = `
   w-full rounded-xl
   border border-slate-200
-  bg-white
+  bg-card
   py-3 pl-10 pr-3
   text-sm text-slate-900
   outline-none
   transition
   placeholder:text-slate-400
   hover:border-slate-300
-  focus:border-[#497F70]
+  focus:border-[var(--erp-tone-7a4e73)]
   focus:ring-4
-  focus:ring-[#497F70]/10
+  focus:ring-[var(--erp-legacy-7a4e73)]/10
   disabled:cursor-not-allowed
   disabled:bg-slate-50
 `;
@@ -68,15 +68,15 @@ const INPUT_CLASS = `
 const SELECT_CLASS = `
   w-full rounded-xl
   border border-slate-200
-  bg-white
+  bg-card
   py-3 pl-10 pr-10
   text-sm text-slate-900
   outline-none
   transition
   hover:border-slate-300
-  focus:border-[#497F70]
+  focus:border-[var(--erp-tone-7a4e73)]
   focus:ring-4
-  focus:ring-[#497F70]/10
+  focus:ring-[var(--erp-legacy-7a4e73)]/10
   disabled:cursor-not-allowed
   disabled:bg-slate-50
 `;
@@ -384,9 +384,9 @@ export default function EditSupplierPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7FAF9] p-6 md:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f9f8f9)] p-6 md:p-8">
         <div className="mx-auto max-w-4xl">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-card shadow-sm">
             <div className="border-b border-slate-100 p-6">
               <div className="h-6 w-48 animate-pulse rounded-lg bg-slate-100" />
               <div className="mt-3 h-4 w-80 animate-pulse rounded-lg bg-slate-100" />
@@ -415,7 +415,7 @@ export default function EditSupplierPage() {
   // =====================================================
 
   return (
-    <div className="min-h-screen bg-[#F7FAF9] px-4 py-6 md:px-8 md:py-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f9f8f9)] px-4 py-6 md:px-8 md:py-8">
       <div className="mx-auto max-w-4xl">
 
         {/* =================================================
@@ -434,7 +434,7 @@ export default function EditSupplierPage() {
                 items-center justify-center
                 rounded-2xl
                 border border-slate-200
-                bg-white
+                bg-card
                 text-slate-600
                 shadow-sm
                 transition
@@ -455,16 +455,16 @@ export default function EditSupplierPage() {
                     flex h-9 w-9 shrink-0
                     items-center justify-center
                     rounded-xl
-                    bg-[#E8F3EF]
+                    bg-[var(--erp-panel-tone-eeebf0)]
                   "
                 >
                   <Building2
                     size={19}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
                 </div>
 
-                <h1 className="truncate text-xl font-semibold tracking-tight text-[#18352D] md:text-2xl">
+                <h1 className="truncate text-xl font-semibold tracking-tight text-[var(--erp-arb-281d30)] md:text-2xl">
                   Edit Supplier
                 </h1>
               </div>
@@ -553,7 +553,7 @@ export default function EditSupplierPage() {
           className="
             overflow-hidden rounded-3xl
             border border-slate-200
-            bg-white
+            bg-card
             shadow-[0_10px_35px_rgba(15,23,42,0.05)]
           "
         >
@@ -570,12 +570,12 @@ export default function EditSupplierPage() {
                   flex h-10 w-10
                   items-center justify-center
                   rounded-xl
-                  bg-[#EEF6F3]
+                  bg-[var(--erp-panel-tone-f2f0f4)]
                 "
               >
                 <Building2
                   size={20}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
@@ -605,7 +605,7 @@ export default function EditSupplierPage() {
 
             <section>
               <div className="mb-4">
-                <h3 className="text-sm font-semibold text-[#18352D]">
+                <h3 className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
                   Identitas Supplier
                 </h3>
 
@@ -692,7 +692,7 @@ export default function EditSupplierPage() {
 
             <section>
               <div className="mb-4">
-                <h3 className="text-sm font-semibold text-[#18352D]">
+                <h3 className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
                   Kontak Supplier
                 </h3>
 
@@ -842,17 +842,17 @@ export default function EditSupplierPage() {
                       flex h-10 w-10
                       items-center justify-center
                       rounded-xl
-                      bg-[#EEF6F3]
+                      bg-[var(--erp-panel-tone-f2f0f4)]
                     "
                   >
                     <CreditCard
                       size={19}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-semibold text-[#18352D]">
+                    <h3 className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
                       Informasi Rekening
                     </h3>
 
@@ -868,8 +868,8 @@ export default function EditSupplierPage() {
               <div
                 className="
                   rounded-2xl
-                  border border-[#D7E9E2]
-                  bg-[#F7FBF9]
+                  border border-[var(--erp-tone-e0dce4)]
+                  bg-[var(--erp-panel-tone-f9f8fa)]
                   p-5
                 "
               >
@@ -1005,7 +1005,7 @@ export default function EditSupplierPage() {
 
             <section>
               <div className="mb-4">
-                <h3 className="text-sm font-semibold text-[#18352D]">
+                <h3 className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
                   Alamat
                 </h3>
 
@@ -1034,16 +1034,16 @@ export default function EditSupplierPage() {
                   className="
                     w-full resize-none rounded-xl
                     border border-slate-200
-                    bg-white
+                    bg-card
                     py-3 pl-10 pr-3
                     text-sm text-slate-900
                     outline-none
                     transition
                     placeholder:text-slate-400
                     hover:border-slate-300
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                     disabled:cursor-not-allowed
                     disabled:bg-slate-50
                   "
@@ -1059,10 +1059,10 @@ export default function EditSupplierPage() {
               <div
                 className="
                   overflow-hidden rounded-2xl
-                  border border-[#D7E9E2]
+                  border border-[var(--erp-tone-e0dce4)]
                   bg-gradient-to-br
-                  from-[#F0F8F5]
-                  to-[#F8FBFA]
+                  from-[var(--erp-tone-f4f3f5)]
+                  to-[var(--erp-tone-faf9fa)]
                 "
               >
                 <div className="p-5 md:p-6">
@@ -1073,19 +1073,19 @@ export default function EditSupplierPage() {
                         flex h-11 w-11 shrink-0
                         items-center justify-center
                         rounded-xl
-                        bg-white
+                        bg-card
                         shadow-sm
                       "
                     >
                       <Clock3
                         size={20}
-                        className="text-[#497F70]"
+                        className="text-[var(--erp-legacy-7a4e73)]"
                       />
                     </div>
 
                     <div className="min-w-0 flex-1">
 
-                      <h3 className="text-sm font-semibold text-[#18352D]">
+                      <h3 className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
                         Ketentuan Pembayaran
                       </h3>
 
@@ -1116,15 +1116,15 @@ export default function EditSupplierPage() {
                               className="
                                 w-32 rounded-xl
                                 border border-slate-200
-                                bg-white
+                                bg-card
                                 px-3 py-3
                                 text-sm font-semibold
                                 text-slate-900
                                 outline-none
                                 transition
-                                focus:border-[#497F70]
+                                focus:border-[var(--erp-tone-7a4e73)]
                                 focus:ring-4
-                                focus:ring-[#497F70]/10
+                                focus:ring-[var(--erp-legacy-7a4e73)]/10
                                 disabled:cursor-not-allowed
                                 disabled:bg-slate-50
                               "
@@ -1151,7 +1151,7 @@ export default function EditSupplierPage() {
 
                           {form.tempoDays === 0 ? (
                             <>
-                              <span className="font-semibold text-[#18352D]">
+                              <span className="font-semibold text-[var(--erp-arb-281d30)]">
                                 COD / Hari Ini
                               </span>
 
@@ -1162,7 +1162,7 @@ export default function EditSupplierPage() {
                             </>
                           ) : (
                             <>
-                              <span className="font-semibold text-[#18352D]">
+                              <span className="font-semibold text-[var(--erp-arb-281d30)]">
                                 Tempo {form.tempoDays} hari
                               </span>
 
@@ -1236,7 +1236,7 @@ export default function EditSupplierPage() {
                   gap-2
                   rounded-xl
                   border border-slate-200
-                  bg-white
+                  bg-card
                   px-4 py-2.5
                   text-sm font-medium
                   text-slate-600
@@ -1262,7 +1262,7 @@ export default function EditSupplierPage() {
                   hidden
                   rounded-xl
                   border border-slate-200
-                  bg-white
+                  bg-card
                   px-4 py-2.5
                   text-sm font-medium
                   text-slate-600
@@ -1287,13 +1287,13 @@ export default function EditSupplierPage() {
                   items-center justify-center
                   gap-2
                   rounded-xl
-                  bg-[#497F70]
+                  bg-[var(--erp-tone-7a4e73)]
                   px-5 py-2.5
                   text-sm font-semibold
                   text-white
                   shadow-sm
                   transition
-                  hover:bg-[#3F6F62]
+                  hover:bg-[var(--erp-tone-6a4464)]
                   hover:shadow-md
                   disabled:cursor-not-allowed
                   disabled:opacity-50

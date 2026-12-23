@@ -56,7 +56,7 @@ export default function OnlineUsers() {
   ).length;
 
   return (
-    <div className="rounded-[28px] border border-white bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
+    <div className="rounded-[28px] border border-white bg-card p-6 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50">
@@ -82,7 +82,7 @@ export default function OnlineUsers() {
           <button
             type="button"
             onClick={loadUsers}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-600"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-card text-slate-400 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-600"
             title="Refresh"
           >
             <RefreshCw className="h-4 w-4" />

@@ -1224,7 +1224,7 @@ export default function OutletBarangMasukDetailPage() {
           part.startsWith("@") ? (
             <span
               key={`${part}-${index}`}
-              className="font-extrabold text-[#497F70]"
+              className="font-extrabold text-[var(--erp-legacy-7a4e73)]"
             >
               {part}
             </span>
@@ -1257,7 +1257,7 @@ export default function OutletBarangMasukDetailPage() {
       return isMention ? (
         <span
           key={`${part}-${index}`}
-          className="font-extrabold text-[#497F70]"
+          className="font-extrabold text-[var(--erp-legacy-7a4e73)]"
         >
           {part}
         </span>
@@ -2225,11 +2225,11 @@ export default function OutletBarangMasukDetailPage() {
           type="button"
           onClick={handleReceive}
           disabled={receiving}
-          className="group relative inline-flex min-w-[210px] items-center justify-center gap-3 overflow-hidden rounded-2xl border border-white/20 bg-white px-5 py-3.5 text-left text-[#18352D] shadow-[0_12px_30px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F8FCFA] hover:shadow-[0_16px_38px_rgba(0,0,0,0.22)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+          className="group relative inline-flex min-w-[210px] items-center justify-center gap-3 overflow-hidden rounded-2xl border border-white/20 bg-card px-5 py-3.5 text-left text-[var(--erp-arb-281d30)] shadow-[0_12px_30px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--erp-panel-tone-faf9fb)] hover:shadow-[0_16px_38px_rgba(0,0,0,0.22)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
         >
-          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#497F70]/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--erp-tone-7a4e73)]/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#497F70] text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
             {receiving ? (
               <RefreshCw
                 size={18}
@@ -2241,7 +2241,7 @@ export default function OutletBarangMasukDetailPage() {
           </span>
 
           <span className="relative min-w-0">
-            <span className="block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#497F70]">
+            <span className="block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[var(--erp-legacy-7a4e73)]">
               {receiving
                 ? "Sedang diproses"
                 : "Penerimaan barang"}
@@ -2253,7 +2253,7 @@ export default function OutletBarangMasukDetailPage() {
           </span>
 
           {!receiving && (
-            <span className="relative ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EDF5F1] text-[#497F70] transition-transform duration-300 group-hover:translate-x-0.5">
+            <span className="relative ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)] transition-transform duration-300 group-hover:translate-x-0.5">
               <ArrowRight size={15} />
             </span>
           )}
@@ -2266,7 +2266,7 @@ export default function OutletBarangMasukDetailPage() {
         type="button"
         onClick={handleReceive}
         disabled={receiving}
-        className="group relative inline-flex min-w-[205px] items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[#497F70] to-[#3E6E61] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(73,127,112,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(73,127,112,0.3)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        className="group relative inline-flex min-w-[205px] items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-584666)] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(73,127,112,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(73,127,112,0.3)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
       >
         <span className="absolute inset-0 bg-white/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -2463,7 +2463,7 @@ export default function OutletBarangMasukDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[80vh] bg-[#F5F8F6] p-6 md:p-8">
+      <div className="min-h-[80vh] bg-[var(--erp-panel-tone-f7f6f7)] p-6 md:p-8">
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-6 h-8 w-64 animate-pulse rounded-lg bg-gray-200" />
 
@@ -2473,17 +2473,17 @@ export default function OutletBarangMasukDetailPage() {
             }).map((_, index) => (
               <div
                 key={index}
-                className="h-28 animate-pulse rounded-2xl border border-gray-200 bg-white"
+                className="h-28 animate-pulse rounded-2xl border border-gray-200 bg-card"
               />
             ))}
           </div>
 
-          <div className="mt-6 h-96 animate-pulse rounded-2xl border border-gray-200 bg-white" />
+          <div className="mt-6 h-96 animate-pulse rounded-2xl border border-gray-200 bg-card" />
 
           <div className="mt-6 flex items-center justify-center gap-3 text-sm text-gray-500">
             <RefreshCw
               size={17}
-              className="animate-spin text-[#497F70]"
+              className="animate-spin text-[var(--erp-legacy-7a4e73)]"
             />
             Memuat detail barang masuk...
           </div>
@@ -2498,7 +2498,7 @@ export default function OutletBarangMasukDetailPage() {
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[#F5F8F6] p-6 md:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f7)] p-6 md:p-8">
         <div className="mx-auto max-w-[900px]">
           <button
             type="button"
@@ -2507,22 +2507,22 @@ export default function OutletBarangMasukDetailPage() {
                 "/outlet/barang-masuk"
               )
             }
-            className="mb-5 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#497F70] transition hover:bg-white"
+            className="mb-5 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[var(--erp-legacy-7a4e73)] transition hover:bg-white"
           >
             <ArrowLeft size={17} />
             Kembali
           </button>
 
-          <div className="overflow-hidden rounded-3xl border border-[#DDE9E4] bg-white shadow-sm">
-            <div className="bg-gradient-to-br from-[#EDF6F1] to-white px-6 py-14 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#497F70]/10">
+          <div className="overflow-hidden rounded-3xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
+            <div className="bg-gradient-to-br from-[var(--erp-tone-f2f0f3)] to-white px-6 py-14 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)]/10">
                 <PackageCheck
                   size={30}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
-              <h2 className="mt-5 text-xl font-extrabold text-[#18352D]">
+              <h2 className="mt-5 text-xl font-extrabold text-[var(--erp-arb-281d30)]">
                 Data barang masuk tidak
                 ditemukan
               </h2>
@@ -2541,7 +2541,7 @@ export default function OutletBarangMasukDetailPage() {
                     "/outlet/barang-masuk"
                   )
                 }
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#3E6E61]"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-584666)]"
               >
                 Kembali ke Barang Masuk
                 <ChevronRight size={16} />
@@ -2558,7 +2558,7 @@ export default function OutletBarangMasukDetailPage() {
   // =====================================================
 
   return (
-    <div className="min-h-screen bg-[#F5F8F6]">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f7)]">
       <div className="mx-auto max-w-[1600px] p-5 md:p-7 lg:p-8">
 
         {/* BREADCRUMB */}
@@ -2570,22 +2570,22 @@ export default function OutletBarangMasukDetailPage() {
                 "/outlet/barang-masuk"
               )
             }
-            className="transition hover:text-[#497F70]"
+            className="transition hover:text-[var(--erp-legacy-7a4e73)]"
           >
             Barang Masuk
           </button>
 
           <ChevronRight size={13} />
 
-          <span className="text-[#497F70]">
+          <span className="text-[var(--erp-legacy-7a4e73)]">
             Detail
           </span>
         </div>
 
         {/* HERO HEADER */}
-        <div className="mb-6 overflow-hidden rounded-3xl border border-[#DCE9E3] bg-white shadow-[0_8px_30px_rgba(38,73,58,0.06)]">
+        <div className="mb-6 overflow-hidden rounded-3xl border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_8px_30px_rgba(38,73,58,0.06)]">
 
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#29483A] via-[#355F4F] to-[#497F70] px-6 py-7 text-white md:px-8 md:py-8">
+          <div className="relative overflow-hidden bg-gradient-to-br from-[var(--erp-tone-3a2e43)] via-[var(--erp-tone-4c3c58)] to-[var(--erp-tone-7a4e73)] px-6 py-7 text-white md:px-8 md:py-8">
 
             <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-white/5" />
             <div className="absolute -bottom-32 right-24 h-72 w-72 rounded-full bg-white/5" />
@@ -2654,7 +2654,7 @@ export default function OutletBarangMasukDetailPage() {
                     type="button"
                     onClick={executeCancelPurchase}
                     disabled={cancelling || receiving}
-                    className="group relative inline-flex min-w-[190px] items-center justify-center gap-3 overflow-hidden rounded-2xl border border-red-200 bg-white px-5 py-3.5 text-left text-red-700 shadow-[0_12px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-50 hover:shadow-[0_16px_38px_rgba(0,0,0,0.16)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                    className="group relative inline-flex min-w-[190px] items-center justify-center gap-3 overflow-hidden rounded-2xl border border-red-200 bg-card px-5 py-3.5 text-left text-red-700 shadow-[0_12px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-50 hover:shadow-[0_16px_38px_rgba(0,0,0,0.16)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                   >
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-red-500/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
@@ -2707,13 +2707,13 @@ export default function OutletBarangMasukDetailPage() {
           </div>
 
           {/* HERO META */}
-          <div className="grid divide-y border-t border-[#E8EFEB] md:grid-cols-4 md:divide-x md:divide-y-0">
+          <div className="grid divide-y border-t border-[var(--erp-tone-eceaed)] md:grid-cols-4 md:divide-x md:divide-y-0">
 
             <div className="flex items-center gap-3 px-6 py-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 <CalendarDays
                   size={17}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
@@ -2722,7 +2722,7 @@ export default function OutletBarangMasukDetailPage() {
                   Tanggal Transaksi
                 </p>
 
-                <p className="mt-0.5 text-sm font-bold text-[#18352D]">
+                <p className="mt-0.5 text-sm font-bold text-[var(--erp-arb-281d30)]">
                   {formatDate(
                     data.tanggal
                   )}
@@ -2731,10 +2731,10 @@ export default function OutletBarangMasukDetailPage() {
             </div>
 
             <div className="flex items-center gap-3 px-6 py-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 <Store
                   size={17}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
@@ -2743,7 +2743,7 @@ export default function OutletBarangMasukDetailPage() {
                   Outlet Tujuan
                 </p>
 
-                <p className="mt-0.5 truncate text-sm font-bold text-[#18352D]">
+                <p className="mt-0.5 truncate text-sm font-bold text-[var(--erp-arb-281d30)]">
                   {destinationOutlet?.name ||
                     "-"}
                 </p>
@@ -2756,17 +2756,17 @@ export default function OutletBarangMasukDetailPage() {
             </div>
 
             <div className="flex items-center gap-3 px-6 py-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 {data.sumber ===
                 "PURCHASE" ? (
                   <ShoppingCart
                     size={17}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
                 ) : (
                   <Truck
                     size={17}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
                 )}
               </div>
@@ -2779,7 +2779,7 @@ export default function OutletBarangMasukDetailPage() {
                     : "Outlet Asal"}
                 </p>
 
-                <p className="mt-0.5 truncate text-sm font-bold text-[#18352D]">
+                <p className="mt-0.5 truncate text-sm font-bold text-[var(--erp-arb-281d30)]">
                   {data.sumber ===
                   "PURCHASE"
                     ? data.supplier?.name ||
@@ -2800,10 +2800,10 @@ export default function OutletBarangMasukDetailPage() {
             </div>
 
             <div className="flex items-center gap-3 px-6 py-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 <ShieldCheck
                   size={17}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
@@ -2822,7 +2822,7 @@ export default function OutletBarangMasukDetailPage() {
 
         {/* SECURITY WARNING */}
         {!outletOwnershipValid && (
-          <div className="mb-6 overflow-hidden rounded-2xl border border-red-200 bg-white shadow-sm">
+          <div className="mb-6 overflow-hidden rounded-2xl border border-red-200 bg-card shadow-sm">
             <div className="flex items-start gap-4 border-l-4 border-red-500 bg-red-50 p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100">
                 <AlertTriangle
@@ -2854,21 +2854,21 @@ export default function OutletBarangMasukDetailPage() {
         {/* SUMMARY CARDS */}
         <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
 
-          <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
                 Qty Aktif
               </span>
 
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 <Package
                   size={17}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
             </div>
 
-            <p className="mt-4 text-2xl font-extrabold tracking-tight text-[#18352D]">
+            <p className="mt-4 text-2xl font-extrabold tracking-tight text-[var(--erp-arb-281d30)]">
               {formatNumber(totalQty)}
             </p>
 
@@ -2877,7 +2877,7 @@ export default function OutletBarangMasukDetailPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-emerald-100 bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
                 Diterima
@@ -2902,7 +2902,7 @@ export default function OutletBarangMasukDetailPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-orange-100 bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
                 Sisa
@@ -2927,7 +2927,7 @@ export default function OutletBarangMasukDetailPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-red-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-red-100 bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
                 Qty VOID
@@ -2952,21 +2952,21 @@ export default function OutletBarangMasukDetailPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm sm:col-span-2 xl:col-span-1">
+          <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm sm:col-span-2 xl:col-span-1">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
                 Nilai Diterima
               </span>
 
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 <CircleDot
                   size={17}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
             </div>
 
-            <p className="mt-4 truncate text-xl font-extrabold tracking-tight text-[#18352D]">
+            <p className="mt-4 truncate text-xl font-extrabold tracking-tight text-[var(--erp-arb-281d30)]">
               {formatCurrency(
                 totalReceivedValue
               )}
@@ -2979,18 +2979,18 @@ export default function OutletBarangMasukDetailPage() {
         </div>
 
         {/* PROGRESS */}
-        <div className="mb-6 rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm md:p-6">
+        <div className="mb-6 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm md:p-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EDF5F1]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f1eff3)]">
                   <PackageCheck
                     size={16}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
                 </div>
 
-                <h2 className="font-extrabold text-[#18352D]">
+                <h2 className="font-extrabold text-[var(--erp-arb-281d30)]">
                   Progress Penerimaan
                 </h2>
               </div>
@@ -3003,7 +3003,7 @@ export default function OutletBarangMasukDetailPage() {
             </div>
 
             <div className="text-left md:text-right">
-              <p className="text-2xl font-extrabold text-[#497F70]">
+              <p className="text-2xl font-extrabold text-[var(--erp-legacy-7a4e73)]">
                 {receiveProgress}%
               </p>
 
@@ -3017,9 +3017,9 @@ export default function OutletBarangMasukDetailPage() {
             </div>
           </div>
 
-          <div className="mt-5 h-3 overflow-hidden rounded-full bg-[#EAF0ED]">
+          <div className="mt-5 h-3 overflow-hidden rounded-full bg-[var(--erp-panel-tone-edebef)]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#497F70] to-[#6A9C8B] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[#6A9C8B] transition-all duration-500"
               style={{
                 width: `${receiveProgress}%`,
               }}
@@ -3042,14 +3042,14 @@ export default function OutletBarangMasukDetailPage() {
 
         {/* SOURCE / DESTINATION */}
         {data.sumber === "TRANSFER" && (
-          <div className="mb-6 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm md:p-6">
+          <div className="mb-6 rounded-2xl border border-blue-100 bg-card p-5 shadow-sm md:p-6">
             <div className="mb-5 flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-500">
                   Transfer Barang
                 </p>
 
-                <h2 className="mt-1 text-lg font-extrabold text-[#18352D]">
+                <h2 className="mt-1 text-lg font-extrabold text-[var(--erp-arb-281d30)]">
                   Alur Distribusi
                 </h2>
               </div>
@@ -3068,13 +3068,13 @@ export default function OutletBarangMasukDetailPage() {
             </div>
 
             <div className="flex flex-col gap-3 md:flex-row md:items-stretch">
-              <div className="flex-1 rounded-2xl border border-[#DDE9E4] bg-[#FAFCFB] p-5">
+              <div className="flex-1 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] p-5">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400">
                   <Truck size={14} />
                   Outlet Asal
                 </div>
 
-                <p className="mt-3 text-lg font-extrabold text-[#18352D]">
+                <p className="mt-3 text-lg font-extrabold text-[var(--erp-arb-281d30)]">
                   {sourceOutlet?.name ||
                     "-"}
                 </p>
@@ -3094,13 +3094,13 @@ export default function OutletBarangMasukDetailPage() {
                 </div>
               </div>
 
-              <div className="flex-1 rounded-2xl border border-[#DDE9E4] bg-[#FAFCFB] p-5">
+              <div className="flex-1 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] p-5">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400">
                   <Store size={14} />
                   Outlet Tujuan
                 </div>
 
-                <p className="mt-3 text-lg font-extrabold text-[#18352D]">
+                <p className="mt-3 text-lg font-extrabold text-[var(--erp-arb-281d30)]">
                   {destinationOutlet?.name ||
                     "-"}
                 </p>
@@ -3117,7 +3117,7 @@ export default function OutletBarangMasukDetailPage() {
         {/* STATUS INFORMATION */}
         <div className="mb-6 grid gap-4 lg:grid-cols-2">
           {data.sumber === "PURCHASE" && (
-            <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
               <div className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50">
                   <ShoppingCart
@@ -3132,7 +3132,7 @@ export default function OutletBarangMasukDetailPage() {
                   </p>
 
                   <div className="mt-1 flex flex-wrap items-center gap-2">
-                    <p className="font-extrabold text-[#18352D]">
+                    <p className="font-extrabold text-[var(--erp-arb-281d30)]">
                       {data.purchase
                         ?.number || "-"}
                     </p>
@@ -3170,9 +3170,9 @@ export default function OutletBarangMasukDetailPage() {
             </div>
           )}
 
-          <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 {alreadyReceived ? (
                   <CheckCircle2
                     size={19}
@@ -3181,7 +3181,7 @@ export default function OutletBarangMasukDetailPage() {
                 ) : (
                   <Clock3
                     size={19}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
                 )}
               </div>
@@ -3210,7 +3210,7 @@ export default function OutletBarangMasukDetailPage() {
         </div>
 
         {data.sumber === "PURCHASE" && !alreadyReceived && isTempoPurchase && (
-          <section className="mb-6 rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm dark:border-emerald-900 dark:bg-[#10291f]">
+          <section className="mb-6 rounded-2xl border border-emerald-200 bg-card p-5 shadow-sm dark:border-emerald-900 dark:bg-[var(--erp-tone-1d1623)]">
             <h2 className="text-lg font-bold text-emerald-900 dark:text-emerald-100">Dasar Penghitungan Tempo</h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-emerald-200">Tanggal input penerimaan tidak digunakan sebagai awal tempo.</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -3226,7 +3226,7 @@ export default function OutletBarangMasukDetailPage() {
               <label className="mt-4 block text-sm font-semibold">
                 Tanggal Tukar Faktur (opsional)
                 <input type="date" value={invoiceExchangeDate} onChange={(e) => setInvoiceExchangeDate(e.target.value)}
-                  className="mt-2 block rounded-xl border border-emerald-300 bg-white p-3 text-slate-900 dark:border-emerald-800 dark:bg-[#071b14] dark:text-emerald-100" />
+                  className="mt-2 block rounded-xl border border-emerald-300 bg-card p-3 text-slate-900 dark:border-emerald-800 dark:bg-[var(--erp-tone-110d15)] dark:text-emerald-100" />
                 <span className="mt-1 block text-xs font-normal">Jika belum ditukar, catat kemudian melalui Purchase Payable.</span>
               </label>
             )}
@@ -3236,7 +3236,7 @@ export default function OutletBarangMasukDetailPage() {
         {/* INVOICE SUPPLIER */}
         {data.sumber === "PURCHASE" &&
           !alreadyReceived && (
-            <div className="mb-6 overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-sm">
+            <div className="mb-6 overflow-hidden rounded-2xl border border-purple-200 bg-card shadow-sm">
               <div className="border-l-4 border-purple-500 bg-gradient-to-r from-purple-50 to-white p-5 md:p-6">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex items-start gap-4">
@@ -3252,7 +3252,7 @@ export default function OutletBarangMasukDetailPage() {
                         Invoice Supplier
                       </p>
 
-                      <h3 className="mt-1 text-base font-extrabold text-[#18352D]">
+                      <h3 className="mt-1 text-base font-extrabold text-[var(--erp-arb-281d30)]">
                         Nomor Invoice Supplier
                       </h3>
 
@@ -3318,7 +3318,7 @@ export default function OutletBarangMasukDetailPage() {
                       }
                       placeholder="Contoh: INV/ABC/2026/00123"
                       maxLength={100}
-                      className="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-bold text-[#18352D] shadow-sm outline-none transition placeholder:text-gray-300 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 disabled:cursor-not-allowed disabled:bg-gray-100"
+                      className="w-full rounded-xl border border-purple-200 bg-card px-4 py-3 text-sm font-bold text-[var(--erp-arb-281d30)] shadow-sm outline-none transition placeholder:text-gray-300 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 disabled:cursor-not-allowed disabled:bg-gray-100"
                     />
 
                     <div className="mt-2 flex items-start gap-1.5">
@@ -3353,7 +3353,7 @@ export default function OutletBarangMasukDetailPage() {
         {data.sumber === "PURCHASE" &&
           alreadyReceived &&
           invoiceNumberTrimmed && (
-            <div className="mb-6 overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-sm">
+            <div className="mb-6 overflow-hidden rounded-2xl border border-purple-200 bg-card shadow-sm">
               <div className="border-l-4 border-purple-500 bg-gradient-to-r from-purple-50 to-white p-5 md:p-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-4">
@@ -3369,7 +3369,7 @@ export default function OutletBarangMasukDetailPage() {
                         Invoice Supplier
                       </p>
 
-                      <h3 className="mt-1 text-base font-extrabold text-[#18352D]">
+                      <h3 className="mt-1 text-base font-extrabold text-[var(--erp-arb-281d30)]">
                         Invoice sudah tercatat
                       </h3>
 
@@ -3380,12 +3380,12 @@ export default function OutletBarangMasukDetailPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-purple-100 bg-white px-4 py-3">
+                  <div className="rounded-xl border border-purple-100 bg-card px-4 py-3">
                     <p className="text-[9px] font-extrabold uppercase tracking-wider text-gray-400">
                       No. Invoice
                     </p>
 
-                    <p className="mt-1 break-all font-mono text-sm font-extrabold text-[#18352D]">
+                    <p className="mt-1 break-all font-mono text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                       {invoiceNumberTrimmed}
                     </p>
                   </div>
@@ -3398,7 +3398,7 @@ export default function OutletBarangMasukDetailPage() {
         {data.sumber === "PURCHASE" &&
           isTempoPurchase &&
           purchasePayable && (
-            <div className="mb-6 overflow-hidden rounded-2xl border border-orange-200 bg-white shadow-sm">
+            <div className="mb-6 overflow-hidden rounded-2xl border border-orange-200 bg-card shadow-sm">
               <div className="border-l-4 border-orange-500 bg-gradient-to-r from-orange-50 to-white p-5 md:p-6">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex items-start gap-4">
@@ -3414,7 +3414,7 @@ export default function OutletBarangMasukDetailPage() {
                         Hutang Supplier
                       </p>
 
-                      <h3 className="mt-1 text-base font-extrabold text-[#18352D]">
+                      <h3 className="mt-1 text-base font-extrabold text-[var(--erp-arb-281d30)]">
                         Invoice Supplier
                       </h3>
 
@@ -3429,19 +3429,19 @@ export default function OutletBarangMasukDetailPage() {
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2 lg:min-w-[520px]">
-                    <div className="rounded-xl border border-orange-100 bg-white p-4">
+                    <div className="rounded-xl border border-orange-100 bg-card p-4">
                       <p className="text-[9px] font-extrabold uppercase tracking-wider text-gray-400">
                         No. Invoice
                       </p>
 
-                      <p className="mt-1 break-all font-mono text-sm font-extrabold text-[#18352D]">
+                      <p className="mt-1 break-all font-mono text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                         {
                           purchasePayable.invoiceNumber
                         }
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-orange-100 bg-white p-4">
+                    <div className="rounded-xl border border-orange-100 bg-card p-4">
                       <p className="text-[9px] font-extrabold uppercase tracking-wider text-gray-400">
                         Status Hutang
                       </p>
@@ -3452,19 +3452,19 @@ export default function OutletBarangMasukDetailPage() {
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-orange-100 bg-white p-4">
+                    <div className="rounded-xl border border-orange-100 bg-card p-4">
                       <p className="text-[9px] font-extrabold uppercase tracking-wider text-gray-400">
                         Nilai Hutang
                       </p>
 
-                      <p className="mt-1 text-sm font-extrabold text-[#18352D]">
+                      <p className="mt-1 text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                         {formatCurrency(
                           purchasePayable.amount
                         )}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-orange-100 bg-white p-4">
+                    <div className="rounded-xl border border-orange-100 bg-card p-4">
                       <p className="text-[9px] font-extrabold uppercase tracking-wider text-gray-400">
                         Outstanding
                       </p>
@@ -3477,12 +3477,12 @@ export default function OutletBarangMasukDetailPage() {
                     </div>
 
                     {purchasePayable.dueDate && (
-                      <div className="rounded-xl border border-orange-100 bg-white p-4 sm:col-span-2">
+                      <div className="rounded-xl border border-orange-100 bg-card p-4 sm:col-span-2">
                         <p className="text-[9px] font-extrabold uppercase tracking-wider text-gray-400">
                           Jatuh Tempo
                         </p>
 
-                        <p className="mt-1 text-sm font-extrabold text-[#18352D]">
+                        <p className="mt-1 text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                           {formatDate(
                             purchasePayable.dueDate
                           )}
@@ -3497,7 +3497,7 @@ export default function OutletBarangMasukDetailPage() {
 
         {/* VOID WARNING */}
         {voidedItems.length > 0 && (
-          <div className="mb-6 overflow-hidden rounded-2xl border border-red-200 bg-white shadow-sm">
+          <div className="mb-6 overflow-hidden rounded-2xl border border-red-200 bg-card shadow-sm">
             <div className="flex items-start gap-4 border-l-4 border-red-500 bg-gradient-to-r from-red-50 to-white p-5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100">
                 <Ban
@@ -3526,14 +3526,14 @@ export default function OutletBarangMasukDetailPage() {
                 </p>
 
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <span className="rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-bold text-red-700">
+                  <span className="rounded-lg border border-red-200 bg-card px-3 py-1.5 text-xs font-bold text-red-700">
                     Qty VOID:{" "}
                     {formatNumber(
                       totalVoidQty
                     )}
                   </span>
 
-                  <span className="rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-bold text-red-700">
+                  <span className="rounded-lg border border-red-200 bg-card px-3 py-1.5 text-xs font-bold text-red-700">
                     Nilai VOID:{" "}
                     {formatCurrency(
                       totalVoidValue
@@ -3686,19 +3686,19 @@ export default function OutletBarangMasukDetailPage() {
         )}
 
         {/* ITEMS */}
-        <div className="overflow-hidden rounded-3xl border border-[#DDE9E4] bg-white shadow-[0_8px_30px_rgba(38,73,58,0.05)]">
-          <div className="border-b border-[#E7EEEA] px-5 py-5 md:px-6">
+        <div className="overflow-hidden rounded-3xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_8px_30px_rgba(38,73,58,0.05)]">
+          <div className="border-b border-[var(--erp-tone-ebe9ec)] px-5 py-5 md:px-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F1]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                     <Package
                       size={17}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
                   </div>
 
-                  <h2 className="font-extrabold text-[#18352D]">
+                  <h2 className="font-extrabold text-[var(--erp-arb-281d30)]">
                     Detail Barang
                   </h2>
                 </div>
@@ -3712,7 +3712,7 @@ export default function OutletBarangMasukDetailPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-xl border border-[#DDE9E4] bg-[#F8FAF9] px-3 py-2 text-xs font-bold text-gray-600">
+                <span className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 py-2 text-xs font-bold text-gray-600">
                   {data.items.length} total item
                 </span>
 
@@ -3728,29 +3728,29 @@ export default function OutletBarangMasukDetailPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1150px] text-sm">
-              <thead className="sticky top-0 z-10 bg-[#F5F8F6]">
-                <tr className="border-b border-[#E1EBE6]">
-                  <th className="px-5 py-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-[#527065]">
+              <thead className="sticky top-0 z-10 bg-[var(--erp-panel-tone-f7f6f7)]">
+                <tr className="border-b border-[var(--erp-tone-e6e3e9)]">
+                  <th className="px-5 py-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-[#6D5569]">
                     No
                   </th>
 
-                  <th className="px-5 py-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-[#527065]">
+                  <th className="px-5 py-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-[#6D5569]">
                     Barang
                   </th>
 
-                  <th className="px-5 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#527065]">
+                  <th className="px-5 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#6D5569]">
                     Qty Kirim
                   </th>
 
-                  <th className="px-5 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#527065]">
+                  <th className="px-5 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#6D5569]">
                     Qty Diterima
                   </th>
 
-                  <th className="px-5 py-4 text-right text-[11px] font-extrabold uppercase tracking-wider text-[#527065]">
+                  <th className="px-5 py-4 text-right text-[11px] font-extrabold uppercase tracking-wider text-[#6D5569]">
                     Harga
                   </th>
 
-                  <th className="px-5 py-4 text-right text-[11px] font-extrabold uppercase tracking-wider text-[#527065]">
+                  <th className="px-5 py-4 text-right text-[11px] font-extrabold uppercase tracking-wider text-[#6D5569]">
                     Subtotal
                   </th>
                 </tr>
@@ -3822,7 +3822,7 @@ export default function OutletBarangMasukDetailPage() {
                           className={
                             isVoided
                               ? "border-b border-red-200 bg-red-50/80"
-                              : "border-b border-[#EDF2EF] transition hover:bg-[#FAFCFB]"
+                              : "border-b border-[var(--erp-tone-f0eef1)] transition hover:bg-[#FBFBFB]"
                           }
                         >
                           <td className="px-5 py-5 align-top">
@@ -3848,7 +3848,7 @@ export default function OutletBarangMasukDetailPage() {
                                 className={
                                   isVoided
                                     ? "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600"
-                                    : "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF5F1] text-[#497F70]"
+                                    : "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]"
                                 }
                               >
                                 {isVoided ? (
@@ -3868,7 +3868,7 @@ export default function OutletBarangMasukDetailPage() {
                                     className={
                                       isVoided
                                         ? "font-extrabold text-red-700 line-through"
-                                        : "font-extrabold text-[#18352D]"
+                                        : "font-extrabold text-[var(--erp-arb-281d30)]"
                                     }
                                   >
                                     {
@@ -3887,7 +3887,7 @@ export default function OutletBarangMasukDetailPage() {
                                     className={
                                       isVoided
                                         ? "font-mono text-xs font-bold text-red-500 line-through"
-                                        : "font-mono text-xs font-semibold text-[#497F70]"
+                                        : "font-mono text-xs font-semibold text-[var(--erp-legacy-7a4e73)]"
                                     }
                                   >
                                     {
@@ -3915,7 +3915,7 @@ export default function OutletBarangMasukDetailPage() {
                                 </div>
 
                                 {isVoided && (
-                                  <div className="mt-3 max-w-md rounded-xl border border-red-200 bg-white p-3">
+                                  <div className="mt-3 max-w-md rounded-xl border border-red-200 bg-card p-3">
                                     <div className="flex items-center gap-2">
                                       <Ban
                                         size={14}
@@ -3985,7 +3985,7 @@ export default function OutletBarangMasukDetailPage() {
                               className={
                                 isVoided
                                   ? "font-extrabold text-red-600 line-through"
-                                  : "font-extrabold text-[#18352D]"
+                                  : "font-extrabold text-[var(--erp-arb-281d30)]"
                               }
                             >
                               {formatNumber(
@@ -4064,7 +4064,7 @@ export default function OutletBarangMasukDetailPage() {
                                       disabled={
                                         receiving
                                       }
-                                      className="w-28 rounded-xl border border-[#CFE0D8] bg-white px-3 py-2.5 text-center font-extrabold text-[#18352D] shadow-sm outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 disabled:cursor-not-allowed disabled:bg-gray-100"
+                                      className="w-28 rounded-xl border border-[var(--erp-tone-d8d3dc)] bg-card px-3 py-2.5 text-center font-extrabold text-[var(--erp-arb-281d30)] shadow-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:cursor-not-allowed disabled:bg-gray-100"
                                     />
                                   </div>
 
@@ -4118,14 +4118,14 @@ export default function OutletBarangMasukDetailPage() {
                                     }
                                     disabled={savingPriceId === item.id}
                                     aria-label={`Harga ${item.barang.name}`}
-                                    className="w-full rounded-xl border border-[#CFE0D8] bg-white py-2.5 pl-9 pr-3 text-right text-xs font-extrabold text-[#18352D] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 disabled:bg-gray-100"
+                                    className="w-full rounded-xl border border-[var(--erp-tone-d8d3dc)] bg-card py-2.5 pl-9 pr-3 text-right text-xs font-extrabold text-[var(--erp-arb-281d30)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:bg-gray-100"
                                   />
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => saveItemPrice(item)}
                                   disabled={savingPriceId === item.id}
-                                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#18352D] px-3 py-2 text-[10px] font-extrabold text-white shadow-sm transition hover:bg-[#497F70] disabled:cursor-not-allowed disabled:opacity-60"
+                                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-tone-281d30)] px-3 py-2 text-[10px] font-extrabold text-white shadow-sm transition hover:bg-[var(--erp-tone-7a4e73)] disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                   {savingPriceId === item.id ? (
                                     <Loader2 size={12} className="animate-spin" />
@@ -4156,7 +4156,7 @@ export default function OutletBarangMasukDetailPage() {
                                 </span>
                               </div>
                             ) : (
-                              <span className="font-extrabold text-[#18352D]">
+                              <span className="font-extrabold text-[var(--erp-arb-281d30)]">
                                 {formatCurrency(
                                   subtotal
                                 )}
@@ -4171,15 +4171,15 @@ export default function OutletBarangMasukDetailPage() {
               </tbody>
 
               <tfoot>
-                <tr className="bg-[#F5F8F6]">
+                <tr className="bg-[var(--erp-panel-tone-f7f6f7)]">
                   <td
                     colSpan={2}
-                    className="px-5 py-5 text-right text-xs font-extrabold uppercase tracking-wider text-[#527065]"
+                    className="px-5 py-5 text-right text-xs font-extrabold uppercase tracking-wider text-[#6D5569]"
                   >
                     Total Barang Aktif
                   </td>
 
-                  <td className="px-5 py-5 text-center font-extrabold text-[#18352D]">
+                  <td className="px-5 py-5 text-center font-extrabold text-[var(--erp-arb-281d30)]">
                     {formatNumber(totalQty)}
                   </td>
 
@@ -4191,7 +4191,7 @@ export default function OutletBarangMasukDetailPage() {
                     —
                   </td>
 
-                  <td className="px-5 py-5 text-right font-extrabold text-[#18352D]">
+                  <td className="px-5 py-5 text-right font-extrabold text-[var(--erp-arb-281d30)]">
                     {formatCurrency(
                       totalValue
                     )}
@@ -4237,12 +4237,12 @@ export default function OutletBarangMasukDetailPage() {
 
         {/* FINANCIAL SUMMARY */}
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
-          <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">
               Nilai Barang Aktif
             </p>
 
-            <p className="mt-2 text-xl font-extrabold text-[#18352D]">
+            <p className="mt-2 text-xl font-extrabold text-[var(--erp-arb-281d30)]">
               {formatCurrency(
                 totalValue
               )}
@@ -4253,7 +4253,7 @@ export default function OutletBarangMasukDetailPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-emerald-100 bg-card p-5 shadow-sm">
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">
               Nilai Barang Diterima
             </p>
@@ -4269,7 +4269,7 @@ export default function OutletBarangMasukDetailPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-red-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-red-100 bg-card p-5 shadow-sm">
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">
               Nilai Item VOID
             </p>
@@ -4290,7 +4290,7 @@ export default function OutletBarangMasukDetailPage() {
         {/* =====================================================
             PREMIUM DISCUSSION
             ===================================================== */}
-        <section className="mb-6 overflow-hidden rounded-[26px] border border-emerald-100/80 bg-white shadow-[0_18px_55px_rgba(15,55,39,0.07)] transition-colors dark:border-emerald-900/60 dark:bg-[#101B17] dark:shadow-[0_18px_55px_rgba(0,0,0,0.22)]">
+        <section className="mb-6 overflow-hidden rounded-[26px] border border-emerald-100/80 bg-card shadow-[0_18px_55px_rgba(15,55,39,0.07)] transition-colors dark:border-emerald-900/60 dark:bg-[var(--erp-tone-161219)] dark:shadow-[0_18px_55px_rgba(0,0,0,0.22)]">
           {/* Discussion header */}
           <div className="relative isolate overflow-hidden border-b border-emerald-100/80 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.13),transparent_38%),linear-gradient(135deg,#F7FCF9_0%,#FFFFFF_52%,#EFF8F3_100%)] px-5 py-5 dark:border-emerald-900/60 dark:bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.13),transparent_38%),linear-gradient(135deg,#14251E_0%,#101B17_55%,#14271F_100%)] md:px-7 md:py-6">
             <div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full border border-emerald-600/10 dark:border-emerald-300/10" />
@@ -4303,7 +4303,7 @@ export default function OutletBarangMasukDetailPage() {
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-black tracking-tight text-[#18352D] dark:text-emerald-50 md:text-lg">
+                    <h2 className="text-base font-black tracking-tight text-[var(--erp-arb-281d30)] dark:text-emerald-50 md:text-lg">
                       Diskusi Transaksi
                     </h2>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/90 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-emerald-800 shadow-sm dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
@@ -4316,13 +4316,13 @@ export default function OutletBarangMasukDetailPage() {
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2 self-start rounded-xl border border-emerald-100 bg-white/80 px-3 py-2 dark:border-emerald-900/70 dark:bg-[#172820]/90">
+              <div className="flex shrink-0 items-center gap-2 self-start rounded-xl border border-emerald-100 bg-white/80 px-3 py-2 dark:border-emerald-900/70 dark:bg-[var(--erp-tone-201a25)]/90">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
                   <MessageCircle size={14} />
                 </span>
                 <div>
                   <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">Total diskusi</p>
-                  <p className="text-xs font-black tabular-nums text-[#24483B] dark:text-emerald-100">{comments.length} komentar</p>
+                  <p className="text-xs font-black tabular-nums text-[var(--erp-arb-372a42)] dark:text-emerald-100">{comments.length} komentar</p>
                 </div>
               </div>
             </div>
@@ -4330,16 +4330,16 @@ export default function OutletBarangMasukDetailPage() {
 
           <div className="space-y-5 p-4 sm:p-5 md:p-7">
             {/* Conversation timeline */}
-            <div className="max-h-[480px] min-h-[150px] space-y-4 overflow-y-auto rounded-2xl bg-slate-50/75 p-3 dark:bg-[#0B1411]/70 sm:p-4">
+            <div className="max-h-[480px] min-h-[150px] space-y-4 overflow-y-auto rounded-2xl bg-slate-50/75 p-3 dark:bg-[var(--erp-tone-100d12)]/70 sm:p-4">
               {commentsLoading ? (
                 <div className="flex min-h-[150px] flex-col items-center justify-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-emerald-700 shadow-sm dark:bg-[#172820] dark:text-emerald-300">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card text-emerald-700 shadow-sm dark:bg-[var(--erp-tone-201a25)] dark:text-emerald-300">
                     <Loader2 size={18} className="animate-spin" />
                   </span>
                   Memuat percakapan...
                 </div>
               ) : comments.length === 0 ? (
-                <div className="flex min-h-[210px] flex-col items-center justify-center rounded-xl border border-dashed border-emerald-200/90 bg-white/80 px-5 py-9 text-center dark:border-emerald-900/80 dark:bg-[#111E18]/80">
+                <div className="flex min-h-[210px] flex-col items-center justify-center rounded-xl border border-dashed border-emerald-200/90 bg-white/80 px-5 py-9 text-center dark:border-emerald-900/80 dark:bg-[var(--erp-tone-18131c)]/80">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-900/70">
                     <MessageCircle size={23} />
                   </div>
@@ -4369,20 +4369,20 @@ export default function OutletBarangMasukDetailPage() {
                       className={`group flex w-full items-end gap-2.5 sm:gap-3 ${isMine ? "justify-end" : "justify-start"}`}
                     >
                       {!isMine && (
-                        <div className="mb-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-100 to-teal-100 text-[10px] font-black text-emerald-800 ring-1 ring-emerald-200/70 dark:from-emerald-950 dark:to-[#19372A] dark:text-emerald-300 dark:ring-emerald-900">
+                        <div className="mb-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-100 to-teal-100 text-[10px] font-black text-emerald-800 ring-1 ring-emerald-200/70 dark:from-emerald-950 dark:to-[var(--erp-tone-291e32)] dark:text-emerald-300 dark:ring-emerald-900">
                           {initials}
                         </div>
                       )}
 
                       <div className={`min-w-0 max-w-[min(780px,88%)] overflow-hidden rounded-[20px] border shadow-sm transition-colors ${
                         isMine
-                          ? "rounded-br-md border-emerald-200 bg-gradient-to-br from-emerald-50 to-white dark:border-emerald-800/80 dark:from-[#173629] dark:to-[#14251D]"
-                          : "rounded-bl-md border-slate-200 bg-white dark:border-[#293B32] dark:bg-[#17221D]"
+                          ? "rounded-br-md border-emerald-200 bg-gradient-to-br from-emerald-50 to-white dark:border-emerald-800/80 dark:from-[var(--erp-tone-281d30)] dark:to-[var(--erp-tone-1d1722)]"
+                          : "rounded-bl-md border-slate-200 bg-card dark:border-[var(--erp-tone-332c38)] dark:bg-[var(--erp-tone-1d1920)]"
                       }`}>
-                        <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 border-b px-3.5 py-2.5 sm:px-4 ${isMine ? "border-emerald-100/80 dark:border-emerald-900/70" : "border-slate-100 dark:border-[#26372F]"}`}>
+                        <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 border-b px-3.5 py-2.5 sm:px-4 ${isMine ? "border-emerald-100/80 dark:border-emerald-900/70" : "border-slate-100 dark:border-[var(--erp-tone-2f2934)]"}`}>
                           <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">{displayName}</span>
                           {comment.user?.role && (
-                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[8px] font-extrabold uppercase tracking-[0.1em] text-slate-500 dark:bg-[#26372F] dark:text-slate-300">
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[8px] font-extrabold uppercase tracking-[0.1em] text-slate-500 dark:bg-[var(--erp-tone-2f2934)] dark:text-slate-300">
                               {comment.user.role}
                             </span>
                           )}
@@ -4410,7 +4410,7 @@ export default function OutletBarangMasukDetailPage() {
                                   <button
                                     type="button"
                                     onClick={() => openImageViewer(imageUrl)}
-                                    className="group/image mt-3 block max-w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left shadow-sm transition hover:border-emerald-300 hover:shadow-md dark:border-[#35483E] dark:bg-[#0D1712] dark:hover:border-emerald-700"
+                                    className="group/image mt-3 block max-w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left shadow-sm transition hover:border-emerald-300 hover:shadow-md dark:border-[var(--erp-tone-3f3845)] dark:bg-[var(--erp-tone-120f15)] dark:hover:border-emerald-700"
                                     title="Klik untuk memperbesar foto"
                                   >
                                     <img
@@ -4425,7 +4425,7 @@ export default function OutletBarangMasukDetailPage() {
                                       }}
                                       className="max-h-[300px] max-w-full object-contain transition-transform duration-300 group-hover/image:scale-[1.015]"
                                     />
-                                    <span className="flex items-center gap-1.5 border-t border-slate-200 bg-white/90 px-3 py-2 text-[9px] font-bold text-slate-500 dark:border-[#35483E] dark:bg-[#17221D] dark:text-slate-400">
+                                    <span className="flex items-center gap-1.5 border-t border-slate-200 bg-white/90 px-3 py-2 text-[9px] font-bold text-slate-500 dark:border-[var(--erp-tone-3f3845)] dark:bg-[var(--erp-tone-1d1920)] dark:text-slate-400">
                                       <ImagePlus size={11} className="text-emerald-600 dark:text-emerald-400" /> Lihat lampiran
                                     </span>
                                   </button>
@@ -4450,8 +4450,8 @@ export default function OutletBarangMasukDetailPage() {
             {/* Composer and mention picker */}
             <div className="relative">
               {mentionOpen && (
-                <div className="absolute bottom-[calc(100%+12px)] left-0 z-30 w-full max-w-[440px] overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-[0_22px_60px_rgba(15,55,39,0.18)] dark:border-emerald-900 dark:bg-[#17231D] dark:shadow-[0_22px_60px_rgba(0,0,0,0.48)]">
-                  <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-4 py-3 dark:border-[#2A3C32] dark:bg-[#1C2B23]">
+                <div className="absolute bottom-[calc(100%+12px)] left-0 z-30 w-full max-w-[440px] overflow-hidden rounded-2xl border border-emerald-200 bg-card shadow-[0_22px_60px_rgba(15,55,39,0.18)] dark:border-emerald-900 dark:bg-[var(--erp-tone-1d1921)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.48)]">
+                  <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-4 py-3 dark:border-[var(--erp-tone-342d39)] dark:bg-[var(--erp-tone-241f28)]">
                     <div className="flex items-center gap-2">
                       <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300"><AtSign size={13} /></span>
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300">Pilih anggota tim</span>
@@ -4487,7 +4487,7 @@ export default function OutletBarangMasukDetailPage() {
                 </div>
               )}
 
-              <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_8px_28px_rgba(15,55,39,0.05)] transition focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-500/10 dark:border-[#34483D] dark:bg-[#131F19] dark:shadow-[0_8px_28px_rgba(0,0,0,0.2)] dark:focus-within:border-emerald-700 dark:focus-within:ring-emerald-500/10">
+              <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-card shadow-[0_8px_28px_rgba(15,55,39,0.05)] transition focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-500/10 dark:border-[var(--erp-tone-3f3844)] dark:bg-[var(--erp-tone-19151d)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.2)] dark:focus-within:border-emerald-700 dark:focus-within:ring-emerald-500/10">
                 <input
                   ref={commentImageInputRef}
                   type="file"
@@ -4497,12 +4497,12 @@ export default function OutletBarangMasukDetailPage() {
                 />
 
                 {commentImage && (
-                  <div className="border-b border-slate-100 bg-slate-50/80 p-3 dark:border-[#2B3D33] dark:bg-[#182820]">
+                  <div className="border-b border-slate-100 bg-slate-50/80 p-3 dark:border-[var(--erp-tone-352e3a)] dark:bg-[var(--erp-tone-211b25)]">
                     <div className="flex items-start gap-3">
                       <button
                         type="button"
                         onClick={() => openImageViewer(commentImage.url)}
-                        className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-[#3A5145] dark:bg-[#0D1712]"
+                        className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-card dark:border-[var(--erp-tone-463e4d)] dark:bg-[var(--erp-tone-120f15)]"
                         title="Klik untuk memperbesar foto"
                       >
                         <img src={commentImage.url} alt="Foto yang akan dikirim" className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
@@ -4517,7 +4517,7 @@ export default function OutletBarangMasukDetailPage() {
                             type="button"
                             onClick={removeCommentImage}
                             disabled={commentSending}
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#3A5145] dark:bg-[#1C2B23] dark:text-slate-400 dark:hover:border-red-900 dark:hover:bg-red-950/50 dark:hover:text-red-400"
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-card text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[var(--erp-tone-463e4d)] dark:bg-[var(--erp-tone-241f28)] dark:text-slate-400 dark:hover:border-red-900 dark:hover:bg-red-950/50 dark:hover:text-red-400"
                             title="Hapus foto"
                           ><X size={14} /></button>
                         </div>
@@ -4551,18 +4551,18 @@ export default function OutletBarangMasukDetailPage() {
                   className="block min-h-[112px] w-full resize-y border-0 bg-transparent px-4 py-4 text-[13px] leading-6 text-slate-800 outline-none placeholder:text-slate-400 focus:ring-0 dark:text-slate-100 dark:placeholder:text-slate-500"
                 />
 
-                <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/75 px-3 py-3 dark:border-[#2B3D33] dark:bg-[#182820]/80 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+                <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/75 px-3 py-3 dark:border-[var(--erp-tone-352e3a)] dark:bg-[var(--erp-tone-211b25)]/80 sm:flex-row sm:items-center sm:justify-between sm:px-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={openMentionPicker}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-emerald-200 bg-white px-3 text-[10px] font-extrabold text-emerald-800 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50 dark:border-emerald-900 dark:bg-[#1B2C23] dark:text-emerald-300 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/50"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-emerald-200 bg-card px-3 text-[10px] font-extrabold text-emerald-800 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50 dark:border-emerald-900 dark:bg-[var(--erp-tone-241e29)] dark:text-emerald-300 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/50"
                     ><AtSign size={13} /> Mention</button>
                     <button
                       type="button"
                       onClick={openCommentImagePicker}
                       disabled={commentSending || commentImageLoading}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[10px] font-extrabold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#3A5145] dark:bg-[#1B2C23] dark:text-slate-300 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-card px-3 text-[10px] font-extrabold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[var(--erp-tone-463e4d)] dark:bg-[var(--erp-tone-241e29)] dark:text-slate-300 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300"
                     >
                       {commentImageLoading ? <Loader2 size={13} className="animate-spin" /> : <ImagePlus size={13} />}
                       {commentImageLoading ? "Memproses..." : "Lampirkan foto"}
@@ -4595,12 +4595,12 @@ export default function OutletBarangMasukDetailPage() {
 
         {/* REMARKS */}
         {data.remarks && (
-          <div className="mt-6 overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+          <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
             <div className="flex items-start gap-4 p-5 md:p-6">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 <FileText
                   size={18}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
@@ -4618,18 +4618,18 @@ export default function OutletBarangMasukDetailPage() {
         )}
 
         {/* BOTTOM ACTION */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
           <div className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between md:p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF5F1]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                 <Info
                   size={16}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
               <div>
-                <p className="text-xs font-bold text-[#35564C]">
+                <p className="text-xs font-bold text-[var(--erp-arb-473b50)]">
                   Informasi transaksi
                 </p>
 
@@ -4649,7 +4649,7 @@ export default function OutletBarangMasukDetailPage() {
                   )
                 }
                 disabled={receiving}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-3 text-sm font-bold text-[#40584C] transition-all duration-200 hover:border-[#BFD4CA] hover:bg-[#F5F8F6] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-3 text-sm font-bold text-[var(--erp-arb-4d4454)] transition-all duration-200 hover:border-[#BFD4CA] hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ArrowLeft size={16} />
                 Kembali
@@ -4662,11 +4662,11 @@ export default function OutletBarangMasukDetailPage() {
           </div>
 
           {canReceive && !receiving && (
-            <div className="border-t border-[#E8EFEB] bg-gradient-to-r from-[#F4F9F6] via-white to-[#F4F9F6] px-5 py-3">
-              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[10px] font-semibold text-[#6B8178]">
+            <div className="border-t border-[var(--erp-tone-eceaed)] bg-gradient-to-r from-[var(--erp-tone-f7f5f8)] via-white to-[var(--erp-tone-f7f5f8)] px-5 py-3">
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[10px] font-semibold text-[#7F6D7C]">
                 <Sparkles
                   size={12}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 <span>
@@ -4688,7 +4688,7 @@ export default function OutletBarangMasukDetailPage() {
                   •
                 </span>
 
-                <span className="text-[#497F70]">
+                <span className="text-[var(--erp-legacy-7a4e73)]">
                   Pastikan kondisi fisik sesuai
                 </span>
               </div>
@@ -4696,8 +4696,8 @@ export default function OutletBarangMasukDetailPage() {
           )}
 
           {receiving && (
-            <div className="border-t border-[#E8EFEB] bg-[#F8FBF9] px-5 py-3">
-              <div className="flex items-center justify-center gap-2 text-[10px] font-bold text-[#497F70]">
+            <div className="border-t border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-faf9fa)] px-5 py-3">
+              <div className="flex items-center justify-center gap-2 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                 <RefreshCw
                   size={12}
                   className="animate-spin"
@@ -4712,7 +4712,7 @@ export default function OutletBarangMasukDetailPage() {
             !alreadyReceived &&
             outletOwnershipValid &&
             hasReceivableItems && (
-              <div className="border-t border-[#E8EFEB] bg-[#FAFCFB] px-5 py-3">
+              <div className="border-t border-[var(--erp-tone-eceaed)] bg-[#FBFBFB] px-5 py-3">
                 <div className="flex items-center justify-center gap-2 text-[10px] font-semibold text-gray-400">
                   <LockKeyhole size={12} />
                   Tombol penerimaan akan aktif
@@ -4729,7 +4729,7 @@ export default function OutletBarangMasukDetailPage() {
           ===================================================== */}
       {confirmOpen && (
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[#10251F]/70 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[var(--erp-tone-1b1421)]/70 p-4 backdrop-blur-md sm:p-6"
           onMouseDown={(event) => {
             if (
               event.target ===
@@ -4741,13 +4741,13 @@ export default function OutletBarangMasukDetailPage() {
           }}
         >
           <div
-            className="relative my-auto w-full max-w-[620px] overflow-hidden rounded-[28px] border border-white/60 bg-white shadow-[0_30px_100px_rgba(15,45,35,0.32)]"
+            className="relative my-auto w-full max-w-[620px] overflow-hidden rounded-[28px] border border-white/60 bg-card shadow-[0_30px_100px_rgba(15,45,35,0.32)]"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
           >
             {/* MODAL HEADER */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#29483A] via-[#355F4F] to-[#497F70] px-6 pb-7 pt-6 text-white sm:px-7">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[var(--erp-tone-3a2e43)] via-[var(--erp-tone-4c3c58)] to-[var(--erp-tone-7a4e73)] px-6 pb-7 pt-6 text-white sm:px-7">
               <div className="absolute -right-16 -top-20 h-52 w-52 rounded-full bg-white/5" />
               <div className="absolute -bottom-24 left-24 h-48 w-48 rounded-full bg-white/5" />
 
@@ -4802,19 +4802,19 @@ export default function OutletBarangMasukDetailPage() {
             <div className="max-h-[68vh] overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
 
               {/* FLOW */}
-              <div className="rounded-2xl border border-[#DDE9E4] bg-[#F7FAF8] p-4">
+              <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8f9)] p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
-                  <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-[#E0EAE5] bg-white p-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF5F1]">
+                  <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-[var(--erp-tone-e5e2e8)] bg-card p-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                       {isPurchase ? (
                         <ShoppingCart
                           size={17}
-                          className="text-[#497F70]"
+                          className="text-[var(--erp-legacy-7a4e73)]"
                         />
                       ) : (
                         <Truck
                           size={17}
-                          className="text-[#497F70]"
+                          className="text-[var(--erp-legacy-7a4e73)]"
                         />
                       )}
                     </div>
@@ -4826,7 +4826,7 @@ export default function OutletBarangMasukDetailPage() {
                           : "Outlet Asal"}
                       </p>
 
-                      <p className="mt-0.5 truncate text-sm font-extrabold text-[#18352D]">
+                      <p className="mt-0.5 truncate text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                         {isPurchase
                           ? data.supplier?.name ||
                             "Supplier"
@@ -4845,16 +4845,16 @@ export default function OutletBarangMasukDetailPage() {
                   </div>
 
                   <div className="flex items-center justify-center">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#497F70] text-white shadow-sm">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
                       <ArrowRight size={14} />
                     </div>
                   </div>
 
-                  <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-[#DCE9E3] bg-white p-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF5F1]">
+                  <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-card p-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)]">
                       <Store
                         size={17}
-                        className="text-[#497F70]"
+                        className="text-[var(--erp-legacy-7a4e73)]"
                       />
                     </div>
 
@@ -4863,7 +4863,7 @@ export default function OutletBarangMasukDetailPage() {
                         Outlet Tujuan
                       </p>
 
-                      <p className="mt-0.5 truncate text-sm font-extrabold text-[#18352D]">
+                      <p className="mt-0.5 truncate text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                         {destinationOutlet?.name ||
                           "Outlet Tujuan"}
                       </p>
@@ -4879,11 +4879,11 @@ export default function OutletBarangMasukDetailPage() {
 
               {/* TRANSACTION INFO */}
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#E0EAE5] bg-white p-4">
+                <div className="rounded-2xl border border-[var(--erp-tone-e5e2e8)] bg-card p-4">
                   <div className="flex items-center gap-2">
                     <FileText
                       size={15}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <p className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-gray-400">
@@ -4891,16 +4891,16 @@ export default function OutletBarangMasukDetailPage() {
                     </p>
                   </div>
 
-                  <p className="mt-2 break-all font-mono text-sm font-extrabold text-[#18352D]">
+                  <p className="mt-2 break-all font-mono text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                     {data.nomor}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E0EAE5] bg-white p-4">
+                <div className="rounded-2xl border border-[var(--erp-tone-e5e2e8)] bg-card p-4">
                   <div className="flex items-center gap-2">
                     <CalendarDays
                       size={15}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <p className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-gray-400">
@@ -4908,7 +4908,7 @@ export default function OutletBarangMasukDetailPage() {
                     </p>
                   </div>
 
-                  <p className="mt-2 text-sm font-extrabold text-[#18352D]">
+                  <p className="mt-2 text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                     {formatDate(
                       data.tanggal
                     )}
@@ -4918,12 +4918,12 @@ export default function OutletBarangMasukDetailPage() {
 
               {/* QTY SUMMARY */}
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#DDE9E4] bg-[#F8FAF9] p-4">
+                <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8fa)] p-4">
                   <p className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-gray-400">
                     Qty Aktif
                   </p>
 
-                  <p className="mt-2 text-xl font-extrabold text-[#18352D]">
+                  <p className="mt-2 text-xl font-extrabold text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       totalQty
                     )}
@@ -4988,7 +4988,7 @@ export default function OutletBarangMasukDetailPage() {
                           Invoice Supplier
                         </p>
 
-                        <p className="mt-1 break-all font-mono text-sm font-extrabold text-[#18352D]">
+                        <p className="mt-1 break-all font-mono text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                           {invoiceNumberTrimmed}
                         </p>
 
@@ -5064,13 +5064,13 @@ export default function OutletBarangMasukDetailPage() {
               </div>
 
               {/* SECURITY CHECK */}
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#DDE9E4] bg-[#F8FAF9] px-4 py-3">
+              <div className="mt-4 flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-4 py-3">
                 <ShieldCheck
                   size={15}
-                  className="shrink-0 text-[#497F70]"
+                  className="shrink-0 text-[var(--erp-legacy-7a4e73)]"
                 />
 
-                <p className="text-[10px] font-semibold leading-5 text-[#60776E]">
+                <p className="text-[10px] font-semibold leading-5 text-[var(--erp-arb-756272)]">
                   Transaksi akan dicatat ke sistem dan
                   perubahan stok dilakukan melalui proses
                   penerimaan resmi.
@@ -5079,7 +5079,7 @@ export default function OutletBarangMasukDetailPage() {
             </div>
 
             {/* MODAL FOOTER */}
-            <div className="border-t border-[#E5ECE8] bg-[#FAFCFB] p-4 sm:p-5">
+            <div className="border-t border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB] p-4 sm:p-5">
               <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
                 <button
                   type="button"
@@ -5088,7 +5088,7 @@ export default function OutletBarangMasukDetailPage() {
                     setConfirmOpen(false)
                   }
                   disabled={receiving}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#D4E2DB] bg-white px-5 text-sm font-extrabold text-[#496158] transition-all duration-200 hover:border-[#B9CEC3] hover:bg-[#F5F8F6] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-dbd7df)] bg-card px-5 text-sm font-extrabold text-[var(--erp-arb-564d5d)] transition-all duration-200 hover:border-[#B9CEC3] hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <X size={16} />
                   Batalkan
@@ -5098,7 +5098,7 @@ export default function OutletBarangMasukDetailPage() {
                   type="button"
                   onClick={executeReceive}
                   disabled={receiving}
-                  className="group relative inline-flex min-h-[48px] items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[#497F70] to-[#355F4F] px-6 text-sm font-extrabold text-white shadow-[0_8px_24px_rgba(73,127,112,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(73,127,112,0.32)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+                  className="group relative inline-flex min-h-[48px] items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-4c3c58)] px-6 text-sm font-extrabold text-white shadow-[0_8px_24px_rgba(73,127,112,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(73,127,112,0.32)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
                 >
                   <span className="absolute inset-0 bg-white/10 opacity-0 transition-opacity group-hover:opacity-100" />
 
@@ -5134,7 +5134,7 @@ export default function OutletBarangMasukDetailPage() {
               </div>
 
               {receiving && (
-                <div className="mt-3 flex items-center justify-center gap-2 text-[10px] font-semibold text-[#497F70]">
+                <div className="mt-3 flex items-center justify-center gap-2 text-[10px] font-semibold text-[var(--erp-legacy-7a4e73)]">
                   <ArrowDownToLine
                     size={12}
                     className="animate-bounce"
@@ -5152,7 +5152,7 @@ export default function OutletBarangMasukDetailPage() {
           ===================================================== */}
       {imageViewerUrl && (
         <div
-          className="fixed inset-0 z-[11000] flex items-center justify-center bg-[#081610]/90 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[11000] flex items-center justify-center bg-[var(--erp-tone-0f0b13)]/90 p-3 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Preview foto"
@@ -5189,14 +5189,14 @@ export default function OutletBarangMasukDetailPage() {
           FEEDBACK MODAL
           ===================================================== */}
       {feedback.open && (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#10251F]/60 p-4 backdrop-blur-md">
-          <div className="w-full max-w-[440px] overflow-hidden rounded-[28px] border border-white/70 bg-white shadow-[0_30px_100px_rgba(15,45,35,0.3)]">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-[var(--erp-tone-1b1421)]/60 p-4 backdrop-blur-md">
+          <div className="w-full max-w-[440px] overflow-hidden rounded-[28px] border border-white/70 bg-card shadow-[0_30px_100px_rgba(15,45,35,0.3)]">
 
             <div
               className={
                 feedback.type ===
                 "success"
-                  ? "bg-gradient-to-br from-[#29483A] via-[#355F4F] to-[#497F70] px-6 py-7 text-white"
+                  ? "bg-gradient-to-br from-[var(--erp-tone-3a2e43)] via-[var(--erp-tone-4c3c58)] to-[var(--erp-tone-7a4e73)] px-6 py-7 text-white"
                   : "bg-gradient-to-br from-[#7F2929] via-[#A53C3C] to-[#C65353] px-6 py-7 text-white"
               }
             >
@@ -5240,7 +5240,7 @@ export default function OutletBarangMasukDetailPage() {
                 className={
                   feedback.type ===
                   "success"
-                    ? "mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#497F70] px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#3E6E61]"
+                    ? "mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[var(--erp-tone-584666)]"
                     : "mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#A53C3C] px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#8F3030]"
                 }
               >

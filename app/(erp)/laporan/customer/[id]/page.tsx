@@ -1081,14 +1081,14 @@ export default function DetailCustomerPage({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex min-h-[500px] items-center justify-center rounded-3xl border border-gray-100 bg-white shadow-sm">
+          <div className="flex min-h-[500px] items-center justify-center rounded-3xl border border-gray-100 bg-card shadow-sm">
             <div className="flex flex-col items-center">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EDF5F2]">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f1eff3)]">
                 <RefreshCw
                   size={25}
-                  className="animate-spin text-[#497F70]"
+                  className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
@@ -1112,9 +1112,9 @@ export default function DetailCustomerPage({
 
   if (!customer) {
     return (
-      <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex min-h-[450px] flex-col items-center justify-center rounded-3xl border border-gray-100 bg-white p-10 text-center shadow-sm">
+          <div className="flex min-h-[450px] flex-col items-center justify-center rounded-3xl border border-gray-100 bg-card p-10 text-center shadow-sm">
 
             <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 text-gray-400">
               <Users size={28} />
@@ -1132,7 +1132,7 @@ export default function DetailCustomerPage({
 
             <Link
               href="/laporan/customer"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3d6c5f]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--erp-tone-564564)]"
             >
               <ArrowLeft size={16} />
               Kembali ke Laporan Customer
@@ -1149,7 +1149,7 @@ export default function DetailCustomerPage({
   // =========================================================
 
   return (
-    <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
 
       <div className="mx-auto max-w-7xl">
 
@@ -1161,7 +1161,7 @@ export default function DetailCustomerPage({
 
           <Link
             href="/laporan/customer"
-            className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-[#497F70] transition hover:text-[#3d6c5f]"
+            className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--erp-legacy-7a4e73)] transition hover:text-[var(--erp-arb-564564)]"
           >
             <ArrowLeft size={16} />
             Kembali ke Laporan Customer
@@ -1171,7 +1171,7 @@ export default function DetailCustomerPage({
 
             <div className="flex items-center gap-4">
 
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#497F70] text-white shadow-md shadow-[#497F70]/20">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)] text-white shadow-md shadow-[var(--erp-legacy-7a4e73)]/20">
                 <Users size={26} />
               </div>
 
@@ -1183,7 +1183,7 @@ export default function DetailCustomerPage({
                   </h1>
 
                   {customer.code && (
-                    <span className="rounded-full bg-[#EDF5F2] px-2.5 py-1 text-xs font-semibold text-[#497F70]">
+                    <span className="rounded-full bg-[var(--erp-panel-tone-f1eff3)] px-2.5 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
                       {customer.code}
                     </span>
                   )}
@@ -1224,7 +1224,7 @@ export default function DetailCustomerPage({
                 )
               }
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 disabled:opacity-50"
             >
               <RefreshCw
                 size={16}
@@ -1244,7 +1244,7 @@ export default function DetailCustomerPage({
             CUSTOMER PROFILE
         =================================================== */}
 
-        <div className="mb-6 overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+        <div className="mb-6 overflow-hidden rounded-3xl border border-gray-100 bg-card shadow-sm">
 
           <div className="border-b border-gray-100 px-5 py-4 md:px-6">
 
@@ -1260,7 +1260,7 @@ export default function DetailCustomerPage({
                 </p>
               </div>
 
-              <div className="hidden h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F2] text-[#497F70] sm:flex">
+              <div className="hidden h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)] sm:flex">
                 <Users size={17} />
               </div>
 
@@ -1270,7 +1270,7 @@ export default function DetailCustomerPage({
 
           <div className="grid grid-cols-1 gap-px bg-gray-100 sm:grid-cols-2 xl:grid-cols-4">
 
-            <div className="bg-white p-5">
+            <div className="bg-card p-5">
 
               <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
                 <Users size={14} />
@@ -1283,7 +1283,7 @@ export default function DetailCustomerPage({
 
             </div>
 
-            <div className="bg-white p-5">
+            <div className="bg-card p-5">
 
               <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
                 <MapPin size={14} />
@@ -1296,7 +1296,7 @@ export default function DetailCustomerPage({
 
             </div>
 
-            <div className="bg-white p-5">
+            <div className="bg-card p-5">
 
               <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
                 <Phone size={14} />
@@ -1309,7 +1309,7 @@ export default function DetailCustomerPage({
 
             </div>
 
-            <div className="bg-white p-5">
+            <div className="bg-card p-5">
 
               <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
                 <Mail size={14} />
@@ -1356,7 +1356,7 @@ export default function DetailCustomerPage({
 
         <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
 
             <div className="flex items-start justify-between">
 
@@ -1384,7 +1384,7 @@ export default function DetailCustomerPage({
 
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
 
             <div className="flex items-start justify-between">
 
@@ -1412,7 +1412,7 @@ export default function DetailCustomerPage({
 
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
 
             <div className="flex items-start justify-between">
 
@@ -1432,7 +1432,7 @@ export default function DetailCustomerPage({
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDF5F2] text-[#497F70]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
                 <Wallet size={20} />
               </div>
 
@@ -1446,7 +1446,7 @@ export default function DetailCustomerPage({
             FILTER
         =================================================== */}
 
-        <div className="mb-6 overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+        <div className="mb-6 overflow-hidden rounded-3xl border border-gray-100 bg-card shadow-sm">
 
           <div className="border-b border-gray-100 px-5 py-4 md:px-6">
 
@@ -1467,7 +1467,7 @@ export default function DetailCustomerPage({
               {hasFilter && (
                 <button
                   onClick={resetFilter}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#497F70] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--erp-legacy-7a4e73)] hover:underline"
                 >
                   <RotateCcw size={14} />
                   Reset Filter
@@ -1513,7 +1513,7 @@ export default function DetailCustomerPage({
                       }
                     }}
                     placeholder="Cari nomor DO..."
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-10 pr-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-10 pr-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                 </div>
@@ -1543,7 +1543,7 @@ export default function DetailCustomerPage({
                         e.target.value
                       )
                     }
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                 </div>
@@ -1573,7 +1573,7 @@ export default function DetailCustomerPage({
                         e.target.value
                       )
                     }
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                 </div>
@@ -1586,7 +1586,7 @@ export default function DetailCustomerPage({
 
                 <button
                   onClick={handleFilter}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#497F70] px-5 py-3 text-sm font-bold text-white shadow-sm shadow-[#497F70]/20 transition hover:bg-[#3d6c5f]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-3 text-sm font-bold text-white shadow-sm shadow-[var(--erp-legacy-7a4e73)]/20 transition hover:bg-[var(--erp-tone-564564)]"
                 >
                   <Search size={16} />
                   Terapkan Filter
@@ -1604,7 +1604,7 @@ export default function DetailCustomerPage({
                 Periode aktif:
               </span>
 
-              <span className="rounded-full bg-[#EDF5F2] px-3 py-1.5 text-xs font-bold text-[#497F70]">
+              <span className="rounded-full bg-[var(--erp-panel-tone-f1eff3)] px-3 py-1.5 text-xs font-bold text-[var(--erp-legacy-7a4e73)]">
                 {filterLabel}
               </span>
 
@@ -1660,7 +1660,7 @@ export default function DetailCustomerPage({
             TRANSACTION LIST
         =================================================== */}
 
-        <div className="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-3xl border border-gray-100 bg-card shadow-sm">
 
           <div className="border-b border-gray-100 px-5 py-5 md:px-6">
 
@@ -1670,7 +1670,7 @@ export default function DetailCustomerPage({
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF5F2] text-[#497F70]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
                     <FileText size={17} />
                   </div>
 
@@ -1760,7 +1760,7 @@ export default function DetailCustomerPage({
 
                         {/* DO HEADER */}
 
-                        <div className="bg-gradient-to-r from-[#EDF5F2] to-white px-5 py-5">
+                        <div className="bg-gradient-to-r from-[var(--erp-tone-f1eff3)] to-white px-5 py-5">
 
                           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
 
@@ -1768,7 +1768,7 @@ export default function DetailCustomerPage({
 
                               <div className="mb-2 flex items-center gap-2">
 
-                                <span className="rounded-lg bg-[#497F70] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                                <span className="rounded-lg bg-[var(--erp-tone-7a4e73)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                                   DELIVERY ORDER
                                 </span>
 

@@ -95,10 +95,10 @@ const dateRangeLabel = (from: string, to: string) => {
 };
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-white/10 dark:bg-[#101d18] dark:text-slate-100 dark:placeholder:text-slate-500";
+  "h-11 w-full rounded-xl border border-slate-200 bg-card px-3.5 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-white/10 dark:bg-[var(--erp-tone-17121b)] dark:text-slate-100 dark:placeholder:text-slate-500";
 
 const panelClass =
-  "rounded-2xl border border-slate-200/80 bg-white shadow-[0_12px_35px_rgba(15,23,42,0.045)] dark:border-white/[0.07] dark:bg-[#101c17] dark:shadow-[0_14px_40px_rgba(0,0,0,0.18)]";
+  "rounded-2xl border border-slate-200/80 bg-card shadow-[0_12px_35px_rgba(15,23,42,0.045)] dark:border-white/[0.07] dark:bg-[var(--erp-tone-16121a)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.18)]";
 
 export default function FinanceReportsPage() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -528,7 +528,7 @@ export default function FinanceReportsPage() {
     <main
       className={`min-h-screen px-4 py-6 transition-colors duration-300 sm:px-6 sm:py-8 lg:px-8 ${
         isDark
-          ? "dark bg-[#08130e] text-slate-100"
+          ? "dark bg-[var(--erp-tone-0e0a11)] text-slate-100"
           : "bg-[#f4f8f5] text-slate-900"
       }`}
     >
@@ -571,7 +571,7 @@ export default function FinanceReportsPage() {
               </Link>
               <Link
                 href="/finance/daily-payment"
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-emerald-900 shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-emerald-50"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-card px-4 text-sm font-bold text-emerald-900 shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-emerald-50"
               >
                 <CalendarRange size={16} />
                 Anggaran Harian
@@ -649,7 +649,7 @@ export default function FinanceReportsPage() {
                 <button
                   type="button"
                   onClick={exportCsv}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-200"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-card px-3.5 text-xs font-bold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-200"
                 >
                   <FileSpreadsheet size={15} />
                   Export CSV
@@ -673,7 +673,7 @@ export default function FinanceReportsPage() {
                   disabled={loading}
                   aria-label="Muat ulang laporan"
                   title="Muat ulang laporan"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:bg-white/[0.08]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-card text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:bg-white/[0.08]"
                 >
                   <RefreshCw
                     size={16}
@@ -762,7 +762,7 @@ export default function FinanceReportsPage() {
             ) : isUnpaid ? (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[1050px] text-left text-sm">
-                  <thead className="bg-slate-50/90 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:bg-[#0b1711] dark:text-slate-400">
+                  <thead className="bg-slate-50/90 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:bg-[var(--erp-tone-110d15)] dark:text-slate-400">
                     <tr>
                       <th className="px-5 py-4">Supplier</th>
                       <th className="px-5 py-4">No. Invoice / PO</th>
@@ -819,7 +819,7 @@ export default function FinanceReportsPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[1120px] text-left text-sm">
-                  <thead className="bg-slate-50/90 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:bg-[#0b1711] dark:text-slate-400">
+                  <thead className="bg-slate-50/90 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:bg-[var(--erp-tone-110d15)] dark:text-slate-400">
                     <tr>
                       <th className="px-5 py-4">Tanggal</th>
                       <th className="px-5 py-4">Supplier / Kategori</th>
@@ -880,7 +880,7 @@ export default function FinanceReportsPage() {
             )}
           </div>
 
-          <div className="flex flex-col justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-5 py-4 text-[11px] text-slate-500 dark:border-white/[0.07] dark:bg-[#0c1711] dark:text-slate-400 sm:flex-row sm:items-center sm:px-6">
+          <div className="flex flex-col justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-5 py-4 text-[11px] text-slate-500 dark:border-white/[0.07] dark:bg-[var(--erp-tone-120e15)] dark:text-slate-400 sm:flex-row sm:items-center sm:px-6">
             <span>
               Data pembayaran bersumber dari Payment berstatus PAID. Utang
               belum lunas ditampilkan secara terpisah.

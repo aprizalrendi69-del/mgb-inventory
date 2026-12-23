@@ -492,8 +492,8 @@ export default function StockPusatPage() {
         return {
           text: "Transfer Masuk",
           className:
-            "border-[#BFD9CE] bg-[#EEF7F3] text-[#497F70] dark:text-[#72B7A0]",
-          dot: "bg-[#497F70]",
+            "border-[#BFD9CE] bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]",
+          dot: "bg-[var(--erp-tone-7a4e73)]",
         };
 
       case "DELIVERY":
@@ -527,7 +527,7 @@ export default function StockPusatPage() {
         return {
           text: "Purchase Order",
           className:
-            "border-gray-200 dark:border-[#293D36] bg-gray-50 dark:bg-[#111B18] text-gray-700 dark:text-slate-200",
+            "border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-gray-50 dark:bg-[var(--erp-tone-161319)] text-gray-700 dark:text-slate-200",
           dot: "bg-gray-400",
         };
 
@@ -535,7 +535,7 @@ export default function StockPusatPage() {
         return {
           text: type || "-",
           className:
-            "border-gray-200 dark:border-[#293D36] bg-gray-50 dark:bg-[#111B18] text-gray-600 dark:text-slate-300",
+            "border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-gray-50 dark:bg-[var(--erp-tone-161319)] text-gray-600 dark:text-slate-300",
           dot: "bg-gray-400",
         };
     }
@@ -595,7 +595,7 @@ export default function StockPusatPage() {
     return {
       text: value || "-",
       className:
-        "border-gray-200 dark:border-[#293D36] bg-gray-50 dark:bg-[#111B18] text-gray-600 dark:text-slate-300",
+        "border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-gray-50 dark:bg-[var(--erp-tone-161319)] text-gray-600 dark:text-slate-300",
       dot: "bg-gray-400",
     };
   }
@@ -639,7 +639,7 @@ export default function StockPusatPage() {
     return {
       text: value || "-",
       className:
-        "border-gray-200 dark:border-[#293D36] bg-gray-50 dark:bg-[#111B18] text-gray-600 dark:text-slate-300",
+        "border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-gray-50 dark:bg-[var(--erp-tone-161319)] text-gray-600 dark:text-slate-300",
     };
   }
 
@@ -882,13 +882,13 @@ export default function StockPusatPage() {
   // =====================================================
 
   return (
-    <div className="min-h-full bg-[radial-gradient(circle_at_top,_#EAF3EF_0,_#F3F7F5_32%,_#F3F7F5_100%)] text-[#18352D] dark:bg-[radial-gradient(circle_at_top,_#18352D_0,_#08120F_38%,_#07100D_100%)] dark:text-[#E8F3EE]">
+    <div className="min-h-full bg-[radial-gradient(circle_at_top,_#EAF3EF_0,_#F3F7F5_32%,_#F3F7F5_100%)] text-[var(--erp-arb-281d30)] dark:bg-[radial-gradient(circle_at_top,_#18352D_0,_#08120F_38%,_#07100D_100%)] dark:text-[var(--erp-arb-eeebf0)]">
 
       {/* =================================================
           PREMIUM HEADER
       ================================================= */}
 
-      <section className="relative mx-4 mt-4 overflow-hidden rounded-[32px] border border-emerald-300/[0.10] bg-[#071F18] shadow-[0_24px_70px_rgba(7,31,24,0.20)] md:mx-6 xl:mx-8">
+      <section className="relative mx-4 mt-4 overflow-hidden rounded-[32px] border border-emerald-300/[0.10] bg-[var(--erp-tone-140e18)] shadow-[0_24px_70px_rgba(7,31,24,0.20)] md:mx-6 xl:mx-8">
 
         <div className="pointer-events-none absolute -left-28 -top-32 h-80 w-80 rounded-full bg-emerald-400/[0.09] blur-[100px]" />
 
@@ -943,7 +943,7 @@ export default function StockPusatPage() {
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
 
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white dark:bg-[#0D1714]/[0.035] px-2.5 py-1.5 text-[10px] font-semibold text-slate-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-card dark:bg-[var(--erp-tone-120f15)]/[0.035] px-2.5 py-1.5 text-[10px] font-semibold text-slate-300">
                     <Warehouse size={12} />
                     Gudang Pusat
                   </span>
@@ -953,7 +953,7 @@ export default function StockPusatPage() {
                     Read Only
                   </span>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white dark:bg-[#0D1714]/[0.035] px-2.5 py-1.5 text-[10px] font-semibold text-slate-400">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-card dark:bg-[var(--erp-tone-120f15)]/[0.035] px-2.5 py-1.5 text-[10px] font-semibold text-slate-400">
                     <Activity size={12} />
                     Monitoring Aktif
                   </span>
@@ -976,7 +976,7 @@ export default function StockPusatPage() {
                 loading ||
                 priceLoading
               }
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-emerald-300/[0.16] bg-white dark:bg-[#0D1714]/[0.055] px-5 text-sm font-bold text-emerald-100 shadow-[0_12px_35px_rgba(0,0,0,0.14)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-emerald-300/[0.28] hover:bg-emerald-300/[0.12] hover:shadow-[0_16px_40px_rgba(16,185,129,0.10)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-emerald-300/[0.16] bg-card dark:bg-[var(--erp-tone-120f15)]/[0.055] px-5 text-sm font-bold text-emerald-100 shadow-[0_12px_35px_rgba(0,0,0,0.14)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-emerald-300/[0.28] hover:bg-emerald-300/[0.12] hover:shadow-[0_16px_40px_rgba(16,185,129,0.10)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
             >
 
               <RefreshCw
@@ -1012,15 +1012,15 @@ export default function StockPusatPage() {
 
         {/* SECURITY */}
 
-        <div className="mb-6 overflow-hidden rounded-[26px] border border-[#CFE1D9] bg-white dark:bg-[#0D1714] shadow-[0_10px_35px_rgba(30,70,58,0.055)]">
+        <div className="mb-6 overflow-hidden rounded-[26px] border border-[var(--erp-tone-d9d3dd)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_10px_35px_rgba(30,70,58,0.055)]">
 
           <div className="relative flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between md:px-6">
 
-            <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-emerald-400 to-[#497F70]" />
+            <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-emerald-400 to-[var(--erp-tone-7a4e73)]" />
 
             <div className="flex items-start gap-3">
 
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] dark:bg-[#16352B] text-[#497F70] dark:text-[#72B7A0]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                 <ShieldCheck size={20} />
               </div>
 
@@ -1028,17 +1028,17 @@ export default function StockPusatPage() {
 
                 <div className="flex flex-wrap items-center gap-2">
 
-                  <p className="text-sm font-bold text-[#285346]">
+                  <p className="text-sm font-bold text-[var(--erp-arb-3f304b)]">
                     Stock pusat terkunci
                   </p>
 
-                  <span className="rounded-full bg-[#EAF3EF] dark:bg-[#16352B] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[#497F70] dark:text-[#72B7A0]">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                     Protected
                   </span>
 
                 </div>
 
-                <p className="mt-1 max-w-4xl text-xs leading-5 text-[#56766B]">
+                <p className="mt-1 max-w-4xl text-xs leading-5 text-[var(--erp-arb-73596f)]">
                   Nilai stock merupakan stock sistem
                   dan tidak dapat diubah secara manual.
                   Harga satuan menggunakan Master Harga
@@ -1050,7 +1050,7 @@ export default function StockPusatPage() {
 
             </div>
 
-            <div className="flex shrink-0 items-center gap-2 rounded-xl border border-[#DCE7E2] bg-[#FAFCFB] dark:bg-[#101C18] px-3.5 py-2.5">
+            <div className="flex shrink-0 items-center gap-2 rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] px-3.5 py-2.5">
 
               <span className="relative flex h-2 w-2">
                 <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-40" />
@@ -1069,7 +1069,7 @@ export default function StockPusatPage() {
 
         {/* CONVERSION */}
 
-        <div className="mb-6 overflow-hidden rounded-[26px] border border-[#CFE1D9] bg-gradient-to-br from-[#EEF7F3] via-white to-[#F8FBF9] shadow-[0_7px_30px_rgba(30,70,58,0.035)]">
+        <div className="mb-6 overflow-hidden rounded-[26px] border border-[var(--erp-tone-d9d3dd)] bg-gradient-to-br from-[var(--erp-tone-f3f1f4)] via-white to-[var(--erp-tone-faf9fa)] shadow-[0_7px_30px_rgba(30,70,58,0.035)]">
 
           <div className="relative p-5 md:p-6">
 
@@ -1077,7 +1077,7 @@ export default function StockPusatPage() {
 
             <div className="relative flex items-start gap-3">
 
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DDEEE7] text-[#497F70] dark:text-[#72B7A0]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-e6e2e9)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                 <Boxes size={20} />
               </div>
 
@@ -1085,18 +1085,18 @@ export default function StockPusatPage() {
 
                 <div className="flex flex-wrap items-center gap-2">
 
-                  <p className="text-sm font-bold text-[#285346]">
+                  <p className="text-sm font-bold text-[var(--erp-arb-3f304b)]">
                     Tampilan Stock Dasar & Nilai
                     Persediaan
                   </p>
 
-                  <span className="rounded-full bg-[#DDEEE7] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[#497F70] dark:text-[#72B7A0]">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-e6e2e9)] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                     Monitoring
                   </span>
 
                 </div>
 
-                <p className="mt-1 max-w-4xl text-xs leading-5 text-[#56766B]">
+                <p className="mt-1 max-w-4xl text-xs leading-5 text-[var(--erp-arb-73596f)]">
                   Stock transaksi tetap menggunakan
                   satuan utama barang. Stock dasar hanya
                   merupakan hasil perhitungan monitoring.
@@ -1106,35 +1106,35 @@ export default function StockPusatPage() {
 
                 <div className="mt-3 flex flex-wrap items-center gap-2">
 
-                  <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#DCEBE4] dark:border-[#29483E] bg-white dark:bg-[#0D1714]/80 px-3 py-2 text-[10px] font-semibold text-[#497F70] dark:text-[#72B7A0] shadow-sm">
+                  <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[var(--erp-tone-e4e0e7)] dark:border-[var(--erp-tone-3a2e43)] bg-card dark:bg-[var(--erp-tone-120f15)]/80 px-3 py-2 text-[10px] font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0] shadow-sm">
 
                     <span>Stock Dasar</span>
                     <span className="text-[#A8C6BA]">=</span>
 
-                    <span className="rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] px-2 py-1">
+                    <span className="rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2 py-1">
                       Stock Transaksi
                     </span>
 
                     <span className="text-[#A8C6BA]">×</span>
 
-                    <span className="rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] px-2 py-1">
+                    <span className="rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2 py-1">
                       Konversi
                     </span>
 
                   </div>
 
-                  <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#DCEBE4] dark:border-[#29483E] bg-white dark:bg-[#0D1714]/80 px-3 py-2 text-[10px] font-semibold text-[#497F70] dark:text-[#72B7A0] shadow-sm">
+                  <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[var(--erp-tone-e4e0e7)] dark:border-[var(--erp-tone-3a2e43)] bg-card dark:bg-[var(--erp-tone-120f15)]/80 px-3 py-2 text-[10px] font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0] shadow-sm">
 
                     <span>Total Nilai</span>
                     <span className="text-[#A8C6BA]">=</span>
 
-                    <span className="rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] px-2 py-1">
+                    <span className="rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2 py-1">
                       Stock
                     </span>
 
                     <span className="text-[#A8C6BA]">×</span>
 
-                    <span className="rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] px-2 py-1">
+                    <span className="rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2 py-1">
                       Harga Terbaru
                     </span>
 
@@ -1157,7 +1157,7 @@ export default function StockPusatPage() {
 
             <div className="flex items-start gap-3 px-5 py-4">
 
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#0D1714] text-red-500 shadow-sm">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card dark:bg-[var(--erp-tone-120f15)] text-red-500 shadow-sm">
                 <Info size={17} />
               </div>
 
@@ -1190,9 +1190,9 @@ export default function StockPusatPage() {
                 "Barang terdaftar di pusat",
               icon: Package,
               iconClass:
-                "bg-[#EAF3EF] dark:bg-[#16352B] text-[#497F70] dark:text-[#72B7A0]",
+                "bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]",
               lineClass:
-                "bg-[#497F70]",
+                "bg-[var(--erp-tone-7a4e73)]",
               glow:
                 "bg-emerald-50 dark:bg-emerald-950/25/80",
               isCurrency: false,
@@ -1204,9 +1204,9 @@ export default function StockPusatPage() {
                 "Akumulasi satuan transaksi",
               icon: Boxes,
               iconClass:
-                "bg-[#EEF6F3] text-[#497F70] dark:text-[#72B7A0]",
+                "bg-[var(--erp-panel-tone-f2f0f4)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]",
               lineClass:
-                "bg-[#497F70]",
+                "bg-[var(--erp-tone-7a4e73)]",
               glow:
                 "bg-teal-50/80",
               isCurrency: false,
@@ -1218,9 +1218,9 @@ export default function StockPusatPage() {
                 "Hasil konversi monitoring",
               icon: TrendingUp,
               iconClass:
-                "bg-[#EEF6F3] text-[#497F70] dark:text-[#72B7A0]",
+                "bg-[var(--erp-panel-tone-f2f0f4)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]",
               lineClass:
-                "bg-[#497F70]",
+                "bg-[var(--erp-tone-7a4e73)]",
               glow:
                 "bg-emerald-50 dark:bg-emerald-950/25/70",
               isCurrency: false,
@@ -1234,9 +1234,9 @@ export default function StockPusatPage() {
                 )} barang memiliki harga`,
               icon: DollarSign,
               iconClass:
-                "bg-[#F0F6F3] dark:bg-[#142A23] text-[#497F70] dark:text-[#72B7A0]",
+                "bg-[var(--erp-panel-tone-f3f2f4)] dark:bg-[var(--erp-tone-201826)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]",
               lineClass:
-                "bg-[#497F70]",
+                "bg-[var(--erp-tone-7a4e73)]",
               glow:
                 "bg-emerald-50 dark:bg-emerald-950/25/80",
               isCurrency: true,
@@ -1263,7 +1263,7 @@ export default function StockPusatPage() {
             return (
               <div
                 key={card.label}
-                className="group relative overflow-hidden rounded-[20px] border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] p-5 shadow-[0_6px_25px_rgba(30,70,58,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(30,70,58,0.085)]"
+                className="group relative overflow-hidden rounded-[20px] border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] p-5 shadow-[0_6px_25px_rgba(30,70,58,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(30,70,58,0.085)]"
               >
 
                 <div
@@ -1282,7 +1282,7 @@ export default function StockPusatPage() {
                       {card.label}
                     </p>
 
-                    <p className="mt-2 truncate text-[24px] font-bold tracking-[-0.03em] text-[#18352D] dark:text-[#E8F3EE]">
+                    <p className="mt-2 truncate text-[24px] font-bold tracking-[-0.03em] text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                       {card.isCurrency
                         ? formatCurrency(card.value)
                         : formatNumber(card.value)}
@@ -1364,15 +1364,15 @@ export default function StockPusatPage() {
                       : status.value
                   )
                 }
-                className={`group relative overflow-hidden rounded-[20px] border bg-white dark:bg-[#0D1714] p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${
+                className={`group relative overflow-hidden rounded-[20px] border bg-card dark:bg-[var(--erp-tone-120f15)] p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${
                   filterStatus ===
                   status.value
                     ? status.active
-                    : "border-[#DDE9E4] dark:border-[#263F37]"
+                    : "border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)]"
                 }`}
               >
 
-                <div className="absolute right-0 top-0 h-20 w-20 rounded-full bg-gray-50 dark:bg-[#111B18] blur-2xl transition-transform group-hover:scale-125" />
+                <div className="absolute right-0 top-0 h-20 w-20 rounded-full bg-gray-50 dark:bg-[var(--erp-tone-161319)] blur-2xl transition-transform group-hover:scale-125" />
 
                 <div className="relative flex items-center justify-between">
 
@@ -1390,7 +1390,7 @@ export default function StockPusatPage() {
                         {status.label}
                       </p>
 
-                      <p className="mt-0.5 text-xl font-bold text-[#18352D] dark:text-[#E8F3EE]">
+                      <p className="mt-0.5 text-xl font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                         {formatNumber(
                           status.count
                         )}
@@ -1415,7 +1415,7 @@ export default function StockPusatPage() {
 
         {/* FILTER */}
 
-        <div className="mb-6 overflow-hidden rounded-[26px] border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] shadow-[0_10px_35px_rgba(30,70,58,0.055)]">
+        <div className="mb-6 overflow-hidden rounded-[26px] border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_10px_35px_rgba(30,70,58,0.055)]">
 
           <div className="p-5 md:p-6">
 
@@ -1441,7 +1441,7 @@ export default function StockPusatPage() {
                     onChange={(e) =>
                       setSearch(e.target.value)
                     }
-                    className="h-11 w-full rounded-xl border border-[#D5E5DC] dark:border-[#29483E] bg-[#FAFCFB] dark:bg-[#101C18] pl-10 pr-10 text-sm text-[#18352D] dark:text-[#E8F3EE] outline-none transition-all placeholder:text-gray-400 dark:text-slate-500 focus:border-[#497F70] focus:bg-white dark:focus:bg-[#14241F] dark:bg-[#0D1714] focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] dark:border-[var(--erp-tone-3a2e43)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] pl-10 pr-10 text-sm text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)] outline-none transition-all placeholder:text-gray-400 dark:text-slate-500 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white dark:focus:bg-[var(--erp-tone-1d1721)] dark:bg-[var(--erp-tone-120f15)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                   {search && (
@@ -1450,7 +1450,7 @@ export default function StockPusatPage() {
                       onClick={() =>
                         setSearch("")
                       }
-                      className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-lg p-1.5 text-gray-400 dark:text-slate-500 transition hover:bg-gray-100 dark:hover:bg-[#1A2B25] dark:bg-[#17231F] hover:text-gray-600 dark:text-slate-300"
+                      className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-lg p-1.5 text-gray-400 dark:text-slate-500 transition hover:bg-gray-100 dark:hover:bg-[var(--erp-tone-231d28)] dark:bg-[var(--erp-tone-1d1921)] hover:text-gray-600 dark:text-slate-300"
                     >
                       <X size={14} />
                     </button>
@@ -1466,7 +1466,7 @@ export default function StockPusatPage() {
                   Filter Status
                 </label>
 
-                <div className="flex rounded-xl border border-[#D5E5DC] dark:border-[#29483E] bg-[#FAFCFB] dark:bg-[#101C18] p-1">
+                <div className="flex rounded-xl border border-[var(--erp-tone-ddd9e1)] dark:border-[var(--erp-tone-3a2e43)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] p-1">
 
                   {(
                     [
@@ -1488,8 +1488,8 @@ export default function StockPusatPage() {
                         }
                         className={`flex-1 rounded-lg px-2 py-2 text-[10px] font-bold transition-all ${
                           filterStatus === value
-                            ? "bg-[#497F70] text-white shadow-sm"
-                            : "text-gray-500 dark:text-slate-400 hover:bg-white dark:hover:bg-[#183029] dark:bg-[#0D1714] hover:text-[#497F70] dark:text-[#72B7A0]"
+                            ? "bg-[var(--erp-tone-7a4e73)] text-white shadow-sm"
+                            : "text-gray-500 dark:text-slate-400 hover:bg-white dark:hover:bg-[var(--erp-tone-251c2c)] dark:bg-[var(--erp-tone-120f15)] hover:text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                         }`}
                       >
                         {label}
@@ -1503,24 +1503,24 @@ export default function StockPusatPage() {
 
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#EEF2F0] dark:border-[#243A33] pt-4">
+            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--erp-tone-f0eff1)] dark:border-[var(--erp-tone-302836)] pt-4">
 
               <span className="text-[11px] text-gray-400 dark:text-slate-500">
                 Menampilkan
               </span>
 
-              <span className="rounded-full border border-[#DCEBE4] dark:border-[#29483E] bg-[#EAF3EF] dark:bg-[#16352B] px-3 py-1 text-[10px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+              <span className="rounded-full border border-[var(--erp-tone-e4e0e7)] dark:border-[var(--erp-tone-3a2e43)] bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-3 py-1 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                 {formatNumber(
                   filteredData.length
                 )}{" "}
                 barang
               </span>
 
-              <span className="rounded-full border border-gray-200 dark:border-[#293D36] bg-gray-50 dark:bg-[#111B18] px-3 py-1 text-[10px] font-medium text-gray-500 dark:text-slate-400">
+              <span className="rounded-full border border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-gray-50 dark:bg-[var(--erp-tone-161319)] px-3 py-1 text-[10px] font-medium text-gray-500 dark:text-slate-400">
                 Gudang Pusat
               </span>
 
-              <span className="rounded-full border border-[#DCEBE4] dark:border-[#29483E] bg-[#F4F9F6] dark:bg-[#12231E] px-3 py-1 text-[10px] font-semibold text-[#497F70] dark:text-[#72B7A0]">
+              <span className="rounded-full border border-[var(--erp-tone-e4e0e7)] dark:border-[var(--erp-tone-3a2e43)] bg-[var(--erp-panel-tone-f7f5f8)] dark:bg-[var(--erp-tone-1b1520)] px-3 py-1 text-[10px] font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                 Harga tersedia:{" "}
                 {formatNumber(
                   totalPricedItems
@@ -1528,13 +1528,13 @@ export default function StockPusatPage() {
               </span>
 
               {filterStatus !== "ALL" && (
-                <span className="rounded-full border border-gray-200 dark:border-[#293D36] bg-white dark:bg-[#0D1714] px-3 py-1 text-[10px] font-semibold text-gray-600 dark:text-slate-300">
+                <span className="rounded-full border border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-card dark:bg-[var(--erp-tone-120f15)] px-3 py-1 text-[10px] font-semibold text-gray-600 dark:text-slate-300">
                   Status: {filterStatus}
                 </span>
               )}
 
               {search && (
-                <span className="max-w-full truncate rounded-full border border-gray-200 dark:border-[#293D36] bg-white dark:bg-[#0D1714] px-3 py-1 text-[10px] font-medium text-gray-500 dark:text-slate-400">
+                <span className="max-w-full truncate rounded-full border border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-card dark:bg-[var(--erp-tone-120f15)] px-3 py-1 text-[10px] font-medium text-gray-500 dark:text-slate-400">
                   Pencarian: "{search}"
                 </span>
               )}
@@ -1547,7 +1547,7 @@ export default function StockPusatPage() {
                     setSearch("");
                     setFilterStatus("ALL");
                   }}
-                  className="ml-auto rounded-lg px-2.5 py-1.5 text-[10px] font-bold text-[#497F70] dark:text-[#72B7A0] transition hover:bg-[#EAF3EF] dark:bg-[#16352B]"
+                  className="ml-auto rounded-lg px-2.5 py-1.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0] transition hover:bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)]"
                 >
                   Reset Filter
                 </button>
@@ -1563,21 +1563,21 @@ export default function StockPusatPage() {
             TABLE
         ================================================= */}
 
-        <div className="overflow-hidden rounded-[28px] border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] shadow-[0_12px_38px_rgba(30,70,58,0.065)]">
+        <div className="overflow-hidden rounded-[28px] border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_12px_38px_rgba(30,70,58,0.065)]">
 
-          <div className="flex flex-col gap-3 border-b border-[#E5ECE9] dark:border-[#263A34] px-4 py-4 md:flex-row md:items-center md:justify-between md:px-5">
+          <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-e9e7ea)] dark:border-[var(--erp-tone-312937)] px-4 py-4 md:flex-row md:items-center md:justify-between md:px-5">
 
             <div>
 
               <div className="flex items-center gap-2.5">
 
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] text-[#497F70] dark:text-[#72B7A0]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                   <Warehouse size={16} />
                 </div>
 
                 <div>
 
-                  <h2 className="text-sm font-bold tracking-[-0.01em] text-[#18352D] dark:text-[#E8F3EE]">
+                  <h2 className="text-sm font-bold tracking-[-0.01em] text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                     Persediaan Gudang Pusat
                   </h2>
 
@@ -1594,11 +1594,11 @@ export default function StockPusatPage() {
 
             <div className="flex flex-wrap items-center gap-1.5 self-start md:self-auto">
 
-              <div className="flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] dark:border-[#263F37] bg-[#FAFCFB] dark:bg-[#101C18] px-2.5 py-1.5">
+              <div className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] px-2.5 py-1.5">
 
                 <LockKeyhole
                   size={11}
-                  className="text-[#497F70] dark:text-[#72B7A0]"
+                  className="text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                 />
 
                 <span className="text-[9px] font-bold text-gray-500 dark:text-slate-400">
@@ -1607,11 +1607,11 @@ export default function StockPusatPage() {
 
               </div>
 
-              <div className="flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] dark:border-[#263F37] bg-[#FAFCFB] dark:bg-[#101C18] px-2.5 py-1.5">
+              <div className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] px-2.5 py-1.5">
 
                 <DollarSign
                   size={11}
-                  className="text-[#497F70] dark:text-[#72B7A0]"
+                  className="text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                 />
 
                 <span className="text-[9px] font-bold text-gray-500 dark:text-slate-400">
@@ -1647,9 +1647,9 @@ export default function StockPusatPage() {
                 <col className="w-[190px]" />
               </colgroup>
 
-              <thead className="bg-[#F7F9F8] dark:bg-[#101A17]">
+              <thead className="bg-[var(--erp-panel-tone-f8f7f9)] dark:bg-[var(--erp-tone-151218)]">
 
-                <tr className="border-b border-[#E5ECE9] dark:border-[#263A34]">
+                <tr className="border-b border-[var(--erp-tone-e9e7ea)] dark:border-[var(--erp-tone-312937)]">
 
                   {[
                     ["No", "text-left"],
@@ -1694,18 +1694,18 @@ export default function StockPusatPage() {
 
                         <div className="absolute inset-0 rounded-2xl bg-emerald-100 blur-xl" />
 
-                        <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] shadow-sm">
+                        <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-sm">
 
                           <RefreshCw
                             size={22}
-                            className="animate-spin text-[#497F70] dark:text-[#72B7A0]"
+                            className="animate-spin text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                           />
 
                         </div>
 
                       </div>
 
-                      <p className="font-semibold text-[#35564C]">
+                      <p className="font-semibold text-[var(--erp-arb-473b50)]">
                         Memuat stock pusat...
                       </p>
 
@@ -1723,7 +1723,7 @@ export default function StockPusatPage() {
                       className="px-5 py-20 text-center"
                     >
 
-                      <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-50 dark:bg-[#111B18] text-gray-300 dark:text-slate-600">
+                      <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-50 dark:bg-[var(--erp-tone-161319)] text-gray-300 dark:text-slate-600">
                         <Package size={28} />
                       </div>
 
@@ -1745,7 +1745,7 @@ export default function StockPusatPage() {
                             setSearch("");
                             setFilterStatus("ALL");
                           }}
-                          className="mt-5 rounded-xl border border-[#CFE1D9] bg-white dark:bg-[#0D1714] px-4 py-2.5 text-[11px] font-bold text-[#497F70] dark:text-[#72B7A0] shadow-sm transition hover:bg-[#EAF3EF] dark:bg-[#16352B]"
+                          className="mt-5 rounded-xl border border-[var(--erp-tone-d9d3dd)] bg-card dark:bg-[var(--erp-tone-120f15)] px-4 py-2.5 text-[11px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0] shadow-sm transition hover:bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)]"
                         >
                           Reset Filter
                         </button>
@@ -1807,7 +1807,7 @@ export default function StockPusatPage() {
                       return (
                         <tr
                           key={item.id}
-                          className="group border-b border-[#EDF2EF] dark:border-[#20342E] transition-colors hover:bg-[#FBFDFC] dark:hover:bg-[#111F1A]"
+                          className="group border-b border-[var(--erp-tone-f0eef1)] dark:border-[var(--erp-tone-2b2430)] transition-colors hover:bg-[#FCFCFC] dark:hover:bg-[var(--erp-tone-19131d)]"
                         >
 
                           {/* NO */}
@@ -1824,7 +1824,7 @@ export default function StockPusatPage() {
 
                             <div className="flex items-center gap-2">
 
-                              <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F0F6F3] dark:bg-[#142A23] text-[#497F70] dark:text-[#72B7A0] transition-all group-hover:bg-[#E4F0EB]">
+                              <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f2f4)] dark:bg-[var(--erp-tone-201826)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0] transition-all group-hover:bg-[var(--erp-panel-tone-eae7ed)]">
 
                                 <Package size={15} />
 
@@ -1834,13 +1834,13 @@ export default function StockPusatPage() {
 
                               <div className="min-w-0">
 
-                                <div className="truncate text-[11px] font-bold text-[#18352D] dark:text-[#E8F3EE]">
+                                <div className="truncate text-[11px] font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                                   {item.barang?.name || "-"}
                                 </div>
 
                                 <div className="mt-0.5 flex min-w-0 items-center gap-1">
 
-                                  <span className="max-w-[80px] truncate rounded bg-[#F0F6F3] dark:bg-[#142A23] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+                                  <span className="max-w-[80px] truncate rounded bg-[var(--erp-panel-tone-f3f2f4)] dark:bg-[var(--erp-tone-201826)] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                                     {item.barang?.code || "-"}
                                   </span>
 
@@ -1856,7 +1856,7 @@ export default function StockPusatPage() {
                                     •
                                   </span>
 
-                                  <span className="truncate text-[8px] font-semibold text-[#497F70] dark:text-[#72B7A0]">
+                                  <span className="truncate text-[8px] font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                                     Dasar: {baseUnit}
                                   </span>
 
@@ -1878,7 +1878,7 @@ export default function StockPusatPage() {
 
                           <td className="px-2.5 py-2.5 text-right">
 
-                            <div className="inline-flex min-w-[92px] flex-col items-end rounded-lg border border-[#E8EFEC] bg-[#F8FAF9] px-2 py-1.5">
+                            <div className="inline-flex min-w-[92px] flex-col items-end rounded-lg border border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-f9f8fa)] px-2 py-1.5">
 
                               <div className="flex items-center gap-1">
 
@@ -1887,13 +1887,13 @@ export default function StockPusatPage() {
                                   className="text-gray-400 dark:text-slate-500"
                                 />
 
-                                <span className="text-[12px] font-bold text-[#18352D] dark:text-[#E8F3EE]">
+                                <span className="text-[12px] font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                                   {formatNumber(
                                     transactionStock
                                   )}
                                 </span>
 
-                                <span className="text-[8px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+                                <span className="text-[8px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                                   {transactionUnit}
                                 </span>
 
@@ -1909,7 +1909,7 @@ export default function StockPusatPage() {
 
                             <div className="inline-flex flex-col items-end">
 
-                              <span className="rounded-md border border-[#DCEBE4] dark:border-[#29483E] bg-[#EAF3EF] dark:bg-[#16352B] px-2 py-1 text-[8px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+                              <span className="rounded-md border border-[var(--erp-tone-e4e0e7)] dark:border-[var(--erp-tone-3a2e43)] bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2 py-1 text-[8px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                                 1 {transactionUnit}
                               </span>
 
@@ -1926,13 +1926,13 @@ export default function StockPusatPage() {
 
                           <td className="px-2.5 py-2.5 text-right">
 
-                            <div className="inline-flex min-w-[92px] flex-col items-end rounded-lg border border-[#DCEBE4] dark:border-[#29483E] bg-[#F4F9F6] dark:bg-[#12231E] px-2 py-1.5">
+                            <div className="inline-flex min-w-[92px] flex-col items-end rounded-lg border border-[var(--erp-tone-e4e0e7)] dark:border-[var(--erp-tone-3a2e43)] bg-[var(--erp-panel-tone-f7f5f8)] dark:bg-[var(--erp-tone-1b1520)] px-2 py-1.5">
 
-                              <span className="text-[12px] font-bold text-[#285346]">
+                              <span className="text-[12px] font-bold text-[var(--erp-arb-3f304b)]">
                                 {formatNumber(baseStock)}
                               </span>
 
-                              <span className="text-[8px] font-bold uppercase tracking-wide text-[#497F70] dark:text-[#72B7A0]">
+                              <span className="text-[8px] font-bold uppercase tracking-wide text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                                 {baseUnit}
                               </span>
 
@@ -1945,16 +1945,16 @@ export default function StockPusatPage() {
                           <td className="px-2.5 py-2.5 text-right">
 
                             {latestPrice !== null ? (
-                              <div className="inline-flex min-w-[118px] flex-col items-end rounded-lg border border-[#DCEBE4] dark:border-[#29483E] bg-[#F8FBF9] dark:bg-[#0F1D18] px-2 py-1.5">
+                              <div className="inline-flex min-w-[118px] flex-col items-end rounded-lg border border-[var(--erp-tone-e4e0e7)] dark:border-[var(--erp-tone-3a2e43)] bg-[var(--erp-panel-tone-faf9fa)] dark:bg-[var(--erp-tone-17111b)] px-2 py-1.5">
 
                                 <div className="flex items-center gap-1">
 
                                   <DollarSign
                                     size={9}
-                                    className="text-[#497F70] dark:text-[#72B7A0]"
+                                    className="text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                                   />
 
-                                  <span className="text-[10px] font-bold text-[#285346]">
+                                  <span className="text-[10px] font-bold text-[var(--erp-arb-3f304b)]">
                                     {formatCurrency(
                                       latestPrice
                                     )}
@@ -1968,7 +1968,7 @@ export default function StockPusatPage() {
 
                               </div>
                             ) : (
-                              <div className="inline-flex min-w-[118px] flex-col items-end rounded-lg border border-dashed border-[#DDE9E4] dark:border-[#263F37] bg-[#FAFCFB] dark:bg-[#101C18] px-2 py-1.5">
+                              <div className="inline-flex min-w-[118px] flex-col items-end rounded-lg border border-dashed border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] px-2 py-1.5">
 
                                 <span className="text-[10px] font-bold text-gray-400 dark:text-slate-500">
                                   -
@@ -1988,22 +1988,22 @@ export default function StockPusatPage() {
                           <td className="px-2.5 py-2.5 text-right">
 
                             {latestPrice !== null ? (
-                              <div className="inline-flex min-w-[135px] flex-col items-end rounded-lg border border-[#BFD9CE] bg-gradient-to-br from-[#EEF7F3] to-[#F8FBF9] px-2 py-1.5">
+                              <div className="inline-flex min-w-[135px] flex-col items-end rounded-lg border border-[#BFD9CE] bg-gradient-to-br from-[var(--erp-tone-f3f1f4)] to-[var(--erp-tone-faf9fa)] px-2 py-1.5">
 
                                 <div className="flex items-center gap-1">
 
                                   <Calculator
                                     size={9}
-                                    className="text-[#497F70] dark:text-[#72B7A0]"
+                                    className="text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                                   />
 
-                                  <span className="text-[8px] font-bold uppercase tracking-[0.08em] text-[#497F70] dark:text-[#72B7A0]">
+                                  <span className="text-[8px] font-bold uppercase tracking-[0.08em] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                                     Nilai Stock
                                   </span>
 
                                 </div>
 
-                                <span className="mt-0.5 text-[11px] font-bold tracking-[-0.02em] text-[#18352D] dark:text-[#E8F3EE]">
+                                <span className="mt-0.5 text-[11px] font-bold tracking-[-0.02em] text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                                   {formatCurrency(stockValue)}
                                 </span>
 
@@ -2014,7 +2014,7 @@ export default function StockPusatPage() {
 
                               </div>
                             ) : (
-                              <div className="inline-flex min-w-[135px] flex-col items-end rounded-lg border border-dashed border-[#DDE9E4] dark:border-[#263F37] bg-[#FAFCFB] dark:bg-[#101C18] px-2 py-1.5">
+                              <div className="inline-flex min-w-[135px] flex-col items-end rounded-lg border border-dashed border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] px-2 py-1.5">
 
                                 <span className="text-[10px] font-bold text-gray-400 dark:text-slate-500">
                                   -
@@ -2045,7 +2045,7 @@ export default function StockPusatPage() {
                                     />
                                   </div>
 
-                                  <span className="whitespace-nowrap text-[9px] font-bold text-[#35564C]">
+                                  <span className="whitespace-nowrap text-[9px] font-bold text-[var(--erp-arb-473b50)]">
                                     {formatDate(
                                       lastOpname.date
                                     )}
@@ -2059,7 +2059,7 @@ export default function StockPusatPage() {
 
                               </div>
                             ) : (
-                              <span className="inline-flex whitespace-nowrap rounded-md border border-gray-200 dark:border-[#293D36] bg-gray-50 dark:bg-[#111B18] px-2 py-1 text-[8px] font-medium text-gray-400 dark:text-slate-500">
+                              <span className="inline-flex whitespace-nowrap rounded-md border border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-gray-50 dark:bg-[var(--erp-tone-161319)] px-2 py-1 text-[8px] font-medium text-gray-400 dark:text-slate-500">
                                 Belum ada SO
                               </span>
                             )}
@@ -2073,7 +2073,7 @@ export default function StockPusatPage() {
                             {lastOpname ? (
                               <div className="inline-flex flex-col items-end">
 
-                                <span className="text-[10px] font-bold text-[#18352D] dark:text-[#E8F3EE]">
+                                <span className="text-[10px] font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                                   {formatNumber(
                                     Number(
                                       lastOpname.physicalQty
@@ -2121,7 +2121,7 @@ export default function StockPusatPage() {
 
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-gray-200 dark:border-[#293D36] bg-gray-50 dark:bg-[#111B18] px-2 py-1 font-semibold text-[8px] text-gray-500 dark:text-slate-400">
+                              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-gray-50 dark:bg-[var(--erp-tone-161319)] px-2 py-1 font-semibold text-[8px] text-gray-500 dark:text-slate-400">
 
                                 <Minus size={9} />
 
@@ -2195,10 +2195,10 @@ export default function StockPusatPage() {
                               onClick={() =>
                                 openHistory(item)
                               }
-                              className="group/history flex min-w-[170px] items-center gap-2 rounded-lg border border-[#CFE1D9] bg-white dark:bg-[#0D1714] px-2.5 py-2 text-left shadow-[0_2px_8px_rgba(30,70,58,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#AFCDBF] hover:bg-[#F8FCFA] hover:shadow-[0_6px_15px_rgba(30,70,58,0.07)]"
+                              className="group/history flex min-w-[170px] items-center gap-2 rounded-lg border border-[var(--erp-tone-d9d3dd)] bg-card dark:bg-[var(--erp-tone-120f15)] px-2.5 py-2 text-left shadow-[0_2px_8px_rgba(30,70,58,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#AFCDBF] hover:bg-[var(--erp-panel-tone-faf9fb)] hover:shadow-[0_6px_15px_rgba(30,70,58,0.07)]"
                             >
 
-                              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#EAF3EF] dark:bg-[#16352B] text-[#497F70] dark:text-[#72B7A0] transition-colors group-hover/history:bg-[#DDEEE7]">
+                              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0] transition-colors group-hover/history:bg-[var(--erp-panel-tone-e6e2e9)]">
 
                                 <History size={13} />
 
@@ -2223,10 +2223,10 @@ export default function StockPusatPage() {
 
                                   <FileText
                                     size={9}
-                                    className="shrink-0 text-[#497F70] dark:text-[#72B7A0]"
+                                    className="shrink-0 text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                                   />
 
-                                  <span className="truncate font-mono text-[8px] font-bold text-[#35564C]">
+                                  <span className="truncate font-mono text-[8px] font-bold text-[var(--erp-arb-473b50)]">
                                     Klik untuk lihat
                                   </span>
 
@@ -2266,7 +2266,7 @@ export default function StockPusatPage() {
 
           {!loading &&
             filteredData.length > 0 && (
-              <div className="flex flex-col gap-3 border-t border-[#E5ECE9] dark:border-[#263A34] bg-[#FAFCFB] dark:bg-[#101C18] px-4 py-3 text-[9px] text-gray-400 dark:text-slate-500 md:px-5">
+              <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-e9e7ea)] dark:border-[var(--erp-tone-312937)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] px-4 py-3 text-[9px] text-gray-400 dark:text-slate-500 md:px-5">
 
                 <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
 
@@ -2288,12 +2288,12 @@ export default function StockPusatPage() {
 
                   <div className="flex flex-wrap items-center gap-1.5">
 
-                    <span className="inline-flex items-center gap-1 border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] px-2 py-1 rounded-md">
+                    <span className="inline-flex items-center gap-1 border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] px-2 py-1 rounded-md">
                       <LockKeyhole size={9} />
                       Stock terkunci
                     </span>
 
-                    <span className="inline-flex items-center gap-1 border border-[#DDE9E4] dark:border-[#263F37] bg-[#F4F9F6] dark:bg-[#12231E] px-2 py-1 rounded-md text-[#497F70] dark:text-[#72B7A0]">
+                    <span className="inline-flex items-center gap-1 border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-[var(--erp-panel-tone-f7f5f8)] dark:bg-[var(--erp-tone-1b1520)] px-2 py-1 rounded-md text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                       <DollarSign size={9} />
                       Nilai:{" "}
                       <strong>
@@ -2303,7 +2303,7 @@ export default function StockPusatPage() {
                       </strong>
                     </span>
 
-                    <span className="inline-flex items-center gap-1 border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] px-2 py-1 rounded-md">
+                    <span className="inline-flex items-center gap-1 border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] px-2 py-1 rounded-md">
                       Harga tersedia:{" "}
                       <strong className="text-gray-600 dark:text-slate-300">
                         {formatNumber(
@@ -2329,7 +2329,7 @@ export default function StockPusatPage() {
 
       {selectedHistory && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#061B15]/70 p-3 backdrop-blur-md md:p-5"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--erp-tone-110d14)]/70 p-3 backdrop-blur-md md:p-5"
           onMouseDown={(event) => {
             if (
               event.target ===
@@ -2340,21 +2340,21 @@ export default function StockPusatPage() {
           }}
         >
 
-          <div className="flex max-h-[95vh] w-full max-w-[1450px] flex-col overflow-hidden rounded-[28px] border border-white/70 bg-white dark:bg-[#0D1714] shadow-[0_40px_120px_rgba(6,27,21,0.35)]">
+          <div className="flex max-h-[95vh] w-full max-w-[1450px] flex-col overflow-hidden rounded-[28px] border border-white/70 bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_40px_120px_rgba(6,27,21,0.35)]">
 
             {/* MODAL HEADER */}
 
-            <div className="relative overflow-hidden border-b border-[#E4ECE8] bg-gradient-to-br from-[#F7FBF9] via-white to-[#EFF7F3] px-5 py-5 md:px-7 md:py-6">
+            <div className="relative overflow-hidden border-b border-[var(--erp-tone-e8e6ea)] bg-gradient-to-br from-[var(--erp-tone-f9f8fa)] via-white to-[var(--erp-tone-f3f2f4)] px-5 py-5 md:px-7 md:py-6">
 
               <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald-100/70 blur-3xl" />
 
-              <div className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-80 rounded-full bg-[#DDEEE7]/50 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-80 rounded-full bg-[var(--erp-panel-tone-e6e2e9)]/50 blur-3xl" />
 
               <div className="relative flex items-start justify-between gap-4">
 
                 <div className="flex min-w-0 items-start gap-4">
 
-                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#CFE1D9] bg-[#EAF3EF] dark:bg-[#16352B] text-[#497F70] dark:text-[#72B7A0] shadow-sm">
+                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--erp-tone-d9d3dd)] bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0] shadow-sm">
 
                     <History size={23} />
 
@@ -2373,11 +2373,11 @@ export default function StockPusatPage() {
 
                     <div className="flex flex-wrap items-center gap-2">
 
-                      <h2 className="text-xl font-bold tracking-[-0.025em] text-[#18352D] dark:text-[#E8F3EE]">
+                      <h2 className="text-xl font-bold tracking-[-0.025em] text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                         History Stock
                       </h2>
 
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CFE1D9] bg-white dark:bg-[#0D1714] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#497F70] dark:text-[#72B7A0] shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-d9d3dd)] bg-card dark:bg-[var(--erp-tone-120f15)] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0] shadow-sm">
 
                         <LockKeyhole size={10} />
 
@@ -2393,7 +2393,7 @@ export default function StockPusatPage() {
 
                     <div className="mt-3 flex flex-wrap gap-1.5">
 
-                      <span className="inline-flex items-center gap-1 rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] px-2.5 py-1 text-[9px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2.5 py-1 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
 
                         <Package size={10} />
 
@@ -2401,7 +2401,7 @@ export default function StockPusatPage() {
 
                       </span>
 
-                      <span className="inline-flex items-center gap-1 rounded-lg bg-gray-100 dark:bg-[#17231F] px-2.5 py-1 text-[9px] font-medium text-gray-500 dark:text-slate-400">
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-gray-100 dark:bg-[var(--erp-tone-1d1921)] px-2.5 py-1 text-[9px] font-medium text-gray-500 dark:text-slate-400">
 
                         Satuan:{" "}
                         {selectedHistory.barang?.unit || "-"}
@@ -2409,7 +2409,7 @@ export default function StockPusatPage() {
                       </span>
 
                       {selectedHistory.barang?.baseUnit && (
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-[#EEF7F3] px-2.5 py-1 text-[9px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--erp-panel-tone-f3f1f4)] px-2.5 py-1 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
 
                           Dasar:{" "}
                           {selectedHistory.barang.baseUnit}
@@ -2421,7 +2421,7 @@ export default function StockPusatPage() {
                         Number(
                           selectedHistory.barang.conversion
                         ) > 0 && (
-                          <span className="rounded-lg bg-[#F2F7F4] px-2.5 py-1 text-[9px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+                          <span className="rounded-lg bg-[var(--erp-panel-tone-f5f3f6)] px-2.5 py-1 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
 
                             1{" "}
                             {selectedHistory.barang.unit}{" "}
@@ -2449,7 +2449,7 @@ export default function StockPusatPage() {
 
                       </span>
 
-                      <span className="rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] px-2.5 py-1 text-[9px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+                      <span className="rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2.5 py-1 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                         Gudang Pusat
                       </span>
 
@@ -2457,7 +2457,7 @@ export default function StockPusatPage() {
                         selectedHistory
                       ) !== null && (
                         <>
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-[#EEF7F3] px-2.5 py-1 text-[9px] font-bold text-[#497F70] dark:text-[#72B7A0]">
+                          <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--erp-panel-tone-f3f1f4)] px-2.5 py-1 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
 
                             <DollarSign size={10} />
 
@@ -2470,7 +2470,7 @@ export default function StockPusatPage() {
 
                           </span>
 
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] px-2.5 py-1 text-[9px] font-bold text-[#285346]">
+                          <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-2.5 py-1 text-[9px] font-bold text-[var(--erp-arb-3f304b)]">
 
                             <Calculator size={10} />
 
@@ -2494,7 +2494,7 @@ export default function StockPusatPage() {
                 <button
                   type="button"
                   onClick={closeHistory}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent text-gray-400 dark:text-slate-500 transition-all hover:border-gray-200 dark:border-[#293D36] hover:bg-white dark:hover:bg-[#183029] dark:bg-[#0D1714] hover:text-gray-600 dark:text-slate-300 hover:shadow-sm"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent text-gray-400 dark:text-slate-500 transition-all hover:border-gray-200 dark:border-[var(--erp-tone-342d3a)] hover:bg-white dark:hover:bg-[var(--erp-tone-251c2c)] dark:bg-[var(--erp-tone-120f15)] hover:text-gray-600 dark:text-slate-300 hover:shadow-sm"
                 >
                   <X size={18} />
                 </button>
@@ -2505,7 +2505,7 @@ export default function StockPusatPage() {
 
             {/* SUMMARY */}
 
-            <div className="grid grid-cols-2 gap-3 border-b border-[#E5ECE9] dark:border-[#263A34] bg-[#FAFCFB] dark:bg-[#101C18] p-4 md:grid-cols-4 md:p-5">
+            <div className="grid grid-cols-2 gap-3 border-b border-[var(--erp-tone-e9e7ea)] dark:border-[var(--erp-tone-312937)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] p-4 md:grid-cols-4 md:p-5">
 
               {[
                 {
@@ -2516,9 +2516,9 @@ export default function StockPusatPage() {
                     "Total aktivitas",
                   icon: History,
                   className:
-                    "bg-[#EAF3EF] dark:bg-[#16352B] text-[#497F70] dark:text-[#72B7A0]",
+                    "bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]",
                   valueClass:
-                    "text-[#18352D] dark:text-[#E8F3EE]",
+                    "text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]",
                 },
                 {
                   label: "Masuk",
@@ -2554,9 +2554,9 @@ export default function StockPusatPage() {
                     "Aktivitas informasi",
                   icon: Info,
                   className:
-                    "bg-[#F0F6F3] dark:bg-[#142A23] text-[#497F70] dark:text-[#72B7A0]",
+                    "bg-[var(--erp-panel-tone-f3f2f4)] dark:bg-[var(--erp-tone-201826)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]",
                   valueClass:
-                    "text-[#497F70] dark:text-[#72B7A0]",
+                    "text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]",
                 },
               ].map((card) => {
                 const Icon = card.icon;
@@ -2564,7 +2564,7 @@ export default function StockPusatPage() {
                 return (
                   <div
                     key={card.label}
-                    className="group rounded-2xl border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] p-4 shadow-[0_3px_15px_rgba(30,70,58,0.03)] transition hover:shadow-md"
+                    className="group rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] p-4 shadow-[0_3px_15px_rgba(30,70,58,0.03)] transition hover:shadow-md"
                   >
 
                     <div className="flex items-center justify-between">
@@ -2600,13 +2600,13 @@ export default function StockPusatPage() {
 
             {/* PRICE SUMMARY */}
 
-            <div className="grid grid-cols-1 gap-3 border-b border-[#E5ECE9] dark:border-[#263A34] bg-[#F8FBF9] dark:bg-[#0F1D18] p-4 md:grid-cols-3 md:p-5">
+            <div className="grid grid-cols-1 gap-3 border-b border-[var(--erp-tone-e9e7ea)] dark:border-[var(--erp-tone-312937)] bg-[var(--erp-panel-tone-faf9fa)] dark:bg-[var(--erp-tone-17111b)] p-4 md:grid-cols-3 md:p-5">
 
-              <div className="rounded-2xl border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] p-4 shadow-sm">
+              <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] p-4 shadow-sm">
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] text-[#497F70] dark:text-[#72B7A0]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                     <DollarSign size={14} />
                   </div>
 
@@ -2616,7 +2616,7 @@ export default function StockPusatPage() {
 
                 </div>
 
-                <p className="mt-3 text-lg font-bold text-[#18352D] dark:text-[#E8F3EE]">
+                <p className="mt-3 text-lg font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                   {formatCurrency(
                     getLatestPrice(
                       selectedHistory
@@ -2631,11 +2631,11 @@ export default function StockPusatPage() {
 
               </div>
 
-              <div className="rounded-2xl border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] p-4 shadow-sm">
+              <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] p-4 shadow-sm">
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EEF7F3] text-[#497F70] dark:text-[#72B7A0]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                     <Boxes size={14} />
                   </div>
 
@@ -2645,7 +2645,7 @@ export default function StockPusatPage() {
 
                 </div>
 
-                <p className="mt-3 text-lg font-bold text-[#18352D] dark:text-[#E8F3EE]">
+                <p className="mt-3 text-lg font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                   {formatNumber(
                     getTransactionStock(
                       selectedHistory
@@ -2659,21 +2659,21 @@ export default function StockPusatPage() {
 
               </div>
 
-              <div className="rounded-2xl border border-[#BFD9CE] bg-gradient-to-br from-[#EEF7F3] to-white p-4 shadow-sm">
+              <div className="rounded-2xl border border-[#BFD9CE] bg-gradient-to-br from-[var(--erp-tone-f3f1f4)] to-white p-4 shadow-sm">
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#DDEEE7] text-[#497F70] dark:text-[#72B7A0]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-e6e2e9)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                     <Calculator size={14} />
                   </div>
 
-                  <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#497F70] dark:text-[#72B7A0]">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                     Total Nilai Stock
                   </span>
 
                 </div>
 
-                <p className="mt-3 text-lg font-bold text-[#18352D] dark:text-[#E8F3EE]">
+                <p className="mt-3 text-lg font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                   {formatCurrency(
                     getStockValue(
                       selectedHistory
@@ -2691,21 +2691,21 @@ export default function StockPusatPage() {
 
             {/* BODY */}
 
-            <div className="min-h-0 flex-1 overflow-y-auto bg-white dark:bg-[#0D1714] p-4 md:p-6">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-card dark:bg-[var(--erp-tone-120f15)] p-4 md:p-6">
 
               {historyLoading ? (
 
-                <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-[#DDE9E4] dark:border-[#263F37] bg-[#FAFCFB] dark:bg-[#101C18]">
+                <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)]">
 
                   <div className="relative flex h-16 w-16 items-center justify-center">
 
                     <div className="absolute inset-0 rounded-2xl bg-emerald-100 blur-xl" />
 
-                    <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DDE9E4] dark:border-[#263F37] bg-white dark:bg-[#0D1714] shadow-sm">
+                    <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-sm">
 
                       <RefreshCw
                         size={24}
-                        className="animate-spin text-[#497F70] dark:text-[#72B7A0]"
+                        className="animate-spin text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                       />
 
                     </div>
@@ -2726,7 +2726,7 @@ export default function StockPusatPage() {
 
                 <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-red-200 bg-red-50 dark:bg-red-950/30">
 
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white dark:bg-[#0D1714] text-red-400 shadow-sm">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-card dark:bg-[var(--erp-tone-120f15)] text-red-400 shadow-sm">
                     <Info size={25} />
                   </div>
 
@@ -2745,7 +2745,7 @@ export default function StockPusatPage() {
                         selectedHistory
                       )
                     }
-                    className="mt-5 rounded-xl bg-[#497F70] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#3D6D60] hover:shadow-md"
+                    className="mt-5 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-574565)] hover:shadow-md"
                   >
                     Coba Lagi
                   </button>
@@ -2754,9 +2754,9 @@ export default function StockPusatPage() {
 
               ) : historyData.length === 0 ? (
 
-                <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#DDE9E4] dark:border-[#263F37] bg-[#FAFCFB] dark:bg-[#101C18]">
+                <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)]">
 
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 dark:bg-[#17231F] text-gray-300 dark:text-slate-600">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 dark:bg-[var(--erp-tone-1d1921)] text-gray-300 dark:text-slate-600">
                     <History size={27} />
                   </div>
 
@@ -2773,15 +2773,15 @@ export default function StockPusatPage() {
 
               ) : (
 
-                <div className="overflow-hidden rounded-[20px] border border-[#DDE9E4] dark:border-[#263F37] shadow-sm">
+                <div className="overflow-hidden rounded-[20px] border border-[var(--erp-tone-e3e0e6)] dark:border-[var(--erp-tone-332a3b)] shadow-sm">
 
                   <div className="overflow-x-auto">
 
                     <table className="min-w-[1450px] w-full text-sm">
 
-                      <thead className="bg-[#F7F9F8] dark:bg-[#101A17]">
+                      <thead className="bg-[var(--erp-panel-tone-f8f7f9)] dark:bg-[var(--erp-tone-151218)]">
 
-                        <tr className="border-b border-[#E5ECE9] dark:border-[#263A34]">
+                        <tr className="border-b border-[var(--erp-tone-e9e7ea)] dark:border-[var(--erp-tone-312937)]">
 
                           <th className="px-4 py-3.5 text-left text-[9px] font-bold uppercase tracking-[0.14em] text-gray-400 dark:text-slate-500">
                             No
@@ -2848,7 +2848,7 @@ export default function StockPusatPage() {
                             return (
                               <tr
                                 key={history.id}
-                                className="border-b border-[#EDF2EF] dark:border-[#20342E] transition last:border-b-0 hover:bg-[#FBFDFC] dark:hover:bg-[#111F1A]"
+                                className="border-b border-[var(--erp-tone-f0eef1)] dark:border-[var(--erp-tone-2b2430)] transition last:border-b-0 hover:bg-[#FCFCFC] dark:hover:bg-[var(--erp-tone-19131d)]"
                               >
 
                                 <td className="px-4 py-4 text-xs font-medium text-gray-400 dark:text-slate-500">
@@ -2864,18 +2864,18 @@ export default function StockPusatPage() {
 
                                   <div className="flex items-start gap-2">
 
-                                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F3F7F5]">
+                                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f5f4f6)]">
 
                                       <CalendarDays
                                         size={12}
-                                        className="text-[#497F70] dark:text-[#72B7A0]"
+                                        className="text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]"
                                       />
 
                                     </div>
 
                                     <div>
 
-                                      <div className="font-semibold text-[#18352D] dark:text-[#E8F3EE]">
+                                      <div className="font-semibold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eeebf0)]">
                                         {formatDate(
                                           history.date
                                         )}
@@ -2919,7 +2919,7 @@ export default function StockPusatPage() {
 
                                     <div className="flex items-center gap-2">
 
-                                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] dark:bg-[#16352B] text-[#497F70] dark:text-[#72B7A0]">
+                                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
 
                                         <ReceiptText
                                           size={13}
@@ -2933,7 +2933,7 @@ export default function StockPusatPage() {
                                           No. Invoice / Transaksi
                                         </p>
 
-                                        <p className="mt-0.5 truncate font-mono text-[10px] font-bold text-[#35564C]">
+                                        <p className="mt-0.5 truncate font-mono text-[10px] font-bold text-[var(--erp-arb-473b50)]">
                                           {history.number || "-"}
                                         </p>
 
@@ -3021,7 +3021,7 @@ export default function StockPusatPage() {
                                           Stock
                                         </span>
 
-                                        <span className="rounded-md border border-gray-200 dark:border-[#293D36] bg-gray-50 dark:bg-[#111B18] px-1.5 py-0.5 font-semibold text-gray-500 dark:text-slate-400">
+                                        <span className="rounded-md border border-gray-200 dark:border-[var(--erp-tone-342d3a)] bg-gray-50 dark:bg-[var(--erp-tone-161319)] px-1.5 py-0.5 font-semibold text-gray-500 dark:text-slate-400">
                                           {history.stockBefore !== null
                                             ? formatNumber(
                                                 Number(
@@ -3033,7 +3033,7 @@ export default function StockPusatPage() {
 
                                         <ChevronRight size={10} />
 
-                                        <span className="rounded-md border border-[#DCEBE4] dark:border-[#29483E] bg-[#EAF3EF] dark:bg-[#16352B] px-1.5 py-0.5 font-semibold text-[#497F70] dark:text-[#72B7A0]">
+                                        <span className="rounded-md border border-[var(--erp-tone-e4e0e7)] dark:border-[var(--erp-tone-3a2e43)] bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-271c2f)] px-1.5 py-0.5 font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-[#72B7A0]">
                                           {history.stockAfter !== null
                                             ? formatNumber(
                                                 Number(
@@ -3069,7 +3069,7 @@ export default function StockPusatPage() {
 
             {/* FOOTER */}
 
-            <div className="flex flex-col gap-3 border-t border-[#E5ECE9] dark:border-[#263A34] bg-[#FAFCFB] dark:bg-[#101C18] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
+            <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-e9e7ea)] dark:border-[var(--erp-tone-312937)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-16121a)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
 
               <div className="flex flex-wrap items-center gap-2 text-[10px] text-gray-400 dark:text-slate-500">
 
@@ -3090,7 +3090,7 @@ export default function StockPusatPage() {
               <button
                 type="button"
                 onClick={closeHistory}
-                className="rounded-xl bg-[#497F70] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#3D6D60] hover:shadow-md"
+                className="rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--erp-tone-574565)] hover:shadow-md"
               >
                 Tutup
               </button>

@@ -340,10 +340,10 @@ export default function EmployeePage() {
   };
 
   return (
-    <main className="min-h-full bg-[#F4F7F5] dark:bg-[#0B1511] px-4 py-5 text-[#18352D] dark:text-[#E3EEE7] sm:px-6 sm:py-7 lg:px-8">
+    <main className="min-h-full bg-[var(--erp-panel-tone-f6f5f6)] dark:bg-[var(--erp-tone-100d13)] px-4 py-5 text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e9e6eb)] sm:px-6 sm:py-7 lg:px-8">
       <div className="mx-auto max-w-[1600px]">
         {/* Page heading */}
-        <section className="relative mb-7 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#173D32] via-[#285D4D] to-[#497F70] p-6 text-white shadow-[0_18px_45px_rgba(31,76,61,0.16)] sm:p-8">
+        <section className="relative mb-7 overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--erp-tone-2b2034)] via-[var(--erp-tone-443352)] to-[var(--erp-tone-7a4e73)] p-6 text-white shadow-[0_18px_45px_rgba(31,76,61,0.16)] sm:p-8">
           <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-2 -top-14 h-52 w-52 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute bottom-[-90px] right-[24%] h-52 w-52 rounded-full bg-white/[0.05] blur-2xl" />
@@ -380,7 +380,7 @@ export default function EmployeePage() {
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white dark:bg-[#15231C] px-4 py-2.5 text-sm font-bold text-[#245342] dark:text-[#D0E5D8] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-emerald-50"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-card dark:bg-[var(--erp-tone-1d1721)] px-4 py-2.5 text-sm font-bold text-[var(--erp-arb-3d2d4a)] dark:text-[var(--erp-arb-dbd6df)] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-emerald-50"
               >
                 <UserPlus size={17} />
                 Tambah karyawan
@@ -419,14 +419,14 @@ export default function EmployeePage() {
         </section>
 
         {/* Main content */}
-        <section className="overflow-hidden rounded-[24px] border border-[#E0EAE4] dark:border-[#2A4034] bg-white dark:bg-[#15231C] shadow-[0_8px_30px_rgba(28,61,48,0.045)]">
-          <div className="flex flex-col gap-4 border-b border-[#EAF0EC] dark:border-[#2A4034] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+        <section className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e5e2e8)] dark:border-[var(--erp-tone-362e3c)] bg-card dark:bg-[var(--erp-tone-1d1721)] shadow-[0_8px_30px_rgba(28,61,48,0.045)]">
+          <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-edebef)] dark:border-[var(--erp-tone-362e3c)] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold tracking-tight text-[#203F34] dark:text-[#E3EEE7] sm:text-xl">
+                <h2 className="text-lg font-bold tracking-tight text-[var(--erp-arb-31253a)] dark:text-[var(--erp-arb-e9e6eb)] sm:text-xl">
                   Daftar karyawan
                 </h2>
-                <span className="rounded-lg bg-[#EDF5F0] dark:bg-[#20372B] px-2 py-1 text-xs font-bold text-[#477663] dark:text-[#A8D0B7]">
+                <span className="rounded-lg bg-[var(--erp-panel-tone-f1eff3)] dark:bg-[var(--erp-tone-2c2433)] px-2 py-1 text-xs font-bold text-[#714C6B] dark:text-[#A8D0B7]">
                   {loading ? "…" : filteredEmployees.length.toLocaleString("id-ID")}
                 </span>
               </div>
@@ -442,14 +442,14 @@ export default function EmployeePage() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Cari nama, NIK, jabatan..."
-                  className="h-11 w-full rounded-xl border border-[#DDE8E1] dark:border-[#30483A] bg-[#FBFCFB] dark:bg-[#111D16] pl-10 pr-10 text-sm text-[#234438] dark:text-[#D9E8DE] outline-none transition placeholder:text-[#A0ADA6] dark:text-[#91A99A] focus:border-[#6B9A85] focus:bg-white dark:focus:bg-[#15231C] focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-11 w-full rounded-xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-[#FBFCFB] dark:bg-[var(--erp-tone-17131b)] pl-10 pr-10 text-sm text-[var(--erp-arb-35293e)] dark:text-[var(--erp-arb-e1dde4)] outline-none transition placeholder:text-[#A0ADA6] dark:text-[#91A99A] focus:border-[#6B9A85] focus:bg-white dark:focus:bg-[var(--erp-tone-1d1721)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 />
                 {search && (
                   <button
                     type="button"
                     aria-label="Hapus pencarian"
                     onClick={() => setSearch("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#91A198] dark:text-[#91A99A] hover:bg-[#EDF4EF] dark:bg-[#20372B] hover:text-[#315D4A] dark:text-[#C7E0D0]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#91A198] dark:text-[#91A99A] hover:bg-[var(--erp-panel-tone-f1eff2)] dark:bg-[var(--erp-tone-2c2433)] hover:text-[var(--erp-arb-493955)] dark:text-[var(--erp-arb-d4ced9)]"
                   >
                     <X size={14} />
                   </button>
@@ -461,7 +461,7 @@ export default function EmployeePage() {
                 <select
                   value={statusFilter}
                   onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
-                  className="h-11 w-full appearance-none rounded-xl border border-[#DDE8E1] dark:border-[#30483A] bg-[#FBFCFB] dark:bg-[#111D16] pl-9 pr-9 text-sm font-medium text-[#456356] dark:text-[#B7CBBE] outline-none transition focus:border-[#6B9A85] focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-[#FBFCFB] dark:bg-[var(--erp-tone-17131b)] pl-9 pr-9 text-sm font-medium text-[var(--erp-arb-554a5e)] dark:text-[#B7CBBE] outline-none transition focus:border-[#6B9A85] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 >
                   <option value="all">Semua status</option>
                   <option value="active">Aktif saja</option>
@@ -476,7 +476,7 @@ export default function EmployeePage() {
                   <select
                     value={departmentFilter}
                     onChange={(event) => setDepartmentFilter(event.target.value)}
-                    className="h-11 w-full appearance-none rounded-xl border border-[#DDE8E1] dark:border-[#30483A] bg-[#FBFCFB] dark:bg-[#111D16] pl-9 pr-9 text-sm font-medium text-[#456356] dark:text-[#B7CBBE] outline-none transition focus:border-[#6B9A85] focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-[#FBFCFB] dark:bg-[var(--erp-tone-17131b)] pl-9 pr-9 text-sm font-medium text-[var(--erp-arb-554a5e)] dark:text-[#B7CBBE] outline-none transition focus:border-[#6B9A85] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
                     <option value="all">Semua departemen</option>
                     {departments.map((department) => (
@@ -501,7 +501,7 @@ export default function EmployeePage() {
               <button
                 type="button"
                 onClick={() => void loadEmployee()}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-rose-200 dark:border-rose-900 bg-white dark:bg-[#15231C] px-3 py-2 text-sm font-semibold text-rose-700 dark:text-rose-200 transition hover:bg-rose-100"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-rose-200 dark:border-rose-900 bg-card dark:bg-[var(--erp-tone-1d1721)] px-3 py-2 text-sm font-semibold text-rose-700 dark:text-rose-200 transition hover:bg-rose-100"
               >
                 <RefreshCw size={14} />
                 Coba lagi
@@ -512,7 +512,7 @@ export default function EmployeePage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1050px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E8EFEB] dark:border-[#2A4034] bg-[#F8FAF8] dark:bg-[#18261E] text-[11px] font-bold uppercase tracking-[0.11em] text-[#809288] dark:text-[#A1B4A8]">
+                <tr className="border-b border-[var(--erp-tone-eceaed)] dark:border-[var(--erp-tone-362e3c)] bg-[#F8FAF8] dark:bg-[var(--erp-tone-201a24)] text-[11px] font-bold uppercase tracking-[0.11em] text-[#809288] dark:text-[#A1B4A8]">
                   <th className="px-6 py-4">Karyawan</th>
                   <th className="px-5 py-4">NIK</th>
                   <th className="px-5 py-4">Jabatan</th>
@@ -528,7 +528,7 @@ export default function EmployeePage() {
                     <tr key={index}>
                       {Array.from({ length: 7 }).map((__, cell) => (
                         <td key={cell} className="px-5 py-5">
-                          <div className="h-4 animate-pulse rounded-md bg-[#EEF3EF] dark:bg-[#26362D]" />
+                          <div className="h-4 animate-pulse rounded-md bg-[#EEF3EF] dark:bg-[var(--erp-tone-2f2933)]" />
                         </td>
                       ))}
                     </tr>
@@ -537,10 +537,10 @@ export default function EmployeePage() {
                   <tr>
                     <td colSpan={7} className="px-6 py-16 text-center">
                       <div className="mx-auto flex max-w-sm flex-col items-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF5F0] dark:bg-[#20372B] text-[#5B8B75] dark:text-[#A8D0B7]">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f3)] dark:bg-[var(--erp-tone-2c2433)] text-[var(--erp-arb-866080)] dark:text-[#A8D0B7]">
                           {search || statusFilter !== "all" || departmentFilter !== "all" ? <Search size={27} /> : <Users size={28} />}
                         </div>
-                        <p className="mt-4 font-bold text-[#29483A] dark:text-[#E0ECE4]">
+                        <p className="mt-4 font-bold text-[var(--erp-arb-3a2e43)] dark:text-[var(--erp-arb-e6e3e9)]">
                           {search || statusFilter !== "all" || departmentFilter !== "all"
                             ? "Tidak ada hasil yang cocok"
                             : "Belum ada data karyawan"}
@@ -554,7 +554,7 @@ export default function EmployeePage() {
                           <button
                             type="button"
                             onClick={resetFilters}
-                            className="mt-4 rounded-xl border border-[#D7E5DC] dark:border-[#30483A] px-4 py-2 text-sm font-semibold text-[#477663] dark:text-[#A8D0B7] transition hover:bg-[#F1F7F3] dark:bg-[#20372B]"
+                            className="mt-4 rounded-xl border border-[var(--erp-tone-dedae2)] dark:border-[var(--erp-tone-3d3444)] px-4 py-2 text-sm font-semibold text-[#714C6B] dark:text-[#A8D0B7] transition hover:bg-[var(--erp-panel-tone-f4f3f5)] dark:bg-[var(--erp-tone-2c2433)]"
                           >
                             Reset filter
                           </button>
@@ -564,7 +564,7 @@ export default function EmployeePage() {
                   </tr>
                 ) : (
                   filteredEmployees.map((employee) => (
-                    <tr key={employee.id} className="group transition-colors hover:bg-[#FAFCFA] dark:bg-[#111D16]">
+                    <tr key={employee.id} className="group transition-colors hover:bg-[#FAFCFA] dark:bg-[var(--erp-tone-17131b)]">
                       <td className="px-6 py-4">
                         <div className="flex min-w-[220px] items-center gap-3">
                           {employee.photo ? (
@@ -574,10 +574,10 @@ export default function EmployeePage() {
                               onError={(event) => {
                                 event.currentTarget.style.display = "none";
                               }}
-                              className="h-11 w-11 shrink-0 rounded-[14px] object-cover ring-1 ring-[#E3ECE6]"
+                              className="h-11 w-11 shrink-0 rounded-[14px] object-cover ring-1 ring-[var(--erp-tone-e8e5ea)]"
                             />
                           ) : (
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#E4F0E8] to-[#D4E6DA] text-sm font-bold text-[#477663] dark:text-[#A8D0B7] ring-1 ring-[#DDEAE1]">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br from-[var(--erp-tone-eae7ed)] to-[var(--erp-tone-ddd9e1)] text-sm font-bold text-[#714C6B] dark:text-[#A8D0B7] ring-1 ring-[var(--erp-tone-e4e0e7)]">
                               {initials(employee.name)}
                             </div>
                           )}
@@ -585,7 +585,7 @@ export default function EmployeePage() {
                             <button
                               type="button"
                               onClick={() => void openDetailModal(employee)}
-                              className="block max-w-full truncate text-left font-bold text-[#29483A] dark:text-[#E0ECE4] transition hover:text-[#497F70] dark:text-[#A8D0B7]"
+                              className="block max-w-full truncate text-left font-bold text-[var(--erp-arb-3a2e43)] dark:text-[var(--erp-arb-e6e3e9)] transition hover:text-[var(--erp-legacy-7a4e73)] dark:text-[#A8D0B7]"
                             >
                               {employee.name || "Nama belum diisi"}
                             </button>
@@ -596,27 +596,27 @@ export default function EmployeePage() {
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="rounded-lg bg-[#F5F8F6] dark:bg-[#1B2B22] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#5C7467] dark:text-[#B7CBBE]">
+                        <span className="rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] dark:bg-[var(--erp-tone-241e28)] px-2.5 py-1.5 font-mono text-xs font-semibold text-[var(--erp-arb-725e6f)] dark:text-[#B7CBBE]">
                           {employee.nik || "—"}
                         </span>
                       </td>
                       <td className="px-5 py-4">
-                        <div className="flex items-center gap-2.5 text-[#5C7065] dark:text-[#B7CBBE]">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F2F6F3] dark:bg-[#1B2B22] text-[#7E9587] dark:text-[#A1B4A8]">
+                        <div className="flex items-center gap-2.5 text-[#6E5E6B] dark:text-[#B7CBBE]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F2F6F3] dark:bg-[var(--erp-tone-241e28)] text-[#7E9587] dark:text-[#A1B4A8]">
                             <BriefcaseBusiness size={15} />
                           </span>
                           <span className="max-w-[170px] truncate">{employee.position || "Belum diatur"}</span>
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="inline-flex max-w-[170px] items-center gap-1.5 truncate rounded-lg border border-[#E8EFEA] dark:border-[#2A4034] bg-white dark:bg-[#15231C] px-2.5 py-1.5 text-xs font-medium text-[#678072] dark:text-[#AFC5B6]">
+                        <span className="inline-flex max-w-[170px] items-center gap-1.5 truncate rounded-lg border border-[var(--erp-tone-eceaed)] dark:border-[var(--erp-tone-362e3c)] bg-card dark:bg-[var(--erp-tone-1d1721)] px-2.5 py-1.5 text-xs font-medium text-[#7E6A7A] dark:text-[#AFC5B6]">
                           <Building2 size={13} className="shrink-0 text-[#91A99A] dark:text-[#91A99A]" />
                           <span className="truncate">{employee.department || "Umum"}</span>
                         </span>
                       </td>
                       <td className="px-5 py-4">
                         {employee.phone ? (
-                          <div className="flex items-center gap-2 text-[#62776B] dark:text-[#B7CBBE]">
+                          <div className="flex items-center gap-2 text-[#756472] dark:text-[#B7CBBE]">
                             <Phone size={15} className="shrink-0 text-[#91A99A] dark:text-[#91A99A]" />
                             <span className="whitespace-nowrap">{employee.phone}</span>
                           </div>
@@ -627,10 +627,10 @@ export default function EmployeePage() {
                       <td className="px-5 py-4 text-center">
                         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${
                           employee.active
-                            ? "bg-[#EAF6EE] dark:bg-[#193A28] text-[#34764E] dark:text-[#9CDBB0]"
+                            ? "bg-[var(--erp-panel-tone-f0eef2)] dark:bg-[var(--erp-tone-2b2033)] text-[var(--erp-arb-574169)] dark:text-[#9CDBB0]"
                             : "bg-[#FFF0F0] dark:bg-[#3A2224] text-[#B64F52] dark:text-[#FFB0B0]"
                         }`}>
-                          <span className={`h-1.5 w-1.5 rounded-full ${employee.active ? "bg-[#3E9A60] dark:bg-[#193A28]" : "bg-[#D96A6D] dark:bg-[#3A2224]"}`} />
+                          <span className={`h-1.5 w-1.5 rounded-full ${employee.active ? "bg-[var(--erp-tone-914785)] dark:bg-[var(--erp-tone-2b2033)]" : "bg-[#D96A6D] dark:bg-[#3A2224]"}`} />
                           {employee.active ? "Aktif" : "Nonaktif"}
                         </span>
                       </td>
@@ -639,7 +639,7 @@ export default function EmployeePage() {
                           type="button"
                           onClick={() => void openDetailModal(employee)}
                           aria-label={`Lihat detail ${employee.name || "karyawan"}`}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDE8E1] dark:border-[#30483A] bg-white dark:bg-[#15231C] px-3.5 py-2.5 text-xs font-bold text-[#477663] dark:text-[#A8D0B7] shadow-sm transition hover:border-[#AFCDBB] hover:bg-[#F2F8F4] dark:bg-[#20372B] hover:text-[#2E5D46] dark:text-[#C7E0D0]"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-card dark:bg-[var(--erp-tone-1d1721)] px-3.5 py-2.5 text-xs font-bold text-[#714C6B] dark:text-[#A8D0B7] shadow-sm transition hover:border-[#AFCDBB] hover:bg-[var(--erp-panel-tone-f5f4f6)] dark:bg-[var(--erp-tone-2c2433)] hover:text-[var(--erp-arb-473655)] dark:text-[var(--erp-arb-d4ced9)]"
                         >
                           <Eye size={14} />
                           Detail
@@ -653,13 +653,13 @@ export default function EmployeePage() {
             </table>
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-[#EAF0EC] dark:border-[#2A4034] bg-[#FCFDFC] dark:bg-[#111D16] px-5 py-4 text-xs text-[#8A9A90] dark:text-[#A1B4A8] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-edebef)] dark:border-[var(--erp-tone-362e3c)] bg-[#FCFDFC] dark:bg-[var(--erp-tone-17131b)] px-5 py-4 text-xs text-[#8A9A90] dark:text-[#A1B4A8] sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>
-              Menampilkan <span className="font-bold text-[#4B6B5A] dark:text-[#B7CBBE]">{loading ? "…" : filteredEmployees.length.toLocaleString("id-ID")}</span>
-              {" "}dari <span className="font-bold text-[#4B6B5A] dark:text-[#B7CBBE]">{data.length.toLocaleString("id-ID")}</span> karyawan
+              Menampilkan <span className="font-bold text-[var(--erp-arb-684e64)] dark:text-[#B7CBBE]">{loading ? "…" : filteredEmployees.length.toLocaleString("id-ID")}</span>
+              {" "}dari <span className="font-bold text-[var(--erp-arb-684e64)] dark:text-[#B7CBBE]">{data.length.toLocaleString("id-ID")}</span> karyawan
             </p>
             <p className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#66A17D] dark:bg-[#244A33]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#66A17D] dark:bg-[var(--erp-tone-382b43)]" />
               Data diperbarui langsung dari sistem
             </p>
           </div>
@@ -669,7 +669,7 @@ export default function EmployeePage() {
         {/* CREATE EMPLOYEE MODAL */}
         {isCreateOpen && (
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#10271F] dark:bg-[#0B1511]/60 p-3 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[var(--erp-tone-1c1522)] dark:bg-[var(--erp-tone-100d13)]/60 p-3 backdrop-blur-sm sm:p-6"
             onMouseDown={(event) => {
               if (event.target === event.currentTarget && !saving) setIsCreateOpen(false);
             }}
@@ -678,9 +678,9 @@ export default function EmployeePage() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="create-employee-title"
-              className="my-auto w-full max-w-2xl overflow-hidden rounded-[28px] border border-white/70 bg-white dark:bg-[#15231C] shadow-[0_30px_100px_rgba(8,31,22,0.35)]"
+              className="my-auto w-full max-w-2xl overflow-hidden rounded-[28px] border border-white/70 bg-card dark:bg-[var(--erp-tone-1d1721)] shadow-[0_30px_100px_rgba(8,31,22,0.35)]"
             >
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#173D32] via-[#285D4D] to-[#497F70] px-6 py-6 text-white sm:px-8">
+              <div className="relative overflow-hidden bg-gradient-to-br from-[var(--erp-tone-2b2034)] via-[var(--erp-tone-443352)] to-[var(--erp-tone-7a4e73)] px-6 py-6 text-white sm:px-8">
                 <div className="pointer-events-none absolute -right-8 -top-14 h-44 w-44 rounded-full border border-white/10" />
                 <div className="relative flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3.5">
@@ -715,8 +715,8 @@ export default function EmployeePage() {
                   )}
 
                   <div>
-                    <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[#315545] dark:text-[#CFE3D5]">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EE] dark:bg-[#20372B] text-[#4A806B] dark:text-[#A8D0B7]"><Users size={15} /></span>
+                    <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[var(--erp-arb-44374f)] dark:text-[var(--erp-arb-dad4de)]">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-2c2433)] text-[var(--erp-arb-7b4f74)] dark:text-[#A8D0B7]"><Users size={15} /></span>
                       Informasi personal
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -766,8 +766,8 @@ export default function EmployeePage() {
                   </div>
 
                   <div>
-                    <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[#315545] dark:text-[#CFE3D5]">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EE] dark:bg-[#20372B] text-[#4A806B] dark:text-[#A8D0B7]"><BriefcaseBusiness size={15} /></span>
+                    <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[var(--erp-arb-44374f)] dark:text-[var(--erp-arb-dad4de)]">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-2c2433)] text-[var(--erp-arb-7b4f74)] dark:text-[#A8D0B7]"><BriefcaseBusiness size={15} /></span>
                       Informasi pekerjaan
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -802,8 +802,8 @@ export default function EmployeePage() {
                         </FormField>
                       </div>
                     </div>
-                    <div className="mt-5 rounded-2xl border border-[#DDE8E1] dark:border-[#30483A] bg-[#F7FAF8] dark:bg-[#142019] p-4">
-                      <div className="mb-3 text-sm font-bold text-[#315545] dark:text-[#CFE3D5]">Integrasi akun ERP dan lokasi kerja</div>
+                    <div className="mt-5 rounded-2xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-[var(--erp-panel-tone-f9f8f9)] dark:bg-[var(--erp-tone-1a161e)] p-4">
+                      <div className="mb-3 text-sm font-bold text-[var(--erp-arb-44374f)] dark:text-[var(--erp-arb-dad4de)]">Integrasi akun ERP dan lokasi kerja</div>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <FormField label="Akun User ERP (opsional)">
                           <select value={form.userId} onChange={(event) => setForm({ ...form, userId: event.target.value })} className={fieldClass}>
@@ -842,19 +842,19 @@ export default function EmployeePage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col-reverse gap-2 border-t border-[#EAF0EC] dark:border-[#2A4034] bg-[#FBFCFB] dark:bg-[#111D16] px-5 py-4 sm:flex-row sm:justify-end sm:px-8">
+                <div className="flex flex-col-reverse gap-2 border-t border-[var(--erp-tone-edebef)] dark:border-[var(--erp-tone-362e3c)] bg-[#FBFCFB] dark:bg-[var(--erp-tone-17131b)] px-5 py-4 sm:flex-row sm:justify-end sm:px-8">
                   <button
                     type="button"
                     onClick={() => setIsCreateOpen(false)}
                     disabled={saving}
-                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#DDE8E1] dark:border-[#30483A] bg-white dark:bg-[#15231C] px-5 text-sm font-semibold text-[#60776A] dark:text-[#B7CBBE] transition hover:bg-[#F4F8F5] dark:bg-[#20372B] disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-card dark:bg-[var(--erp-tone-1d1721)] px-5 text-sm font-semibold text-[var(--erp-arb-756272)] dark:text-[#B7CBBE] transition hover:bg-[#F4F8F5] dark:bg-[var(--erp-tone-2c2433)] disabled:opacity-50"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#326B52] dark:bg-[#285940] dark:bg-[#214733] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[#285940] dark:bg-[#214733] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-513c61)] dark:bg-[var(--erp-tone-423150)] dark:bg-[var(--erp-tone-352840)] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-423150)] dark:bg-[var(--erp-tone-352840)] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {saving ? <RefreshCw size={16} className="animate-spin" /> : <UserPlus size={16} />}
                     {saving ? "Menyimpan..." : "Simpan karyawan"}
@@ -868,7 +868,7 @@ export default function EmployeePage() {
         {/* EMPLOYEE DETAIL MODAL */}
         {(detailLoading || selectedEmployee || detailError) && (
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#10271F] dark:bg-[#0B1511]/60 p-3 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[var(--erp-tone-1c1522)] dark:bg-[var(--erp-tone-100d13)]/60 p-3 backdrop-blur-sm sm:p-6"
             onMouseDown={(event) => {
               if (event.target === event.currentTarget && !detailLoading) {
                 setSelectedEmployee(null);
@@ -880,9 +880,9 @@ export default function EmployeePage() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="employee-detail-title"
-              className="my-auto w-full max-w-3xl overflow-hidden rounded-[28px] border border-white/70 bg-white dark:bg-[#15231C] shadow-[0_30px_100px_rgba(8,31,22,0.35)]"
+              className="my-auto w-full max-w-3xl overflow-hidden rounded-[28px] border border-white/70 bg-card dark:bg-[var(--erp-tone-1d1721)] shadow-[0_30px_100px_rgba(8,31,22,0.35)]"
             >
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#173D32] via-[#285D4D] to-[#497F70] px-6 py-6 text-white sm:px-8">
+              <div className="relative overflow-hidden bg-gradient-to-br from-[var(--erp-tone-2b2034)] via-[var(--erp-tone-443352)] to-[var(--erp-tone-7a4e73)] px-6 py-6 text-white sm:px-8">
                 <div className="pointer-events-none absolute -right-8 -top-14 h-44 w-44 rounded-full border border-white/10" />
                 <div className="relative flex items-start justify-between gap-4">
                   <div>
@@ -905,10 +905,10 @@ export default function EmployeePage() {
               <div className="max-h-[calc(100dvh-190px)] overflow-y-auto p-5 sm:p-8">
                 {detailLoading ? (
                   <div className="flex flex-col items-center justify-center py-16 text-center">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EE] dark:bg-[#20372B] text-[#497F70] dark:text-[#A8D0B7]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-2c2433)] text-[var(--erp-legacy-7a4e73)] dark:text-[#A8D0B7]">
                       <RefreshCw size={24} className="animate-spin" />
                     </div>
-                    <p className="mt-4 font-semibold text-[#29483A] dark:text-[#E0ECE4]">Memuat detail karyawan...</p>
+                    <p className="mt-4 font-semibold text-[var(--erp-arb-3a2e43)] dark:text-[var(--erp-arb-e6e3e9)]">Memuat detail karyawan...</p>
                     <p className="mt-1 text-sm text-[#91A097] dark:text-[#91A99A]">Mohon tunggu sebentar.</p>
                   </div>
                 ) : (
@@ -921,27 +921,27 @@ export default function EmployeePage() {
                     )}
                     {selectedEmployee && (
                       <>
-                        <div className="flex flex-col gap-4 rounded-2xl border border-[#E3ECE6] dark:border-[#2A4034] bg-[#F8FBF8] dark:bg-[#18261E] p-5 sm:flex-row sm:items-center">
+                        <div className="flex flex-col gap-4 rounded-2xl border border-[var(--erp-tone-e8e5ea)] dark:border-[var(--erp-tone-362e3c)] bg-[#F8FBF8] dark:bg-[var(--erp-tone-201a24)] p-5 sm:flex-row sm:items-center">
                           {selectedEmployee.photo ? (
-                            <img src={selectedEmployee.photo} alt={selectedEmployee.name || "Foto karyawan"} className="h-16 w-16 rounded-2xl object-cover ring-1 ring-[#DCE8E0]" />
+                            <img src={selectedEmployee.photo} alt={selectedEmployee.name || "Foto karyawan"} className="h-16 w-16 rounded-2xl object-cover ring-1 ring-[var(--erp-tone-e2dfe5)]" />
                           ) : (
-                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E4F0E8] to-[#D4E6DA] text-lg font-bold text-[#477663] dark:text-[#A8D0B7]">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-eae7ed)] to-[var(--erp-tone-ddd9e1)] text-lg font-bold text-[#714C6B] dark:text-[#A8D0B7]">
                               {initials(selectedEmployee.name)}
                             </div>
                           )}
                           <div className="min-w-0 flex-1">
-                            <h3 className="text-xl font-bold text-[#29483A] dark:text-[#E0ECE4]">{selectedEmployee.name || "Nama belum diisi"}</h3>
+                            <h3 className="text-xl font-bold text-[var(--erp-arb-3a2e43)] dark:text-[var(--erp-arb-e6e3e9)]">{selectedEmployee.name || "Nama belum diisi"}</h3>
                             <p className="mt-1 text-sm text-[#7C9083] dark:text-[#A1B4A8]">{selectedEmployee.position || "Jabatan belum diatur"}{selectedEmployee.department ? ` · ${selectedEmployee.department}` : ""}</p>
                             <div className="mt-2">
-                              <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${selectedEmployee.active ? "bg-[#EAF6EE] dark:bg-[#193A28] text-[#34764E] dark:text-[#9CDBB0]" : "bg-[#FFF0F0] dark:bg-[#3A2224] text-[#B64F52] dark:text-[#FFB0B0]"}`}>
-                                <span className={`h-1.5 w-1.5 rounded-full ${selectedEmployee.active ? "bg-[#3E9A60] dark:bg-[#193A28]" : "bg-[#D96A6D] dark:bg-[#3A2224]"}`} />
+                              <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${selectedEmployee.active ? "bg-[var(--erp-panel-tone-f0eef2)] dark:bg-[var(--erp-tone-2b2033)] text-[var(--erp-arb-574169)] dark:text-[#9CDBB0]" : "bg-[#FFF0F0] dark:bg-[#3A2224] text-[#B64F52] dark:text-[#FFB0B0]"}`}>
+                                <span className={`h-1.5 w-1.5 rounded-full ${selectedEmployee.active ? "bg-[var(--erp-tone-914785)] dark:bg-[var(--erp-tone-2b2033)]" : "bg-[#D96A6D] dark:bg-[#3A2224]"}`} />
                                 {selectedEmployee.active ? "Aktif" : "Nonaktif"}
                               </span>
                             </div>
                           </div>
-                          <div className="rounded-xl border border-[#E2EBE5] dark:border-[#2A4034] bg-white dark:bg-[#15231C] px-4 py-3">
+                          <div className="rounded-xl border border-[var(--erp-tone-e7e4e9)] dark:border-[var(--erp-tone-362e3c)] bg-card dark:bg-[var(--erp-tone-1d1721)] px-4 py-3">
                             <p className="text-[10px] font-bold uppercase tracking-wider text-[#91A097] dark:text-[#91A99A]">NIK</p>
-                            <p className="mt-1 font-mono text-sm font-bold text-[#426653] dark:text-[#C6DCCE]">{selectedEmployee.nik || "—"}</p>
+                            <p className="mt-1 font-mono text-sm font-bold text-[var(--erp-arb-554860)] dark:text-[#C6DCCE]">{selectedEmployee.nik || "—"}</p>
                           </div>
                         </div>
 
@@ -956,9 +956,9 @@ export default function EmployeePage() {
                         </div>
 
                         {["ADMIN", "PURCHASING", "GUDANG", "MANAGER", "OUTLET_ADMIN"].includes(currentRole) && (
-                          <div className="mt-5 rounded-2xl border border-[#DDE8E1] dark:border-[#30483A] bg-[#F7FAF8] dark:bg-[#142019] p-4">
+                          <div className="mt-5 rounded-2xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-[var(--erp-panel-tone-f9f8f9)] dark:bg-[var(--erp-tone-1a161e)] p-4">
                             <div className="mb-3">
-                              <h3 className="text-sm font-bold text-[#315545] dark:text-[#CFE3D5]">Relasi User dan Outlet</h3>
+                              <h3 className="text-sm font-bold text-[var(--erp-arb-44374f)] dark:text-[var(--erp-arb-dad4de)]">Relasi User dan Outlet</h3>
                               <p className="mt-1 text-xs text-[#718579] dark:text-[#A9BEB0]">Hubungkan akun login dan tetapkan lokasi kerja karyawan ini.</p>
                             </div>
                             {linkError && <p className="mb-3 rounded-lg bg-rose-50 dark:bg-[#351F22] px-3 py-2 text-xs text-rose-700 dark:text-rose-200">{linkError}</p>}
@@ -992,7 +992,7 @@ export default function EmployeePage() {
                               )}
                             </div>
                             <div className="mt-3 flex justify-end">
-                              <button type="button" onClick={saveEmployeeLink} disabled={linkSaving} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#497F70] px-4 text-sm font-semibold text-white transition hover:bg-[#3E6E61] disabled:opacity-50">
+                              <button type="button" onClick={saveEmployeeLink} disabled={linkSaving} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 text-sm font-semibold text-white transition hover:bg-[var(--erp-tone-584666)] disabled:opacity-50">
                                 {linkSaving ? "Menyimpan..." : "Simpan Relasi"}
                               </button>
                             </div>
@@ -1002,17 +1002,17 @@ export default function EmployeePage() {
                         <div className="mt-7">
                           <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
                             <div>
-                              <h3 className="font-bold text-[#29483A] dark:text-[#E0ECE4]">Riwayat absensi</h3>
+                              <h3 className="font-bold text-[var(--erp-arb-3a2e43)] dark:text-[var(--erp-arb-e6e3e9)]">Riwayat absensi</h3>
                               <p className="mt-1 text-xs text-[#91A097] dark:text-[#91A99A]">Catatan absensi yang tersedia untuk karyawan ini.</p>
                             </div>
-                            <span className="rounded-lg bg-[#EDF5F0] dark:bg-[#20372B] px-2.5 py-1.5 text-xs font-bold text-[#477663] dark:text-[#A8D0B7]">
+                            <span className="rounded-lg bg-[var(--erp-panel-tone-f1eff3)] dark:bg-[var(--erp-tone-2c2433)] px-2.5 py-1.5 text-xs font-bold text-[#714C6B] dark:text-[#A8D0B7]">
                               {(selectedEmployee.attendances || []).length} catatan
                             </span>
                           </div>
 
-                          <div className="overflow-x-auto rounded-2xl border border-[#E5ECE7] dark:border-[#2A4034]">
+                          <div className="overflow-x-auto rounded-2xl border border-[var(--erp-tone-e9e7ea)] dark:border-[var(--erp-tone-362e3c)]">
                             <table className="w-full min-w-[620px] text-left text-sm">
-                              <thead className="bg-[#F7FAF7] dark:bg-[#18261E] text-[11px] font-bold uppercase tracking-wider text-[#809288] dark:text-[#A1B4A8]">
+                              <thead className="bg-[#F7FAF7] dark:bg-[var(--erp-tone-201a24)] text-[11px] font-bold uppercase tracking-wider text-[#809288] dark:text-[#A1B4A8]">
                                 <tr>
                                   <th className="px-4 py-3">Tanggal</th>
                                   <th className="px-4 py-3">Masuk</th>
@@ -1025,14 +1025,14 @@ export default function EmployeePage() {
                                   <tr><td colSpan={4} className="px-4 py-10 text-center text-sm text-[#91A097] dark:text-[#91A99A]">Belum ada riwayat absensi.</td></tr>
                                 ) : (
                                   (selectedEmployee.attendances || []).map((attendance) => (
-                                    <tr key={attendance.id} className="text-[#5C7065] dark:text-[#B7CBBE]">
+                                    <tr key={attendance.id} className="text-[#6E5E6B] dark:text-[#B7CBBE]">
                                       <td className="whitespace-nowrap px-4 py-3 font-medium">{formatDate(attendance.date)}</td>
                                       <td className="whitespace-nowrap px-4 py-3">{formatTime(attendance.checkIn)}</td>
                                       <td className="whitespace-nowrap px-4 py-3">{formatTime(attendance.checkOut)}</td>
                                       <td className="px-4 py-3">
                                         <div className="flex items-center gap-2">
-                                          {attendance.photoIn ? <a href={attendance.photoIn} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#477663] dark:text-[#A8D0B7] underline underline-offset-2">Masuk</a> : <span className="text-xs text-[#A5B0A9] dark:text-[#91A99A]">—</span>}
-                                          {attendance.photoOut ? <a href={attendance.photoOut} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#477663] dark:text-[#A8D0B7] underline underline-offset-2">Pulang</a> : null}
+                                          {attendance.photoIn ? <a href={attendance.photoIn} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#714C6B] dark:text-[#A8D0B7] underline underline-offset-2">Masuk</a> : <span className="text-xs text-[#A5B0A9] dark:text-[#91A99A]">—</span>}
+                                          {attendance.photoOut ? <a href={attendance.photoOut} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#714C6B] dark:text-[#A8D0B7] underline underline-offset-2">Pulang</a> : null}
                                         </div>
                                       </td>
                                     </tr>
@@ -1048,11 +1048,11 @@ export default function EmployeePage() {
                 )}
               </div>
 
-              <div className="flex justify-end border-t border-[#EAF0EC] dark:border-[#2A4034] bg-[#FBFCFB] dark:bg-[#111D16] px-5 py-4 sm:px-8">
+              <div className="flex justify-end border-t border-[var(--erp-tone-edebef)] dark:border-[var(--erp-tone-362e3c)] bg-[#FBFCFB] dark:bg-[var(--erp-tone-17131b)] px-5 py-4 sm:px-8">
                 <button
                   type="button"
                   onClick={() => { setSelectedEmployee(null); setDetailError(""); }}
-                  className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[#DDE8E1] dark:border-[#30483A] bg-white dark:bg-[#15231C] px-5 text-sm font-semibold text-[#60776A] dark:text-[#B7CBBE] transition hover:bg-[#F4F8F5] dark:bg-[#20372B]"
+                  className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-card dark:bg-[var(--erp-tone-1d1721)] px-5 text-sm font-semibold text-[var(--erp-arb-756272)] dark:text-[#B7CBBE] transition hover:bg-[#F4F8F5] dark:bg-[var(--erp-tone-2c2433)]"
                 >
                   Tutup
                 </button>
@@ -1071,7 +1071,7 @@ export default function EmployeePage() {
 
 
 const fieldClass =
-  "mt-1.5 h-11 w-full rounded-xl border border-[#DDE8E1] dark:border-[#30483A] bg-[#FBFCFB] dark:bg-[#111D16] px-3.5 text-sm text-[#234438] dark:text-[#D9E8DE] outline-none transition placeholder:text-[#A0ADA6] dark:text-[#91A99A] focus:border-[#6B9A85] focus:bg-white dark:focus:bg-[#15231C] focus:ring-4 focus:ring-[#497F70]/10";
+  "mt-1.5 h-11 w-full rounded-xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-3d3444)] bg-[#FBFCFB] dark:bg-[var(--erp-tone-17131b)] px-3.5 text-sm text-[var(--erp-arb-35293e)] dark:text-[var(--erp-arb-e1dde4)] outline-none transition placeholder:text-[#A0ADA6] dark:text-[#91A99A] focus:border-[#6B9A85] focus:bg-white dark:focus:bg-[var(--erp-tone-1d1721)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10";
 
 function FormField({
   label,
@@ -1083,7 +1083,7 @@ function FormField({
   children: ReactNode;
 }) {
   return (
-    <label className="block text-xs font-bold text-[#5A7465] dark:text-[#B7CBBE]">
+    <label className="block text-xs font-bold text-[var(--erp-arb-715d6e)] dark:text-[#B7CBBE]">
       {label}{required ? <span className="ml-1 text-rose-500">*</span> : null}
       {children}
     </label>
@@ -1092,9 +1092,9 @@ function FormField({
 
 function DetailInfo({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-[#E7EEE9] dark:border-[#2A4034] bg-white dark:bg-[#15231C] px-4 py-3.5">
+    <div className="rounded-xl border border-[var(--erp-tone-ebe9ec)] dark:border-[var(--erp-tone-362e3c)] bg-card dark:bg-[var(--erp-tone-1d1721)] px-4 py-3.5">
       <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#91A097] dark:text-[#91A99A]">{label}</p>
-      <p className="mt-1.5 break-words text-sm font-semibold text-[#426653] dark:text-[#C6DCCE]">{value}</p>
+      <p className="mt-1.5 break-words text-sm font-semibold text-[var(--erp-arb-554860)] dark:text-[#C6DCCE]">{value}</p>
     </div>
   );
 }
@@ -1116,13 +1116,13 @@ function SummaryCard({
 }) {
   const toneStyles = {
     green: {
-      icon: "bg-[#EAF3EE] dark:bg-[#20372B] text-[#4A806B] dark:text-[#A8D0B7]",
-      glow: "bg-[#E8F2EC] dark:bg-[#20372B]",
-      line: "bg-[#72A78A] dark:bg-[#244A33]",
+      icon: "bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-2c2433)] text-[var(--erp-arb-7b4f74)] dark:text-[#A8D0B7]",
+      glow: "bg-[var(--erp-panel-tone-edebef)] dark:bg-[var(--erp-tone-2c2433)]",
+      line: "bg-[#72A78A] dark:bg-[var(--erp-tone-382b43)]",
     },
     emerald: {
-      icon: "bg-emerald-50 dark:bg-[#193A2A] text-emerald-700 dark:text-emerald-300",
-      glow: "bg-emerald-50 dark:bg-[#193A2A]",
+      icon: "bg-emerald-50 dark:bg-[var(--erp-tone-2b2033)] text-emerald-700 dark:text-emerald-300",
+      glow: "bg-emerald-50 dark:bg-[var(--erp-tone-2b2033)]",
       line: "bg-emerald-500",
     },
     rose: {
@@ -1133,13 +1133,13 @@ function SummaryCard({
   }[tone];
 
   return (
-    <div className="group relative overflow-hidden rounded-[22px] border border-[#E0EAE4] dark:border-[#2A4034] bg-white dark:bg-[#15231C] p-5 shadow-[0_5px_22px_rgba(28,61,48,0.035)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(28,61,48,0.075)] sm:p-6">
+    <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e5e2e8)] dark:border-[var(--erp-tone-362e3c)] bg-card dark:bg-[var(--erp-tone-1d1721)] p-5 shadow-[0_5px_22px_rgba(28,61,48,0.035)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(28,61,48,0.075)] sm:p-6">
       <div className={`pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full ${toneStyles.glow} opacity-70 blur-2xl transition group-hover:opacity-100`} />
       <div className="relative flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-[#84948A] dark:text-[#A1B4A8]">{label}</p>
-          <p className="mt-3 text-3xl font-bold tracking-tight text-[#203F34] dark:text-[#E3EEE7] sm:text-[34px]">
-            {loading ? <span className="inline-block h-9 w-16 animate-pulse rounded-lg bg-[#EEF3EF] dark:bg-[#26362D]" /> : value.toLocaleString("id-ID")}
+          <p className="mt-3 text-3xl font-bold tracking-tight text-[var(--erp-arb-31253a)] dark:text-[var(--erp-arb-e9e6eb)] sm:text-[34px]">
+            {loading ? <span className="inline-block h-9 w-16 animate-pulse rounded-lg bg-[#EEF3EF] dark:bg-[var(--erp-tone-2f2933)]" /> : value.toLocaleString("id-ID")}
           </p>
           <p className="mt-2 text-xs text-[#9AA79F] dark:text-[#91A99A]">{note}</p>
         </div>
@@ -1147,7 +1147,7 @@ function SummaryCard({
           {icon}
         </div>
       </div>
-      <div className="mt-5 h-1 overflow-hidden rounded-full bg-[#F0F4F1] dark:bg-[#26362D]">
+      <div className="mt-5 h-1 overflow-hidden rounded-full bg-[#F0F4F1] dark:bg-[var(--erp-tone-2f2933)]">
         <div className={`h-full w-1/3 rounded-full ${toneStyles.line} transition-all duration-500 group-hover:w-2/3`} />
       </div>
     </div>

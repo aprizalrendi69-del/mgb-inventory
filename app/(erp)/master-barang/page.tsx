@@ -521,7 +521,7 @@ export default function BarangPage() {
   }
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
 
       {/* =====================================================
           HEADER
@@ -549,8 +549,8 @@ export default function BarangPage() {
               items-center
               justify-center
               rounded-xl
-              bg-[#EAF3EF]
-              text-[#497F70]
+              bg-[var(--erp-panel-tone-efedf0)]
+              text-[var(--erp-legacy-7a4e73)]
               shadow-sm
             "
           >
@@ -564,7 +564,7 @@ export default function BarangPage() {
                 text-2xl
                 font-bold
                 tracking-tight
-                text-[#18352D]
+                text-[var(--erp-arb-281d30)]
                 md:text-3xl
               "
             >
@@ -593,8 +593,8 @@ export default function BarangPage() {
               gap-2
               rounded-xl
               border
-              border-[#D5E5DC]
-              bg-white
+              border-[var(--erp-tone-ddd9e1)]
+              bg-card
               px-4
               py-2.5
               text-sm
@@ -605,7 +605,7 @@ export default function BarangPage() {
           >
             <Boxes
               size={17}
-              className="text-[#497F70]"
+              className="text-[var(--erp-legacy-7a4e73)]"
             />
 
             <span>
@@ -647,7 +647,7 @@ export default function BarangPage() {
               ${
                 deleteFilter === "SAFE"
                   ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                  : "border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50"
+                  : "border-emerald-200 bg-card text-emerald-700 hover:bg-emerald-50"
               }
 
               disabled:cursor-not-allowed
@@ -693,7 +693,7 @@ export default function BarangPage() {
               ${
                 deleteFilter === "USED"
                   ? "border-red-200 bg-red-50 text-red-700"
-                  : "border-red-200 bg-white text-red-700 hover:bg-red-50"
+                  : "border-red-200 bg-card text-red-700 hover:bg-red-50"
               }
 
               disabled:cursor-not-allowed
@@ -734,7 +734,7 @@ export default function BarangPage() {
               ${
                 showDuplicates
                   ? "border-red-200 bg-red-50 text-red-700"
-                  : "border-[#E6D7D7] bg-white text-red-600 hover:bg-red-50"
+                  : "border-[#E6D7D7] bg-card text-red-600 hover:bg-red-50"
               }
 
               disabled:cursor-not-allowed
@@ -765,8 +765,8 @@ export default function BarangPage() {
               gap-2
               rounded-xl
               border
-              border-[#D5E5DC]
-              bg-white
+              border-[var(--erp-tone-ddd9e1)]
+              bg-card
               px-4
               py-2.5
               text-sm
@@ -774,7 +774,7 @@ export default function BarangPage() {
               text-gray-700
               shadow-sm
               transition
-              hover:bg-[#F5F8F6]
+              hover:bg-[var(--erp-panel-tone-f7f6f7)]
               disabled:cursor-not-allowed
               disabled:opacity-50
             "
@@ -804,7 +804,7 @@ export default function BarangPage() {
               justify-center
               gap-2
               rounded-xl
-              bg-[#497F70]
+              bg-[var(--erp-tone-7a4e73)]
               px-5
               py-2.5
               text-sm
@@ -812,7 +812,7 @@ export default function BarangPage() {
               text-white
               shadow-sm
               transition
-              hover:bg-[#3E6E61]
+              hover:bg-[var(--erp-tone-584666)]
             "
           >
             <Upload size={17} />
@@ -844,8 +844,8 @@ export default function BarangPage() {
           className="
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-4
             shadow-sm
           "
@@ -861,8 +861,8 @@ export default function BarangPage() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#EAF3EF]
-                text-[#497F70]
+                bg-[var(--erp-panel-tone-efedf0)]
+                text-[var(--erp-legacy-7a4e73)]
               "
             >
               <Package size={19} />
@@ -874,7 +874,7 @@ export default function BarangPage() {
                 Total Barang
               </p>
 
-              <p className="text-xl font-bold text-[#18352D]">
+              <p className="text-xl font-bold text-[var(--erp-arb-281d30)]">
                 {barang.length}
               </p>
 
@@ -1141,14 +1141,14 @@ export default function BarangPage() {
           mb-6
           rounded-2xl
           border
-          border-[#DDE9E4]
-          bg-white
+          border-[var(--erp-tone-e3e0e6)]
+          bg-card
           p-4
           shadow-sm
         "
       >
 
-        <div className="mb-3 text-sm font-semibold text-[#18352D]">
+        <div className="mb-3 text-sm font-semibold text-[var(--erp-arb-281d30)]">
           Sumber Barang
         </div>
 
@@ -1176,8 +1176,8 @@ export default function BarangPage() {
 
               ${
                 source === "CENTRAL"
-                  ? "bg-[#497F70] text-white shadow-sm"
-                  : "border border-[#D5E5DC] bg-white text-gray-600 hover:bg-[#F5F8F6]"
+                  ? "bg-[var(--erp-tone-7a4e73)] text-white shadow-sm"
+                  : "border border-[var(--erp-tone-ddd9e1)] bg-card text-gray-600 hover:bg-[var(--erp-panel-tone-f7f6f7)]"
               }
             `}
           >
@@ -1208,8 +1208,8 @@ export default function BarangPage() {
 
               ${
                 source === "OUTLET"
-                  ? "bg-[#497F70] text-white shadow-sm"
-                  : "border border-[#D5E5DC] bg-white text-gray-600 hover:bg-[#F5F8F6]"
+                  ? "bg-[var(--erp-tone-7a4e73)] text-white shadow-sm"
+                  : "border border-[var(--erp-tone-ddd9e1)] bg-card text-gray-600 hover:bg-[var(--erp-panel-tone-f7f6f7)]"
               }
             `}
           >
@@ -1240,8 +1240,8 @@ export default function BarangPage() {
 
               ${
                 source === "ALL"
-                  ? "bg-[#497F70] text-white shadow-sm"
-                  : "border border-[#D5E5DC] bg-white text-gray-600 hover:bg-[#F5F8F6]"
+                  ? "bg-[var(--erp-tone-7a4e73)] text-white shadow-sm"
+                  : "border border-[var(--erp-tone-ddd9e1)] bg-card text-gray-600 hover:bg-[var(--erp-panel-tone-f7f6f7)]"
               }
             `}
           >
@@ -1263,17 +1263,17 @@ export default function BarangPage() {
           mb-6
           rounded-2xl
           border
-          border-[#DDE9E4]
-          bg-white
+          border-[var(--erp-tone-e3e0e6)]
+          bg-card
           p-4
           shadow-sm
         "
       >
 
-        <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#18352D]">
+        <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--erp-arb-281d30)]">
           <ListFilter
             size={17}
-            className="text-[#497F70]"
+            className="text-[var(--erp-legacy-7a4e73)]"
           />
 
           Filter Kategori
@@ -1299,8 +1299,8 @@ export default function BarangPage() {
 
               ${
                 categoryFilter === "ALL"
-                  ? "bg-[#497F70] text-white shadow-sm"
-                  : "border border-[#D5E5DC] bg-white text-gray-600 hover:bg-[#F5F8F6]"
+                  ? "bg-[var(--erp-tone-7a4e73)] text-white shadow-sm"
+                  : "border border-[var(--erp-tone-ddd9e1)] bg-card text-gray-600 hover:bg-[var(--erp-panel-tone-f7f6f7)]"
               }
             `}
           >
@@ -1336,8 +1336,8 @@ export default function BarangPage() {
 
                   ${
                     active
-                      ? "bg-[#497F70] text-white shadow-sm"
-                      : "border border-[#D5E5DC] bg-white text-gray-600 hover:bg-[#F5F8F6]"
+                      ? "bg-[var(--erp-tone-7a4e73)] text-white shadow-sm"
+                      : "border border-[var(--erp-tone-ddd9e1)] bg-card text-gray-600 hover:bg-[var(--erp-panel-tone-f7f6f7)]"
                   }
                 `}
               >
@@ -1368,14 +1368,14 @@ export default function BarangPage() {
           mb-6
           rounded-2xl
           border
-          border-[#DDE9E4]
-          bg-white
+          border-[var(--erp-tone-e3e0e6)]
+          bg-card
           p-4
           shadow-sm
         "
       >
 
-        <div className="mb-3 text-sm font-semibold text-[#18352D]">
+        <div className="mb-3 text-sm font-semibold text-[var(--erp-arb-281d30)]">
           Filter Status Barang
         </div>
 
@@ -1403,8 +1403,8 @@ export default function BarangPage() {
               ${
                 deleteFilter === "ALL" &&
                 !showDuplicates
-                  ? "bg-[#497F70] text-white shadow-sm"
-                  : "border border-[#D5E5DC] bg-white text-gray-600 hover:bg-[#F5F8F6]"
+                  ? "bg-[var(--erp-tone-7a4e73)] text-white shadow-sm"
+                  : "border border-[var(--erp-tone-ddd9e1)] bg-card text-gray-600 hover:bg-[var(--erp-panel-tone-f7f6f7)]"
               }
             `}
           >
@@ -1435,7 +1435,7 @@ export default function BarangPage() {
               ${
                 deleteFilter === "SAFE"
                   ? "bg-emerald-600 text-white"
-                  : "border border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50"
+                  : "border border-emerald-200 bg-card text-emerald-700 hover:bg-emerald-50"
               }
             `}
           >
@@ -1466,7 +1466,7 @@ export default function BarangPage() {
               ${
                 deleteFilter === "USED"
                   ? "bg-red-600 text-white"
-                  : "border border-red-200 bg-white text-red-700 hover:bg-red-50"
+                  : "border border-red-200 bg-card text-red-700 hover:bg-red-50"
               }
             `}
           >
@@ -1501,7 +1501,7 @@ export default function BarangPage() {
               ${
                 showDuplicates
                   ? "bg-red-600 text-white"
-                  : "border border-red-200 bg-white text-red-700 hover:bg-red-50"
+                  : "border border-red-200 bg-card text-red-700 hover:bg-red-50"
               }
 
               disabled:cursor-not-allowed
@@ -1528,7 +1528,7 @@ export default function BarangPage() {
                 rounded-xl
                 border
                 border-gray-200
-                bg-white
+                bg-card
                 px-4
                 py-2.5
                 text-sm
@@ -1565,13 +1565,13 @@ export default function BarangPage() {
               gap-1.5
               rounded-full
               border
-              border-[#CFE1D8]
-              bg-[#EAF3EF]
+              border-[var(--erp-tone-d9d3dd)]
+              bg-[var(--erp-panel-tone-efedf0)]
               px-3
               py-1.5
               text-xs
               font-semibold
-              text-[#355F52]
+              text-[var(--erp-arb-4c3c58)]
             "
           >
             <ListFilter size={13} />
@@ -1607,7 +1607,7 @@ export default function BarangPage() {
           <button
             type="button"
             onClick={() => setOpenTambahBarang(true)}
-            className="group inline-flex items-center gap-3 rounded-2xl border border-emerald-700/10 bg-gradient-to-r from-[#18352D] via-[#2F6253] to-[#497F70] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_30px_-12px_rgba(24,53,45,0.55)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_rgba(24,53,45,0.65)] active:translate-y-0"
+            className="group inline-flex items-center gap-3 rounded-2xl border border-emerald-700/10 bg-gradient-to-r from-[var(--erp-tone-281d30)] via-[var(--erp-tone-4a3859)] to-[var(--erp-tone-7a4e73)] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_30px_-12px_rgba(24,53,45,0.55)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_rgba(24,53,45,0.65)] active:translate-y-0"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20 transition group-hover:bg-white/20">
               <Plus size={19} />
@@ -1633,8 +1633,8 @@ export default function BarangPage() {
           overflow-hidden
           rounded-2xl
           border
-          border-[#DDE9E4]
-          bg-white
+          border-[var(--erp-tone-e3e0e6)]
+          bg-card
           shadow-sm
         "
       >
@@ -1644,7 +1644,7 @@ export default function BarangPage() {
         <div
           className="
             border-b
-            border-[#E5ECE9]
+            border-[var(--erp-tone-e9e7ea)]
             px-5
             py-4
             md:px-6
@@ -1672,8 +1672,8 @@ export default function BarangPage() {
                   items-center
                   justify-center
                   rounded-xl
-                  bg-[#EAF3EF]
-                  text-[#497F70]
+                  bg-[var(--erp-panel-tone-efedf0)]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
 
@@ -1695,7 +1695,7 @@ export default function BarangPage() {
 
                 <div className="flex flex-wrap items-center gap-2">
 
-                  <h2 className="font-semibold text-[#18352D]">
+                  <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
 
                     {showDuplicates
                       ? "Barang Duplikat"
@@ -1715,12 +1715,12 @@ export default function BarangPage() {
                       <span
                         className="
                           rounded-full
-                          bg-[#EAF3EF]
+                          bg-[var(--erp-panel-tone-efedf0)]
                           px-2.5
                           py-1
                           text-[11px]
                           font-bold
-                          text-[#497F70]
+                          text-[var(--erp-legacy-7a4e73)]
                         "
                       >
                         KATEGORI
@@ -1780,7 +1780,7 @@ export default function BarangPage() {
                     rounded-full
                     border
                     border-gray-200
-                    bg-white
+                    bg-card
                     px-3
                     py-1
                     text-xs
@@ -1802,12 +1802,12 @@ export default function BarangPage() {
                   items-center
                   gap-1.5
                   rounded-full
-                  bg-[#EAF3EF]
+                  bg-[var(--erp-panel-tone-efedf0)]
                   px-3
                   py-1
                   text-xs
                   font-semibold
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
 
@@ -1828,8 +1828,8 @@ export default function BarangPage() {
         <div
           className="
             border-b
-            border-[#E5ECE9]
-            bg-[#FAFCFB]
+            border-[var(--erp-tone-e9e7ea)]
+            bg-[#FBFBFB]
             px-5
             py-4
             md:px-6
@@ -1852,7 +1852,7 @@ export default function BarangPage() {
             <div
               className="
                 border-b
-                border-[#E5ECE9]
+                border-[var(--erp-tone-e9e7ea)]
                 bg-[#FFFDFC]
                 px-5
                 py-4
@@ -1860,7 +1860,7 @@ export default function BarangPage() {
               "
             >
 
-              <div className="mb-3 text-sm font-semibold text-[#18352D]">
+              <div className="mb-3 text-sm font-semibold text-[var(--erp-arb-281d30)]">
                 Kelompok Duplikat
               </div>
 
@@ -1923,7 +1923,7 @@ export default function BarangPage() {
 
           {loading && barang.length === 0 ? (
             <div className="flex min-h-[250px] flex-col items-center justify-center text-center">
-              <RefreshCw size={25} className="animate-spin text-[#497F70]" />
+              <RefreshCw size={25} className="animate-spin text-[var(--erp-legacy-7a4e73)]" />
               <p className="mt-3 text-sm text-gray-500">Memuat data master barang...</p>
             </div>
           ) : displayedBarang.length === 0 ? (
@@ -1948,8 +1948,8 @@ export default function BarangPage() {
                   items-center
                   justify-center
                   rounded-2xl
-                  bg-[#EAF3EF]
-                  text-[#497F70]
+                  bg-[var(--erp-panel-tone-efedf0)]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
 
@@ -1967,7 +1967,7 @@ export default function BarangPage() {
 
               </div>
 
-              <h3 className="mt-4 font-semibold text-[#18352D]">
+              <h3 className="mt-4 font-semibold text-[var(--erp-arb-281d30)]">
 
                 {showDuplicates
                   ? "Tidak ada duplikat"
@@ -2019,8 +2019,8 @@ export default function BarangPage() {
             justify-between
             gap-2
             border-t
-            border-[#E5ECE9]
-            bg-[#F5F8F6]
+            border-[var(--erp-tone-e9e7ea)]
+            bg-[var(--erp-panel-tone-f7f6f7)]
             px-5
             py-4
             text-sm
@@ -2034,7 +2034,7 @@ export default function BarangPage() {
 
             Menampilkan{" "}
 
-            <span className="font-semibold text-[#18352D]">
+            <span className="font-semibold text-[var(--erp-arb-281d30)]">
               {displayedBarang.length}
             </span>{" "}
 
@@ -2045,7 +2045,7 @@ export default function BarangPage() {
               <>
                 {" "}
                 dari{" "}
-                <span className="font-semibold text-[#18352D]">
+                <span className="font-semibold text-[var(--erp-arb-281d30)]">
                   {barang.length}
                 </span>
               </>
@@ -2060,7 +2060,7 @@ export default function BarangPage() {
               items-center
               gap-2
               font-medium
-              text-[#35564C]
+              text-[var(--erp-arb-473b50)]
             "
           >
 
@@ -2095,7 +2095,7 @@ export default function BarangPage() {
               <>
                 <ListFilter
                   size={15}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 {categoryLabel} · {displayedBarang.length} barang
@@ -2104,7 +2104,7 @@ export default function BarangPage() {
               <>
                 <Package
                   size={15}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 {sourceLabel}
@@ -2133,12 +2133,12 @@ export default function BarangPage() {
             }
           }}
         >
-          <div className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white shadow-[0_30px_90px_-30px_rgba(15,23,42,0.55)]">
+          <div className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-card shadow-[0_30px_90px_-30px_rgba(15,23,42,0.55)]">
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500" />
 
             <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-100 bg-gradient-to-br from-slate-50 via-white to-emerald-50/50 px-5 py-4 sm:px-6 sm:py-5">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#18352D] to-[#497F70] text-white shadow-lg shadow-emerald-900/15">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-281d30)] to-[var(--erp-tone-7a4e73)] text-white shadow-lg shadow-emerald-900/15">
                   <Plus size={21} />
                 </div>
 
@@ -2146,7 +2146,7 @@ export default function BarangPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <h2
                       id="tambah-barang-title"
-                      className="truncate text-lg font-bold tracking-tight text-[#18352D] sm:text-xl"
+                      className="truncate text-lg font-bold tracking-tight text-[var(--erp-arb-281d30)] sm:text-xl"
                     >
                       Tambah Barang
                     </h2>
@@ -2168,13 +2168,13 @@ export default function BarangPage() {
                   setOpenTambahBarang(false)
                 }
                 aria-label="Tutup form tambah barang"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-card text-slate-500 shadow-sm transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
               >
                 <X size={19} />
               </button>
             </div>
 
-            <div className="min-h-0 overflow-y-auto bg-white p-4 sm:p-6">
+            <div className="min-h-0 overflow-y-auto bg-card p-4 sm:p-6">
               <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-3 sm:p-5">
                 <BarangForm
                   reload={async () => {

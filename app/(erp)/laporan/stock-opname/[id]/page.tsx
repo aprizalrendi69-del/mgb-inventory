@@ -137,7 +137,7 @@ export default function DetailLaporanStockOpname() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
         <div className="flex min-h-[400px] items-center justify-center">
           <div className="flex flex-col items-center">
 
@@ -146,7 +146,7 @@ export default function DetailLaporanStockOpname() {
               className="
                 mb-3
                 animate-spin
-                text-[#497F70]
+                text-[var(--erp-legacy-7a4e73)]
               "
             />
 
@@ -162,13 +162,13 @@ export default function DetailLaporanStockOpname() {
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
 
         <div className="
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-8
           text-center
           shadow-sm
@@ -209,14 +209,14 @@ export default function DetailLaporanStockOpname() {
               items-center
               gap-2
               rounded-xl
-              bg-[#497F70]
+              bg-[var(--erp-tone-7a4e73)]
               px-4
               py-2.5
               text-sm
               font-semibold
               text-white
               transition
-              hover:bg-[#3d6c5f]
+              hover:bg-[var(--erp-tone-564564)]
             "
           >
             <ArrowLeft size={16} />
@@ -260,7 +260,7 @@ export default function DetailLaporanStockOpname() {
   return (
     <div className="
       min-h-screen
-      bg-[#F6F8F7]
+      bg-[var(--erp-panel-tone-f7f6f8)]
       p-4
       md:p-6
       lg:p-8
@@ -282,9 +282,9 @@ export default function DetailLaporanStockOpname() {
             gap-2
             text-sm
             font-semibold
-            text-[#497F70]
+            text-[var(--erp-legacy-7a4e73)]
             transition
-            hover:text-[#3d6c5f]
+            hover:text-[var(--erp-arb-564564)]
           "
         >
           <ArrowLeft size={17} />
@@ -314,7 +314,7 @@ export default function DetailLaporanStockOpname() {
               items-center
               justify-center
               rounded-xl
-              bg-[#497F70]
+              bg-[var(--erp-tone-7a4e73)]
               text-white
               shadow-sm
             ">
@@ -354,7 +354,7 @@ export default function DetailLaporanStockOpname() {
               rounded-xl
               border
               border-gray-200
-              bg-white
+              bg-card
               px-4
               py-2.5
               text-sm
@@ -389,7 +389,7 @@ export default function DetailLaporanStockOpname() {
         rounded-2xl
         border
         border-gray-100
-        bg-white
+        bg-card
         p-5
         shadow-sm
       ">
@@ -448,7 +448,7 @@ export default function DetailLaporanStockOpname() {
 
               <CalendarDays
                 size={17}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
 
               <span className="font-medium">
@@ -519,7 +519,7 @@ export default function DetailLaporanStockOpname() {
 
               <Package
                 size={18}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
 
               <span className="
@@ -553,7 +553,7 @@ export default function DetailLaporanStockOpname() {
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -590,7 +590,7 @@ export default function DetailLaporanStockOpname() {
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -627,7 +627,7 @@ export default function DetailLaporanStockOpname() {
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -678,7 +678,7 @@ export default function DetailLaporanStockOpname() {
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -721,7 +721,7 @@ export default function DetailLaporanStockOpname() {
         rounded-2xl
         border
         border-gray-100
-        bg-white
+        bg-card
         shadow-sm
       ">
 
@@ -759,12 +759,12 @@ export default function DetailLaporanStockOpname() {
 
             <div className="
               rounded-lg
-              bg-[#EDF5F2]
+              bg-[var(--erp-panel-tone-f1eff3)]
               px-3
               py-1.5
               text-xs
               font-semibold
-              text-[#497F70]
+              text-[var(--erp-legacy-7a4e73)]
             ">
               {formatNumber(totalItem)} Item
             </div>
@@ -986,8 +986,8 @@ export default function DetailLaporanStockOpname() {
                               items-center
                               justify-center
                               rounded-lg
-                              bg-[#EDF5F2]
-                              text-[#497F70]
+                              bg-[var(--erp-panel-tone-f1eff3)]
+                              text-[var(--erp-legacy-7a4e73)]
                             ">
                               <Package size={17} />
                             </div>
@@ -1201,7 +1201,7 @@ export default function DetailLaporanStockOpname() {
                     py-4
                     text-right
                     font-bold
-                    text-[#497F70]
+                    text-[var(--erp-legacy-7a4e73)]
                   ">
                     {totalDifference > 0
                       ? "+"

@@ -59,6 +59,7 @@ type Props = {
   targetUserName?: string;
   targetUserId?: number;
   hideControls?: boolean;
+  hideMeetingButton?: boolean;
 };
 
 type Signal = {
@@ -91,6 +92,7 @@ export default function CallMeetingPanel({
   conversationId,
   targetUserName,
   hideControls = false,
+  hideMeetingButton = false,
 }: Props) {
   const [room, setRoom] = useState<Room | null>(null);
   const [incoming, setIncoming] = useState<Room | null>(null);
@@ -108,6 +110,21 @@ export default function CallMeetingPanel({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [callStartedAt, setCallStartedAt] = useState<number | null>(null);
   const [callElapsed, setCallElapsed] = useState(0);
+
+  // Portal Meeting menggunakan panel panggilan yang sama agar sinyal dan
+  // undangan tetap terhubung dengan percakapan yang sudah ada.
+  useEffect(() => {
+    const show = (event: Event) => {
+      if (!activeRoom.current) {
+        const code = (event as CustomEvent<{ code?: string }>).detail?.code;
+        setJoinCode(code || "");
+        setError("");
+        setShowMeeting(true);
+      }
+    };
+    window.addEventListener("mgb:open-meeting", show);
+    return () => window.removeEventListener("mgb:open-meeting", show);
+  }, []);
 
   const callStartedAtRef = useRef<number | null>(null);
   const localVideo = useRef<HTMLVideoElement | null>(null);
@@ -1308,7 +1325,7 @@ export default function CallMeetingPanel({
             </>
           )}
 
-          <button
+          {!hideMeetingButton && <button
             type="button"
             title="Meeting atau gabung meeting"
             onClick={() => setShowMeeting(true)}
@@ -1316,7 +1333,7 @@ export default function CallMeetingPanel({
             className="flex h-8 w-8 items-center justify-center rounded-lg text-white hover:bg-white/15 disabled:opacity-40"
           >
             <Users className="h-4 w-4" />
-          </button>
+          </button>}
         </div>
       )}
 
@@ -1327,7 +1344,7 @@ export default function CallMeetingPanel({
           aria-modal="true"
           aria-label="Meeting"
         >
-          <div className="w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-5 text-slate-800 shadow-2xl">
+          <div className="w-full max-w-sm rounded-3xl border border-slate-200 bg-card p-5 text-slate-800 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[.2em] text-emerald-700">
@@ -1426,9 +1443,9 @@ export default function CallMeetingPanel({
             aria-modal="true"
             aria-live="assertive"
             aria-label={title}
-            className="fixed inset-0 z-[10050] flex items-center justify-center overflow-y-auto bg-[#061B13]/75 p-4 backdrop-blur-md sm:p-6"
+            className="fixed inset-0 z-[10050] flex items-center justify-center overflow-y-auto bg-[var(--erp-tone-110d14)]/75 p-4 backdrop-blur-md sm:p-6"
           >
-            <div className="relative w-full max-w-[410px] overflow-hidden rounded-[32px] border border-white/15 bg-gradient-to-b from-[#153F30] via-[#0E3025] to-[#09251C] text-white shadow-[0_35px_120px_rgba(0,0,0,0.48)]">
+            <div className="relative w-full max-w-[410px] overflow-hidden rounded-[32px] border border-white/15 bg-gradient-to-b from-[var(--erp-tone-2b2034)] via-[var(--erp-tone-201826)] to-[var(--erp-tone-18111d)] text-white shadow-[0_35px_120px_rgba(0,0,0,0.48)]">
               <div className="relative px-7 pb-8 pt-7 text-center sm:px-9 sm:pb-9 sm:pt-8">
                 <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-100/90">
                   <span className="relative flex h-2 w-2">
@@ -1441,7 +1458,7 @@ export default function CallMeetingPanel({
                 <div className="relative mx-auto mb-5 mt-8 flex h-32 w-32 items-center justify-center">
                   <span className="absolute inset-0 animate-ping rounded-full border border-emerald-200/25 [animation-duration:2.2s]" />
 
-                  <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-gradient-to-br from-[#D8F5E8] to-[#86C9AC] text-3xl font-black text-[#14543D] shadow-xl ring-4 ring-white/[0.07]">
+                  <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-gradient-to-br from-[var(--erp-tone-e7e4e9)] to-[#86C9AC] text-3xl font-black text-[#352840] shadow-xl ring-4 ring-white/[0.07]">
                     {callerPhoto ? (
                       <img
                         src={callerPhoto}
@@ -1527,7 +1544,7 @@ export default function CallMeetingPanel({
         <div
           className={
             room.kind === "MEETING"
-              ? "fixed inset-0 z-[10010] flex flex-col overflow-hidden bg-[#060d0a] text-white selection:bg-emerald-300/30"
+              ? "fixed inset-0 z-[10010] flex flex-col overflow-hidden bg-[var(--erp-tone-0a070c)] text-white selection:bg-emerald-300/30"
               : "fixed inset-0 z-[10010] flex items-center justify-center overflow-y-auto bg-black/75 p-3 text-white backdrop-blur-md sm:p-6"
           }
         >
@@ -1535,14 +1552,14 @@ export default function CallMeetingPanel({
             className={
               room.kind === "MEETING"
                 ? "flex h-full min-h-0 flex-col"
-                : `relative flex w-full min-h-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#08110E] shadow-[0_30px_100px_rgba(0,0,0,0.55)] ${
+                : `relative flex w-full min-h-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[var(--erp-tone-0d0a0f)] shadow-[0_30px_100px_rgba(0,0,0,0.55)] ${
                     room.mediaMode === "AUDIO"
                       ? "max-h-[min(82dvh,650px)] max-w-md"
                       : "h-[min(82dvh,760px)] min-h-[360px] max-w-5xl"
                   }`
             }
           >
-            <header className="relative z-20 flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0b1511]/95 px-3 py-3 shadow-[0_8px_35px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-6">
+            <header className="relative z-20 flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] bg-[var(--erp-tone-100d13)]/95 px-3 py-3 shadow-[0_8px_35px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-6">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/15 bg-gradient-to-br from-emerald-400/20 to-teal-500/10 text-emerald-200 shadow-[0_8px_24px_rgba(16,185,129,0.10)]">
                   {room.kind === "MEETING" && isPresentationMode ? (
@@ -1649,7 +1666,7 @@ export default function CallMeetingPanel({
                 className={`relative flex min-h-0 flex-1 overflow-hidden ${
                   room.mediaMode === "VIDEO"
                     ? "bg-black"
-                    : "items-center justify-center bg-gradient-to-b from-[#153F30] via-[#0E3025] to-[#08110E]"
+                    : "items-center justify-center bg-gradient-to-b from-[var(--erp-tone-2b2034)] via-[var(--erp-tone-201826)] to-[var(--erp-tone-0d0a0f)]"
                 }`}
               >
                 {room.mediaMode === "VIDEO" ? (
@@ -1666,7 +1683,7 @@ export default function CallMeetingPanel({
                         className="absolute inset-0 h-full w-full bg-black object-contain sm:object-cover"
                       />
                     ) : (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-[#153F30] to-[#08110E] px-6 text-center">
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-[var(--erp-tone-2b2034)] to-[var(--erp-tone-0d0a0f)] px-6 text-center">
                         <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white/15 bg-white/10 text-3xl font-bold shadow-xl">
                           {initials(directName)}
                         </div>
@@ -1688,9 +1705,9 @@ export default function CallMeetingPanel({
                       </div>
                     )}
 
-                    <div className="absolute bottom-4 right-4 z-20 h-32 w-24 overflow-hidden rounded-2xl border-2 border-white/25 bg-[#1A2922] shadow-2xl sm:bottom-5 sm:right-5 sm:h-48 sm:w-36">
+                    <div className="absolute bottom-4 right-4 z-20 h-32 w-24 overflow-hidden rounded-2xl border-2 border-white/25 bg-[var(--erp-tone-221d26)] shadow-2xl sm:bottom-5 sm:right-5 sm:h-48 sm:w-36">
                       {cameraOff ? (
-                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#17251E]">
+                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--erp-tone-1f1923)]">
                           <CameraOff className="h-6 w-6 text-white/60" />
                           <span className="text-[10px] text-white/60">
                             Kamera mati
@@ -1716,7 +1733,7 @@ export default function CallMeetingPanel({
                     <div className="relative mb-6 flex h-36 w-36 items-center justify-center">
                       <span className="absolute inset-0 animate-pulse rounded-full border border-emerald-300/20" />
 
-                      <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-gradient-to-br from-[#D8F5E8] to-[#86C9AC] text-3xl font-black text-[#14543D] shadow-2xl ring-8 ring-white/[0.04]">
+                      <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-gradient-to-br from-[var(--erp-tone-e7e4e9)] to-[#86C9AC] text-3xl font-black text-[#352840] shadow-2xl ring-8 ring-white/[0.04]">
                         {directPhoto ? (
                           <img
                             src={directPhoto}
@@ -1815,7 +1832,7 @@ export default function CallMeetingPanel({
                     </section>
 
                     <aside className="flex min-h-0 gap-3 overflow-x-auto pb-1 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:pr-1">
-                      <div className="relative min-h-[130px] min-w-[190px] flex-1 overflow-hidden rounded-[22px] border border-emerald-300/30 bg-[#14221c] shadow-lg lg:min-h-[150px] lg:flex-none">
+                      <div className="relative min-h-[130px] min-w-[190px] flex-1 overflow-hidden rounded-[22px] border border-emerald-300/30 bg-[var(--erp-tone-1c1620)] shadow-lg lg:min-h-[150px] lg:flex-none">
                         {room.mediaMode === "VIDEO" ? (
                           <video ref={attachLocalVideo} autoPlay muted playsInline className="h-full min-h-[130px] w-full object-cover lg:min-h-[150px]" />
                         ) : (
@@ -1827,7 +1844,7 @@ export default function CallMeetingPanel({
                       {joinedParticipants
                         .filter((participant) => participant.userId !== presentingParticipant.userId)
                         .map((participant) => (
-                          <div key={participant.userId} className="relative min-h-[130px] min-w-[190px] flex-1 overflow-hidden rounded-[22px] border border-white/10 bg-[#14221c] lg:min-h-[150px] lg:flex-none">
+                          <div key={participant.userId} className="relative min-h-[130px] min-w-[190px] flex-1 overflow-hidden rounded-[22px] border border-white/10 bg-[var(--erp-tone-1c1620)] lg:min-h-[150px] lg:flex-none">
                             {room.mediaMode === "VIDEO" ? (
                               <video autoPlay playsInline ref={getRemoteMediaRef(participant.userId) as (element: HTMLVideoElement | null) => void} className="h-full min-h-[130px] w-full object-cover lg:min-h-[150px]" />
                             ) : (
@@ -1858,7 +1875,7 @@ export default function CallMeetingPanel({
                     >
                       <div
                         ref={sharingScreen ? localPresentationRef : undefined}
-                        className={`group relative aspect-video min-h-[190px] overflow-hidden rounded-[24px] border bg-[#14221c] shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition duration-300 sm:min-h-[230px] ${
+                        className={`group relative aspect-video min-h-[190px] overflow-hidden rounded-[24px] border bg-[var(--erp-tone-1c1620)] shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition duration-300 sm:min-h-[230px] ${
                           sharingScreen
                             ? "border-emerald-300/60 ring-2 ring-emerald-400/20"
                             : "border-white/[0.09] hover:border-white/20"
@@ -1891,7 +1908,7 @@ export default function CallMeetingPanel({
                           ref={remoteSharing[participant.userId] ? (element) => {
                             if (element) remotePresentationRef.current = element;
                           } : undefined}
-                          className={`group relative aspect-video min-h-[190px] overflow-hidden rounded-[24px] border bg-[#14221c] shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition duration-300 sm:min-h-[230px] ${
+                          className={`group relative aspect-video min-h-[190px] overflow-hidden rounded-[24px] border bg-[var(--erp-tone-1c1620)] shadow-[0_16px_45px_rgba(0,0,0,0.22)] transition duration-300 sm:min-h-[230px] ${
                             remoteSharing[participant.userId]
                               ? "border-emerald-300/60 ring-2 ring-emerald-400/20"
                               : "border-white/[0.09] hover:border-white/20"
@@ -1943,7 +1960,7 @@ export default function CallMeetingPanel({
               </main>
             )}
 
-            <footer className="relative z-20 shrink-0 border-t border-white/[0.08] bg-[#0b1511]/95 px-3 py-3 shadow-[0_-10px_35px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-6 sm:py-4">
+            <footer className="relative z-20 shrink-0 border-t border-white/[0.08] bg-[var(--erp-tone-100d13)]/95 px-3 py-3 shadow-[0_-10px_35px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-6 sm:py-4">
               <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
@@ -1992,7 +2009,7 @@ export default function CallMeetingPanel({
                     }
                     className={`flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/[0.07] px-4 text-xs font-bold transition duration-200 hover:-translate-y-0.5 sm:h-[52px] sm:px-5 sm:text-sm ${
                       sharingScreen
-                        ? "bg-emerald-400 text-[#082217] hover:bg-emerald-300"
+                        ? "bg-emerald-400 text-[#16101A] hover:bg-emerald-300"
                         : "bg-white/10 text-white hover:bg-white/15"
                     }`}
                   >

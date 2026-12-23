@@ -68,10 +68,10 @@ export default function ApprovePage() {
   }
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
       <div className="mx-auto max-w-xl">
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-8 shadow-sm">
-          <h1 className="text-2xl font-bold text-[#18352D]">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-8 shadow-sm">
+          <h1 className="text-2xl font-bold text-[#281D30]">
             Approve Purchase Order
           </h1>
 
@@ -84,7 +84,7 @@ export default function ApprovePage() {
               type="button"
               onClick={approve}
               disabled={loading}
-              className="rounded-xl bg-[#497F70] px-6 py-3 text-sm font-semibold text-white hover:bg-[#3D6D60] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl bg-[var(--erp-tone-7a4e73)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--erp-tone-574565)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading
                 ? "Memproses..."

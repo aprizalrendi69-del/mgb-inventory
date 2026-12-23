@@ -304,23 +304,23 @@ export default function HistoryPage() {
   // ==========================================
 
   return (
-    <div className="min-h-full bg-[#F4F7F5] text-[#18352D]">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f6f5f6)] text-[var(--erp-arb-281d30)]">
       {/* ======================================
           PREMIUM TOP HEADER
       ====================================== */}
 
-      <div className="relative overflow-hidden border-b border-[#DCE8E2] bg-white">
-        <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#EAF3EF] blur-3xl" />
+      <div className="relative overflow-hidden border-b border-[var(--erp-tone-e2dfe5)] bg-card">
+        <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--erp-panel-tone-efedf0)] blur-3xl" />
 
-        <div className="absolute -bottom-28 left-1/3 h-52 w-52 rounded-full bg-[#F0F6F3] blur-3xl" />
+        <div className="absolute -bottom-28 left-1/3 h-52 w-52 rounded-full bg-[var(--erp-panel-tone-f3f2f4)] blur-3xl" />
 
         <div className="relative mx-auto max-w-[1600px] px-5 py-6 md:px-8 md:py-7">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             {/* TITLE */}
 
             <div className="flex items-center gap-4">
-              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#18352D] text-white shadow-[0_10px_25px_rgba(24,53,45,0.16)]">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#5E9887] via-[#497F70] to-[#18352D]" />
+              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[var(--erp-tone-281d30)] text-white shadow-[0_10px_25px_rgba(24,53,45,0.16)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#5E9887] via-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-281d30)]" />
 
                 <HistoryIcon
                   size={25}
@@ -335,11 +335,11 @@ export default function HistoryPage() {
                   Inventory Control
                 </div>
 
-                <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-[30px]">
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-[30px]">
                   History Transaksi
                 </h1>
 
-                <p className="mt-1 text-sm text-[#71827C]">
+                <p className="mt-1 text-sm text-[var(--erp-arb-80737e)]">
                   Pantau seluruh aktivitas dan pergerakan inventory
                 </p>
               </div>
@@ -351,15 +351,15 @@ export default function HistoryPage() {
               type="button"
               onClick={load}
               disabled={loading}
-              className="group inline-flex h-11 items-center justify-center gap-2 self-start rounded-xl border border-[#D5E3DD] bg-white px-4 text-sm font-semibold text-[#35564C] shadow-[0_4px_14px_rgba(31,72,60,0.05)] transition-all duration-200 hover:border-[#AFCBBE] hover:bg-[#F7FAF8] hover:shadow-[0_8px_20px_rgba(31,72,60,0.08)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              className="group inline-flex h-11 items-center justify-center gap-2 self-start rounded-xl border border-[var(--erp-tone-dcd8e0)] bg-card px-4 text-sm font-semibold text-[var(--erp-arb-473b50)] shadow-[0_4px_14px_rgba(31,72,60,0.05)] transition-all duration-200 hover:border-[#AFCBBE] hover:bg-[var(--erp-panel-tone-f9f8f9)] hover:shadow-[0_8px_20px_rgba(31,72,60,0.08)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RefreshCw
                 size={16}
                 strokeWidth={2}
                 className={
                   loading
-                    ? "animate-spin text-[#497F70]"
-                    : "text-[#497F70] transition-transform duration-300 group-hover:rotate-90"
+                    ? "animate-spin text-[var(--erp-legacy-7a4e73)]"
+                    : "text-[var(--erp-legacy-7a4e73)] transition-transform duration-300 group-hover:rotate-90"
                 }
               />
 
@@ -381,8 +381,8 @@ export default function HistoryPage() {
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {/* TOTAL */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E2] bg-white p-5 shadow-[0_5px_20px_rgba(31,72,60,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(31,72,60,0.08)]">
-            <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[#F0F6F3] transition-transform duration-300 group-hover:scale-125" />
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_5px_20px_rgba(31,72,60,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(31,72,60,0.08)]">
+            <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[var(--erp-panel-tone-f3f2f4)] transition-transform duration-300 group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
               <div>
@@ -390,18 +390,18 @@ export default function HistoryPage() {
                   Total History
                 </p>
 
-                <p className="mt-2 text-[30px] font-bold tracking-tight text-[#18352D]">
+                <p className="mt-2 text-[30px] font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                   {totalHistory}
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                 <Activity size={20} />
               </div>
             </div>
 
-            <div className="relative mt-4 flex items-center gap-2 border-t border-[#EEF3F0] pt-3 text-xs text-[#8A9994]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+            <div className="relative mt-4 flex items-center gap-2 border-t border-[var(--erp-tone-f1eff2)] pt-3 text-xs text-[#8A9994]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
               Seluruh aktivitas transaksi
             </div>
@@ -409,8 +409,8 @@ export default function HistoryPage() {
 
           {/* BARANG MASUK */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E2] bg-white p-5 shadow-[0_5px_20px_rgba(31,72,60,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(31,72,60,0.08)]">
-            <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[#EEF8F2] transition-transform duration-300 group-hover:scale-125" />
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_5px_20px_rgba(31,72,60,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(31,72,60,0.08)]">
+            <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[var(--erp-panel-tone-f3f2f4)] transition-transform duration-300 group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
               <div>
@@ -418,18 +418,18 @@ export default function HistoryPage() {
                   Barang Masuk
                 </p>
 
-                <p className="mt-2 text-[30px] font-bold tracking-tight text-[#277653]">
+                <p className="mt-2 text-[30px] font-bold tracking-tight text-[var(--erp-arb-513c61)]">
                   {barangMasuk}
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF8F2] text-[#31815B]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f2f4)] text-[#783A6E]">
                 <ArrowDownToLine size={20} />
               </div>
             </div>
 
-            <div className="relative mt-4 flex items-center gap-2 border-t border-[#EEF3F0] pt-3 text-xs text-[#8A9994]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#4B9B72]" />
+            <div className="relative mt-4 flex items-center gap-2 border-t border-[var(--erp-tone-f1eff2)] pt-3 text-xs text-[#8A9994]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-935389)]" />
 
               Transaksi penerimaan barang
             </div>
@@ -437,7 +437,7 @@ export default function HistoryPage() {
 
           {/* BARANG KELUAR */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E2] bg-white p-5 shadow-[0_5px_20px_rgba(31,72,60,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(31,72,60,0.08)]">
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_5px_20px_rgba(31,72,60,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(31,72,60,0.08)]">
             <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[#FBF2F0] transition-transform duration-300 group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
@@ -456,7 +456,7 @@ export default function HistoryPage() {
               </div>
             </div>
 
-            <div className="relative mt-4 flex items-center gap-2 border-t border-[#EEF3F0] pt-3 text-xs text-[#8A9994]">
+            <div className="relative mt-4 flex items-center gap-2 border-t border-[var(--erp-tone-f1eff2)] pt-3 text-xs text-[#8A9994]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#C56A61]" />
 
               Transaksi pengeluaran barang
@@ -465,8 +465,8 @@ export default function HistoryPage() {
 
           {/* AKTIVITAS LAIN */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E2] bg-white p-5 shadow-[0_5px_20px_rgba(31,72,60,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(31,72,60,0.08)]">
-            <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[#F1F5F3] transition-transform duration-300 group-hover:scale-125" />
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_5px_20px_rgba(31,72,60,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(31,72,60,0.08)]">
+            <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[var(--erp-panel-tone-f3f2f4)] transition-transform duration-300 group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
               <div>
@@ -474,17 +474,17 @@ export default function HistoryPage() {
                   Aktivitas Lain
                 </p>
 
-                <p className="mt-2 text-[30px] font-bold tracking-tight text-[#497F70]">
+                <p className="mt-2 text-[30px] font-bold tracking-tight text-[var(--erp-legacy-7a4e73)]">
                   {aktivitasLain}
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                 <Clock3 size={20} />
               </div>
             </div>
 
-            <div className="relative mt-4 flex items-center gap-2 border-t border-[#EEF3F0] pt-3 text-xs text-[#8A9994]">
+            <div className="relative mt-4 flex items-center gap-2 border-t border-[var(--erp-tone-f1eff2)] pt-3 text-xs text-[#8A9994]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#71988C]" />
 
               Aktivitas inventory lainnya
@@ -496,18 +496,18 @@ export default function HistoryPage() {
             HISTORY PANEL
         ==================================== */}
 
-        <div className="overflow-hidden rounded-2xl border border-[#DCE8E2] bg-white shadow-[0_6px_25px_rgba(31,72,60,0.055)]">
+        <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card shadow-[0_6px_25px_rgba(31,72,60,0.055)]">
           {/* PANEL HEADER */}
 
-          <div className="border-b border-[#E7EEEA] bg-white px-5 py-5 md:px-6">
+          <div className="border-b border-[var(--erp-tone-ebe9ec)] bg-card px-5 py-5 md:px-6">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <HistoryIcon size={16} />
                   </div>
 
-                  <h2 className="text-base font-bold text-[#18352D]">
+                  <h2 className="text-base font-bold text-[var(--erp-arb-281d30)]">
                     Riwayat Aktivitas
                   </h2>
                 </div>
@@ -531,14 +531,14 @@ export default function HistoryPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Cari transaksi, referensi, keterangan, atau user..."
-                  className="h-11 w-full rounded-xl border border-[#D7E4DE] bg-[#F8FAF9] pl-10 pr-10 text-sm font-medium text-[#35564C] outline-none transition-all placeholder:text-[#9BA9A4] focus:border-[#6A998A] focus:bg-white focus:ring-4 focus:ring-[#497F70]/[0.07]"
+                  className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] bg-[var(--erp-panel-tone-f9f8fa)] pl-10 pr-10 text-sm font-medium text-[var(--erp-arb-473b50)] outline-none transition-all placeholder:text-[#9BA9A4] focus:border-[#6A998A] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/[0.07]"
                 />
 
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch("")}
-                    className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-lg p-1 text-[#9BA9A4] transition hover:bg-[#EAF3EF] hover:text-[#497F70]"
+                    className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-lg p-1 text-[#9BA9A4] transition hover:bg-[var(--erp-panel-tone-efedf0)] hover:text-[var(--erp-legacy-7a4e73)]"
                     title="Hapus pencarian"
                   >
                     <X size={15} />
@@ -549,19 +549,19 @@ export default function HistoryPage() {
 
             {/* RESULT META */}
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#EEF3F0] pt-4 text-xs text-[#8A9994]">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--erp-tone-f1eff2)] pt-4 text-xs text-[#8A9994]">
               <div className="flex items-center gap-2">
                 <Database size={14} />
 
                 Menampilkan
 
-                <span className="font-bold text-[#35564C]">
+                <span className="font-bold text-[var(--erp-arb-473b50)]">
                   {filteredData.length}
                 </span>
 
                 dari
 
-                <span className="font-bold text-[#35564C]">
+                <span className="font-bold text-[var(--erp-arb-473b50)]">
                   {data.length}
                 </span>
 
@@ -569,7 +569,7 @@ export default function HistoryPage() {
               </div>
 
               {search && (
-                <div className="flex items-center gap-1.5 rounded-full bg-[#EAF3EF] px-3 py-1 font-semibold text-[#497F70]">
+                <div className="flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 font-semibold text-[var(--erp-legacy-7a4e73)]">
                   <Search size={12} />
                   Filter aktif
                 </div>
@@ -584,7 +584,7 @@ export default function HistoryPage() {
           <div className="overflow-x-auto">
             <table className="min-w-[1180px] w-full text-sm">
               <thead>
-                <tr className="border-b border-[#E4ECE8] bg-[#F7F9F8]">
+                <tr className="border-b border-[var(--erp-tone-e8e6ea)] bg-[var(--erp-panel-tone-f8f7f9)]">
                   <th className="w-[70px] px-5 py-4 text-center text-[11px] font-bold uppercase tracking-[0.1em] text-[#789087]">
                     No
                   </th>
@@ -618,14 +618,14 @@ export default function HistoryPage() {
                   <tr>
                     <td colSpan={6} className="px-5 py-20">
                       <div className="flex flex-col items-center justify-center">
-                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70]">
+                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                           <RefreshCw
                             size={21}
                             className="animate-spin"
                           />
                         </div>
 
-                        <p className="text-sm font-semibold text-[#4C655D]">
+                        <p className="text-sm font-semibold text-[var(--erp-arb-624e5f)]">
                           Memuat history transaksi...
                         </p>
 
@@ -643,7 +643,7 @@ export default function HistoryPage() {
                   <tr>
                     <td colSpan={6} className="px-5 py-20">
                       <div className="flex flex-col items-center justify-center">
-                        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#DCE8E2] bg-[#F2F7F4] text-[#719389]">
+                        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f5f3f6)] text-[#719389]">
                           {search ? (
                             <Search size={26} />
                           ) : (
@@ -651,7 +651,7 @@ export default function HistoryPage() {
                           )}
                         </div>
 
-                        <p className="text-sm font-bold text-[#35564C]">
+                        <p className="text-sm font-bold text-[var(--erp-arb-473b50)]">
                           {search
                             ? "Data tidak ditemukan"
                             : "Belum ada history transaksi"}
@@ -683,12 +683,12 @@ export default function HistoryPage() {
                             item?.id ??
                             `${item?.reference ?? "history"}-${item?.createdAt ?? "date"}-${index}`
                           }
-                          className="group border-b border-[#EDF2EF] transition-colors duration-150 hover:bg-[#FAFCFB]"
+                          className="group border-b border-[var(--erp-tone-f0eef1)] transition-colors duration-150 hover:bg-[#FBFBFB]"
                         >
                           {/* NO */}
 
                           <td className="px-5 py-4 text-center">
-                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#F3F6F4] text-xs font-semibold text-[#82928C] transition-colors group-hover:bg-[#EAF3EF] group-hover:text-[#497F70]">
+                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f5f4f5)] text-xs font-semibold text-[#82928C] transition-colors group-hover:bg-[var(--erp-panel-tone-efedf0)] group-hover:text-[var(--erp-legacy-7a4e73)]">
                               {index + 1}
                             </span>
                           </td>
@@ -697,12 +697,12 @@ export default function HistoryPage() {
 
                           <td className="whitespace-nowrap px-5 py-4">
                             <div className="flex items-start gap-2.5">
-                              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F2F6F4] text-[#6E8A80]">
+                              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f4f3f5)] text-[#6E8A80]">
                                 <CalendarDays size={15} />
                               </div>
 
                               <div>
-                                <div className="font-semibold text-[#35564C]">
+                                <div className="font-semibold text-[var(--erp-arb-473b50)]">
                                   {formatDate(item?.createdAt)}
                                 </div>
 
@@ -719,8 +719,8 @@ export default function HistoryPage() {
 
                           <td className="px-5 py-4">
                             {incoming ? (
-                              <span className="inline-flex items-center gap-2 rounded-lg border border-[#D6EBDD] bg-[#F0F8F3] px-3 py-1.5 text-xs font-bold text-[#317655]">
-                                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#DCEFE3]">
+                              <span className="inline-flex items-center gap-2 rounded-lg border border-[var(--erp-tone-e1dde4)] bg-[var(--erp-panel-tone-f4f3f5)] px-3 py-1.5 text-xs font-bold text-[var(--erp-arb-563f68)]">
+                                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[var(--erp-panel-tone-e6e2e9)]">
                                   <ArrowDownToLine size={12} />
                                 </span>
 
@@ -735,8 +735,8 @@ export default function HistoryPage() {
                                 {getTransactionLabel(item)}
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-2 rounded-lg border border-[#DCE8E2] bg-[#F1F6F3] px-3 py-1.5 text-xs font-bold text-[#52796D]">
-                                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#E2EEE9]">
+                              <span className="inline-flex items-center gap-2 rounded-lg border border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f4f2f5)] px-3 py-1.5 text-xs font-bold text-[#755670]">
+                                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[var(--erp-panel-tone-e8e5eb)]">
                                   <Activity size={12} />
                                 </span>
 
@@ -749,7 +749,7 @@ export default function HistoryPage() {
 
                           <td className="max-w-[220px] px-5 py-4">
                             <div className="flex items-center gap-2">
-                              <span className="max-w-[190px] truncate font-bold text-[#294B41]">
+                              <span className="max-w-[190px] truncate font-bold text-[var(--erp-arb-3b2f45)]">
                                 {item?.reference || "-"}
                               </span>
 
@@ -766,7 +766,7 @@ export default function HistoryPage() {
 
                           <td className="max-w-[390px] px-5 py-4">
                             <div
-                              className="truncate text-sm text-[#667771]"
+                              className="truncate text-sm text-[var(--erp-arb-756873)]"
                               title={item?.description || "-"}
                             >
                               {item?.description || "-"}
@@ -777,12 +777,12 @@ export default function HistoryPage() {
 
                           <td className="min-w-[230px] px-5 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#5E9887] to-[#315F51] text-[11px] font-bold text-white shadow-sm">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#5E9887] to-[var(--erp-tone-4a3957)] text-[11px] font-bold text-white shadow-sm">
                                 {getUserInitial(item)}
                               </div>
 
                               <div className="min-w-0">
-                                <div className="truncate text-sm font-bold text-[#35564C]">
+                                <div className="truncate text-sm font-bold text-[var(--erp-arb-473b50)]">
                                   {userName}
                                 </div>
 
@@ -807,9 +807,9 @@ export default function HistoryPage() {
           ==================================== */}
 
           {!loading && filteredData.length > 0 && (
-            <div className="flex flex-col gap-2 border-t border-[#E7EEEA] bg-[#FAFCFB] px-5 py-3.5 text-xs text-[#8A9994] sm:flex-row sm:items-center sm:justify-between md:px-6">
+            <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-ebe9ec)] bg-[#FBFBFB] px-5 py-3.5 text-xs text-[#8A9994] sm:flex-row sm:items-center sm:justify-between md:px-6">
               <div className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#5B927F]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-8c6085)]" />
 
                 Data history tersinkron dengan sistem inventory
               </div>

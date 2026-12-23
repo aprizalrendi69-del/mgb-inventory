@@ -770,13 +770,13 @@ export default function BarangKeluarDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-full bg-[#F4F7F5]">
+      <div className="min-h-full bg-[var(--erp-panel-tone-f6f5f6)]">
         <div className="flex min-h-[620px] items-center justify-center px-6">
-          <div className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-slate-200/80 bg-white p-10 text-center shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF6F3]">
-              <div className="absolute inset-0 animate-ping rounded-2xl bg-[#DCEDE7] opacity-30" />
+          <div className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-slate-200/80 bg-card p-10 text-center shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f4)]">
+              <div className="absolute inset-0 animate-ping rounded-2xl bg-[var(--erp-panel-tone-e5e1e8)] opacity-30" />
 
-              <RefreshCw className="relative h-6 w-6 animate-spin text-[#497F70]" />
+              <RefreshCw className="relative h-6 w-6 animate-spin text-[var(--erp-legacy-7a4e73)]" />
             </div>
 
             <p className="mt-5 text-sm font-bold text-slate-800">
@@ -845,12 +845,12 @@ export default function BarangKeluarDetailPage() {
     : "RELEASED";
 
   return (
-    <div className="min-h-full bg-[#F4F7F5]">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f6f5f6)]">
       {/* ================================================= */}
       {/* TOP ACCENT */}
       {/* ================================================= */}
 
-      <div className="h-1 bg-gradient-to-r from-[#18352D] via-[#497F70] to-[#8DB5A8]" />
+      <div className="h-1 bg-gradient-to-r from-[var(--erp-tone-281d30)] via-[var(--erp-tone-7a4e73)] to-[#8DB5A8]" />
 
       <div className="mx-auto max-w-[1600px] px-4 py-5 md:px-6 md:py-7 xl:px-8">
 
@@ -862,7 +862,7 @@ export default function BarangKeluarDetailPage() {
           <button
             type="button"
             onClick={() => router.push("/pengiriman")}
-            className="transition hover:text-[#497F70]"
+            className="transition hover:text-[var(--erp-legacy-7a4e73)]"
           >
             Pengiriman
           </button>
@@ -884,9 +884,9 @@ export default function BarangKeluarDetailPage() {
         {/* HERO HEADER */}
         {/* ================================================= */}
 
-        <div className="relative mb-6 overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_8px_35px_rgba(15,23,42,0.055)]">
+        <div className="relative mb-6 overflow-hidden rounded-[28px] border border-slate-200/80 bg-card shadow-[0_8px_35px_rgba(15,23,42,0.055)]">
 
-          <div className="absolute right-[-80px] top-[-100px] h-64 w-64 rounded-full bg-[#E8F3EF] blur-3xl" />
+          <div className="absolute right-[-80px] top-[-100px] h-64 w-64 rounded-full bg-[var(--erp-panel-tone-eeebf0)] blur-3xl" />
 
           <div className="absolute bottom-[-100px] left-[35%] h-52 w-52 rounded-full bg-slate-100/70 blur-3xl" />
 
@@ -899,7 +899,7 @@ export default function BarangKeluarDetailPage() {
                 <button
                   type="button"
                   onClick={() => router.push("/pengiriman")}
-                  className="group mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-500 shadow-sm transition hover:border-[#C7DDD6] hover:bg-[#F4F9F7] hover:text-[#315F52]"
+                  className="group mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-card text-slate-500 shadow-sm transition hover:border-[var(--erp-tone-d3cdd7)] hover:bg-[var(--erp-panel-tone-f7f5f8)] hover:text-[var(--erp-arb-4a3957)]"
                   title="Kembali"
                 >
                   <ArrowLeft className="h-5 w-5 transition group-hover:-translate-x-0.5" />
@@ -909,7 +909,7 @@ export default function BarangKeluarDetailPage() {
 
                   <div className="mb-2.5 flex flex-wrap items-center gap-2">
 
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8E8E2] bg-[#F0F7F4] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.13em] text-[#497F70]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-e0dce4)] bg-[var(--erp-panel-tone-f4f2f5)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.13em] text-[var(--erp-legacy-7a4e73)]">
                       <FileText className="h-3 w-3" />
                       Delivery Order
                     </span>
@@ -975,7 +975,7 @@ export default function BarangKeluarDetailPage() {
                       type="button"
                       onClick={deleteDraft}
                       disabled={saving || deleting}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-4 text-sm font-semibold text-red-600 shadow-sm transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-red-200 bg-card px-4 text-sm font-semibold text-red-600 shadow-sm transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {deleting ? (
                         <RefreshCw className="h-4 w-4 animate-spin" />
@@ -990,7 +990,7 @@ export default function BarangKeluarDetailPage() {
                       type="button"
                       onClick={saveDraft}
                       disabled={saving || deleting}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#18352D] px-5 text-sm font-bold text-white shadow-[0_7px_20px_rgba(24,53,45,0.16)] transition hover:bg-[#24483E] hover:shadow-[0_9px_25px_rgba(24,53,45,0.22)] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-5 text-sm font-bold text-white shadow-[0_7px_20px_rgba(24,53,45,0.16)] transition hover:bg-[var(--erp-tone-372a42)] hover:shadow-[0_9px_25px_rgba(24,53,45,0.22)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {saving ? (
                         <RefreshCw className="h-4 w-4 animate-spin" />
@@ -1026,7 +1026,7 @@ export default function BarangKeluarDetailPage() {
                       value={deliveryDate}
                       onChange={(e) => setDeliveryDate(e.target.value)}
                       disabled={saving || deleting}
-                      className="h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                      className="h-8 rounded-lg border border-slate-200 bg-card px-2.5 text-xs font-semibold text-slate-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                     />
                   </label>
                 ) : (
@@ -1073,16 +1073,16 @@ export default function BarangKeluarDetailPage() {
 
           {/* CUSTOMER */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]">
+          <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-card p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]">
 
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#EDF6F2] blur-2xl" />
+            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[var(--erp-panel-tone-f2f0f3)] blur-2xl" />
 
             <div className="relative">
 
               <div className="mb-5 flex items-center justify-between">
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6F3] ring-4 ring-[#F7FBF9]">
-                  <UserRound className="h-5 w-5 text-[#497F70]" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f4)] ring-4 ring-[var(--erp-tone-f9f8fa)]">
+                  <UserRound className="h-5 w-5 text-[var(--erp-legacy-7a4e73)]" />
                 </div>
 
                 <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-300">
@@ -1105,7 +1105,7 @@ export default function BarangKeluarDetailPage() {
 
           {/* DATE */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]">
+          <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-card p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]">
 
             <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-blue-50 blur-2xl" />
 
@@ -1136,7 +1136,7 @@ export default function BarangKeluarDetailPage() {
 
           {/* QUANTITY */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]">
+          <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-card p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]">
 
             <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-violet-50 blur-2xl" />
 
@@ -1167,7 +1167,7 @@ export default function BarangKeluarDetailPage() {
 
           {/* VALUE */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DDEAE5] bg-gradient-to-br from-white to-[#F5FAF8] p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]">
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e4e0e7)] bg-gradient-to-br from-white to-[var(--erp-tone-f8f7f8)] p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]">
 
             <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-emerald-50 blur-2xl" />
 
@@ -1285,7 +1285,7 @@ export default function BarangKeluarDetailPage() {
         {/* NOTE */}
         {/* ================================================= */}
 
-        <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_18px_rgba(15,23,42,0.035)]">
+        <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-card shadow-[0_4px_18px_rgba(15,23,42,0.035)]">
 
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 md:px-6">
 
@@ -1323,10 +1323,10 @@ export default function BarangKeluarDetailPage() {
                 }
                 rows={3}
                 placeholder="Tambahkan keterangan barang keluar..."
-                className="w-full resize-none rounded-xl border border-slate-200 bg-[#F8FAF9] px-4 py-3.5 text-sm leading-6 text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                className="w-full resize-none rounded-xl border border-slate-200 bg-[var(--erp-panel-tone-f9f8fa)] px-4 py-3.5 text-sm leading-6 text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
               />
             ) : (
-              <div className="rounded-xl border border-slate-100 bg-[#F8FAF9] px-4 py-3.5 text-sm leading-6 text-slate-600">
+              <div className="rounded-xl border border-slate-100 bg-[var(--erp-panel-tone-f9f8fa)] px-4 py-3.5 text-sm leading-6 text-slate-600">
                 {data.remarks || (
                   <span className="text-slate-400">
                     Tidak ada keterangan.
@@ -1342,7 +1342,7 @@ export default function BarangKeluarDetailPage() {
         {/* DETAIL BARANG */}
         {/* ================================================= */}
 
-        <div className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.045)]">
+        <div className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-card shadow-[0_6px_24px_rgba(15,23,42,0.045)]">
 
           {/* HEADER */}
 
@@ -1352,8 +1352,8 @@ export default function BarangKeluarDetailPage() {
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF6F3] ring-4 ring-[#F8FBFA]">
-                  <Package className="h-5 w-5 text-[#497F70]" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f4)] ring-4 ring-[var(--erp-tone-faf9fa)]">
+                  <Package className="h-5 w-5 text-[var(--erp-legacy-7a4e73)]" />
                 </div>
 
                 <div>
@@ -1394,7 +1394,7 @@ export default function BarangKeluarDetailPage() {
                     type="button"
                     onClick={openAddModal}
                     disabled={saving || deleting}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#18352D] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#24483E] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-372a42)] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Plus className="h-4 w-4" />
                     Tambah Barang
@@ -1414,7 +1414,7 @@ export default function BarangKeluarDetailPage() {
             <table className="w-full min-w-[1100px]">
 
               <thead>
-                <tr className="border-b border-slate-100 bg-[#F8FAF9]">
+                <tr className="border-b border-slate-100 bg-[var(--erp-panel-tone-f9f8fa)]">
 
                   <th className="w-16 px-5 py-3.5 text-left text-[9px] font-black uppercase tracking-[0.15em] text-slate-400">
                     #
@@ -1471,7 +1471,7 @@ export default function BarangKeluarDetailPage() {
                         className={`group transition ${
                           item.voided
                             ? "bg-red-50/40"
-                            : "hover:bg-[#FBFDFC]"
+                            : "hover:bg-[#FCFCFC]"
                         }`}
                       >
 
@@ -1498,13 +1498,13 @@ export default function BarangKeluarDetailPage() {
                               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                                 item.voided
                                   ? "bg-red-100"
-                                  : "bg-[#EEF6F3]"
+                                  : "bg-[var(--erp-panel-tone-f2f0f4)]"
                               }`}
                             >
                               {item.voided ? (
                                 <Ban className="h-4 w-4 text-red-500" />
                               ) : (
-                                <Package className="h-4 w-4 text-[#497F70]" />
+                                <Package className="h-4 w-4 text-[var(--erp-legacy-7a4e73)]" />
                               )}
                             </div>
 
@@ -1584,7 +1584,7 @@ export default function BarangKeluarDetailPage() {
                         <td className="px-5 py-5 text-right">
 
                           {isDraft ? (
-                            <div className="inline-flex items-center rounded-xl border border-slate-200 bg-[#F8FAF9] p-0.5 shadow-inner">
+                            <div className="inline-flex items-center rounded-xl border border-slate-200 bg-[var(--erp-panel-tone-f9f8fa)] p-0.5 shadow-inner">
 
                               <button
                                 type="button"
@@ -1643,7 +1643,7 @@ export default function BarangKeluarDetailPage() {
                                 disabled={
                                   saving || deleting
                                 }
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-[#497F70] disabled:cursor-not-allowed disabled:opacity-30"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-[var(--erp-legacy-7a4e73)] disabled:cursor-not-allowed disabled:opacity-30"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
@@ -1732,7 +1732,7 @@ export default function BarangKeluarDetailPage() {
                                 voidItem(item)
                               }
                               disabled={saving}
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3 py-2 text-xs font-bold text-red-600 shadow-sm transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-card px-3 py-2 text-xs font-bold text-red-600 shadow-sm transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               <X className="h-3.5 w-3.5" />
                               Void Item
@@ -1771,7 +1771,7 @@ export default function BarangKeluarDetailPage() {
                           <button
                             type="button"
                             onClick={openAddModal}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#18352D] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#24483E]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-372a42)]"
                           >
                             <Plus className="h-4 w-4" />
                             Tambah Barang
@@ -1791,7 +1791,7 @@ export default function BarangKeluarDetailPage() {
 
               <tfoot>
 
-                <tr className="border-t border-slate-200 bg-[#F8FAF9]">
+                <tr className="border-t border-slate-200 bg-[var(--erp-panel-tone-f9f8fa)]">
 
                   <td
                     colSpan={5}
@@ -1804,7 +1804,7 @@ export default function BarangKeluarDetailPage() {
                         Total Aktif
                       </span>
 
-                      <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[9px] font-black text-slate-400 shadow-sm">
+                      <span className="rounded-lg border border-slate-200 bg-card px-2.5 py-1 text-[9px] font-black text-slate-400 shadow-sm">
                         {activeItems.length} ITEM
                       </span>
 
@@ -1838,12 +1838,12 @@ export default function BarangKeluarDetailPage() {
 
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)]">
+          <div className="rounded-2xl border border-slate-200/80 bg-card p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)]">
 
             <div className="flex items-center gap-3">
 
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF6F3]">
-                <Package className="h-4 w-4 text-[#497F70]" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f4)]">
+                <Package className="h-4 w-4 text-[var(--erp-legacy-7a4e73)]" />
               </div>
 
               <div>
@@ -1860,7 +1860,7 @@ export default function BarangKeluarDetailPage() {
 
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)]">
+          <div className="rounded-2xl border border-slate-200/80 bg-card p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)]">
 
             <div className="flex items-center gap-3">
 
@@ -1882,7 +1882,7 @@ export default function BarangKeluarDetailPage() {
 
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)]">
+          <div className="rounded-2xl border border-slate-200/80 bg-card p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)]">
 
             <div className="flex items-center gap-3">
 
@@ -1991,20 +1991,20 @@ export default function BarangKeluarDetailPage() {
             }}
           />
 
-          <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-white/70 bg-white shadow-[0_30px_100px_rgba(15,23,42,0.25)]">
+          <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-white/70 bg-card shadow-[0_30px_100px_rgba(15,23,42,0.25)]">
 
             {/* MODAL HEADER */}
 
             <div className="relative overflow-hidden border-b border-slate-100">
 
-              <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[#EAF4F0] blur-3xl" />
+              <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[var(--erp-panel-tone-efedf1)] blur-3xl" />
 
               <div className="relative flex items-center justify-between px-5 py-5 md:px-7">
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF6F3] ring-4 ring-[#F8FBFA]">
-                    <Sparkles className="h-5 w-5 text-[#497F70]" />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f4)] ring-4 ring-[var(--erp-tone-faf9fa)]">
+                    <Sparkles className="h-5 w-5 text-[var(--erp-legacy-7a4e73)]" />
                   </div>
 
                   <div>
@@ -2015,7 +2015,7 @@ export default function BarangKeluarDetailPage() {
                         Tambah Barang
                       </h2>
 
-                      <span className="rounded-full bg-[#EEF6F3] px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#497F70]">
+                      <span className="rounded-full bg-[var(--erp-panel-tone-f2f0f4)] px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[var(--erp-legacy-7a4e73)]">
                         Draft
                       </span>
 
@@ -2044,7 +2044,7 @@ export default function BarangKeluarDetailPage() {
 
             {/* SEARCH */}
 
-            <div className="border-b border-slate-100 bg-[#FAFCFB] px-5 py-4 md:px-7">
+            <div className="border-b border-slate-100 bg-[#FBFBFB] px-5 py-4 md:px-7">
 
               <div className="relative">
 
@@ -2058,7 +2058,7 @@ export default function BarangKeluarDetailPage() {
                   }
                   autoFocus
                   placeholder="Cari kode atau nama barang..."
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-11 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-12 w-full rounded-xl border border-slate-200 bg-card pl-11 pr-11 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 />
 
                 {searchBarang && (
@@ -2108,8 +2108,8 @@ export default function BarangKeluarDetailPage() {
 
                   <div className="flex flex-col items-center text-center">
 
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF6F3]">
-                      <RefreshCw className="h-6 w-6 animate-spin text-[#497F70]" />
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f4)]">
+                      <RefreshCw className="h-6 w-6 animate-spin text-[var(--erp-legacy-7a4e73)]" />
                     </div>
 
                     <p className="mt-4 text-sm font-black text-slate-700">
@@ -2166,7 +2166,7 @@ export default function BarangKeluarDetailPage() {
                         className={`group flex w-full items-center gap-4 px-5 py-4 text-left transition md:px-7 ${
                           alreadyExists
                             ? "cursor-not-allowed bg-slate-50/80"
-                            : "hover:bg-[#F5FAF8]"
+                            : "hover:bg-[var(--erp-panel-tone-f8f7f8)]"
                         }`}
                       >
 
@@ -2176,13 +2176,13 @@ export default function BarangKeluarDetailPage() {
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
                             alreadyExists
                               ? "bg-slate-100"
-                              : "bg-[#EEF6F3] group-hover:bg-[#E4F2ED]"
+                              : "bg-[var(--erp-panel-tone-f2f0f4)] group-hover:bg-[var(--erp-panel-tone-ebe9ed)]"
                           }`}
                         >
                           {alreadyExists ? (
-                            <Check className="h-5 w-5 text-[#497F70]" />
+                            <Check className="h-5 w-5 text-[var(--erp-legacy-7a4e73)]" />
                           ) : (
-                            <Package className="h-5 w-5 text-[#497F70]" />
+                            <Package className="h-5 w-5 text-[var(--erp-legacy-7a4e73)]" />
                           )}
                         </div>
 
@@ -2212,7 +2212,7 @@ export default function BarangKeluarDetailPage() {
 
                           <div className="mt-1.5 flex items-center gap-2">
 
-                            <span className="rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500">
+                            <span className="rounded-md border border-slate-200 bg-card px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500">
                               {barang.code || "-"}
                             </span>
 
@@ -2264,7 +2264,7 @@ export default function BarangKeluarDetailPage() {
 
                         {/* ACTION */}
 
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-400 transition group-hover:bg-[#18352D] group-hover:text-white">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-400 transition group-hover:bg-[var(--erp-tone-281d30)] group-hover:text-white">
 
                           {alreadyExists ? (
                             <Check className="h-4 w-4" />
@@ -2302,12 +2302,12 @@ export default function BarangKeluarDetailPage() {
 
             {/* MODAL FOOTER */}
 
-            <div className="flex flex-col gap-3 border-t border-slate-100 bg-[#FAFCFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-7">
+            <div className="flex flex-col gap-3 border-t border-slate-100 bg-[#FBFBFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-7">
 
               <div className="flex items-center gap-2.5">
 
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEF6F3]">
-                  <CircleDollarSign className="h-3.5 w-3.5 text-[#497F70]" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f4)]">
+                  <CircleDollarSign className="h-3.5 w-3.5 text-[var(--erp-legacy-7a4e73)]" />
                 </div>
 
                 <p className="text-[10px] font-medium leading-5 text-slate-500">
@@ -2324,7 +2324,7 @@ export default function BarangKeluarDetailPage() {
                 type="button"
                 onClick={closeAddModal}
                 disabled={loadingBarang}
-                className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-600 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-card px-5 text-sm font-bold text-slate-600 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Tutup
               </button>

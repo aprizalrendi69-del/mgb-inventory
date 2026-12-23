@@ -100,7 +100,7 @@ export default function PurchaseOutletPaymentModal({
 
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget && !saving) onClose(); }}>
-      <div className="w-full max-w-xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+      <div className="w-full max-w-xl overflow-hidden rounded-3xl border border-slate-200 bg-card shadow-2xl dark:border-slate-700 dark:bg-slate-900">
         <div className="flex items-center justify-between bg-gradient-to-r from-[#063B35] via-[#087A68] to-[#0D9488] px-6 py-5 text-white">
           <div className="flex items-center gap-3">
             <div className="rounded-2xl bg-white/15 p-3"><CreditCard size={22} /></div>
@@ -116,22 +116,22 @@ export default function PurchaseOutletPaymentModal({
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">Nominal pembayaran
-                <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="Masukkan nominal"/>
+                <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" className="w-full rounded-xl border border-slate-200 bg-card px-3 py-3 text-sm font-bold text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="Masukkan nominal"/>
               </label>
               <label className="space-y-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">Metode pembayaran
-                <select value={method} onChange={(e) => setMethod(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                <select value={method} onChange={(e) => setMethod(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-card px-3 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                   <option value="TRANSFER">TRANSFER</option><option value="CASH">CASH</option><option value="COD">COD</option><option value="CBD">CBD</option>
                 </select>
               </label>
               <label className="space-y-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">Tanggal pembayaran
-                <input type="date" value={paymentDate} onChange={(e) => setPaymentDate(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"/>
+                <input type="date" value={paymentDate} onChange={(e) => setPaymentDate(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-card px-3 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"/>
               </label>
               <label className="space-y-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">Nomor referensi
-                <input value={reference} onChange={(e) => setReference(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="Opsional"/>
+                <input value={reference} onChange={(e) => setReference(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-card px-3 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="Opsional"/>
               </label>
             </div>
             <label className="block space-y-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">Catatan pembayaran
-              <textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={3} className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="Tambahkan catatan jika diperlukan"/>
+              <textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={3} className="w-full resize-none rounded-xl border border-slate-200 bg-card px-3 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="Tambahkan catatan jika diperlukan"/>
             </label>
           </>}
           {error && <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">{error}</div>}

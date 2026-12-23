@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { useId } from "react";
 
 interface LoadingProps {
   text?: string;
@@ -13,339 +13,552 @@ export default function Loading({
   fullscreen = false,
   compact = false,
 }: LoadingProps) {
+  const id = useId();
+
+  const gradientId = `mgb-loading-gradient-${id}`;
+  const logoGradientId = `mgb-loading-logo-${id}`;
+
+  /* =====================================================
+     COMPACT LOADING
+     ===================================================== */
+
   if (compact) {
     return (
-      <div className="flex items-center justify-center gap-2.5 py-6">
-        <div className="relative flex h-6 w-6 items-center justify-center">
-          <span className="absolute inset-0 rounded-full bg-emerald-400/10 blur-md" />
-
-          <Loader2
-            className="relative h-4 w-4 animate-spin text-emerald-400"
-            strokeWidth={2}
+      <div
+        role="status"
+        aria-live="polite"
+        className="
+          flex items-center justify-center gap-2.5
+          py-6
+        "
+      >
+        <div
+          className="
+            relative flex h-7 w-7
+            items-center justify-center
+          "
+        >
+          <span
+            className="
+              absolute inset-0 rounded-full
+              bg-[var(--erp-tone-925084)]/10 blur-md
+              dark:bg-[#83c9a4]/15
+            "
           />
+
+          <svg
+            viewBox="0 0 32 32"
+            className="
+              relative h-6 w-6
+              motion-safe:animate-spin
+            "
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient
+                id={gradientId}
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="var(--erp-legacy-925084)" />
+                <stop offset="50%" stopColor="var(--erp-legacy-a78bb4)" />
+                <stop offset="100%" stopColor="#54b58a" />
+              </linearGradient>
+            </defs>
+
+            <circle
+              cx="16"
+              cy="16"
+              r="12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              className="text-[#ded8e5] dark:text-[#484052]"
+            />
+
+            <circle
+              cx="16"
+              cy="16"
+              r="12"
+              fill="none"
+              stroke={`url(#${gradientId})`}
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray="24 76"
+              pathLength="100"
+              transform="rotate(-90 16 16)"
+            />
+          </svg>
         </div>
 
-        <span className="text-[10px] font-medium tracking-wide text-slate-400">
+        <span
+          className="
+            text-xs font-medium tracking-wide
+            text-[#656276]
+            dark:text-[#b9b1c5]
+          "
+        >
           {text}
         </span>
       </div>
     );
   }
 
+  /* =====================================================
+     MAIN LOADING CONTENT
+     ===================================================== */
+
   const content = (
     <div
+      role="status"
+      aria-live="polite"
       className="
-        relative
-        flex
-        flex-col
-        items-center
-        justify-center
+        relative isolate
+        flex w-full flex-col
+        items-center justify-center
         overflow-hidden
-        rounded-[28px]
-        border
-        border-white/[0.07]
-        bg-[#071f19]
-        px-8
-        py-12
-        shadow-[0_20px_60px_rgba(2,20,15,0.18)]
+        rounded-[24px]
+        border border-[var(--erp-tone-d7d6df)]
+        bg-[var(--erp-panel-tone-faf9fc)]
+        px-8 py-10
+        shadow-[0_12px_40px_rgba(65,48,80,0.08)]
+        transition-colors duration-300
+
+        dark:border-[var(--erp-tone-484052)]
+        dark:bg-[var(--erp-tone-292332)]
+        dark:shadow-[0_12px_40px_rgba(0,0,0,0.20)]
+
+        sm:px-10 sm:py-12
       "
     >
-      {/* =====================================================
-          BACKGROUND GLOW
-      ===================================================== */}
+      {/* =================================================
+          BACKGROUND ATMOSPHERE
+          ================================================= */}
 
       <div
+        aria-hidden="true"
         className="
-          pointer-events-none
-          absolute
-          -left-20
-          -top-20
-          h-48
-          w-48
-          rounded-full
-          bg-emerald-400/[0.08]
-          blur-[80px]
+          pointer-events-none absolute inset-0 -z-10
+          overflow-hidden
         "
-      />
+      >
+        <div
+          className="
+            absolute -left-20 -top-20
+            h-56 w-56 rounded-full
+            bg-[var(--erp-tone-925084)]/[0.08]
+            blur-[70px]
+
+            dark:bg-[var(--erp-tone-925084)]/[0.16]
+          "
+        />
+
+        <div
+          className="
+            absolute -bottom-24 -right-20
+            h-56 w-56 rounded-full
+            bg-[#54b58a]/[0.10]
+            blur-[80px]
+
+            dark:bg-[var(--erp-tone-9e5292)]/[0.14]
+          "
+        />
+
+        {/* Subtle geometric decoration */}
+
+        <svg
+          viewBox="0 0 400 300"
+          preserveAspectRatio="xMidYMid slice"
+          className="absolute inset-0 h-full w-full"
+        >
+          <path
+            d="M0 0H290L40 300H0Z"
+            className="fill-[#e9e3ef] dark:fill-[var(--erp-legacy-302939)]"
+            opacity=".45"
+          />
+
+          <path
+            d="M400 90V300H190Z"
+            className="fill-[#E1DDE4] dark:fill-[#382E3F]"
+            opacity=".45"
+          />
+        </svg>
+      </div>
+
+      {/* =================================================
+          TOP ACCENT
+          ================================================= */}
 
       <div
+        aria-hidden="true"
         className="
           pointer-events-none
-          absolute
-          -bottom-24
-          -right-20
-          h-52
-          w-52
-          rounded-full
-          bg-teal-400/[0.06]
-          blur-[90px]
-        "
-      />
-
-      {/* =====================================================
-          TOP SHINE
-      ===================================================== */}
-
-      <div
-        className="
-          pointer-events-none
-          absolute
-          inset-x-10
-          top-0
-          h-px
+          absolute inset-x-8 top-0 h-px
           bg-gradient-to-r
           from-transparent
-          via-emerald-300/[0.18]
+          via-[var(--erp-tone-a78bb4)]
           to-transparent
+
+          dark:via-[#83c9a4]/50
         "
       />
 
-      {/* =====================================================
-          LOADING ORBIT
-      ===================================================== */}
+      {/* =================================================
+          LOADING SYMBOL
+          ================================================= */}
 
-      <div className="relative flex h-24 w-24 items-center justify-center">
-        {/* outer glow */}
+      <div
+        aria-hidden="true"
+        className="
+          relative flex h-24 w-24
+          items-center justify-center
+        "
+      >
+        {/* Soft glow */}
 
         <div
           className="
-            absolute
-            inset-0
-            animate-pulse
-            rounded-full
-            bg-emerald-400/[0.055]
-            blur-2xl
+            absolute inset-2 rounded-full
+            bg-[var(--erp-tone-a78bb4)]/10 blur-xl
+            motion-safe:animate-pulse
+
+            dark:bg-[#83c9a4]/10
           "
         />
 
-        {/* outer ring */}
+        {/* Outer static ring */}
 
         <div
           className="
-            absolute
-            inset-1
-            rounded-full
-            border
-            border-emerald-300/[0.07]
+            absolute inset-0 rounded-full
+            border border-[var(--erp-tone-ded8e5)]
+            dark:border-[var(--erp-tone-484052)]
           "
         />
 
-        {/* rotating ring */}
+        {/* Rotating ring */}
 
-        <div
+        <svg
+          viewBox="0 0 96 96"
           className="
-            absolute
-            inset-3
-            rounded-full
-            border
-            border-emerald-300/[0.12]
-            border-t-emerald-300/70
-            border-r-emerald-300/25
-            animate-spin
+            absolute inset-0 h-full w-full
+            motion-safe:animate-spin
           "
           style={{
-            animationDuration: "1.4s",
+            animationDuration: "1.8s",
           }}
-        />
+        >
+          <defs>
+            <linearGradient
+              id={gradientId}
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="var(--erp-legacy-925084)" />
+              <stop offset="45%" stopColor="var(--erp-legacy-a78bb4)" />
+              <stop offset="100%" stopColor="#54b58a" />
+            </linearGradient>
+          </defs>
 
-        {/* second rotating ring */}
+          <circle
+            cx="48"
+            cy="48"
+            r="42"
+            fill="none"
+            stroke={`url(#${gradientId})`}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeDasharray="35 65"
+            pathLength="100"
+            transform="rotate(-90 48 48)"
+          />
+        </svg>
+
+        {/* Inner ring */}
 
         <div
           className="
-            absolute
-            inset-5
-            rounded-full
-            border
-            border-teal-300/[0.10]
-            border-b-teal-300/60
-            animate-spin
+            absolute inset-[10px] rounded-full
+            border border-[var(--erp-tone-ded8e5)]/70
+            dark:border-[var(--erp-tone-484052)]/70
           "
-          style={{
-            animationDuration: "2s",
-            animationDirection: "reverse",
-          }}
         />
 
-        {/* center */}
+        {/* Center brand symbol */}
 
         <div
           className="
-            relative
-            flex
-            h-9
-            w-9
-            items-center
-            justify-center
-            rounded-xl
-            border
-            border-emerald-300/[0.15]
-            bg-emerald-400/[0.07]
-            shadow-[0_0_25px_rgba(16,185,129,0.10)]
+            relative flex h-14 w-14
+            items-center justify-center
+            rounded-[17px]
+            border border-[var(--erp-tone-d7cce0)]
+            bg-white/80
+            shadow-sm
+            backdrop-blur-sm
+
+            dark:border-[var(--erp-tone-51445c)]
+            dark:bg-[var(--erp-tone-302b38)]
           "
         >
-          <span
-            className="
-              h-2
-              w-2
-              animate-pulse
-              rounded-full
-              bg-emerald-400
-              shadow-[0_0_14px_rgba(52,211,153,0.9)]
-            "
-          />
+          <svg
+            viewBox="0 0 64 64"
+            className="h-9 w-9"
+          >
+            <defs>
+              <linearGradient
+                id={logoGradientId}
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="var(--erp-legacy-a78bb4)" />
+                <stop offset="50%" stopColor="var(--erp-legacy-80618e)" />
+                <stop offset="100%" stopColor="var(--erp-legacy-9e5292)" />
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M32 3 58 18v28L32 61 6 46V18Z"
+              fill={`url(#${logoGradientId})`}
+            />
+
+            <path
+              d="m32 11 19 11-19 11-19-11Z"
+              fill="var(--erp-legacy-e4d9ec)"
+            />
+
+            <path
+              d="m13 27 15 9v17l-15-9Z"
+              fill="var(--erp-legacy-8c6b9b)"
+            />
+
+            <path
+              d="m36 36 15-9v17l-15 9Z"
+              fill="#68bd94"
+            />
+          </svg>
         </div>
       </div>
 
-      {/* =====================================================
-          BRAND
-      ===================================================== */}
+      {/* =================================================
+          BRAND NAME
+          ================================================= */}
 
-      <div className="relative mt-6 flex items-center gap-2">
-        <span
+      <div className="relative mt-6 text-center">
+        <h2
           className="
-            relative
-            flex
-            h-1.5
-            w-1.5
-          "
-        >
-          <span
-            className="
-              absolute
-              inset-0
-              animate-ping
-              rounded-full
-              bg-emerald-400
-              opacity-40
-            "
-          />
-
-          <span
-            className="
-              relative
-              h-1.5
-              w-1.5
-              rounded-full
-              bg-emerald-400
-            "
-          />
-        </span>
-
-        <span
-          className="
-            text-[8px]
-            font-bold
-            uppercase
-            tracking-[0.24em]
-            text-emerald-300/70
+            text-xl font-bold tracking-tight
+            text-[#40354b]
+            dark:text-[#f1edf5]
           "
         >
           MGB ERP
-        </span>
+        </h2>
+
+        <p
+          className="
+            mt-1 text-[10px] font-semibold
+            uppercase tracking-[0.20em]
+            text-[var(--erp-legacy-80618e)]
+            dark:text-[#b9b1c5]
+          "
+        >
+          Enterprise Management System
+        </p>
       </div>
 
-      {/* =====================================================
-          TEXT
-      ===================================================== */}
-
-      <h2
-        className="
-          relative
-          mt-2
-          text-sm
-          font-semibold
-          tracking-[-0.01em]
-          text-white
-        "
-      >
-        {text}
-      </h2>
-
-      <p
-        className="
-          relative
-          mt-1.5
-          text-[9px]
-          font-medium
-          tracking-wide
-          text-slate-500
-        "
-      >
-        Mohon tunggu sebentar
-      </p>
-
-      {/* =====================================================
-          SHIMMER LINE
-      ===================================================== */}
+      {/* =================================================
+          DIVIDER
+          ================================================= */}
 
       <div
+        aria-hidden="true"
         className="
-          relative
-          mt-6
-          h-1
-          w-40
-          overflow-hidden
-          rounded-full
-          bg-white/[0.05]
+          mt-6 h-px w-32
+          bg-gradient-to-r
+          from-transparent
+          via-[var(--erp-tone-b9a5c6)]
+          to-transparent
+
+          dark:via-[#83c9a4]/40
+        "
+      />
+
+      {/* =================================================
+          LOADING TEXT
+          ================================================= */}
+
+      <div className="relative mt-5 text-center">
+        <p
+          className="
+            text-sm font-semibold
+            text-[#40354b]
+            dark:text-[#f1edf5]
+          "
+        >
+          {text}
+        </p>
+
+        <p
+          className="
+            mt-1.5 text-xs
+            text-[#81798b]
+            dark:text-[#a69caf]
+          "
+        >
+          Mohon tunggu sebentar
+        </p>
+      </div>
+
+      {/* =================================================
+          LOADING INDICATOR
+          ================================================= */}
+
+      <div
+        aria-hidden="true"
+        className="
+          mt-6 flex items-center justify-center gap-1.5
         "
       >
-        <div
-          className="
-            absolute
-            inset-y-0
-            -left-1/2
-            w-1/2
-            rounded-full
-            bg-gradient-to-r
-            from-transparent
-            via-emerald-300/60
-            to-transparent
-            animate-[loadingShimmer_1.5s_ease-in-out_infinite]
-          "
-        />
+        {[0, 1, 2].map((index) => (
+          <span
+            key={index}
+            className="
+              h-2 w-2 rounded-full
+              bg-[var(--erp-tone-925084)]
+              motion-safe:animate-bounce
+              dark:bg-[#83c9a4]
+            "
+            style={{
+              animationDelay: `${index * 150}ms`,
+              animationDuration: "1.2s",
+            }}
+          />
+        ))}
       </div>
+
+      {/* =================================================
+          BOTTOM BRAND ACCENT
+          ================================================= */}
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute inset-x-0 bottom-0 h-[3px]
+          bg-gradient-to-r
+          from-[var(--erp-tone-925084)]
+          via-[var(--erp-tone-a78bb4)]
+          to-[#54b58a]
+        "
+      />
     </div>
   );
+
+  /* =====================================================
+     FULLSCREEN LOADING
+     ===================================================== */
 
   if (fullscreen) {
     return (
       <div
         className="
-          fixed
-          inset-0
-          z-[9999]
-          flex
-          items-center
-          justify-center
-          bg-[#041c17]/95
-          px-5
-          backdrop-blur-xl
+          fixed inset-0 z-[9999]
+          isolate flex items-center justify-center
+          overflow-hidden
+          bg-[#dedde9]
+          px-5 py-6
+          transition-colors duration-300
+
+          dark:bg-[var(--erp-tone-18151e)]
         "
       >
-        {/* Fullscreen atmosphere */}
+        {/* Odoo style geometric background */}
 
         <div
+          aria-hidden="true"
           className="
             pointer-events-none
-            absolute
-            left-1/2
-            top-1/2
-            h-[420px]
-            w-[420px]
-            -translate-x-1/2
-            -translate-y-1/2
-            rounded-full
-            bg-emerald-400/[0.035]
-            blur-[120px]
+            absolute inset-0 -z-10
+            overflow-hidden
           "
-        />
+        >
+          <svg
+            viewBox="0 0 1600 1000"
+            preserveAspectRatio="xMidYMid slice"
+            className="h-full w-full"
+          >
+            {/* Light mode */}
 
-        <div className="relative w-full max-w-md">
+            <g className="dark:hidden">
+              <path
+                d="M0 0h1600v1000H0Z"
+                fill="#dedde9"
+              />
+
+              <path
+                d="M0 0h1150L150 1000H0Z"
+                fill="#d5d4e5"
+              />
+
+              <path
+                d="M1150 0h450v200L800 1000H150Z"
+                fill="#e2e0eb"
+              />
+
+              <path
+                d="M1600 200v800H800Z"
+                fill="#ebeaf0"
+              />
+            </g>
+
+            {/* Dark mode — Purple Emerald */}
+
+            <g className="hidden dark:block">
+              <path
+                d="M0 0h1600v1000H0Z"
+                fill="var(--erp-tone-18151e)"
+              />
+
+              <path
+                d="M0 0h1150L150 1000H0Z"
+                fill="var(--erp-legacy-302939)"
+              />
+
+              <path
+                d="M1150 0h450v200L800 1000H150Z"
+                fill="#252535"
+              />
+
+              <path
+                d="M1600 200v800H800Z"
+                fill="var(--erp-legacy-2a2330)"
+              />
+
+              <path
+                d="M1600 500v500h-450Z"
+                fill="var(--erp-legacy-382e3f)"
+                opacity=".65"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div className="relative w-full max-w-[380px]">
           {content}
         </div>
       </div>
     );
   }
+
+  /* =====================================================
+     DEFAULT LOADING
+     ===================================================== */
 
   return content;
 }

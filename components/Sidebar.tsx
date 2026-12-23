@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ElementType } from "react";
+import type { ElementType, CSSProperties } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   LayoutDashboard, CalendarCheck, History, Package, Truck, Users, UserCog,
@@ -106,84 +106,63 @@ const ICON_TONES: Record<IconTone, {
   glow: string;
 }> = {
   emerald: {
-    icon: "text-emerald-600 dark:text-emerald-300",
-    bg: "bg-emerald-500/[0.13] dark:bg-emerald-400/[0.13]",
-    border: "border-emerald-500/[0.22] dark:border-emerald-300/[0.18]",
-    glow: "bg-emerald-400/[0.22]",
+    icon: "text-[#10b981]", bg: "bg-[#10b981]/10",
+    border: "border-[#10b981]/25", glow: "bg-[#10b981]/15",
   },
   teal: {
-    icon: "text-teal-600 dark:text-teal-300",
-    bg: "bg-teal-500/[0.13] dark:bg-teal-400/[0.12]",
-    border: "border-teal-500/[0.22] dark:border-teal-300/[0.18]",
-    glow: "bg-teal-400/[0.21]",
+    icon: "text-[#14b8a6]", bg: "bg-[#14b8a6]/10",
+    border: "border-[#14b8a6]/25", glow: "bg-[#14b8a6]/15",
   },
   cyan: {
-    icon: "text-cyan-600 dark:text-cyan-300",
-    bg: "bg-cyan-500/[0.13] dark:bg-cyan-400/[0.12]",
-    border: "border-cyan-500/[0.22] dark:border-cyan-300/[0.18]",
-    glow: "bg-cyan-400/[0.21]",
+    icon: "text-[#06b6d4]", bg: "bg-[#06b6d4]/10",
+    border: "border-[#06b6d4]/25", glow: "bg-[#06b6d4]/15",
   },
   sky: {
-    icon: "text-sky-600 dark:text-sky-300",
-    bg: "bg-sky-500/[0.13] dark:bg-sky-400/[0.12]",
-    border: "border-sky-500/[0.22] dark:border-sky-300/[0.18]",
-    glow: "bg-sky-400/[0.20]",
+    icon: "text-[#0ea5e9]", bg: "bg-[#0ea5e9]/10",
+    border: "border-[#0ea5e9]/25", glow: "bg-[#0ea5e9]/15",
   },
   blue: {
-    icon: "text-blue-600 dark:text-blue-300",
-    bg: "bg-blue-500/[0.13] dark:bg-blue-400/[0.12]",
-    border: "border-blue-500/[0.22] dark:border-blue-300/[0.18]",
-    glow: "bg-blue-400/[0.20]",
+    icon: "text-[#3b82f6]", bg: "bg-[#3b82f6]/10",
+    border: "border-[#3b82f6]/25", glow: "bg-[#3b82f6]/15",
   },
   violet: {
-    icon: "text-violet-600 dark:text-violet-300",
-    bg: "bg-violet-500/[0.13] dark:bg-violet-400/[0.12]",
-    border: "border-violet-500/[0.22] dark:border-violet-300/[0.18]",
-    glow: "bg-violet-400/[0.21]",
+    icon: "text-[#8b5cf6]", bg: "bg-[#8b5cf6]/10",
+    border: "border-[#8b5cf6]/25", glow: "bg-[#8b5cf6]/15",
   },
   amber: {
-    icon: "text-amber-600 dark:text-amber-300",
-    bg: "bg-amber-500/[0.14] dark:bg-amber-400/[0.12]",
-    border: "border-amber-500/[0.23] dark:border-amber-300/[0.18]",
-    glow: "bg-amber-400/[0.21]",
+    icon: "text-[#f59e0b]", bg: "bg-[#f59e0b]/10",
+    border: "border-[#f59e0b]/25", glow: "bg-[#f59e0b]/15",
   },
   orange: {
-    icon: "text-orange-600 dark:text-orange-300",
-    bg: "bg-orange-500/[0.14] dark:bg-orange-400/[0.12]",
-    border: "border-orange-500/[0.23] dark:border-orange-300/[0.18]",
-    glow: "bg-orange-400/[0.20]",
+    icon: "text-[#f97316]", bg: "bg-[#f97316]/10",
+    border: "border-[#f97316]/25", glow: "bg-[#f97316]/15",
   },
   rose: {
-    icon: "text-rose-600 dark:text-rose-300",
-    bg: "bg-rose-500/[0.13] dark:bg-rose-400/[0.12]",
-    border: "border-rose-500/[0.22] dark:border-rose-300/[0.18]",
-    glow: "bg-rose-400/[0.21]",
+    icon: "text-[#f43f5e]", bg: "bg-[#f43f5e]/10",
+    border: "border-[#f43f5e]/25", glow: "bg-[#f43f5e]/15",
   },
   indigo: {
-    icon: "text-indigo-600 dark:text-indigo-300",
-    bg: "bg-indigo-500/[0.13] dark:bg-indigo-400/[0.12]",
-    border: "border-indigo-500/[0.22] dark:border-indigo-300/[0.18]",
-    glow: "bg-indigo-400/[0.20]",
+    icon: "text-[#6366f1]", bg: "bg-[#6366f1]/10",
+    border: "border-[#6366f1]/25", glow: "bg-[#6366f1]/15",
   },
   slate: {
-    icon: "text-slate-600 dark:text-slate-300",
-    bg: "bg-slate-500/[0.10] dark:bg-slate-300/[0.09]",
-    border: "border-slate-500/[0.17] dark:border-slate-300/[0.14]",
-    glow: "bg-slate-300/[0.16]",
+    icon: "text-[#94a3b8]", bg: "bg-[#94a3b8]/10",
+    border: "border-[#94a3b8]/25", glow: "bg-[#94a3b8]/15",
   },
   gold: {
-    icon: "text-yellow-700 dark:text-amber-300",
-    bg: "bg-amber-500/[0.15] dark:bg-amber-400/[0.13]",
-    border: "border-amber-500/[0.25] dark:border-amber-300/[0.20]",
-    glow: "bg-amber-400/[0.23]",
+    icon: "text-[#eab308]", bg: "bg-[#eab308]/10",
+    border: "border-[#eab308]/25", glow: "bg-[#eab308]/15",
   },
   burgundy: {
-    icon: "text-rose-800 dark:text-rose-300",
-    bg: "bg-rose-700/[0.12] dark:bg-rose-400/[0.13]",
-    border: "border-rose-700/[0.21] dark:border-rose-300/[0.19]",
-    glow: "bg-rose-400/[0.22]",
+    icon: "text-[#be4565]", bg: "bg-[#be4565]/10",
+    border: "border-[#be4565]/25", glow: "bg-[#be4565]/15",
   },
 };
+
+// Warna ikon modul tidak bergantung pada tema ERP.
+function sidebarIconColor(tone: IconTone = "emerald"): string {
+  return ICON_TONES[tone].icon.match(/#[0-9a-fA-F]{6}/)?.[0] || "#10b981";
+}
 
 const SECTION_PRIORITY_BY_ROLE: Partial<Record<Role, string[]>> = {
   OUTLET_ADMIN: [
@@ -728,23 +707,24 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           onClose();
         }}
         aria-current={active ? "page" : undefined}
-        className={`group relative mb-1 flex min-h-[45px] items-center overflow-hidden rounded-xl border px-2.5 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#06251A] ${
+        className={`group relative mb-1 flex min-h-[45px] items-center overflow-hidden rounded-xl border px-2.5 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[var(--erp-legacy-292332)] ${
           active
-            ? "border-emerald-500/20 bg-emerald-500/[0.10] text-emerald-950 shadow-sm dark:border-emerald-300/15 dark:bg-gradient-to-r dark:from-emerald-300/[0.13] dark:via-emerald-400/[0.07] dark:to-transparent dark:text-white dark:shadow-[0_8px_25px_rgba(0,0,0,0.16)]"
-            : "border-transparent text-slate-600 hover:border-emerald-500/15 hover:bg-emerald-500/[0.055] hover:text-emerald-950 dark:text-emerald-100/60 dark:hover:border-emerald-100/[0.08] dark:hover:bg-emerald-100/[0.035] dark:hover:text-white"
+            ? "border-purple-500/20 bg-purple-500/[0.10] text-purple-950 shadow-sm dark:border-purple-300/15 dark:bg-gradient-to-r dark:from-purple-300/[0.13] dark:via-purple-400/[0.07] dark:to-transparent dark:text-white dark:shadow-[0_8px_25px_rgba(0,0,0,0.16)]"
+            : "border-transparent text-slate-600 hover:border-purple-500/15 hover:bg-purple-500/[0.055] hover:text-purple-950 dark:text-purple-100/60 dark:hover:border-purple-100/[0.08] dark:hover:bg-purple-100/[0.035] dark:hover:text-white"
         }`}
       >
         {active && (
           <>
-            <span className="absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full bg-emerald-500 dark:bg-emerald-300 dark:shadow-[0_0_15px_rgba(52,211,153,0.8)]" />
-            <span className="pointer-events-none absolute -right-8 top-1/2 h-24 w-24 -translate-y-1/2 rounded-full bg-emerald-400/[0.08] blur-xl" />
+            <span className="absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full bg-purple-500 dark:bg-purple-300 dark:shadow-[0_0_15px_rgba(185,149,199,0.8)]" />
+            <span className="pointer-events-none absolute -right-8 top-1/2 h-24 w-24 -translate-y-1/2 rounded-full bg-purple-400/[0.08] blur-xl" />
           </>
         )}
 
         <span
-          className={`relative flex h-[34px] w-[34px] shrink-0 items-center justify-center overflow-hidden rounded-[11px] border saturate-125 brightness-105 transition-colors duration-200 ${
+          style={{ "--sidebar-icon-color": sidebarIconColor(menu.iconTone) } as CSSProperties}
+          className={`mgb-sidebar-tone relative flex h-[34px] w-[34px] shrink-0 items-center justify-center overflow-hidden rounded-[11px] border saturate-125 brightness-105 transition-colors duration-200 ${
             active
-              ? "border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.16] to-emerald-400/[0.07] text-emerald-700 dark:border-emerald-200/[0.18] dark:from-emerald-300/[0.20] dark:to-emerald-400/[0.07] dark:text-emerald-200"
+              ? `${tone.bg} ${tone.border} ${tone.icon}`
               : `${tone.bg} ${tone.border} ${tone.icon}`
           }`}
         >
@@ -753,6 +733,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           )}
           <Icon
             aria-hidden="true"
+            style={{ color: sidebarIconColor(menu.iconTone), stroke: sidebarIconColor(menu.iconTone) }}
             size={17.5}
             strokeWidth={2}
             className="relative z-10 transition-transform duration-150 group-hover:scale-110"
@@ -761,7 +742,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
 
         <span
           className={`relative ml-2.5 min-w-0 flex-1 truncate text-[10.5px] leading-4 transition-colors duration-150 ${
-            active ? "font-bold text-emerald-950 dark:text-white" : "font-medium"
+            active ? "font-bold text-purple-950 dark:text-white" : "font-medium"
           }`}
         >
           {menu.title}
@@ -770,17 +751,17 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
         {badgeValue > 0 && (
           <span
             aria-label={`${badgeValue} pending`}
-            className="relative mr-1 flex h-[23px] min-w-[23px] shrink-0 items-center justify-center rounded-full border border-emerald-600/20 bg-emerald-100 px-1.5 text-[9px] font-black leading-none text-emerald-950 shadow-sm dark:border-emerald-100/30 dark:bg-emerald-100 dark:text-[#123D2B]"
+            className="relative mr-1 flex h-[23px] min-w-[23px] shrink-0 items-center justify-center rounded-full border border-purple-600/20 bg-purple-100 px-1.5 text-[9px] font-black leading-none text-purple-950 shadow-sm dark:border-purple-100/30 dark:bg-purple-100 dark:text-[var(--erp-legacy-48384f)]"
           >
             {badgeValue > 99 ? "99+" : badgeValue}
-            <span className="absolute right-[3px] top-[3px] h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="absolute right-[3px] top-[3px] h-1.5 w-1.5 rounded-full bg-purple-500" />
           </span>
         )}
 
         <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors ${
           active
-            ? "text-emerald-600 dark:text-emerald-300/80"
-            : "text-transparent group-hover:text-emerald-600/60 dark:group-hover:text-emerald-100/40"
+            ? "text-purple-600 dark:text-purple-300/80"
+            : "text-transparent group-hover:text-purple-600/60 dark:group-hover:text-purple-100/40"
         }`}>
           <ChevronRight size={13} strokeWidth={1.8} />
         </span>
@@ -791,14 +772,20 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
   return (
     <>
       <style jsx global>{`
+        /* Ikon menu dan kategori mempertahankan warna masing-masing. */
+        .mgb-sidebar-tone > svg,
+        .mgb-sidebar-section-icon > svg {
+          color: var(--sidebar-icon-color) !important;
+          stroke: var(--sidebar-icon-color) !important;
+        }
         @keyframes mgb-sidebar-enter {
           from { opacity: 0; transform: translate3d(-10px, 0, 0); }
           to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         @keyframes mgb-pulse-ring {
-          0% { box-shadow: 0 0 0 0 rgba(16,185,129,.28); }
-          70% { box-shadow: 0 0 0 5px rgba(16,185,129,0); }
-          100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+          0% { box-shadow: 0 0 0 0 rgba(128,97,142,.28); }
+          70% { box-shadow: 0 0 0 5px rgba(128,97,142,0); }
+          100% { box-shadow: 0 0 0 0 rgba(128,97,142,0); }
         }
         @keyframes mgb-modal-enter {
           from { opacity: 0; transform: translate3d(0, 7px, 0); }
@@ -828,27 +815,27 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           type="button"
           aria-label="Tutup sidebar"
           onClick={onClose}
-          className="fixed inset-0 z-40 cursor-default bg-slate-950/35 backdrop-blur-[4px] transition-opacity duration-200 dark:bg-[#03170F]/70"
+          className="mgb-sidebar-backdrop fixed inset-0 z-40 cursor-default bg-slate-950/35 backdrop-blur-[4px] transition-opacity duration-200 dark:bg-transparent dark:backdrop-blur-none"
         />
       )}
 
       <aside
-        className={`mgb-sidebar-panel fixed left-0 top-0 z-50 flex h-dvh w-[292px] shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white text-slate-900 shadow-[24px_0_70px_rgba(15,23,42,0.16)] transition-transform duration-200 ease-out dark:border-emerald-100/[0.09] dark:bg-[#06251A] dark:text-white dark:shadow-[24px_0_70px_rgba(0,0,0,0.40)] ${
+        className={`mgb-sidebar-panel fixed left-0 top-0 z-50 flex h-dvh w-[292px] shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-card text-slate-900 shadow-[24px_0_70px_rgba(15,23,42,0.16)] transition-transform duration-200 ease-out dark:border-purple-100/[0.09] dark:bg-[var(--erp-tone-292332)] dark:text-white dark:shadow-[24px_0_70px_rgba(0,0,0,0.40)] ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -left-44 -top-40 h-[470px] w-[470px] rounded-full bg-emerald-400/[0.07] blur-[110px] dark:bg-emerald-400/[0.10]" />
+          <div className="absolute -left-44 -top-40 h-[470px] w-[470px] rounded-full bg-purple-400/[0.07] blur-[110px] dark:bg-purple-400/[0.10]" />
           <div className="absolute -right-40 top-[28%] h-[390px] w-[390px] rounded-full bg-teal-300/[0.045] blur-[100px] dark:bg-teal-300/[0.055]" />
           <div className="absolute -bottom-48 -left-32 h-[440px] w-[440px] rounded-full bg-green-500/[0.045] blur-[110px] dark:bg-green-500/[0.07]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_0%,rgba(16,185,129,0.055),transparent_30%)] dark:bg-[radial-gradient(circle_at_78%_0%,rgba(167,243,208,0.07),transparent_30%)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-slate-100/30 dark:from-[#02150D]/25 dark:via-transparent dark:to-black/[0.20]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_0%,rgba(128,97,142,0.055),transparent_30%)] dark:bg-[radial-gradient(circle_at_78%_0%,rgba(167,243,208,0.07),transparent_30%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-slate-100/30 dark:from-[var(--erp-tone-18151e)]/25 dark:via-transparent dark:to-black/[0.20]" />
         </div>
 
-        <div className="relative shrink-0 border-b border-slate-200 px-5 pb-4 pt-5 dark:border-emerald-100/[0.08]">
+        <div className="relative shrink-0 border-b border-slate-200 px-5 pb-4 pt-5 dark:border-purple-100/[0.08]">
           <div className="flex items-start gap-3">
-            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-emerald-500/20 bg-gradient-to-br from-emerald-100 via-emerald-50 to-white p-1.5 shadow-sm dark:border-emerald-200/[0.18] dark:from-emerald-300/[0.20] dark:via-emerald-100/[0.06] dark:to-transparent dark:shadow-lg">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.18),transparent_48%)] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(110,231,183,0.25),transparent_48%)]" />
+            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-purple-500/20 bg-gradient-to-br from-purple-100 via-purple-50 to-white p-1.5 shadow-sm dark:border-purple-200/[0.18] dark:from-purple-300/[0.20] dark:via-purple-100/[0.06] dark:to-transparent dark:shadow-lg">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(128,97,142,0.18),transparent_48%)] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(197,168,208,0.25),transparent_48%)]" />
               {companyBrand.logo ? (
                 <img
                   src={companyBrand.logo}
@@ -860,7 +847,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                   }))}
                 />
               ) : (
-                <span className="relative z-10 text-[10px] font-black tracking-[-0.08em] text-emerald-800 dark:text-emerald-50">
+                <span className="relative z-10 text-[10px] font-black tracking-[-0.08em] text-purple-800 dark:text-purple-50">
                   MGB
                 </span>
               )}
@@ -871,8 +858,8 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                 {companyBrand.name}
               </h1>
               <div className="mt-2.5 flex items-center gap-2">
-                <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(52,211,153,0.45)] dark:bg-emerald-300 dark:shadow-[0_0_10px_rgba(52,211,153,0.85)]" />
-                <p className="text-[7px] font-semibold uppercase tracking-[0.20em] text-slate-500 dark:text-emerald-100/50">
+                <span className="relative h-1.5 w-1.5 rounded-full bg-purple-500 shadow-[0_0_10px_rgba(185,149,199,0.45)] dark:bg-purple-300 dark:shadow-[0_0_10px_rgba(185,149,199,0.85)]" />
+                <p className="text-[7px] font-semibold uppercase tracking-[0.20em] text-slate-500 dark:text-purple-100/50">
                   ERP Inventory System
                 </p>
               </div>
@@ -882,26 +869,26 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
               type="button"
               onClick={onClose}
               aria-label="Tutup sidebar"
-              className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition-all hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 active:scale-90 dark:border-emerald-100/[0.10] dark:bg-emerald-50/[0.035] dark:text-emerald-100/55 dark:hover:border-emerald-200/20 dark:hover:bg-emerald-300/[0.08] dark:hover:text-white"
+              className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition-all hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700 active:scale-90 dark:border-purple-100/[0.10] dark:bg-purple-50/[0.035] dark:text-purple-100/55 dark:hover:border-purple-200/20 dark:hover:bg-purple-300/[0.08] dark:hover:text-white"
             >
               <X size={15} strokeWidth={1.8} />
             </button>
           </div>
 
-          <div className="group relative mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/90 p-3 shadow-sm backdrop-blur-md transition-colors hover:border-emerald-300/40 hover:bg-emerald-50/50 dark:border-emerald-100/[0.10] dark:bg-emerald-50/[0.035] dark:shadow-lg dark:hover:border-emerald-200/[0.16] dark:hover:bg-emerald-50/[0.05]">
-            <div className="pointer-events-none absolute -left-12 -top-12 h-32 w-32 rounded-full bg-emerald-400/[0.07] blur-2xl dark:bg-emerald-400/[0.09]" />
+          <div className="group relative mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/90 p-3 shadow-sm backdrop-blur-md transition-colors hover:border-purple-300/40 hover:bg-purple-50/50 dark:border-purple-100/[0.10] dark:bg-purple-50/[0.035] dark:shadow-lg dark:hover:border-purple-200/[0.16] dark:hover:bg-purple-50/[0.05]">
+            <div className="pointer-events-none absolute -left-12 -top-12 h-32 w-32 rounded-full bg-purple-400/[0.07] blur-2xl dark:bg-purple-400/[0.09]" />
             <div className="relative flex items-center gap-3">
               <div className="relative h-10 w-10 shrink-0">
-                <div className="h-10 w-10 overflow-hidden rounded-xl border border-emerald-500/15 bg-emerald-100 dark:border-emerald-100/[0.13] dark:bg-emerald-300/[0.10]">
+                <div className="h-10 w-10 overflow-hidden rounded-xl border border-purple-500/15 bg-purple-100 dark:border-purple-100/[0.13] dark:bg-purple-300/[0.10]">
                   {user?.photo ? (
                     <img src={user.photo} alt={displayName} className="h-full w-full object-cover" />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-[10px] font-black text-emerald-800 dark:text-emerald-50">
+                    <div className="flex h-full w-full items-center justify-center text-[10px] font-black text-purple-800 dark:text-purple-50">
                       {initials}
                     </div>
                   )}
                 </div>
-                <span className="mgb-online-pulse absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border-2 border-white bg-emerald-500 shadow-[0_0_9px_rgba(52,211,153,0.45)] dark:border-[#06251A] dark:bg-emerald-300 dark:shadow-[0_0_9px_rgba(52,211,153,0.85)]" />
+                <span className="mgb-online-pulse absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border-2 border-white bg-purple-500 shadow-[0_0_9px_rgba(185,149,199,0.45)] dark:border-[var(--erp-tone-292332)] dark:bg-purple-300 dark:shadow-[0_0_9px_rgba(185,149,199,0.85)]" />
               </div>
 
               <div className="min-w-0 flex-1">
@@ -909,16 +896,16 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                   {displayName}
                 </p>
                 <div className="mt-1 flex items-center gap-1.5">
-                  <span className="h-1 w-1 rounded-full bg-emerald-500/70 dark:bg-emerald-300/70" />
-                  <p className="truncate text-[7px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-emerald-100/50">
+                  <span className="h-1 w-1 rounded-full bg-purple-500/70 dark:bg-purple-300/70" />
+                  <p className="truncate text-[7px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-purple-100/50">
                     {roleLabel}
                   </p>
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/15 bg-emerald-50 px-2 py-1 dark:border-emerald-200/[0.10] dark:bg-emerald-300/[0.05]">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-300" />
-                <span className="text-[6px] font-bold uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-100/55">
+              <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-purple-500/15 bg-purple-50 px-2 py-1 dark:border-purple-200/[0.10] dark:bg-purple-300/[0.05]">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-500 dark:bg-purple-300" />
+                <span className="text-[6px] font-bold uppercase tracking-[0.12em] text-purple-700 dark:text-purple-100/55">
                   Online
                 </span>
               </div>
@@ -928,12 +915,12 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           <div className="relative mt-3.5">
             <div className={`group relative flex h-[41px] items-center overflow-hidden rounded-xl border transition-colors duration-150 ${
               hasSearch
-                ? "border-emerald-500/30 bg-emerald-50 shadow-sm dark:border-emerald-300/25 dark:bg-emerald-400/[0.06] dark:shadow-lg"
-                : "border-slate-200 bg-slate-50 hover:border-emerald-300/50 hover:bg-white dark:border-emerald-100/[0.09] dark:bg-[#03170F]/35 dark:hover:border-emerald-100/[0.14] dark:hover:bg-emerald-50/[0.035]"
+                ? "border-purple-500/30 bg-purple-50 shadow-sm dark:border-purple-300/25 dark:bg-purple-400/[0.06] dark:shadow-lg"
+                : "border-slate-200 bg-slate-50 hover:border-purple-300/50 hover:bg-white dark:border-purple-100/[0.09] dark:bg-[var(--erp-tone-18151e)]/35 dark:hover:border-purple-100/[0.14] dark:hover:bg-purple-50/[0.035]"
             }`}>
               <span className={`ml-3 flex shrink-0 items-center justify-center ${
-                hasSearch ? "text-emerald-600 dark:text-emerald-300" :
-                "text-slate-400 group-focus-within:text-emerald-600 dark:text-emerald-100/40 dark:group-focus-within:text-emerald-300"
+                hasSearch ? "text-purple-600 dark:text-purple-300" :
+                "text-slate-400 group-focus-within:text-purple-600 dark:text-purple-100/40 dark:group-focus-within:text-purple-300"
               }`}>
                 <Search size={15} strokeWidth={1.9} />
               </span>
@@ -947,7 +934,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                 aria-label="Cari menu sidebar"
                 spellCheck={false}
                 autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent px-2.5 text-[10px] font-medium text-slate-800 outline-none placeholder:text-slate-400 dark:text-white dark:placeholder:text-emerald-100/35"
+                className="min-w-0 flex-1 bg-transparent px-2.5 text-[10px] font-medium text-slate-800 outline-none placeholder:text-slate-400 dark:text-white dark:placeholder:text-purple-100/35"
               />
 
               {hasSearch ? (
@@ -958,7 +945,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                     setMenuSearch("");
                     searchInputRef.current?.focus();
                   }}
-                  className="mr-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-200 hover:text-slate-800 dark:text-emerald-100/50 dark:hover:bg-emerald-50/[0.07] dark:hover:text-white"
+                  className="mr-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-200 hover:text-slate-800 dark:text-purple-100/50 dark:hover:bg-purple-50/[0.07] dark:hover:text-white"
                 >
                   <X size={13} strokeWidth={2} />
                 </button>
@@ -967,7 +954,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                   type="button"
                   aria-label="Fokus pencarian menu"
                   onClick={() => searchInputRef.current?.focus()}
-                  className="mr-2 hidden h-6 shrink-0 items-center rounded-md border border-slate-200 bg-white px-1.5 text-[6px] font-bold tracking-[0.08em] text-slate-400 hover:text-emerald-700 dark:border-emerald-100/[0.08] dark:bg-emerald-50/[0.025] dark:text-emerald-100/35 dark:hover:text-emerald-100/65 min-[1100px]:flex"
+                  className="mr-2 hidden h-6 shrink-0 items-center rounded-md border border-slate-200 bg-card px-1.5 text-[6px] font-bold tracking-[0.08em] text-slate-400 hover:text-purple-700 dark:border-purple-100/[0.08] dark:bg-purple-50/[0.025] dark:text-purple-100/35 dark:hover:text-purple-100/65 min-[1100px]:flex"
                 >
                   CTRL K
                 </button>
@@ -976,10 +963,10 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
 
             {hasSearch && (
               <div className="mt-1.5 flex items-center justify-between px-1">
-                <span className="text-[7px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-emerald-100/40">
+                <span className="text-[7px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-purple-100/40">
                   Hasil pencarian
                 </span>
-                <span className="rounded-full border border-emerald-500/15 bg-emerald-50 px-1.5 py-0.5 text-[7px] font-bold text-emerald-700 dark:border-emerald-300/[0.10] dark:bg-emerald-300/[0.05] dark:text-emerald-300">
+                <span className="rounded-full border border-purple-500/15 bg-purple-50 px-1.5 py-0.5 text-[7px] font-bold text-purple-700 dark:border-purple-300/[0.10] dark:bg-purple-300/[0.05] dark:text-purple-300">
                   {searchResultCount}
                 </span>
               </div>
@@ -989,7 +976,7 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
 
         <nav
           aria-label="Navigasi utama"
-          className="relative flex-1 overflow-y-auto px-3.5 py-3.5 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 hover:[&::-webkit-scrollbar-thumb]:bg-slate-400 dark:[&::-webkit-scrollbar-thumb]:bg-emerald-100/[0.08] dark:hover:[&::-webkit-scrollbar-thumb]:bg-emerald-100/[0.16]"
+          className="relative flex-1 overflow-y-auto px-3.5 py-3.5 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 hover:[&::-webkit-scrollbar-thumb]:bg-slate-400 dark:[&::-webkit-scrollbar-thumb]:bg-purple-100/[0.08] dark:hover:[&::-webkit-scrollbar-thumb]:bg-purple-100/[0.16]"
         >
           {filteredStandaloneMenus.length > 0 && (
             <div className="mb-3">
@@ -1017,49 +1004,49 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                 onClick={() => openSection(section.title)}
                 aria-haspopup="dialog"
                 aria-expanded={selected}
-                className={`group relative mb-2 flex min-h-[60px] w-full items-center gap-2.5 overflow-hidden rounded-xl border px-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 ${
+                className={`group relative mb-2 flex min-h-[60px] w-full items-center gap-2.5 overflow-hidden rounded-xl border px-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/70 ${
                   selected || sectionActive
-                    ? "border-emerald-500/20 bg-gradient-to-r from-emerald-500/[0.10] via-emerald-500/[0.045] to-transparent text-emerald-950 shadow-sm dark:border-emerald-200/[0.16] dark:from-emerald-300/[0.12] dark:via-emerald-300/[0.045] dark:to-transparent dark:text-white dark:shadow-[0_8px_24px_rgba(0,0,0,0.16)]"
-                    : "border-slate-200/70 bg-slate-50/80 text-slate-600 hover:border-emerald-300/40 hover:bg-emerald-50 hover:text-emerald-950 dark:border-emerald-100/[0.045] dark:bg-emerald-50/[0.015] dark:text-emerald-100/65 dark:hover:border-emerald-100/[0.12] dark:hover:bg-emerald-50/[0.045] dark:hover:text-white"
+                    ? "border-purple-500/20 bg-gradient-to-r from-purple-500/[0.10] via-purple-500/[0.045] to-transparent text-purple-950 shadow-sm dark:border-purple-200/[0.16] dark:from-purple-300/[0.12] dark:via-purple-300/[0.045] dark:to-transparent dark:text-white dark:shadow-[0_8px_24px_rgba(0,0,0,0.16)]"
+                    : "border-slate-200/70 bg-slate-50/80 text-slate-600 hover:border-purple-300/40 hover:bg-purple-50 hover:text-purple-950 dark:border-purple-100/[0.045] dark:bg-purple-50/[0.015] dark:text-purple-100/65 dark:hover:border-purple-100/[0.12] dark:hover:bg-purple-50/[0.045] dark:hover:text-white"
                 }`}
               >
-                <span className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] border saturate-125 transition-colors duration-200 ${
+                <span style={{ "--sidebar-icon-color": sidebarIconColor(section.items[0]?.iconTone) } as CSSProperties} className={`mgb-sidebar-section-icon relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] border saturate-125 transition-colors duration-200 ${
                   selected || sectionActive
-                    ? "border-emerald-500/20 bg-emerald-500/[0.10] text-emerald-700 dark:border-emerald-200/[0.18] dark:bg-emerald-300/[0.12] dark:text-emerald-200"
-                    : "border-slate-200 bg-white text-slate-500 group-hover:border-emerald-300/30 group-hover:text-emerald-600 dark:border-emerald-100/[0.08] dark:bg-emerald-50/[0.035] dark:text-emerald-100/50 dark:group-hover:text-emerald-100/90"
+                    ? "border-purple-500/20 bg-purple-500/[0.10] text-purple-700 dark:border-purple-200/[0.18] dark:bg-purple-300/[0.12] dark:text-purple-200"
+                    : "border-slate-200 bg-card text-slate-500 group-hover:border-purple-300/30 group-hover:text-purple-600 dark:border-purple-100/[0.08] dark:bg-purple-50/[0.035] dark:text-purple-100/50 dark:group-hover:text-purple-100/90"
                 }`}>
-                  <SectionIcon size={19} strokeWidth={1.9} />
+                  <SectionIcon size={19} strokeWidth={1.9} style={{ color: sidebarIconColor(section.items[0]?.iconTone), stroke: sidebarIconColor(section.items[0]?.iconTone) }} />
                 </span>
 
                 <span className="min-w-0 flex-1">
                   <span className={`block text-[8px] font-extrabold uppercase leading-[1.5] tracking-[0.105em] ${
                     selected || sectionActive
-                      ? "text-emerald-900 dark:text-emerald-50"
+                      ? "text-purple-900 dark:text-purple-50"
                       : "text-inherit"
                   }`}>
                     {section.title}
                   </span>
-                  <span className="mt-1 block text-[7px] font-medium tracking-wide text-slate-400 dark:text-emerald-100/35">
+                  <span className="mt-1 block text-[7px] font-medium tracking-wide text-slate-400 dark:text-purple-100/35">
                     {section.items.length} menu tersedia
                   </span>
                 </span>
 
                 {sectionPending > 0 && (
-                  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border border-emerald-600/20 bg-emerald-100 px-1 text-[8px] font-black text-emerald-900 shadow-sm dark:border-emerald-100/25 dark:bg-emerald-200 dark:text-[#073522]">
+                  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border border-purple-600/20 bg-purple-100 px-1 text-[8px] font-black text-purple-900 shadow-sm dark:border-purple-100/25 dark:bg-purple-200 dark:text-[var(--erp-legacy-302939)]">
                     {sectionPending > 99 ? "99+" : sectionPending}
                   </span>
                 )}
 
                 <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all ${
                   selected
-                    ? "rotate-180 border-emerald-500/20 bg-emerald-500/[0.08] text-emerald-700 dark:border-emerald-200/20 dark:bg-emerald-300/10 dark:text-emerald-200"
-                    : "border-transparent text-slate-400 group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:text-emerald-100/35 dark:group-hover:text-emerald-100/80"
+                    ? "rotate-180 border-purple-500/20 bg-purple-500/[0.08] text-purple-700 dark:border-purple-200/20 dark:bg-purple-300/10 dark:text-purple-200"
+                    : "border-transparent text-slate-400 group-hover:translate-x-0.5 group-hover:text-purple-600 dark:text-purple-100/35 dark:group-hover:text-purple-100/80"
                 }`}>
                   <ChevronRight size={15} strokeWidth={2} />
                 </span>
 
                 {sectionActive && (
-                  <span className="absolute bottom-2 left-[13px] h-1 w-1 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(52,211,153,0.45)] dark:bg-emerald-300 dark:shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
+                  <span className="absolute bottom-2 left-[13px] h-1 w-1 rounded-full bg-purple-500 shadow-[0_0_8px_rgba(185,149,199,0.45)] dark:bg-purple-300 dark:shadow-[0_0_8px_rgba(185,149,199,0.75)]" />
                 )}
               </button>
             );
@@ -1068,19 +1055,19 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
           {filteredStandaloneMenus.length === 0 &&
             filteredSections.length === 0 && (
               <div className="flex min-h-[210px] flex-col items-center justify-center px-5 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-400 dark:border-emerald-100/[0.09] dark:bg-emerald-50/[0.025] dark:text-emerald-100/40">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-400 dark:border-purple-100/[0.09] dark:bg-purple-50/[0.025] dark:text-purple-100/40">
                   <Search size={18} strokeWidth={1.6} />
                 </div>
-                <p className="mt-3 text-[10px] font-bold text-slate-700 dark:text-emerald-50/80">
+                <p className="mt-3 text-[10px] font-bold text-slate-700 dark:text-purple-50/80">
                   Menu tidak ditemukan
                 </p>
-                <p className="mt-1 max-w-[190px] text-[8px] leading-relaxed text-slate-400 dark:text-emerald-100/40">
+                <p className="mt-1 max-w-[190px] text-[8px] leading-relaxed text-slate-400 dark:text-purple-100/40">
                   Tidak ada menu yang cocok dengan pencarian &quot;{menuSearch.trim()}&quot;.
                 </p>
                 <button
                   type="button"
                   onClick={() => setMenuSearch("")}
-                  className="mt-3 rounded-lg border border-emerald-500/20 bg-emerald-50 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.10em] text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-300/[0.13] dark:bg-emerald-300/[0.05] dark:text-emerald-300 dark:hover:bg-emerald-300/[0.10]"
+                  className="mt-3 rounded-lg border border-purple-500/20 bg-purple-50 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.10em] text-purple-700 transition hover:bg-purple-100 dark:border-purple-300/[0.13] dark:bg-purple-300/[0.05] dark:text-purple-300 dark:hover:bg-purple-300/[0.10]"
                 >
                   Hapus Pencarian
                 </button>
@@ -1088,37 +1075,37 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
             )}
         </nav>
 
-        <div className="relative shrink-0 border-t border-slate-200 px-4 py-3.5 dark:border-emerald-100/[0.08]">
+        <div className="relative shrink-0 border-t border-slate-200 px-4 py-3.5 dark:border-purple-100/[0.08]">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_9px_rgba(52,211,153,0.45)] dark:bg-emerald-300 dark:shadow-[0_0_9px_rgba(52,211,153,0.8)]" />
-                <p className="text-[7px] font-bold uppercase tracking-[0.2em] text-slate-700 dark:text-emerald-50/80">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-500 shadow-[0_0_9px_rgba(185,149,199,0.45)] dark:bg-purple-300 dark:shadow-[0_0_9px_rgba(185,149,199,0.8)]" />
+                <p className="text-[7px] font-bold uppercase tracking-[0.2em] text-slate-700 dark:text-purple-50/80">
                   MGB ERP
                 </p>
               </div>
-              <p className="mt-1 truncate text-[7px] font-medium text-slate-400 dark:text-emerald-100/35">
+              <p className="mt-1 truncate text-[7px] font-medium text-slate-400 dark:text-purple-100/35">
                 Enterprise Management
               </p>
             </div>
 
-            <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/15 bg-emerald-50 px-2.5 py-1.5 dark:border-emerald-200/[0.10] dark:bg-emerald-300/[0.045]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-300" />
-              <span className="text-[6.5px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-100/50">
+            <div className="flex items-center gap-1.5 rounded-full border border-purple-500/15 bg-purple-50 px-2.5 py-1.5 dark:border-purple-200/[0.10] dark:bg-purple-300/[0.045]">
+              <span className="h-1.5 w-1.5 rounded-full bg-purple-500 dark:bg-purple-300" />
+              <span className="text-[6.5px] font-bold uppercase tracking-[0.14em] text-purple-700 dark:text-purple-100/50">
                 Online
               </span>
             </div>
           </div>
 
           <div className="mt-3 flex items-center gap-2">
-            <div className="h-px flex-1 bg-slate-200 dark:bg-emerald-100/[0.06]" />
-            <div className="flex items-center gap-1 text-slate-400 dark:text-emerald-100/35">
+            <div className="h-px flex-1 bg-slate-200 dark:bg-purple-100/[0.06]" />
+            <div className="flex items-center gap-1 text-slate-400 dark:text-purple-100/35">
               <Sparkles size={9} strokeWidth={1.8} />
               <span className="text-[5.5px] font-semibold uppercase tracking-[0.16em]">
                 Premium ERP
               </span>
             </div>
-            <div className="h-px flex-1 bg-slate-200 dark:bg-emerald-100/[0.06]" />
+            <div className="h-px flex-1 bg-slate-200 dark:bg-purple-100/[0.06]" />
           </div>
         </div>
       </aside>
@@ -1129,33 +1116,33 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
             type="button"
             aria-label="Tutup daftar menu"
             onClick={() => setActiveSectionTitle(null)}
-            className="fixed inset-0 z-[55] bg-slate-950/20 backdrop-blur-[2px] dark:bg-[#03170F]/25 md:left-[292px]"
+            className="mgb-sidebar-backdrop fixed inset-0 z-[55] bg-slate-950/20 backdrop-blur-[2px] dark:bg-transparent dark:backdrop-blur-none md:left-[292px]"
           />
 
           <section
             role="dialog"
             aria-modal="true"
             aria-label={activeSection.title}
-            className="mgb-modal-enter fixed left-3 right-3 top-12 bottom-3 z-[60] flex flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-white text-slate-900 shadow-[0_32px_90px_rgba(15,23,42,0.20)] dark:border-emerald-100/[0.15] dark:bg-[#08291E] dark:text-white dark:shadow-[0_32px_90px_rgba(0,0,0,0.55)] md:left-[306px] md:right-auto md:top-[14dvh] md:bottom-auto md:h-[62dvh] md:max-h-[590px] md:min-h-[340px] md:w-[540px]"
+            className="mgb-modal-enter fixed left-3 right-3 top-12 bottom-3 z-[60] flex flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-card text-slate-900 shadow-[0_32px_90px_rgba(15,23,42,0.20)] dark:border-purple-100/[0.15] dark:bg-[var(--erp-tone-211c29)] dark:text-white dark:shadow-[0_32px_90px_rgba(0,0,0,0.55)] md:left-[306px] md:right-auto md:top-[14dvh] md:bottom-auto md:h-[62dvh] md:max-h-[590px] md:min-h-[340px] md:w-[540px]"
           >
             <div className="pointer-events-none absolute inset-0">
-              <div className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-emerald-300/[0.07] blur-[75px] dark:bg-emerald-300/[0.10]" />
+              <div className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-purple-300/[0.07] blur-[75px] dark:bg-purple-300/[0.10]" />
               <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-teal-300/[0.05] blur-[75px] dark:bg-teal-300/[0.07]" />
             </div>
 
-            <header className="relative shrink-0 border-b border-slate-200 px-5 pb-4 pt-5 dark:border-emerald-100/[0.09]">
+            <header className="relative shrink-0 border-b border-slate-200 px-5 pb-4 pt-5 dark:border-purple-100/[0.09]">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <div className="mb-2 flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(52,211,153,.45)] dark:bg-emerald-300 dark:shadow-[0_0_10px_rgba(52,211,153,.8)]" />
-                    <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-emerald-700/70 dark:text-emerald-200/60">
+                    <span className="h-1.5 w-1.5 rounded-full bg-purple-500 shadow-[0_0_10px_rgba(185,149,199,.45)] dark:bg-purple-300 dark:shadow-[0_0_10px_rgba(185,149,199,.8)]" />
+                    <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-purple-700/70 dark:text-purple-200/60">
                       MGB ERP · Navigation
                     </span>
                   </div>
                   <h2 className="text-[15px] font-extrabold leading-tight tracking-[-0.025em] text-slate-900 dark:text-white">
                     {activeSection.title}
                   </h2>
-                  <p className="mt-1.5 text-[10px] text-slate-500 dark:text-emerald-100/45">
+                  <p className="mt-1.5 text-[10px] text-slate-500 dark:text-purple-100/45">
                     Pilih modul yang ingin Anda buka.
                   </p>
                 </div>
@@ -1164,17 +1151,17 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                   type="button"
                   onClick={() => setActiveSectionTitle(null)}
                   aria-label="Tutup panel menu"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 dark:border-emerald-100/[0.10] dark:bg-emerald-50/[0.04] dark:text-emerald-100/65 dark:hover:border-emerald-200/25 dark:hover:bg-emerald-300/10 dark:hover:text-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700 dark:border-purple-100/[0.10] dark:bg-purple-50/[0.04] dark:text-purple-100/65 dark:hover:border-purple-200/25 dark:hover:bg-purple-300/10 dark:hover:text-white"
                 >
                   <X size={16} />
                 </button>
               </div>
 
-              <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-emerald-100/[0.08] dark:bg-black/10">
-                <span className="text-[9px] font-semibold text-slate-500 dark:text-emerald-100/55">
+              <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-purple-100/[0.08] dark:bg-black/10">
+                <span className="text-[9px] font-semibold text-slate-500 dark:text-purple-100/55">
                   Daftar modul
                 </span>
-                <span className="rounded-full border border-emerald-500/15 bg-emerald-50 px-2 py-1 text-[8px] font-bold text-emerald-700 dark:border-emerald-300/15 dark:bg-emerald-300/[0.08] dark:text-emerald-200">
+                <span className="rounded-full border border-purple-500/15 bg-purple-50 px-2 py-1 text-[8px] font-bold text-purple-700 dark:border-purple-300/15 dark:bg-purple-300/[0.08] dark:text-purple-200">
                   {activeSection.items.length} MENU
                 </span>
               </div>
@@ -1182,11 +1169,11 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
 
             <nav
               aria-label={`Menu ${activeSection.title}`}
-              className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 dark:[&::-webkit-scrollbar-thumb]:bg-emerald-100/10"
+              className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 dark:[&::-webkit-scrollbar-thumb]:bg-purple-100/10"
             >
               <div className="mb-3 flex items-center gap-2 px-1">
-                <Sparkles size={12} className="text-emerald-600 dark:text-emerald-300" />
-                <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-slate-400 dark:text-emerald-100/40">
+                <Sparkles size={12} className="text-purple-600 dark:text-purple-300" />
+                <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-slate-400 dark:text-purple-100/40">
                   Pilih modul · Quick access
                 </span>
               </div>
@@ -1214,24 +1201,26 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                       aria-current={active ? "page" : undefined}
                       className={`mgb-menu-tile group relative flex min-h-[132px] flex-col items-center justify-center overflow-hidden rounded-[20px] border p-3 text-center transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.10)] active:scale-[0.985] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.24)] ${
                         active
-                          ? "border-emerald-500/30 bg-gradient-to-br from-emerald-100 via-emerald-50 to-white shadow-sm dark:border-emerald-200/35 dark:from-emerald-300/[0.19] dark:via-emerald-300/[0.09] dark:to-emerald-950/30 dark:shadow-[0_10px_32px_rgba(16,185,129,0.13)]"
-                          : "border-slate-200 bg-gradient-to-br from-slate-50 to-white hover:border-emerald-300/50 hover:from-emerald-50 hover:to-white dark:border-emerald-100/[0.09] dark:from-white/[0.055] dark:to-white/[0.018] dark:hover:border-emerald-200/25 dark:hover:from-emerald-300/[0.10] dark:hover:to-emerald-300/[0.035]"
+                          ? "border-purple-500/30 bg-gradient-to-br from-purple-100 via-purple-50 to-white shadow-sm dark:border-purple-200/35 dark:from-purple-300/[0.19] dark:via-purple-300/[0.09] dark:to-purple-950/30 dark:shadow-[0_10px_32px_rgba(128,97,142,0.13)]"
+                          : "border-slate-200 bg-gradient-to-br from-slate-50 to-white hover:border-purple-300/50 hover:from-purple-50 hover:to-white dark:border-purple-100/[0.09] dark:from-white/[0.055] dark:to-white/[0.018] dark:hover:border-purple-200/25 dark:hover:from-purple-300/[0.10] dark:hover:to-purple-300/[0.035]"
                       }`}
                     >
-                      <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(16,185,129,0.07),transparent_58%)] opacity-70 transition-opacity duration-200 group-hover:opacity-100 dark:bg-[radial-gradient(circle_at_50%_0%,rgba(167,243,208,0.10),transparent_58%)]" />
+                      <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(128,97,142,0.07),transparent_58%)] opacity-70 transition-opacity duration-200 group-hover:opacity-100 dark:bg-[radial-gradient(circle_at_50%_0%,rgba(167,243,208,0.10),transparent_58%)]" />
 
                       {active && (
-                        <span className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-300/15 blur-xl" />
+                        <span className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-purple-300/15 blur-xl" />
                       )}
 
-                      <span className={`relative flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[20px] border saturate-125 shadow-sm transition-colors duration-200 dark:shadow-[0_8px_18px_rgba(0,0,0,0.18)] ${
+                      <span style={{ "--sidebar-icon-color": sidebarIconColor(menu.iconTone) } as CSSProperties}
+                         className={`mgb-sidebar-tone relative flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[20px] border saturate-125 shadow-sm transition-colors duration-200 dark:shadow-[0_8px_18px_rgba(0,0,0,0.18)] ${
                         active
-                          ? "border-emerald-500/20 bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-700 dark:border-emerald-100/30 dark:from-emerald-200/25 dark:to-emerald-500/10 dark:text-emerald-100"
+                          ? `${tone.bg} ${tone.border} ${tone.icon}`
                           : `${tone.bg} ${tone.border} ${tone.icon}`
                       }`}>
                         <span className={`pointer-events-none absolute inset-0 rounded-[20px] ${tone.glow} opacity-40 blur-lg`} />
                         <Icon
                           aria-hidden="true"
+                          style={{ color: sidebarIconColor(menu.iconTone), stroke: sidebarIconColor(menu.iconTone) }}
                           size={29}
                           strokeWidth={1.9}
                           className="relative z-10 drop-shadow-[0_2px_5px_rgba(0,0,0,0.10)] transition-transform duration-150 group-hover:scale-105"
@@ -1241,8 +1230,8 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                       <span className="relative mt-3 flex min-h-[30px] w-full items-center justify-center px-1">
                         <span className={`line-clamp-2 text-[10px] font-bold leading-[1.45] tracking-[-0.01em] ${
                           active
-                            ? "text-emerald-950 dark:text-emerald-50"
-                            : "text-slate-700 group-hover:text-emerald-900 dark:text-emerald-50/80 dark:group-hover:text-white"
+                            ? "text-purple-950 dark:text-purple-50"
+                            : "text-slate-700 group-hover:text-purple-900 dark:text-purple-50/80 dark:group-hover:text-white"
                         }`}>
                           {menu.title}
                         </span>
@@ -1251,14 +1240,14 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
                       {badgeValue > 0 && (
                         <span
                           aria-label={`${badgeValue} pending`}
-                          className="absolute right-2.5 top-2.5 flex h-6 min-w-6 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-100 px-1.5 text-[9px] font-black text-emerald-900 shadow-sm dark:border-emerald-100/40 dark:bg-emerald-200 dark:text-[#073522]"
+                          className="absolute right-2.5 top-2.5 flex h-6 min-w-6 items-center justify-center rounded-full border border-purple-500/20 bg-purple-100 px-1.5 text-[9px] font-black text-purple-900 shadow-sm dark:border-purple-100/40 dark:bg-purple-200 dark:text-[var(--erp-legacy-302939)]"
                         >
                           {badgeValue > 99 ? "99+" : badgeValue}
                         </span>
                       )}
 
                       {active && (
-                        <span className="absolute bottom-2 h-1 w-7 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(52,211,153,0.45)] dark:bg-emerald-300 dark:shadow-[0_0_12px_rgba(52,211,153,0.85)]" />
+                        <span className="absolute bottom-2 h-1 w-7 rounded-full bg-purple-500 shadow-[0_0_12px_rgba(185,149,199,0.45)] dark:bg-purple-300 dark:shadow-[0_0_12px_rgba(185,149,199,0.85)]" />
                       )}
 
                       <span className="sr-only">{`Buka ${menu.title}`}</span>
@@ -1268,8 +1257,8 @@ export default function Sidebar({ user, open, onClose }: SidebarProps) {
               </div>
             </nav>
 
-            <footer className="relative shrink-0 border-t border-slate-200 px-5 py-3 dark:border-emerald-100/[0.08]">
-              <p className="text-center text-[8px] font-medium tracking-wide text-slate-400 dark:text-emerald-100/35">
+            <footer className="relative shrink-0 border-t border-slate-200 px-5 py-3 dark:border-purple-100/[0.08]">
+              <p className="text-center text-[8px] font-medium tracking-wide text-slate-400 dark:text-purple-100/35">
                 MGB INVENTORY · ENTERPRISE MANAGEMENT
               </p>
             </footer>

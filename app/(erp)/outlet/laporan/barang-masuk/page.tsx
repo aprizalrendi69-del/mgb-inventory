@@ -1577,24 +1577,24 @@ export default function LaporanBarangMasukOutletPage() {
  </x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook>
 </xml><![endif]-->
 <style>
-  body{font-family:Arial,sans-serif;color:#18352d}
+  body{font-family:Arial,sans-serif;color:var(--erp-legacy-281d30)}
   table{border-collapse:collapse;font-size:10pt}
   td,th{border:1px solid #9fb8aa;padding:5px 7px;vertical-align:middle}
-  .brand{background:#18352d;color:#fff;font-size:15pt;font-weight:bold;padding:12px}
-  .subtitle{background:#dce9e1;color:#18352d;font-weight:bold;padding:8px}
-  .meta{background:#f1f6f2;color:#49685b;font-size:9pt}
-  .section{background:#315f4e;color:#fff;font-weight:bold}
-  .metric-label{background:#dce9e1;color:#315f4e;font-weight:bold;text-align:center}
-  .metric{background:#f7faf8;color:#18352d;font-weight:bold;font-size:12pt;text-align:center}
+  .brand{background:var(--erp-legacy-281d30);color:#fff;font-size:15pt;font-weight:bold;padding:12px}
+  .subtitle{background:var(--erp-legacy-e3dfe6);color:var(--erp-legacy-281d30);font-weight:bold;padding:8px}
+  .meta{background:#f1f6f2;color:var(--erp-legacy-654c61);font-size:9pt}
+  .section{background:var(--erp-legacy-4a3957);color:#fff;font-weight:bold}
+  .metric-label{background:var(--erp-legacy-e3dfe6);color:var(--erp-legacy-4a3957);font-weight:bold;text-align:center}
+  .metric{background:#F9F8F9;color:var(--erp-legacy-281d30);font-weight:bold;font-size:12pt;text-align:center}
   .progress{background:#d9ead3;color:#274e13;font-weight:bold;text-align:center}
-  .column-head{background:#24513f;color:#fff;font-weight:bold;text-align:center;white-space:nowrap}
+  .column-head{background:var(--erp-legacy-3c2c49);color:#fff;font-weight:bold;text-align:center;white-space:nowrap}
   tr.data:nth-child(even){background:#f1f6f2}
   .center{text-align:center}.number{text-align:right;mso-number-format:"#,##0.00"}
-  .received{color:#38761d;font-weight:bold}.total{font-weight:bold;color:#18352d}
+  .received{color:#38761d;font-weight:bold}.total{font-weight:bold;color:var(--erp-legacy-281d30)}
   .bold{font-weight:bold}.code{mso-number-format:"\\@"}
   .status{text-align:center;font-weight:bold;white-space:nowrap}
-  .grand-label{background:#18352d;color:#fff;font-weight:bold;text-align:right}
-  .grand-value{background:#d9ead3;color:#18352d;font-weight:bold;text-align:right}
+  .grand-label{background:var(--erp-legacy-281d30);color:#fff;font-weight:bold;text-align:right}
+  .grand-value{background:#d9ead3;color:var(--erp-legacy-281d30);font-weight:bold;text-align:right}
   .note{color:#777;font-size:9pt;font-style:italic}
 </style>
 </head>
@@ -1694,7 +1694,7 @@ export default function LaporanBarangMasukOutletPage() {
 
         {/* HEADER */}
 
-        <section className="relative overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
+        <section className="relative overflow-hidden rounded-[28px] border border-slate-200 bg-card shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
 
           <div className="absolute inset-0 bg-gradient-to-br from-white via-white to-slate-50" />
 
@@ -1748,7 +1748,7 @@ export default function LaporanBarangMasukOutletPage() {
                     loadReport()
                   }
                   disabled={loading}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RefreshCw
                     size={16}
@@ -1922,7 +1922,7 @@ export default function LaporanBarangMasukOutletPage() {
 
         {/* FILTER */}
 
-        <section className="rounded-[26px] border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+        <section className="rounded-[26px] border border-slate-200 bg-card p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
 
           <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
 
@@ -1969,7 +1969,7 @@ export default function LaporanBarangMasukOutletPage() {
               <select
                 value={selectedMonth}
                 onChange={(event) => setSelectedMonth(event.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
               >
                 {Array.from({ length: 24 }, (_, index) => {
                   const now = new Date();
@@ -1998,7 +1998,7 @@ export default function LaporanBarangMasukOutletPage() {
                       event.target.value,
                     )
                   }
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
                 >
                   <option value="ALL">
                     Semua Outlet
@@ -2048,7 +2048,7 @@ export default function LaporanBarangMasukOutletPage() {
                     event.target.value,
                   )
                 }
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
               >
                 <option value="ALL">
                   Semua Supplier
@@ -2082,7 +2082,7 @@ export default function LaporanBarangMasukOutletPage() {
                       .value as SourceFilter,
                   )
                 }
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
               >
                 <option value="ALL">
                   Semua Sumber
@@ -2114,7 +2114,7 @@ export default function LaporanBarangMasukOutletPage() {
                       .value as StatusFilter,
                   )
                 }
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100"
               >
                 <option value="ALL">
                   Semua Status
@@ -2178,7 +2178,7 @@ export default function LaporanBarangMasukOutletPage() {
             MAIN TABLE
         ================================================== */}
 
-        <section className="overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,0.05)]">
+        <section className="overflow-hidden rounded-[26px] border border-slate-200 bg-card shadow-[0_10px_35px_rgba(15,23,42,0.05)]">
 
           <div className="flex flex-col gap-4 border-b border-slate-100 p-5 md:flex-row md:items-center md:justify-between">
 
@@ -2381,7 +2381,7 @@ export default function LaporanBarangMasukOutletPage() {
                         </td>
 
                         <td className="px-4 py-4">
-                          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700">
+                          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-card px-2.5 py-1.5 text-[11px] font-bold text-slate-700">
                             <SourceIcon source={row.source} />
                             {getSourceLabel(row.source)}
                           </div>
@@ -2413,7 +2413,7 @@ export default function LaporanBarangMasukOutletPage() {
 
                       <tr className="border-b border-slate-200 bg-slate-50/70">
                         <td colSpan={11} className="px-4 pb-5 pt-0">
-                          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm">
                             <div className="flex flex-col gap-2 border-b border-slate-100 bg-gradient-to-r from-emerald-50/70 via-white to-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                               <div className="flex items-center gap-2">
                                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
@@ -2580,7 +2580,7 @@ function KpiCard({
   description: string;
 }) {
   return (
-    <div className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_5px_20px_rgba(15,23,42,0.035)] transition hover:-translate-y-0.5 hover:shadow-lg">
+    <div className="group rounded-2xl border border-slate-200 bg-card p-4 shadow-[0_5px_20px_rgba(15,23,42,0.035)] transition hover:-translate-y-0.5 hover:shadow-lg">
 
       <div className="flex items-start justify-between gap-3">
 
@@ -2624,7 +2624,7 @@ function SourceSummaryCard({
   count: number;
 }) {
   return (
-    <div className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-[0_5px_20px_rgba(15,23,42,0.035)] transition hover:-translate-y-0.5 hover:shadow-lg">
+    <div className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-card px-4 py-3 shadow-[0_5px_20px_rgba(15,23,42,0.035)] transition hover:-translate-y-0.5 hover:shadow-lg">
 
       <div className="flex items-center gap-3">
 

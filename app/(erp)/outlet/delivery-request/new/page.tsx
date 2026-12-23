@@ -750,7 +750,7 @@ export default function DeliveryRequestNewPage() {
     return (
       <main className="dr-premium min-h-screen bg-slate-50 px-4 py-6 md:px-8 md:py-8">
         <div className="mx-auto flex min-h-[720px] max-w-[1600px] items-center justify-center">
-          <div className="relative w-full max-w-md overflow-hidden rounded-[32px] border border-slate-200 bg-white p-8 shadow-[0_30px_90px_rgba(15,23,42,0.08)]">
+          <div className="relative w-full max-w-md overflow-hidden rounded-[32px] border border-slate-200 bg-card p-8 shadow-[0_30px_90px_rgba(15,23,42,0.08)]">
             <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-emerald-50" />
 
             <div className="relative flex items-center gap-4">
@@ -786,7 +786,7 @@ export default function DeliveryRequestNewPage() {
     return (
       <main className="dr-premium min-h-screen bg-slate-50 px-4 py-6 md:px-8 md:py-8">
         <div className="mx-auto flex min-h-[720px] max-w-2xl items-center justify-center">
-          <div className="w-full overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.08)]">
+          <div className="w-full overflow-hidden rounded-[32px] border border-slate-200 bg-card shadow-[0_30px_90px_rgba(15,23,42,0.08)]">
             <div className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 px-6 py-14 text-center text-white md:px-10">
               <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-white/[0.06]" />
               <div className="absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-emerald-400/[0.08]" />
@@ -859,9 +859,9 @@ export default function DeliveryRequestNewPage() {
         .dr-premium {
           --dr-bg: #f3f7f4;
           --dr-card: #ffffff;
-          --dr-line: #e0e9e3;
-          --dr-ink: #173b2e;
-          --dr-muted: #718278;
+          --dr-line: var(--erp-legacy-e5e2e7);
+          --dr-ink: var(--erp-legacy-2a1f33);
+          --dr-muted: #80737E;
           min-height: 100vh;
           color: var(--dr-ink);
           background:
@@ -878,7 +878,7 @@ export default function DeliveryRequestNewPage() {
           transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
         }
         .dr-premium section:hover {
-          border-color: #c9ddd0 !important;
+          border-color: var(--erp-legacy-d4ced8) !important;
           box-shadow: 0 14px 34px rgba(22, 59, 43, .075) !important;
         }
         .dr-premium h1 { letter-spacing: -.045em !important; }
@@ -890,25 +890,25 @@ export default function DeliveryRequestNewPage() {
         }
         .dr-premium input:focus, .dr-premium textarea:focus, .dr-premium select:focus {
           outline: none;
-          border-color: #27845f;
+          border-color: var(--erp-legacy-58416a);
           box-shadow: 0 0 0 4px rgba(39, 132, 95, .11);
         }
         .dr-premium button { -webkit-tap-highlight-color: transparent; }
-        .dr-premium button:focus-visible { outline: 2px solid #279365; outline-offset: 3px; }
+        .dr-premium button:focus-visible { outline: 2px solid var(--erp-legacy-7e3c73); outline-offset: 3px; }
         /* Warna teks emerald memakai variable agar otomatis mengikuti tema halaman. */
-        .dr-premium .text-emerald-950 { color: var(--dr-text-emerald-950, #173b2e) !important; }
-        .dr-premium .text-emerald-900 { color: var(--dr-text-emerald-900, #1d503b) !important; }
-        .dr-premium .text-emerald-800 { color: var(--dr-text-emerald-800, #246348) !important; }
-        .dr-premium .text-emerald-700 { color: var(--dr-text-emerald-700, #267653) !important; }
-        .dr-premium .text-emerald-600 { color: var(--dr-text-emerald-600, #27845f) !important; }
-        .dr-premium .dr-delivery-title { color: var(--dr-text-emerald-950, #173b2e) !important; }
+        .dr-premium .text-emerald-950 { color: var(--dr-text-emerald-950, var(--erp-legacy-2a1f33)) !important; }
+        .dr-premium .text-emerald-900 { color: var(--dr-text-emerald-900, var(--erp-legacy-382944)) !important; }
+        .dr-premium .text-emerald-800 { color: var(--dr-text-emerald-800, var(--erp-legacy-453354)) !important; }
+        .dr-premium .text-emerald-700 { color: var(--dr-text-emerald-700, var(--erp-legacy-503b61)) !important; }
+        .dr-premium .text-emerald-600 { color: var(--dr-text-emerald-600, var(--erp-legacy-58416a)) !important; }
+        .dr-premium .dr-delivery-title { color: var(--dr-text-emerald-950, var(--erp-legacy-2a1f33)) !important; }
         .dr-premium .bg-emerald-700 { background-color: #16734d !important; }
         .dr-premium .hover\:bg-emerald-800:hover { background-color: #105c3d !important; }
-        .dr-premium .border-emerald-100 { border-color: #dcebe1 !important; }
-        .dr-premium .bg-emerald-50 { background-color: #edf7f0 !important; }
+        .dr-premium .border-emerald-100 { border-color: var(--erp-legacy-e4e0e7) !important; }
+        .dr-premium .bg-emerald-50 { background-color: #F2F0F4 !important; }
         .dr-premium .bg-emerald-50\/70 { background-color: #f0f8f2 !important; }
-        .dr-premium .bg-emerald-50\/60 { background-color: #f3f9f5 !important; }
-        .dr-premium > div > .h-1\.5 { height: 3px; background: #dcebe1 !important; }
+        .dr-premium .bg-emerald-50\/60 { background-color: #F6F5F7 !important; }
+        .dr-premium > div > .h-1\.5 { height: 3px; background: var(--erp-legacy-e4e0e7) !important; }
         .dr-premium > div > .h-1\.5 > div { width: 42%; background: linear-gradient(90deg,#16734d,#69b78b) !important; }
         .dr-premium .dr-confirm-modal { backdrop-filter: blur(10px); }
         .dr-premium .dr-confirm-modal > div { border-radius: 24px !important; }
@@ -932,9 +932,9 @@ export default function DeliveryRequestNewPage() {
         :global(html.dark) .dr-premium,
         :global(.dark) .dr-premium {
           color-scheme: dark;
-          --dr-bg: #0b1712;
-          --dr-card: #12231b;
-          --dr-line: #294337;
+          --dr-bg: var(--erp-legacy-110d15);
+          --dr-card: var(--erp-legacy-1b1520);
+          --dr-line: var(--erp-legacy-372e3e);
           --dr-ink: #e6f2e9;
           --dr-muted: #a0b6a8;
           /* Semua tulisan yang sebelumnya hijau tua menjadi sky blue di dark mode. */
@@ -946,20 +946,20 @@ export default function DeliveryRequestNewPage() {
           color: #e6f2e9 !important;
           background:
             radial-gradient(ellipse at 8% 0%, rgba(37, 126, 82, .18), transparent 30%),
-            #0b1712 !important;
+            var(--erp-legacy-110d15) !important;
         }
         :global(html.dark) .dr-premium section,
         :global(.dark) .dr-premium section,
-        :global(html.dark) .dr-premium [class~="bg-white"],
-        :global(.dark) .dr-premium [class~="bg-white"],
+        :global(html.dark) .dr-premium [class~="bg-card"],
+        :global(.dark) .dr-premium [class~="bg-card"],
         :global(html.dark) .dr-premium [class~="bg-slate-50"],
         :global(.dark) .dr-premium [class~="bg-slate-50"],
         :global(html.dark) .dr-premium [class~="bg-slate-50/60"],
         :global(.dark) .dr-premium [class~="bg-slate-50/60"],
         :global(html.dark) .dr-premium [class~="bg-slate-50/70"],
         :global(.dark) .dr-premium [class~="bg-slate-50/70"] {
-          background-color: #12231b !important;
-          border-color: #294337 !important;
+          background-color: var(--erp-legacy-1b1520) !important;
+          border-color: var(--erp-legacy-372e3e) !important;
           box-shadow: 0 14px 36px rgba(0,0,0,.22) !important;
         }
         :global(html.dark) .dr-premium [class~="bg-emerald-50"],
@@ -967,17 +967,17 @@ export default function DeliveryRequestNewPage() {
         :global(html.dark) .dr-premium [class~="bg-emerald-50/60"],
         :global(.dark) .dr-premium [class~="bg-emerald-50/60"],
         :global(html.dark) .dr-premium [class~="bg-emerald-50/70"],
-        :global(.dark) .dr-premium [class~="bg-emerald-50/70"] { background-color: #19372a !important; }
+        :global(.dark) .dr-premium [class~="bg-emerald-50/70"] { background-color: var(--erp-legacy-291e32) !important; }
         :global(html.dark) .dr-premium [class~="bg-emerald-100"],
-        :global(.dark) .dr-premium [class~="bg-emerald-100"] { background-color: #244936 !important; }
+        :global(.dark) .dr-premium [class~="bg-emerald-100"] { background-color: var(--erp-legacy-382a43) !important; }
         :global(html.dark) .dr-premium [class~="bg-slate-100"],
-        :global(.dark) .dr-premium [class~="bg-slate-100"] { background-color: #1b3025 !important; }
+        :global(.dark) .dr-premium [class~="bg-slate-100"] { background-color: var(--erp-legacy-261f2c) !important; }
         :global(html.dark) .dr-premium [class~="border-slate-100"],
         :global(.dark) .dr-premium [class~="border-slate-100"],
         :global(html.dark) .dr-premium [class~="border-slate-200"],
         :global(.dark) .dr-premium [class~="border-slate-200"],
         :global(html.dark) .dr-premium [class~="border-emerald-100"],
-        :global(.dark) .dr-premium [class~="border-emerald-100"] { border-color: #294337 !important; }
+        :global(.dark) .dr-premium [class~="border-emerald-100"] { border-color: var(--erp-legacy-372e3e) !important; }
         :global(html.dark) .dr-premium [class~="text-emerald-950"],
         :global(.dark) .dr-premium [class~="text-emerald-950"],
         :global(html.dark) .dr-premium [class~="text-emerald-900"],
@@ -1001,8 +1001,8 @@ export default function DeliveryRequestNewPage() {
         :global(.dark) .dr-premium textarea,
         :global(.dark) .dr-premium select {
           color: #e6f2e9 !important;
-          background-color: #0d1b14 !important;
-          border-color: #365747 !important;
+          background-color: var(--erp-legacy-150f19) !important;
+          border-color: var(--erp-legacy-483c51) !important;
           color-scheme: dark;
         }
         :global(html.dark) .dr-premium input::placeholder,
@@ -1010,9 +1010,9 @@ export default function DeliveryRequestNewPage() {
         :global(.dark) .dr-premium input::placeholder,
         :global(.dark) .dr-premium textarea::placeholder { color: #809889 !important; }
         :global(html.dark) .dr-premium select option,
-        :global(.dark) .dr-premium select option { color: #e6f2e9; background: #12231b; }
+        :global(.dark) .dr-premium select option { color: #e6f2e9; background: var(--erp-legacy-1b1520); }
         :global(html.dark) .dr-premium [class~="bg-emerald-700"],
-        :global(.dark) .dr-premium [class~="bg-emerald-700"] { background-color: #237b53 !important; color: #fff !important; }
+        :global(.dark) .dr-premium [class~="bg-emerald-700"] { background-color: var(--erp-legacy-513c62) !important; color: #fff !important; }
         :global(html.dark) .dr-premium [class~="bg-amber-50"],
         :global(.dark) .dr-premium [class~="bg-amber-50"] { background-color: #382d1a !important; border-color: #6a532b !important; }
         :global(html.dark) .dr-premium [class~="text-amber-700"],
@@ -1021,53 +1021,53 @@ export default function DeliveryRequestNewPage() {
         :global(.dark) .dr-premium [class~="bg-red-50"] { background-color: #3b2024 !important; border-color: #71363e !important; }
         :global(html.dark) .dr-premium [class~="text-red-700"],
         :global(.dark) .dr-premium [class~="text-red-700"] { color: #ffabb2 !important; }
-        :global(html.dark) .dr-confirm-modal [class~="bg-white"],
-        :global(.dark) .dr-confirm-modal [class~="bg-white"] { background-color: #12231b !important; border-color: #294337 !important; color: #e6f2e9 !important; }
+        :global(html.dark) .dr-confirm-modal [class~="bg-card"],
+        :global(.dark) .dr-confirm-modal [class~="bg-card"] { background-color: var(--erp-legacy-1b1520) !important; border-color: var(--erp-legacy-372e3e) !important; color: #e6f2e9 !important; }
 
         /* Ikuti tema gelap sistem/browser meskipun aplikasi tidak menambahkan class .dark. */
         @media (prefers-color-scheme: dark) {
           .dr-premium {
             color-scheme: dark;
-            --dr-bg: #0b1712;
-            --dr-card: #12231b;
-            --dr-line: #294337;
-            --dr-ink: #f1f7f3;
+            --dr-bg: var(--erp-legacy-110d15);
+            --dr-card: var(--erp-legacy-1b1520);
+            --dr-line: var(--erp-legacy-372e3e);
+            --dr-ink: #F4F3F5;
             --dr-muted: #b5c8bb;
-            --dr-text-emerald-950: #f1f7f3;
-            --dr-text-emerald-900: #e8f2eb;
-            --dr-text-emerald-800: #dcebe1;
+            --dr-text-emerald-950: #F4F3F5;
+            --dr-text-emerald-900: var(--erp-legacy-edebef);
+            --dr-text-emerald-800: var(--erp-legacy-e4e0e7);
             --dr-text-emerald-700: #bfe0ca;
             --dr-text-emerald-600: #9ed0b0;
-            color: #f1f7f3 !important;
+            color: #F4F3F5 !important;
             background:
               radial-gradient(ellipse at 8% 0%, rgba(37, 126, 82, .18), transparent 30%),
-              #0b1712 !important;
+              var(--erp-legacy-110d15) !important;
           }
           .dr-premium section,
-          .dr-premium [class~="bg-white"],
+          .dr-premium [class~="bg-card"],
           .dr-premium [class~="bg-slate-50"],
           .dr-premium [class~="bg-slate-50/60"],
           .dr-premium [class~="bg-slate-50/70"] {
-            background-color: #12231b !important;
-            border-color: #294337 !important;
-            color: #e8f2eb !important;
+            background-color: var(--erp-legacy-1b1520) !important;
+            border-color: var(--erp-legacy-372e3e) !important;
+            color: var(--erp-legacy-edebef) !important;
             box-shadow: 0 14px 36px rgba(0,0,0,.22) !important;
           }
           .dr-premium [class~="bg-emerald-50"],
           .dr-premium [class~="bg-emerald-50/60"],
-          .dr-premium [class~="bg-emerald-50/70"] { background-color: #19372a !important; }
-          .dr-premium [class~="bg-emerald-100"] { background-color: #244936 !important; }
-          .dr-premium [class~="bg-slate-100"] { background-color: #1b3025 !important; }
+          .dr-premium [class~="bg-emerald-50/70"] { background-color: var(--erp-legacy-291e32) !important; }
+          .dr-premium [class~="bg-emerald-100"] { background-color: var(--erp-legacy-382a43) !important; }
+          .dr-premium [class~="bg-slate-100"] { background-color: var(--erp-legacy-261f2c) !important; }
           .dr-premium [class~="border-slate-100"],
           .dr-premium [class~="border-slate-200"],
-          .dr-premium [class~="border-emerald-100"] { border-color: #294337 !important; }
+          .dr-premium [class~="border-emerald-100"] { border-color: var(--erp-legacy-372e3e) !important; }
           .dr-premium [class~="text-emerald-950"],
           .dr-premium [class~="text-emerald-900"],
           .dr-premium [class~="text-emerald-800"],
           .dr-premium [class~="text-slate-900"],
           .dr-premium [class~="text-slate-800"],
           .dr-premium [class~="text-slate-700"],
-          .dr-premium [class~="text-slate-600"] { color: #f1f7f3 !important; }
+          .dr-premium [class~="text-slate-600"] { color: #F4F3F5 !important; }
           .dr-premium [class~="text-emerald-700"] { color: #bfe0ca !important; }
           .dr-premium [class~="text-emerald-600"] { color: #9ed0b0 !important; }
           .dr-premium [class~="text-slate-500"],
@@ -1075,23 +1075,23 @@ export default function DeliveryRequestNewPage() {
           .dr-premium input,
           .dr-premium textarea,
           .dr-premium select {
-            color: #f1f7f3 !important;
-            background-color: #0d1b14 !important;
-            border-color: #365747 !important;
+            color: #F4F3F5 !important;
+            background-color: var(--erp-legacy-150f19) !important;
+            border-color: var(--erp-legacy-483c51) !important;
             color-scheme: dark;
           }
           .dr-premium input::placeholder,
           .dr-premium textarea::placeholder { color: #9aafa0 !important; }
-          .dr-premium select option { color: #f1f7f3; background: #12231b; }
-          .dr-premium [class~="bg-emerald-700"] { background-color: #237b53 !important; color: #fff !important; }
+          .dr-premium select option { color: #F4F3F5; background: var(--erp-legacy-1b1520); }
+          .dr-premium [class~="bg-emerald-700"] { background-color: var(--erp-legacy-513c62) !important; color: #fff !important; }
           .dr-premium [class~="bg-amber-50"] { background-color: #382d1a !important; border-color: #6a532b !important; }
           .dr-premium [class~="text-amber-700"] { color: #f2d28e !important; }
           .dr-premium [class~="bg-red-50"] { background-color: #3b2024 !important; border-color: #71363e !important; }
           .dr-premium [class~="text-red-700"] { color: #ffb8bf !important; }
-          .dr-premium .dr-confirm-modal [class~="bg-white"] {
-            background-color: #12231b !important;
-            border-color: #294337 !important;
-            color: #f1f7f3 !important;
+          .dr-premium .dr-confirm-modal [class~="bg-card"] {
+            background-color: var(--erp-legacy-1b1520) !important;
+            border-color: var(--erp-legacy-372e3e) !important;
+            color: #F4F3F5 !important;
           }
         }
       `}</style>
@@ -1143,7 +1143,7 @@ export default function DeliveryRequestNewPage() {
 
           {/* HERO */}
 
-          <section className="relative overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_22px_70px_rgba(15,23,42,0.07)]">
+          <section className="relative overflow-hidden rounded-[32px] border border-slate-200 bg-card shadow-[0_22px_70px_rgba(15,23,42,0.07)]">
             <div className="absolute inset-0 overflow-hidden">
               <div className="absolute -right-28 -top-36 h-[460px] w-[460px] rounded-full bg-emerald-50" />
               <div className="absolute -bottom-52 right-[18%] h-[400px] w-[400px] rounded-full bg-emerald-50/50" />
@@ -1154,7 +1154,7 @@ export default function DeliveryRequestNewPage() {
               <button
                 type="button"
                 onClick={() => router.back()}
-                className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-black text-slate-600 shadow-sm transition hover:-translate-x-0.5 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+                className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2.5 text-xs font-black text-slate-600 shadow-sm transition hover:-translate-x-0.5 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
               >
                 <ArrowLeft
                   size={16}
@@ -1279,7 +1279,7 @@ export default function DeliveryRequestNewPage() {
 
               {/* IDENTITAS */}
 
-              <section className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_12px_40px_rgba(15,23,42,0.045)] md:p-6">
+              <section className="rounded-[28px] border border-slate-200 bg-card p-5 shadow-[0_12px_40px_rgba(15,23,42,0.045)] md:p-6">
                 <SectionHeader
                   icon={<User size={20} />}
                   eyebrow="01 · IDENTITAS"
@@ -1348,7 +1348,7 @@ export default function DeliveryRequestNewPage() {
 
               {/* TANGGAL */}
 
-              <section className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_12px_40px_rgba(15,23,42,0.045)] md:p-6">
+              <section className="rounded-[28px] border border-slate-200 bg-card p-5 shadow-[0_12px_40px_rgba(15,23,42,0.045)] md:p-6">
                 <SectionHeader
                   icon={<CalendarDays size={20} />}
                   eyebrow="02 · DELIVERY"
@@ -1401,7 +1401,7 @@ export default function DeliveryRequestNewPage() {
 
                   <div className="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
                     <div className="flex items-start gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-emerald-700 shadow-sm">
                         <Truck size={18} />
                       </div>
 
@@ -1429,7 +1429,7 @@ export default function DeliveryRequestNewPage() {
 
               {/* BARANG */}
 
-              <section className="overflow-visible rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_12px_40px_rgba(15,23,42,0.045)] md:p-6">
+              <section className="overflow-visible rounded-[28px] border border-slate-200 bg-card p-5 shadow-[0_12px_40px_rgba(15,23,42,0.045)] md:p-6">
                 <SectionHeader
                   icon={<Boxes size={20} />}
                   eyebrow="03 · ITEM REQUEST"
@@ -1450,7 +1450,7 @@ export default function DeliveryRequestNewPage() {
                       </div>
                     </div>
 
-                    <div className="hidden items-center gap-2 rounded-full border border-emerald-100 bg-white px-3 py-1.5 text-[9px] font-black text-emerald-700 sm:flex">
+                    <div className="hidden items-center gap-2 rounded-full border border-emerald-100 bg-card px-3 py-1.5 text-[9px] font-black text-emerald-700 sm:flex">
                       <Plus size={12} />
                       ADD ITEM
                     </div>
@@ -1463,7 +1463,7 @@ export default function DeliveryRequestNewPage() {
 
                     <div
                       className={[
-                        "flex items-center rounded-2xl border bg-white px-4 transition",
+                        "flex items-center rounded-2xl border bg-card px-4 transition",
                         selectedBarang
                           ? "border-emerald-300 ring-4 ring-emerald-500/5"
                           : "border-slate-200 focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10",
@@ -1535,9 +1535,9 @@ export default function DeliveryRequestNewPage() {
                           }
                         />
 
-                        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 max-h-[430px] overflow-y-auto rounded-[22px] border border-slate-200 bg-white p-2 shadow-[0_30px_80px_rgba(15,23,42,0.14)]">
+                        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 max-h-[430px] overflow-y-auto rounded-[22px] border border-slate-200 bg-card p-2 shadow-[0_30px_80px_rgba(15,23,42,0.14)]">
 
-                          <div className="sticky top-0 z-10 mb-1 flex items-center justify-between border-b border-slate-100 bg-white px-3 py-3">
+                          <div className="sticky top-0 z-10 mb-1 flex items-center justify-between border-b border-slate-100 bg-card px-3 py-3">
                             <div>
                               <div className="text-[9px] font-black uppercase tracking-[0.15em] text-emerald-700">
                                 Master Barang
@@ -1683,7 +1683,7 @@ export default function DeliveryRequestNewPage() {
                   </div>
 
                   {selectedBarang && (
-                    <div className="mt-4 rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm">
+                    <div className="mt-4 rounded-2xl border border-emerald-200 bg-card p-4 shadow-sm">
                       <div className="flex items-center gap-3">
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
                           <Package size={19} />
@@ -1760,7 +1760,7 @@ export default function DeliveryRequestNewPage() {
                         Qty Request
                       </label>
 
-                      <div className="flex items-center rounded-2xl border border-slate-200 bg-white p-1 focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10">
+                      <div className="flex items-center rounded-2xl border border-slate-200 bg-card p-1 focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10">
                         <button
                           type="button"
                           disabled={
@@ -1875,7 +1875,7 @@ export default function DeliveryRequestNewPage() {
                         disabled={
                           !selectedBarang
                         }
-                        className="w-full resize-none rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-medium leading-5 text-emerald-950 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                        className="w-full resize-none rounded-2xl border border-slate-200 bg-card px-4 py-3 text-xs font-medium leading-5 text-emerald-950 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                       />
                     </div>
                   </div>
@@ -1944,7 +1944,7 @@ export default function DeliveryRequestNewPage() {
                     <div className="absolute -bottom-20 -left-16 h-40 w-40 rounded-full bg-slate-100" />
 
                     <div className="relative">
-                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-emerald-700 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
+                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-card text-emerald-700 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
                         <ShoppingCart
                           size={27}
                         />
@@ -1964,14 +1964,14 @@ export default function DeliveryRequestNewPage() {
                         .
                       </p>
 
-                      <div className="mx-auto mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[9px] font-black text-emerald-700 shadow-sm">
+                      <div className="mx-auto mt-4 inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-[9px] font-black text-emerald-700 shadow-sm">
                         <Search size={11} />
                         Cari barang di atas
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="mt-4 overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm">
+                  <div className="mt-4 overflow-hidden rounded-[24px] border border-slate-200 bg-card shadow-sm">
 
                     {/* DESKTOP TABLE */}
 
@@ -2107,7 +2107,7 @@ export default function DeliveryRequestNewPage() {
                                   </td>
 
                                   <td className="px-4 py-4 align-top">
-                                    <div className="mx-auto flex w-[130px] items-center rounded-xl border border-slate-200 bg-white p-1">
+                                    <div className="mx-auto flex w-[130px] items-center rounded-xl border border-slate-200 bg-card p-1">
                                       <button
                                         type="button"
                                         onClick={() =>
@@ -2294,7 +2294,7 @@ export default function DeliveryRequestNewPage() {
                               key={
                                 item.barangId
                               }
-                              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                              className="rounded-2xl border border-slate-200 bg-card p-4 shadow-sm"
                             >
                               <div className="flex items-start gap-3">
                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[9px] font-black text-emerald-700">
@@ -2376,7 +2376,7 @@ export default function DeliveryRequestNewPage() {
                                   </div>
                                 </div>
 
-                                <div className="rounded-xl border border-slate-200 bg-white p-3">
+                                <div className="rounded-xl border border-slate-200 bg-card p-3">
                                   <div className="text-[8px] font-black uppercase tracking-wider text-slate-400">
                                     Status
                                   </div>
@@ -2419,7 +2419,7 @@ export default function DeliveryRequestNewPage() {
                                   Qty Request
                                 </div>
 
-                                <div className="flex items-center rounded-xl border border-slate-200 bg-white p-1">
+                                <div className="flex items-center rounded-xl border border-slate-200 bg-card p-1">
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -2532,7 +2532,7 @@ export default function DeliveryRequestNewPage() {
 
               {/* CATATAN REQUEST */}
 
-              <section className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_12px_40px_rgba(15,23,42,0.045)] md:p-6">
+              <section className="rounded-[28px] border border-slate-200 bg-card p-5 shadow-[0_12px_40px_rgba(15,23,42,0.045)] md:p-6">
                 <SectionHeader
                   icon={<ClipboardList size={20} />}
                   eyebrow="04 · INFORMASI"
@@ -2571,7 +2571,7 @@ export default function DeliveryRequestNewPage() {
             {/* RIGHT */}
 
             <aside className="xl:sticky xl:top-6 xl:h-fit">
-              <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_22px_70px_rgba(15,23,42,0.08)]">
+              <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-card shadow-[0_22px_70px_rgba(15,23,42,0.08)]">
 
                 {/* HEADER */}
 
@@ -2740,7 +2740,7 @@ export default function DeliveryRequestNewPage() {
                                 key={
                                   item.barangId
                                 }
-                                className="rounded-xl border border-slate-200 bg-white p-3"
+                                className="rounded-xl border border-slate-200 bg-card p-3"
                               >
                                 <div className="flex items-start gap-2.5">
                                   <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[8px] font-black text-emerald-700">
@@ -2909,7 +2909,7 @@ export default function DeliveryRequestNewPage() {
 
                   <div className="mt-6 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4">
                     <div className="flex items-start gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card text-emerald-700 shadow-sm">
                         <CheckCircle2 size={17} />
                       </div>
 
@@ -3037,7 +3037,7 @@ export default function DeliveryRequestNewPage() {
             }
           }}
         >
-          <div className="relative flex w-full max-w-[560px] max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/20 bg-white shadow-[0_30px_80px_rgba(15,23,42,0.24)]">
+          <div className="relative flex w-full max-w-[560px] max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/20 bg-card shadow-[0_30px_80px_rgba(15,23,42,0.24)]">
 
             {/* MODAL HEADER */}
 
@@ -3088,7 +3088,7 @@ export default function DeliveryRequestNewPage() {
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 md:p-6">
               <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-emerald-700 shadow-sm">
                     <CheckCircle2 size={19} />
                   </div>
 
@@ -3212,7 +3212,7 @@ export default function DeliveryRequestNewPage() {
                       </div>
                     </div>
 
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[9px] font-black text-emerald-700 shadow-sm">
+                    <span className="rounded-full bg-card px-2.5 py-1 text-[9px] font-black text-emerald-700 shadow-sm">
                       {totalItems} Item
                     </span>
                   </div>
@@ -3234,7 +3234,7 @@ export default function DeliveryRequestNewPage() {
                           key={
                             item.barangId
                           }
-                          className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5"
+                          className="flex items-center gap-3 rounded-xl border border-slate-200 bg-card px-3 py-2.5"
                         >
                           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[8px] font-black text-emerald-700">
                             {String(
@@ -3297,7 +3297,7 @@ export default function DeliveryRequestNewPage() {
 
               {/* FINAL INFO */}
 
-              <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
+              <div className="mt-4 rounded-2xl border border-slate-200 bg-card p-4">
                 <div className="flex items-start gap-3">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                     <Info size={15} />
@@ -3325,7 +3325,7 @@ export default function DeliveryRequestNewPage() {
                   onClick={() =>
                     setShowConfirmModal(false)
                   }
-                  className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-black text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-2xl sm:py-3.5"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm font-black text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-2xl sm:py-3.5"
                 >
                   <X size={17} />
                   Batal
@@ -3433,7 +3433,7 @@ function HeaderBadge({
   text: string;
 }) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold text-slate-600 shadow-sm">
+    <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-card px-3 py-2 text-[10px] font-bold text-slate-600 shadow-sm">
       <span className="text-emerald-700">
         {icon}
       </span>
@@ -3473,7 +3473,7 @@ function HeroMetric({
             "flex h-7 w-7 items-center justify-center rounded-lg",
             warning
               ? "bg-amber-100 text-amber-600"
-              : "bg-white text-emerald-700",
+              : "bg-card text-emerald-700",
           ].join(" ")}
         >
           {icon}
@@ -3517,7 +3517,7 @@ function IdentityCard({
 }) {
   return (
     <div className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 transition hover:border-emerald-200 hover:bg-white hover:shadow-sm">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-card text-emerald-700 shadow-sm">
         {icon}
       </div>
 
@@ -3571,7 +3571,7 @@ function SummaryInfo({
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card text-emerald-700 shadow-sm">
           {icon}
         </div>
 
@@ -3607,7 +3607,7 @@ function MiniStat({
   value: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+    <div className="rounded-2xl border border-slate-200 bg-card p-3.5 shadow-sm">
       <div className="flex items-center gap-1.5">
         <span className="text-emerald-700">
           {icon}
@@ -3758,7 +3758,7 @@ function Alert({
           "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl",
           isError
             ? "bg-red-100"
-            : "bg-white",
+            : "bg-card",
         ].join(" ")}
       >
         {isError ? (

@@ -1053,17 +1053,17 @@ export default function PerbandinganHargaSupplierOutletPage() {
   // =========================================================
 
   const selectClass =
-    "mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-800 outline-none transition focus:border-emerald-500 dark:border-[#245446] dark:bg-[#071b17] dark:text-white";
+    "mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-800 outline-none transition focus:border-emerald-500 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-110d15)] dark:text-white";
 
   const cardClass =
-    "rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-[#245446] dark:bg-[#0d2821]";
+    "rounded-2xl border border-slate-200 bg-card p-4 shadow-sm dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]";
 
   // =========================================================
   // UI
   // =========================================================
 
   return (
-    <main className="min-h-screen bg-[#f4f7f5] px-3 py-5 text-slate-800 dark:bg-[#071b17] dark:text-slate-100 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[var(--erp-panel-tone-f6f5f6)] px-3 py-5 text-slate-800 dark:bg-[var(--erp-tone-110d15)] dark:text-slate-100 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1600px] space-y-5">
 
         {/* HEADER */}
@@ -1088,7 +1088,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
           <div className="flex flex-wrap gap-2 print:hidden">
             <button
               onClick={load}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold shadow-sm hover:bg-slate-50 dark:border-[#245446] dark:bg-[#0d2821]"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2.5 text-sm font-semibold shadow-sm hover:bg-slate-50 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]"
             >
               <RefreshCw size={16} />
               Refresh
@@ -1199,9 +1199,9 @@ export default function PerbandinganHargaSupplierOutletPage() {
               </button>
 
               {supplierOpen && (
-                <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-[#245446] dark:bg-[#0d2821]">
+                <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-2xl dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]">
 
-                  <div className="border-b border-slate-100 p-3 dark:border-[#245446]">
+                  <div className="border-b border-slate-100 p-3 dark:border-[var(--erp-tone-3e2e4a)]">
                     <div className="relative">
                       <Search
                         size={16}
@@ -1216,7 +1216,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                         }
                         onClick={(e) => e.stopPropagation()}
                         placeholder="Cari nama supplier..."
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-9 text-sm font-normal text-slate-800 outline-none focus:border-emerald-500 dark:border-[#245446] dark:bg-[#071b17] dark:text-white"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-9 text-sm font-normal text-slate-800 outline-none focus:border-emerald-500 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-110d15)] dark:text-white"
                       />
 
                       {supplierSearch && (
@@ -1272,14 +1272,14 @@ export default function PerbandinganHargaSupplierOutletPage() {
                             className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition ${
                               checked
                                 ? "bg-emerald-50 dark:bg-emerald-950/40"
-                                : "hover:bg-slate-50 dark:hover:bg-[#123a30]"
+                                : "hover:bg-slate-50 dark:hover:bg-[var(--erp-tone-271d2f)]"
                             }`}
                           >
                             <span
                               className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border transition ${
                                 checked
                                   ? "border-emerald-600 bg-emerald-600 text-white"
-                                  : "border-slate-300 bg-white dark:border-[#477366] dark:bg-[#071b17]"
+                                  : "border-slate-300 bg-card dark:border-[var(--erp-tone-6f4b69)] dark:bg-[var(--erp-tone-110d15)]"
                               }`}
                             >
                               {checked && <Check size={13} />}
@@ -1330,7 +1330,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 p-3 dark:border-[#245446] dark:bg-[#071b17]">
+                  <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 p-3 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-110d15)]">
                     <span className="text-[11px] font-medium text-slate-500">
                       {supplierIds.length === 0
                         ? "Semua supplier ditampilkan"
@@ -1378,7 +1378,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                     ))}
 
                   {supplierIds.length > 3 && (
-                    <span className="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-500 dark:bg-[#071b17]">
+                    <span className="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-500 dark:bg-[var(--erp-tone-110d15)]">
                       +{supplierIds.length - 3} lainnya
                     </span>
                   )}
@@ -1387,7 +1387,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
             </div>
 
             {/* PERIODE A */}
-            <div className="rounded-xl bg-slate-50 p-2 dark:bg-[#071b17]">
+            <div className="rounded-xl bg-slate-50 p-2 dark:bg-[var(--erp-tone-110d15)]">
               <div className="mb-1 text-xs font-semibold text-slate-500">
                 Periode Sebelumnya
               </div>
@@ -1396,7 +1396,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                 <select
                   value={monthA}
                   onChange={(e) => setMonthA(e.target.value)}
-                  className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm dark:border-[#245446] dark:bg-[#0d2821]"
+                  className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-card px-2 py-2 text-sm dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]"
                 >
                   {MONTHS.map((m, i) => (
                     <option key={m} value={i + 1}>
@@ -1408,7 +1408,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                 <select
                   value={yearA}
                   onChange={(e) => setYearA(e.target.value)}
-                  className="w-24 rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm dark:border-[#245446] dark:bg-[#0d2821]"
+                  className="w-24 rounded-lg border border-slate-200 bg-card px-2 py-2 text-sm dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]"
                 >
                   {[yearNow - 2, yearNow - 1, yearNow, yearNow + 1].map(
                     (y) => (
@@ -1420,7 +1420,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
             </div>
 
             {/* PERIODE B */}
-            <div className="rounded-xl bg-slate-50 p-2 dark:bg-[#071b17]">
+            <div className="rounded-xl bg-slate-50 p-2 dark:bg-[var(--erp-tone-110d15)]">
               <div className="mb-1 text-xs font-semibold text-slate-500">
                 Periode Pembanding
               </div>
@@ -1429,7 +1429,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                 <select
                   value={monthB}
                   onChange={(e) => setMonthB(e.target.value)}
-                  className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm dark:border-[#245446] dark:bg-[#0d2821]"
+                  className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-card px-2 py-2 text-sm dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]"
                 >
                   {MONTHS.map((m, i) => (
                     <option key={m} value={i + 1}>
@@ -1441,7 +1441,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                 <select
                   value={yearB}
                   onChange={(e) => setYearB(e.target.value)}
-                  className="w-24 rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm dark:border-[#245446] dark:bg-[#0d2821]"
+                  className="w-24 rounded-lg border border-slate-200 bg-card px-2 py-2 text-sm dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]"
                 >
                   {[yearNow - 2, yearNow - 1, yearNow, yearNow + 1].map(
                     (y) => (
@@ -1466,7 +1466,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Nama / kode barang"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-9 pr-3 text-sm outline-none focus:border-emerald-500 dark:border-[#245446] dark:bg-[#071b17]"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-9 pr-3 text-sm outline-none focus:border-emerald-500 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-110d15)]"
                 />
               </div>
             </label>
@@ -1498,7 +1498,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
 
         {/* PILIH OUTLET */}
         {!loading && requiresOutlet && (
-          <div className="rounded-2xl border border-dashed border-emerald-300 bg-white p-12 text-center dark:border-emerald-900 dark:bg-[#0d2821]">
+          <div className="rounded-2xl border border-dashed border-emerald-300 bg-card p-12 text-center dark:border-emerald-900 dark:bg-[var(--erp-tone-1b1421)]">
             <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950">
               <ArrowLeftRight />
             </div>
@@ -1614,8 +1614,8 @@ export default function PerbandinganHargaSupplierOutletPage() {
             </div>
 
             {/* DETAIL TABLE */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-[#245446] dark:bg-[#0d2821]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 p-4 dark:border-[#245446]">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 p-4 dark:border-[var(--erp-tone-3e2e4a)]">
                 <div>
                   <h3 className="font-extrabold">
                     Rincian Perbandingan per Barang
@@ -1635,7 +1635,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[1250px] border-collapse text-sm">
                   <thead>
-                    <tr className="bg-slate-100 text-[11px] uppercase tracking-wide text-slate-600 dark:bg-[#123a30] dark:text-slate-300">
+                    <tr className="bg-slate-100 text-[11px] uppercase tracking-wide text-slate-600 dark:bg-[var(--erp-tone-271d2f)] dark:text-slate-300">
                       <th rowSpan={2} className="px-3 py-3 text-center">
                         No.
                       </th>
@@ -1650,14 +1650,14 @@ export default function PerbandinganHargaSupplierOutletPage() {
 
                       <th
                         rowSpan={2}
-                        className="border-l border-slate-200 px-3 py-3 text-center dark:border-[#245446]"
+                        className="border-l border-slate-200 px-3 py-3 text-center dark:border-[var(--erp-tone-3e2e4a)]"
                       >
                         Qty Acuan
                       </th>
 
                       <th
                         colSpan={2}
-                        className="border-l border-slate-200 px-3 py-2 text-center dark:border-[#245446]"
+                        className="border-l border-slate-200 px-3 py-2 text-center dark:border-[var(--erp-tone-3e2e4a)]"
                       >
                         {periodLabel(
                           report.periodA.month,
@@ -1667,7 +1667,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
 
                       <th
                         colSpan={2}
-                        className="border-l border-slate-200 px-3 py-2 text-center dark:border-[#245446]"
+                        className="border-l border-slate-200 px-3 py-2 text-center dark:border-[var(--erp-tone-3e2e4a)]"
                       >
                         {periodLabel(
                           report.periodB.month,
@@ -1677,13 +1677,13 @@ export default function PerbandinganHargaSupplierOutletPage() {
 
                       <th
                         rowSpan={2}
-                        className="border-l border-slate-200 px-3 py-3 text-right dark:border-[#245446]"
+                        className="border-l border-slate-200 px-3 py-3 text-right dark:border-[var(--erp-tone-3e2e4a)]"
                       >
                         Arah & Perubahan Total
                       </th>
                     </tr>
 
-                    <tr className="bg-slate-50 text-[11px] font-bold text-slate-500 dark:bg-[#0a211b]">
+                    <tr className="bg-slate-50 text-[11px] font-bold text-slate-500 dark:bg-[var(--erp-tone-16101b)]">
                       {["Harga", "Total", "Harga", "Total"].map(
                         (v, i) => (
                           <th
@@ -1701,7 +1701,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                     {rows.map((r, i) => (
                       <tr
                         key={r.barangId}
-                        className="border-t border-slate-100 hover:bg-emerald-50/50 dark:border-[#245446] dark:hover:bg-emerald-950/20"
+                        className="border-t border-slate-100 hover:bg-emerald-50/50 dark:border-[var(--erp-tone-3e2e4a)] dark:hover:bg-emerald-950/20"
                       >
                         <td className="px-3 py-3 text-center text-slate-400">
                           {i + 1}
@@ -1722,7 +1722,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                         </td>
 
                         {/* QTY EDITABLE */}
-                        <td className="border-l border-slate-100 px-3 py-2 text-right dark:border-[#245446]">
+                        <td className="border-l border-slate-100 px-3 py-2 text-right dark:border-[var(--erp-tone-3e2e4a)]">
                           <input
                             type="number"
                             min="0"
@@ -1739,7 +1739,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                                 e.target.value
                               )
                             }
-                            className="w-28 rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-2 text-right text-xs font-bold text-emerald-800 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-800 dark:bg-[#071b17] dark:text-emerald-300"
+                            className="w-28 rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-2 text-right text-xs font-bold text-emerald-800 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-800 dark:bg-[var(--erp-tone-110d15)] dark:text-emerald-300"
                             aria-label={`Qty acuan ${r.name}`}
                           />
 
@@ -1769,7 +1769,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                                 e.target.value
                               )
                             }
-                            className="w-32 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-xs outline-none focus:border-emerald-500 dark:border-[#245446] dark:bg-[#071b17]"
+                            className="w-32 rounded-lg border border-slate-200 bg-card px-2 py-1.5 text-right text-xs outline-none focus:border-emerald-500 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-110d15)]"
                             aria-label={`Harga periode ${periodLabel(report.periodA.month, report.periodA.year)} ${r.name}`}
                           />
 
@@ -1783,7 +1783,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                         </td>
 
                         {/* HARGA B */}
-                        <td className="border-l border-slate-100 px-3 py-2 text-right tabular-nums dark:border-[#245446]">
+                        <td className="border-l border-slate-100 px-3 py-2 text-right tabular-nums dark:border-[var(--erp-tone-3e2e4a)]">
                           <input
                             type="number"
                             min="0"
@@ -1803,7 +1803,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                                 e.target.value
                               )
                             }
-                            className="w-32 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-xs outline-none focus:border-emerald-500 dark:border-[#245446] dark:bg-[#071b17]"
+                            className="w-32 rounded-lg border border-slate-200 bg-card px-2 py-1.5 text-right text-xs outline-none focus:border-emerald-500 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-110d15)]"
                             aria-label={`Harga periode ${periodLabel(report.periodB.month, report.periodB.year)} ${r.name}`}
                           />
 
@@ -1818,7 +1818,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
 
                         {/* SELISIH */}
                         <td
-                          className={`border-l border-slate-100 px-3 py-3 text-right font-bold tabular-nums dark:border-[#245446] ${
+                          className={`border-l border-slate-100 px-3 py-3 text-right font-bold tabular-nums dark:border-[var(--erp-tone-3e2e4a)] ${
                             r.diff > 0
                               ? "text-rose-600"
                               : r.diff < 0
@@ -1848,7 +1848,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                     )}
                   </tbody>
 
-                  <tfoot className="bg-slate-100 font-extrabold dark:bg-[#123a30]">
+                  <tfoot className="bg-slate-100 font-extrabold dark:bg-[var(--erp-tone-271d2f)]">
                     <tr>
                       <td colSpan={3} className="px-3 py-3">
                         GRAND TOTAL
@@ -1881,8 +1881,8 @@ export default function PerbandinganHargaSupplierOutletPage() {
             </div>
 
             {/* WHATSAPP MESSAGE PREVIEW */}
-            <section className="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm dark:border-[#245446] dark:bg-[#0d2821]">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 bg-emerald-50/70 p-4 dark:border-[#245446] dark:bg-[#123a30]">
+            <section className="overflow-hidden rounded-2xl border border-emerald-200 bg-card shadow-sm dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-1b1421)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 bg-emerald-50/70 p-4 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-271d2f)]">
                 <div className="flex items-center gap-3">
                   <div className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-600 text-white shadow-sm">
                     <MessageCircle size={21} />
@@ -1929,7 +1929,7 @@ export default function PerbandinganHargaSupplierOutletPage() {
                   </span>
                 </div>
 
-                <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-xs leading-relaxed text-slate-700 dark:border-[#245446] dark:bg-[#071b17] dark:text-slate-300">
+                <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-xs leading-relaxed text-slate-700 dark:border-[var(--erp-tone-3e2e4a)] dark:bg-[var(--erp-tone-110d15)] dark:text-slate-300">
                   {whatsappMessage}
                 </pre>
 

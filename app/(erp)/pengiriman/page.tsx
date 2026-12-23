@@ -830,7 +830,7 @@ export default function PengirimanPage() {
           tracking-[0.12em]
           ${
             isReleased
-              ? "border-[#C9DED5] bg-[#EAF3EF] text-[#3F7565]"
+              ? "border-[var(--erp-tone-d4ced9)] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-arb-704469)]"
               : isDraft
               ? "border-[#EEDBAA] bg-[#FFF8E8] text-[#A46A00]"
               : isCompleted
@@ -846,7 +846,7 @@ export default function PengirimanPage() {
             rounded-full
             ${
               isReleased
-                ? "bg-[#497F70]"
+                ? "bg-[var(--erp-tone-7a4e73)]"
                 : isDraft
                 ? "bg-amber-500"
                 : isCompleted
@@ -1020,15 +1020,15 @@ export default function PengirimanPage() {
   // =========================================================
 
   return (
-    <div className="min-h-screen bg-[#F5F8F6] text-[#18352D]">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f7)] text-[var(--erp-arb-281d30)]">
       {/* =====================================================
           BACKGROUND DECORATION
       ===================================================== */}
 
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#DDEDE7]/50 blur-3xl" />
+        <div className="absolute -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-[var(--erp-panel-tone-e5e2e8)]/50 blur-3xl" />
 
-        <div className="absolute -right-40 top-[25%] h-[360px] w-[360px] rounded-full bg-[#EAF3EF]/70 blur-3xl" />
+        <div className="absolute -right-40 top-[25%] h-[360px] w-[360px] rounded-full bg-[var(--erp-panel-tone-efedf0)]/70 blur-3xl" />
 
         <div className="absolute bottom-[-180px] left-[35%] h-[400px] w-[400px] rounded-full bg-white/80 blur-3xl" />
       </div>
@@ -1038,12 +1038,12 @@ export default function PengirimanPage() {
             HERO HEADER
         =================================================== */}
 
-        <div className="relative mb-7 overflow-hidden rounded-[26px] border border-[#D9E7E1] bg-white shadow-[0_18px_55px_rgba(34,74,61,0.08)]">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#F8FCFA] via-white to-[#EEF6F2]" />
+        <div className="relative mb-7 overflow-hidden rounded-[26px] border border-[var(--erp-tone-e0dce4)] bg-card shadow-[0_18px_55px_rgba(34,74,61,0.08)]">
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--erp-tone-faf9fb)] via-white to-[var(--erp-tone-f2f0f4)]" />
 
-          <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full bg-[#DCECE6]/50 blur-2xl" />
+          <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full bg-[var(--erp-panel-tone-e4e1e7)]/50 blur-2xl" />
 
-          <div className="absolute -bottom-28 left-[35%] h-60 w-60 rounded-full bg-[#F1F7F4] blur-2xl" />
+          <div className="absolute -bottom-28 left-[35%] h-60 w-60 rounded-full bg-[var(--erp-panel-tone-f4f3f5)] blur-2xl" />
 
           <div className="relative px-5 py-6 md:px-7 md:py-7">
             <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
@@ -1053,25 +1053,25 @@ export default function PengirimanPage() {
 
                   <ChevronRight size={11} />
 
-                  <span className="text-[#497F70]">
+                  <span className="text-[var(--erp-legacy-7a4e73)]">
                     Outbound
                   </span>
 
                   <ChevronRight size={11} />
 
-                  <span className="text-[#274B40]">
+                  <span className="text-[var(--erp-arb-3a2d45)]">
                     Delivery
                   </span>
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#497F70] to-[#315E50] text-white shadow-[0_10px_24px_rgba(73,127,112,0.24)]">
+                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-493956)] text-white shadow-[0_10px_24px_rgba(73,127,112,0.24)]">
                     <Truck
                       size={25}
                       strokeWidth={1.8}
                     />
 
-                    <div className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#18352D]">
+                    <div className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[var(--erp-tone-281d30)]">
                       <ArrowUpRight
                         size={10}
                       />
@@ -1080,11 +1080,11 @@ export default function PengirimanPage() {
 
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h1 className="text-[27px] font-black tracking-[-0.035em] text-[#18352D] md:text-[32px]">
+                      <h1 className="text-[27px] font-black tracking-[-0.035em] text-[var(--erp-arb-281d30)] md:text-[32px]">
                         Delivery Order
                       </h1>
 
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D7E6E0] bg-white px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#648078] shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-dfdbe2)] bg-card px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-[var(--erp-arb-7d677a)] shadow-sm">
                         <Sparkles
                           size={10}
                         />
@@ -1102,47 +1102,47 @@ export default function PengirimanPage() {
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center gap-2 rounded-xl border border-[#DDE9E4] bg-white/90 px-3 py-2 shadow-sm">
+                  <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-white/90 px-3 py-2 shadow-sm">
                     <Activity
                       size={13}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <span className="text-[9px] font-bold uppercase tracking-wide text-[#73857E]">
                       Release Rate
                     </span>
 
-                    <span className="text-[10px] font-black text-[#315E50]">
+                    <span className="text-[10px] font-black text-[var(--erp-arb-493956)]">
                       {releaseRate}%
                     </span>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 rounded-xl border border-[#DDE9E4] bg-white/90 px-3 py-2 shadow-sm">
+                  <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-white/90 px-3 py-2 shadow-sm">
                     <ShieldCheck
                       size={13}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <span className="text-[9px] font-bold uppercase tracking-wide text-[#73857E]">
                       Stock Control
                     </span>
 
-                    <span className="text-[10px] font-black text-[#315E50]">
+                    <span className="text-[10px] font-black text-[var(--erp-arb-493956)]">
                       Active
                     </span>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 rounded-xl border border-[#DDE9E4] bg-white/90 px-3 py-2 shadow-sm">
+                  <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-white/90 px-3 py-2 shadow-sm">
                     <CalendarDays
                       size={13}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <span className="text-[9px] font-bold uppercase tracking-wide text-[#73857E]">
                       Periode
                     </span>
 
-                    <span className="text-[10px] font-black text-[#315E50]">
+                    <span className="text-[10px] font-black text-[var(--erp-arb-493956)]">
                       {periodLabel}
                     </span>
                   </div>
@@ -1165,17 +1165,17 @@ export default function PengirimanPage() {
                     gap-2
                     rounded-xl
                     border
-                    border-[#D7E4DF]
-                    bg-white
+                    border-[var(--erp-tone-dedae1)]
+                    bg-card
                     px-4
                     text-[11px]
                     font-extrabold
-                    text-[#35564C]
+                    text-[var(--erp-arb-473b50)]
                     shadow-[0_5px_18px_rgba(30,68,56,0.06)]
                     transition-all
                     hover:-translate-y-0.5
                     hover:border-[#AFCBC0]
-                    hover:bg-[#F8FBF9]
+                    hover:bg-[var(--erp-panel-tone-faf9fa)]
                     disabled:cursor-not-allowed
                     disabled:opacity-50
                   "
@@ -1203,8 +1203,8 @@ export default function PengirimanPage() {
         <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {/* TOTAL */}
 
-          <div className="group relative overflow-hidden rounded-[22px] border border-[#DDE9E4] bg-white p-5 shadow-[0_7px_25px_rgba(35,72,61,0.055)] transition-all hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(35,72,61,0.10)]">
-            <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#EAF3EF]" />
+          <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_7px_25px_rgba(35,72,61,0.055)] transition-all hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(35,72,61,0.10)]">
+            <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[var(--erp-panel-tone-efedf0)]" />
 
             <div className="relative">
               <div className="flex items-start justify-between">
@@ -1213,22 +1213,22 @@ export default function PengirimanPage() {
                     Total Delivery
                   </p>
 
-                  <p className="mt-2 text-[30px] font-black tracking-[-0.04em] text-[#18352D]">
+                  <p className="mt-2 text-[30px] font-black tracking-[-0.04em] text-[var(--erp-arb-281d30)]">
                     {totalDelivery.toLocaleString(
                       "id-ID"
                     )}
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Truck size={20} />
                 </div>
               </div>
 
               <div className="mt-4 flex items-center gap-2">
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#EEF3F0]">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--erp-panel-tone-f1eff2)]">
                   <div
-                    className="h-full rounded-full bg-[#497F70]"
+                    className="h-full rounded-full bg-[var(--erp-tone-7a4e73)]"
                     style={{
                       width:
                         totalDelivery > 0
@@ -1247,7 +1247,7 @@ export default function PengirimanPage() {
 
           {/* DRAFT */}
 
-          <div className="group relative overflow-hidden rounded-[22px] border border-[#EDE4CD] bg-white p-5 shadow-[0_7px_25px_rgba(35,72,61,0.055)] transition-all hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(35,72,61,0.10)]">
+          <div className="group relative overflow-hidden rounded-[22px] border border-[#EDE4CD] bg-card p-5 shadow-[0_7px_25px_rgba(35,72,61,0.055)] transition-all hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(35,72,61,0.10)]">
             <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#FFF7E5]" />
 
             <div className="relative">
@@ -1277,8 +1277,8 @@ export default function PengirimanPage() {
 
           {/* RELEASED */}
 
-          <div className="group relative overflow-hidden rounded-[22px] border border-[#DDE9E4] bg-white p-5 shadow-[0_7px_25px_rgba(35,72,61,0.055)] transition-all hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(35,72,61,0.10)]">
-            <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#EAF3EF]" />
+          <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_7px_25px_rgba(35,72,61,0.055)] transition-all hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(35,72,61,0.10)]">
+            <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[var(--erp-panel-tone-efedf0)]" />
 
             <div className="relative">
               <div className="flex items-start justify-between">
@@ -1287,14 +1287,14 @@ export default function PengirimanPage() {
                     Released
                   </p>
 
-                  <p className="mt-2 text-[30px] font-black tracking-[-0.04em] text-[#497F70]">
+                  <p className="mt-2 text-[30px] font-black tracking-[-0.04em] text-[var(--erp-legacy-7a4e73)]">
                     {totalReleased.toLocaleString(
                       "id-ID"
                     )}
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <CheckCircle2
                     size={20}
                   />
@@ -1302,16 +1302,16 @@ export default function PengirimanPage() {
               </div>
 
               <div className="mt-4 flex items-center gap-2">
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#EEF3F0]">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--erp-panel-tone-f1eff2)]">
                   <div
-                    className="h-full rounded-full bg-[#497F70] transition-all"
+                    className="h-full rounded-full bg-[var(--erp-tone-7a4e73)] transition-all"
                     style={{
                       width: `${releaseRate}%`,
                     }}
                   />
                 </div>
 
-                <span className="text-[9px] font-black text-[#497F70]">
+                <span className="text-[9px] font-black text-[var(--erp-legacy-7a4e73)]">
                   {releaseRate}%
                 </span>
               </div>
@@ -1320,8 +1320,8 @@ export default function PengirimanPage() {
 
           {/* QTY */}
 
-          <div className="group relative overflow-hidden rounded-[22px] border border-[#DDE9E4] bg-white p-5 shadow-[0_7px_25px_rgba(35,72,61,0.055)] transition-all hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(35,72,61,0.10)]">
-            <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#F1F4F3]" />
+          <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_7px_25px_rgba(35,72,61,0.055)] transition-all hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(35,72,61,0.10)]">
+            <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[var(--erp-panel-tone-f3f2f3)]" />
 
             <div className="relative">
               <div className="flex items-start justify-between">
@@ -1330,14 +1330,14 @@ export default function PengirimanPage() {
                     Total Quantity
                   </p>
 
-                  <p className="mt-2 text-[30px] font-black tracking-[-0.04em] text-[#18352D]">
+                  <p className="mt-2 text-[30px] font-black tracking-[-0.04em] text-[var(--erp-arb-281d30)]">
                     {totalQty.toLocaleString(
                       "id-ID"
                     )}
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F4F3] text-[#667A73]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f2f3)] text-[#786875]">
                   <Boxes size={20} />
                 </div>
               </div>
@@ -1353,23 +1353,23 @@ export default function PengirimanPage() {
             MAIN CARD
         =================================================== */}
 
-        <div className="overflow-hidden rounded-[24px] border border-[#DDE9E4] bg-white shadow-[0_12px_40px_rgba(35,72,61,0.065)]">
+        <div className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_12px_40px_rgba(35,72,61,0.065)]">
           {/* CARD HEADER */}
 
-          <div className="border-b border-[#E7EFEB] bg-gradient-to-r from-white to-[#FAFCFB] px-5 py-5 md:px-7">
+          <div className="border-b border-[var(--erp-tone-ebe9ed)] bg-gradient-to-r from-white to-[#FBFBFB] px-5 py-5 md:px-7">
             <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] shadow-sm">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                   <PackageCheck size={19} />
                 </div>
 
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-sm font-black text-[#18352D]">
+                    <h2 className="text-sm font-black text-[var(--erp-arb-281d30)]">
                       Daftar Delivery Order
                     </h2>
 
-                    <span className="rounded-full border border-[#DDE9E4] bg-white px-2.5 py-1 text-[9px] font-black text-[#60746C] shadow-sm">
+                    <span className="rounded-full border border-[var(--erp-tone-e3e0e6)] bg-card px-2.5 py-1 text-[9px] font-black text-[#72626F] shadow-sm">
                       {filteredDelivery.length}
                     </span>
                   </div>
@@ -1388,8 +1388,8 @@ export default function PengirimanPage() {
                   {totalDraft} Draft
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9DED5] bg-[#EAF3EF] px-3 py-1.5 text-[9px] font-extrabold text-[#497F70]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-d4ced9)] bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-[9px] font-extrabold text-[var(--erp-legacy-7a4e73)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                   {totalReleased} Released
                 </span>
@@ -1401,7 +1401,7 @@ export default function PengirimanPage() {
               FILTER
           ================================================= */}
 
-          <div className="border-b border-[#E7EFEB] bg-[#FBFDFC] px-5 py-4 md:px-7">
+          <div className="border-b border-[var(--erp-tone-ebe9ed)] bg-[#FCFCFC] px-5 py-4 md:px-7">
             <div className="flex flex-col gap-3">
               {/* TOP FILTER ROW */}
 
@@ -1428,19 +1428,19 @@ export default function PengirimanPage() {
                       w-full
                       rounded-xl
                       border
-                      border-[#DCE7E2]
-                      bg-white
+                      border-[var(--erp-tone-e2dee5)]
+                      bg-card
                       pl-10
                       pr-10
                       text-[11px]
                       font-medium
-                      text-[#35564C]
+                      text-[var(--erp-arb-473b50)]
                       outline-none
                       transition
                       placeholder:text-[#A5B0AC]
-                      focus:border-[#497F70]
+                      focus:border-[var(--erp-tone-7a4e73)]
                       focus:ring-4
-                      focus:ring-[#497F70]/10
+                      focus:ring-[var(--erp-legacy-7a4e73)]/10
                     "
                   />
 
@@ -1450,7 +1450,7 @@ export default function PengirimanPage() {
                       onClick={() =>
                         setSearch("")
                       }
-                      className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#9AA7A3] transition hover:bg-[#EEF4F1] hover:text-[#497F70]"
+                      className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#9AA7A3] transition hover:bg-[var(--erp-panel-tone-f1eff3)] hover:text-[var(--erp-legacy-7a4e73)]"
                     >
                       <X size={13} />
                     </button>
@@ -1478,18 +1478,18 @@ export default function PengirimanPage() {
                       appearance-none
                       rounded-xl
                       border
-                      border-[#DCE7E2]
-                      bg-white
+                      border-[var(--erp-tone-e2dee5)]
+                      bg-card
                       pl-9
                       pr-9
                       text-[11px]
                       font-bold
-                      text-[#50635C]
+                      text-[var(--erp-arb-61525f)]
                       outline-none
                       transition
-                      focus:border-[#497F70]
+                      focus:border-[var(--erp-tone-7a4e73)]
                       focus:ring-4
-                      focus:ring-[#497F70]/10
+                      focus:ring-[var(--erp-legacy-7a4e73)]/10
                     "
                   >
                     <option value="">
@@ -1514,7 +1514,7 @@ export default function PengirimanPage() {
 
               {/* PERIOD FILTER */}
 
-              <div className="rounded-2xl border border-[#DDE9E4] bg-white p-3 shadow-sm">
+              <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-3 shadow-sm">
                 <div className="flex flex-col gap-3 xl:flex-row xl:items-end">
                   {/* MONTH */}
 
@@ -1522,7 +1522,7 @@ export default function PengirimanPage() {
                     <div className="mb-1.5 flex items-center gap-2">
                       <CalendarDays
                         size={12}
-                        className="text-[#497F70]"
+                        className="text-[var(--erp-legacy-7a4e73)]"
                       />
 
                       <label className="text-[8px] font-black uppercase tracking-[0.16em] text-[#74877F]">
@@ -1546,19 +1546,19 @@ export default function PengirimanPage() {
                           appearance-none
                           rounded-xl
                           border
-                          border-[#DCE7E2]
-                          bg-[#FBFDFC]
+                          border-[var(--erp-tone-e2dee5)]
+                          bg-[#FCFCFC]
                           px-3
                           pr-9
                           text-[10px]
                           font-bold
-                          text-[#35564C]
+                          text-[var(--erp-arb-473b50)]
                           outline-none
                           transition
-                          focus:border-[#497F70]
+                          focus:border-[var(--erp-tone-7a4e73)]
                           focus:bg-white
                           focus:ring-4
-                          focus:ring-[#497F70]/10
+                          focus:ring-[var(--erp-legacy-7a4e73)]/10
                         "
                       >
                         {monthOptions.map(
@@ -1594,7 +1594,7 @@ export default function PengirimanPage() {
                     <div className="mb-1.5 flex items-center gap-2">
                       <CalendarDays
                         size={12}
-                        className="text-[#497F70]"
+                        className="text-[var(--erp-legacy-7a4e73)]"
                       />
 
                       <label className="text-[8px] font-black uppercase tracking-[0.16em] text-[#74877F]">
@@ -1624,20 +1624,20 @@ export default function PengirimanPage() {
                         w-full
                         rounded-xl
                         border
-                        border-[#DCE7E2]
-                        bg-[#FBFDFC]
+                        border-[var(--erp-tone-e2dee5)]
+                        bg-[#FCFCFC]
                         px-3
                         text-[10px]
                         font-bold
-                        text-[#35564C]
+                        text-[var(--erp-arb-473b50)]
                         outline-none
                         transition
-                        focus:border-[#497F70]
+                        focus:border-[var(--erp-tone-7a4e73)]
                         focus:bg-white
                         focus:ring-4
-                        focus:ring-[#497F70]/10
+                        focus:ring-[var(--erp-legacy-7a4e73)]/10
                         disabled:cursor-not-allowed
-                        disabled:bg-[#F2F5F3]
+                        disabled:bg-[var(--erp-panel-tone-f4f3f4)]
                         disabled:text-[#8C9B95]
                       "
                     />
@@ -1649,7 +1649,7 @@ export default function PengirimanPage() {
                     <div className="mb-1.5 flex items-center gap-2">
                       <CalendarDays
                         size={12}
-                        className="text-[#497F70]"
+                        className="text-[var(--erp-legacy-7a4e73)]"
                       />
 
                       <label className="text-[8px] font-black uppercase tracking-[0.16em] text-[#74877F]">
@@ -1685,20 +1685,20 @@ export default function PengirimanPage() {
                         w-full
                         rounded-xl
                         border
-                        border-[#DCE7E2]
-                        bg-[#FBFDFC]
+                        border-[var(--erp-tone-e2dee5)]
+                        bg-[#FCFCFC]
                         px-3
                         text-[10px]
                         font-bold
-                        text-[#35564C]
+                        text-[var(--erp-arb-473b50)]
                         outline-none
                         transition
-                        focus:border-[#497F70]
+                        focus:border-[var(--erp-tone-7a4e73)]
                         focus:bg-white
                         focus:ring-4
-                        focus:ring-[#497F70]/10
+                        focus:ring-[var(--erp-legacy-7a4e73)]/10
                         disabled:cursor-not-allowed
-                        disabled:bg-[#F2F5F3]
+                        disabled:bg-[var(--erp-panel-tone-f4f3f4)]
                         disabled:text-[#8C9B95]
                       "
                     />
@@ -1706,13 +1706,13 @@ export default function PengirimanPage() {
 
                   {/* ACTIVE RANGE */}
 
-                  <div className="flex min-h-10 items-center justify-between gap-3 rounded-xl border border-[#DDE9E4] bg-[#F5F9F7] px-3 xl:min-w-[230px]">
+                  <div className="flex min-h-10 items-center justify-between gap-3 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f7f6f8)] px-3 xl:min-w-[230px]">
                     <div>
                       <p className="text-[7px] font-black uppercase tracking-[0.14em] text-[#8A9B94]">
                         Periode Aktif
                       </p>
 
-                      <p className="mt-0.5 text-[9px] font-black text-[#3D6457]">
+                      <p className="mt-0.5 text-[9px] font-black text-[var(--erp-arb-52445d)]">
                         {activeDateRange.start ||
                           "—"}{" "}
                         <span className="text-[#9AA7A3]">
@@ -1723,7 +1723,7 @@ export default function PengirimanPage() {
                       </p>
                     </div>
 
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                       <CalendarDays
                         size={12}
                       />
@@ -1745,20 +1745,20 @@ export default function PengirimanPage() {
                       gap-2
                       rounded-xl
                       border
-                      border-[#DCE7E2]
-                      bg-white
+                      border-[var(--erp-tone-e2dee5)]
+                      bg-card
                       px-4
                       text-[9px]
                       font-black
                       uppercase
                       tracking-[0.08em]
-                      text-[#55776C]
+                      text-[#74586F]
                       shadow-sm
                       transition-all
                       hover:-translate-y-0.5
                       hover:border-[#AFCBC0]
-                      hover:bg-[#F1F7F4]
-                      hover:text-[#3F7161]
+                      hover:bg-[var(--erp-panel-tone-f4f3f5)]
+                      hover:text-[var(--erp-arb-6c4466)]
                     "
                   >
                     <RefreshCw
@@ -1773,10 +1773,10 @@ export default function PengirimanPage() {
 
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-1">
                   <span className="inline-flex items-center gap-1.5 text-[8px] font-bold text-[#8A9A94]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                     Filter berdasarkan{" "}
-                    <span className="font-black text-[#527469]">
+                    <span className="font-black text-[#71556C]">
                       deliveryDate
                     </span>
                   </span>
@@ -1811,7 +1811,7 @@ export default function PengirimanPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1180px]">
               <thead>
-                <tr className="border-b border-[#E3ECE8] bg-[#F6F9F7]">
+                <tr className="border-b border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-f8f7f8)]">
                   <th className="px-7 py-4 text-left text-[8px] font-black uppercase tracking-[0.17em] text-[#7B8D86]">
                     Delivery Order
                   </th>
@@ -1850,16 +1850,16 @@ export default function PengirimanPage() {
                         className="px-5 py-20 text-center"
                       >
                         <div className="mx-auto flex max-w-xs flex-col items-center">
-                          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D8E8E1] bg-[#EFF7F3] text-[#497F70]">
+                          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--erp-tone-e0dce4)] bg-[var(--erp-panel-tone-f3f2f4)] text-[var(--erp-legacy-7a4e73)]">
                             <RefreshCw
                               size={22}
                               className="animate-spin"
                             />
 
-                            <div className="absolute inset-0 rounded-2xl ring-4 ring-[#497F70]/5" />
+                            <div className="absolute inset-0 rounded-2xl ring-4 ring-[var(--erp-tone-7a4e73)]/5" />
                           </div>
 
-                          <p className="mt-5 text-xs font-black text-[#50635C]">
+                          <p className="mt-5 text-xs font-black text-[var(--erp-arb-61525f)]">
                             Memuat Delivery Order
                           </p>
 
@@ -1882,7 +1882,7 @@ export default function PengirimanPage() {
                         className="px-5 py-20 text-center"
                       >
                         <div className="mx-auto flex max-w-md flex-col items-center">
-                          <div className="flex h-16 w-16 items-center justify-center rounded-[20px] border border-[#DDE9E4] bg-gradient-to-br from-[#F4F8F6] to-[#EAF3EF] text-[#719187]">
+                          <div className="flex h-16 w-16 items-center justify-center rounded-[20px] border border-[var(--erp-tone-e3e0e6)] bg-gradient-to-br from-[var(--erp-tone-f6f5f7)] to-[var(--erp-tone-efedf0)] text-[#719187]">
                             <Truck
                               size={27}
                               strokeWidth={
@@ -1891,7 +1891,7 @@ export default function PengirimanPage() {
                             />
                           </div>
 
-                          <h3 className="mt-5 text-sm font-black text-[#35564C]">
+                          <h3 className="mt-5 text-sm font-black text-[var(--erp-arb-473b50)]">
                             Tidak ada Delivery Order
                           </h3>
 
@@ -1913,7 +1913,7 @@ export default function PengirimanPage() {
                               onClick={
                                 resetFilters
                               }
-                              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#DCE7E2] bg-white px-3 py-2 text-[10px] font-bold text-[#497F70] shadow-sm transition hover:bg-[#F3F8F5]"
+                              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[var(--erp-tone-e2dee5)] bg-card px-3 py-2 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] shadow-sm transition hover:bg-[var(--erp-panel-tone-f6f4f7)]"
                             >
                               <RefreshCw
                                 size={11}
@@ -1957,23 +1957,23 @@ export default function PengirimanPage() {
                           className="
                             group
                             border-b
-                            border-[#EEF3F0]
+                            border-[var(--erp-tone-f1eff2)]
                             transition-all
-                            hover:bg-[#FBFDFC]
+                            hover:bg-[#FCFCFC]
                           "
                         >
                           {/* DO */}
 
                           <td className="px-7 py-4.5">
                             <div className="flex items-center gap-3.5">
-                              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DDE9E4] bg-gradient-to-br from-[#F7FAF8] to-[#EEF5F1] text-[#497F70] shadow-sm transition-all group-hover:border-[#C6DBD3] group-hover:shadow-md">
+                              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-gradient-to-br from-[var(--erp-tone-f9f8f9)] to-[var(--erp-tone-f2f0f3)] text-[var(--erp-legacy-7a4e73)] shadow-sm transition-all group-hover:border-[#C6DBD3] group-hover:shadow-md">
                                 <FileText
                                   size={17}
                                 />
 
                                 {d.status ===
                                   "RELEASED" && (
-                                  <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[#497F70] text-white">
+                                  <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[var(--erp-tone-7a4e73)] text-white">
                                     <CheckCircle2
                                       size={
                                         8
@@ -1985,7 +1985,7 @@ export default function PengirimanPage() {
 
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="truncate text-[11px] font-black text-[#274B40]">
+                                  <span className="truncate text-[11px] font-black text-[var(--erp-arb-3a2d45)]">
                                     {d.number ||
                                       "-"}
                                   </span>
@@ -2018,7 +2018,7 @@ export default function PengirimanPage() {
 
                           <td className="px-5 py-4.5">
                             <div className="flex items-center gap-2.5">
-                              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5F8F6] text-[#758A82]">
+                              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] text-[#758A82]">
                                 <CalendarDays
                                   size={
                                     14
@@ -2027,7 +2027,7 @@ export default function PengirimanPage() {
                               </div>
 
                               <div>
-                                <div className="text-[10px] font-bold text-[#52645D]">
+                                <div className="text-[10px] font-bold text-[var(--erp-arb-625460)]">
                                   {formatDate(
                                     d.deliveryDate
                                   )}
@@ -2044,7 +2044,7 @@ export default function PengirimanPage() {
 
                           <td className="px-5 py-4.5">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                                 <Users
                                   size={
                                     16
@@ -2053,12 +2053,12 @@ export default function PengirimanPage() {
                               </div>
 
                               <div className="min-w-0">
-                                <div className="max-w-[250px] truncate text-[10px] font-black text-[#3F514B]">
+                                <div className="max-w-[250px] truncate text-[10px] font-black text-[var(--erp-arb-49424e)]">
                                   {customerName}
                                 </div>
 
                                 {customerCode ? (
-                                  <div className="mt-1 inline-flex rounded-md border border-[#E8EFEC] bg-[#F6F9F7] px-2 py-0.5 text-[8px] font-black tracking-wide text-[#8A9893]">
+                                  <div className="mt-1 inline-flex rounded-md border border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-f8f7f8)] px-2 py-0.5 text-[8px] font-black tracking-wide text-[#8A9893]">
                                     {
                                       customerCode
                                     }
@@ -2080,7 +2080,7 @@ export default function PengirimanPage() {
 
                           <td className="px-5 py-4.5 text-right">
                             <div className="inline-flex flex-col items-end">
-                              <span className="text-[13px] font-black text-[#35564C]">
+                              <span className="text-[13px] font-black text-[var(--erp-arb-473b50)]">
                                 {Number(
                                   d.totalQty ||
                                     0
@@ -2133,15 +2133,15 @@ export default function PengirimanPage() {
                                     justify-center
                                     rounded-lg
                                     border
-                                    border-[#DCE7E2]
-                                    bg-white
-                                    text-[#55776C]
+                                    border-[var(--erp-tone-e2dee5)]
+                                    bg-card
+                                    text-[#74586F]
                                     shadow-sm
                                     transition-all
                                     hover:-translate-y-0.5
                                     hover:border-[#AFCBC0]
-                                    hover:bg-[#F1F7F4]
-                                    hover:text-[#3F7161]
+                                    hover:bg-[var(--erp-panel-tone-f4f3f5)]
+                                    hover:text-[var(--erp-arb-6c4466)]
                                     disabled:cursor-not-allowed
                                     disabled:opacity-50
                                   "
@@ -2228,9 +2228,9 @@ export default function PengirimanPage() {
                                     overflow-hidden
                                     rounded-xl
                                     bg-gradient-to-r
-                                    from-[#497F70]
-                                    via-[#3F7161]
-                                    to-[#315E50]
+                                    from-[var(--erp-tone-7a4e73)]
+                                    via-[var(--erp-tone-6c4466)]
+                                    to-[var(--erp-tone-493956)]
                                     px-3.5
                                     text-[9px]
                                     font-black
@@ -2275,8 +2275,8 @@ export default function PengirimanPage() {
                               </div>
                             ) : (
                               <div className="flex items-center justify-center">
-                                <div className="inline-flex items-center gap-2 rounded-xl border border-[#D6E6DF] bg-[#F4F9F6] px-3.5 py-2">
-                                  <div className="flex h-5 w-5 items-center justify-center rounded-md bg-[#E0EFE9] text-[#497F70]">
+                                <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dedae2)] bg-[var(--erp-panel-tone-f7f5f8)] px-3.5 py-2">
+                                  <div className="flex h-5 w-5 items-center justify-center rounded-md bg-[var(--erp-panel-tone-e8e5ea)] text-[var(--erp-legacy-7a4e73)]">
                                     <PackageCheck
                                       size={
                                         12
@@ -2285,7 +2285,7 @@ export default function PengirimanPage() {
                                   </div>
 
                                   <div className="text-left">
-                                    <div className="text-[9px] font-black text-[#497F70]">
+                                    <div className="text-[9px] font-black text-[var(--erp-legacy-7a4e73)]">
                                       Released
                                     </div>
 
@@ -2307,29 +2307,29 @@ export default function PengirimanPage() {
 
           {/* FOOTER */}
 
-          <div className="flex flex-col justify-between gap-4 border-t border-[#E5ECE9] bg-gradient-to-r from-[#F8FAF9] to-[#FBFCFB] px-5 py-4 md:flex-row md:items-center md:px-7">
+          <div className="flex flex-col justify-between gap-4 border-t border-[var(--erp-tone-e9e7ea)] bg-gradient-to-r from-[var(--erp-tone-f9f8fa)] to-[#FBFCFB] px-5 py-4 md:flex-row md:items-center md:px-7">
             <div className="text-[9px] text-[#7E8E88]">
               Menampilkan{" "}
-              <span className="font-black text-[#35564C]">
+              <span className="font-black text-[var(--erp-arb-473b50)]">
                 {filteredDelivery.length}
               </span>{" "}
               dari{" "}
-              <span className="font-black text-[#35564C]">
+              <span className="font-black text-[var(--erp-arb-473b50)]">
                 {delivery.length}
               </span>{" "}
               Delivery Order
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="hidden h-5 w-px bg-[#DCE6E1] md:block" />
+              <div className="hidden h-5 w-px bg-[var(--erp-panel-tone-e1dee4)] md:block" />
 
               <div className="inline-flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Truck size={12} />
                 </div>
 
                 <div>
-                  <div className="text-[8px] font-black uppercase tracking-[0.12em] text-[#49645A]">
+                  <div className="text-[8px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-584e5f)]">
                     Modul Pengiriman
                   </div>
 
@@ -2346,15 +2346,15 @@ export default function PengirimanPage() {
             OPERATIONAL FLOW
         =================================================== */}
 
-        <div className="mt-5 rounded-[22px] border border-[#DDE9E4] bg-white/80 p-5 shadow-[0_6px_25px_rgba(35,72,61,0.04)] backdrop-blur md:p-6">
+        <div className="mt-5 rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-white/80 p-5 shadow-[0_6px_25px_rgba(35,72,61,0.04)] backdrop-blur md:p-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Activity size={14} />
                 </div>
 
-                <h3 className="text-[11px] font-black text-[#274B40]">
+                <h3 className="text-[11px] font-black text-[var(--erp-arb-3a2d45)]">
                   Operational Flow
                 </h3>
               </div>
@@ -2366,12 +2366,12 @@ export default function PengirimanPage() {
             </div>
 
             <div className="flex flex-1 flex-wrap items-center justify-center gap-2 lg:max-w-[800px]">
-              <div className="flex items-center gap-2 rounded-xl border border-[#E5ECE9] bg-white px-3 py-2">
+              <div className="flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e9e7ea)] bg-card px-3 py-2">
                 <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#FFF7E5] text-amber-600">
                   <FileText size={11} />
                 </div>
 
-                <span className="text-[8px] font-black text-[#60736B]">
+                <span className="text-[8px] font-black text-[var(--erp-arb-71626f)]">
                   DRAFT
                 </span>
               </div>
@@ -2381,12 +2381,12 @@ export default function PengirimanPage() {
                 className="text-[#A3B1AC]"
               />
 
-              <div className="flex items-center gap-2 rounded-xl border border-[#D7E6E0] bg-[#F4F9F6] px-3 py-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#E0EFE9] text-[#497F70]">
+              <div className="flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f7f5f8)] px-3 py-2">
+                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-e8e5ea)] text-[var(--erp-legacy-7a4e73)]">
                   <Send size={11} />
                 </div>
 
-                <span className="text-[8px] font-black text-[#497F70]">
+                <span className="text-[8px] font-black text-[var(--erp-legacy-7a4e73)]">
                   RELEASE
                 </span>
               </div>
@@ -2396,12 +2396,12 @@ export default function PengirimanPage() {
                 className="text-[#A3B1AC]"
               />
 
-              <div className="flex items-center gap-2 rounded-xl border border-[#D7E6E0] bg-white px-3 py-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-card px-3 py-2">
+                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Boxes size={11} />
                 </div>
 
-                <span className="text-[8px] font-black text-[#60736B]">
+                <span className="text-[8px] font-black text-[var(--erp-arb-71626f)]">
                   STOCK
                 </span>
               </div>
@@ -2411,12 +2411,12 @@ export default function PengirimanPage() {
                 className="text-[#A3B1AC]"
               />
 
-              <div className="flex items-center gap-2 rounded-xl border border-[#D7E6E0] bg-white px-3 py-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-card px-3 py-2">
+                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Truck size={11} />
                 </div>
 
-                <span className="text-[8px] font-black text-[#60736B]">
+                <span className="text-[8px] font-black text-[var(--erp-arb-71626f)]">
                   OUTBOUND
                 </span>
               </div>
@@ -2430,7 +2430,7 @@ export default function PengirimanPage() {
       ===================================================== */}
 
       {releaseTarget && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-[#102B24]/55 px-4 py-6 backdrop-blur-md">
+        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-[var(--erp-tone-1e1625)]/55 px-4 py-6 backdrop-blur-md">
           <div
             className="
               relative
@@ -2440,30 +2440,30 @@ export default function PengirimanPage() {
               rounded-[28px]
               border
               border-white/70
-              bg-white
+              bg-card
               shadow-[0_30px_100px_rgba(15,45,36,0.28)]
             "
           >
             {/* TOP DECORATION */}
 
-            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-br from-[#EAF5F0] via-[#F5FAF8] to-white" />
+            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-br from-[var(--erp-tone-f0eef1)] via-[var(--erp-tone-f8f7f8)] to-white" />
 
-            <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#D7EAE2]/60 blur-2xl" />
+            <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[var(--erp-panel-tone-e1dde4)]/60 blur-2xl" />
 
-            <div className="absolute -left-16 top-20 h-32 w-32 rounded-full bg-[#EEF7F3] blur-2xl" />
+            <div className="absolute -left-16 top-20 h-32 w-32 rounded-full bg-[var(--erp-panel-tone-f3f1f4)] blur-2xl" />
 
             <div className="relative">
               {/* HEADER */}
 
               <div className="flex items-start justify-between px-6 pb-4 pt-6 md:px-7">
                 <div className="flex items-center gap-3.5">
-                  <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#497F70] to-[#315E50] text-white shadow-[0_10px_24px_rgba(73,127,112,0.25)]">
+                  <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-493956)] text-white shadow-[0_10px_24px_rgba(73,127,112,0.25)]">
                     <Send
                       size={20}
                       strokeWidth={1.8}
                     />
 
-                    <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[#18352D]">
+                    <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[var(--erp-tone-281d30)]">
                       <ShieldCheck
                         size={8}
                       />
@@ -2472,12 +2472,12 @@ export default function PengirimanPage() {
 
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full border border-[#CFE2DA] bg-[#F0F8F4] px-2 py-1 text-[8px] font-black uppercase tracking-[0.14em] text-[#497F70]">
+                      <span className="rounded-full border border-[var(--erp-tone-d9d4dd)] bg-[var(--erp-panel-tone-f4f3f5)] px-2 py-1 text-[8px] font-black uppercase tracking-[0.14em] text-[var(--erp-legacy-7a4e73)]">
                         Release Control
                       </span>
                     </div>
 
-                    <h2 className="mt-1.5 text-[20px] font-black tracking-[-0.03em] text-[#18352D]">
+                    <h2 className="mt-1.5 text-[20px] font-black tracking-[-0.03em] text-[var(--erp-arb-281d30)]">
                       Release Delivery Order
                     </h2>
 
@@ -2504,13 +2504,13 @@ export default function PengirimanPage() {
                     justify-center
                     rounded-lg
                     border
-                    border-[#E1EAE6]
-                    bg-white
+                    border-[var(--erp-tone-e6e3e8)]
+                    bg-card
                     text-[#879790]
                     transition
-                    hover:border-[#CBDDD5]
-                    hover:bg-[#F5F9F7]
-                    hover:text-[#497F70]
+                    hover:border-[var(--erp-tone-d5cfd9)]
+                    hover:bg-[var(--erp-panel-tone-f7f6f8)]
+                    hover:text-[var(--erp-legacy-7a4e73)]
                     disabled:cursor-not-allowed
                     disabled:opacity-40
                   "
@@ -2522,15 +2522,15 @@ export default function PengirimanPage() {
               {/* DOCUMENT CARD */}
 
               <div className="px-6 md:px-7">
-                <div className="overflow-hidden rounded-2xl border border-[#DDE9E4] bg-gradient-to-br from-[#F8FBF9] to-white">
-                  <div className="border-b border-[#E5ECE9] px-4 py-3">
+                <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-gradient-to-br from-[var(--erp-tone-faf9fa)] to-white">
+                  <div className="border-b border-[var(--erp-tone-e9e7ea)] px-4 py-3">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-[#8B9A95]">
                           Delivery Order
                         </p>
 
-                        <p className="mt-1 text-[16px] font-black text-[#18352D]">
+                        <p className="mt-1 text-[16px] font-black text-[var(--erp-arb-281d30)]">
                           {releaseTarget.number ||
                             "-"}
                         </p>
@@ -2546,10 +2546,10 @@ export default function PengirimanPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-px bg-[#E5ECE9] sm:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-px bg-[var(--erp-panel-tone-e9e7ea)] sm:grid-cols-4">
                     {/* CUSTOMER */}
 
-                    <div className="bg-white px-4 py-3">
+                    <div className="bg-card px-4 py-3">
                       <div className="mb-1.5 flex items-center gap-1.5 text-[#91A09A]">
                         <Users size={11} />
 
@@ -2558,7 +2558,7 @@ export default function PengirimanPage() {
                         </span>
                       </div>
 
-                      <p className="truncate text-[10px] font-black text-[#35564C]">
+                      <p className="truncate text-[10px] font-black text-[var(--erp-arb-473b50)]">
                         {getCustomerName(
                           releaseTarget
                         )}
@@ -2590,7 +2590,7 @@ export default function PengirimanPage() {
 
                     {/* DATE */}
 
-                    <div className="bg-white px-4 py-3">
+                    <div className="bg-card px-4 py-3">
                       <div className="mb-1.5 flex items-center gap-1.5 text-[#91A09A]">
                         <CalendarDays
                           size={11}
@@ -2601,7 +2601,7 @@ export default function PengirimanPage() {
                         </span>
                       </div>
 
-                      <p className="text-[10px] font-black text-[#35564C]">
+                      <p className="text-[10px] font-black text-[var(--erp-arb-473b50)]">
                         {formatDate(
                           releaseTarget.deliveryDate
                         )}
@@ -2610,7 +2610,7 @@ export default function PengirimanPage() {
 
                     {/* QUANTITY */}
 
-                    <div className="bg-white px-4 py-3">
+                    <div className="bg-card px-4 py-3">
                       <div className="mb-1.5 flex items-center gap-1.5 text-[#91A09A]">
                         <Boxes size={11} />
 
@@ -2619,7 +2619,7 @@ export default function PengirimanPage() {
                         </span>
                       </div>
 
-                      <p className="text-[10px] font-black text-[#35564C]">
+                      <p className="text-[10px] font-black text-[var(--erp-arb-473b50)]">
                         {formatNumber(
                           releaseTarget.totalQty
                         )}
@@ -2632,7 +2632,7 @@ export default function PengirimanPage() {
 
                     {/* OUTLET */}
 
-                    <div className="bg-white px-4 py-3">
+                    <div className="bg-card px-4 py-3">
                       <div className="mb-1.5 flex items-center gap-1.5 text-[#91A09A]">
                         <Truck size={11} />
 
@@ -2641,7 +2641,7 @@ export default function PengirimanPage() {
                         </span>
                       </div>
 
-                      <p className="truncate text-[10px] font-black text-[#35564C]">
+                      <p className="truncate text-[10px] font-black text-[var(--erp-arb-473b50)]">
                         {releaseTarget
                           .outlet
                           ?.name ||
@@ -2687,14 +2687,14 @@ export default function PengirimanPage() {
 
               <div className="px-6 pt-4 md:px-7">
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="rounded-xl border border-[#E0EAE6] bg-[#F8FBF9] p-3">
-                    <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e5e2e8)] bg-[var(--erp-panel-tone-faf9fa)] p-3">
+                    <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                       <Package
                         size={13}
                       />
                     </div>
 
-                    <p className="text-[8px] font-black text-[#35564C]">
+                    <p className="text-[8px] font-black text-[var(--erp-arb-473b50)]">
                       Stock
                     </p>
 
@@ -2703,14 +2703,14 @@ export default function PengirimanPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#E0EAE6] bg-[#F8FBF9] p-3">
-                    <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e5e2e8)] bg-[var(--erp-panel-tone-faf9fa)] p-3">
+                    <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                       <Layers3
                         size={13}
                       />
                     </div>
 
-                    <p className="text-[8px] font-black text-[#35564C]">
+                    <p className="text-[8px] font-black text-[var(--erp-arb-473b50)]">
                       Batch
                     </p>
 
@@ -2719,14 +2719,14 @@ export default function PengirimanPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#E0EAE6] bg-[#F8FBF9] p-3">
-                    <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e5e2e8)] bg-[var(--erp-panel-tone-faf9fa)] p-3">
+                    <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                       <Database
                         size={13}
                       />
                     </div>
 
-                    <p className="text-[8px] font-black text-[#35564C]">
+                    <p className="text-[8px] font-black text-[var(--erp-arb-473b50)]">
                       Ledger
                     </p>
 
@@ -2755,18 +2755,18 @@ export default function PengirimanPage() {
                     justify-center
                     rounded-xl
                     border
-                    border-[#DCE7E2]
-                    bg-white
+                    border-[var(--erp-tone-e2dee5)]
+                    bg-card
                     px-5
                     text-[10px]
                     font-black
                     uppercase
                     tracking-[0.08em]
-                    text-[#60736B]
+                    text-[var(--erp-arb-71626f)]
                     shadow-sm
                     transition
                     hover:border-[#BFD3CB]
-                    hover:bg-[#F6F9F7]
+                    hover:bg-[var(--erp-panel-tone-f8f7f8)]
                     disabled:cursor-not-allowed
                     disabled:opacity-50
                   "
@@ -2795,9 +2795,9 @@ export default function PengirimanPage() {
                     overflow-hidden
                     rounded-xl
                     bg-gradient-to-r
-                    from-[#497F70]
-                    via-[#3E6F61]
-                    to-[#315E50]
+                    from-[var(--erp-tone-7a4e73)]
+                    via-[var(--erp-tone-584766)]
+                    to-[var(--erp-tone-493956)]
                     px-6
                     text-[10px]
                     font-black

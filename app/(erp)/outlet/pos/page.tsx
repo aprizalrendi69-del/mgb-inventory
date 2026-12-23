@@ -4310,16 +4310,16 @@ export default function PosOutletPage() {
     <aside
       className={`flex w-full min-h-0 shrink-0 flex-col overflow-hidden rounded-[24px] border shadow-2xl ${
         isDark
-          ? "border-white/[0.08] bg-[#0b0f0e] text-white shadow-black/30"
-          : "border-slate-200 bg-white text-slate-900 shadow-slate-200/70"
+          ? "border-white/[0.08] bg-[var(--erp-tone-0d0c0e)] text-white shadow-black/30"
+          : "border-slate-200 bg-card text-slate-900 shadow-slate-200/70"
       } xl:w-[460px]`}
     >
       {/* CART HEADER */}
       <div
         className={`relative overflow-hidden border-b px-5 py-4 ${
           isDark
-            ? "border-white/[0.07] bg-gradient-to-br from-[#12362d] via-[#0b1714] to-[#070d0b]"
-            : "border-slate-100 bg-gradient-to-br from-[#18352D] via-[#23483e] to-[#315f52] text-white"
+            ? "border-white/[0.07] bg-gradient-to-br from-[var(--erp-tone-251b2d)] via-[var(--erp-tone-110d15)] to-[var(--erp-tone-0a080c)]"
+            : "border-slate-100 bg-gradient-to-br from-[var(--erp-tone-281d30)] via-[var(--erp-tone-372942)] to-[var(--erp-tone-4a3957)] text-white"
         }`}
       >
         <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-emerald-400/10 blur-3xl" />
@@ -4722,7 +4722,7 @@ export default function PosOutletPage() {
           (!cart.length && !ayceSession) ||
           !outletId
         }
-        className="group relative mx-4 mb-4 overflow-hidden rounded-[20px] bg-gradient-to-r from-[#497F70] via-emerald-500 to-teal-400 px-5 py-4 text-left text-slate-950 shadow-[0_12px_35px_rgba(16,185,129,0.18)] transition hover:shadow-[0_16px_45px_rgba(16,185,129,0.28)] disabled:cursor-not-allowed disabled:opacity-25"
+        className="group relative mx-4 mb-4 overflow-hidden rounded-[20px] bg-gradient-to-r from-[var(--erp-tone-7a4e73)] via-emerald-500 to-teal-400 px-5 py-4 text-left text-slate-950 shadow-[0_12px_35px_rgba(16,185,129,0.18)] transition hover:shadow-[0_16px_45px_rgba(16,185,129,0.28)] disabled:cursor-not-allowed disabled:opacity-25"
       >
         <div className="absolute inset-0 bg-white/10 opacity-0 transition group-hover:opacity-100" />
 
@@ -4755,8 +4755,8 @@ export default function PosOutletPage() {
     <div
       className={`pos-root print-${printTarget} fixed inset-0 z-[2147483647] flex min-h-screen flex-col overflow-hidden ${
         isDark
-          ? "bg-[#050907] text-white"
-          : "bg-[#f3f6f5] text-slate-900"
+          ? "bg-[var(--erp-tone-070608)] text-white"
+          : "bg-[var(--erp-panel-tone-f5f4f5)] text-slate-900"
       }`}
     >
       {/* BACKGROUND GLOW */}
@@ -4781,7 +4781,7 @@ export default function PosOutletPage() {
       <header
         className={`relative z-20 flex h-[78px] shrink-0 items-center gap-4 border-b px-4 lg:px-5 ${
           isDark
-            ? "border-white/[0.06] bg-[#07100d]/95 backdrop-blur-2xl"
+            ? "border-white/[0.06] bg-[var(--erp-tone-0c090e)]/95 backdrop-blur-2xl"
             : "border-slate-200/80 bg-white/95 backdrop-blur-2xl"
         }`}
       >
@@ -4870,7 +4870,7 @@ export default function PosOutletPage() {
               className={`hidden min-w-[190px] items-center gap-3 rounded-2xl border px-3.5 py-2.5 md:flex ${
                 isDark
                   ? "border-white/[0.08] bg-white/[0.025]"
-                  : "border-slate-200 bg-white"
+                  : "border-slate-200 bg-card"
               }`}
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/10">
@@ -4921,7 +4921,7 @@ export default function PosOutletPage() {
               className={`hidden min-w-[170px] rounded-2xl border px-3.5 py-2.5 md:block ${
                 isDark
                   ? "border-white/[0.08] bg-white/[0.025]"
-                  : "border-slate-200 bg-white"
+                  : "border-slate-200 bg-card"
               }`}
             >
               <div className="text-[7px] font-bold uppercase tracking-wider text-slate-500">
@@ -4940,7 +4940,7 @@ export default function PosOutletPage() {
             className={`hidden items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 md:flex ${
               isDark
                 ? "border-white/[0.08] bg-white/[0.025]"
-                : "border-slate-200 bg-white"
+                : "border-slate-200 bg-card"
             }`}
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/10">
@@ -4964,7 +4964,7 @@ export default function PosOutletPage() {
             className={`hidden min-w-[78px] rounded-2xl border px-3 py-2.5 text-center sm:block ${
               isDark
                 ? "border-white/[0.08] bg-white/[0.025]"
-                : "border-slate-200 bg-white"
+                : "border-slate-200 bg-card"
             }`}
           >
             <div className="flex items-center justify-center gap-1.5">
@@ -4999,8 +4999,8 @@ export default function PosOutletPage() {
         <aside
           className={`hidden w-[104px] shrink-0 flex-col gap-1.5 overflow-auto rounded-[22px] border p-2 md:flex ${
             isDark
-              ? "border-white/[0.06] bg-[#09110e]/90"
-              : "border-slate-200 bg-white"
+              ? "border-white/[0.06] bg-[var(--erp-tone-0d0a10)]/90"
+              : "border-slate-200 bg-card"
           }`}
         >
           <div className="px-1 pb-2 pt-1 text-center">
@@ -5031,7 +5031,7 @@ export default function PosOutletPage() {
                     active
                       ? isGangnam
                         ? "border-red-400/20 bg-gradient-to-br from-red-500 to-rose-600 text-white shadow-xl shadow-red-900/20"
-                        : "border-emerald-400/20 bg-gradient-to-br from-[#497F70] to-[#315f52] text-white shadow-xl shadow-emerald-900/10"
+                        : "border-emerald-400/20 bg-gradient-to-br from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-4a3957)] text-white shadow-xl shadow-emerald-900/10"
                       : isDark
                       ? "border-transparent bg-white/[0.018] text-slate-500 hover:border-white/[0.07] hover:bg-white/[0.04] hover:text-slate-200"
                       : "border-transparent bg-slate-50 text-slate-500 hover:border-slate-200 hover:bg-white"
@@ -5085,8 +5085,8 @@ export default function PosOutletPage() {
             <div
               className={`group relative flex min-w-0 flex-1 items-center rounded-[18px] border transition ${
                 isDark
-                  ? "border-white/[0.07] bg-[#0a120f] focus-within:border-emerald-400/20"
-                  : "border-slate-200 bg-white focus-within:border-emerald-300"
+                  ? "border-white/[0.07] bg-[var(--erp-tone-0e0b11)] focus-within:border-emerald-400/20"
+                  : "border-slate-200 bg-card focus-within:border-emerald-300"
               }`}
             >
               <Search className="ml-4 h-4 w-4 shrink-0 text-slate-500 transition group-focus-within:text-emerald-400" />
@@ -5163,7 +5163,7 @@ export default function PosOutletPage() {
               className={`hidden items-center gap-2 rounded-[18px] border px-4 text-[9px] font-black uppercase tracking-wider transition sm:flex ${
                 isDark
                   ? "border-white/[0.07] bg-white/[0.025] text-slate-400 hover:border-emerald-400/20 hover:text-emerald-300"
-                  : "border-slate-200 bg-white text-slate-500 hover:border-emerald-200 hover:text-emerald-600"
+                  : "border-slate-200 bg-card text-slate-500 hover:border-emerald-200 hover:text-emerald-600"
               }`}
             >
               <History className="h-4 w-4" />
@@ -5179,7 +5179,7 @@ export default function PosOutletPage() {
               className={`hidden items-center gap-2 rounded-[18px] border px-4 text-[9px] font-black uppercase tracking-wider transition lg:flex ${
                 isDark
                   ? "border-white/[0.07] bg-white/[0.025] text-slate-400 hover:border-emerald-400/20 hover:text-emerald-300"
-                  : "border-slate-200 bg-white text-slate-500 hover:border-emerald-200 hover:text-emerald-600"
+                  : "border-slate-200 bg-card text-slate-500 hover:border-emerald-200 hover:text-emerald-600"
               }`}
             >
               <Bookmark className="h-4 w-4" />
@@ -5201,7 +5201,7 @@ export default function PosOutletPage() {
               className={`hidden items-center gap-2 rounded-[18px] border px-4 text-[9px] font-black uppercase tracking-wider transition xl:flex ${
                 isDark
                   ? "border-white/[0.07] bg-white/[0.025] text-slate-400 hover:border-emerald-400/20 hover:text-emerald-300"
-                  : "border-slate-200 bg-white text-slate-500 hover:border-emerald-200 hover:text-emerald-600"
+                  : "border-slate-200 bg-card text-slate-500 hover:border-emerald-200 hover:text-emerald-600"
               }`}
             >
               <FileText className="h-4 w-4" />
@@ -5212,8 +5212,8 @@ export default function PosOutletPage() {
             <div
               className={`hidden overflow-hidden rounded-2xl border sm:flex ${
                 isDark
-                  ? "border-white/[0.07] bg-[#0a120f]"
-                  : "border-slate-200 bg-white"
+                  ? "border-white/[0.07] bg-[var(--erp-tone-0e0b11)]"
+                  : "border-slate-200 bg-card"
               }`}
             >
               <button
@@ -5350,7 +5350,7 @@ export default function PosOutletPage() {
                             onClick={() => handleSearchKeyboardKey(key)}
                             className={`h-11 min-w-0 flex-1 rounded-xl border text-sm font-black shadow-sm transition duration-100 active:translate-y-[1px] active:scale-[0.97] sm:h-12 sm:rounded-2xl sm:text-base ${
                               isDark
-                                ? "border-white/[0.08] bg-[#101b17] text-white shadow-black/20 hover:border-emerald-400/25 hover:bg-[#14251f]"
+                                ? "border-white/[0.08] bg-[var(--erp-tone-161219)] text-white shadow-black/20 hover:border-emerald-400/25 hover:bg-[var(--erp-tone-1d1722)]"
                                 : "border-slate-200 bg-slate-50 text-slate-800 shadow-slate-200/40 hover:border-emerald-200 hover:bg-emerald-50"
                             }`}
                           >
@@ -5376,7 +5376,7 @@ export default function PosOutletPage() {
                         onClick={() => handleSearchKeyboardKey("SPACE")}
                         className={`h-11 rounded-xl border text-[8px] font-black uppercase tracking-wider transition active:scale-[0.97] sm:h-12 sm:rounded-2xl sm:text-[9px] ${
                           isDark
-                            ? "border-white/[0.08] bg-[#101b17] text-slate-400 hover:bg-[#14251f]"
+                            ? "border-white/[0.08] bg-[var(--erp-tone-161219)] text-slate-400 hover:bg-[var(--erp-tone-1d1722)]"
                             : "border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100"
                         }`}
                       >
@@ -5389,7 +5389,7 @@ export default function PosOutletPage() {
                         onClick={() => handleSearchKeyboardKey("BACKSPACE")}
                         className={`h-11 rounded-xl border text-base font-black transition active:scale-[0.97] sm:h-12 sm:rounded-2xl sm:text-lg ${
                           isDark
-                            ? "border-white/[0.08] bg-[#101b17] text-slate-300 hover:bg-[#14251f]"
+                            ? "border-white/[0.08] bg-[var(--erp-tone-161219)] text-slate-300 hover:bg-[var(--erp-tone-1d1722)]"
                             : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
                         }`}
                         title="Hapus karakter terakhir"
@@ -5426,8 +5426,8 @@ export default function PosOutletPage() {
             <section
               className={`shrink-0 overflow-hidden rounded-[24px] border ${
                 isDark
-                  ? "border-white/[0.07] bg-[#09110f] shadow-[0_18px_60px_rgba(0,0,0,0.22)]"
-                  : "border-slate-200 bg-white shadow-sm"
+                  ? "border-white/[0.07] bg-[var(--erp-tone-0d0a10)] shadow-[0_18px_60px_rgba(0,0,0,0.22)]"
+                  : "border-slate-200 bg-card shadow-sm"
               }`}
             >
               <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
@@ -5561,8 +5561,8 @@ export default function PosOutletPage() {
             <section
               className={`shrink-0 overflow-hidden rounded-[24px] border ${
                 isDark
-                  ? "border-red-400/10 bg-[#0b1110]"
-                  : "border-slate-200 bg-white"
+                  ? "border-red-400/10 bg-[var(--erp-tone-0e0c10)]"
+                  : "border-slate-200 bg-card"
               }`}
             >
               {/* MULTI-TABLE SESSION BOARD */}
@@ -5606,7 +5606,7 @@ export default function PosOutletPage() {
                               ? "border-red-400/40 bg-red-500/10 shadow-[0_12px_30px_rgba(239,68,68,.12)]"
                               : isDark
                                 ? "border-white/[0.07] bg-white/[0.025] hover:border-red-400/20"
-                                : "border-slate-200 bg-white hover:border-red-200"
+                                : "border-slate-200 bg-card hover:border-red-200"
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
@@ -5770,7 +5770,7 @@ export default function PosOutletPage() {
                 className={`flex h-full min-h-[400px] items-center justify-center rounded-[24px] border ${
                   isDark
                     ? "border-white/[0.06] bg-white/[0.015]"
-                    : "border-slate-200 bg-white"
+                    : "border-slate-200 bg-card"
                 }`}
               >
                 <div className="text-center">
@@ -5794,7 +5794,7 @@ export default function PosOutletPage() {
                 className={`flex h-full min-h-[400px] items-center justify-center rounded-[22px] border border-dashed ${
                   isDark
                     ? "border-white/[0.08] bg-white/[0.012]"
-                    : "border-slate-200 bg-white"
+                    : "border-slate-200 bg-card"
                 }`}
               >
                 <div className="text-center">
@@ -5879,8 +5879,8 @@ export default function PosOutletPage() {
                         }
                         className={`group relative overflow-hidden rounded-[24px] border text-left transition-all duration-300 ${
                           isDark
-                            ? "border-white/[0.06] bg-[#0a120f] hover:-translate-y-0.5 hover:border-emerald-400/20 hover:bg-[#0c1713] hover:shadow-[0_22px_55px_rgba(0,0,0,0.32)]"
-                            : "border-slate-200 bg-white hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-[0_22px_50px_rgba(15,23,42,0.12)]"
+                            ? "border-white/[0.06] bg-[var(--erp-tone-0e0b11)] hover:-translate-y-0.5 hover:border-emerald-400/20 hover:bg-[var(--erp-tone-120e15)] hover:shadow-[0_22px_55px_rgba(0,0,0,0.32)]"
+                            : "border-slate-200 bg-card hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-[0_22px_50px_rgba(15,23,42,0.12)]"
                         } disabled:cursor-not-allowed disabled:opacity-30`}
                       >
                         {/* IMAGE */}
@@ -5908,8 +5908,8 @@ export default function PosOutletPage() {
                               <div
                                 className={`relative flex h-20 w-20 items-center justify-center rounded-3xl border text-4xl shadow-xl ${
                                   isDark
-                                    ? "border-white/[0.07] bg-[#101a17]"
-                                    : "border-slate-100 bg-white"
+                                    ? "border-white/[0.07] bg-[var(--erp-tone-151218)]"
+                                    : "border-slate-100 bg-card"
                                 }`}
                               >
                                 {foodEmoji(
@@ -6030,15 +6030,15 @@ export default function PosOutletPage() {
               <div
                 className={`overflow-hidden rounded-[24px] border ${
                   isDark
-                    ? "border-white/[0.06] bg-[#0a120f]"
-                    : "border-slate-200 bg-white"
+                    ? "border-white/[0.06] bg-[var(--erp-tone-0e0b11)]"
+                    : "border-slate-200 bg-card"
                 }`}
               >
                 <table className="w-full text-xs">
                   <thead
                     className={`sticky top-0 z-10 text-[8px] font-black uppercase tracking-wider ${
                       isDark
-                        ? "bg-[#0b1512] text-slate-600"
+                        ? "bg-[var(--erp-tone-100d13)] text-slate-600"
                         : "bg-slate-50 text-slate-400"
                     }`}
                   >
@@ -6238,7 +6238,7 @@ export default function PosOutletPage() {
       <footer
         className={`relative z-20 flex h-[62px] shrink-0 items-center gap-2 border-t px-3 ${
           isDark
-            ? "border-white/[0.06] bg-[#07100d]/95"
+            ? "border-white/[0.06] bg-[var(--erp-tone-0c090e)]/95"
             : "border-slate-200 bg-white/95"
         }`}
       >
@@ -6299,7 +6299,7 @@ export default function PosOutletPage() {
             className={`flex h-10 w-10 items-center justify-center rounded-xl border transition ${
               isDark
                 ? "border-white/[0.06] bg-white/[0.025] text-slate-500 hover:text-emerald-300"
-                : "border-slate-200 bg-white text-slate-500 hover:text-emerald-600"
+                : "border-slate-200 bg-card text-slate-500 hover:text-emerald-600"
             }`}
             title="Refresh"
           >
@@ -6338,7 +6338,7 @@ export default function PosOutletPage() {
           <div
             className={`max-h-[94vh] w-full overflow-auto rounded-t-[28px] border-t p-3 ${
               isDark
-                ? "border-white/[0.08] bg-[#050907]"
+                ? "border-white/[0.08] bg-[var(--erp-tone-070608)]"
                 : "border-slate-200 bg-slate-100"
             }`}
           >
@@ -6354,7 +6354,7 @@ export default function PosOutletPage() {
                     false
                   )
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-slate-900 shadow"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -6373,8 +6373,8 @@ export default function PosOutletPage() {
           <div
             className={`w-full max-w-lg overflow-hidden rounded-[28px] border shadow-[0_30px_100px_rgba(0,0,0,0.5)] ${
               isDark
-                ? "border-white/[0.08] bg-[#08100d] text-white"
-                : "border-slate-200 bg-white text-slate-900"
+                ? "border-white/[0.08] bg-[var(--erp-tone-0c090f)] text-white"
+                : "border-slate-200 bg-card text-slate-900"
             }`}
           >
             <div
@@ -6478,7 +6478,7 @@ export default function PosOutletPage() {
                             value={manualDurationMinutes}
                             onChange={(e) => setManualDurationMinutes(e.target.value)}
                             className={`w-full rounded-xl border py-3 pl-9 pr-3 text-xs font-black outline-none ${
-                              isDark ? "border-white/[0.07] bg-white/[0.025] text-white" : "border-slate-200 bg-white text-slate-900"
+                              isDark ? "border-white/[0.07] bg-white/[0.025] text-white" : "border-slate-200 bg-card text-slate-900"
                             }`}
                           />
                         </div>
@@ -6571,7 +6571,7 @@ export default function PosOutletPage() {
                         className={`w-full rounded-xl border px-4 py-3.5 text-xs font-bold outline-none ${
                           isDark
                             ? "border-white/[0.07] bg-white/[0.025] text-white placeholder:text-slate-600"
-                            : "border-slate-200 bg-white placeholder:text-slate-400"
+                            : "border-slate-200 bg-card placeholder:text-slate-400"
                         }`}
                       />
                     </div>
@@ -6589,7 +6589,7 @@ export default function PosOutletPage() {
                         className={`w-full rounded-xl border px-4 py-3.5 text-xs font-black outline-none ${
                           isDark
                             ? "border-white/[0.07] bg-white/[0.025]"
-                            : "border-slate-200 bg-white"
+                            : "border-slate-200 bg-card"
                         }`}
                       />
                     </div>
@@ -6609,7 +6609,7 @@ export default function PosOutletPage() {
                           onChange={(e) => setManualDurationMinutes(e.target.value)}
                           placeholder="100"
                           className={`w-full rounded-xl border px-4 py-3 text-sm font-black outline-none ${
-                            isDark ? "border-white/[0.07] bg-white/[0.025] text-white" : "border-slate-200 bg-white text-slate-900"
+                            isDark ? "border-white/[0.07] bg-white/[0.025] text-white" : "border-slate-200 bg-card text-slate-900"
                           }`}
                         />
                         <div className="mt-1 text-[7px] text-slate-500">Bisa diisi sesuai durasi promo / operasional meja.</div>
@@ -6639,7 +6639,7 @@ export default function PosOutletPage() {
                               ? "border-red-400/30 bg-red-500 text-white"
                               : isDark
                               ? "border-white/[0.06] bg-white/[0.02] text-slate-400 hover:text-white"
-                              : "border-slate-200 bg-white text-slate-500"
+                              : "border-slate-200 bg-card text-slate-500"
                           }`}
                         >
                           <div className="text-[8px] font-black">
@@ -6716,8 +6716,8 @@ export default function PosOutletPage() {
         const deliveredQty = sessionRefills.filter((item) => item.status === "DISERAHKAN").reduce((sum, item) => sum + item.qty, 0);
         return (
           <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md">
-            <div className={`flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[30px] border shadow-[0_30px_120px_rgba(0,0,0,0.55)] ${isDark ? "border-white/[0.08] bg-[#08100e] text-white" : "border-slate-200 bg-white text-slate-900"}`}>
-              <div className={`relative shrink-0 overflow-hidden border-b px-5 py-5 ${isDark ? "border-white/[0.06] bg-gradient-to-br from-amber-950/40 via-[#0b1512] to-[#08100e]" : "border-slate-100 bg-gradient-to-br from-amber-50 to-white"}`}>
+            <div className={`flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[30px] border shadow-[0_30px_120px_rgba(0,0,0,0.55)] ${isDark ? "border-white/[0.08] bg-[var(--erp-tone-0c090f)] text-white" : "border-slate-200 bg-card text-slate-900"}`}>
+              <div className={`relative shrink-0 overflow-hidden border-b px-5 py-5 ${isDark ? "border-white/[0.06] bg-gradient-to-br from-amber-950/40 via-[var(--erp-tone-100d13)] to-[var(--erp-tone-0c090f)]" : "border-slate-100 bg-gradient-to-br from-amber-50 to-white"}`}>
                 <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-amber-400/[0.08] blur-3xl" />
                 <div className="relative flex items-start justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-3">
@@ -6756,13 +6756,13 @@ export default function PosOutletPage() {
                   <div className="grid gap-5 lg:grid-cols-[1.55fr_0.85fr]">
                     <div className="min-w-0">
                       <div className="mb-3 flex items-center justify-between gap-3"><div><div className="text-[8px] font-black uppercase tracking-[0.2em] text-amber-400">STEP 2 · PILIH ITEM</div><div className="mt-1 text-xs font-black">Item refill tersedia</div></div><div className="rounded-xl bg-emerald-400/10 px-2.5 py-1.5 text-[7px] font-black text-emerald-300">{availableRefillMenus.length} ITEM</div></div>
-                      <div className="relative mb-3"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" /><input value={refillSearch} onChange={(e) => setRefillSearch(e.target.value)} placeholder="Cari daging / menu..." className={`w-full rounded-2xl border py-3 pl-10 pr-4 text-xs font-bold outline-none ${isDark ? "border-white/[0.07] bg-white/[0.025] text-white placeholder:text-slate-600" : "border-slate-200 bg-white text-slate-900 placeholder:text-slate-400"}`} /></div>
+                      <div className="relative mb-3"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" /><input value={refillSearch} onChange={(e) => setRefillSearch(e.target.value)} placeholder="Cari daging / menu..." className={`w-full rounded-2xl border py-3 pl-10 pr-4 text-xs font-bold outline-none ${isDark ? "border-white/[0.07] bg-white/[0.025] text-white placeholder:text-slate-600" : "border-slate-200 bg-card text-slate-900 placeholder:text-slate-400"}`} /></div>
                       <div className="mb-4 flex gap-2 overflow-x-auto pb-1"><button type="button" onClick={() => setRefillCategory("ALL")} className={`shrink-0 rounded-full px-3 py-2 text-[7px] font-black uppercase tracking-wider ${refillCategory === "ALL" ? "bg-amber-400 text-black" : "bg-white/[0.04] text-slate-500"}`}>Semua</button>{refillCategories.map((cat) => <button type="button" key={cat} onClick={() => setRefillCategory(cat)} className={`shrink-0 rounded-full px-3 py-2 text-[7px] font-black uppercase tracking-wider ${refillCategory === cat ? "bg-amber-400 text-black" : "bg-white/[0.04] text-slate-500"}`}>{cat}</button>)}</div>
                       <div className="grid max-h-[54vh] grid-cols-2 gap-3 overflow-auto pr-1 sm:grid-cols-3">
                         {availableRefillMenus.map((menu) => {
                           const selected = refillMenuId === menu.menuId;
                           const priorQty = sessionRefills.filter((r) => r.menuId === menu.menuId && r.status === "DISERAHKAN").reduce((sum, r) => sum + r.qty, 0);
-                          return <button type="button" key={menu.menuId} onClick={() => setRefillMenuId(menu.menuId)} className={`group overflow-hidden rounded-[22px] border text-left transition ${selected ? "border-amber-400/60 bg-amber-400/[0.08] ring-2 ring-amber-400/10" : isDark ? "border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04]" : "border-slate-200 bg-white hover:border-slate-300"}`}>
+                          return <button type="button" key={menu.menuId} onClick={() => setRefillMenuId(menu.menuId)} className={`group overflow-hidden rounded-[22px] border text-left transition ${selected ? "border-amber-400/60 bg-amber-400/[0.08] ring-2 ring-amber-400/10" : isDark ? "border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04]" : "border-slate-200 bg-card hover:border-slate-300"}`}>
                             <div className="relative aspect-[1.35/1] overflow-hidden bg-slate-900/20">{menu.image ? <img src={menu.image} alt={menu.name} className="h-full w-full object-cover transition duration-300 group-hover:scale-105" /> : <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-500/10 to-transparent"><Drumstick className="h-9 w-9 text-amber-300/60" /></div>}<div className="absolute left-2 top-2 rounded-full bg-black/65 px-2 py-1 text-[6px] font-black text-white backdrop-blur">STOCK {menu.stock}</div>{selected && <div className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-black"><CheckCircle2 className="h-4 w-4" /></div>}</div>
                             <div className="p-3"><div className="truncate text-[9px] font-black">{menu.name}</div><div className="mt-1 truncate text-[7px] text-slate-500">{menu.category || "Menu AYCE"}</div><div className="mt-2 flex items-center justify-between"><span className="text-[6px] font-black uppercase text-amber-300">INCLUDED AYCE</span><span className="text-[6px] text-slate-600">Refill {priorQty}×</span></div></div>
                           </button>;
@@ -6775,7 +6775,7 @@ export default function PosOutletPage() {
                         <div className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-500">REQUEST PREVIEW</div>
                         {selectedRefillMenu ? <>
                           <div className="mt-4 flex gap-3"><div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-slate-900/20">{selectedRefillMenu.image ? <img src={selectedRefillMenu.image} alt={selectedRefillMenu.name} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center"><Drumstick className="h-6 w-6 text-amber-300/60" /></div>}</div><div className="min-w-0"><div className="truncate text-sm font-black">{selectedRefillMenu.name}</div><div className="mt-1 text-[7px] text-slate-500">Stock tersedia: {selectedRefillMenu.stock}</div><div className="mt-1 text-[7px] font-black text-amber-300">AYCE · Rp0</div></div></div>
-                          <div className="mt-5"><div className="mb-2 text-[7px] font-black uppercase tracking-wider text-slate-500">JUMLAH REFILL</div><div className="flex items-center gap-2"><button type="button" onClick={() => setRefillQty(String(Math.max(1, Number(refillQty || 1) - 1)))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.025]"><Minus className="h-4 w-4" /></button><input type="number" min="1" max={Math.max(1, Number(selectedRefillMenu.stock || 1))} value={refillQty} onChange={(e) => setRefillQty(e.target.value)} className={`h-11 flex-1 rounded-xl border px-3 text-center text-base font-black outline-none ${isDark ? "border-white/[0.07] bg-white/[0.025]" : "border-slate-200 bg-white"}`} /><button type="button" onClick={() => setRefillQty(String(Math.min(Number(selectedRefillMenu.stock || 1), Number(refillQty || 1) + 1)))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.025]"><Plus className="h-4 w-4" /></button></div><div className="mt-2 flex gap-2">{[1,2,3,5].map((n) => <button type="button" key={n} onClick={() => setRefillQty(String(Math.min(Number(selectedRefillMenu.stock || 1), n)))} className={`flex-1 rounded-lg py-2 text-[7px] font-black ${Number(refillQty) === n ? "bg-amber-400 text-black" : "bg-white/[0.04] text-slate-500"}`}>×{n}</button>)}</div></div>
+                          <div className="mt-5"><div className="mb-2 text-[7px] font-black uppercase tracking-wider text-slate-500">JUMLAH REFILL</div><div className="flex items-center gap-2"><button type="button" onClick={() => setRefillQty(String(Math.max(1, Number(refillQty || 1) - 1)))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.025]"><Minus className="h-4 w-4" /></button><input type="number" min="1" max={Math.max(1, Number(selectedRefillMenu.stock || 1))} value={refillQty} onChange={(e) => setRefillQty(e.target.value)} className={`h-11 flex-1 rounded-xl border px-3 text-center text-base font-black outline-none ${isDark ? "border-white/[0.07] bg-white/[0.025]" : "border-slate-200 bg-card"}`} /><button type="button" onClick={() => setRefillQty(String(Math.min(Number(selectedRefillMenu.stock || 1), Number(refillQty || 1) + 1)))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.025]"><Plus className="h-4 w-4" /></button></div><div className="mt-2 flex gap-2">{[1,2,3,5].map((n) => <button type="button" key={n} onClick={() => setRefillQty(String(Math.min(Number(selectedRefillMenu.stock || 1), n)))} className={`flex-1 rounded-lg py-2 text-[7px] font-black ${Number(refillQty) === n ? "bg-amber-400 text-black" : "bg-white/[0.04] text-slate-500"}`}>×{n}</button>)}</div></div>
                           <div className="mt-4 rounded-2xl border border-amber-400/10 bg-amber-400/[0.05] p-3 text-[7px] leading-relaxed text-slate-400"><span className="font-black text-amber-300">PENDING:</span> belum masuk consumption. Setelah daging benar-benar diberikan ke customer, staff wajib menekan <b className="text-emerald-300">Tandai Diserahkan</b>.</div>
                           <button type="button" onClick={submitAyceRefillRequest} className="mt-4 w-full rounded-2xl bg-amber-400 py-3.5 text-[8px] font-black uppercase tracking-wider text-black shadow-lg shadow-amber-950/20">Kirim Request · ×{Math.max(1, Number(refillQty || 1))}</button>
                         </> : <div className="py-12 text-center"><Package className="mx-auto h-9 w-9 text-slate-600" /><div className="mt-3 text-[9px] font-black text-slate-500">Pilih item refill</div><div className="mt-1 text-[7px] text-slate-600">Klik kartu daging/menu di sebelah kiri</div></div>}
@@ -6800,15 +6800,15 @@ export default function PosOutletPage() {
           <div
             className={`w-full max-w-[520px] overflow-hidden rounded-[28px] border shadow-[0_30px_100px_rgba(0,0,0,0.5)] ${
               isDark
-                ? "border-white/[0.08] bg-[#0a110e] text-white"
-                : "border-slate-200 bg-white text-slate-900"
+                ? "border-white/[0.08] bg-[var(--erp-tone-0e0b10)] text-white"
+                : "border-slate-200 bg-card text-slate-900"
             }`}
           >
             {/* PAYMENT HEADER */}
             <div
               className={`relative overflow-hidden border-b px-5 py-4 ${
                 isDark
-                  ? "border-white/[0.06] bg-gradient-to-br from-emerald-950/60 to-[#0a110e]"
+                  ? "border-white/[0.06] bg-gradient-to-br from-emerald-950/60 to-[var(--erp-tone-0e0b10)]"
                   : "border-slate-100 bg-slate-50"
               }`}
             >
@@ -7003,7 +7003,7 @@ export default function PosOutletPage() {
                       className={`w-full rounded-xl border px-4 py-3 text-xs outline-none transition ${
                         isDark
                           ? "border-white/[0.07] bg-white/[0.025] text-white placeholder:text-slate-600 focus:border-emerald-400/30"
-                          : "border-slate-200 bg-white placeholder:text-slate-400 focus:border-emerald-300"
+                          : "border-slate-200 bg-card placeholder:text-slate-400 focus:border-emerald-300"
                       }`}
                     />
                   </div>
@@ -7026,7 +7026,7 @@ export default function PosOutletPage() {
                     className={`w-full rounded-xl border px-4 py-3 text-xs outline-none ${
                       isDark
                         ? "border-white/[0.07] bg-white/[0.025]"
-                        : "border-slate-200 bg-white"
+                        : "border-slate-200 bg-card"
                     }`}
                   />
 
@@ -7044,7 +7044,7 @@ export default function PosOutletPage() {
                     className={`w-full rounded-xl border px-4 py-3 text-xs outline-none ${
                       isDark
                         ? "border-white/[0.07] bg-white/[0.025]"
-                        : "border-slate-200 bg-white"
+                        : "border-slate-200 bg-card"
                     }`}
                   />
                 </div>
@@ -7174,7 +7174,7 @@ export default function PosOutletPage() {
       ====================================================== */}
       {reportOpen && (
         <div className="fixed inset-0 z-[145] flex items-center justify-center bg-black/85 p-3 backdrop-blur-md">
-          <div className={`flex max-h-[95vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-[28px] border shadow-[0_30px_100px_rgba(0,0,0,0.6)] ${isDark ? "border-white/[0.08] bg-[#08100d] text-white" : "border-slate-200 bg-white text-slate-900"}`}>
+          <div className={`flex max-h-[95vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-[28px] border shadow-[0_30px_100px_rgba(0,0,0,0.6)] ${isDark ? "border-white/[0.08] bg-[var(--erp-tone-0c090f)] text-white" : "border-slate-200 bg-card text-slate-900"}`}>
             <div className={`report-no-print border-b px-5 py-4 ${isDark ? "border-white/[0.06] bg-gradient-to-r from-emerald-950/40 to-transparent" : "border-slate-100 bg-slate-50"}`}>
               <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
                 <div>
@@ -7183,7 +7183,7 @@ export default function PosOutletPage() {
                   <div className="mt-1 text-[8px] text-slate-500">Penjualan, pembayaran, pax, staff, dan pemakaian bahan aktual dari StockCard POS_OUT.</div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className={`flex items-center gap-2 rounded-xl border px-3 py-2 ${isDark ? "border-white/[0.07] bg-white/[0.025]" : "border-slate-200 bg-white"}`}>
+                  <label className={`flex items-center gap-2 rounded-xl border px-3 py-2 ${isDark ? "border-white/[0.07] bg-white/[0.025]" : "border-slate-200 bg-card"}`}>
                     <span className="text-[7px] font-black uppercase tracking-wider text-slate-500">Tanggal</span>
                     <input
                       type="date"
@@ -7196,7 +7196,7 @@ export default function PosOutletPage() {
                     <RefreshCw className={`h-3.5 w-3.5 ${reportStockLoading ? "animate-spin" : ""}`} />
                     Refresh
                   </button>
-                  <button type="button" onClick={copyWhatsappReport} className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-[8px] font-black uppercase tracking-wider transition ${reportCopied ? "border-emerald-400/30 bg-emerald-400/15 text-emerald-300" : isDark ? "border-white/[0.07] bg-white/[0.025] text-slate-300 hover:border-emerald-400/20 hover:text-emerald-300" : "border-slate-200 bg-white text-slate-600 hover:border-emerald-200 hover:text-emerald-600"}`}>
+                  <button type="button" onClick={copyWhatsappReport} className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-[8px] font-black uppercase tracking-wider transition ${reportCopied ? "border-emerald-400/30 bg-emerald-400/15 text-emerald-300" : isDark ? "border-white/[0.07] bg-white/[0.025] text-slate-300 hover:border-emerald-400/20 hover:text-emerald-300" : "border-slate-200 bg-card text-slate-600 hover:border-emerald-200 hover:text-emerald-600"}`}>
                     <Copy className="h-3.5 w-3.5" />
                     {reportCopied ? "Tersalin" : "Salin"}
                   </button>
@@ -7204,17 +7204,17 @@ export default function PosOutletPage() {
                     <MessageCircle className="h-3.5 w-3.5" />
                     WhatsApp
                   </button>
-                  <button type="button" onClick={downloadPdfReport} className="inline-flex items-center gap-2 rounded-xl bg-[#18352D] px-3 py-2 text-[8px] font-black uppercase tracking-wider text-white shadow-lg shadow-emerald-950/20 hover:bg-[#23483e]">
+                  <button type="button" onClick={downloadPdfReport} className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-3 py-2 text-[8px] font-black uppercase tracking-wider text-white shadow-lg shadow-emerald-950/20 hover:bg-[var(--erp-tone-372942)]">
                     <Download className="h-3.5 w-3.5" />
                     PDF
                   </button>
-                  <button type="button" onClick={() => setReportOpen(false)} className={`flex h-9 w-9 items-center justify-center rounded-xl border ${isDark ? "border-white/[0.07] bg-white/[0.025] text-slate-400" : "border-slate-200 bg-white text-slate-500"}`}>
+                  <button type="button" onClick={() => setReportOpen(false)} className={`flex h-9 w-9 items-center justify-center rounded-xl border ${isDark ? "border-white/[0.07] bg-white/[0.025] text-slate-400" : "border-slate-200 bg-card text-slate-500"}`}>
                     <X className="h-4 w-4" />
                   </button>
                 </div>
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                <div className={`flex items-center gap-1 rounded-xl border p-1 ${isDark ? "border-white/[0.06] bg-white/[0.02]" : "border-slate-200 bg-white"}`}>
+                <div className={`flex items-center gap-1 rounded-xl border p-1 ${isDark ? "border-white/[0.06] bg-white/[0.02]" : "border-slate-200 bg-card"}`}>
                   {[['TODAY', 'Tanggal Dipilih'], ['ALL', 'Semua Sales']].map(([key, label]) => (
                     <button key={key} type="button" onClick={() => setReportRange(key as "TODAY" | "ALL")} className={`rounded-lg px-3 py-2 text-[8px] font-black ${reportRange === key ? "bg-emerald-500 text-white" : "text-slate-500 hover:text-emerald-500"}`}>{label}</button>
                   ))}
@@ -7251,7 +7251,7 @@ export default function PosOutletPage() {
                   ['AYCE TX', String(reportAyceTransactions)],
                   ['HPP BAHAN', money(reportConsumptionHpp)],
                 ].map(([label,value]) => (
-                  <div key={label} className={`rounded-2xl border p-3 ${isDark ? "border-white/[0.06] bg-white/[0.02]" : "border-slate-200 bg-white"}`}>
+                  <div key={label} className={`rounded-2xl border p-3 ${isDark ? "border-white/[0.06] bg-white/[0.02]" : "border-slate-200 bg-card"}`}>
                     <div className="text-[7px] font-black text-slate-500">{label}</div>
                     <div className="mt-1 text-sm font-black">{value}</div>
                   </div>
@@ -7265,7 +7265,7 @@ export default function PosOutletPage() {
                 </div>
                 <div className="overflow-auto">
                   <table className="w-full min-w-[650px] text-[9px]">
-                    <thead className={`${isDark ? "bg-[#101a16] text-slate-500" : "bg-slate-100 text-slate-500"}`}>
+                    <thead className={`${isDark ? "bg-[var(--erp-tone-151218)] text-slate-500" : "bg-slate-100 text-slate-500"}`}>
                       <tr>
                         <th className="p-3 text-left">Nama Paket</th>
                         <th className="p-3 text-right">Qty Paket</th>
@@ -7306,7 +7306,7 @@ export default function PosOutletPage() {
                   )}
                   <div className="max-h-[330px] overflow-auto">
                     <table className="w-full text-[9px]">
-                      <thead className="sticky top-0 z-10 bg-slate-100/95 text-slate-500 dark:bg-[#101a16]/95"><tr><th className="p-3 text-left">#</th><th className="p-3 text-left">Bahan</th><th className="p-3 text-left">Unit</th><th className="p-3 text-right">Stock Awal</th><th className="p-3 text-right">Pemakaian</th><th className="p-3 text-right">Stock Akhir</th><th className="p-3 text-left">Base Unit</th><th className="p-3 text-right">Konversi</th><th className="p-3 text-right">HPP</th></tr></thead>
+                      <thead className="sticky top-0 z-10 bg-slate-100/95 text-slate-500 dark:bg-[var(--erp-tone-151218)]/95"><tr><th className="p-3 text-left">#</th><th className="p-3 text-left">Bahan</th><th className="p-3 text-left">Unit</th><th className="p-3 text-right">Stock Awal</th><th className="p-3 text-right">Pemakaian</th><th className="p-3 text-right">Stock Akhir</th><th className="p-3 text-left">Base Unit</th><th className="p-3 text-right">Konversi</th><th className="p-3 text-right">HPP</th></tr></thead>
                       <tbody>
                         {reportStockLoading ? (
                           <tr><td colSpan={9} className="p-8 text-center text-slate-500">Mengambil StockCard POS_OUT...</td></tr>
@@ -7337,7 +7337,7 @@ export default function PosOutletPage() {
                   <div className={`border-b px-4 py-3 ${isDark ? "border-white/[0.06]" : "border-slate-100"}`}><div className="text-[9px] font-black uppercase">REKAP STAFF</div><div className="text-[7px] text-slate-500">Staff yang melakukan / mencatat transaksi pada laporan</div></div>
                   <div className="max-h-[330px] overflow-auto">
                     <table className="w-full text-[9px]">
-                      <thead className="sticky top-0 z-10 bg-slate-100/95 text-slate-500 dark:bg-[#101a16]/95"><tr><th className="p-3 text-left">Staff</th><th className="p-3 text-right">Tx</th><th className="p-3 text-right">Qty</th><th className="p-3 text-right">Omzet</th></tr></thead>
+                      <thead className="sticky top-0 z-10 bg-slate-100/95 text-slate-500 dark:bg-[var(--erp-tone-151218)]/95"><tr><th className="p-3 text-left">Staff</th><th className="p-3 text-right">Tx</th><th className="p-3 text-right">Qty</th><th className="p-3 text-right">Omzet</th></tr></thead>
                       <tbody>{reportStaffSummary.map((staff) => (
                         <tr key={staff.staff} className={`border-t ${isDark ? "border-white/[0.05]" : "border-slate-100"}`}><td className="p-3 font-bold">{staff.staff}</td><td className="p-3 text-right">{staff.transactions}</td><td className="p-3 text-right">{staff.items}</td><td className="p-3 text-right font-black text-emerald-400">{money(staff.total)}</td></tr>
                       ))}</tbody>
@@ -7362,7 +7362,7 @@ export default function PosOutletPage() {
                     <div className="mt-2 text-lg font-black text-amber-400">{money(reportMeatHpp)}</div>
                     <div className="mt-1 text-[8px] text-slate-500">Ratio {reportMeatFoodCostRatio.toFixed(2)}% terhadap Net Sales</div>
                   </div>
-                  <div className={`rounded-2xl border p-4 ${isDark ? "border-white/[0.06] bg-white/[0.02]" : "border-slate-100 bg-white"}`}>
+                  <div className={`rounded-2xl border p-4 ${isDark ? "border-white/[0.06] bg-white/[0.02]" : "border-slate-100 bg-card"}`}>
                     <div className="text-[7px] font-black uppercase text-slate-500">NET SALES</div>
                     <div className="mt-2 text-lg font-black">{money(reportNetSales)}</div>
                     <div className="mt-1 text-[8px] text-slate-500">{reportSales.length} transaksi</div>
@@ -7391,7 +7391,7 @@ export default function PosOutletPage() {
                       return (
                         <div
                           key={item.category}
-                          className={`rounded-2xl border p-3.5 ${isDark ? "border-white/[0.05] bg-white/[0.018]" : "border-slate-100 bg-white"}`}
+                          className={`rounded-2xl border p-3.5 ${isDark ? "border-white/[0.05] bg-white/[0.018]" : "border-slate-100 bg-card"}`}
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
@@ -7525,7 +7525,7 @@ export default function PosOutletPage() {
                 </div>
                 <div className="overflow-auto">
                   <table className="w-full min-w-[1200px] text-[9px]">
-                    <thead className="bg-slate-100 text-slate-500 dark:bg-[#101a16]"><tr><th className="p-3 text-left">Tanggal</th><th className="p-3 text-left">No. Transaksi</th><th className="p-3 text-left">Staff</th><th className="p-3 text-left">Tipe</th><th className="p-3 text-left">Meja / Pax</th><th className="p-3 text-left">Item</th><th className="p-3 text-left">Metode</th><th className="p-3 text-right">Diskon</th><th className="p-3 text-right">Service</th><th className="p-3 text-right">PPN</th><th className="p-3 text-right">Total</th></tr></thead>
+                    <thead className="bg-slate-100 text-slate-500 dark:bg-[var(--erp-tone-151218)]"><tr><th className="p-3 text-left">Tanggal</th><th className="p-3 text-left">No. Transaksi</th><th className="p-3 text-left">Staff</th><th className="p-3 text-left">Tipe</th><th className="p-3 text-left">Meja / Pax</th><th className="p-3 text-left">Item</th><th className="p-3 text-left">Metode</th><th className="p-3 text-right">Diskon</th><th className="p-3 text-right">Service</th><th className="p-3 text-right">PPN</th><th className="p-3 text-right">Total</th></tr></thead>
                     <tbody>{reportSales.map((sale) => {
                       const itemsText = (sale.items || []).map((item) => `${item.menu?.name || item.barang?.name || `Item #${item.id}`} ×${item.qty}`).join(", ") || (sale.ayce ? `Paket AYCE${sale.packageName ? ` — ${sale.packageName}` : sale.packageKey ? ` — ${sale.packageKey}` : ""}` : "Tidak ada item");
                       return (
@@ -7555,7 +7555,7 @@ export default function PosOutletPage() {
                 </div>
                 <div className="max-h-[360px] overflow-auto">
                   <table className="w-full min-w-[950px] text-[9px]">
-                    <thead className="sticky top-0 z-10 bg-slate-100 text-slate-500 dark:bg-[#101a16]"><tr><th className="p-3 text-left">Waktu</th><th className="p-3 text-left">Referensi</th><th className="p-3 text-left">Bahan</th><th className="p-3 text-right">Qty Out</th><th className="p-3 text-left">Unit</th><th className="p-3 text-right">HPP / Unit</th><th className="p-3 text-right">Total HPP</th></tr></thead>
+                    <thead className="sticky top-0 z-10 bg-slate-100 text-slate-500 dark:bg-[var(--erp-tone-151218)]"><tr><th className="p-3 text-left">Waktu</th><th className="p-3 text-left">Referensi</th><th className="p-3 text-left">Bahan</th><th className="p-3 text-right">Qty Out</th><th className="p-3 text-left">Unit</th><th className="p-3 text-right">HPP / Unit</th><th className="p-3 text-right">Total HPP</th></tr></thead>
                     <tbody>{reportStockUsage.filter((row) => row.barang && reportIsMeat(row.barang.name, row.barang.code)).map((row) => (
                       <tr key={row.id} className={`border-t ${isDark ? "border-white/[0.05]" : "border-slate-100"}`}>
                         <td className="p-3 text-slate-500">{new Date(row.trxDate).toLocaleString("id-ID")}</td>
@@ -7583,8 +7583,8 @@ export default function PosOutletPage() {
           <div
             className={`flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] border shadow-[0_30px_100px_rgba(0,0,0,0.5)] ${
               isDark
-                ? "border-white/[0.08] bg-[#08100d] text-white"
-                : "border-slate-200 bg-white"
+                ? "border-white/[0.08] bg-[var(--erp-tone-0c090f)] text-white"
+                : "border-slate-200 bg-card"
             }`}
           >
             {/* HEADER */}
@@ -7645,7 +7645,7 @@ export default function PosOutletPage() {
                 className={`relative rounded-xl border ${
                   isDark
                     ? "border-white/[0.07] bg-white/[0.025]"
-                    : "border-slate-200 bg-white"
+                    : "border-slate-200 bg-card"
                 }`}
               >
                 <Search className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
@@ -7804,7 +7804,7 @@ export default function PosOutletPage() {
               <div
                 className={`max-h-[45vh] overflow-auto border-t p-5 ${
                   isDark
-                    ? "border-white/[0.06] bg-[#0a120f]"
+                    ? "border-white/[0.06] bg-[var(--erp-tone-0e0b11)]"
                     : "border-slate-100 bg-slate-50"
                 }`}
               >
@@ -7865,7 +7865,7 @@ export default function PosOutletPage() {
                         className={`rounded-xl border p-3 ${
                           isDark
                             ? "border-white/[0.06] bg-white/[0.02]"
-                            : "border-slate-200 bg-white"
+                            : "border-slate-200 bg-card"
                         }`}
                       >
                         <div className="text-[7px] font-bold uppercase tracking-wider text-slate-500">
@@ -7981,8 +7981,8 @@ export default function PosOutletPage() {
           <div
             className={`max-h-[88vh] w-full max-w-3xl overflow-hidden rounded-[28px] border shadow-[0_30px_100px_rgba(0,0,0,0.5)] ${
               isDark
-                ? "border-white/[0.08] bg-[#08100d] text-white"
-                : "border-slate-200 bg-white"
+                ? "border-white/[0.08] bg-[var(--erp-tone-0c090f)] text-white"
+                : "border-slate-200 bg-card"
             }`}
           >
             <div
@@ -8038,7 +8038,7 @@ export default function PosOutletPage() {
                       className={`mb-2.5 rounded-2xl border p-4 transition ${
                         isDark
                           ? "border-white/[0.06] bg-white/[0.018] hover:bg-white/[0.03]"
-                          : "border-slate-200 bg-white hover:bg-slate-50"
+                          : "border-slate-200 bg-card hover:bg-slate-50"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-3">
@@ -8138,8 +8138,8 @@ export default function PosOutletPage() {
           <div
             className={`w-full max-w-md overflow-hidden rounded-[26px] border shadow-2xl ${
               isDark
-                ? "border-white/[0.08] bg-[#08100d] text-white"
-                : "border-slate-200 bg-white"
+                ? "border-white/[0.08] bg-[var(--erp-tone-0c090f)] text-white"
+                : "border-slate-200 bg-card"
             }`}
           >
             <div className="flex items-center justify-between border-b border-white/[0.06] p-5">
@@ -8205,8 +8205,8 @@ export default function PosOutletPage() {
           RECEIPT — 80 MM THERMAL
       ====================================================== */}
       {receiptOpen && receiptSale && (
-        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-[#080d0c]/90 p-3 backdrop-blur-md">
-          <div className="flex max-h-[94vh] w-full max-w-[430px] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#111a18] shadow-[0_30px_100px_rgba(0,0,0,0.65)]">
+        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-[var(--erp-tone-0b090c)]/90 p-3 backdrop-blur-md">
+          <div className="flex max-h-[94vh] w-full max-w-[430px] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[var(--erp-tone-161318)] shadow-[0_30px_100px_rgba(0,0,0,0.65)]">
             <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4 text-white">
               <div>
                 <div className="text-[8px] font-black uppercase tracking-[0.24em] text-emerald-400">
@@ -8229,10 +8229,10 @@ export default function PosOutletPage() {
               </button>
             </div>
 
-            <div className="min-h-0 overflow-y-auto bg-[#e9eeeb] px-3 py-5 sm:px-5">
+            <div className="min-h-0 overflow-y-auto bg-[var(--erp-panel-tone-eceaed)] px-3 py-5 sm:px-5">
               <div
                 id="pos-receipt"
-                className="receipt-paper mx-auto w-full max-w-[80mm] bg-white px-[6mm] py-[7mm] text-[#202927] shadow-[0_8px_28px_rgba(15,23,42,0.16)]"
+                className="receipt-paper mx-auto w-full max-w-[80mm] bg-card px-[6mm] py-[7mm] text-[#252227] shadow-[0_8px_28px_rgba(15,23,42,0.16)]"
               >
                 <div className="text-center">
                   {isGangnam && (
@@ -8243,20 +8243,20 @@ export default function PosOutletPage() {
                   <div className="mt-1 text-[23px] font-black leading-none tracking-[-0.055em]">
                     {isGangnam ? "Gangnam BBQ" : "MGB POS"}
                   </div>
-                  <div className="mt-1.5 text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#737d79]">
+                  <div className="mt-1.5 text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#7C747B]">
                     {isGangnam ? "Korean Grill Restaurant" : "Outlet Cashier"}
                   </div>
-                  <div className="mt-2 text-[10px] font-semibold text-[#4d5955]">
+                  <div className="mt-2 text-[10px] font-semibold text-[#534F57]">
                     {receiptSale.outlet?.name || selectedOutlet?.name || "Outlet"}
                   </div>
                   <div className="mx-auto mt-4 h-px w-full border-t border-dashed border-[#9ca7a2]" />
-                  <div className="mt-3 text-[9px] font-black uppercase tracking-[0.2em] text-[#69736f]">
+                  <div className="mt-3 text-[9px] font-black uppercase tracking-[0.2em] text-[#726A71]">
                     Payment Receipt
                   </div>
                   <div className="mt-1 text-[12px] font-black tracking-wide">
                     {receiptSale.number}
                   </div>
-                  <div className="mt-1 text-[9px] text-[#69736f]">
+                  <div className="mt-1 text-[9px] text-[#726A71]">
                     {new Date(receiptSale.saleDate).toLocaleString("id-ID", {
                       day: "2-digit",
                       month: "long",
@@ -8317,19 +8317,19 @@ export default function PosOutletPage() {
 
                 <div className="mt-4 border-t border-dashed border-[#aeb9b4] pt-3 text-[9px]">
                   <div className="flex justify-between py-1">
-                    <span className="text-[#69736f]">Subtotal</span>
+                    <span className="text-[#726A71]">Subtotal</span>
                     <b>{money(Math.max(0, Number(receiptSale.total || 0) - Number(receiptSale.serviceCharge || 0) - Number(receiptSale.ppn || 0) + Number(receiptSale.discount || 0)))}</b>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#69736f]">Diskon</span>
+                    <span className="text-[#726A71]">Diskon</span>
                     <b>- {money(receiptSale.discount || 0)}</b>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#69736f]">Service (5%)</span>
+                    <span className="text-[#726A71]">Service (5%)</span>
                     <b>{money(receiptSale.serviceCharge || 0)}</b>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#69736f]">PPN (10%)</span>
+                    <span className="text-[#726A71]">PPN (10%)</span>
                     <b>{money(receiptSale.ppn || 0)}</b>
                   </div>
                   <div className="mt-2 rounded-lg bg-[#f0f4f1] px-3 py-3">
@@ -8339,15 +8339,15 @@ export default function PosOutletPage() {
                     </div>
                   </div>
                   <div className="mt-3 flex justify-between py-1">
-                    <span className="text-[#69736f]">Metode pembayaran</span>
+                    <span className="text-[#726A71]">Metode pembayaran</span>
                     <b>{receiptSale.paymentMethod || "CASH"}</b>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#69736f]">Bayar</span>
+                    <span className="text-[#726A71]">Bayar</span>
                     <b>{money(receiptSale.paidAmount)}</b>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#69736f]">Kembalian</span>
+                    <span className="text-[#726A71]">Kembalian</span>
                     <b className="text-[#18744f]">{money(receiptSale.changeAmount)}</b>
                   </div>
                 </div>
@@ -8377,7 +8377,7 @@ export default function PosOutletPage() {
               </div>
             </div>
 
-            <div className="grid shrink-0 grid-cols-3 gap-2 border-t border-white/10 bg-[#111a18] p-4">
+            <div className="grid shrink-0 grid-cols-3 gap-2 border-t border-white/10 bg-[var(--erp-tone-161318)] p-4">
               <button
                 type="button"
                 onClick={() => setReceiptOpen(false)}

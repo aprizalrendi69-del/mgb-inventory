@@ -114,7 +114,7 @@ export default function EditEmployeePage() {
 
       </h1>
 
-      <div className="bg-white shadow rounded-lg p-6 space-y-4">
+      <div className="bg-card shadow rounded-lg p-6 space-y-4">
 
         <div>
 

@@ -217,7 +217,7 @@ Desember
 <div className="grid grid-cols-3 gap-5 mb-6">
 
 
-<div className="bg-white shadow p-5 rounded">
+<div className="bg-card shadow p-5 rounded">
 
 Total Hadir
 
@@ -231,7 +231,7 @@ Total Hadir
 
 
 
-<div className="bg-white shadow p-5 rounded">
+<div className="bg-card shadow p-5 rounded">
 
 Sudah Pulang
 
@@ -245,7 +245,7 @@ Sudah Pulang
 
 
 
-<div className="bg-white shadow p-5 rounded">
+<div className="bg-card shadow p-5 rounded">
 
 Belum Pulang
 
@@ -265,7 +265,7 @@ Belum Pulang
 
 
 
-<div className="bg-white shadow rounded overflow-hidden">
+<div className="bg-card shadow rounded overflow-hidden">
 
 
 <table className="w-full">

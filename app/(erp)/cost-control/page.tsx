@@ -1327,7 +1327,7 @@ export default function CostControlPage() {
               rounded-xl
               border
               border-slate-200
-              bg-white
+              bg-card
               px-4
               py-2.5
               text-sm
@@ -1385,7 +1385,7 @@ export default function CostControlPage() {
 
       {/* FILTER */}
 
-      <section className="relative mb-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.07)]">
+      <section className="relative mb-6 overflow-hidden rounded-3xl border border-slate-200 bg-card shadow-[0_18px_55px_rgba(15,23,42,0.07)]">
         <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-300" />
         <div className="border-b border-slate-100 px-5 py-5 md:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -1429,7 +1429,7 @@ export default function CostControlPage() {
                 rounded-xl
                 border
                 border-slate-300
-                bg-white
+                bg-card
                 px-4
                 py-3
                 text-sm
@@ -1483,7 +1483,7 @@ export default function CostControlPage() {
                 rounded-xl
                 border
                 border-slate-300
-                bg-white
+                bg-card
                 px-4
                 py-3
                 text-sm
@@ -1543,7 +1543,7 @@ export default function CostControlPage() {
 
       {/* SALES */}
 
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="mb-6 rounded-2xl border border-slate-200 bg-card p-5 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-semibold text-slate-800">
@@ -1638,7 +1638,7 @@ export default function CostControlPage() {
                         rounded-xl
                         border
                         border-slate-300
-                        bg-white
+                        bg-card
                         py-3
                         pl-10
                         pr-3
@@ -1685,7 +1685,7 @@ export default function CostControlPage() {
             type="button"
             onClick={saveNetSales}
             disabled={savingSales || loading || !data?.outlets?.length}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-5 py-2.5 text-sm font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-card px-5 py-2.5 text-sm font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {savingSales ? "MENYIMPAN..." : "SIMPAN NET SALES"}
           </button>
@@ -1726,7 +1726,7 @@ export default function CostControlPage() {
 
       {/* LEGEND */}
 
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <section className="mb-6 rounded-2xl border border-slate-200 bg-card p-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
             Status Benchmark
@@ -1755,7 +1755,7 @@ export default function CostControlPage() {
       {/* LOADING */}
 
       {!userReady && (
-        <div className="mb-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm font-semibold text-slate-600 shadow-sm">
+        <div className="mb-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-card p-5 text-sm font-semibold text-slate-600 shadow-sm">
           <RefreshCw size={18} className="animate-spin text-emerald-600" />
           Memverifikasi akses Cost Control...
         </div>
@@ -1885,7 +1885,7 @@ export default function CostControlPage() {
                       rounded-2xl
                       border
                       border-slate-200
-                      bg-white
+                      bg-card
                       shadow-sm
                     "
                   >
@@ -2315,7 +2315,7 @@ export default function CostControlPage() {
 
       {userReady && !data &&
         !loading && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-card p-12 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100">
               <Boxes
                 size={27}
@@ -2385,7 +2385,7 @@ function CostGroupTable({
 
       <table className="w-full min-w-[1100px] text-xs">
         <thead>
-          <tr className="border-b border-slate-200 bg-white text-left text-[10px] font-bold uppercase tracking-wide text-slate-500">
+          <tr className="border-b border-slate-200 bg-card text-left text-[10px] font-bold uppercase tracking-wide text-slate-500">
             <th className="px-3 py-3">
               Category
             </th>
@@ -2596,7 +2596,7 @@ function SummaryCard({
         ${
           highlight
             ? "border-emerald-200 bg-emerald-50"
-            : "border-slate-200 bg-white"
+            : "border-slate-200 bg-card"
         }
       `}
     >
@@ -2636,7 +2636,7 @@ function MiniCard({
   value: string;
 }) {
   return (
-    <div className="bg-white p-4">
+    <div className="bg-card p-4">
       <div className="text-[10px] font-bold uppercase text-slate-400">
         {label}
       </div>
@@ -2662,7 +2662,7 @@ function InfoBadge({
   value: string | number;
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm">
+    <div className="rounded-lg border border-slate-200 bg-card px-3 py-2 shadow-sm">
       <div className="text-[9px] font-bold uppercase text-slate-400">
         {label}
       </div>

@@ -1225,7 +1225,7 @@ export default function OutletPurchasePaymentPage() {
     return (
       <div className="min-h-full bg-slate-50 p-4 md:p-6">
         <div className="mx-auto max-w-6xl">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-card shadow-sm">
             <div className="h-1.5 bg-gradient-to-r from-emerald-700 via-green-600 to-emerald-500" />
 
             <div className="flex min-h-[420px] flex-col items-center justify-center px-6 text-center">
@@ -1271,14 +1271,14 @@ export default function OutletPurchasePaymentPage() {
                     : "/outlet/purchase"
                 )
               }
-              className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+              className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
             >
               <IconArrowLeft />
               Kembali
             </button>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-red-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-red-200 bg-card shadow-sm">
             <div className="h-1.5 bg-gradient-to-r from-red-600 to-orange-500" />
 
             <div className="p-6 md:p-10">
@@ -1361,7 +1361,7 @@ export default function OutletPurchasePaymentPage() {
     return (
       <div className="min-h-full bg-slate-50 p-4 md:p-6">
         <div className="mx-auto max-w-4xl">
-          <div className="overflow-hidden rounded-3xl border border-red-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-red-200 bg-card shadow-sm">
             <div className="h-1.5 bg-gradient-to-r from-red-600 to-orange-500" />
 
             <div className="p-7 md:p-10">
@@ -1413,13 +1413,13 @@ export default function OutletPurchasePaymentPage() {
                 `/outlet/purchase/${purchase.id}`
               )
             }
-            className="mb-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+            className="mb-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
           >
             <IconArrowLeft />
             Kembali ke Detail Purchase
           </button>
 
-          <div className="overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-blue-200 bg-card shadow-sm">
             <div className="h-1.5 bg-gradient-to-r from-blue-600 to-cyan-500" />
 
             <div className="bg-gradient-to-br from-blue-50 via-white to-white p-7 md:p-10">
@@ -1446,7 +1446,7 @@ export default function OutletPurchasePaymentPage() {
               </div>
 
               <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                <div className="rounded-2xl border border-slate-200 bg-card p-5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Nomor Purchase
                   </div>
@@ -1489,13 +1489,13 @@ export default function OutletPurchasePaymentPage() {
                 `/outlet/purchase/${purchase.id}`
               )
             }
-            className="mb-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+            className="mb-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
           >
             <IconArrowLeft />
             Kembali ke Detail Purchase
           </button>
 
-          <div className="overflow-hidden rounded-3xl border border-amber-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-amber-200 bg-card shadow-sm">
             <div className="h-1.5 bg-gradient-to-r from-amber-500 to-orange-500" />
 
             <div className="p-7 md:p-10">
@@ -1649,7 +1649,7 @@ export default function OutletPurchasePaymentPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-emerald-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-emerald-200 bg-card shadow-sm">
             <div className="h-1.5 bg-gradient-to-r from-emerald-700 via-green-600 to-emerald-400" />
 
             <div className="border-b border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-white p-7 md:p-8">
@@ -1788,7 +1788,7 @@ export default function OutletPurchasePaymentPage() {
             PREMIUM HEADER
         ================================================= */}
 
-        <div className="mb-6 overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+        <div className="mb-6 overflow-hidden rounded-3xl border border-emerald-100 bg-card shadow-sm">
           <div className="h-1.5 bg-gradient-to-r from-emerald-800 via-green-600 to-emerald-400" />
 
           <div className="p-5 md:p-7">
@@ -1907,7 +1907,7 @@ export default function OutletPurchasePaymentPage() {
         ================================================= */}
 
         {error && (
-          <div className="mb-5 overflow-hidden rounded-2xl border border-red-200 bg-white shadow-sm">
+          <div className="mb-5 overflow-hidden rounded-2xl border border-red-200 bg-card shadow-sm">
             <div className="border-l-4 border-red-500 bg-red-50 px-5 py-4">
               <div className="font-bold text-red-800">
                 Pelunasan gagal
@@ -1921,7 +1921,7 @@ export default function OutletPurchasePaymentPage() {
         )}
 
         {successMessage && (
-          <div className="mb-5 overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm">
+          <div className="mb-5 overflow-hidden rounded-2xl border border-emerald-200 bg-card shadow-sm">
             <div className="border-l-4 border-emerald-500 bg-emerald-50 px-5 py-4">
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 text-emerald-600">
@@ -1959,7 +1959,7 @@ export default function OutletPurchasePaymentPage() {
           <div className="space-y-6">
             {/* PURCHASE INFO */}
 
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm">
               <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-center gap-2">
@@ -1990,7 +1990,7 @@ export default function OutletPurchasePaymentPage() {
               </div>
 
               <div className="grid gap-px bg-slate-100 sm:grid-cols-2">
-                <div className="bg-white p-5">
+                <div className="bg-card p-5">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Nomor Purchase
                   </div>
@@ -2000,7 +2000,7 @@ export default function OutletPurchasePaymentPage() {
                   </div>
                 </div>
 
-                <div className="bg-white p-5">
+                <div className="bg-card p-5">
                   <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     <IconBuilding />
                     Outlet
@@ -2018,7 +2018,7 @@ export default function OutletPurchasePaymentPage() {
                   )}
                 </div>
 
-                <div className="bg-white p-5">
+                <div className="bg-card p-5">
                   <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     <IconUser />
                     Supplier
@@ -2030,7 +2030,7 @@ export default function OutletPurchasePaymentPage() {
                   </div>
                 </div>
 
-                <div className="bg-white p-5">
+                <div className="bg-card p-5">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Status Purchase
                   </div>
@@ -2045,7 +2045,7 @@ export default function OutletPurchasePaymentPage() {
 
             {/* DEBT SUMMARY */}
 
-            <div className="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-emerald-100 bg-card shadow-sm">
               <div className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-white px-5 py-5">
                 <div className="flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
@@ -2106,7 +2106,7 @@ export default function OutletPurchasePaymentPage() {
 
             {/* ITEMS */}
 
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm">
               <div className="border-b border-slate-100 px-5 py-5">
                 <div className="flex items-center justify-between gap-3">
                   <div>
@@ -2245,7 +2245,7 @@ export default function OutletPurchasePaymentPage() {
               onSubmit={
                 handleSubmit
               }
-              className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-md shadow-emerald-950/[0.04]"
+              className="overflow-hidden rounded-3xl border border-emerald-100 bg-card shadow-md shadow-emerald-950/[0.04]"
             >
               {/* FORM HEADER */}
 
@@ -2326,7 +2326,7 @@ export default function OutletPurchasePaymentPage() {
                             className={`group relative rounded-xl border px-3 py-3 text-left transition ${
                               active
                                 ? "border-emerald-500 bg-emerald-50 shadow-sm ring-2 ring-emerald-100"
-                                : "border-slate-200 bg-white hover:border-emerald-200 hover:bg-emerald-50/40"
+                                : "border-slate-200 bg-card hover:border-emerald-200 hover:bg-emerald-50/40"
                             } disabled:cursor-not-allowed disabled:opacity-60`}
                           >
                             {active && (
@@ -2437,7 +2437,7 @@ export default function OutletPurchasePaymentPage() {
                         submitting ||
                         outstanding <= 0
                       }
-                      className="w-full rounded-xl border border-slate-300 bg-white py-3.5 pl-10 pr-4 text-base font-bold text-slate-900 outline-none transition placeholder:text-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 disabled:bg-slate-50"
+                      className="w-full rounded-xl border border-slate-300 bg-card py-3.5 pl-10 pr-4 text-base font-bold text-slate-900 outline-none transition placeholder:text-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 disabled:bg-slate-50"
                       placeholder="0"
                     />
                   </div>
@@ -2478,7 +2478,7 @@ export default function OutletPurchasePaymentPage() {
                     Lunasi Penuh
                   </span>
 
-                  <span className="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-emerald-700 shadow-sm">
+                  <span className="rounded-lg bg-card px-2.5 py-1 text-xs font-bold text-emerald-700 shadow-sm">
                     {formatRupiah(
                       outstanding
                     )}
@@ -2487,7 +2487,7 @@ export default function OutletPurchasePaymentPage() {
 
                 {/* LIVE SUMMARY */}
 
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card">
                   <div className="border-b border-slate-100 bg-slate-50 px-4 py-3">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Payment Summary
@@ -2576,7 +2576,7 @@ export default function OutletPurchasePaymentPage() {
                       submitting
                     }
                     placeholder="Contoh: TRF-00123"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 disabled:bg-slate-50"
+                    className="w-full rounded-xl border border-slate-300 bg-card px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 disabled:bg-slate-50"
                   />
                 </div>
 
@@ -2605,7 +2605,7 @@ export default function OutletPurchasePaymentPage() {
                       disabled={
                         submitting
                       }
-                      className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 disabled:bg-slate-50"
+                      className="w-full rounded-xl border border-slate-300 bg-card py-3 pl-11 pr-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 disabled:bg-slate-50"
                     />
                   </div>
 
@@ -2644,7 +2644,7 @@ export default function OutletPurchasePaymentPage() {
                     }
                     rows={3}
                     placeholder="Keterangan pelunasan..."
-                    className="w-full resize-none rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 disabled:bg-slate-50"
+                    className="w-full resize-none rounded-xl border border-slate-300 bg-card px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 disabled:bg-slate-50"
                   />
                 </div>
 
@@ -2770,7 +2770,7 @@ export default function OutletPurchasePaymentPage() {
                       `/outlet/purchase/${purchase.id}`
                     )
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-600 transition hover:border-slate-400 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-xl border border-slate-300 bg-card px-4 py-3 text-sm font-bold text-slate-600 transition hover:border-slate-400 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Batal
                 </button>

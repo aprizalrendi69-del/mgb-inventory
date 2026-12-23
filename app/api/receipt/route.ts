@@ -544,6 +544,8 @@ export async function POST(req: NextRequest) {
             invoiceNumber,
             invoiceDate: documentDate,
             dueDate,
+            tempoBasis: "PO_DATE",
+            tempoDays,
 
             amount: roundMoney(Number(purchase.total ?? 0)),
             paidAmount: 0,

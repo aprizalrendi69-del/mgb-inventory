@@ -362,15 +362,15 @@ export default function LaporanBarangMasuk() {
   // =====================================================
 
   return (
-    <div className="min-h-full bg-[#F6F9F7] p-4 md:p-6 lg:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f8f7f8)] p-4 md:p-6 lg:p-8">
 
       {/* ================================================= */}
       {/* HERO HEADER */}
       {/* ================================================= */}
 
-      <div className="mb-7 overflow-hidden rounded-3xl border border-[#DCE8E3] bg-white shadow-sm">
+      <div className="mb-7 overflow-hidden rounded-3xl border border-[var(--erp-tone-e2dfe5)] bg-card shadow-sm">
 
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#173A31] via-[#214C40] to-[#315F52] px-6 py-7 md:px-8">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[var(--erp-tone-2a1f32)] via-[var(--erp-tone-382944)] to-[var(--erp-tone-4a3957)] px-6 py-7 md:px-8">
 
           {/* decorative */}
           <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-white/5" />
@@ -447,10 +447,10 @@ export default function LaporanBarangMasuk() {
 
         {/* HERO META */}
 
-        <div className="grid grid-cols-1 divide-y divide-[#E7EEEB] md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-[var(--erp-arb-ebe9ec)] md:grid-cols-3 md:divide-x md:divide-y-0">
 
           <div className="flex items-center gap-3 px-6 py-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EEF5F2] text-[#497F70]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-legacy-7a4e73)]">
               <Receipt size={17} />
             </div>
 
@@ -459,14 +459,14 @@ export default function LaporanBarangMasuk() {
                 Invoice Supplier
               </p>
 
-              <p className="text-sm font-semibold text-[#18352D]">
+              <p className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
                 {totalInvoice.toLocaleString("id-ID")} Invoice
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 px-6 py-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EEF5F2] text-[#497F70]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-legacy-7a4e73)]">
               <Building2 size={17} />
             </div>
 
@@ -475,7 +475,7 @@ export default function LaporanBarangMasuk() {
                 Supplier
               </p>
 
-              <p className="text-sm font-semibold text-[#18352D]">
+              <p className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
                 {new Set(
                   filteredRows.map(
                     (row) => row.supplier
@@ -487,7 +487,7 @@ export default function LaporanBarangMasuk() {
           </div>
 
           <div className="flex items-center gap-3 px-6 py-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EEF5F2] text-[#497F70]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-legacy-7a4e73)]">
               <CalendarDays size={17} />
             </div>
 
@@ -496,7 +496,7 @@ export default function LaporanBarangMasuk() {
                 Periode
               </p>
 
-              <p className="text-sm font-semibold text-[#18352D]">
+              <p className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
                 {startDate || endDate
                   ? `${startDate || "..."} — ${endDate || "..."}`
                   : "Semua tanggal"}
@@ -521,7 +521,7 @@ export default function LaporanBarangMasuk() {
           value={totalTransaksi.toLocaleString("id-ID")}
           description="Nomor penerimaan"
           icon={<PackageCheck size={21} />}
-          iconClass="bg-[#EAF3EF] text-[#497F70]"
+          iconClass="bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]"
         />
 
         {/* QTY */}
@@ -561,18 +561,18 @@ export default function LaporanBarangMasuk() {
       {/* FILTER */}
       {/* ================================================= */}
 
-      <div className="mb-6 overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+      <div className="mb-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-        <div className="border-b border-[#E5ECE9] bg-gradient-to-r from-white to-[#F8FBF9] px-5 py-4 md:px-6">
+        <div className="border-b border-[var(--erp-tone-e9e7ea)] bg-gradient-to-r from-white to-[var(--erp-tone-faf9fa)] px-5 py-4 md:px-6">
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <Search size={19} />
             </div>
 
             <div>
-              <h2 className="font-semibold text-[#18352D]">
+              <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
                 Filter Laporan
               </h2>
 
@@ -593,7 +593,7 @@ export default function LaporanBarangMasuk() {
 
             <div className="lg:col-span-2">
 
-              <label className="mb-1.5 block text-sm font-medium text-[#35564C]">
+              <label className="mb-1.5 block text-sm font-medium text-[var(--erp-arb-473b50)]">
                 Pencarian
               </label>
 
@@ -615,8 +615,8 @@ export default function LaporanBarangMasuk() {
                     w-full
                     rounded-xl
                     border
-                    border-[#DDE9E4]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-e3e0e6)]
+                    bg-[#FBFBFB]
                     py-3
                     pl-10
                     pr-4
@@ -625,10 +625,10 @@ export default function LaporanBarangMasuk() {
                     outline-none
                     transition
                     placeholder:text-gray-400
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-2
-                    focus:ring-[#EAF3EF]
+                    focus:ring-[var(--erp-arb-efedf0)]
                   "
                 />
 
@@ -640,7 +640,7 @@ export default function LaporanBarangMasuk() {
 
             <div>
 
-              <label className="mb-1.5 block text-sm font-medium text-[#35564C]">
+              <label className="mb-1.5 block text-sm font-medium text-[var(--erp-arb-473b50)]">
                 Dari Tanggal
               </label>
 
@@ -663,8 +663,8 @@ export default function LaporanBarangMasuk() {
                     w-full
                     rounded-xl
                     border
-                    border-[#DDE9E4]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-e3e0e6)]
+                    bg-[#FBFBFB]
                     px-4
                     py-3
                     pl-10
@@ -672,10 +672,10 @@ export default function LaporanBarangMasuk() {
                     text-gray-700
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-2
-                    focus:ring-[#EAF3EF]
+                    focus:ring-[var(--erp-arb-efedf0)]
                   "
                 />
 
@@ -687,7 +687,7 @@ export default function LaporanBarangMasuk() {
 
             <div>
 
-              <label className="mb-1.5 block text-sm font-medium text-[#35564C]">
+              <label className="mb-1.5 block text-sm font-medium text-[var(--erp-arb-473b50)]">
                 Sampai Tanggal
               </label>
 
@@ -710,8 +710,8 @@ export default function LaporanBarangMasuk() {
                     w-full
                     rounded-xl
                     border
-                    border-[#DDE9E4]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-e3e0e6)]
+                    bg-[#FBFBFB]
                     px-4
                     py-3
                     pl-10
@@ -719,10 +719,10 @@ export default function LaporanBarangMasuk() {
                     text-gray-700
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-2
-                    focus:ring-[#EAF3EF]
+                    focus:ring-[var(--erp-arb-efedf0)]
                   "
                 />
 
@@ -768,15 +768,15 @@ export default function LaporanBarangMasuk() {
                   gap-2
                   rounded-xl
                   border
-                  border-[#DDE9E4]
-                  bg-white
+                  border-[var(--erp-tone-e3e0e6)]
+                  bg-card
                   px-4
                   py-2.5
                   text-sm
                   font-medium
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                   transition
-                  hover:bg-[#F5F8F6]
+                  hover:bg-[var(--erp-panel-tone-f7f6f7)]
                 "
               >
                 <RotateCcw size={16} />
@@ -800,7 +800,7 @@ export default function LaporanBarangMasuk() {
 
           <p className="text-sm text-gray-500">
             Menampilkan{" "}
-            <span className="font-semibold text-[#18352D]">
+            <span className="font-semibold text-[var(--erp-arb-281d30)]">
               {filteredRows.length.toLocaleString("id-ID")}
             </span>{" "}
             baris data
@@ -878,16 +878,16 @@ export default function LaporanBarangMasuk() {
               gap-2
               rounded-xl
               border
-              border-[#DDE9E4]
-              bg-white
+              border-[var(--erp-tone-e3e0e6)]
+              bg-card
               px-4
               py-2.5
               text-sm
               font-semibold
-              text-[#35564C]
+              text-[var(--erp-arb-473b50)]
               shadow-sm
               transition
-              hover:bg-[#F5F8F6]
+              hover:bg-[var(--erp-panel-tone-f7f6f7)]
               disabled:cursor-not-allowed
               disabled:opacity-50
             "
@@ -904,21 +904,21 @@ export default function LaporanBarangMasuk() {
       {/* TABLE */}
       {/* ================================================= */}
 
-      <div className="overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
         {/* TABLE HEADER */}
 
-        <div className="flex flex-col gap-3 border-b border-[#E5ECE9] bg-gradient-to-r from-white to-[#F8FBF9] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-e9e7ea)] bg-gradient-to-r from-white to-[var(--erp-tone-faf9fa)] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <PackageCheck size={19} />
             </div>
 
             <div>
 
-              <h2 className="font-semibold text-[#18352D]">
+              <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
                 Data Barang Masuk
               </h2>
 
@@ -932,12 +932,12 @@ export default function LaporanBarangMasuk() {
 
           <div className="flex flex-wrap items-center gap-2">
 
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#497F70]">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
               <PackageCheck size={13} />
               {filteredRows.length} Data
             </div>
 
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F4F3] px-3 py-1 text-xs font-semibold text-gray-600">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-f3f2f4)] px-3 py-1 text-xs font-semibold text-gray-600">
               <Receipt size={13} />
               {totalInvoice} Invoice
             </div>
@@ -954,41 +954,41 @@ export default function LaporanBarangMasuk() {
 
             <thead>
 
-              <tr className="border-b border-[#E1E9E5] bg-[#F4F7F5]">
+              <tr className="border-b border-[var(--erp-tone-e5e3e7)] bg-[var(--erp-panel-tone-f6f5f6)]">
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   No Receive
                 </th>
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   Invoice Supplier
                 </th>
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   Tanggal Transaksi PO
                 </th>
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   Supplier
                 </th>
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   Kode
                 </th>
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   Barang
                 </th>
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-right text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-right text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   Qty
                 </th>
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-right text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-right text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   Harga
                 </th>
 
-                <th className="whitespace-nowrap px-5 py-3.5 text-right text-[11px] font-bold uppercase tracking-wider text-[#5F766D]">
+                <th className="whitespace-nowrap px-5 py-3.5 text-right text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-746171)]">
                   Total
                 </th>
 
@@ -1009,10 +1009,10 @@ export default function LaporanBarangMasuk() {
 
                     <div className="flex flex-col items-center">
 
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EF]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)]">
                         <RefreshCw
                           size={24}
-                          className="animate-spin text-[#497F70]"
+                          className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                         />
                       </div>
 
@@ -1041,11 +1041,11 @@ export default function LaporanBarangMasuk() {
 
                     <div className="mx-auto flex max-w-md flex-col items-center">
 
-                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#8AA89E]">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[#8AA89E]">
                         <ClipboardList size={29} />
                       </div>
 
-                      <h3 className="mt-4 font-semibold text-[#35564C]">
+                      <h3 className="mt-4 font-semibold text-[var(--erp-arb-473b50)]">
                         Tidak ada data
                       </h3>
 
@@ -1057,7 +1057,7 @@ export default function LaporanBarangMasuk() {
                         <button
                           type="button"
                           onClick={resetFilter}
-                          className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#DDE9E4] px-4 py-2 text-sm font-medium text-[#497F70] hover:bg-[#F5F8F6]"
+                          className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] px-4 py-2 text-sm font-medium text-[var(--erp-legacy-7a4e73)] hover:bg-[var(--erp-panel-tone-f7f6f7)]"
                         >
                           <RotateCcw size={15} />
                           Reset Filter
@@ -1079,9 +1079,9 @@ export default function LaporanBarangMasuk() {
                       key={`${row.noReceive}-${row.invoiceSupplier}-${row.kodeBarang}-${index}`}
                       className="
                         border-b
-                        border-[#EEF2F0]
+                        border-[var(--erp-tone-f0eff1)]
                         transition
-                        hover:bg-[#FAFCFB]
+                        hover:bg-[#FBFBFB]
                       "
                     >
 
@@ -1091,11 +1091,11 @@ export default function LaporanBarangMasuk() {
 
                         <div className="flex items-center gap-2">
 
-                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F1F5F3] text-[#71857E]">
+                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f2f4)] text-[#71857E]">
                             <Hash size={14} />
                           </div>
 
-                          <span className="font-semibold text-[#18352D]">
+                          <span className="font-semibold text-[var(--erp-arb-281d30)]">
                             {row.noReceive}
                           </span>
 
@@ -1109,15 +1109,15 @@ export default function LaporanBarangMasuk() {
 
                         {row.invoiceSupplier !== "-" ? (
 
-                          <div className="inline-flex max-w-[190px] items-center gap-2 rounded-xl border border-[#D9E8E2] bg-[#F1F8F5] px-3 py-2">
+                          <div className="inline-flex max-w-[190px] items-center gap-2 rounded-xl border border-[var(--erp-tone-e1dde4)] bg-[var(--erp-panel-tone-f5f3f6)] px-3 py-2">
 
                             <Receipt
                               size={15}
-                              className="shrink-0 text-[#497F70]"
+                              className="shrink-0 text-[var(--erp-legacy-7a4e73)]"
                             />
 
                             <span
-                              className="truncate font-semibold text-[#285548]"
+                              className="truncate font-semibold text-[var(--erp-arb-40304d)]"
                               title={row.invoiceSupplier}
                             >
                               {row.invoiceSupplier}
@@ -1197,7 +1197,7 @@ export default function LaporanBarangMasuk() {
                       <td className="px-5 py-4">
 
                         <span
-                          className="block max-w-[230px] truncate font-medium text-[#18352D]"
+                          className="block max-w-[230px] truncate font-medium text-[var(--erp-arb-281d30)]"
                           title={row.barang}
                         >
                           {row.barang}
@@ -1227,7 +1227,7 @@ export default function LaporanBarangMasuk() {
 
                       <td className="whitespace-nowrap px-5 py-4 text-right">
 
-                        <span className="font-bold text-[#18352D]">
+                        <span className="font-bold text-[var(--erp-arb-281d30)]">
                           {formatRupiah(row.total)}
                         </span>
 
@@ -1250,26 +1250,26 @@ export default function LaporanBarangMasuk() {
 
         {!loading &&
           filteredRows.length > 0 && (
-            <div className="flex flex-col justify-between gap-3 border-t border-[#E5ECE9] bg-[#F5F8F6] px-5 py-4 md:flex-row md:items-center md:px-6">
+            <div className="flex flex-col justify-between gap-3 border-t border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-panel-tone-f7f6f7)] px-5 py-4 md:flex-row md:items-center md:px-6">
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-500">
 
                 <span>
-                  <strong className="text-[#18352D]">
+                  <strong className="text-[var(--erp-arb-281d30)]">
                     {filteredRows.length.toLocaleString("id-ID")}
                   </strong>{" "}
                   baris
                 </span>
 
                 <span>
-                  <strong className="text-[#18352D]">
+                  <strong className="text-[var(--erp-arb-281d30)]">
                     {totalInvoice.toLocaleString("id-ID")}
                   </strong>{" "}
                   invoice
                 </span>
 
                 <span>
-                  <strong className="text-[#18352D]">
+                  <strong className="text-[var(--erp-arb-281d30)]">
                     {totalQty.toLocaleString("id-ID")}
                   </strong>{" "}
                   qty
@@ -1277,11 +1277,11 @@ export default function LaporanBarangMasuk() {
 
               </div>
 
-              <div className="flex items-center gap-2 font-medium text-[#35564C]">
+              <div className="flex items-center gap-2 font-medium text-[var(--erp-arb-473b50)]">
 
                 <PackageCheck
                   size={15}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 Laporan Barang Masuk Supplier
@@ -1317,7 +1317,7 @@ function SummaryCard({
   valueClass?: string;
 }) {
   return (
-    <div className="group rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className="group rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
 
       <div className="flex items-start justify-between gap-4">
 
@@ -1328,7 +1328,7 @@ function SummaryCard({
           </p>
 
           <p
-            className={`mt-1 truncate font-bold tracking-tight text-[#18352D] ${valueClass}`}
+            className={`mt-1 truncate font-bold tracking-tight text-[var(--erp-arb-281d30)] ${valueClass}`}
           >
             {value}
           </p>
@@ -1357,7 +1357,7 @@ function FilterBadge({
   children: React.ReactNode;
 }) {
   return (
-    <span className="inline-flex max-w-full items-center rounded-lg bg-[#EEF5F2] px-2.5 py-1.5 text-xs font-medium text-[#497F70]">
+    <span className="inline-flex max-w-full items-center rounded-lg bg-[var(--erp-panel-tone-f2f0f3)] px-2.5 py-1.5 text-xs font-medium text-[var(--erp-legacy-7a4e73)]">
       <span className="truncate">
         {children}
       </span>

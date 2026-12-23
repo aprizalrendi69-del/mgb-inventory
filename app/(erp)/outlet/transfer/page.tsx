@@ -291,7 +291,7 @@ function SummaryCard({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className="rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-start justify-between">
         <div>
           <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
@@ -1400,7 +1400,7 @@ export default function OutletTransferPage() {
 
         {/* HEADER */}
 
-        <div className="mb-6 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+        <div className="mb-6 overflow-hidden rounded-3xl border border-slate-200/80 bg-card shadow-sm">
           <div className="relative px-6 py-7 sm:px-8">
             <div className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-100/70 blur-3xl" />
 
@@ -1455,7 +1455,7 @@ export default function OutletTransferPage() {
                   type="button"
                   onClick={loadData}
                   disabled={loading}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
                 >
                   <RefreshCw
                     size={16}
@@ -1499,7 +1499,7 @@ export default function OutletTransferPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-emerald-100 bg-white px-4 py-2.5 text-xs font-bold text-emerald-800">
+          <div className="rounded-xl border border-emerald-100 bg-card px-4 py-2.5 text-xs font-bold text-emerald-800">
             {currentUser?.fullname || "-"} · {currentUser?.role || "-"}
           </div>
         </div>
@@ -1550,7 +1550,7 @@ export default function OutletTransferPage() {
 
         {/* FILTER */}
 
-        <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="mb-4 rounded-2xl border border-slate-200 bg-card p-4 shadow-sm">
           <div className="mb-3 flex items-center gap-2">
             <Search size={17} className="text-slate-500" />
             <div className="text-sm font-extrabold text-slate-800">
@@ -1640,7 +1640,7 @@ export default function OutletTransferPage() {
                       if (value === "CUSTOM") return;
                       setDateRange(getMonthRange(value));
                     }}
-                    className="h-9 min-w-[170px] rounded-lg border border-emerald-200 bg-white px-3 text-[11px] font-extrabold capitalize text-emerald-900 outline-none focus:border-emerald-400"
+                    className="h-9 min-w-[170px] rounded-lg border border-emerald-200 bg-card px-3 text-[11px] font-extrabold capitalize text-emerald-900 outline-none focus:border-emerald-400"
                   >
                     {getMonthOptions().map((month) => (
                       <option key={month.value} value={month.value} className="capitalize">
@@ -1655,7 +1655,7 @@ export default function OutletTransferPage() {
                       setSelectedMonth(getCurrentMonthValue());
                       setDateRange(getCurrentMonthRange());
                     }}
-                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-emerald-200 bg-white px-3 text-[11px] font-extrabold text-emerald-800 transition hover:bg-emerald-100"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-emerald-200 bg-card px-3 text-[11px] font-extrabold text-emerald-800 transition hover:bg-emerald-100"
                   >
                     <CalendarDays size={14} />
                     Bulan berjalan
@@ -1676,7 +1676,7 @@ export default function OutletTransferPage() {
                       setSelectedMonth("CUSTOM");
                       setDateRange((prev) => ({ ...prev, from: e.target.value }));
                     }}
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-card px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
                   />
                 </div>
                 <div className="hidden pb-3 text-xs font-bold text-slate-400 sm:block">
@@ -1694,7 +1694,7 @@ export default function OutletTransferPage() {
                       setSelectedMonth("CUSTOM");
                       setDateRange((prev) => ({ ...prev, to: e.target.value }));
                     }}
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-card px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
                   />
                 </div>
               </div>
@@ -1722,7 +1722,7 @@ export default function OutletTransferPage() {
 
         {/* TRANSFER TABLE */}
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm">
           <div className="flex flex-col justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white">
@@ -1884,7 +1884,7 @@ export default function OutletTransferPage() {
                               type="button"
                               onClick={() => openDetail(transfer)}
                               title="Lihat detail"
-                              className="inline-flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+                              className="inline-flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-card px-3 text-xs font-bold text-slate-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
                             >
                               <Eye size={15} />
                               Detail
@@ -1938,7 +1938,7 @@ export default function OutletTransferPage() {
 
       {showDetail && detailTransfer && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm sm:p-5">
-          <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/30 bg-white shadow-[0_30px_100px_rgba(15,23,42,.35)]">
+          <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/30 bg-card shadow-[0_30px_100px_rgba(15,23,42,.35)]">
             <ModalHeader
               icon={<Receipt size={21} />}
               title="Detail Transfer Outlet"
@@ -1959,7 +1959,7 @@ export default function OutletTransferPage() {
                     {/* HERO */}
 
                     <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                      <div className="rounded-2xl border border-slate-200 bg-card p-4">
                         <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
                           Total Qty
                         </div>
@@ -1968,7 +1968,7 @@ export default function OutletTransferPage() {
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-emerald-200 bg-white p-4">
+                      <div className="rounded-2xl border border-emerald-200 bg-card p-4">
                         <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">
                           Total Nilai Transfer
                         </div>
@@ -1977,7 +1977,7 @@ export default function OutletTransferPage() {
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-emerald-200 bg-white p-4">
+                      <div className="rounded-2xl border border-emerald-200 bg-card p-4">
                         <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">
                           Sudah Diterima
                         </div>
@@ -1986,7 +1986,7 @@ export default function OutletTransferPage() {
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-amber-200 bg-white p-4">
+                      <div className="rounded-2xl border border-amber-200 bg-card p-4">
                         <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">
                           Belum Diterima
                         </div>
@@ -1999,7 +1999,7 @@ export default function OutletTransferPage() {
                     {/* ROUTE */}
 
                     <div className="mb-5 grid gap-3 md:grid-cols-[1fr_auto_1fr]">
-                      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                      <div className="rounded-2xl border border-slate-200 bg-card p-4">
                         <div className="mb-2 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
                           <Building2 size={13} />
                           Outlet Asal
@@ -2038,7 +2038,7 @@ export default function OutletTransferPage() {
 
                     {/* STATUS */}
 
-                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-card p-4">
                       <div>
                         <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
                           Status Transfer
@@ -2061,7 +2061,7 @@ export default function OutletTransferPage() {
 
                     {/* ITEMS */}
 
-                    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card">
                       <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                         <div>
                           <div className="text-sm font-extrabold text-slate-800">
@@ -2168,7 +2168,7 @@ export default function OutletTransferPage() {
                     {/* REMARKS */}
 
                     {detailTransfer.remarks && (
-                      <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
+                      <div className="mt-4 rounded-2xl border border-slate-200 bg-card p-4">
                         <div className="mb-2 flex items-center gap-2 text-xs font-extrabold text-slate-700">
                           <FileText size={15} />
                           Keterangan Transfer
@@ -2199,7 +2199,7 @@ export default function OutletTransferPage() {
 
             {/* FOOTER */}
 
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-4 sm:px-7">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-card px-5 py-4 sm:px-7">
               <div className="text-[11px] text-slate-400">
                 Detail transaksi · {detailTransfer.number}
               </div>
@@ -2245,7 +2245,7 @@ export default function OutletTransferPage() {
                 <button
                   type="button"
                   onClick={() => setShowDetail(false)}
-                  className="h-10 rounded-xl border border-slate-200 bg-white px-5 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                  className="h-10 rounded-xl border border-slate-200 bg-card px-5 text-xs font-bold text-slate-600 hover:bg-slate-50"
                 >
                   Tutup
                 </button>
@@ -2261,7 +2261,7 @@ export default function OutletTransferPage() {
 
       {showCreate && (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm sm:p-5">
-          <div className="flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-white/30 bg-white shadow-2xl">
+          <div className="flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-white/30 bg-card shadow-2xl">
             <ModalHeader
               icon={<Send size={20} />}
               title="Buat Transfer Outlet"
@@ -2281,7 +2281,7 @@ export default function OutletTransferPage() {
                 {/* LEFT */}
 
                 <div className="space-y-5">
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                  <div className="rounded-2xl border border-slate-200 bg-card p-5">
                     <div className="mb-5 flex items-center gap-3">
                       <FileText className="text-emerald-700" size={19} />
                       <div>
@@ -2331,7 +2331,7 @@ export default function OutletTransferPage() {
                             e.target.value ? Number(e.target.value) : ""
                           )
                         }
-                        className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold outline-none focus:border-emerald-400"
+                        className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm font-semibold outline-none focus:border-emerald-400"
                       >
                         <option value="">Pilih outlet tujuan</option>
 
@@ -2360,7 +2360,7 @@ export default function OutletTransferPage() {
 
                   {/* SELECTED ITEMS */}
 
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card">
                     <div className="flex items-center justify-between border-b border-slate-100 p-4">
                       <div>
                         <div className="text-sm font-extrabold text-slate-800">
@@ -2485,7 +2485,7 @@ export default function OutletTransferPage() {
 
                 {/* RIGHT */}
 
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card">
                   <div className="border-b border-slate-100 p-5">
                     <div className="mb-3 flex items-center gap-3">
                       <Search size={18} className="text-emerald-700" />
@@ -2575,7 +2575,7 @@ export default function OutletTransferPage() {
 
             {/* CREATE FOOTER */}
 
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-slate-200 bg-white px-5 py-4 sm:px-7">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-slate-200 bg-card px-5 py-4 sm:px-7">
               <div className="grid grid-cols-2 gap-5">
                 <div>
                   <div className="text-[10px] font-bold uppercase text-slate-400">
@@ -2639,7 +2639,7 @@ export default function OutletTransferPage() {
 
       {showReceive && receiveTransfer && isDestinationOutlet(receiveTransfer) && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm sm:p-5">
-          <div className="flex max-h-[93vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/30 bg-white shadow-2xl">
+          <div className="flex max-h-[93vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/30 bg-card shadow-2xl">
             <ModalHeader
               icon={<CheckCircle2 size={21} />}
               title="Terima Transfer"
@@ -2655,7 +2655,7 @@ export default function OutletTransferPage() {
 
             <div className="min-h-0 flex-1 overflow-y-auto bg-slate-50/80 p-4 sm:p-6">
               <div className="mb-5 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                <div className="rounded-2xl border border-slate-200 bg-card p-4">
                   <div className="text-[10px] font-extrabold uppercase text-slate-400">
                     Outlet Asal
                   </div>
@@ -2674,7 +2674,7 @@ export default function OutletTransferPage() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card">
                 <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                   <div>
                     <div className="text-sm font-extrabold text-slate-800">
@@ -2778,7 +2778,7 @@ export default function OutletTransferPage() {
               </div>
             </div>
 
-            <div className="flex shrink-0 justify-end gap-2 border-t border-slate-200 bg-white px-5 py-4">
+            <div className="flex shrink-0 justify-end gap-2 border-t border-slate-200 bg-card px-5 py-4">
               <button
                 type="button"
                 disabled={receivingId !== null}

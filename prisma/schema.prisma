@@ -1975,3 +1975,30 @@ model DailyPaymentPlanItem {
   @@index([sourceType])
   @@index([status])
 }
+// Internal discussion board. Separate from private chat conversations.
+model InternalDiscussion {
+  id        Int      @id @default(autoincrement())
+  authorId  Int
+  title     String
+  body      String
+  createdAt DateTime @default(now())
+  replies   InternalDiscussionReply[]
+  @@index([createdAt])
+}
+
+model InternalDiscussionReply {
+  id           Int      @id @default(autoincrement())
+  discussionId Int
+  authorId     Int
+  body         String
+  createdAt    DateTime @default(now())
+  discussion   InternalDiscussion @relation(fields: [discussionId], references: [id], onDelete: Cascade)
+  @@index([discussionId])
+}
+
+// Singleton global brand theme. No existing operational records are modified.
+model GlobalThemeSetting {
+  id Int @id
+  theme String @default("odoo")
+  updatedAt DateTime @updatedAt
+}

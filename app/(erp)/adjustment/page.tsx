@@ -1178,9 +1178,9 @@ export default function AdjustmentPage() {
     return (
       <div className="min-h-[70vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#497F70]/10">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)]/10">
             <Loader2
-              className="animate-spin text-[#497F70]"
+              className="animate-spin text-[var(--erp-legacy-7a4e73)]"
               size={24}
             />
           </div>
@@ -1198,14 +1198,14 @@ export default function AdjustmentPage() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#f6f8f7] px-4 py-5 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] px-4 py-5 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1600px] space-y-5">
 
         {/* =================================================
             HEADER
         ================================================= */}
 
-        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#18352D] via-[#244d41] to-[#497F70] p-6 text-white shadow-xl shadow-[#18352D]/10">
+        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--erp-tone-281d30)] via-[var(--erp-tone-3a2b46)] to-[var(--erp-tone-7a4e73)] p-6 text-white shadow-xl shadow-[var(--erp-arb-281d30)]/10">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/5" />
           <div className="absolute -bottom-24 right-24 h-48 w-48 rounded-full bg-white/5" />
 
@@ -1233,7 +1233,7 @@ export default function AdjustmentPage() {
 
             <button
               onClick={openCreate}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#18352D] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-card px-5 py-3 text-sm font-bold text-[var(--erp-arb-281d30)] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
             >
               <Plus size={18} />
               Buat Adjustment
@@ -1246,7 +1246,7 @@ export default function AdjustmentPage() {
         ================================================= */}
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-slate-400">
@@ -1350,7 +1350,7 @@ export default function AdjustmentPage() {
             FILTER
         ================================================= */}
 
-        <div className="rounded-[24px] border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-[24px] border border-slate-200 bg-card p-4 shadow-sm">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
 
             {/* SEARCH */}
@@ -1369,7 +1369,7 @@ export default function AdjustmentPage() {
                   )
                 }
                 placeholder="Cari nomor adjustment, alasan, atau barang..."
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm font-medium outline-none transition placeholder:text-slate-400 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm font-medium outline-none transition placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
               />
             </div>
 
@@ -1380,7 +1380,7 @@ export default function AdjustmentPage() {
               <div className="relative">
                 <CalendarDays
                   size={15}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#497F70]"
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 <select
@@ -1390,7 +1390,7 @@ export default function AdjustmentPage() {
                       e.target.value
                     )
                   }
-                  className="h-11 min-w-[190px] appearance-none rounded-xl border border-[#497F70]/25 bg-[#497F70]/5 pl-9 pr-9 text-sm font-bold text-[#18352D] outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-11 min-w-[190px] appearance-none rounded-xl border border-[var(--erp-tone-7a4e73)]/25 bg-[var(--erp-tone-7a4e73)]/5 pl-9 pr-9 text-sm font-bold text-[var(--erp-arb-281d30)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 >
                   <option value="SEMUA_BULAN">
                     Semua Bulan
@@ -1427,7 +1427,7 @@ export default function AdjustmentPage() {
                       e.target.value
                     )
                   }
-                  className="h-11 min-w-[150px] appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-8 text-sm font-semibold text-slate-700 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-11 min-w-[150px] appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-8 text-sm font-semibold text-slate-700 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 >
                   <option value="SEMUA">
                     Semua Status
@@ -1459,7 +1459,7 @@ export default function AdjustmentPage() {
                       e.target.value
                     )
                   }
-                  className="h-11 min-w-[150px] appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-8 text-sm font-semibold text-slate-700 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-11 min-w-[150px] appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-8 text-sm font-semibold text-slate-700 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 >
                   <option value="SEMUA">
                     Semua Tipe
@@ -1480,7 +1480,7 @@ export default function AdjustmentPage() {
                   load(true)
                 }
                 disabled={refreshing}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-card px-4 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <RefreshCw
                   size={16}
@@ -1501,7 +1501,7 @@ export default function AdjustmentPage() {
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <CalendarDays
                 size={14}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
 
               <span>
@@ -1524,7 +1524,7 @@ export default function AdjustmentPage() {
             TABLE
         ================================================= */}
 
-        <div className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-[24px] border border-slate-200 bg-card shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1050px]">
               <thead>
@@ -1588,7 +1588,7 @@ export default function AdjustmentPage() {
                             onClick={() =>
                               setMonthFilter("SEMUA_BULAN")
                             }
-                            className="mt-4 rounded-xl bg-[#497F70]/10 px-4 py-2 text-xs font-bold text-[#497F70] transition hover:bg-[#497F70]/15"
+                            className="mt-4 rounded-xl bg-[var(--erp-tone-7a4e73)]/10 px-4 py-2 text-xs font-bold text-[var(--erp-legacy-7a4e73)] transition hover:bg-[var(--erp-tone-7a4e73)]/15"
                           >
                             Lihat Semua Bulan
                           </button>
@@ -1601,7 +1601,7 @@ export default function AdjustmentPage() {
                     (item) => (
                       <tr
                         key={item.id}
-                        className="group transition hover:bg-[#497F70]/[0.025]"
+                        className="group transition hover:bg-[var(--erp-tone-7a4e73)]/[0.025]"
                       >
                         <td className="px-5 py-4">
                           <div>
@@ -1650,7 +1650,7 @@ export default function AdjustmentPage() {
 
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-2">
-                            <span className="flex h-7 min-w-7 items-center justify-center rounded-lg bg-[#497F70]/10 px-2 text-xs font-black text-[#497F70]">
+                            <span className="flex h-7 min-w-7 items-center justify-center rounded-lg bg-[var(--erp-tone-7a4e73)]/10 px-2 text-xs font-black text-[var(--erp-legacy-7a4e73)]">
                               {item.items.length}
                             </span>
 
@@ -1705,7 +1705,7 @@ export default function AdjustmentPage() {
                                   item
                                 )
                               }
-                              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 transition hover:border-[#497F70]/30 hover:bg-[#497F70]/5 hover:text-[#497F70]"
+                              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-card px-3 text-xs font-bold text-slate-700 transition hover:border-[var(--erp-tone-7a4e73)]/30 hover:bg-[var(--erp-tone-7a4e73)]/5 hover:text-[var(--erp-legacy-7a4e73)]"
                             >
                               <Eye
                                 size={15}
@@ -1715,7 +1715,7 @@ export default function AdjustmentPage() {
 
                             <ChevronRight
                               size={15}
-                              className="text-slate-300 transition group-hover:text-[#497F70]"
+                              className="text-slate-300 transition group-hover:text-[var(--erp-legacy-7a4e73)]"
                             />
                           </div>
                         </td>
@@ -1735,13 +1735,13 @@ export default function AdjustmentPage() {
 
       {showCreate && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-5">
-          <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl">
+          <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] bg-card shadow-2xl">
 
             {/* HEADER */}
 
-            <div className="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-6">
+            <div className="flex items-center justify-between border-b border-slate-200 bg-card px-5 py-4 sm:px-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#497F70]/10 text-[#497F70]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)]/10 text-[var(--erp-legacy-7a4e73)]">
                   <ClipboardCheck
                     size={21}
                   />
@@ -1790,7 +1790,7 @@ export default function AdjustmentPage() {
                             | "MINUS"
                         )
                       }
-                      className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm font-bold text-slate-700 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     >
                       <option value="PLUS">
                         PLUS — Penambahan
@@ -1814,7 +1814,7 @@ export default function AdjustmentPage() {
                           e.target.value
                         )
                       }
-                      className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
                   </div>
 
@@ -1839,7 +1839,7 @@ export default function AdjustmentPage() {
                           )
                         }
                         placeholder="MAIN"
-                        className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                        className="h-11 w-full rounded-xl border border-slate-200 bg-card pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                       />
                     </div>
                   </div>
@@ -1857,7 +1857,7 @@ export default function AdjustmentPage() {
                         )
                       }
                       placeholder="Koreksi stock opname"
-                      className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none placeholder:text-slate-400 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm font-semibold text-slate-700 outline-none placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
                   </div>
                 </div>
@@ -1879,7 +1879,7 @@ export default function AdjustmentPage() {
                     }
                     rows={2}
                     placeholder="Catatan tambahan..."
-                    className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium text-slate-700 outline-none placeholder:text-slate-400 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full resize-none rounded-xl border border-slate-200 bg-card px-3 py-3 text-sm font-medium text-slate-700 outline-none placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
                 </div>
 
@@ -1889,7 +1889,7 @@ export default function AdjustmentPage() {
                   <div className="mb-3 flex items-center gap-2">
                     <Package
                       size={17}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <div>
@@ -1920,19 +1920,19 @@ export default function AdjustmentPage() {
                         )
                       }
                       placeholder="Cari barang..."
-                      className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-11 text-sm font-medium outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="h-12 w-full rounded-xl border border-slate-200 bg-card pl-11 pr-11 text-sm font-medium outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
 
                     {searchingBarang && (
                       <Loader2
                         size={17}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 animate-spin text-[#497F70]"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
                     )}
 
                     {barangResults.length >
                       0 && (
-                      <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 max-h-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl">
+                      <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 max-h-72 overflow-y-auto rounded-2xl border border-slate-200 bg-card p-2 shadow-2xl">
                         {barangResults.map(
                           (barang) => (
                             <button
@@ -1945,7 +1945,7 @@ export default function AdjustmentPage() {
                                   barang
                                 )
                               }
-                              className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left transition hover:bg-[#497F70]/5"
+                              className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left transition hover:bg-[var(--erp-tone-7a4e73)]/5"
                             >
                               <div className="min-w-0">
                                 <p className="truncate text-sm font-bold text-slate-800">
@@ -1970,7 +1970,7 @@ export default function AdjustmentPage() {
                                   Stock
                                 </p>
 
-                                <p className="text-sm font-black text-[#497F70]">
+                                <p className="text-sm font-black text-[var(--erp-legacy-7a4e73)]">
                                   {formatQty(
                                     barang.stock
                                   )}
@@ -1987,7 +1987,7 @@ export default function AdjustmentPage() {
                 {/* ITEMS */}
 
                 <div className="overflow-hidden rounded-2xl border border-slate-200">
-                  <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
+                  <div className="flex items-center justify-between border-b border-slate-200 bg-card px-4 py-3">
                     <div>
                       <p className="text-sm font-black text-slate-800">
                         Detail Barang
@@ -2095,11 +2095,11 @@ export default function AdjustmentPage() {
                                   key={
                                     item.tempId
                                   }
-                                  className="bg-white"
+                                  className="bg-card"
                                 >
                                   <td className="px-4 py-4">
                                     <div className="flex items-center gap-3">
-                                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#497F70]/10 text-[#497F70]">
+                                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)]/10 text-[var(--erp-legacy-7a4e73)]">
                                         <Package
                                           size={
                                             18
@@ -2169,10 +2169,10 @@ export default function AdjustmentPage() {
                                         )
                                       }
                                       placeholder="0"
-                                      className={`h-10 w-28 rounded-xl border bg-white px-3 text-right text-sm font-bold outline-none transition ${
+                                      className={`h-10 w-28 rounded-xl border bg-card px-3 text-right text-sm font-bold outline-none transition ${
                                         insufficient
                                           ? "border-red-300 text-red-700 focus:ring-4 focus:ring-red-100"
-                                          : "border-slate-200 text-slate-700 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                                          : "border-slate-200 text-slate-700 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                                       }`}
                                     />
 
@@ -2207,7 +2207,7 @@ export default function AdjustmentPage() {
                                           )
                                         }
                                         placeholder="0"
-                                        className="h-10 w-36 rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-right text-sm font-bold text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                                        className="h-10 w-36 rounded-xl border border-slate-200 bg-card pl-9 pr-3 text-right text-sm font-bold text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                                       />
                                     </div>
 
@@ -2221,7 +2221,7 @@ export default function AdjustmentPage() {
                                   </td>
 
                                   <td className="px-4 py-4 text-right">
-                                    <p className="text-sm font-black text-[#18352D]">
+                                    <p className="text-sm font-black text-[var(--erp-arb-281d30)]">
                                       {money.format(
                                         total
                                       )}
@@ -2258,7 +2258,7 @@ export default function AdjustmentPage() {
 
                 {/* TOTAL */}
 
-                <div className="flex flex-col gap-4 rounded-2xl bg-[#18352D] p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 rounded-2xl bg-[var(--erp-tone-281d30)] p-5 text-white sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-white/50">
                       Total Nilai Adjustment
@@ -2293,7 +2293,7 @@ export default function AdjustmentPage() {
               <button
                 onClick={closeCreate}
                 disabled={saving}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50"
+                className="h-11 rounded-xl border border-slate-200 bg-card px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50"
               >
                 Batal
               </button>
@@ -2307,7 +2307,7 @@ export default function AdjustmentPage() {
                   draftItems.length ===
                     0
                 }
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#497F70] px-6 text-sm font-black text-white shadow-lg shadow-[#497F70]/20 transition hover:bg-[#3f6f62] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-6 text-sm font-black text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/20 transition hover:bg-[var(--erp-tone-6a4464)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -2344,25 +2344,25 @@ export default function AdjustmentPage() {
             }
           }}
         >
-          <div className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[30px] border border-white/10 bg-white shadow-[0_30px_100px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-slate-900">
+          <div className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[30px] border border-white/10 bg-card shadow-[0_30px_100px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-slate-900">
 
             {/* PREMIUM TOP ACCENT */}
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#18352D] via-[#497F70] to-[#79a99b]" />
+            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[var(--erp-tone-281d30)] via-[var(--erp-tone-7a4e73)] to-[#79a99b]" />
 
             {/* HEADER */}
             <div className="relative shrink-0 border-b border-slate-200/80 bg-white/95 px-5 pb-5 pt-6 backdrop-blur-xl dark:border-slate-700/80 dark:bg-slate-900/95 sm:px-7">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex min-w-0 items-start gap-4">
-                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#497F70] to-[#18352D] text-white shadow-lg shadow-[#497F70]/20">
+                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-281d30)] text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/20">
                     <ClipboardCheck size={24} />
-                    <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-white text-[#497F70] dark:border-slate-900 dark:bg-slate-900">
+                    <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-card text-[var(--erp-legacy-7a4e73)] dark:border-slate-900 dark:bg-slate-900">
                       <Eye size={10} />
                     </span>
                   </div>
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#497F70]">
+                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--erp-legacy-7a4e73)]">
                         Stock Adjustment
                       </p>
 
@@ -2395,7 +2395,7 @@ export default function AdjustmentPage() {
                     Tanggal
                   </p>
                   <div className="mt-2 flex items-center gap-2">
-                    <CalendarDays size={15} className="text-[#497F70]" />
+                    <CalendarDays size={15} className="text-[var(--erp-legacy-7a4e73)]" />
                     <p className="truncate text-xs font-black text-slate-700 dark:text-slate-200">
                       {formatDate(selected.adjustmentDate)}
                     </p>
@@ -2407,7 +2407,7 @@ export default function AdjustmentPage() {
                     Warehouse
                   </p>
                   <div className="mt-2 flex items-center gap-2">
-                    <Warehouse size={15} className="text-[#497F70]" />
+                    <Warehouse size={15} className="text-[var(--erp-legacy-7a4e73)]" />
                     <p className="truncate text-xs font-black text-slate-700 dark:text-slate-200">
                       {selected.warehouse}
                     </p>
@@ -2423,11 +2423,11 @@ export default function AdjustmentPage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#497F70]/15 bg-[#497F70]/[0.045] p-3.5 dark:border-[#497F70]/25 dark:bg-[#497F70]/10">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-[#497F70]">
+                <div className="rounded-2xl border border-[var(--erp-tone-7a4e73)]/15 bg-[var(--erp-tone-7a4e73)]/[0.045] p-3.5 dark:border-[var(--erp-tone-7a4e73)]/25 dark:bg-[var(--erp-tone-7a4e73)]/10">
+                  <p className="text-[10px] font-black uppercase tracking-wider text-[var(--erp-legacy-7a4e73)]">
                     Total Nilai
                   </p>
-                  <p className="mt-1 truncate text-sm font-black text-[#18352D] dark:text-[#9bc7ba]">
+                  <p className="mt-1 truncate text-sm font-black text-[var(--erp-arb-281d30)] dark:text-[#9bc7ba]">
                     {money.format(selectedTotal)}
                   </p>
                 </div>
@@ -2439,7 +2439,7 @@ export default function AdjustmentPage() {
               <div className="mx-auto max-w-4xl space-y-4">
 
                 {/* REASON / REMARKS */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                <div className="rounded-2xl border border-slate-200 bg-card p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
                       <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">
@@ -2473,7 +2473,7 @@ export default function AdjustmentPage() {
                 </div>
 
                 {/* ITEMS */}
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm dark:border-slate-700 dark:bg-slate-900">
                   <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-700">
                     <div>
                       <p className="text-sm font-black text-slate-900 dark:text-white">
@@ -2484,7 +2484,7 @@ export default function AdjustmentPage() {
                       </p>
                     </div>
 
-                    <div className="flex h-9 min-w-9 items-center justify-center rounded-xl bg-[#497F70]/10 px-2 text-xs font-black text-[#497F70]">
+                    <div className="flex h-9 min-w-9 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)]/10 px-2 text-xs font-black text-[var(--erp-legacy-7a4e73)]">
                       {selected.items.length}
                     </div>
                   </div>
@@ -2499,7 +2499,7 @@ export default function AdjustmentPage() {
                         <div key={item.id} className="p-4 sm:p-5">
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex min-w-0 items-start gap-3">
-                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#497F70]/10 text-[#497F70]">
+                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)]/10 text-[var(--erp-legacy-7a4e73)]">
                                 <Package size={18} />
                               </div>
 
@@ -2520,7 +2520,7 @@ export default function AdjustmentPage() {
                               <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
                                 Total
                               </p>
-                              <p className="mt-1 text-sm font-black text-[#18352D] dark:text-[#9bc7ba]">
+                              <p className="mt-1 text-sm font-black text-[var(--erp-arb-281d30)] dark:text-[#9bc7ba]">
                                 {money.format(lineTotal)}
                               </p>
                             </div>
@@ -2545,11 +2545,11 @@ export default function AdjustmentPage() {
                               </p>
                             </div>
 
-                            <div className="rounded-xl border border-[#497F70]/15 bg-[#497F70]/[0.045] p-3 dark:border-[#497F70]/25 dark:bg-[#497F70]/10">
-                              <p className="text-[10px] font-bold text-[#497F70]">
+                            <div className="rounded-xl border border-[var(--erp-tone-7a4e73)]/15 bg-[var(--erp-tone-7a4e73)]/[0.045] p-3 dark:border-[var(--erp-tone-7a4e73)]/25 dark:bg-[var(--erp-tone-7a4e73)]/10">
+                              <p className="text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                                 Nilai Item
                               </p>
-                              <p className="mt-1 text-sm font-black text-[#18352D] dark:text-[#9bc7ba]">
+                              <p className="mt-1 text-sm font-black text-[var(--erp-arb-281d30)] dark:text-[#9bc7ba]">
                                 {money.format(lineTotal)}
                               </p>
                             </div>
@@ -2570,7 +2570,7 @@ export default function AdjustmentPage() {
                           Total nilai seluruh item adjustment
                         </p>
                       </div>
-                      <p className="text-lg font-black text-[#18352D] dark:text-[#9bc7ba]">
+                      <p className="text-lg font-black text-[var(--erp-arb-281d30)] dark:text-[#9bc7ba]">
                         {money.format(selectedTotal)}
                       </p>
                     </div>
@@ -2599,7 +2599,7 @@ export default function AdjustmentPage() {
                   <div className="flex gap-3">
                     <button
                       onClick={() => setSelected(null)}
-                      className="h-11 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                      className="h-11 rounded-xl border border-slate-200 bg-card px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                     >
                       Tutup
                     </button>
@@ -2607,7 +2607,7 @@ export default function AdjustmentPage() {
                     <button
                       onClick={() => approveAdjustment(selected.id)}
                       disabled={approvingId === selected.id}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#497F70] to-[#3f6f62] px-5 text-sm font-black text-white shadow-lg shadow-[#497F70]/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-6a4464)] px-5 text-sm font-black text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {approvingId === selected.id ? (
                         <>
@@ -2627,7 +2627,7 @@ export default function AdjustmentPage() {
                 <div className="flex justify-end">
                   <button
                     onClick={() => setSelected(null)}
-                    className="h-11 rounded-xl bg-gradient-to-r from-[#18352D] to-[#497F70] px-6 text-sm font-black text-white shadow-lg shadow-[#18352D]/15 transition hover:-translate-y-0.5 hover:shadow-xl"
+                    className="h-11 rounded-xl bg-gradient-to-r from-[var(--erp-tone-281d30)] to-[var(--erp-tone-7a4e73)] px-6 text-sm font-black text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15 transition hover:-translate-y-0.5 hover:shadow-xl"
                   >
                     Tutup
                   </button>

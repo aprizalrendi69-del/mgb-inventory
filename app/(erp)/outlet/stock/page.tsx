@@ -1834,15 +1834,15 @@ export default function OutletStockPage() {
   // =====================================================
 
   return (
-    <div className="min-h-full bg-[#F3F7F5] p-4 md:p-6 lg:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f5f4f6)] p-4 md:p-6 lg:p-8">
 
       {/* PREMIUM BACKGROUND */}
 
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
 
-        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#497F70]/10 blur-3xl" />
+        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[var(--erp-tone-7a4e73)]/10 blur-3xl" />
 
-        <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[#18352D]/5 blur-3xl" />
+        <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[var(--erp-tone-281d30)]/5 blur-3xl" />
 
       </div>
 
@@ -1850,7 +1850,7 @@ export default function OutletStockPage() {
           TOP HEADER
       ================================================= */}
 
-      <div className="mb-6 overflow-hidden rounded-[28px] border border-[#D9E8E2] bg-[#173B31] shadow-[0_18px_55px_rgba(24,53,45,0.14)]">
+      <div className="mb-6 overflow-hidden rounded-[28px] border border-[var(--erp-tone-e1dde4)] bg-[var(--erp-tone-2a1f33)] shadow-[0_18px_55px_rgba(24,53,45,0.14)]">
 
         <div className="relative px-5 py-5 md:px-7 md:py-6">
 
@@ -1950,12 +1950,12 @@ export default function OutletStockPage() {
                   rounded-2xl
                   border
                   border-white/10
-                  bg-white
+                  bg-card
                   px-4
                   py-3
                   text-xs
                   font-bold
-                  text-[#173B31]
+                  text-[var(--erp-arb-2a1f33)]
                   shadow-lg
                   transition
                   hover:bg-emerald-50
@@ -2070,13 +2070,13 @@ export default function OutletStockPage() {
 
       <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#CFE3DA] bg-gradient-to-br from-[#ECF7F2] to-white p-5 shadow-sm">
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--erp-tone-dad4de)] bg-gradient-to-br from-[var(--erp-tone-f2f0f3)] to-white p-5 shadow-sm">
 
-          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#497F70]/10" />
+          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-tone-7a4e73)]/10" />
 
           <div className="relative flex items-start gap-3">
 
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCEDE5] text-[#497F70]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-e5e1e8)] text-[var(--erp-legacy-7a4e73)]">
 
               {outletLocked ? (
                 <LockKeyhole size={18} />
@@ -2090,26 +2090,26 @@ export default function OutletStockPage() {
 
               <div className="flex flex-wrap items-center gap-2">
 
-                <p className="text-sm font-bold text-[#285346]">
+                <p className="text-sm font-bold text-[var(--erp-arb-3f304b)]">
                   {outletLocked
                     ? "Outlet akun terkunci"
                     : "Stock sistem terkunci"}
                 </p>
 
-                <span className="rounded-full bg-white px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#497F70] shadow-sm">
+                <span className="rounded-full bg-card px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--erp-legacy-7a4e73)] shadow-sm">
                   Protected
                 </span>
 
               </div>
 
-              <p className="mt-1 text-xs leading-5 text-[#56766B]">
+              <p className="mt-1 text-xs leading-5 text-[var(--erp-arb-73596f)]">
                 {outletLocked
                   ? "Akun Admin Outlet hanya dapat melihat stock dari outlet yang terhubung dengan akun."
                   : "Stock utama menggunakan satuan Master Barang. Harga terakhir mengikuti transaksi Barang Masuk outlet terbaru (OutletReceiptItem.price), dengan fallback OutletBarang.harga."}
               </p>
 
               {userOutlet && (
-                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#D7E7E0] bg-white px-3 py-2 text-xs font-bold text-[#497F70] shadow-sm">
+                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dfdbe3)] bg-card px-3 py-2 text-xs font-bold text-[var(--erp-legacy-7a4e73)] shadow-sm">
 
                   <Warehouse size={13} />
 
@@ -2125,17 +2125,17 @@ export default function OutletStockPage() {
 
         </div>
 
-        <div className="rounded-2xl border border-[#DCE7E2] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-5 shadow-sm">
 
           <div className="flex items-start gap-3">
 
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1F5F3] text-[#497F70]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f2f4)] text-[var(--erp-legacy-7a4e73)]">
               <Scale size={18} />
             </div>
 
             <div>
 
-              <p className="text-sm font-bold text-[#18352D]">
+              <p className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                 Kontrol satuan & nilai
               </p>
 
@@ -2148,19 +2148,19 @@ export default function OutletStockPage() {
 
               <div className="mt-3 flex flex-wrap gap-2">
 
-                <span className="rounded-lg bg-[#F5F8F6] px-2.5 py-1 text-[10px] font-semibold text-[#56766B]">
+                <span className="rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] px-2.5 py-1 text-[10px] font-semibold text-[var(--erp-arb-73596f)]">
                   Stock Utama
                 </span>
 
-                <span className="rounded-lg bg-[#F5F8F6] px-2.5 py-1 text-[10px] font-semibold text-[#56766B]">
+                <span className="rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] px-2.5 py-1 text-[10px] font-semibold text-[var(--erp-arb-73596f)]">
                   Konversi
                 </span>
 
-                <span className="rounded-lg bg-[#F5F8F6] px-2.5 py-1 text-[10px] font-semibold text-[#56766B]">
+                <span className="rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] px-2.5 py-1 text-[10px] font-semibold text-[var(--erp-arb-73596f)]">
                   Harga Terakhir
                 </span>
 
-                <span className="rounded-lg bg-[#F5F8F6] px-2.5 py-1 text-[10px] font-semibold text-[#56766B]">
+                <span className="rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] px-2.5 py-1 text-[10px] font-semibold text-[var(--erp-arb-73596f)]">
                   Nilai Stock
                 </span>
 
@@ -2203,19 +2203,19 @@ export default function OutletStockPage() {
           FILTER BAR
       ================================================= */}
 
-      <div className="mb-6 rounded-[24px] border border-[#DCE8E3] bg-white p-4 shadow-[0_8px_30px_rgba(24,53,45,0.05)] md:p-5">
+      <div className="mb-6 rounded-[24px] border border-[var(--erp-tone-e2dfe5)] bg-card p-4 shadow-[0_8px_30px_rgba(24,53,45,0.05)] md:p-5">
 
         <div className="mb-4 flex items-center justify-between">
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <SlidersHorizontal size={17} />
             </div>
 
             <div>
 
-              <h2 className="text-sm font-bold text-[#18352D]">
+              <h2 className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                 Filter Persediaan
               </h2>
 
@@ -2256,7 +2256,7 @@ export default function OutletStockPage() {
               </label>
 
               {outletLocked && (
-                <span className="inline-flex items-center gap-1 rounded-md border border-[#DCE8E3] bg-[#F4F8F6] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-[#497F70]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f6f5f7)] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-[var(--erp-legacy-7a4e73)]">
 
                   <LockKeyhole size={10} />
 
@@ -2274,7 +2274,7 @@ export default function OutletStockPage() {
                 className={`pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 ${
                   outletLocked
                     ? "text-gray-400"
-                    : "text-[#497F70]"
+                    : "text-[var(--erp-legacy-7a4e73)]"
                 }`}
               />
 
@@ -2287,15 +2287,15 @@ export default function OutletStockPage() {
                     select-none
                     rounded-xl
                     border
-                    border-[#DCE5E1]
-                    bg-[#F1F5F3]
+                    border-[var(--erp-tone-e1dee3)]
+                    bg-[var(--erp-panel-tone-f3f2f4)]
                     px-4
                     py-3
                     pl-10
                     pr-10
                     text-sm
                     font-semibold
-                    text-[#587168]
+                    text-[var(--erp-arb-6e5a6b)]
                     shadow-inner
                     cursor-default
                   "
@@ -2323,21 +2323,21 @@ export default function OutletStockPage() {
                     appearance-none
                     rounded-xl
                     border
-                    border-[#D6E4DE]
-                    bg-[#F9FBFA]
+                    border-[var(--erp-tone-ddd9e1)]
+                    bg-[var(--erp-panel-tone-faf9fb)]
                     px-4
                     py-3
                     pl-10
                     pr-10
                     text-sm
                     font-semibold
-                    text-[#35564C]
+                    text-[var(--erp-arb-473b50)]
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                     disabled:cursor-not-allowed
                     disabled:opacity-60
                   "
@@ -2429,7 +2429,7 @@ export default function OutletStockPage() {
 
               <Boxes
                 size={16}
-                className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#497F70]"
+                className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]"
               />
 
               <select
@@ -2448,21 +2448,21 @@ export default function OutletStockPage() {
                   appearance-none
                   rounded-xl
                   border
-                  border-[#D6E4DE]
-                  bg-[#F9FBFA]
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-[var(--erp-panel-tone-faf9fb)]
                   px-4
                   py-3
                   pl-10
                   pr-10
                   text-sm
                   font-semibold
-                  text-[#35564C]
+                  text-[var(--erp-arb-473b50)]
                   outline-none
                   transition
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                   focus:ring-4
-                  focus:ring-[#497F70]/10
+                  focus:ring-[var(--erp-legacy-7a4e73)]/10
                   disabled:cursor-not-allowed
                   disabled:opacity-60
                 "
@@ -2517,7 +2517,7 @@ export default function OutletStockPage() {
 
               <Search
                 size={17}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#497F70]"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]"
               />
 
               <input
@@ -2533,26 +2533,26 @@ export default function OutletStockPage() {
                   w-full
                   rounded-xl
                   border
-                  border-[#D6E4DE]
-                  bg-[#F9FBFA]
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-[var(--erp-panel-tone-faf9fb)]
                   py-3
                   pl-10
                   pr-4
                   text-sm
                   font-medium
-                  text-[#18352D]
+                  text-[var(--erp-arb-281d30)]
                   outline-none
                   transition
                   placeholder:text-gray-400
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                   focus:ring-4
-                  focus:ring-[#497F70]/10
+                  focus:ring-[var(--erp-legacy-7a4e73)]/10
                 "
               />
 
               {!search && (
-                <span className="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 rounded-md bg-white px-2 py-1 text-[9px] font-bold text-gray-300 shadow-sm ring-1 ring-gray-100 md:block">
+                <span className="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 rounded-md bg-card px-2 py-1 text-[9px] font-bold text-gray-300 shadow-sm ring-1 ring-gray-100 md:block">
                   SEARCH
                 </span>
               )}
@@ -2563,13 +2563,13 @@ export default function OutletStockPage() {
 
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#EEF3F0] pt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--erp-tone-f1eff2)] pt-4">
 
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
             View:
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE9E3] bg-[#F4F9F7] px-2.5 py-1.5 text-[10px] font-bold text-[#497F70]">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f7f5f8)] px-2.5 py-1.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
 
             <Warehouse size={11} />
 
@@ -2640,7 +2640,7 @@ export default function OutletStockPage() {
 
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E3] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-5">
+        <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-5">
 
           <div className="relative flex items-start justify-between">
 
@@ -2650,7 +2650,7 @@ export default function OutletStockPage() {
                 Barang Aktif
               </p>
 
-              <p className="mt-2 text-2xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-2 text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   filteredData.length
                 )}
@@ -2662,7 +2662,7 @@ export default function OutletStockPage() {
 
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <Boxes size={19} />
             </div>
 
@@ -2670,7 +2670,7 @@ export default function OutletStockPage() {
 
         </div>
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E3] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-5">
+        <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-5">
 
           <div className="relative flex items-start justify-between">
 
@@ -2680,7 +2680,7 @@ export default function OutletStockPage() {
                 Total Stock
               </p>
 
-              <p className="mt-2 text-2xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-2 text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalStock
                 )}
@@ -2692,7 +2692,7 @@ export default function OutletStockPage() {
 
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDF6F1] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-legacy-7a4e73)]">
               <Warehouse size={19} />
             </div>
 
@@ -2700,7 +2700,7 @@ export default function OutletStockPage() {
 
         </div>
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E3] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-5">
+        <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-5">
 
           <div className="relative flex items-start justify-between">
 
@@ -2710,7 +2710,7 @@ export default function OutletStockPage() {
                 Stock Opname
               </p>
 
-              <p className="mt-2 text-2xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-2 text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalWithOpname
                 )}
@@ -2733,7 +2733,7 @@ export default function OutletStockPage() {
 
         </div>
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E3] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-5">
+        <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-5">
 
           <div className="relative flex items-start justify-between">
 
@@ -2749,7 +2749,7 @@ export default function OutletStockPage() {
                     ? "text-emerald-600"
                     : totalDifference < 0
                     ? "text-red-600"
-                    : "text-[#18352D]"
+                    : "text-[var(--erp-arb-281d30)]"
                 }`}
               >
 
@@ -2793,7 +2793,7 @@ export default function OutletStockPage() {
 
         </div>
 
-        <div className="group relative col-span-2 overflow-hidden rounded-2xl border border-[#CFE3DA] bg-gradient-to-br from-[#173B31] to-[#245447] p-4 shadow-[0_10px_30px_rgba(23,59,49,0.15)] transition hover:-translate-y-0.5 hover:shadow-lg lg:col-span-1 md:p-5">
+        <div className="group relative col-span-2 overflow-hidden rounded-2xl border border-[var(--erp-tone-dad4de)] bg-gradient-to-br from-[var(--erp-tone-2a1f33)] to-[var(--erp-tone-3e2e4a)] p-4 shadow-[0_10px_30px_rgba(23,59,49,0.15)] transition hover:-translate-y-0.5 hover:shadow-lg lg:col-span-1 md:p-5">
 
           <div className="relative flex items-start justify-between">
 
@@ -2829,13 +2829,13 @@ export default function OutletStockPage() {
           MAIN INVENTORY
       ================================================= */}
 
-      <div className="overflow-hidden rounded-[26px] border border-[#DCE8E3] bg-white shadow-[0_12px_40px_rgba(24,53,45,0.06)]">
+      <div className="overflow-hidden rounded-[26px] border border-[var(--erp-tone-e2dfe5)] bg-card shadow-[0_12px_40px_rgba(24,53,45,0.06)]">
 
-        <div className="flex flex-col gap-4 border-b border-[#E8EFEC] bg-gradient-to-r from-white to-[#F8FBF9] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-eceaed)] bg-gradient-to-r from-white to-[var(--erp-tone-faf9fa)] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#173B31] text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-tone-2a1f33)] text-white shadow-sm">
               <Package size={18} />
             </div>
 
@@ -2843,11 +2843,11 @@ export default function OutletStockPage() {
 
               <div className="flex items-center gap-2">
 
-                <h2 className="text-sm font-bold text-[#18352D] md:text-base">
+                <h2 className="text-sm font-bold text-[var(--erp-arb-281d30)] md:text-base">
                   Persediaan Outlet
                 </h2>
 
-                <span className="rounded-full bg-[#EAF3EF] px-2 py-0.5 text-[9px] font-bold text-[#497F70]">
+                <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2 py-0.5 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)]">
                   LIVE
                 </span>
 
@@ -2864,22 +2864,22 @@ export default function OutletStockPage() {
 
           <div className="flex flex-wrap items-center gap-2">
 
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-[#F8FAF9] px-3 py-2 text-[10px] font-semibold text-gray-500">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 py-2 text-[10px] font-semibold text-gray-500">
               <LockKeyhole size={12} />
               Read Only
             </span>
 
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-[#F8FAF9] px-3 py-2 text-[10px] font-semibold text-gray-500">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 py-2 text-[10px] font-semibold text-gray-500">
               <Scale size={12} />
               Base Unit
             </span>
 
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-[#F8FAF9] px-3 py-2 text-[10px] font-semibold text-gray-500">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 py-2 text-[10px] font-semibold text-gray-500">
               <WalletCards size={12} />
               Nilai Stock
             </span>
 
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-[#F8FAF9] px-3 py-2 text-[10px] font-semibold text-gray-500">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 py-2 text-[10px] font-semibold text-gray-500">
               <Activity size={12} />
               Full Audit
             </span>
@@ -2892,9 +2892,9 @@ export default function OutletStockPage() {
 
           <table className="min-w-[1900px] w-full text-sm">
 
-            <thead className="bg-[#F7FAF8]">
+            <thead className="bg-[var(--erp-panel-tone-f9f8f9)]">
 
-              <tr className="border-b border-[#E4ECE8]">
+              <tr className="border-b border-[var(--erp-tone-e8e6ea)]">
 
                 {[
                   "No",
@@ -2915,7 +2915,7 @@ export default function OutletStockPage() {
                 ].map((header) => (
                   <th
                     key={header}
-                    className={`px-5 py-3.5 text-left text-[10px] font-black uppercase tracking-wider text-[#587168] ${
+                    className={`px-5 py-3.5 text-left text-[10px] font-black uppercase tracking-wider text-[var(--erp-arb-6e5a6b)] ${
                       [
                         "Stock Sistem",
                         "Konversi",
@@ -2959,16 +2959,16 @@ export default function OutletStockPage() {
 
                     <div className="mx-auto flex max-w-xs flex-col items-center">
 
-                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF]">
+                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)]">
 
                         <RefreshCw
                           size={24}
-                          className="animate-spin text-[#497F70]"
+                          className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                         />
 
                       </div>
 
-                      <p className="text-sm font-bold text-[#35564C]">
+                      <p className="text-sm font-bold text-[var(--erp-arb-473b50)]">
                         Memuat persediaan aktif
                       </p>
 
@@ -2994,7 +2994,7 @@ export default function OutletStockPage() {
 
                     <div className="mx-auto flex max-w-sm flex-col items-center">
 
-                      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1F5F3] text-gray-300">
+                      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f2f4)] text-gray-300">
                         <Package size={30} />
                       </div>
 
@@ -3108,9 +3108,9 @@ export default function OutletStockPage() {
                         className="
                           group
                           border-b
-                          border-[#EDF2EF]
+                          border-[var(--erp-tone-f0eef1)]
                           transition
-                          hover:bg-[#FAFCFB]
+                          hover:bg-[#FBFBFB]
                         "
                       >
 
@@ -3133,7 +3133,7 @@ export default function OutletStockPage() {
 
                             <div className="flex items-center gap-2">
 
-                              <span className="font-black text-[#35564C]">
+                              <span className="font-black text-[var(--erp-arb-473b50)]">
                                 {item.barang
                                   ?.code ||
                                   "-"}
@@ -3149,7 +3149,7 @@ export default function OutletStockPage() {
 
                             </div>
 
-                            <div className="mt-1 font-medium text-[#18352D]">
+                            <div className="mt-1 font-medium text-[var(--erp-arb-281d30)]">
                               {item.barang
                                 ?.name ||
                                 "-"}
@@ -3175,7 +3175,7 @@ export default function OutletStockPage() {
 
                           <div className="min-w-[130px]">
 
-                            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-[#F4F9F7] px-2.5 py-1.5 text-[10px] font-bold text-[#497F70]">
+                            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f7f5f8)] px-2.5 py-1.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
 
                               <Boxes size={11} />
 
@@ -3197,7 +3197,7 @@ export default function OutletStockPage() {
 
                         <td className="px-5 py-4">
 
-                          <div className="font-bold text-[#35564C]">
+                          <div className="font-bold text-[var(--erp-arb-473b50)]">
                             {mainUnit}
                           </div>
 
@@ -3205,7 +3205,7 @@ export default function OutletStockPage() {
                             1 &&
                             item.barang
                               ?.baseUnit && (
-                              <div className="mt-1 rounded-md bg-[#F5F8F6] px-2 py-1 text-[9px] font-medium text-gray-400">
+                              <div className="mt-1 rounded-md bg-[var(--erp-panel-tone-f7f6f7)] px-2 py-1 text-[9px] font-medium text-gray-400">
                                 1 {mainUnit} ={" "}
                                 {
                                   conversionRate
@@ -3232,7 +3232,7 @@ export default function OutletStockPage() {
                                 className="text-gray-300"
                               />
 
-                              <span className="text-base font-black text-[#18352D]">
+                              <span className="text-base font-black text-[var(--erp-arb-281d30)]">
                                 {formatNumber(
                                   Number(
                                     item.stock
@@ -3260,7 +3260,7 @@ export default function OutletStockPage() {
 
                             <div>
 
-                              <div className="font-black text-[#497F70]">
+                              <div className="font-black text-[var(--erp-legacy-7a4e73)]">
                                 {formatNumber(
                                   convertedQty
                                 )}
@@ -3291,7 +3291,7 @@ export default function OutletStockPage() {
 
                             <div className="inline-flex flex-col items-end">
 
-                              <div className="font-black text-[#35564C]">
+                              <div className="font-black text-[var(--erp-arb-473b50)]">
                                 {formatCurrency(
                                   lastPurchasePrice
                                 )}
@@ -3302,7 +3302,7 @@ export default function OutletStockPage() {
                               </div>
 
                               {transactionPrice > 0 ? (
-                                <div className="mt-1 text-[8px] font-bold uppercase tracking-wide text-[#497F70]">
+                                <div className="mt-1 text-[8px] font-bold uppercase tracking-wide text-[var(--erp-legacy-7a4e73)]">
                                   Transaksi Received Terakhir
                                 </div>
                               ) : (
@@ -3333,10 +3333,10 @@ export default function OutletStockPage() {
 
                               <WalletCards
                                 size={11}
-                                className="text-[#497F70]"
+                                className="text-[var(--erp-legacy-7a4e73)]"
                               />
 
-                              <span className="font-black text-[#173B31]">
+                              <span className="font-black text-[var(--erp-arb-2a1f33)]">
                                 {formatCurrency(
                                   stockValue
                                 )}
@@ -3368,7 +3368,7 @@ export default function OutletStockPage() {
 
                             <div>
 
-                              <div className="font-bold text-[#35564C]">
+                              <div className="font-bold text-[var(--erp-arb-473b50)]">
                                 {formatDate(
                                   lastOpname.date
                                 )}
@@ -3400,7 +3400,7 @@ export default function OutletStockPage() {
 
                             <div>
 
-                              <span className="font-black text-[#18352D]">
+                              <span className="font-black text-[var(--erp-arb-281d30)]">
                                 {formatNumber(
                                   Number(
                                     lastOpname.physicalQty
@@ -3599,19 +3599,19 @@ export default function OutletStockPage() {
                               gap-1.5
                               rounded-xl
                               border
-                              border-[#CFE2D9]
+                              border-[var(--erp-tone-d9d4dd)]
                               bg-gradient-to-r
-                              from-[#F4FAF7]
-                              to-[#ECF6F1]
+                              from-[var(--erp-tone-f7f6f8)]
+                              to-[var(--erp-tone-f1eff3)]
                               px-3
                               py-2
                               text-[10px]
                               font-black
-                              text-[#497F70]
+                              text-[var(--erp-legacy-7a4e73)]
                               shadow-sm
                               transition
-                              hover:border-[#497F70]
-                              hover:bg-[#497F70]
+                              hover:border-[var(--erp-tone-7a4e73)]
+                              hover:bg-[var(--erp-tone-7a4e73)]
                               hover:text-white
                               hover:shadow-md
                               active:scale-95
@@ -3649,7 +3649,7 @@ export default function OutletStockPage() {
         {!loading &&
           filteredData.length > 0 && (
 
-            <div className="flex flex-col gap-3 border-t border-[#E8EFEC] bg-[#FAFCFB] px-5 py-3.5 text-[10px] text-gray-400 md:flex-row md:items-center md:justify-between md:px-6">
+            <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-eceaed)] bg-[#FBFBFB] px-5 py-3.5 text-[10px] text-gray-400 md:flex-row md:items-center md:justify-between md:px-6">
 
               <div className="flex flex-wrap items-center gap-2">
 
@@ -3657,7 +3657,7 @@ export default function OutletStockPage() {
 
                   <Activity
                     size={12}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   Menampilkan{" "}
@@ -3674,18 +3674,18 @@ export default function OutletStockPage() {
 
                 <span className="hidden h-3 w-px bg-gray-300 md:block" />
 
-                <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE9E3] bg-white px-2.5 py-1.5">
+                <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-card px-2.5 py-1.5">
 
                   <WalletCards
                     size={11}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   <span>
                     Total Nilai:
                   </span>
 
-                  <strong className="font-black text-[#173B31]">
+                  <strong className="font-black text-[var(--erp-arb-2a1f33)]">
                     {formatCurrency(
                       totalStockValue
                     )}
@@ -3737,7 +3737,7 @@ export default function OutletStockPage() {
             flex
             items-center
             justify-center
-            bg-[#10251F]/75
+            bg-[var(--erp-tone-1b1421)]/75
             p-3
             backdrop-blur-md
             md:p-6
@@ -3752,11 +3752,11 @@ export default function OutletStockPage() {
           }}
         >
 
-          <div className="flex max-h-[94vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-[28px] border border-white/20 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.30)]">
+          <div className="flex max-h-[94vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-[28px] border border-white/20 bg-card shadow-[0_30px_100px_rgba(0,0,0,0.30)]">
 
             {/* MODAL HEADER */}
 
-            <div className="relative overflow-hidden border-b border-[#E3ECE8] bg-[#173B31] px-5 py-5 text-white md:px-7 md:py-6">
+            <div className="relative overflow-hidden border-b border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-tone-2a1f33)] px-5 py-5 text-white md:px-7 md:py-6">
 
               <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/5 blur-3xl" />
 
@@ -3944,15 +3944,15 @@ export default function OutletStockPage() {
 
             {/* HISTORY KPI */}
 
-            <div className="grid grid-cols-2 gap-3 border-b border-[#E6EEEA] bg-[#F8FAF9] p-4 md:grid-cols-4 md:p-5">
+            <div className="grid grid-cols-2 gap-3 border-b border-[var(--erp-tone-eae8ec)] bg-[var(--erp-panel-tone-f9f8fa)] p-4 md:grid-cols-4 md:p-5">
 
-              <div className="rounded-2xl border border-[#DDE9E4] bg-white p-4 shadow-sm">
+              <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-4 shadow-sm">
 
                 <div className="flex items-center gap-2 text-gray-400">
 
                   <History
                     size={14}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   <span className="text-[9px] font-black uppercase tracking-wider">
@@ -3961,7 +3961,7 @@ export default function OutletStockPage() {
 
                 </div>
 
-                <p className="mt-2 text-xl font-black text-[#18352D]">
+                <p className="mt-2 text-xl font-black text-[var(--erp-arb-281d30)]">
                   {formatNumber(
                     historySummary.total
                   )}
@@ -4059,20 +4059,20 @@ export default function OutletStockPage() {
 
               {historyLoading ? (
 
-                <div className="flex min-h-[360px] items-center justify-center rounded-2xl border border-[#DDE9E4] bg-[#FAFCFB]">
+                <div className="flex min-h-[360px] items-center justify-center rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB]">
 
                   <div className="text-center">
 
-                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF]">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)]">
 
                       <RefreshCw
                         size={25}
-                        className="animate-spin text-[#497F70]"
+                        className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
 
                     </div>
 
-                    <p className="text-sm font-bold text-[#35564C]">
+                    <p className="text-sm font-bold text-[var(--erp-arb-473b50)]">
                       Memuat history stock
                     </p>
 
@@ -4113,7 +4113,7 @@ export default function OutletStockPage() {
                           selectedHistory
                         )
                       }
-                      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#173B31] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#245447]"
+                      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-2a1f33)] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-3e2e4a)]"
                     >
 
                       <RefreshCw size={13} />
@@ -4128,11 +4128,11 @@ export default function OutletStockPage() {
 
               ) : historyData.length === 0 ? (
 
-                <div className="flex min-h-[360px] items-center justify-center rounded-2xl border border-dashed border-[#DDE9E4] bg-[#FAFCFB]">
+                <div className="flex min-h-[360px] items-center justify-center rounded-2xl border border-dashed border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB]">
 
                   <div className="max-w-md text-center">
 
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1F5F3] text-gray-300">
+                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f2f4)] text-gray-300">
 
                       <History size={30} />
 
@@ -4154,15 +4154,15 @@ export default function OutletStockPage() {
 
               ) : (
 
-                <div className="overflow-hidden rounded-2xl border border-[#DDE9E4]">
+                <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)]">
 
                   <div className="overflow-x-auto">
 
                     <table className="min-w-[1650px] w-full text-sm">
 
-                      <thead className="bg-[#F6F9F7]">
+                      <thead className="bg-[var(--erp-panel-tone-f8f7f8)]">
 
-                        <tr className="border-b border-[#E3ECE8]">
+                        <tr className="border-b border-[var(--erp-tone-e8e5ea)]">
 
                           {[
                             "No",
@@ -4182,7 +4182,7 @@ export default function OutletStockPage() {
 
                               <th
                                 key={header}
-                                className={`px-4 py-3 text-left text-[9px] font-black uppercase tracking-wider text-[#587168] ${
+                                className={`px-4 py-3 text-left text-[9px] font-black uppercase tracking-wider text-[var(--erp-arb-6e5a6b)] ${
                                   [
                                     "Masuk",
                                     "Keluar",
@@ -4256,10 +4256,10 @@ export default function OutletStockPage() {
                                 }
                                 className="
                                   border-b
-                                  border-[#EDF2EF]
+                                  border-[var(--erp-tone-f0eef1)]
                                   last:border-b-0
                                   transition
-                                  hover:bg-[#FAFCFB]
+                                  hover:bg-[#FBFBFB]
                                 "
                               >
 
@@ -4278,7 +4278,7 @@ export default function OutletStockPage() {
 
                                   <div className="flex items-center gap-2.5">
 
-                                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F1F5F3] text-gray-400">
+                                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f2f4)] text-gray-400">
 
                                       <CalendarDays
                                         size={13}
@@ -4288,7 +4288,7 @@ export default function OutletStockPage() {
 
                                     <div>
 
-                                      <div className="font-bold text-[#35564C]">
+                                      <div className="font-bold text-[var(--erp-arb-473b50)]">
 
                                         {formatDate(
                                           history.date
@@ -4344,7 +4344,7 @@ export default function OutletStockPage() {
 
                                 <td className="px-4 py-4">
 
-                                  <span className="inline-flex rounded-lg border border-[#DDE9E4] bg-[#F7FAF8] px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wide text-[#587168]">
+                                  <span className="inline-flex rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8f9)] px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wide text-[var(--erp-arb-6e5a6b)]">
 
                                     {
                                       source
@@ -4356,7 +4356,7 @@ export default function OutletStockPage() {
 
                                 <td className="px-4 py-4">
 
-                                  <span className="rounded-lg bg-[#F5F8F6] px-2.5 py-1.5 font-mono text-[10px] font-bold text-[#35564C]">
+                                  <span className="rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] px-2.5 py-1.5 font-mono text-[10px] font-bold text-[var(--erp-arb-473b50)]">
 
                                     {history.number ||
                                       "-"}
@@ -4453,7 +4453,7 @@ export default function OutletStockPage() {
                                   {history.stockAfter !==
                                   null ? (
 
-                                    <span className="font-black text-[#497F70]">
+                                    <span className="font-black text-[var(--erp-legacy-7a4e73)]">
 
                                       {formatNumber(
                                         Number(
@@ -4500,9 +4500,9 @@ export default function OutletStockPage() {
                                   {userName !==
                                   "-" ? (
 
-                                    <div className="inline-flex max-w-[130px] items-center justify-center rounded-lg bg-[#F4F8F6] px-2.5 py-1.5">
+                                    <div className="inline-flex max-w-[130px] items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f6f5f7)] px-2.5 py-1.5">
 
-                                      <span className="truncate text-[9px] font-bold text-[#497F70]">
+                                      <span className="truncate text-[9px] font-bold text-[var(--erp-legacy-7a4e73)]">
 
                                         {
                                           userName
@@ -4580,7 +4580,7 @@ export default function OutletStockPage() {
                                       history.stockAfter !==
                                         null) && (
 
-                                      <div className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#F7FAF8] px-2.5 py-1.5 text-[9px] font-semibold text-gray-400">
+                                      <div className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[var(--erp-panel-tone-f9f8f9)] px-2.5 py-1.5 text-[9px] font-semibold text-gray-400">
 
                                         <span>
                                           Saldo
@@ -4603,7 +4603,7 @@ export default function OutletStockPage() {
                                           size={10}
                                         />
 
-                                        <span className="font-bold text-[#497F70]">
+                                        <span className="font-bold text-[var(--erp-legacy-7a4e73)]">
 
                                           {history.stockAfter !==
                                           null
@@ -4645,13 +4645,13 @@ export default function OutletStockPage() {
 
             {/* FOOTER */}
 
-            <div className="flex flex-col gap-3 border-t border-[#E4ECE8] bg-[#F8FAF9] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+            <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-e8e6ea)] bg-[var(--erp-panel-tone-f9f8fa)] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
 
               <div className="flex flex-wrap items-center gap-2 text-[10px] font-medium text-gray-400">
 
                 <ShieldCheck
                   size={13}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 <span>
@@ -4675,7 +4675,7 @@ export default function OutletStockPage() {
                   items-center
                   justify-center
                   rounded-xl
-                  bg-[#173B31]
+                  bg-[var(--erp-tone-2a1f33)]
                   px-5
                   py-2.5
                   text-xs
@@ -4683,7 +4683,7 @@ export default function OutletStockPage() {
                   text-white
                   shadow-sm
                   transition
-                  hover:bg-[#245447]
+                  hover:bg-[var(--erp-tone-3e2e4a)]
                   active:scale-[0.98]
                 "
               >

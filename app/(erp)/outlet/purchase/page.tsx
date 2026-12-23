@@ -704,7 +704,7 @@ export default function OutletPurchasePage() {
       .toUpperCase();
 
     let iconClass =
-      "bg-[#EAF3EF] text-[#497F70] border-[#DCE8E3]";
+      "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] border-[var(--erp-tone-e2dfe5)]";
 
     if (
       normalized === "TRANSFER"
@@ -858,19 +858,19 @@ export default function OutletPurchasePage() {
   // =====================================================
 
   return (
-    <div className="min-h-full bg-[#F3F7F5] p-4 md:p-6 lg:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f5f4f6)] p-4 md:p-6 lg:p-8">
 
       {/* =================================================
           HERO HEADER
       ================================================= */}
 
-      <div className="relative mb-6 overflow-hidden rounded-[30px] border border-[#D9E7E1] bg-white shadow-[0_16px_50px_rgba(24,53,45,0.08)]">
+      <div className="relative mb-6 overflow-hidden rounded-[30px] border border-[var(--erp-tone-e0dce4)] bg-card shadow-[0_16px_50px_rgba(24,53,45,0.08)]">
 
-        <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full bg-[#497F70]/10 blur-3xl" />
+        <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full bg-[var(--erp-tone-7a4e73)]/10 blur-3xl" />
 
         <div className="absolute -bottom-28 left-[38%] h-60 w-60 rounded-full bg-emerald-100/50 blur-3xl" />
 
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-[35%] bg-gradient-to-l from-[#F7FBF9]/80 to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-[35%] bg-gradient-to-l from-[var(--erp-tone-f9f8fa)]/80 to-transparent" />
 
         <div className="relative px-5 py-6 md:px-7 md:py-7">
 
@@ -880,7 +880,7 @@ export default function OutletPurchasePage() {
 
               <div className="relative">
 
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#497F70] via-[#3D6D60] to-[#315E51] text-white shadow-[0_12px_30px_rgba(73,127,112,0.28)] ring-4 ring-[#EAF3EF]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-7a4e73)] via-[var(--erp-tone-574565)] to-[var(--erp-tone-493956)] text-white shadow-[0_12px_30px_rgba(73,127,112,0.28)] ring-4 ring-[var(--erp-tone-efedf0)]">
                   <ShoppingCart
                     size={25}
                     strokeWidth={2}
@@ -897,7 +897,7 @@ export default function OutletPurchasePage() {
 
                 <div className="mb-1.5 flex items-center gap-2">
 
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#497F70]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--erp-legacy-7a4e73)]">
                     Procurement
                   </span>
 
@@ -909,7 +909,7 @@ export default function OutletPurchasePage() {
 
                 </div>
 
-                <h1 className="text-2xl font-black tracking-tight text-[#18352D] md:text-3xl">
+                <h1 className="text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
                   Purchase Outlet
                 </h1>
 
@@ -931,14 +931,14 @@ export default function OutletPurchasePage() {
 
             <div className="flex flex-wrap items-center gap-2.5">
 
-              <div className="hidden items-center gap-2 rounded-xl border border-[#DDEAE4] bg-[#F7FAF8] px-3.5 py-2.5 shadow-sm sm:flex">
+              <div className="hidden items-center gap-2 rounded-xl border border-[var(--erp-tone-e4e0e7)] bg-[var(--erp-panel-tone-f9f8f9)] px-3.5 py-2.5 shadow-sm sm:flex">
 
                 <Database
                   size={15}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
-                <span className="text-xs font-bold text-[#58736A]">
+                <span className="text-xs font-bold text-[var(--erp-arb-705b6d)]">
                   {data.length} Purchase
                 </span>
 
@@ -950,7 +950,7 @@ export default function OutletPurchasePage() {
                 type="button"
                 onClick={loadPurchase}
                 disabled={loading}
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 text-xs font-extrabold text-[#58736A] shadow-[0_4px_14px_rgba(24,53,45,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BFD4CB] hover:bg-[#F6FAF8] hover:text-[#497F70] hover:shadow-[0_8px_20px_rgba(24,53,45,0.08)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 text-xs font-extrabold text-[var(--erp-arb-705b6d)] shadow-[0_4px_14px_rgba(24,53,45,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BFD4CB] hover:bg-[var(--erp-panel-tone-f8f7f9)] hover:text-[var(--erp-legacy-7a4e73)] hover:shadow-[0_8px_20px_rgba(24,53,45,0.08)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RefreshCw
                   size={15}
@@ -1003,7 +1003,7 @@ export default function OutletPurchasePage() {
                 onClick={
                   handleNewPurchase
                 }
-                className="group relative inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#497F70] via-[#3D6D60] to-[#315E51] px-4 text-xs font-extrabold text-white shadow-[0_10px_24px_rgba(73,127,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#3D6D60] hover:via-[#315E51] hover:to-[#274D42] hover:shadow-[0_14px_30px_rgba(73,127,112,0.30)] active:translate-y-0"
+                className="group relative inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[var(--erp-tone-7a4e73)] via-[var(--erp-tone-574565)] to-[var(--erp-tone-493956)] px-4 text-xs font-extrabold text-white shadow-[0_10px_24px_rgba(73,127,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[var(--erp-tone-574565)] hover:via-[var(--erp-tone-493956)] hover:to-[var(--erp-tone-3b2e46)] hover:shadow-[0_14px_30px_rgba(73,127,112,0.30)] active:translate-y-0"
               >
                 <span className="absolute inset-x-0 top-0 h-px bg-white/30" />
 
@@ -1040,9 +1040,9 @@ export default function OutletPurchasePage() {
 
         {/* TOTAL */}
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#DCE8E3] bg-white p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(24,53,45,0.08)]">
+        <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(24,53,45,0.08)]">
 
-          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#497F70]/5 transition-transform duration-300 group-hover:scale-125" />
+          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-tone-7a4e73)]/5 transition-transform duration-300 group-hover:scale-125" />
 
           <div className="relative flex items-start justify-between">
 
@@ -1052,7 +1052,7 @@ export default function OutletPurchasePage() {
                 Total Purchase
               </p>
 
-              <p className="mt-2 text-3xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-2 text-3xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 {totalPurchase}
               </p>
 
@@ -1062,7 +1062,7 @@ export default function OutletPurchasePage() {
 
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <FileText size={19} />
             </div>
 
@@ -1072,7 +1072,7 @@ export default function OutletPurchasePage() {
 
         {/* DRAFT */}
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#F1E3BD] bg-white p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(24,53,45,0.08)]">
+        <div className="group relative overflow-hidden rounded-2xl border border-[#F1E3BD] bg-card p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(24,53,45,0.08)]">
 
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-amber-400/5 transition-transform duration-300 group-hover:scale-125" />
 
@@ -1104,7 +1104,7 @@ export default function OutletPurchasePage() {
 
         {/* APPROVED */}
 
-        <div className="group relative overflow-hidden rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(24,53,45,0.08)]">
+        <div className="group relative overflow-hidden rounded-2xl border border-blue-100 bg-card p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(24,53,45,0.08)]">
 
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue-500/5 transition-transform duration-300 group-hover:scale-125" />
 
@@ -1136,7 +1136,7 @@ export default function OutletPurchasePage() {
 
         {/* RECEIVED */}
 
-        <div className="group relative overflow-hidden rounded-2xl border border-emerald-100 bg-white p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(24,53,45,0.08)]">
+        <div className="group relative overflow-hidden rounded-2xl border border-emerald-100 bg-card p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(24,53,45,0.08)]">
 
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-500/5 transition-transform duration-300 group-hover:scale-125" />
 
@@ -1174,13 +1174,13 @@ export default function OutletPurchasePage() {
 
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#DCE8E3] bg-white p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)]">
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)]">
 
-          <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#497F70]/5 blur-xl" />
+          <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[var(--erp-tone-7a4e73)]/5 blur-xl" />
 
           <div className="relative flex items-center gap-4">
 
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <CircleDollarSign size={21} />
             </div>
 
@@ -1190,7 +1190,7 @@ export default function OutletPurchasePage() {
                 Total Nilai Purchase
               </p>
 
-              <p className="mt-1 truncate text-2xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-1 truncate text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 Rp{" "}
                 {formatRupiah(
                   totalValue
@@ -1207,7 +1207,7 @@ export default function OutletPurchasePage() {
 
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#DCE8E3] bg-white p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)]">
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_5px_24px_rgba(24,53,45,0.045)]">
 
           <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-500/5 blur-xl" />
 
@@ -1223,7 +1223,7 @@ export default function OutletPurchasePage() {
                 Total Line Item
               </p>
 
-              <p className="mt-1 text-2xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-1 text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 {totalItems}
               </p>
 
@@ -1243,13 +1243,13 @@ export default function OutletPurchasePage() {
           MAIN TABLE CARD
       ================================================= */}
 
-      <div className="overflow-hidden rounded-[26px] border border-[#DCE8E3] bg-white shadow-[0_10px_35px_rgba(24,53,45,0.055)]">
+      <div className="overflow-hidden rounded-[26px] border border-[var(--erp-tone-e2dfe5)] bg-card shadow-[0_10px_35px_rgba(24,53,45,0.055)]">
 
         {/* =================================================
             TABLE HEADER
         ================================================= */}
 
-        <div className="border-b border-[#E7EEEA] px-5 py-5 md:px-6">
+        <div className="border-b border-[var(--erp-tone-ebe9ec)] px-5 py-5 md:px-6">
 
           <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 
@@ -1257,13 +1257,13 @@ export default function OutletPurchasePage() {
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] shadow-sm">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                   <ShoppingCart size={17} />
                 </div>
 
                 <div>
 
-                  <h2 className="text-base font-black text-[#18352D]">
+                  <h2 className="text-base font-black text-[var(--erp-arb-281d30)]">
                     Daftar Purchase Outlet
                   </h2>
 
@@ -1280,7 +1280,7 @@ export default function OutletPurchasePage() {
 
             <div className="flex items-center gap-2">
 
-              <div className="hidden rounded-xl border border-[#E0EAE5] bg-[#F7FAF8] px-3 py-2 text-[11px] font-bold text-gray-500 shadow-sm sm:block">
+              <div className="hidden rounded-xl border border-[var(--erp-tone-e5e2e8)] bg-[var(--erp-panel-tone-f9f8f9)] px-3 py-2 text-[11px] font-bold text-gray-500 shadow-sm sm:block">
                 {filteredData.length} ditampilkan
               </div>
 
@@ -1290,7 +1290,7 @@ export default function OutletPurchasePage() {
                   onClick={
                     resetFilter
                   }
-                  className="group inline-flex items-center gap-1.5 rounded-xl border border-[#DCE7E1] bg-white px-3 py-2 text-[11px] font-bold text-[#497F70] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#BFD4CB] hover:bg-[#F5F9F7] hover:shadow-md"
+                  className="group inline-flex items-center gap-1.5 rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-3 py-2 text-[11px] font-bold text-[var(--erp-legacy-7a4e73)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#BFD4CB] hover:bg-[var(--erp-panel-tone-f7f6f8)] hover:shadow-md"
                 >
                   <RotateCcw
                     size={13}
@@ -1308,7 +1308,7 @@ export default function OutletPurchasePage() {
               FILTER
           ================================================= */}
 
-          <div className="rounded-2xl border border-[#E1EBE6] bg-[#F8FAF9] p-3.5 shadow-inner">
+          <div className="rounded-2xl border border-[var(--erp-tone-e6e3e9)] bg-[var(--erp-panel-tone-f9f8fa)] p-3.5 shadow-inner">
 
             <div
               className={`grid gap-3 ${
@@ -1328,7 +1328,7 @@ export default function OutletPurchasePage() {
                 }
               >
 
-                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6D857B]">
+                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--erp-arb-836f80)]">
                   <Search size={11} />
                   Pencarian
                 </label>
@@ -1349,7 +1349,7 @@ export default function OutletPurchasePage() {
                       )
                     }
                     placeholder="Cari nomor PO, supplier..."
-                    className="w-full rounded-xl border border-[#D9E5DF] bg-white py-2.5 pl-10 pr-4 text-xs font-medium text-[#35564C] outline-none transition-all placeholder:text-gray-400 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card py-2.5 pl-10 pr-4 text-xs font-medium text-[var(--erp-arb-473b50)] outline-none transition-all placeholder:text-gray-400 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                 </div>
@@ -1361,7 +1361,7 @@ export default function OutletPurchasePage() {
               {isAdminPusat && (
                 <div>
 
-                  <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6D857B]">
+                  <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--erp-arb-836f80)]">
                     <Store size={11} />
                     Outlet
                   </label>
@@ -1377,7 +1377,7 @@ export default function OutletPurchasePage() {
                           e.target.value
                         )
                       }
-                      className="w-full appearance-none rounded-xl border border-[#D9E5DF] bg-white px-3.5 py-2.5 pr-10 text-xs font-semibold text-gray-700 outline-none transition-all hover:border-[#BFD4CB] focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="w-full appearance-none rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card px-3.5 py-2.5 pr-10 text-xs font-semibold text-gray-700 outline-none transition-all hover:border-[#BFD4CB] focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     >
 
                       <option value="ALL">
@@ -1416,7 +1416,7 @@ export default function OutletPurchasePage() {
 
               <div>
 
-                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6D857B]">
+                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--erp-arb-836f80)]">
                   <CalendarDays size={11} />
                   Bulan & Tahun
                 </label>
@@ -1425,7 +1425,7 @@ export default function OutletPurchasePage() {
 
                   <CalendarDays
                     size={15}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#497F70]"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   <select
@@ -1440,7 +1440,7 @@ export default function OutletPurchasePage() {
                         e.target.value
                       )
                     }
-                    className="w-full appearance-none rounded-xl border border-[#D9E5DF] bg-white py-2.5 pl-9 pr-10 text-xs font-semibold text-gray-700 outline-none transition-all hover:border-[#BFD4CB] focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full appearance-none rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card py-2.5 pl-9 pr-10 text-xs font-semibold text-gray-700 outline-none transition-all hover:border-[#BFD4CB] focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
 
                     {monthOptions.map(
@@ -1474,7 +1474,7 @@ export default function OutletPurchasePage() {
                 {periodMode ===
                   "MONTH" &&
                   selectedMonth && (
-                    <p className="mt-1.5 text-[9px] font-semibold text-[#497F70]">
+                    <p className="mt-1.5 text-[9px] font-semibold text-[var(--erp-legacy-7a4e73)]">
                       {getMonthStart(
                         selectedMonth
                       )}{" "}
@@ -1491,7 +1491,7 @@ export default function OutletPurchasePage() {
 
               <div>
 
-                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6D857B]">
+                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--erp-arb-836f80)]">
                   <CalendarDays size={11} />
                   Tanggal Dari
                 </label>
@@ -1521,11 +1521,11 @@ export default function OutletPurchasePage() {
                         e.target.value
                       )
                     }
-                    className={`w-full rounded-xl border border-[#D9E5DF] py-2.5 pl-9 pr-3 text-xs font-medium outline-none transition-all focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 ${
+                    className={`w-full rounded-xl border border-[var(--erp-tone-dfdce2)] py-2.5 pl-9 pr-3 text-xs font-medium outline-none transition-all focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 ${
                       periodMode ===
                       "MONTH"
-                        ? "cursor-not-allowed bg-[#F1F5F3] text-gray-400"
-                        : "bg-white text-gray-700"
+                        ? "cursor-not-allowed bg-[var(--erp-panel-tone-f3f2f4)] text-gray-400"
+                        : "bg-card text-gray-700"
                     }`}
                   />
 
@@ -1544,7 +1544,7 @@ export default function OutletPurchasePage() {
 
               <div>
 
-                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6D857B]">
+                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--erp-arb-836f80)]">
                   <CalendarDays size={11} />
                   Tanggal Sampai
                 </label>
@@ -1574,11 +1574,11 @@ export default function OutletPurchasePage() {
                         e.target.value
                       )
                     }
-                    className={`w-full rounded-xl border border-[#D9E5DF] py-2.5 pl-9 pr-3 text-xs font-medium outline-none transition-all focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 ${
+                    className={`w-full rounded-xl border border-[var(--erp-tone-dfdce2)] py-2.5 pl-9 pr-3 text-xs font-medium outline-none transition-all focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 ${
                       periodMode ===
                       "MONTH"
-                        ? "cursor-not-allowed bg-[#F1F5F3] text-gray-400"
-                        : "bg-white text-gray-700"
+                        ? "cursor-not-allowed bg-[var(--erp-panel-tone-f3f2f4)] text-gray-400"
+                        : "bg-card text-gray-700"
                     }`}
                   />
 
@@ -1597,7 +1597,7 @@ export default function OutletPurchasePage() {
 
               <div>
 
-                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6D857B]">
+                <label className="mb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--erp-arb-836f80)]">
                   <Filter size={11} />
                   Status
                 </label>
@@ -1613,7 +1613,7 @@ export default function OutletPurchasePage() {
                         e.target.value
                       )
                     }
-                    className="w-full appearance-none rounded-xl border border-[#D9E5DF] bg-white px-3.5 py-2.5 pr-10 text-xs font-semibold text-gray-700 outline-none transition-all hover:border-[#BFD4CB] focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full appearance-none rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card px-3.5 py-2.5 pr-10 text-xs font-semibold text-gray-700 outline-none transition-all hover:border-[#BFD4CB] focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
 
                     <option value="ALL">
@@ -1659,7 +1659,7 @@ export default function OutletPurchasePage() {
                 Menampilkan
               </span>
 
-              <span className="rounded-lg bg-[#EAF3EF] px-2 py-1 font-extrabold text-[#497F70]">
+              <span className="rounded-lg bg-[var(--erp-panel-tone-efedf0)] px-2 py-1 font-extrabold text-[var(--erp-legacy-7a4e73)]">
                 {filteredData.length}
               </span>
 
@@ -1667,7 +1667,7 @@ export default function OutletPurchasePage() {
                 dari
               </span>
 
-              <span className="font-extrabold text-[#35564C]">
+              <span className="font-extrabold text-[var(--erp-arb-473b50)]">
                 {data.length}
               </span>
 
@@ -1680,11 +1680,11 @@ export default function OutletPurchasePage() {
             <div className="flex flex-wrap items-center gap-2">
 
               {isAdminPusat && (
-                <div className="flex items-center gap-2 rounded-lg bg-[#F7FAF8] px-2.5 py-1.5 text-[10px] font-semibold text-gray-400">
+                <div className="flex items-center gap-2 rounded-lg bg-[var(--erp-panel-tone-f9f8f9)] px-2.5 py-1.5 text-[10px] font-semibold text-gray-400">
 
                   <Store
                     size={12}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   <span>
@@ -1761,7 +1761,7 @@ export default function OutletPurchasePage() {
 
             <thead>
 
-              <tr className="border-b border-[#E5ECE9] bg-[#F7F9F8]">
+              <tr className="border-b border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-panel-tone-f8f7f9)]">
 
                 <th className="w-16 px-5 py-4 text-left text-[10px] font-extrabold uppercase tracking-[0.12em] text-gray-400">
                   No
@@ -1822,14 +1822,14 @@ export default function OutletPurchasePage() {
 
                     <div className="flex flex-col items-center">
 
-                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] shadow-sm">
+                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                         <RefreshCw
                           size={23}
                           className="animate-spin"
                         />
                       </div>
 
-                      <p className="font-bold text-[#35564C]">
+                      <p className="font-bold text-[var(--erp-arb-473b50)]">
                         Memuat Purchase Outlet
                       </p>
 
@@ -1855,7 +1855,7 @@ export default function OutletPurchasePage() {
 
                       <div className="relative mb-5">
 
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] shadow-sm">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                           <ShoppingCart
                             size={27}
                           />
@@ -1867,7 +1867,7 @@ export default function OutletPurchasePage() {
 
                       </div>
 
-                      <p className="font-bold text-[#35564C]">
+                      <p className="font-bold text-[var(--erp-arb-473b50)]">
                         Belum ada Purchase Outlet
                       </p>
 
@@ -1883,7 +1883,7 @@ export default function OutletPurchasePage() {
                           onClick={
                             resetFilter
                           }
-                          className="group mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#497F70] to-[#315E51] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_18px_rgba(73,127,112,0.18)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_22px_rgba(73,127,112,0.24)]"
+                          className="group mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-493956)] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_18px_rgba(73,127,112,0.18)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_22px_rgba(73,127,112,0.24)]"
                         >
                           <RotateCcw
                             size={13}
@@ -1903,7 +1903,7 @@ export default function OutletPurchasePage() {
                   (item, index) => (
                     <tr
                       key={item.id}
-                      className="group border-b border-[#EDF2EF] transition-colors duration-150 hover:bg-[#FAFCFB]"
+                      className="group border-b border-[var(--erp-tone-f0eef1)] transition-colors duration-150 hover:bg-[#FBFBFB]"
                     >
 
                       {/* NO */}
@@ -1935,13 +1935,13 @@ export default function OutletPurchasePage() {
                           className="group/po flex items-center gap-3 text-left"
                         >
 
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] transition-all duration-200 group-hover/po:bg-[#DCEBE5] group-hover/po:shadow-sm">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] transition-all duration-200 group-hover/po:bg-[var(--erp-panel-tone-e4e0e7)] group-hover/po:shadow-sm">
                             <FileText size={16} />
                           </div>
 
                           <div className="min-w-0">
 
-                            <div className="font-extrabold text-[#18352D] transition-colors group-hover/po:text-[#497F70]">
+                            <div className="font-extrabold text-[var(--erp-arb-281d30)] transition-colors group-hover/po:text-[var(--erp-legacy-7a4e73)]">
                               {item.number}
                             </div>
 
@@ -1989,7 +1989,7 @@ export default function OutletPurchasePage() {
 
                         <div className="flex items-center gap-3">
 
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2F6F4] text-[#497F70]">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f4f3f5)] text-[var(--erp-legacy-7a4e73)]">
                             <Truck size={16} />
                           </div>
 
@@ -2015,14 +2015,14 @@ export default function OutletPurchasePage() {
 
                       <td className="px-5 py-4 text-center">
 
-                        <div className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8E3] bg-[#F7FAF8] px-3 py-2">
+                        <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f9f8f9)] px-3 py-2">
 
                           <Package
                             size={14}
-                            className="text-[#497F70]"
+                            className="text-[var(--erp-legacy-7a4e73)]"
                           />
 
-                          <span className="text-xs font-extrabold text-[#35564C]">
+                          <span className="text-xs font-extrabold text-[var(--erp-arb-473b50)]">
                             {item.items
                               ?.length ||
                               0}
@@ -2040,7 +2040,7 @@ export default function OutletPurchasePage() {
 
                       <td className="px-5 py-4 text-right">
 
-                        <div className="font-black tracking-tight text-[#18352D]">
+                        <div className="font-black tracking-tight text-[var(--erp-arb-281d30)]">
                           Rp{" "}
                           {formatRupiah(
                             item.total
@@ -2073,11 +2073,11 @@ export default function OutletPurchasePage() {
 
                       <td className="px-5 py-4 text-center">
 
-                        <div className="inline-flex items-center gap-2 rounded-lg bg-[#F7F9F8] px-2.5 py-2 text-xs font-semibold text-gray-600">
+                        <div className="inline-flex items-center gap-2 rounded-lg bg-[var(--erp-panel-tone-f8f7f9)] px-2.5 py-2 text-xs font-semibold text-gray-600">
 
                           <CalendarDays
                             size={13}
-                            className="text-[#497F70]"
+                            className="text-[var(--erp-legacy-7a4e73)]"
                           />
 
                           {formatDate(
@@ -2103,7 +2103,7 @@ export default function OutletPurchasePage() {
                                 `/outlet/purchase/${item.id}`
                               )
                             }
-                            className="group/action inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DCE8E3] bg-white px-3 text-[10px] font-extrabold text-[#497F70] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#AFCBC0] hover:bg-[#EAF3EF] hover:shadow-md"
+                            className="group/action inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e2dfe5)] bg-card px-3 text-[10px] font-extrabold text-[var(--erp-legacy-7a4e73)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#AFCBC0] hover:bg-[var(--erp-panel-tone-efedf0)] hover:shadow-md"
                             title="Lihat Detail"
                           >
 
@@ -2122,7 +2122,8 @@ export default function OutletPurchasePage() {
 
                           {!isFinance &&
                             (item.status === "DRAFT" ||
-                              item.status === "APPROVED") && (
+                              (role !== "OUTLET_ADMIN" && role !== "ADMIN_OUTLET" &&
+                                item.status === "APPROVED")) && (
                             <button
                               type="button"
                               onClick={() =>
@@ -2130,7 +2131,7 @@ export default function OutletPurchasePage() {
                                   `/outlet/purchase/${item.id}/edit?source=OUTLET`
                                 )
                               }
-                              className="group/action inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#C7DED4] bg-[#EAF3EF] px-3 text-[10px] font-extrabold text-[#285D4D] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#91B9A8] hover:bg-[#DCECE5] hover:shadow-md dark:border-[#315B4D] dark:bg-[#18352D] dark:text-[#CDE8DC] dark:hover:bg-[#21483B]"
+                              className="group/action inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--erp-tone-d3cdd8)] bg-[var(--erp-panel-tone-efedf0)] px-3 text-[10px] font-extrabold text-[var(--erp-arb-443352)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#91B9A8] hover:bg-[var(--erp-panel-tone-e4e1e7)] hover:shadow-md dark:border-[var(--erp-tone-483854)] dark:bg-[var(--erp-tone-281d30)] dark:text-[var(--erp-arb-dbd6df)] dark:hover:bg-[var(--erp-tone-362841)]"
                               title={
                                 item.status === "APPROVED"
                                   ? "Edit qty dan harga Purchase Approved"
@@ -2214,7 +2215,7 @@ export default function OutletPurchasePage() {
                 0 && (
                 <tfoot>
 
-                  <tr className="border-t border-[#DCE8E3] bg-[#F7FAF8]">
+                  <tr className="border-t border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f9f8f9)]">
 
                     <td
                       colSpan={5}
@@ -2225,7 +2226,7 @@ export default function OutletPurchasePage() {
                         Ringkasan
                       </div>
 
-                      <div className="mt-0.5 text-xs font-bold text-[#35564C]">
+                      <div className="mt-0.5 text-xs font-bold text-[var(--erp-arb-473b50)]">
                         {filteredData.length}{" "}
                         Purchase Order
                       </div>
@@ -2238,7 +2239,7 @@ export default function OutletPurchasePage() {
                         Total Nilai
                       </div>
 
-                      <div className="mt-1 font-black tracking-tight text-[#18352D]">
+                      <div className="mt-1 font-black tracking-tight text-[var(--erp-arb-281d30)]">
                         Rp{" "}
                         {formatRupiah(
                           filteredData.reduce(
@@ -2260,14 +2261,14 @@ export default function OutletPurchasePage() {
 
                     <td className="px-5 py-4 text-center">
 
-                      <div className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8E3] bg-white px-3 py-2 shadow-sm">
+                      <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e2dfe5)] bg-card px-3 py-2 shadow-sm">
 
                         <WalletCards
                           size={14}
-                          className="text-[#497F70]"
+                          className="text-[var(--erp-legacy-7a4e73)]"
                         />
 
-                        <span className="text-[10px] font-extrabold text-[#35564C]">
+                        <span className="text-[10px] font-extrabold text-[var(--erp-arb-473b50)]">
                           Payment
                         </span>
 
@@ -2311,7 +2312,7 @@ export default function OutletPurchasePage() {
           !loadingUser &&
           filteredData.length >
             0 && (
-            <div className="flex flex-col gap-3 border-t border-[#E7EEEA] bg-white px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+            <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-ebe9ec)] bg-card px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
 
               <div className="flex items-center gap-2">
 
@@ -2325,7 +2326,7 @@ export default function OutletPurchasePage() {
                     System Status
                   </p>
 
-                  <p className="text-xs font-semibold text-[#35564C]">
+                  <p className="text-xs font-semibold text-[var(--erp-arb-473b50)]">
                     Data Purchase Outlet
                     tersinkronisasi
                   </p>

@@ -298,12 +298,12 @@ export default function LaporanPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F8F7] text-slate-800">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f7)] text-slate-800">
       <div className="mx-auto max-w-[1600px] space-y-6 p-4 sm:p-6 lg:p-8">
 
         {/* HEADER */}
 
-        <section className="relative overflow-hidden rounded-[30px] border border-white bg-white p-6 shadow-[0_10px_40px_rgba(15,23,42,0.05)] sm:p-8">
+        <section className="relative overflow-hidden rounded-[30px] border border-white bg-card p-6 shadow-[0_10px_40px_rgba(15,23,42,0.05)] sm:p-8">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-emerald-100/50 blur-3xl" />
 
           <div className="absolute -bottom-24 right-48 h-48 w-48 rounded-full bg-teal-100/40 blur-3xl" />
@@ -350,7 +350,7 @@ export default function LaporanPage() {
                 }
                 disabled={refreshing}
                 title="Refresh laporan"
-                className="ml-2 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-600 disabled:opacity-50"
+                className="ml-2 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-card text-slate-500 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-600 disabled:opacity-50"
               >
                 <RefreshCw
                   className={`h-4 w-4 ${
@@ -390,8 +390,8 @@ export default function LaporanPage() {
                   }
                   className={`group rounded-2xl border p-4 text-left transition duration-200 ${
                     active
-                      ? "border-transparent bg-white shadow-[0_10px_30px_rgba(15,23,42,0.07)]"
-                      : "border-white bg-white shadow-[0_6px_22px_rgba(15,23,42,0.04)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]"
+                      ? "border-transparent bg-card shadow-[0_10px_30px_rgba(15,23,42,0.07)]"
+                      : "border-white bg-card shadow-[0_6px_22px_rgba(15,23,42,0.04)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.07)]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -435,7 +435,7 @@ export default function LaporanPage() {
 
         {/* REPORT TABLE */}
 
-        <section className="overflow-hidden rounded-[28px] border border-white bg-white shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
+        <section className="overflow-hidden rounded-[28px] border border-white bg-card shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
 
           {/* TABLE HEADER */}
 

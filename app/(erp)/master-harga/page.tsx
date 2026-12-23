@@ -1377,21 +1377,21 @@ export default function MasterHargaPage() {
   // =========================================================
 
   return (
-    <div className="min-h-screen bg-[#F2F6F4] text-[#18352D]">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f4f3f5)] text-[var(--erp-arb-281d30)]">
 
       {/* PREMIUM BACKGROUND */}
 
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
 
-        <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#DDEEE7]/60 blur-3xl" />
+        <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[var(--erp-panel-tone-e6e2e9)]/60 blur-3xl" />
 
-        <div className="absolute -right-32 top-40 h-96 w-96 rounded-full bg-[#E8F1ED]/70 blur-3xl" />
+        <div className="absolute -right-32 top-40 h-96 w-96 rounded-full bg-[var(--erp-panel-tone-edeaef)]/70 blur-3xl" />
 
       </div>
 
       {/* HEADER */}
 
-      <header className="sticky top-0 z-40 border-b border-[#DCE6E1]/90 bg-white/90 shadow-[0_2px_20px_rgba(24,53,45,0.035)] backdrop-blur-2xl">
+      <header className="sticky top-0 z-40 border-b border-[var(--erp-tone-e1dee4)]/90 bg-white/90 shadow-[0_2px_20px_rgba(24,53,45,0.035)] backdrop-blur-2xl">
 
         <div className="mx-auto max-w-[1650px] px-5 py-4 lg:px-8">
 
@@ -1399,7 +1399,7 @@ export default function MasterHargaPage() {
 
             <div className="flex min-w-0 items-center gap-3.5">
 
-              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#568C7B] to-[#386C5D] text-white shadow-[0_8px_24px_rgba(73,127,112,0.22)]">
+              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--erp-tone-875b80)] to-[var(--erp-tone-544163)] text-white shadow-[0_8px_24px_rgba(73,127,112,0.22)]">
 
                 <div className="absolute -right-3 -top-3 h-9 w-9 rounded-full bg-white/10" />
 
@@ -1414,7 +1414,7 @@ export default function MasterHargaPage() {
 
                 <div className="flex items-center gap-2">
 
-                  <span className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#497F70]">
+                  <span className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-[var(--erp-legacy-7a4e73)]">
                     Procurement
                   </span>
 
@@ -1429,7 +1429,7 @@ export default function MasterHargaPage() {
 
                 </div>
 
-                <h1 className="mt-0.5 truncate text-xl font-extrabold tracking-[-0.025em] text-[#18352D] sm:text-[25px]">
+                <h1 className="mt-0.5 truncate text-xl font-extrabold tracking-[-0.025em] text-[var(--erp-arb-281d30)] sm:text-[25px]">
                   Master Harga
                 </h1>
 
@@ -1439,17 +1439,17 @@ export default function MasterHargaPage() {
 
             <div className="flex items-center gap-2.5">
 
-              <div className="hidden items-center gap-2 rounded-xl border border-[#DDE7E2] bg-[#F8FAF9] px-3.5 py-2.5 sm:flex">
+              <div className="hidden items-center gap-2 rounded-xl border border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f9f8fa)] px-3.5 py-2.5 sm:flex">
 
                 <span className="relative flex h-2 w-2">
 
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#70A894] opacity-50" />
 
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#497F70]" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                 </span>
 
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#71817A]">
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#7F737D]">
                   Live Data
                 </span>
 
@@ -1459,7 +1459,7 @@ export default function MasterHargaPage() {
                 type="button"
                 onClick={loadData}
                 disabled={loading}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#D5E1DC] bg-white px-4 text-xs font-bold text-[#4D655C] shadow-[0_3px_10px_rgba(31,59,50,0.04)] transition-all hover:-translate-y-0.5 hover:border-[#BFD2C9] hover:bg-[#F8FAF9] hover:shadow-[0_6px_15px_rgba(31,59,50,0.07)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-dbd8de)] bg-card px-4 text-xs font-bold text-[var(--erp-arb-634f60)] shadow-[0_3px_10px_rgba(31,59,50,0.04)] transition-all hover:-translate-y-0.5 hover:border-[#BFD2C9] hover:bg-[var(--erp-panel-tone-f9f8fa)] hover:shadow-[0_6px_15px_rgba(31,59,50,0.07)] disabled:cursor-not-allowed disabled:opacity-50"
               >
 
                 <RefreshCw
@@ -1484,7 +1484,7 @@ export default function MasterHargaPage() {
                   loading ||
                   filteredRows.length === 0
                 }
-                className="group inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#497F70] to-[#386C5D] px-4 text-xs font-bold text-white shadow-[0_7px_18px_rgba(73,127,112,0.22)] transition-all hover:-translate-y-0.5 hover:from-[#416F63] hover:to-[#315D50] hover:shadow-[0_10px_25px_rgba(73,127,112,0.28)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="group inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-544163)] px-4 text-xs font-bold text-white shadow-[0_7px_18px_rgba(73,127,112,0.22)] transition-all hover:-translate-y-0.5 hover:from-[var(--erp-tone-6a4665)] hover:to-[var(--erp-tone-493955)] hover:shadow-[0_10px_25px_rgba(73,127,112,0.28)] disabled:cursor-not-allowed disabled:opacity-40"
               >
 
                 <FileDown
@@ -1514,20 +1514,20 @@ export default function MasterHargaPage() {
 
           <div>
 
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#DCE8E2] bg-white/80 px-3 py-1.5 shadow-sm">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--erp-tone-e2dfe5)] bg-white/80 px-3 py-1.5 shadow-sm">
 
               <Activity
                 size={12}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
 
-              <span className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#708078]">
+              <span className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#7E727C]">
                 Price Intelligence
               </span>
 
             </div>
 
-            <h2 className="text-lg font-extrabold tracking-tight text-[#29463D] sm:text-xl">
+            <h2 className="text-lg font-extrabold tracking-tight text-[var(--erp-arb-392e41)] sm:text-xl">
               Monitoring Harga Pembelian
             </h2>
 
@@ -1537,9 +1537,9 @@ export default function MasterHargaPage() {
 
           </div>
 
-          <div className="flex items-center gap-3 rounded-2xl border border-[#DDE7E2] bg-white px-4 py-3 shadow-[0_5px_18px_rgba(31,59,50,0.04)]">
+          <div className="flex items-center gap-3 rounded-2xl border border-[var(--erp-tone-e2dfe5)] bg-card px-4 py-3 shadow-[0_5px_18px_rgba(31,59,50,0.04)]">
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF3EE] text-[#497F70]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <Database size={16} />
             </div>
 
@@ -1549,7 +1549,7 @@ export default function MasterHargaPage() {
                 Total Records
               </div>
 
-              <div className="mt-0.5 text-lg font-extrabold tabular-nums text-[#18352D]">
+              <div className="mt-0.5 text-lg font-extrabold tabular-nums text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalData
                 )}
@@ -1572,16 +1572,16 @@ export default function MasterHargaPage() {
             onClick={() =>
               setStatusFilter("SEMUA")
             }
-            className={`group relative overflow-hidden rounded-2xl border bg-white p-5 text-left shadow-[0_5px_22px_rgba(31,59,50,0.045)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(31,59,50,0.09)] ${
+            className={`group relative overflow-hidden rounded-2xl border bg-card p-5 text-left shadow-[0_5px_22px_rgba(31,59,50,0.045)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(31,59,50,0.09)] ${
               statusFilter === "SEMUA"
-                ? "border-[#497F70] ring-4 ring-[#497F70]/5"
-                : "border-[#DDE7E2]"
+                ? "border-[var(--erp-tone-7a4e73)] ring-4 ring-[var(--erp-tone-7a4e73)]/5"
+                : "border-[var(--erp-tone-e2dfe5)]"
             }`}
           >
 
-            <div className="absolute -right-9 -top-9 h-28 w-28 rounded-full bg-[#EAF3EE] opacity-80 transition-transform duration-500 group-hover:scale-125" />
+            <div className="absolute -right-9 -top-9 h-28 w-28 rounded-full bg-[var(--erp-panel-tone-efedf0)] opacity-80 transition-transform duration-500 group-hover:scale-125" />
 
-            <div className="absolute bottom-0 right-0 h-20 w-20 translate-x-8 translate-y-8 rounded-full bg-[#F5F9F7]" />
+            <div className="absolute bottom-0 right-0 h-20 w-20 translate-x-8 translate-y-8 rounded-full bg-[var(--erp-panel-tone-f7f6f8)]" />
 
             <div className="relative">
 
@@ -1593,7 +1593,7 @@ export default function MasterHargaPage() {
                     Total Histori
                   </p>
 
-                  <p className="mt-2 text-[28px] font-black tracking-[-0.04em] text-[#18352D]">
+                  <p className="mt-2 text-[28px] font-black tracking-[-0.04em] text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       totalData
                     )}
@@ -1605,15 +1605,15 @@ export default function MasterHargaPage() {
 
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#EAF3EE] to-[#DDEDE6] text-[#497F70] shadow-sm">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--erp-tone-efedf0)] to-[var(--erp-tone-e5e2e8)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                   <Layers3 size={19} />
                 </div>
 
               </div>
 
-              <div className="mt-4 h-1 overflow-hidden rounded-full bg-[#EEF3F0]">
+              <div className="mt-4 h-1 overflow-hidden rounded-full bg-[var(--erp-panel-tone-f1eff2)]">
 
-                <div className="h-full w-full rounded-full bg-[#497F70]" />
+                <div className="h-full w-full rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
               </div>
 
@@ -1628,7 +1628,7 @@ export default function MasterHargaPage() {
             onClick={() =>
               setStatusFilter("NAIK")
             }
-            className={`group relative overflow-hidden rounded-2xl border bg-white p-5 text-left shadow-[0_5px_22px_rgba(31,59,50,0.045)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(31,59,50,0.09)] ${
+            className={`group relative overflow-hidden rounded-2xl border bg-card p-5 text-left shadow-[0_5px_22px_rgba(31,59,50,0.045)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(31,59,50,0.09)] ${
               statusFilter === "NAIK"
                 ? "border-red-300 ring-4 ring-red-50"
                 : "border-[#F0DEDE]"
@@ -1713,10 +1713,10 @@ export default function MasterHargaPage() {
             onClick={() =>
               setStatusFilter("TURUN")
             }
-            className={`group relative overflow-hidden rounded-2xl border bg-white p-5 text-left shadow-[0_5px_22px_rgba(31,59,50,0.045)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(31,59,50,0.09)] ${
+            className={`group relative overflow-hidden rounded-2xl border bg-card p-5 text-left shadow-[0_5px_22px_rgba(31,59,50,0.045)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(31,59,50,0.09)] ${
               statusFilter === "TURUN"
                 ? "border-emerald-300 ring-4 ring-emerald-50"
-                : "border-[#DDEDE2]"
+                : "border-[var(--erp-tone-e5e2e8)]"
             }`}
           >
 
@@ -1798,7 +1798,7 @@ export default function MasterHargaPage() {
             onClick={() =>
               setStatusFilter("TETAP")
             }
-            className={`group relative overflow-hidden rounded-2xl border bg-white p-5 text-left shadow-[0_5px_22px_rgba(31,59,50,0.045)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(31,59,50,0.09)] ${
+            className={`group relative overflow-hidden rounded-2xl border bg-card p-5 text-left shadow-[0_5px_22px_rgba(31,59,50,0.045)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(31,59,50,0.09)] ${
               statusFilter === "TETAP"
                 ? "border-blue-300 ring-4 ring-blue-50"
                 : "border-[#DDE4ED]"
@@ -1856,13 +1856,13 @@ export default function MasterHargaPage() {
 
         {/* FILTER */}
 
-        <section className="mb-6 overflow-hidden rounded-2xl border border-[#DCE6E1] bg-white shadow-[0_6px_25px_rgba(31,59,50,0.045)]">
+        <section className="mb-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-e1dee4)] bg-card shadow-[0_6px_25px_rgba(31,59,50,0.045)]">
 
-          <div className="flex flex-col gap-3 border-b border-[#E8EEEB] bg-gradient-to-r from-white to-[#FAFCFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-ebe9ed)] bg-gradient-to-r from-white to-[#FBFBFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
 
             <div className="flex items-center gap-3">
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#EAF3EE] to-[#DDEDE6] text-[#497F70] shadow-sm">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--erp-tone-efedf0)] to-[var(--erp-tone-e5e2e8)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                 <SlidersHorizontal size={17} />
               </div>
 
@@ -1870,12 +1870,12 @@ export default function MasterHargaPage() {
 
                 <div className="flex items-center gap-2">
 
-                  <h2 className="text-xs font-extrabold uppercase tracking-[0.11em] text-[#35564C]">
+                  <h2 className="text-xs font-extrabold uppercase tracking-[0.11em] text-[var(--erp-arb-473b50)]">
                     Filter & Pencarian
                   </h2>
 
                   {activeFilterCount > 0 && (
-                    <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#497F70] px-1.5 text-[9px] font-extrabold text-white">
+                    <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--erp-tone-7a4e73)] px-1.5 text-[9px] font-extrabold text-white">
                       {activeFilterCount}
                     </span>
                   )}
@@ -1931,7 +1931,7 @@ export default function MasterHargaPage() {
                       )
                     }
                     placeholder="PO, supplier, kode, barcode, nama barang..."
-                    className="h-11 w-full rounded-xl border border-[#D6E2DD] bg-[#FBFCFB] pl-10 pr-10 text-sm font-medium text-[#354840] outline-none transition-all placeholder:text-[#A1ACA7] hover:border-[#C5D5CE] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFB] pl-10 pr-10 text-sm font-medium text-[var(--erp-arb-3f3845)] outline-none transition-all placeholder:text-[#A1ACA7] hover:border-[#C5D5CE] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                   {search && (
@@ -1940,7 +1940,7 @@ export default function MasterHargaPage() {
                       onClick={() =>
                         setSearch("")
                       }
-                      className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#9AA7A2] transition hover:bg-[#EEF3F0] hover:text-[#596A63]"
+                      className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#9AA7A2] transition hover:bg-[var(--erp-panel-tone-f1eff2)] hover:text-[var(--erp-arb-685b66)]"
                       title="Hapus pencarian"
                     >
                       <X size={14} />
@@ -1973,7 +1973,7 @@ export default function MasterHargaPage() {
                         e.target.value
                       )
                     }
-                    className="h-11 w-full appearance-none rounded-xl border border-[#D6E2DD] bg-[#FBFCFB] pl-10 pr-9 text-sm font-medium text-[#354840] outline-none transition-all hover:border-[#C5D5CE] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFB] pl-10 pr-9 text-sm font-medium text-[var(--erp-arb-3f3845)] outline-none transition-all hover:border-[#C5D5CE] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
 
                     {Array.from({
@@ -2052,7 +2052,7 @@ export default function MasterHargaPage() {
                         e.target.value
                       );
                     }}
-                    className="h-11 w-full rounded-xl border border-[#D6E2DD] bg-[#FBFCFB] pl-10 pr-3 text-sm font-medium text-[#354840] outline-none transition-all hover:border-[#C5D5CE] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFB] pl-10 pr-3 text-sm font-medium text-[var(--erp-arb-3f3845)] outline-none transition-all hover:border-[#C5D5CE] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                 </div>
@@ -2086,7 +2086,7 @@ export default function MasterHargaPage() {
                         e.target.value
                       );
                     }}
-                    className="h-11 w-full rounded-xl border border-[#D6E2DD] bg-[#FBFCFB] pl-10 pr-3 text-sm font-medium text-[#354840] outline-none transition-all hover:border-[#C5D5CE] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFB] pl-10 pr-3 text-sm font-medium text-[var(--erp-arb-3f3845)] outline-none transition-all hover:border-[#C5D5CE] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                 </div>
@@ -2116,7 +2116,7 @@ export default function MasterHargaPage() {
                           .value as HargaStatus
                       )
                     }
-                    className="h-11 w-full appearance-none rounded-xl border border-[#D6E2DD] bg-[#FBFCFB] pl-10 pr-9 text-sm font-medium text-[#354840] outline-none transition-all hover:border-[#C5D5CE] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFB] pl-10 pr-9 text-sm font-medium text-[var(--erp-arb-3f3845)] outline-none transition-all hover:border-[#C5D5CE] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
 
                     <option value="SEMUA">
@@ -2150,12 +2150,12 @@ export default function MasterHargaPage() {
 
             {/* FILTER INFO */}
 
-            <div className="mt-4 flex flex-col gap-3 border-t border-[#EDF2EF] pt-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="mt-4 flex flex-col gap-3 border-t border-[var(--erp-tone-f0eef1)] pt-4 lg:flex-row lg:items-center lg:justify-between">
 
               <div className="flex flex-wrap items-center gap-2">
 
                 {monthFilter !== "CUSTOM" && monthFilter && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#CFE1D9] bg-[#EAF3EE] px-2.5 py-1.5 text-[10px] font-extrabold text-[#497F70]">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-d9d3dd)] bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1.5 text-[10px] font-extrabold text-[var(--erp-legacy-7a4e73)]">
                     <CalendarDays size={12} />
                     Bulan{" "}
                     {new Date(
@@ -2171,7 +2171,7 @@ export default function MasterHargaPage() {
                 )}
 
                 {dateFrom && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-[#F7FAF8] px-2.5 py-1.5 text-[10px] font-bold text-[#60736B]">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f9f8f9)] px-2.5 py-1.5 text-[10px] font-bold text-[var(--erp-arb-71626f)]">
 
                     <CalendarDays size={12} />
 
@@ -2185,7 +2185,7 @@ export default function MasterHargaPage() {
                       onClick={() =>
                         setDateFrom("")
                       }
-                      className="ml-1 rounded p-0.5 hover:bg-[#E8EFEB]"
+                      className="ml-1 rounded p-0.5 hover:bg-[var(--erp-panel-tone-eceaed)]"
                     >
                       <X size={11} />
                     </button>
@@ -2194,7 +2194,7 @@ export default function MasterHargaPage() {
                 )}
 
                 {dateTo && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-[#F7FAF8] px-2.5 py-1.5 text-[10px] font-bold text-[#60736B]">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f9f8f9)] px-2.5 py-1.5 text-[10px] font-bold text-[var(--erp-arb-71626f)]">
 
                     <CalendarDays size={12} />
 
@@ -2208,7 +2208,7 @@ export default function MasterHargaPage() {
                       onClick={() =>
                         setDateTo("")
                       }
-                      className="ml-1 rounded p-0.5 hover:bg-[#E8EFEB]"
+                      className="ml-1 rounded p-0.5 hover:bg-[var(--erp-panel-tone-eceaed)]"
                     >
                       <X size={11} />
                     </button>
@@ -2227,11 +2227,11 @@ export default function MasterHargaPage() {
 
               </div>
 
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-[#E1E9E5] bg-[#F7FAF8] px-3 py-2 lg:min-w-[190px]">
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--erp-tone-e5e3e7)] bg-[var(--erp-panel-tone-f9f8f9)] px-3 py-2 lg:min-w-[190px]">
 
                 <div className="flex items-center gap-2">
 
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#EAF3EE] text-[#497F70]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <Database size={12} />
                   </span>
 
@@ -2241,7 +2241,7 @@ export default function MasterHargaPage() {
 
                 </div>
 
-                <span className="text-sm font-black tabular-nums text-[#18352D]">
+                <span className="text-sm font-black tabular-nums text-[var(--erp-arb-281d30)]">
                   {formatNumber(
                     filteredTotal
                   )}
@@ -2260,7 +2260,7 @@ export default function MasterHargaPage() {
         {hasFilter && (
           <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-3">
 
-            <div className="rounded-xl border border-[#DDE7E2] bg-white px-4 py-3 shadow-sm">
+            <div className="rounded-xl border border-[var(--erp-tone-e2dfe5)] bg-card px-4 py-3 shadow-sm">
 
               <div className="flex items-center justify-between">
 
@@ -2270,7 +2270,7 @@ export default function MasterHargaPage() {
                     Hasil Filter
                   </p>
 
-                  <p className="mt-1 text-lg font-black text-[#18352D]">
+                  <p className="mt-1 text-lg font-black text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       filteredTotal
                     )}
@@ -2278,7 +2278,7 @@ export default function MasterHargaPage() {
 
                 </div>
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF3EE] text-[#497F70]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Filter size={15} />
                 </div>
 
@@ -2286,7 +2286,7 @@ export default function MasterHargaPage() {
 
             </div>
 
-            <div className="rounded-xl border border-[#F0DEDE] bg-white px-4 py-3 shadow-sm">
+            <div className="rounded-xl border border-[#F0DEDE] bg-card px-4 py-3 shadow-sm">
 
               <div className="flex items-center justify-between">
 
@@ -2312,7 +2312,7 @@ export default function MasterHargaPage() {
 
             </div>
 
-            <div className="rounded-xl border border-[#DDE7E2] bg-white px-4 py-3 shadow-sm">
+            <div className="rounded-xl border border-[var(--erp-tone-e2dfe5)] bg-card px-4 py-3 shadow-sm">
 
               <div className="flex items-center justify-between">
 
@@ -2322,7 +2322,7 @@ export default function MasterHargaPage() {
                     Nilai Pembelian
                   </p>
 
-                  <p className="mt-1 text-lg font-black text-[#18352D]">
+                  <p className="mt-1 text-lg font-black text-[var(--erp-arb-281d30)]">
                     Rp{" "}
                     {formatNumber(
                       totalPurchaseValue
@@ -2331,7 +2331,7 @@ export default function MasterHargaPage() {
 
                 </div>
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF3EE] text-[#497F70]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <CircleDollarSign size={15} />
                 </div>
 
@@ -2344,15 +2344,15 @@ export default function MasterHargaPage() {
 
         {/* TABLE */}
 
-        <section className="overflow-hidden rounded-2xl border border-[#DCE6E1] bg-white shadow-[0_7px_28px_rgba(31,59,50,0.05)]">
+        <section className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e1dee4)] bg-card shadow-[0_7px_28px_rgba(31,59,50,0.05)]">
 
           {/* TABLE HEADER */}
 
-          <div className="flex flex-col gap-4 border-b border-[#E8EEEB] bg-gradient-to-r from-white via-white to-[#FAFCFB] px-5 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-6">
+          <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-ebe9ed)] bg-gradient-to-r from-white via-white to-[#FBFBFB] px-5 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-6">
 
             <div className="flex items-center gap-3">
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#EAF3EE] to-[#DDEDE6] text-[#497F70] shadow-sm">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--erp-tone-efedf0)] to-[var(--erp-tone-e5e2e8)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                 <Tag size={17} />
               </div>
 
@@ -2360,11 +2360,11 @@ export default function MasterHargaPage() {
 
                 <div className="flex items-center gap-2">
 
-                  <h2 className="text-xs font-extrabold uppercase tracking-[0.11em] text-[#35564C]">
+                  <h2 className="text-xs font-extrabold uppercase tracking-[0.11em] text-[var(--erp-arb-473b50)]">
                     Histori Harga Pembelian
                   </h2>
 
-                  <span className="hidden rounded-md bg-[#F0F5F2] px-2 py-1 text-[8px] font-extrabold uppercase tracking-wider text-[#819089] sm:inline-flex">
+                  <span className="hidden rounded-md bg-[var(--erp-panel-tone-f3f1f4)] px-2 py-1 text-[8px] font-extrabold uppercase tracking-wider text-[#819089] sm:inline-flex">
                     Audit Trail
                   </span>
 
@@ -2380,9 +2380,9 @@ export default function MasterHargaPage() {
 
             <div className="flex items-center gap-2">
 
-              <span className="inline-flex items-center gap-2 rounded-lg border border-[#E0E8E4] bg-[#F8FAF9] px-3 py-2 text-[10px] font-bold text-[#75847D]">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-[var(--erp-tone-e4e2e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 py-2 text-[10px] font-bold text-[#75847D]">
 
-                <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                 {formatNumber(
                   filteredRows.length
@@ -2398,7 +2398,7 @@ export default function MasterHargaPage() {
                   loading ||
                   filteredRows.length === 0
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4E2DB] bg-white px-3 py-2 text-[10px] font-extrabold text-[#4B665C] transition hover:border-[#BFD1C8] hover:bg-[#F7FAF8] disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-dbd7df)] bg-card px-3 py-2 text-[10px] font-extrabold text-[var(--erp-arb-634e60)] transition hover:border-[#BFD1C8] hover:bg-[var(--erp-panel-tone-f9f8f9)] disabled:cursor-not-allowed disabled:opacity-40"
               >
 
                 <Printer size={13} />
@@ -2417,9 +2417,9 @@ export default function MasterHargaPage() {
 
             <table className="min-w-[1500px] w-full text-sm">
 
-              <thead className="sticky top-0 z-10 bg-[#F5F8F6]">
+              <thead className="sticky top-0 z-10 bg-[var(--erp-panel-tone-f7f6f7)]">
 
-                <tr className="border-b border-[#E0E8E4]">
+                <tr className="border-b border-[var(--erp-tone-e4e2e6)]">
 
                   <th className="whitespace-nowrap px-5 py-3.5 text-left text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#87948E]">
                     Tanggal
@@ -2473,7 +2473,7 @@ export default function MasterHargaPage() {
 
               </thead>
 
-              <tbody className="divide-y divide-[#EDF1EF]">
+              <tbody className="divide-y divide-[var(--erp-arb-efeef0)]">
 
                 {/* LOADING */}
 
@@ -2503,7 +2503,7 @@ export default function MasterHargaPage() {
                               >
 
                                 <div
-                                  className={`h-4 rounded-md bg-gradient-to-r from-[#EDF2EF] via-[#F5F8F6] to-[#EDF2EF] ${
+                                  className={`h-4 rounded-md bg-gradient-to-r from-[var(--erp-tone-f0eef1)] via-[var(--erp-tone-f7f6f7)] to-[var(--erp-tone-f0eef1)] ${
                                     cellIndex ===
                                     3
                                       ? "w-56"
@@ -2538,7 +2538,7 @@ export default function MasterHargaPage() {
 
                         <div className="mx-auto flex max-w-md flex-col items-center">
 
-                          <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-[#EAF3EE] to-[#DDEDE6] text-[#497F70] shadow-inner">
+                          <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-[var(--erp-tone-efedf0)] to-[var(--erp-tone-e5e2e8)] text-[var(--erp-legacy-7a4e73)] shadow-inner">
 
                             <div className="absolute inset-2 rounded-2xl border border-white/80" />
 
@@ -2554,7 +2554,7 @@ export default function MasterHargaPage() {
 
                           </div>
 
-                          <h3 className="mt-5 text-sm font-extrabold text-[#354840]">
+                          <h3 className="mt-5 text-sm font-extrabold text-[var(--erp-arb-3f3845)]">
 
                             {hasFilter
                               ? "Data tidak ditemukan"
@@ -2576,7 +2576,7 @@ export default function MasterHargaPage() {
                               onClick={
                                 resetFilter
                               }
-                              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#497F70] to-[#386C5D] px-4 py-2.5 text-xs font-bold text-white shadow-[0_7px_18px_rgba(73,127,112,0.2)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(73,127,112,0.25)]"
+                              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-544163)] px-4 py-2.5 text-xs font-bold text-white shadow-[0_7px_18px_rgba(73,127,112,0.2)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(73,127,112,0.25)]"
                             >
 
                               <X size={14} />
@@ -2631,7 +2631,7 @@ export default function MasterHargaPage() {
                       return (
                         <tr
                           key={row.id}
-                          className="group border-b border-[#EDF1EF] bg-white transition-all hover:bg-[#FAFCFB]"
+                          className="group border-b border-[var(--erp-tone-efeef0)] bg-card transition-all hover:bg-[#FBFBFB]"
                         >
 
                           {/* TANGGAL */}
@@ -2640,7 +2640,7 @@ export default function MasterHargaPage() {
 
                             <div className="flex items-center gap-2.5">
 
-                              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F1F6F3] text-[#6D8178] transition group-hover:bg-[#E7F0EC] group-hover:text-[#497F70]">
+                              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f4f2f5)] text-[#7F6F7C] transition group-hover:bg-[var(--erp-panel-tone-ece9ee)] group-hover:text-[var(--erp-legacy-7a4e73)]">
 
                                 <CalendarDays
                                   size={14}
@@ -2650,7 +2650,7 @@ export default function MasterHargaPage() {
 
                               <div>
 
-                                <div className="font-bold text-[#4F6259]">
+                                <div className="font-bold text-[var(--erp-arb-60515e)]">
                                   {formatDate(
                                     row.receiveDate
                                   )}
@@ -2670,15 +2670,15 @@ export default function MasterHargaPage() {
 
                           <td className="whitespace-nowrap px-5 py-4">
 
-                            <div className="inline-flex items-center gap-2 rounded-lg border border-[#E0E9E5] bg-[#F6F9F7] px-2.5 py-1.5">
+                            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--erp-tone-e5e2e7)] bg-[var(--erp-panel-tone-f8f7f8)] px-2.5 py-1.5">
 
-                              <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#E3EEE9] text-[#497F70]">
+                              <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[var(--erp-panel-tone-e9e6eb)] text-[var(--erp-legacy-7a4e73)]">
 
                                 <Package size={11} />
 
                               </span>
 
-                              <span className="font-mono text-[11px] font-extrabold text-[#3F5E53]">
+                              <span className="font-mono text-[11px] font-extrabold text-[var(--erp-arb-504459)]">
                                 {row.poNumber ||
                                   "-"}
                               </span>
@@ -2693,7 +2693,7 @@ export default function MasterHargaPage() {
 
                             <div className="max-w-[190px]">
 
-                              <div className="truncate font-semibold text-[#53645D]">
+                              <div className="truncate font-semibold text-[var(--erp-arb-625560)]">
                                 {row.supplier
                                   ?.name ||
                                   "-"}
@@ -2720,7 +2720,7 @@ export default function MasterHargaPage() {
 
                             <div className="max-w-[310px]">
 
-                              <div className="truncate font-extrabold text-[#30483F]">
+                              <div className="truncate font-extrabold text-[var(--erp-arb-3d3444)]">
                                 {row.barang
                                   ?.name ||
                                   "-"}
@@ -2734,7 +2734,7 @@ export default function MasterHargaPage() {
 
                                   {row.barang
                                     ?.code && (
-                                    <span className="rounded bg-[#F3F6F4] px-1.5 py-0.5 font-mono font-semibold">
+                                    <span className="rounded bg-[var(--erp-panel-tone-f5f4f5)] px-1.5 py-0.5 font-mono font-semibold">
                                       {
                                         row
                                           .barang
@@ -2771,7 +2771,7 @@ export default function MasterHargaPage() {
 
                           <td className="px-5 py-4 text-center">
 
-                            <span className="inline-flex rounded-lg border border-[#E4EAE7] bg-[#F6F8F7] px-2.5 py-1.5 text-[10px] font-extrabold text-[#687871]">
+                            <span className="inline-flex rounded-lg border border-[var(--erp-tone-e7e5e9)] bg-[var(--erp-panel-tone-f7f6f8)] px-2.5 py-1.5 text-[10px] font-extrabold text-[#766A74]">
                               {row.barang
                                 ?.unit ||
                                 "-"}
@@ -2812,7 +2812,7 @@ export default function MasterHargaPage() {
                                 />
                               )}
 
-                              <span className="font-black tabular-nums text-[#18352D]">
+                              <span className="font-black tabular-nums text-[var(--erp-arb-281d30)]">
                                 Rp{" "}
                                 {formatNumber(
                                   hargaBaru
@@ -2900,7 +2900,7 @@ export default function MasterHargaPage() {
 
                           <td className="whitespace-nowrap px-5 py-4 text-right">
 
-                            <span className="font-bold tabular-nums text-[#53645D]">
+                            <span className="font-bold tabular-nums text-[var(--erp-arb-625560)]">
                               {formatNumber(
                                 row.qty
                               )}
@@ -2912,7 +2912,7 @@ export default function MasterHargaPage() {
 
                           <td className="whitespace-nowrap px-5 py-4 text-right">
 
-                            <div className="font-black tabular-nums text-[#18352D]">
+                            <div className="font-black tabular-nums text-[var(--erp-arb-281d30)]">
                               Rp{" "}
                               {formatNumber(
                                 row.total
@@ -2936,17 +2936,17 @@ export default function MasterHargaPage() {
 
           {!loading &&
             filteredRows.length > 0 && (
-              <div className="flex flex-col gap-3 border-t border-[#E8EEEB] bg-gradient-to-r from-[#FAFCFB] to-white px-5 py-4 text-[10px] text-[#8A9791] sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-ebe9ed)] bg-gradient-to-r from-[#FBFBFB] to-white px-5 py-4 text-[10px] text-[#8A9791] sm:flex-row sm:items-center sm:justify-between">
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EE] text-[#497F70]">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <Database size={12} />
                   </div>
 
                   <div>
 
-                    <span className="font-semibold text-[#687871]">
+                    <span className="font-semibold text-[#766A74]">
                       Histori harga pembelian
                     </span>
 
@@ -2966,7 +2966,7 @@ export default function MasterHargaPage() {
 
                   <div>
 
-                    <span className="font-black text-[#18352D]">
+                    <span className="font-black text-[var(--erp-arb-281d30)]">
                       {formatNumber(
                         filteredRows.length
                       )}
@@ -2975,13 +2975,13 @@ export default function MasterHargaPage() {
 
                   </div>
 
-                  <div className="hidden h-4 w-px bg-[#DDE5E1] sm:block" />
+                  <div className="hidden h-4 w-px bg-[var(--erp-panel-tone-e1dfe3)] sm:block" />
 
                   <div>
 
                     Nilai{" "}
 
-                    <span className="font-black text-[#18352D]">
+                    <span className="font-black text-[var(--erp-arb-281d30)]">
                       Rp{" "}
                       {formatNumber(
                         totalPurchaseValue

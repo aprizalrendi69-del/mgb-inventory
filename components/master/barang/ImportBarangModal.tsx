@@ -415,7 +415,7 @@ export default function ImportBarangModal({
           max-w-[620px]
           overflow-hidden
           rounded-2xl
-          bg-white
+          bg-card
           shadow-2xl
         "
       >
@@ -429,7 +429,7 @@ export default function ImportBarangModal({
             items-center
             justify-between
             border-b
-            border-[#E5ECE9]
+            border-[var(--erp-tone-e9e7ea)]
             px-6
             py-5
           "
@@ -439,7 +439,7 @@ export default function ImportBarangModal({
               className="
                 text-xl
                 font-bold
-                text-[#18352D]
+                text-[#281D30]
               "
             >
               Import Master Barang
@@ -501,8 +501,8 @@ export default function ImportBarangModal({
               mb-5
               rounded-xl
               border
-              border-[#DDE9E4]
-              bg-[#F5F8F6]
+              border-[var(--erp-tone-e3e0e6)]
+              bg-[var(--erp-panel-tone-f7f6f7)]
               p-4
             "
           >
@@ -511,7 +511,7 @@ export default function ImportBarangModal({
                 mb-2
                 text-sm
                 font-bold
-                text-[#18352D]
+                text-[#281D30]
               "
             >
               Cara kerja import
@@ -663,7 +663,7 @@ export default function ImportBarangModal({
                 block
                 text-sm
                 font-semibold
-                text-[#18352D]
+                text-[#281D30]
               "
             >
               File Excel
@@ -679,21 +679,21 @@ export default function ImportBarangModal({
                 cursor-pointer
                 rounded-xl
                 border
-                border-[#D5E5DC]
-                bg-white
+                border-[var(--erp-tone-ddd9e1)]
+                bg-card
                 p-2.5
                 text-sm
                 text-gray-600
                 file:mr-3
                 file:rounded-lg
                 file:border-0
-                file:bg-[#EAF3EF]
+                file:bg-[var(--erp-panel-tone-efedf0)]
                 file:px-3
                 file:py-2
                 file:text-sm
                 file:font-semibold
-                file:text-[#497F70]
-                hover:border-[#497F70]
+                file:text-[var(--erp-legacy-7a4e73)]
+                hover:border-[var(--erp-tone-7a4e73)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
               "
@@ -710,8 +710,8 @@ export default function ImportBarangModal({
                 mt-3
                 rounded-xl
                 border
-                border-[#DDE9E4]
-                bg-[#FAFCFB]
+                border-[var(--erp-tone-e3e0e6)]
+                bg-[#FBFBFB]
                 px-4
                 py-3
                 text-sm
@@ -732,7 +732,7 @@ export default function ImportBarangModal({
                   mt-1
                   break-all
                   font-semibold
-                  text-[#18352D]
+                  text-[#281D30]
                 "
               >
                 {file.name}
@@ -798,7 +798,7 @@ export default function ImportBarangModal({
                     <div
                       className="
                         rounded-lg
-                        bg-white
+                        bg-card
                         p-3
                         text-center
                       "
@@ -807,7 +807,7 @@ export default function ImportBarangModal({
                         className="
                           text-lg
                           font-bold
-                          text-[#18352D]
+                          text-[#281D30]
                         "
                       >
                         {total}
@@ -828,7 +828,7 @@ export default function ImportBarangModal({
                     <div
                       className="
                         rounded-lg
-                        bg-white
+                        bg-card
                         p-3
                         text-center
                       "
@@ -858,7 +858,7 @@ export default function ImportBarangModal({
                     <div
                       className="
                         rounded-lg
-                        bg-white
+                        bg-card
                         p-3
                         text-center
                       "
@@ -888,7 +888,7 @@ export default function ImportBarangModal({
                     <div
                       className="
                         rounded-lg
-                        bg-white
+                        bg-card
                         p-3
                         text-center
                       "
@@ -918,7 +918,7 @@ export default function ImportBarangModal({
                     <div
                       className="
                         rounded-lg
-                        bg-white
+                        bg-card
                         p-3
                         text-center
                       "
@@ -1034,7 +1034,7 @@ export default function ImportBarangModal({
                     className="
                       max-h-56
                       overflow-y-auto
-                      bg-white
+                      bg-card
                     "
                   >
                     {removed.map(
@@ -1053,7 +1053,7 @@ export default function ImportBarangModal({
                             className="
                               text-sm
                               font-semibold
-                              text-[#18352D]
+                              text-[#281D30]
                             "
                           >
                             {item.name}
@@ -1140,7 +1140,7 @@ export default function ImportBarangModal({
                     className="
                       max-h-56
                       overflow-y-auto
-                      bg-white
+                      bg-card
                     "
                   >
                     {preserved.map(
@@ -1159,7 +1159,7 @@ export default function ImportBarangModal({
                             className="
                               text-sm
                               font-semibold
-                              text-[#18352D]
+                              text-[#281D30]
                             "
                           >
                             {item.name}
@@ -1277,7 +1277,7 @@ export default function ImportBarangModal({
                                   mt-0.5
                                   text-sm
                                   font-semibold
-                                  text-[#18352D]
+                                  text-[#281D30]
                                 "
                               >
                                 {error.name ||
@@ -1332,8 +1332,8 @@ export default function ImportBarangModal({
             justify-end
             gap-3
             border-t
-            border-[#E5ECE9]
-            bg-[#FAFCFB]
+            border-[var(--erp-tone-e9e7ea)]
+            bg-[#FBFBFB]
             px-6
             py-4
           "
@@ -1345,15 +1345,15 @@ export default function ImportBarangModal({
             className="
               rounded-xl
               border
-              border-[#D5E5DC]
-              bg-white
+              border-[var(--erp-tone-ddd9e1)]
+              bg-card
               px-4
               py-2.5
               text-sm
               font-semibold
               text-gray-600
               transition
-              hover:bg-[#F5F8F6]
+              hover:bg-[var(--erp-panel-tone-f7f6f7)]
               disabled:cursor-not-allowed
               disabled:opacity-50
             "
@@ -1373,7 +1373,7 @@ export default function ImportBarangModal({
               }
               className="
                 rounded-xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 px-5
                 py-2.5
                 text-sm
@@ -1381,7 +1381,7 @@ export default function ImportBarangModal({
                 text-white
                 shadow-sm
                 transition
-                hover:bg-[#3E6E61]
+                hover:bg-[var(--erp-tone-584666)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
               "

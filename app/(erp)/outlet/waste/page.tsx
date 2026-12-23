@@ -1000,7 +1000,7 @@ export default function WasteOutletPage() {
               type="button"
               onClick={() => fetchWaste(true)}
               disabled={refreshing}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-card px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <RefreshCw
                 size={16}
@@ -1018,7 +1018,7 @@ export default function WasteOutletPage() {
           currentOutlet && (
             <div className="flex items-center gap-3 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3">
 
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-emerald-600 shadow-sm">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-card text-emerald-600 shadow-sm">
                 <Warehouse
                   size={18}
                 />
@@ -1107,7 +1107,7 @@ export default function WasteOutletPage() {
 
         {/* FILTER */}
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-card p-4 shadow-sm">
 
           <div
             className={
@@ -1334,7 +1334,7 @@ export default function WasteOutletPage() {
           }
         >
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-card p-4 shadow-sm">
 
             <div className="flex items-start justify-between">
 
@@ -1369,7 +1369,7 @@ export default function WasteOutletPage() {
 
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-card p-4 shadow-sm">
 
             <div className="flex items-start justify-between">
 
@@ -1404,7 +1404,7 @@ export default function WasteOutletPage() {
 
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-card p-4 shadow-sm">
 
             <div className="flex items-start justify-between">
 
@@ -1440,7 +1440,7 @@ export default function WasteOutletPage() {
           </div>
 
           {!isOutletAdmin && (
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-card p-4 shadow-sm">
 
               <div className="flex items-start justify-between">
 
@@ -1488,7 +1488,7 @@ export default function WasteOutletPage() {
             0 &&
           selectedOutlet ===
             "ALL" && (
-            <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-card shadow-sm">
 
               <div className="border-b border-slate-100 px-4 py-3">
 
@@ -1535,7 +1535,7 @@ export default function WasteOutletPage() {
 
                         </div>
 
-                        <div className="shrink-0 rounded-lg bg-white p-2 text-emerald-600 shadow-sm">
+                        <div className="shrink-0 rounded-lg bg-card p-2 text-emerald-600 shadow-sm">
                           <Warehouse
                             size={17}
                           />
@@ -1568,7 +1568,7 @@ export default function WasteOutletPage() {
 
         {/* TABLE */}
 
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-card shadow-sm">
 
           <div className="flex flex-col gap-3 border-b border-slate-100 px-4 py-4 md:flex-row md:items-center md:justify-between">
 

@@ -30,7 +30,7 @@ return (
 
 <header className="
 h-16
-bg-white
+bg-card
 border-b
 flex
 items-center

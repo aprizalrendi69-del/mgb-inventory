@@ -544,9 +544,9 @@ function createFinanceReceiptHTML(
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #173d33;
+      border: 2px solid var(--erp-legacy-2b2034);
       border-radius: 13px;
-      color: #173d33;
+      color: var(--erp-legacy-2b2034);
       font-size: 17px;
       font-weight: 900;
       letter-spacing: -1px;
@@ -703,13 +703,13 @@ function createFinanceReceiptHTML(
       margin-top: 8px;
       padding-top: 7px;
       border-top: 1px solid #cbd5e1;
-      color: #173d33;
+      color: var(--erp-legacy-2b2034);
       font-size: 9px;
       font-weight: 900;
     }
 
     .balance span:first-child {
-      color: #173d33;
+      color: var(--erp-legacy-2b2034);
     }
 
     .status {
@@ -733,7 +733,7 @@ function createFinanceReceiptHTML(
     .total-box {
       margin-top: 13px;
       padding: 13px 10px;
-      background: #173d33;
+      background: var(--erp-legacy-2b2034);
       color: white;
       border-radius: 9px;
     }
@@ -753,7 +753,7 @@ function createFinanceReceiptHTML(
 
     .total-detail {
       margin-top: 7px;
-      color: #d1e9df;
+      color: var(--erp-legacy-ddd9e1);
       font-size: 8px;
       line-height: 1.6;
     }
@@ -801,7 +801,7 @@ function createFinanceReceiptHTML(
     }
 
     .footer strong {
-      color: #173d33;
+      color: var(--erp-legacy-2b2034);
     }
 
     .actions {
@@ -817,7 +817,7 @@ function createFinanceReceiptHTML(
       border: 0;
       border-radius: 7px;
       padding: 12px 7px;
-      background: #173d33;
+      background: var(--erp-legacy-2b2034);
       color: white;
       font-weight: 700;
       cursor: pointer;
@@ -1678,7 +1678,7 @@ async function downloadFinanceReceipt(
         <button
           type="button"
           id="download-finance-pdf"
-          style="background:#173d33;color:white"
+          style="background:#2B2034;color:white"
         >
           Download PDF
         </button>
@@ -1785,7 +1785,7 @@ function Kpi({
   };
 
   return (
-    <div className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+    <div className="group rounded-2xl border border-slate-200/80 bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
@@ -2344,12 +2344,12 @@ export default function PengingatHutangPage() {
   ] as const;
 
   return (
-    <main className="min-h-screen bg-[#f4f7f6] px-3 py-4 text-slate-800 dark:bg-[#0b1220] dark:text-slate-100 sm:px-6 sm:py-6 lg:px-8">
+    <main className="min-h-screen bg-[var(--erp-panel-tone-f6f5f6)] px-3 py-4 text-slate-800 dark:bg-[#0b1220] dark:text-slate-100 sm:px-6 sm:py-6 lg:px-8">
       <div className="mx-auto max-w-[1600px] space-y-6">
 
         {/* HEADER */}
 
-        <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#102e28] via-[#17483c] to-[#497f70] p-5 text-white shadow-xl shadow-emerald-950/10 sm:rounded-[30px] sm:p-8">
+        <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[var(--erp-tone-201826)] via-[var(--erp-tone-31243b)] to-[var(--erp-tone-7a4e73)] p-5 text-white shadow-xl shadow-emerald-950/10 sm:rounded-[30px] sm:p-8">
           <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-5 -top-12 h-56 w-56 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute bottom-[-110px] left-[42%] h-64 w-64 rounded-full bg-white/[0.04] blur-2xl" />
@@ -2404,7 +2404,7 @@ export default function PengingatHutangPage() {
               <button
                 onClick={() => void runCheck()}
                 disabled={checking || loading}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-[#173d33] shadow-lg transition hover:bg-emerald-50 disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-card px-4 py-2.5 text-sm font-bold text-[var(--erp-arb-2b2034)] shadow-lg transition hover:bg-emerald-50 disabled:opacity-50"
               >
                 <BellRing
                   size={16}
@@ -2485,7 +2485,7 @@ export default function PengingatHutangPage() {
 
         {/* FINANCE PAYMENT RECEIPT PANEL */}
 
-        <section className="relative overflow-hidden rounded-[25px] border border-amber-200/80 bg-white shadow-sm dark:border-amber-900/60 dark:bg-slate-900">
+        <section className="relative overflow-hidden rounded-[25px] border border-amber-200/80 bg-card shadow-sm dark:border-amber-900/60 dark:bg-slate-900">
           <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-amber-100/50 blur-3xl dark:bg-amber-900/20" />
 
           <div className="relative p-5 sm:p-6">
@@ -2534,7 +2534,7 @@ export default function PengingatHutangPage() {
                         })
                     )
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#173d33] px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#254b40] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-orange-600 dark:hover:bg-orange-500"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-2b2034)] px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--erp-tone-392c44)] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-orange-600 dark:hover:bg-orange-500"
                 >
                   <Printer size={16} />
                   Cetak semua tagihan tempo
@@ -2599,7 +2599,7 @@ export default function PengingatHutangPage() {
 
         {/* MAIN MANAGEMENT */}
 
-        <section className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <section className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-card shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col gap-4 border-b border-slate-100 p-3 dark:border-slate-800 sm:p-5">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
               <div>
@@ -2631,7 +2631,7 @@ export default function PengingatHutangPage() {
                   <select
                     value={filter}
                     onChange={(e) => setFilter(e.target.value)}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-950"
+                    className="rounded-xl border border-slate-200 bg-card px-3 py-2.5 text-sm outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-950"
                   >
                     <option value="ALL">Semua tagihan</option>
                     <option value="OVERDUE">Terlambat</option>
@@ -2650,7 +2650,7 @@ export default function PengingatHutangPage() {
                   onClick={() => setTab(id)}
                   className={`inline-flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                     tab === id
-                      ? "bg-[#e6f1ed] text-[#1c5948] dark:bg-orange-500/15 dark:text-orange-300"
+                      ? "bg-[var(--erp-panel-tone-ece9ee)] text-[var(--erp-arb-3c2c49)] dark:bg-orange-500/15 dark:text-orange-300"
                       : "text-slate-500 hover:bg-slate-50 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                   }`}
                 >
@@ -2699,7 +2699,7 @@ export default function PengingatHutangPage() {
                       onChange={(e) =>
                         setSelectedInternalRecipient(e.target.value)
                       }
-                      className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-950 sm:min-w-56"
+                      className="min-w-0 rounded-xl border border-slate-200 bg-card px-3 py-2.5 text-sm outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-950 sm:min-w-56"
                     >
                       <option value="">Pilih penerima internal</option>
 
@@ -2712,7 +2712,7 @@ export default function PengingatHutangPage() {
 
                     <button
                       onClick={openInternalSummary}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#18352d] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#254b40] dark:bg-orange-600 dark:hover:bg-orange-500"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-392c44)] dark:bg-orange-600 dark:hover:bg-orange-500"
                     >
                       <Send size={15} />
                       Siapkan rekap
@@ -2736,7 +2736,7 @@ export default function PengingatHutangPage() {
                           "Rekap internal berhasil disalin."
                         );
                       }}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-card px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
                     >
                       <Copy size={15} />
                       Salin rekap semua
@@ -2862,7 +2862,7 @@ export default function PengingatHutangPage() {
 
                               <Link
                                 href="/purchase-payable"
-                                className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#497f70] hover:underline dark:text-orange-300"
+                                className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)] hover:underline dark:text-orange-300"
                               >
                                 Detail hutang
                                 <ChevronRight size={13} />
@@ -2898,7 +2898,7 @@ export default function PengingatHutangPage() {
                                   }
                                   disabled={p.outstanding <= 0}
                                   title="Salin pesan WhatsApp supplier"
-                                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
+                                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-card px-3 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
                                 >
                                   {copied ? (
                                     <Check size={14} />
@@ -2911,7 +2911,7 @@ export default function PengingatHutangPage() {
                                 <button
                                   onClick={() => openFromPayable(p)}
                                   disabled={p.outstanding <= 0}
-                                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#18352d] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#254b40] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[var(--erp-tone-281d30)] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-392c44)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-emerald-700 dark:hover:bg-emerald-600"
                                 >
                                   <WhatsAppIcon size={15} />
                                   WhatsApp
@@ -3051,7 +3051,7 @@ export default function PengingatHutangPage() {
                                     ),
                                   })
                                 }
-                                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#18352d] px-3 py-2 text-xs font-bold text-white hover:bg-[#254b40] dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--erp-tone-281d30)] px-3 py-2 text-xs font-bold text-white hover:bg-[var(--erp-tone-392c44)] dark:bg-emerald-700 dark:hover:bg-emerald-600"
                               >
                                 <MessageCircle size={14} />
                                 WhatsApp
@@ -3258,7 +3258,7 @@ export default function PengingatHutangPage() {
 
                       <button
                         onClick={() => openFromReminder(r)}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#18352d] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#254b40] dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-392c44)] dark:bg-emerald-700 dark:hover:bg-emerald-600"
                       >
                         <WhatsAppIcon size={15} />
                         Siapkan pesan supplier
@@ -3379,7 +3379,7 @@ export default function PengingatHutangPage() {
                         <button
                           disabled={savingPhone === r.id}
                           onClick={() => void savePhone(r)}
-                          className="inline-flex items-center justify-center rounded-xl bg-[#18352d] px-4 text-white transition hover:bg-[#254b40] disabled:opacity-50 dark:bg-orange-600 dark:hover:bg-orange-500"
+                          className="inline-flex items-center justify-center rounded-xl bg-[var(--erp-tone-281d30)] px-4 text-white transition hover:bg-[var(--erp-tone-392c44)] disabled:opacity-50 dark:bg-orange-600 dark:hover:bg-orange-500"
                           title="Simpan nomor"
                         >
                           {savingPhone === r.id ? (
@@ -3417,7 +3417,7 @@ export default function PengingatHutangPage() {
 
           <Link
             href="/purchase-payable"
-            className="inline-flex items-center gap-1 self-start font-semibold text-[#497f70] hover:underline dark:text-orange-300 sm:self-auto"
+            className="inline-flex items-center gap-1 self-start font-semibold text-[var(--erp-legacy-7a4e73)] hover:underline dark:text-orange-300 sm:self-auto"
           >
             Buka modul hutang
             <ArrowUpRight size={13} />
@@ -3440,9 +3440,9 @@ export default function PengingatHutangPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="wa-dialog-title"
-            className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[26px] border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:max-h-[90dvh] sm:rounded-[26px]"
+            className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[26px] border border-slate-200 bg-card shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:max-h-[90dvh] sm:rounded-[26px]"
           >
-            <div className="relative overflow-hidden bg-gradient-to-r from-[#102e28] to-[#497f70] px-5 py-5 text-white sm:px-6">
+            <div className="relative overflow-hidden bg-gradient-to-r from-[var(--erp-tone-201826)] to-[var(--erp-tone-7a4e73)] px-5 py-5 text-white sm:px-6">
               <div className="pointer-events-none absolute -right-8 -top-14 h-40 w-40 rounded-full border border-white/10" />
 
               <div className="relative flex items-start justify-between gap-3">
@@ -3564,7 +3564,7 @@ export default function PengingatHutangPage() {
 
                   <div className="max-h-48 overflow-auto">
                     <table className="w-full min-w-[500px] text-left text-xs">
-                      <thead className="sticky top-0 bg-white text-slate-500 dark:bg-slate-900 dark:text-slate-400">
+                      <thead className="sticky top-0 bg-card text-slate-500 dark:bg-slate-900 dark:text-slate-400">
                         <tr>
                           <th className="px-4 py-3">Invoice</th>
                           <th className="px-4 py-3">Jatuh tempo</th>
@@ -3621,7 +3621,7 @@ export default function PengingatHutangPage() {
                     value={waPhone}
                     onChange={(e) => setWaPhone(e.target.value)}
                     placeholder="Contoh: 628123456789"
-                    className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950"
+                    className="w-full rounded-xl border border-slate-200 bg-card py-3 pl-10 pr-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950"
                   />
                 </div>
 
@@ -3659,7 +3659,7 @@ export default function PengingatHutangPage() {
                         );
                       }
                     }}
-                    className="text-xs font-semibold text-[#497f70] hover:underline dark:text-orange-300"
+                    className="text-xs font-semibold text-[var(--erp-legacy-7a4e73)] hover:underline dark:text-orange-300"
                   >
                     Pulihkan pesan awal
                   </button>
@@ -3689,7 +3689,7 @@ export default function PengingatHutangPage() {
               </div>
             </div>
 
-            <div className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-card p-4 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <button
                 onClick={() => void copyMessage()}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
@@ -3715,7 +3715,7 @@ export default function PengingatHutangPage() {
 
                 <button
                   onClick={sendManualWhatsApp}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#18352d] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/10 transition hover:bg-[#254b40] active:scale-[0.98] dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/10 transition hover:bg-[var(--erp-tone-392c44)] active:scale-[0.98] dark:bg-emerald-700 dark:hover:bg-emerald-600"
                 >
                   <Send size={16} />
                   Buka WhatsApp Web

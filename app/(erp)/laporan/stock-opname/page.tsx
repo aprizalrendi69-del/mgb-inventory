@@ -310,7 +310,7 @@ export default function LaporanStockOpnamePage() {
   // =========================
 
   return (
-    <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
 
       {/* =========================
           HEADER
@@ -331,7 +331,7 @@ export default function LaporanStockOpnamePage() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 text-white
                 shadow-sm
               ">
@@ -376,7 +376,7 @@ export default function LaporanStockOpnamePage() {
                 rounded-xl
                 border
                 border-gray-200
-                bg-white
+                bg-card
                 px-4
                 py-2.5
                 text-sm
@@ -472,7 +472,7 @@ export default function LaporanStockOpnamePage() {
                 items-center
                 gap-2
                 rounded-xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 px-4
                 py-2.5
                 text-sm
@@ -480,7 +480,7 @@ export default function LaporanStockOpnamePage() {
                 text-white
                 shadow-sm
                 transition
-                hover:bg-[#3d6c5f]
+                hover:bg-[var(--erp-tone-564564)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
               "
@@ -518,7 +518,7 @@ export default function LaporanStockOpnamePage() {
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -582,7 +582,7 @@ export default function LaporanStockOpnamePage() {
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -646,7 +646,7 @@ export default function LaporanStockOpnamePage() {
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -710,7 +710,7 @@ export default function LaporanStockOpnamePage() {
           rounded-2xl
           border
           border-gray-100
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -786,7 +786,7 @@ export default function LaporanStockOpnamePage() {
         rounded-2xl
         border
         border-gray-100
-        bg-white
+        bg-card
         p-5
         shadow-sm
       ">
@@ -822,7 +822,7 @@ export default function LaporanStockOpnamePage() {
             className="
               text-sm
               font-medium
-              text-[#497F70]
+              text-[var(--erp-legacy-7a4e73)]
               hover:underline
             "
           >
@@ -886,7 +886,7 @@ export default function LaporanStockOpnamePage() {
                   text-sm
                   outline-none
                   transition
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                 "
               />
@@ -925,7 +925,7 @@ export default function LaporanStockOpnamePage() {
                 py-2.5
                 text-sm
                 outline-none
-                focus:border-[#497F70]
+                focus:border-[var(--erp-tone-7a4e73)]
                 focus:bg-white
               "
             >
@@ -995,7 +995,7 @@ export default function LaporanStockOpnamePage() {
                   pr-3
                   text-sm
                   outline-none
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                 "
               />
@@ -1049,7 +1049,7 @@ export default function LaporanStockOpnamePage() {
                   pr-3
                   text-sm
                   outline-none
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                 "
               />
@@ -1106,7 +1106,7 @@ export default function LaporanStockOpnamePage() {
         rounded-2xl
         border
         border-gray-100
-        bg-white
+        bg-card
         shadow-sm
       ">
 
@@ -1234,7 +1234,7 @@ export default function LaporanStockOpnamePage() {
                         className="
                           mb-3
                           animate-spin
-                          text-[#497F70]
+                          text-[var(--erp-legacy-7a4e73)]
                         "
                       />
 
@@ -1353,8 +1353,8 @@ export default function LaporanStockOpnamePage() {
                             items-center
                             justify-center
                             rounded-lg
-                            bg-[#EDF5F2]
-                            text-[#497F70]
+                            bg-[var(--erp-panel-tone-f1eff3)]
+                            text-[var(--erp-legacy-7a4e73)]
                           ">
                             <ClipboardCheck size={17} />
                           </div>
@@ -1499,14 +1499,14 @@ export default function LaporanStockOpnamePage() {
                             items-center
                             gap-1.5
                             rounded-xl
-                            bg-[#497F70]
+                            bg-[var(--erp-tone-7a4e73)]
                             px-3
                             py-2
                             text-xs
                             font-semibold
                             text-white
                             transition
-                            hover:bg-[#3d6c5f]
+                            hover:bg-[var(--erp-tone-564564)]
                           "
                         >
 
@@ -1558,7 +1558,7 @@ export default function LaporanStockOpnamePage() {
                       text-right
                       text-base
                       font-bold
-                      text-[#497F70]
+                      text-[var(--erp-legacy-7a4e73)]
                     ">
                       {formatNumber(
                         totalItem

@@ -646,7 +646,7 @@ export default function BarangTable({
       >
         <div className="text-sm text-gray-500">
           Total Barang{" "}
-          <span className="font-semibold text-[#18352D]">
+          <span className="font-semibold text-[#281D30]">
             {data.length}
           </span>
         </div>
@@ -662,17 +662,17 @@ export default function BarangTable({
             gap-2
             rounded-xl
             border
-            border-[#D5E5DC]
-            bg-white
+            border-[var(--erp-tone-ddd9e1)]
+            bg-card
             px-4
             py-2.5
             text-sm
             font-semibold
-            text-[#497F70]
+            text-[var(--erp-legacy-7a4e73)]
             shadow-sm
             transition
-            hover:border-[#497F70]
-            hover:bg-[#F5F8F6]
+            hover:border-[var(--erp-tone-7a4e73)]
+            hover:bg-[var(--erp-panel-tone-f7f6f7)]
             disabled:cursor-not-allowed
             disabled:opacity-40
           "
@@ -685,11 +685,11 @@ export default function BarangTable({
             <span
               className="
                 rounded-full
-                bg-[#EAF3EF]
+                bg-[var(--erp-panel-tone-efedf0)]
                 px-2
                 py-0.5
                 text-xs
-                text-[#497F70]
+                text-[var(--erp-legacy-7a4e73)]
               "
             >
               {selected.length}
@@ -708,8 +708,8 @@ export default function BarangTable({
           grid-cols-1
           gap-3
           border-y
-          border-[#E5ECE9]
-          bg-[#FAFCFB]
+          border-[var(--erp-tone-e9e7ea)]
+          bg-[#FBFBFB]
           px-5
           py-4
           md:grid-cols-3
@@ -848,12 +848,12 @@ export default function BarangTable({
 
       <div className="overflow-x-auto">
         <table className="min-w-[1600px] w-full text-sm">
-          <thead className="bg-[#F5F8F6]">
-            <tr className="border-b border-[#E5ECE9]">
+          <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
+            <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
               {/* CHECKBOX */}
 
-              <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-center font-semibold text-[#473B50]">
                 <input
                   type="checkbox"
                   checked={
@@ -862,91 +862,91 @@ export default function BarangTable({
                       data.length
                   }
                   onChange={toggleAll}
-                  className="h-4 w-4 accent-[#497F70]"
+                  className="h-4 w-4 accent-[var(--erp-legacy-7a4e73)]"
                 />
               </th>
 
               {/* KODE */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Kode
               </th>
 
               {/* BARCODE */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Barcode
               </th>
 
               {/* NAMA */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Nama
               </th>
 
               {/* STATUS AKTIF */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Status
               </th>
 
               {/* STATUS DELETE */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Status Data
               </th>
 
               {/* KATEGORI */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Kategori
               </th>
 
               {/* SATUAN TRANSAKSI */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Satuan Transaksi
               </th>
 
               {/* SATUAN DASAR */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Satuan Dasar
               </th>
 
               {/* KONVERSI */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Konversi
               </th>
 
               {/* SUMBER */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Sumber
               </th>
 
               {/* OUTLET */}
 
-              <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-left font-semibold text-[#473B50]">
                 Outlet
               </th>
 
               {/* STOCK */}
 
-              <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-right font-semibold text-[#473B50]">
                 Stock
               </th>
 
               {/* HARGA BELI */}
 
-              <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-right font-semibold text-[#473B50]">
                 Harga Beli
               </th>
 
               {/* AKSI */}
 
-              <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+              <th className="px-5 py-4 text-center font-semibold text-[#473B50]">
                 Aksi
               </th>
             </tr>
@@ -1021,12 +1021,12 @@ export default function BarangTable({
                   key={item.id}
                   className={`
                     border-b
-                    border-[#EDF2EF]
+                    border-[var(--erp-tone-f0eef1)]
                     transition
 
                     ${
                       isActive
-                        ? "hover:bg-[#FAFCFB]"
+                        ? "hover:bg-[#FBFBFB]"
                         : "bg-slate-50 hover:bg-slate-100"
                     }
 
@@ -1034,7 +1034,7 @@ export default function BarangTable({
                       selected.includes(
                         itemId
                       )
-                        ? "bg-[#F0F7F3]"
+                        ? "bg-[var(--erp-panel-tone-f4f2f5)]"
                         : ""
                     }
 
@@ -1061,13 +1061,13 @@ export default function BarangTable({
                         isDeleting ||
                         isActivating
                       }
-                      className="h-4 w-4 accent-[#497F70]"
+                      className="h-4 w-4 accent-[var(--erp-legacy-7a4e73)]"
                     />
                   </td>
 
                   {/* KODE */}
 
-                  <td className="px-5 py-4 font-medium text-[#18352D]">
+                  <td className="px-5 py-4 font-medium text-[#281D30]">
                     {item.code}
                   </td>
 
@@ -1083,7 +1083,7 @@ export default function BarangTable({
                     <div
                       className={`font-semibold ${
                         isActive
-                          ? "text-[#18352D]"
+                          ? "text-[#281D30]"
                           : "text-slate-500"
                       }`}
                     >
@@ -1227,7 +1227,7 @@ export default function BarangTable({
                   {/* SATUAN DASAR */}
 
                   <td className="px-5 py-4">
-                    <span className="font-semibold text-[#35564C]">
+                    <span className="font-semibold text-[#473B50]">
                       {baseUnit}
                     </span>
                   </td>
@@ -1239,7 +1239,7 @@ export default function BarangTable({
                     {item.unit ||
                       "Satuan"}{" "}
                     ={" "}
-                    <span className="font-semibold text-[#18352D]">
+                    <span className="font-semibold text-[#281D30]">
                       {conversionRate.toLocaleString(
                         "id-ID"
                       )}
@@ -1276,12 +1276,12 @@ export default function BarangTable({
                           items-center
                           gap-1.5
                           rounded-full
-                          bg-[#EAF3EF]
+                          bg-[var(--erp-panel-tone-efedf0)]
                           px-2.5
                           py-1
                           text-xs
                           font-semibold
-                          text-[#497F70]
+                          text-[var(--erp-legacy-7a4e73)]
                         "
                       >
                         <Warehouse size={13} />
@@ -1313,7 +1313,7 @@ export default function BarangTable({
 
                         ${
                           isActive
-                            ? "bg-[#EAF3EF] text-[#35564C]"
+                            ? "bg-[var(--erp-panel-tone-efedf0)] text-[#473B50]"
                             : "bg-slate-100 text-slate-400"
                         }
                       `}
@@ -1370,12 +1370,12 @@ export default function BarangTable({
                           justify-center
                           rounded-lg
                           border
-                          border-[#D5E5DC]
-                          bg-white
-                          text-[#497F70]
+                          border-[var(--erp-tone-ddd9e1)]
+                          bg-card
+                          text-[var(--erp-legacy-7a4e73)]
                           transition
-                          hover:border-[#497F70]
-                          hover:bg-[#EAF3EF]
+                          hover:border-[var(--erp-tone-7a4e73)]
+                          hover:bg-[var(--erp-panel-tone-efedf0)]
                           disabled:cursor-not-allowed
                           disabled:opacity-40
                         "
@@ -1391,7 +1391,7 @@ export default function BarangTable({
                         title="Edit Barang"
                         onClick={() => bukaEditBarang(itemId)}
                         disabled={isDeleting || isActivating}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D5E5DC] bg-white text-[#497F70] shadow-sm transition hover:-translate-y-0.5 hover:border-[#497F70] hover:bg-[#EAF3EF] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card text-[var(--erp-legacy-7a4e73)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--erp-tone-7a4e73)] hover:bg-[var(--erp-panel-tone-efedf0)] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <Pencil size={16} />
                       </button>
@@ -1548,7 +1548,7 @@ export default function BarangTable({
 
                     <div className="mt-2 text-center">
                       {isActivating ? (
-                        <span className="text-[10px] font-semibold text-[#497F70]">
+                        <span className="text-[10px] font-semibold text-[var(--erp-legacy-7a4e73)]">
                           Memproses...
                         </span>
                       ) : isActive ? (
@@ -1571,8 +1571,8 @@ export default function BarangTable({
 
       {editingId !== null && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(e) => { if (e.target === e.currentTarget && !editSaving) { setEditingId(null); setEditForm(null); } }}>
-          <section className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_30px_100px_rgba(15,23,42,0.35)]">
-            <header className="relative overflow-hidden bg-gradient-to-br from-[#102D25] via-[#17483A] to-[#28745D] px-6 py-5 text-white sm:px-8">
+          <section className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-card shadow-[0_30px_100px_rgba(15,23,42,0.35)]">
+            <header className="relative overflow-hidden bg-gradient-to-br from-[var(--erp-tone-1f1726)] via-[var(--erp-tone-31243b)] to-[var(--erp-tone-503b61)] px-6 py-5 text-white sm:px-8">
               <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -1589,23 +1589,23 @@ export default function BarangTable({
                 <div className="space-y-6">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Kode Barang</span><input value={editForm.code} disabled className="w-full rounded-xl border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-500" /></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Barcode</span><input value={editForm.barcode} onChange={e => updateEdit("barcode", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Barcode barang" /></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Nama Barang</span><input value={editForm.name} onChange={e => updateEdit("name", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Nama barang" /></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Kategori</span><input value={editForm.category} onChange={e => updateEdit("category", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Kategori barang" /></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Satuan Transaksi</span><input value={editForm.unit} onChange={e => updateEdit("unit", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Contoh: Dus" /></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Satuan Dasar</span><input value={editForm.baseUnit} onChange={e => updateEdit("baseUnit", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Contoh: PCS" /></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Konversi</span><input type="number" min="0.01" step="0.01" value={editForm.conversionRate} onChange={e => updateEdit("conversionRate", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Minimum Stock</span><input type="number" min="0" step="0.01" value={editForm.minimumStock} onChange={e => updateEdit("minimumStock", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Harga Beli Manual / Dasar</span><input type="number" min="0" value={editForm.purchasePrice} onChange={e => updateEdit("purchasePrice", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /><span className="block text-[11px] text-slate-400">Harga otomatis dari penerimaan terbaru tetap ditentukan oleh API Master Barang.</span></label>
-                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Harga Jual</span><input type="number" min="0" value={editForm.sellingPrice} onChange={e => updateEdit("sellingPrice", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Barcode</span><input value={editForm.barcode} onChange={e => updateEdit("barcode", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Barcode barang" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Nama Barang</span><input value={editForm.name} onChange={e => updateEdit("name", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Nama barang" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Kategori</span><input value={editForm.category} onChange={e => updateEdit("category", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Kategori barang" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Satuan Transaksi</span><input value={editForm.unit} onChange={e => updateEdit("unit", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Contoh: Dus" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Satuan Dasar</span><input value={editForm.baseUnit} onChange={e => updateEdit("baseUnit", e.target.value)} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Contoh: PCS" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Konversi</span><input type="number" min="0.01" step="0.01" value={editForm.conversionRate} onChange={e => updateEdit("conversionRate", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Minimum Stock</span><input type="number" min="0" step="0.01" value={editForm.minimumStock} onChange={e => updateEdit("minimumStock", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Harga Beli Manual / Dasar</span><input type="number" min="0" value={editForm.purchasePrice} onChange={e => updateEdit("purchasePrice", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /><span className="block text-[11px] text-slate-400">Harga otomatis dari penerimaan terbaru tetap ditentukan oleh API Master Barang.</span></label>
+                    <label className="space-y-1.5"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Harga Jual</span><input type="number" min="0" value={editForm.sellingPrice} onChange={e => updateEdit("sellingPrice", Number(e.target.value))} className="w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" /></label>
                   </div>
                   <label className="flex items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 text-sm font-medium text-emerald-900"><input type="checkbox" checked={editForm.hasExpired} onChange={e => updateEdit("hasExpired", e.target.checked)} className="h-4 w-4 accent-emerald-700" />Barang memiliki tanggal expired</label>
                 </div>
               )}
             </div>
             <footer className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/80 px-5 py-4 sm:flex-row sm:justify-end sm:px-8">
-              <button type="button" disabled={editSaving} onClick={() => { setEditingId(null); setEditForm(null); }} className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50">Batal</button>
-              <button type="button" disabled={editLoading || editSaving || !editForm} onClick={simpanEditBarang} className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#17483A] to-[#28745D] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50">{editSaving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}{editSaving ? "Menyimpan..." : "Simpan Perubahan"}</button>
+              <button type="button" disabled={editSaving} onClick={() => { setEditingId(null); setEditForm(null); }} className="rounded-xl border border-slate-200 bg-card px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50">Batal</button>
+              <button type="button" disabled={editLoading || editSaving || !editForm} onClick={simpanEditBarang} className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-31243b)] to-[var(--erp-tone-503b61)] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50">{editSaving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}{editSaving ? "Menyimpan..." : "Simpan Perubahan"}</button>
             </footer>
           </section>
         </div>

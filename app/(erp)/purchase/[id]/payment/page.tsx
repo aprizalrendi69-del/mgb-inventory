@@ -901,12 +901,12 @@ export default function PurchasePaymentPage() {
 
   if (loading) {
     return (
-      <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+      <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
         <div className="flex min-h-[500px] items-center justify-center">
           <div className="flex items-center gap-3 text-gray-500">
             <RefreshCw
               size={20}
-              className="animate-spin text-[#497F70]"
+              className="animate-spin text-[var(--erp-legacy-7a4e73)]"
             />
             Memuat data pembayaran...
           </div>
@@ -921,8 +921,8 @@ export default function PurchasePaymentPage() {
 
   if (!purchase) {
     return (
-      <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-[#DDE9E4] bg-white p-8 text-center shadow-sm">
+      <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
+        <div className="mx-auto max-w-4xl rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-8 text-center shadow-sm">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-500">
             <FileText size={25} />
           </div>
@@ -941,7 +941,7 @@ export default function PurchasePaymentPage() {
             onClick={() =>
               router.push("/purchase")
             }
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#3D6D60]"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--erp-tone-574565)]"
           >
             <ArrowLeft size={17} />
             Kembali ke Purchase
@@ -956,7 +956,7 @@ export default function PurchasePaymentPage() {
   // =====================================================
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
 
       {/* =================================================
           HEADER
@@ -972,17 +972,17 @@ export default function PurchasePaymentPage() {
                 `/purchase/${purchaseId}`
               )
             }
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D5E5DC] bg-white text-gray-600 shadow-sm transition hover:bg-[#F5F8F6] hover:text-[#497F70]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card text-gray-600 shadow-sm transition hover:bg-[var(--erp-panel-tone-f7f6f7)] hover:text-[var(--erp-legacy-7a4e73)]"
           >
             <ArrowLeft size={19} />
           </button>
 
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#497F70] text-white shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
             <Wallet size={23} />
           </div>
 
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
               Pembayaran Purchase
             </h1>
 
@@ -1002,7 +1002,7 @@ export default function PurchasePaymentPage() {
             loading ||
             loadingAccounts
           }
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-[#F5F8F6] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RefreshCw
             size={17}
@@ -1025,15 +1025,15 @@ export default function PurchasePaymentPage() {
 
         {/* PURCHASE */}
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm lg:col-span-2">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm lg:col-span-2">
 
           <div className="mb-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#58736A]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-705b6d)]">
                 Informasi Purchase
               </p>
 
-              <h2 className="mt-1 text-lg font-bold text-[#18352D]">
+              <h2 className="mt-1 text-lg font-bold text-[var(--erp-arb-281d30)]">
                 {purchase.number}
               </h2>
             </div>
@@ -1228,9 +1228,9 @@ export default function PurchasePaymentPage() {
 
         {/* TOTAL */}
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
 
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#58736A]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-705b6d)]">
             Ringkasan Pembayaran
           </p>
 
@@ -1262,14 +1262,14 @@ export default function PurchasePaymentPage() {
               </span>
             </div>
 
-            <div className="border-t border-[#E5ECE9] pt-4">
+            <div className="border-t border-[var(--erp-tone-e9e7ea)] pt-4">
 
               <div className="flex items-center justify-between gap-3">
-                <span className="font-semibold text-[#35564C]">
+                <span className="font-semibold text-[var(--erp-arb-473b50)]">
                   Outstanding
                 </span>
 
-                <span className="text-xl font-bold text-[#18352D]">
+                <span className="text-xl font-bold text-[var(--erp-arb-281d30)]">
                   Rp{" "}
                   {formatRupiah(
                     outstandingAmount
@@ -1292,17 +1292,17 @@ export default function PurchasePaymentPage() {
 
         {/* PAYMENT FORM */}
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-          <div className="border-b border-[#E5ECE9] px-6 py-5">
+          <div className="border-b border-[var(--erp-tone-e9e7ea)] px-6 py-5">
             <div className="flex items-center gap-3">
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                 <Banknote size={20} />
               </div>
 
               <div>
-                <h2 className="font-bold text-[#18352D]">
+                <h2 className="font-bold text-[var(--erp-arb-281d30)]">
                   Input Pembayaran
                 </h2>
 
@@ -1323,7 +1323,7 @@ export default function PurchasePaymentPage() {
 
               <div className="mb-2 flex items-center justify-between">
 
-                <label className="text-xs font-semibold uppercase tracking-wide text-[#58736A]">
+                <label className="text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-705b6d)]">
                   Nominal Pembayaran
                 </label>
 
@@ -1336,7 +1336,7 @@ export default function PurchasePaymentPage() {
                     outstandingAmount <=
                     0
                   }
-                  className="text-xs font-semibold text-[#497F70] hover:underline disabled:opacity-40"
+                  className="text-xs font-semibold text-[var(--erp-legacy-7a4e73)] hover:underline disabled:opacity-40"
                 >
                   Bayar Penuh
                 </button>
@@ -1377,10 +1377,10 @@ export default function PurchasePaymentPage() {
                     outstandingAmount <=
                     0
                   }
-                  className={`w-full rounded-xl border bg-[#FAFCFB] py-4 pl-12 pr-4 text-lg font-bold outline-none transition focus:ring-2 ${
+                  className={`w-full rounded-xl border bg-[#FBFBFB] py-4 pl-12 pr-4 text-lg font-bold outline-none transition focus:ring-2 ${
                     paymentAmountTooLarge
                       ? "border-red-400 focus:border-red-500 focus:ring-red-500/10"
-                      : "border-[#D5E5DC] focus:border-[#497F70] focus:ring-[#497F70]/10"
+                      : "border-[var(--erp-tone-ddd9e1)] focus:border-[var(--erp-tone-7a4e73)] focus:ring-[var(--erp-tone-7a4e73)]/10"
                   }`}
                 />
 
@@ -1390,7 +1390,7 @@ export default function PurchasePaymentPage() {
 
                 <p className="text-xs text-gray-400">
                   Outstanding:{" "}
-                  <span className="font-semibold text-[#497F70]">
+                  <span className="font-semibold text-[var(--erp-legacy-7a4e73)]">
                     Rp{" "}
                     {formatRupiah(
                       outstandingAmount
@@ -1412,7 +1412,7 @@ export default function PurchasePaymentPage() {
 
             <div>
 
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#58736A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-705b6d)]">
                 Metode Pembayaran
               </label>
 
@@ -1428,7 +1428,7 @@ export default function PurchasePaymentPage() {
                         .value as PaymentMethod
                     )
                   }
-                  className="w-full appearance-none rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 pr-10 text-sm font-medium text-gray-700 outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                  className="w-full appearance-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 pr-10 text-sm font-medium text-gray-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 >
                   <option value="PETTY_CASH">
                     PETTY CASH
@@ -1464,7 +1464,7 @@ export default function PurchasePaymentPage() {
 
             <div>
 
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#58736A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-705b6d)]">
                 Akun Pembayaran
               </label>
 
@@ -1480,7 +1480,7 @@ export default function PurchasePaymentPage() {
                   disabled={
                     loadingAccounts
                   }
-                  className="w-full appearance-none rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 pr-10 text-sm font-medium text-gray-700 outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10 disabled:opacity-60"
+                  className="w-full appearance-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 pr-10 text-sm font-medium text-gray-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:opacity-60"
                 >
 
                   <option value="">
@@ -1520,7 +1520,7 @@ export default function PurchasePaymentPage() {
               </div>
 
               {selectedAccount && (
-                <div className="mt-2 flex items-center justify-between rounded-lg bg-[#F5F8F6] px-3 py-2">
+                <div className="mt-2 flex items-center justify-between rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] px-3 py-2">
 
                   <span className="text-xs text-gray-500">
                     Saldo tersedia
@@ -1530,7 +1530,7 @@ export default function PurchasePaymentPage() {
                     className={`text-xs font-bold ${
                       insufficientBalance
                         ? "text-red-600"
-                        : "text-[#497F70]"
+                        : "text-[var(--erp-legacy-7a4e73)]"
                     }`}
                   >
                     Rp{" "}
@@ -1555,7 +1555,7 @@ export default function PurchasePaymentPage() {
 
             <div>
 
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#58736A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-705b6d)]">
                 Tanggal Pembayaran
               </label>
 
@@ -1576,7 +1576,7 @@ export default function PurchasePaymentPage() {
                       e.target.value
                     )
                   }
-                  className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 pl-10 text-sm text-gray-700 outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                  className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 pl-10 text-sm text-gray-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 />
 
               </div>
@@ -1587,7 +1587,7 @@ export default function PurchasePaymentPage() {
 
             <div>
 
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#58736A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-705b6d)]">
                 Nomor Referensi
               </label>
 
@@ -1602,7 +1602,7 @@ export default function PurchasePaymentPage() {
                   )
                 }
                 placeholder="No. transfer / bukti pembayaran"
-                className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
               />
 
             </div>
@@ -1611,7 +1611,7 @@ export default function PurchasePaymentPage() {
 
             <div>
 
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#58736A]">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-705b6d)]">
                 Keterangan
               </label>
 
@@ -1624,7 +1624,7 @@ export default function PurchasePaymentPage() {
                 }
                 rows={3}
                 placeholder="Keterangan pembayaran..."
-                className="w-full resize-none rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                className="w-full resize-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
               />
 
             </div>
@@ -1633,7 +1633,7 @@ export default function PurchasePaymentPage() {
 
             {enteredAmount > 0 &&
               !paymentAmountTooLarge && (
-                <div className="rounded-xl border border-[#DDE9E4] bg-[#F5F8F6] p-4">
+                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f7f6f7)] p-4">
 
                   <div className="flex items-center justify-between">
 
@@ -1641,7 +1641,7 @@ export default function PurchasePaymentPage() {
                       Sisa setelah pembayaran
                     </span>
 
-                    <span className="font-bold text-[#18352D]">
+                    <span className="font-bold text-[var(--erp-arb-281d30)]">
                       Rp{" "}
                       {formatRupiah(
                         remainingAfterPayment
@@ -1674,7 +1674,7 @@ export default function PurchasePaymentPage() {
               onClick={
                 submitPayment
               }
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#497F70] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#3D6D60] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-574565)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving ? (
                 <>
@@ -1716,12 +1716,12 @@ export default function PurchasePaymentPage() {
             PAYMENT HISTORY
         ================================================= */}
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-          <div className="flex items-center justify-between border-b border-[#E5ECE9] px-6 py-5">
+          <div className="flex items-center justify-between border-b border-[var(--erp-tone-e9e7ea)] px-6 py-5">
 
             <div>
-              <h2 className="font-bold text-[#18352D]">
+              <h2 className="font-bold text-[var(--erp-arb-281d30)]">
                 Riwayat Pembayaran
               </h2>
 
@@ -1730,7 +1730,7 @@ export default function PurchasePaymentPage() {
               </p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <CreditCard
                 size={19}
               />
@@ -1742,31 +1742,31 @@ export default function PurchasePaymentPage() {
 
             <table className="min-w-[800px] w-full text-sm">
 
-              <thead className="bg-[#F5F8F6]">
+              <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
-                <tr className="border-b border-[#E5ECE9]">
+                <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     No
                   </th>
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     Tanggal
                   </th>
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     Nomor
                   </th>
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     Metode
                   </th>
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     Akun
                   </th>
 
-                  <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                     Nominal
                   </th>
 
@@ -1789,7 +1789,7 @@ export default function PurchasePaymentPage() {
 
                       <div className="flex flex-col items-center">
 
-                        <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF3EF] text-[#497F70]">
+                        <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
 
                           <CreditCard
                             size={25}
@@ -1825,7 +1825,7 @@ export default function PurchasePaymentPage() {
                         key={
                           payment.id
                         }
-                        className="border-b border-[#EDF2EF] transition hover:bg-[#FAFCFB]"
+                        className="border-b border-[var(--erp-tone-f0eef1)] transition hover:bg-[#FBFBFB]"
                       >
 
                         <td className="px-5 py-4 text-gray-500">
@@ -1840,7 +1840,7 @@ export default function PurchasePaymentPage() {
 
                         <td className="px-5 py-4">
 
-                          <div className="font-semibold text-[#18352D]">
+                          <div className="font-semibold text-[var(--erp-arb-281d30)]">
                             {
                               payment.number
                             }
@@ -1859,7 +1859,7 @@ export default function PurchasePaymentPage() {
 
                         <td className="px-5 py-4">
 
-                          <span className="inline-flex rounded-full bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#497F70]">
+                          <span className="inline-flex rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
                             {getPaymentMethodLabel(
                               payment.method
                             )}
@@ -1931,9 +1931,9 @@ export default function PurchasePaymentPage() {
           PURCHASE ITEMS
       ================================================= */}
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+      <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-        <div className="border-b border-[#E5ECE9] px-6 py-5">
+        <div className="border-b border-[var(--erp-tone-e9e7ea)] px-6 py-5">
 
           <div className="flex items-center gap-3">
 
@@ -1943,7 +1943,7 @@ export default function PurchasePaymentPage() {
 
             <div>
 
-              <h2 className="font-bold text-[#18352D]">
+              <h2 className="font-bold text-[var(--erp-arb-281d30)]">
                 Detail Purchase
               </h2>
 
@@ -1962,31 +1962,31 @@ export default function PurchasePaymentPage() {
 
           <table className="min-w-[850px] w-full text-sm">
 
-            <thead className="bg-[#F5F8F6]">
+            <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
-              <tr className="border-b border-[#E5ECE9]">
+              <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   No
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Kode
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Nama Barang
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Qty
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Harga
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Subtotal
                 </th>
 
@@ -2001,7 +2001,7 @@ export default function PurchasePaymentPage() {
 
                   <tr
                     key={item.id}
-                    className="border-b border-[#EDF2EF] hover:bg-[#FAFCFB]"
+                    className="border-b border-[var(--erp-tone-f0eef1)] hover:bg-[#FBFBFB]"
                   >
 
                     <td className="px-5 py-4 text-gray-500">
@@ -2016,7 +2016,7 @@ export default function PurchasePaymentPage() {
 
                     <td className="px-5 py-4">
 
-                      <div className="font-semibold text-[#18352D]">
+                      <div className="font-semibold text-[var(--erp-arb-281d30)]">
                         {item.barang
                           ?.name ||
                           "-"}
@@ -2060,16 +2060,16 @@ export default function PurchasePaymentPage() {
 
             <tfoot>
 
-              <tr className="bg-[#F5F8F6]">
+              <tr className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
                 <td
                   colSpan={5}
-                  className="px-5 py-4 text-right font-bold text-[#35564C]"
+                  className="px-5 py-4 text-right font-bold text-[var(--erp-arb-473b50)]"
                 >
                   TOTAL
                 </td>
 
-                <td className="px-5 py-4 text-right text-lg font-bold text-[#18352D]">
+                <td className="px-5 py-4 text-right text-lg font-bold text-[var(--erp-arb-281d30)]">
                   Rp{" "}
                   {formatRupiah(
                     totalAmount

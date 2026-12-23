@@ -745,7 +745,7 @@ export default function OutletDeliveryReportPage() {
       ).toUpperCase()
     ) {
       case "RELEASED":
-        return "bg-[#E8F4EC] text-[#2F7A4F]";
+        return "bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-arb-574069)]";
 
       default:
         return "bg-gray-100 text-gray-600";
@@ -1524,7 +1524,7 @@ export default function OutletDeliveryReportPage() {
   // =====================================================
 
   return (
-    <div className="min-h-full bg-[#F4F7F5] p-4 md:p-6 lg:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f6f5f6)] p-4 md:p-6 lg:p-8">
 
       {/* =================================================
           NOTIFICATION
@@ -1533,10 +1533,10 @@ export default function OutletDeliveryReportPage() {
       {notification && (
         <div className="fixed right-5 top-5 z-[100] w-[min(420px,calc(100vw-32px))]">
           <div
-            className={`flex items-start gap-3 rounded-2xl border bg-white p-4 shadow-2xl ${
+            className={`flex items-start gap-3 rounded-2xl border bg-card p-4 shadow-2xl ${
               notification.type ===
               "success"
-                ? "border-[#CDE4D8]"
+                ? "border-[var(--erp-tone-d9d4dd)]"
                 : "border-[#F0CCCC]"
             }`}
           >
@@ -1544,7 +1544,7 @@ export default function OutletDeliveryReportPage() {
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                 notification.type ===
                 "success"
-                  ? "bg-[#EAF4EE] text-[#2F7A4F]"
+                  ? "bg-[var(--erp-panel-tone-efedf1)] text-[var(--erp-arb-574069)]"
                   : "bg-[#FBECEC] text-[#B44B4B]"
               }`}
             >
@@ -1561,7 +1561,7 @@ export default function OutletDeliveryReportPage() {
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-[#18352D]">
+              <p className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                 {notification.type ===
                 "success"
                   ? "Berhasil"
@@ -1596,20 +1596,20 @@ export default function OutletDeliveryReportPage() {
           HEADER
       ================================================= */}
 
-      <div className="relative mb-6 overflow-hidden rounded-[26px] border border-[#DCE8E2] bg-white shadow-sm">
+      <div className="relative mb-6 overflow-hidden rounded-[26px] border border-[var(--erp-tone-e2dfe5)] bg-card shadow-sm">
 
-        <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[#497F70]/5 blur-3xl" />
+        <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[var(--erp-tone-7a4e73)]/5 blur-3xl" />
 
         <div className="relative flex flex-col gap-5 p-5 md:p-6 lg:flex-row lg:items-center lg:justify-between">
 
           <div className="flex items-start gap-4">
 
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#497F70] to-[#315F52] text-white shadow-lg shadow-[#497F70]/20">
+            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-4a3957)] text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/20">
               <Truck
                 size={25}
               />
 
-              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#18352D]">
+              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[var(--erp-tone-281d30)]">
                 <CheckCircle2
                   size={11}
                 />
@@ -1619,13 +1619,13 @@ export default function OutletDeliveryReportPage() {
             <div className="min-w-0">
 
               <div className="mb-1 flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#EAF3EF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#497F70]">
+                <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--erp-legacy-7a4e73)]">
                   Distribution Report
                 </span>
 
                 {activeFilterCount >
                   0 && (
-                  <span className="rounded-full bg-[#18352D] px-2.5 py-1 text-[10px] font-bold text-white">
+                  <span className="rounded-full bg-[var(--erp-tone-281d30)] px-2.5 py-1 text-[10px] font-bold text-white">
                     {
                       activeFilterCount
                     }{" "}
@@ -1634,7 +1634,7 @@ export default function OutletDeliveryReportPage() {
                 )}
               </div>
 
-              <h1 className="text-2xl font-black tracking-tight text-[#18352D] md:text-3xl">
+              <h1 className="text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
                 Laporan Delivery
                 Order
               </h1>
@@ -1649,13 +1649,13 @@ export default function OutletDeliveryReportPage() {
 
               {!isAdmin &&
                 outlet && (
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] px-3 py-2">
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] px-3 py-2">
                     <Building2
                       size={14}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
-                    <span className="text-xs font-bold text-[#35564C]">
+                    <span className="text-xs font-bold text-[var(--erp-arb-473b50)]">
                       {outlet.code}
                     </span>
 
@@ -1670,13 +1670,13 @@ export default function OutletDeliveryReportPage() {
                 )}
 
               {isAdmin && (
-                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] px-3 py-2">
+                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] px-3 py-2">
                   <Building2
                     size={14}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
-                  <span className="text-xs font-bold text-[#35564C]">
+                  <span className="text-xs font-bold text-[var(--erp-arb-473b50)]">
                     Admin Pusat
                   </span>
 
@@ -1703,7 +1703,7 @@ export default function OutletDeliveryReportPage() {
                 loading ||
                 filteredData.length === 0
               }
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#497F70] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#497F70]/15 transition hover:-translate-y-0.5 hover:bg-[#3F7062] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/15 transition hover:-translate-y-0.5 hover:bg-[var(--erp-tone-6b4465)] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
             >
               <FileDown
                 size={16}
@@ -1723,7 +1723,7 @@ export default function OutletDeliveryReportPage() {
               type="button"
               onClick={loadData}
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDE9E4] bg-white px-4 py-2.5 text-sm font-bold text-[#35564C] shadow-sm transition hover:border-[#BFD6CC] hover:bg-[#F7FAF8] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-4 py-2.5 text-sm font-bold text-[var(--erp-arb-473b50)] shadow-sm transition hover:border-[#BFD6CC] hover:bg-[var(--erp-panel-tone-f9f8f9)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RefreshCw
                 size={16}
@@ -1748,9 +1748,9 @@ export default function OutletDeliveryReportPage() {
 
         {/* TOTAL DELIVERY */}
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
 
-          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#497F70]/5" />
+          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-tone-7a4e73)]/5" />
 
           <div className="relative flex items-center justify-between">
 
@@ -1759,7 +1759,7 @@ export default function OutletDeliveryReportPage() {
                 Total Delivery
               </p>
 
-              <p className="mt-2 text-2xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-2 text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalDelivery
                 )}
@@ -1770,7 +1770,7 @@ export default function OutletDeliveryReportPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] transition group-hover:scale-105">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] transition group-hover:scale-105">
               <Truck size={20} />
             </div>
           </div>
@@ -1778,9 +1778,9 @@ export default function OutletDeliveryReportPage() {
 
         {/* TOTAL QTY */}
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
 
-          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#497F70]/5" />
+          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-tone-7a4e73)]/5" />
 
           <div className="relative flex items-center justify-between">
 
@@ -1789,7 +1789,7 @@ export default function OutletDeliveryReportPage() {
                 Total Qty
               </p>
 
-              <p className="mt-2 text-2xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-2 text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalQty
                 )}
@@ -1800,7 +1800,7 @@ export default function OutletDeliveryReportPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] transition group-hover:scale-105">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] transition group-hover:scale-105">
               <Package size={20} />
             </div>
           </div>
@@ -1808,9 +1808,9 @@ export default function OutletDeliveryReportPage() {
 
         {/* TOTAL VALUE */}
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
 
-          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#497F70]/5" />
+          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-tone-7a4e73)]/5" />
 
           <div className="relative flex items-center justify-between gap-3">
 
@@ -1819,7 +1819,7 @@ export default function OutletDeliveryReportPage() {
                 Nilai Delivery
               </p>
 
-              <p className="mt-2 truncate text-xl font-black tracking-tight text-[#18352D]">
+              <p className="mt-2 truncate text-xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatRupiah(
                   totalValue
                 )}
@@ -1830,7 +1830,7 @@ export default function OutletDeliveryReportPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] transition group-hover:scale-105">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] transition group-hover:scale-105">
               <CircleDollarSign
                 size={20}
               />
@@ -1840,7 +1840,7 @@ export default function OutletDeliveryReportPage() {
 
         {/* TOTAL VOID */}
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#F0D8D8] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div className="group relative overflow-hidden rounded-2xl border border-[#F0D8D8] bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
 
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#B44B4B]/5" />
 
@@ -1873,13 +1873,13 @@ export default function OutletDeliveryReportPage() {
           REPORT TABLE CARD
       ================================================= */}
 
-      <div className="overflow-hidden rounded-[24px] border border-[#DDE9E4] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
         {/* =================================================
             TOOLBAR
         ================================================= */}
 
-        <div className="border-b border-[#E5ECE9] p-5 md:p-6">
+        <div className="border-b border-[var(--erp-tone-e9e7ea)] p-5 md:p-6">
 
           <div className="flex flex-col gap-5">
 
@@ -1889,12 +1889,12 @@ export default function OutletDeliveryReportPage() {
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <FileText size={20} />
                 </div>
 
                 <div>
-                  <h2 className="font-black text-[#18352D]">
+                  <h2 className="font-black text-[var(--erp-arb-281d30)]">
                     Delivery Order
                     Outlet
                   </h2>
@@ -1922,7 +1922,7 @@ export default function OutletDeliveryReportPage() {
                     )
                   }
                   placeholder="Cari DO, barang, outlet..."
-                  className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] py-3 pl-10 pr-10 text-sm font-medium text-[#35564C] outline-none transition placeholder:text-gray-400 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                  className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] py-3 pl-10 pr-10 text-sm font-medium text-[var(--erp-arb-473b50)] outline-none transition placeholder:text-gray-400 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 />
 
                 {search && (
@@ -1945,25 +1945,25 @@ export default function OutletDeliveryReportPage() {
                 FILTER PANEL
             ================================================= */}
 
-            <div className="rounded-2xl border border-[#DDE9E4] bg-gradient-to-br from-[#F8FBF9] to-[#F4F8F6] p-4 md:p-5">
+            <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-gradient-to-br from-[var(--erp-tone-faf9fa)] to-[var(--erp-tone-f6f5f7)] p-4 md:p-5">
 
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#497F70] shadow-sm">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-card text-[var(--erp-legacy-7a4e73)] shadow-sm">
                     <Filter size={17} />
                   </div>
 
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-black text-[#18352D]">
+                      <p className="text-sm font-black text-[var(--erp-arb-281d30)]">
                         Filter Laporan
                       </p>
 
                       {activeFilterCount >
                         0 && (
-                        <span className="rounded-full bg-[#497F70] px-2 py-0.5 text-[10px] font-black text-white">
+                        <span className="rounded-full bg-[var(--erp-tone-7a4e73)] px-2 py-0.5 text-[10px] font-black text-white">
                           {
                             activeFilterCount
                           }
@@ -1985,7 +1985,7 @@ export default function OutletDeliveryReportPage() {
                     onClick={
                       resetFilter
                     }
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#DDE9E4] bg-white px-3 py-2 text-xs font-bold text-[#497F70] shadow-sm transition hover:bg-[#F1F6F3]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-3 py-2 text-xs font-bold text-[var(--erp-legacy-7a4e73)] shadow-sm transition hover:bg-[var(--erp-panel-tone-f4f2f5)]"
                   >
                     <RotateCcw
                       size={13}
@@ -2011,7 +2011,7 @@ export default function OutletDeliveryReportPage() {
 
                 {isAdmin && (
                   <div>
-                    <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-[#35564C]">
+                    <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                       <Building2
                         size={13}
                       />
@@ -2029,7 +2029,7 @@ export default function OutletDeliveryReportPage() {
                               .value
                           )
                         }
-                        className="w-full appearance-none rounded-xl border border-[#D5E5DC] bg-white px-3 py-2.5 pr-9 text-sm font-medium text-[#35564C] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                        className="w-full appearance-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3 py-2.5 pr-9 text-sm font-medium text-[var(--erp-arb-473b50)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                       >
                         <option value="">
                           Semua Outlet
@@ -2068,7 +2068,7 @@ export default function OutletDeliveryReportPage() {
                 {/* TANGGAL DARI */}
 
                 <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-[#35564C]">
+                  <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                     <CalendarDays
                       size={13}
                     />
@@ -2092,7 +2092,7 @@ export default function OutletDeliveryReportPage() {
                             .value
                         )
                       }
-                      className="w-full rounded-xl border border-[#D5E5DC] bg-white py-2.5 pl-9 pr-3 text-sm font-medium text-[#35564C] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card py-2.5 pl-9 pr-3 text-sm font-medium text-[var(--erp-arb-473b50)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
                   </div>
                 </div>
@@ -2100,7 +2100,7 @@ export default function OutletDeliveryReportPage() {
                 {/* TANGGAL SAMPAI */}
 
                 <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-[#35564C]">
+                  <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                     <CalendarDays
                       size={13}
                     />
@@ -2126,7 +2126,7 @@ export default function OutletDeliveryReportPage() {
                             .value
                         )
                       }
-                      className="w-full rounded-xl border border-[#D5E5DC] bg-white py-2.5 pl-9 pr-3 text-sm font-medium text-[#35564C] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card py-2.5 pl-9 pr-3 text-sm font-medium text-[var(--erp-arb-473b50)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
                   </div>
                 </div>
@@ -2134,7 +2134,7 @@ export default function OutletDeliveryReportPage() {
                 {/* STATUS ITEM */}
 
                 <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-[#35564C]">
+                  <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                     <Hash
                       size={13}
                     />
@@ -2152,7 +2152,7 @@ export default function OutletDeliveryReportPage() {
                             .value as ItemStatusFilter
                         )
                       }
-                      className="w-full appearance-none rounded-xl border border-[#D5E5DC] bg-white px-3 py-2.5 pr-9 text-sm font-medium text-[#35564C] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="w-full appearance-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3 py-2.5 pr-9 text-sm font-medium text-[var(--erp-arb-473b50)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     >
                       <option value="ALL">
                         Semua Item
@@ -2185,14 +2185,14 @@ export default function OutletDeliveryReportPage() {
                 itemStatus !==
                   "ALL" ||
                 search.trim()) && (
-                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#DDE9E4] pt-4">
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--erp-tone-e3e0e6)] pt-4">
 
                   <span className="text-[10px] font-black uppercase tracking-wider text-gray-400">
                     Filter aktif:
                   </span>
 
                   {selectedOutletId && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#35564C] shadow-sm ring-1 ring-[#DDE9E4]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-[11px] font-bold text-[var(--erp-arb-473b50)] shadow-sm ring-1 ring-[var(--erp-tone-e3e0e6)]">
                       <Building2
                         size={11}
                       />
@@ -2212,7 +2212,7 @@ export default function OutletDeliveryReportPage() {
 
                   {(dateFrom ||
                     dateTo) && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#35564C] shadow-sm ring-1 ring-[#DDE9E4]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-[11px] font-bold text-[var(--erp-arb-473b50)] shadow-sm ring-1 ring-[var(--erp-tone-e3e0e6)]">
                       <CalendarDays
                         size={11}
                       />
@@ -2226,7 +2226,7 @@ export default function OutletDeliveryReportPage() {
 
                   {itemStatus !==
                     "ALL" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#35564C] shadow-sm ring-1 ring-[#DDE9E4]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-[11px] font-bold text-[var(--erp-arb-473b50)] shadow-sm ring-1 ring-[var(--erp-tone-e3e0e6)]">
                       <Hash
                         size={11}
                       />
@@ -2237,7 +2237,7 @@ export default function OutletDeliveryReportPage() {
                   )}
 
                   {search.trim() && (
-                    <span className="inline-flex max-w-[220px] items-center gap-1.5 truncate rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#35564C] shadow-sm ring-1 ring-[#DDE9E4]">
+                    <span className="inline-flex max-w-[220px] items-center gap-1.5 truncate rounded-full bg-card px-3 py-1.5 text-[11px] font-bold text-[var(--erp-arb-473b50)] shadow-sm ring-1 ring-[var(--erp-tone-e3e0e6)]">
                       <Search
                         size={11}
                       />
@@ -2262,37 +2262,37 @@ export default function OutletDeliveryReportPage() {
 
             <thead className="sticky top-0 z-10">
 
-              <tr className="border-b border-[#DDE9E4] bg-[#F5F8F6]">
+              <tr className="border-b border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f7f6f7)]">
 
-                <th className="w-[120px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[#35564C]">
+                <th className="w-[120px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-473b50)]">
                   Tanggal
                 </th>
 
-                <th className="w-[160px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[#35564C]">
+                <th className="w-[160px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-473b50)]">
                   Delivery Order
                 </th>
 
-                <th className="w-[160px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[#35564C]">
+                <th className="w-[160px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-473b50)]">
                   Surat Jalan
                 </th>
 
-                <th className="w-[180px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[#35564C]">
+                <th className="w-[180px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-473b50)]">
                   Outlet
                 </th>
 
-                <th className="px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[#35564C]">
+                <th className="px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-473b50)]">
                   Detail Barang
                 </th>
 
-                <th className="w-[120px] px-5 py-4 text-right text-[10px] font-black uppercase tracking-[0.12em] text-[#35564C]">
+                <th className="w-[120px] px-5 py-4 text-right text-[10px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-473b50)]">
                   Total Qty
                 </th>
 
-                <th className="w-[170px] px-5 py-4 text-right text-[10px] font-black uppercase tracking-[0.12em] text-[#35564C]">
+                <th className="w-[170px] px-5 py-4 text-right text-[10px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-473b50)]">
                   Total DO
                 </th>
 
-                <th className="w-[130px] px-5 py-4 text-center text-[10px] font-black uppercase tracking-[0.12em] text-[#35564C]">
+                <th className="w-[130px] px-5 py-4 text-center text-[10px] font-black uppercase tracking-[0.12em] text-[var(--erp-arb-473b50)]">
                   Status
                 </th>
 
@@ -2307,14 +2307,14 @@ export default function OutletDeliveryReportPage() {
                     colSpan={8}
                     className="px-5 py-20 text-center"
                   >
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EF]">
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)]">
                       <RefreshCw
                         size={21}
-                        className="animate-spin text-[#497F70]"
+                        className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
                     </div>
 
-                    <p className="text-sm font-bold text-[#35564C]">
+                    <p className="text-sm font-bold text-[var(--erp-arb-473b50)]">
                       Memuat laporan...
                     </p>
 
@@ -2332,13 +2332,13 @@ export default function OutletDeliveryReportPage() {
                     colSpan={8}
                     className="px-5 py-20 text-center"
                   >
-                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F2F5F3] text-gray-300">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f4f3f4)] text-gray-300">
                       <FileText
                         size={25}
                       />
                     </div>
 
-                    <p className="text-sm font-bold text-[#35564C]">
+                    <p className="text-sm font-bold text-[var(--erp-arb-473b50)]">
                       Tidak ada data
                     </p>
 
@@ -2358,7 +2358,7 @@ export default function OutletDeliveryReportPage() {
                         onClick={
                           resetFilter
                         }
-                        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-4 py-2 text-xs font-bold text-white hover:bg-[#3F7062]"
+                        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--erp-tone-6b4465)]"
                       >
                         <RotateCcw
                           size={13}
@@ -2401,7 +2401,7 @@ export default function OutletDeliveryReportPage() {
                         key={
                           delivery.id
                         }
-                        className="group border-b border-[#EDF2EF] align-top transition hover:bg-[#FBFDFC]"
+                        className="group border-b border-[var(--erp-tone-f0eef1)] align-top transition hover:bg-[#FCFCFC]"
                       >
 
                         {/* TANGGAL */}
@@ -2410,14 +2410,14 @@ export default function OutletDeliveryReportPage() {
 
                           <div className="flex items-start gap-2.5">
 
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                               <CalendarDays
                                 size={14}
                               />
                             </div>
 
                             <div>
-                              <div className="font-bold text-[#35564C]">
+                              <div className="font-bold text-[var(--erp-arb-473b50)]">
                                 {formatDate(
                                   delivery.deliveryDate
                                 )}
@@ -2434,13 +2434,13 @@ export default function OutletDeliveryReportPage() {
 
                         <td className="px-5 py-5">
 
-                          <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F2F7F4] px-2.5 py-1.5">
+                          <div className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-panel-tone-f5f3f6)] px-2.5 py-1.5">
                             <Hash
                               size={12}
-                              className="text-[#497F70]"
+                              className="text-[var(--erp-legacy-7a4e73)]"
                             />
 
-                            <span className="font-black text-[#18352D]">
+                            <span className="font-black text-[var(--erp-arb-281d30)]">
                               {
                                 delivery.number
                               }
@@ -2460,7 +2460,7 @@ export default function OutletDeliveryReportPage() {
 
                         <td className="px-5 py-5">
 
-                          <div className="font-bold text-[#35564C]">
+                          <div className="font-bold text-[var(--erp-arb-473b50)]">
                             {
                               delivery
                                 .suratJalan
@@ -2503,14 +2503,14 @@ export default function OutletDeliveryReportPage() {
 
                           <div className="flex items-start gap-2.5">
 
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F3] text-[#497F70]">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f2f4)] text-[var(--erp-legacy-7a4e73)]">
                               <Building2
                                 size={14}
                               />
                             </div>
 
                             <div className="min-w-0">
-                              <div className="font-bold text-[#18352D]">
+                              <div className="font-bold text-[var(--erp-arb-281d30)]">
                                 {
                                   delivery
                                     .outlet
@@ -2519,7 +2519,7 @@ export default function OutletDeliveryReportPage() {
                                 }
                               </div>
 
-                              <div className="mt-1 inline-flex rounded-full bg-[#F3F6F4] px-2 py-0.5 text-[10px] font-bold text-gray-500">
+                              <div className="mt-1 inline-flex rounded-full bg-[var(--erp-panel-tone-f5f4f5)] px-2 py-0.5 text-[10px] font-bold text-gray-500">
                                 {
                                   delivery
                                     .outlet
@@ -2564,7 +2564,7 @@ export default function OutletDeliveryReportPage() {
                                     className={`rounded-xl border px-3.5 py-3 transition ${
                                       voided
                                         ? "border-[#E7BABA] bg-[#FFF7F7]"
-                                        : "border-[#E5ECE9] bg-[#FAFCFB] hover:border-[#CFE0D8]"
+                                        : "border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB] hover:border-[var(--erp-tone-d8d3dc)]"
                                     }`}
                                   >
 
@@ -2576,7 +2576,7 @@ export default function OutletDeliveryReportPage() {
                                           className={`flex items-center gap-2 font-bold ${
                                             voided
                                               ? "text-[#9F3E3E]"
-                                              : "text-[#18352D]"
+                                              : "text-[var(--erp-arb-281d30)]"
                                           }`}
                                         >
 
@@ -2587,7 +2587,7 @@ export default function OutletDeliveryReportPage() {
                                             className={
                                               voided
                                                 ? "shrink-0 text-[#B44B4B]"
-                                                : "shrink-0 text-[#497F70]"
+                                                : "shrink-0 text-[var(--erp-legacy-7a4e73)]"
                                             }
                                           />
 
@@ -2638,12 +2638,12 @@ export default function OutletDeliveryReportPage() {
                                           )}
                                       </div>
 
-                                      <div className="shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-right shadow-sm ring-1 ring-[#E5ECE9]">
+                                      <div className="shrink-0 rounded-lg bg-card px-2.5 py-1.5 text-right shadow-sm ring-1 ring-[var(--erp-tone-e9e7ea)]">
                                         <div
                                           className={`text-sm font-black ${
                                             voided
                                               ? "text-[#B44B4B] line-through"
-                                              : "text-[#35564C]"
+                                              : "text-[var(--erp-arb-473b50)]"
                                           }`}
                                         >
                                           {formatNumber(
@@ -2658,7 +2658,7 @@ export default function OutletDeliveryReportPage() {
                                       </div>
                                     </div>
 
-                                    <div className="mt-3 flex items-center justify-between border-t border-[#E8EFEB] pt-2.5 text-xs">
+                                    <div className="mt-3 flex items-center justify-between border-t border-[var(--erp-tone-eceaed)] pt-2.5 text-xs">
 
                                       <span
                                         className={
@@ -2682,7 +2682,7 @@ export default function OutletDeliveryReportPage() {
                                         className={`font-black ${
                                           voided
                                             ? "text-[#B44B4B] line-through"
-                                            : "text-[#18352D]"
+                                            : "text-[var(--erp-arb-281d30)]"
                                         }`}
                                       >
                                         {formatRupiah(
@@ -2716,7 +2716,7 @@ export default function OutletDeliveryReportPage() {
 
                         <td className="px-5 py-5 text-right">
 
-                          <div className="font-black text-[#18352D]">
+                          <div className="font-black text-[var(--erp-arb-281d30)]">
                             {formatNumber(
                               totalQtyDO
                             )}
@@ -2744,13 +2744,13 @@ export default function OutletDeliveryReportPage() {
 
                         <td className="px-5 py-5 text-right">
 
-                          <div className="rounded-xl border border-[#D8E9E1] bg-gradient-to-br from-[#EDF6F1] to-[#F7FAF8] px-3 py-3">
+                          <div className="rounded-xl border border-[var(--erp-tone-e1dde4)] bg-gradient-to-br from-[var(--erp-tone-f2f0f3)] to-[var(--erp-tone-f9f8f9)] px-3 py-3">
 
-                            <div className="text-[9px] font-black uppercase tracking-wider text-[#497F70]">
+                            <div className="text-[9px] font-black uppercase tracking-wider text-[var(--erp-legacy-7a4e73)]">
                               Total Delivery
                             </div>
 
-                            <div className="mt-1 whitespace-nowrap text-base font-black text-[#18352D]">
+                            <div className="mt-1 whitespace-nowrap text-base font-black text-[var(--erp-arb-281d30)]">
                               {formatRupiah(
                                 totalDO
                               )}
@@ -2800,17 +2800,17 @@ export default function OutletDeliveryReportPage() {
         {!loading &&
           filteredData.length >
             0 && (
-            <div className="flex flex-col gap-2 border-t border-[#E5ECE9] bg-[#FAFCFB] px-5 py-3 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between md:px-6">
+            <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB] px-5 py-3 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between md:px-6">
 
               <div className="flex items-center gap-2">
                 <CheckCircle2
                   size={14}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 <span>
                   Menampilkan{" "}
-                  <strong className="text-[#35564C]">
+                  <strong className="text-[var(--erp-arb-473b50)]">
                     {
                       filteredData.length
                     }
@@ -2836,7 +2836,7 @@ export default function OutletDeliveryReportPage() {
 
                 <span>
                   Status:{" "}
-                  <strong className="text-[#35564C]">
+                  <strong className="text-[var(--erp-arb-473b50)]">
                     {
                       itemStatusLabel()
                     }

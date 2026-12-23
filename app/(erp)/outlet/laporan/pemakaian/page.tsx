@@ -1111,7 +1111,7 @@ export default function LaporanPemakaianOutletPage() {
   // ==========================================================
 
   return (
-    <main className="min-h-screen bg-[#F3F6F5] p-3 text-slate-800 transition-colors dark:bg-[#101714] dark:text-slate-100 sm:p-5 xl:p-7">
+    <main className="min-h-screen bg-[var(--erp-panel-tone-f5f4f5)] p-3 text-slate-800 transition-colors dark:bg-[var(--erp-tone-141116)] dark:text-slate-100 sm:p-5 xl:p-7">
       <style jsx global>{`
         @media print {
           @page {
@@ -1173,7 +1173,7 @@ export default function LaporanPemakaianOutletPage() {
 
       <div className="print-area mx-auto max-w-[1680px] space-y-5">
         {/* HEADER */}
-        <header className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#142E27] via-[#21483B] to-[#497F70] p-5 text-white shadow-[0_18px_50px_-25px_rgba(24,53,45,0.7)] sm:p-7 xl:p-8">
+        <header className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--erp-tone-221929)] via-[var(--erp-tone-362841)] to-[var(--erp-tone-7a4e73)] p-5 text-white shadow-[0_18px_50px_-25px_rgba(24,53,45,0.7)] sm:p-7 xl:p-8">
           <div className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full bg-emerald-200/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
 
@@ -1255,7 +1255,7 @@ export default function LaporanPemakaianOutletPage() {
         </header>
 
         {/* FILTER */}
-        <section className="print-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-[#19231E] sm:p-5">
+        <section className="print-card rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)] sm:p-5">
           <SectionTitle
             icon={<CalendarDays className="h-5 w-5" />}
             title="Parameter Laporan"
@@ -1313,7 +1313,7 @@ export default function LaporanPemakaianOutletPage() {
             <button
               onClick={() => void loadReport()}
               disabled={loading || !outletId}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#18352D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#254D41] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[var(--erp-tone-3b2c46)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Search className="h-4 w-4" />
               Tampilkan
@@ -1337,7 +1337,7 @@ export default function LaporanPemakaianOutletPage() {
             <p className="break-words">{error}</p>
             <button
               onClick={() => void loadReport()}
-              className="no-print mt-2 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-bold text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-200"
+              className="no-print mt-2 rounded-lg border border-rose-200 bg-card px-3 py-1.5 text-xs font-bold text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-200"
             >
               Coba lagi
             </button>
@@ -1433,7 +1433,7 @@ export default function LaporanPemakaianOutletPage() {
         </section>
 
         {/* COST ANALYSIS */}
-        <section className="print-card space-y-5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-[#19231E] sm:p-5 xl:p-6">
+        <section className="print-card space-y-5 rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)] sm:p-5 xl:p-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <SectionTitle
               icon={<TrendingUp className="h-5 w-5" />}
@@ -1460,12 +1460,12 @@ export default function LaporanPemakaianOutletPage() {
               icon={<CalendarDays className="h-4 w-4" />}
               tone="blue"
             />
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#111A15]">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[var(--erp-tone-161318)]">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Perubahan Biaya
                 </p>
-                <span className="rounded-lg bg-white p-2 text-slate-500 shadow-sm dark:bg-slate-800 dark:text-slate-300">
+                <span className="rounded-lg bg-card p-2 text-slate-500 shadow-sm dark:bg-slate-800 dark:text-slate-300">
                   {totalChange.difference > 0 ? (
                     <TrendingUp className="h-4 w-4" />
                   ) : totalChange.difference < 0 ? (
@@ -1498,18 +1498,18 @@ export default function LaporanPemakaianOutletPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-100 bg-white p-4 dark:border-slate-700 dark:bg-[#151E19]">
+          <div className="rounded-xl border border-slate-100 bg-card p-4 dark:border-slate-700 dark:bg-[var(--erp-tone-1a171c)]">
             <div className="mb-2 flex items-center justify-between gap-3">
               <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
                 Kelengkapan periode terpilih
               </span>
-              <span className="text-xs font-extrabold text-[#286A55] dark:text-emerald-300">
+              <span className="text-xs font-extrabold text-[var(--erp-arb-4b375b)] dark:text-emerald-300">
                 {currentCompleteness.percentage}%
               </span>
             </div>
             <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#497F70] to-[#76A998] transition-all"
+                className="h-full rounded-full bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[#76A998] transition-all"
                 style={{ width: `${currentCompleteness.percentage}%` }}
               />
             </div>
@@ -1589,7 +1589,7 @@ export default function LaporanPemakaianOutletPage() {
 
                   {!loading &&
                     comparison.map((item) => (
-                      <tr key={item.category} className="transition hover:bg-[#F5FAF7] dark:hover:bg-slate-800/70">
+                      <tr key={item.category} className="transition hover:bg-[var(--erp-panel-tone-f8f7f8)] dark:hover:bg-slate-800/70">
                         <td className="px-3 py-2">
                           <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
                             {item.category}
@@ -1666,7 +1666,7 @@ export default function LaporanPemakaianOutletPage() {
           </div>
 
           {/* WHATSAPP ACTIONS */}
-          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-4 dark:border-emerald-900 dark:from-[#152A20] dark:to-[#17211B] sm:p-5">
+          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-4 dark:border-emerald-900 dark:from-[var(--erp-tone-201926)] dark:to-[var(--erp-tone-1c191f)] sm:p-5">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div className="flex items-start gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
@@ -1693,7 +1693,7 @@ export default function LaporanPemakaianOutletPage() {
                 <button
                   onClick={() => void copyWhatsAppMessage()}
                   disabled={!report}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-50 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-200 dark:hover:bg-emerald-950"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-card px-4 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-50 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-200 dark:hover:bg-emerald-950"
                 >
                   <Copy className="h-4 w-4" />
                   Salin Pesan
@@ -1713,14 +1713,14 @@ export default function LaporanPemakaianOutletPage() {
               <summary className="cursor-pointer text-xs font-bold text-slate-700 dark:text-slate-200">
                 Pratinjau pesan yang akan disalin/dikirim
               </summary>
-              <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-700 dark:bg-[#101714] dark:text-slate-200">
+              <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-700 dark:bg-[var(--erp-tone-141116)] dark:text-slate-200">
                 {whatsappMessage}
               </pre>
             </details>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-[#F5F8F6] p-3.5 text-xs leading-5 text-slate-600 dark:bg-[#111A15] dark:text-slate-300">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#497F70]" />
+          <div className="flex items-start gap-2 rounded-xl bg-[var(--erp-panel-tone-f7f6f7)] p-3.5 text-xs leading-5 text-slate-600 dark:bg-[var(--erp-tone-161318)] dark:text-slate-300">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--erp-legacy-7a4e73)]" />
             <p>
               Biaya kategori menjumlahkan barang yang dapat dihitung.
               Jika ada barang belum lengkap, angka tersebut merupakan
@@ -1733,7 +1733,7 @@ export default function LaporanPemakaianOutletPage() {
         </section>
 
         {/* GUIDE */}
-        <section className="print-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-[#19231E] sm:p-5">
+        <section className="print-card rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)] sm:p-5">
           <SectionTitle
             icon={<Info className="h-5 w-5" />}
             title="Cara Membaca Laporan"
@@ -1747,8 +1747,8 @@ export default function LaporanPemakaianOutletPage() {
             <GuideCard number="04" title="Pemakaian Aktual" description="Diambil dari histori pemakaian Manufacture, POS, dan transaksi pemakaian manual yang sudah disetujui." tone="violet" />
           </div>
 
-          <div className="mt-4 rounded-xl border border-[#D9E8E1] bg-[#F4F8F5] p-4 dark:border-emerald-900 dark:bg-[#14241B]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#286A55] dark:text-emerald-300">
+          <div className="mt-4 rounded-xl border border-[var(--erp-tone-e1dde4)] bg-[#F4F8F5] p-4 dark:border-emerald-900 dark:bg-[var(--erp-tone-1d1721)]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-4b375b)] dark:text-emerald-300">
               Sumber kuantitas pemakaian
             </p>
             <p className="mt-2 text-sm font-bold leading-6 text-slate-800 dark:text-slate-100">
@@ -1764,7 +1764,7 @@ export default function LaporanPemakaianOutletPage() {
         </section>
 
         {/* RIWAYAT PEMAKAIAN AKTUAL */}
-        <section className="print-card overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-700 dark:bg-[#19231E]">
+        <section className="print-card overflow-hidden rounded-2xl border border-slate-200/80 bg-card shadow-sm dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)]">
           <div className="border-b border-slate-100 p-4 dark:border-slate-700 sm:p-5">
             <SectionTitle
               icon={<ClipboardCheck className="h-5 w-5" />}
@@ -1793,7 +1793,7 @@ export default function LaporanPemakaianOutletPage() {
                     <td className="px-3 py-3"><span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold dark:bg-slate-800">{item.type}</span></td>
                     <td className="px-3 py-3 font-bold text-slate-800 dark:text-slate-100">{item.number}</td>
                     <td className="px-3 py-3"><p className="font-semibold text-slate-800 dark:text-slate-100">{item.name}</p><p className="text-[10px] text-slate-500">{item.code}</p></td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-extrabold text-[#286A55] dark:text-emerald-300">{fmtQty(item.qty)} {item.unit}</td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-extrabold text-[var(--erp-arb-4b375b)] dark:text-emerald-300">{fmtQty(item.qty)} {item.unit}</td>
                     <td className="whitespace-nowrap px-3 py-3 text-right font-semibold">{fmtMoney(item.cost)}</td>
                     <td className="px-3 py-3">{item.status}</td>
                     <td className="max-w-[280px] px-4 py-3 text-slate-500 dark:text-slate-400"><p>{item.actor || "—"}</p><p className="mt-1 text-[10px]">{item.description || "—"}</p></td>
@@ -1806,7 +1806,7 @@ export default function LaporanPemakaianOutletPage() {
         </section>
 
         {/* RIWAYAT ORDER MANUFACTURE */}
-        <section className="print-card overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-700 dark:bg-[#19231E]">
+        <section className="print-card overflow-hidden rounded-2xl border border-slate-200/80 bg-card shadow-sm dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)]">
           <div className="border-b border-slate-100 p-4 dark:border-slate-700 sm:p-5">
             <SectionTitle icon={<Layers3 className="h-5 w-5" />} title="Riwayat Manufacture dan Rincian Bahan" description="Mengikuti histori Manufacture per order, termasuk status, resep, jumlah rencana, hasil produksi, dan actualQty setiap bahan." />
           </div>
@@ -1815,7 +1815,7 @@ export default function LaporanPemakaianOutletPage() {
               <article key={order.id} className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
                 <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-3 dark:bg-slate-800">
                   <div><p className="font-extrabold text-slate-800 dark:text-slate-100">{order.number} · {order.recipe}</p><p className="mt-1 text-[11px] text-slate-500">{fmtDate(order.date)} · {order.recipeCode || "Tanpa kode resep"} · {order.actor || "Pelaksana tidak tersedia"}</p></div>
-                  <div className="flex flex-wrap gap-2 text-[10px] font-bold"><span className="rounded-full bg-white px-2.5 py-1.5 text-slate-700 dark:bg-slate-900 dark:text-slate-200">{order.status}</span><span className="rounded-full bg-emerald-50 px-2.5 py-1.5 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">Rencana {fmtQty(order.plannedQty)} batch</span><span className="rounded-full bg-blue-50 px-2.5 py-1.5 text-blue-800 dark:bg-blue-950 dark:text-blue-200">Hasil {fmtQty(order.producedQty)}</span></div>
+                  <div className="flex flex-wrap gap-2 text-[10px] font-bold"><span className="rounded-full bg-card px-2.5 py-1.5 text-slate-700 dark:bg-slate-900 dark:text-slate-200">{order.status}</span><span className="rounded-full bg-emerald-50 px-2.5 py-1.5 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">Rencana {fmtQty(order.plannedQty)} batch</span><span className="rounded-full bg-blue-50 px-2.5 py-1.5 text-blue-800 dark:bg-blue-950 dark:text-blue-200">Hasil {fmtQty(order.producedQty)}</span></div>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[680px] text-left text-xs">
@@ -1831,7 +1831,7 @@ export default function LaporanPemakaianOutletPage() {
         </section>
 
         {/* DETAIL TABLE */}
-        <section className="print-card overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-700 dark:bg-[#19231E]">
+        <section className="print-card overflow-hidden rounded-2xl border border-slate-200/80 bg-card shadow-sm dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)]">
           <div className="flex flex-col justify-between gap-4 border-b border-slate-100 p-4 dark:border-slate-700 sm:p-5 xl:flex-row xl:items-center">
             <SectionTitle
               icon={<Package className="h-5 w-5" />}
@@ -1878,7 +1878,7 @@ export default function LaporanPemakaianOutletPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3 text-xs dark:border-slate-700 dark:bg-[#151E19] sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3 text-xs dark:border-slate-700 dark:bg-[var(--erp-tone-1a171c)] sm:px-5">
             <div className="flex flex-wrap items-center gap-3 text-slate-600 dark:text-slate-300">
               <span className="font-semibold text-slate-800 dark:text-slate-100">
                 {rows.length} barang ditampilkan
@@ -1896,7 +1896,7 @@ export default function LaporanPemakaianOutletPage() {
                   setCategoryFilter("ALL");
                   setStatusFilter("ALL");
                 }}
-                className="no-print inline-flex items-center gap-1.5 font-semibold text-[#286A55] hover:underline dark:text-emerald-300"
+                className="no-print inline-flex items-center gap-1.5 font-semibold text-[var(--erp-arb-4b375b)] hover:underline dark:text-emerald-300"
               >
                 <XCircle className="h-3.5 w-3.5" />
                 Reset filter
@@ -1933,7 +1933,7 @@ export default function LaporanPemakaianOutletPage() {
                 {loading && (
                   <tr>
                     <td colSpan={18} className="px-4 py-14 text-center text-slate-500 dark:text-slate-400">
-                      <RefreshCw className="mx-auto mb-2 h-5 w-5 animate-spin text-[#497F70]" />
+                      <RefreshCw className="mx-auto mb-2 h-5 w-5 animate-spin text-[var(--erp-legacy-7a4e73)]" />
                       <p className="font-semibold text-slate-700 dark:text-slate-200">Memuat laporan...</p>
                       <p className="mt-1 text-xs">Sedang mengambil data stok dan transaksi.</p>
                     </td>
@@ -1945,8 +1945,8 @@ export default function LaporanPemakaianOutletPage() {
                     const hasDiscrepancy = Math.abs(row.discrepancyQty) > 0.000001;
 
                     return (
-                      <tr key={row.barangId} className="transition hover:bg-[#F5FAF7] dark:hover:bg-slate-800/70">
-                        <td className="sticky left-0 z-[1] bg-white px-4 py-3.5 transition dark:bg-[#19231E]">
+                      <tr key={row.barangId} className="transition hover:bg-[var(--erp-panel-tone-f8f7f8)] dark:hover:bg-slate-800/70">
+                        <td className="sticky left-0 z-[1] bg-card px-4 py-3.5 transition dark:bg-[var(--erp-tone-1e1b21)]">
                           <p className="font-bold leading-5 text-slate-800 dark:text-slate-100">{row.name}</p>
                           <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
                             {row.code}{row.category ? ` · ${row.category}` : ""}
@@ -1966,7 +1966,7 @@ export default function LaporanPemakaianOutletPage() {
                         <NumCell value={row.manualUsageQty} unit={row.unit} />
 
                         <td className="whitespace-nowrap px-3 py-3.5 text-right">
-                          <span className={`font-extrabold ${row.usageQty === null ? "text-slate-400" : hasDiscrepancy ? "text-rose-700 dark:text-rose-300" : "text-[#286A55] dark:text-emerald-300"}`}>
+                          <span className={`font-extrabold ${row.usageQty === null ? "text-slate-400" : hasDiscrepancy ? "text-rose-700 dark:text-rose-300" : "text-[var(--erp-arb-4b375b)] dark:text-emerald-300"}`}>
                             {row.usageQty === null ? "—" : `${fmtQty(row.usageQty)} ${row.unit}`}
                           </span>
                           {hasDiscrepancy && (
@@ -2011,7 +2011,7 @@ export default function LaporanPemakaianOutletPage() {
             </table>
           </div>
 
-          <div className="grid gap-3 border-t border-slate-100 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-[#151E19] sm:grid-cols-3 sm:px-5">
+          <div className="grid gap-3 border-t border-slate-100 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-[var(--erp-tone-1a171c)] sm:grid-cols-3 sm:px-5">
             <MiniSummary label="Barang pada tampilan" value={fmtQty(rows.length)} description="Setelah filter diterapkan" />
             <MiniSummary label="Biaya pemakaian aktual" value={fmtMoney(sumCalculatedCost(rows))} description="Berdasarkan histori transaksi" />
             <MiniSummary label="Barang perlu ditinjau" value={fmtQty(rows.filter((row) => Math.abs(row.discrepancyQty) > 0.000001).length)} description="Selisih histori dan rekonsiliasi stok" />
@@ -2024,9 +2024,9 @@ export default function LaporanPemakaianOutletPage() {
         </section>
 
         {/* FOOTER */}
-        <footer className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-4 text-[11px] leading-5 text-slate-500 dark:border-slate-700 dark:bg-[#19231E] dark:text-slate-400 sm:flex-row sm:items-center">
+        <footer className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-4 text-[11px] leading-5 text-slate-500 dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)] dark:text-slate-400 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#18352D] text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-tone-281d30)] text-white">
               <ShieldCheck className="h-4 w-4" />
             </div>
             <div>
@@ -2049,7 +2049,7 @@ export default function LaporanPemakaianOutletPage() {
 // ============================================================
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 disabled:bg-slate-100 dark:border-slate-600 dark:bg-[#111A15] dark:text-slate-100 dark:placeholder:text-slate-500 dark:disabled:bg-slate-800";
+  "w-full rounded-xl border border-slate-200 bg-card px-3.5 py-3 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:bg-slate-100 dark:border-slate-600 dark:bg-[var(--erp-tone-161318)] dark:text-slate-100 dark:placeholder:text-slate-500 dark:disabled:bg-slate-800";
 
 function ActionButton({
   children,
@@ -2066,7 +2066,7 @@ function ActionButton({
 }) {
   const styles =
     variant === "light"
-      ? "bg-white text-[#18352D] hover:bg-emerald-50"
+      ? "bg-card text-[var(--erp-arb-281d30)] hover:bg-emerald-50"
       : "border border-white/20 bg-white/10 text-white hover:bg-white/20";
 
   return (
@@ -2109,7 +2109,7 @@ function SectionTitle({
 }) {
   return (
     <div className="flex min-w-0 items-start gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#286A55] dark:bg-[#233B30] dark:text-emerald-300">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-arb-4b375b)] dark:bg-[var(--erp-tone-302737)] dark:text-emerald-300">
         {icon}
       </div>
       <div className="min-w-0">
@@ -2189,7 +2189,7 @@ function SnapshotCard({
   const color = tones[tone];
 
   return (
-    <div className={`print-card rounded-2xl border ${color.border} bg-white p-4 shadow-sm dark:bg-[#19231E] sm:p-5`}>
+    <div className={`print-card rounded-2xl border ${color.border} bg-card p-4 shadow-sm dark:bg-[var(--erp-tone-1e1b21)] sm:p-5`}>
       <div className="flex items-start gap-3">
         <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${color.icon}`}>
           {icon}
@@ -2237,8 +2237,8 @@ function Metric({
 }) {
   const accents = {
     green: {
-      icon: "bg-[#EAF3EF] text-[#286A55] dark:bg-[#233B30] dark:text-emerald-300",
-      bar: "bg-[#497F70]",
+      icon: "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-arb-4b375b)] dark:bg-[var(--erp-tone-302737)] dark:text-emerald-300",
+      bar: "bg-[var(--erp-tone-7a4e73)]",
     },
     blue: {
       icon: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
@@ -2255,7 +2255,7 @@ function Metric({
   };
 
   return (
-    <div className="print-card group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:bg-[#19231E] sm:p-5">
+    <div className="print-card group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)] sm:p-5">
       <div className={`absolute inset-x-0 top-0 h-1 ${accents[accent].bar}`} />
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
@@ -2288,11 +2288,11 @@ function ComparisonMetric({
 }) {
   const color =
     tone === "green"
-      ? "bg-[#EAF3EF] text-[#286A55] dark:bg-[#233B30] dark:text-emerald-300"
+      ? "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-arb-4b375b)] dark:bg-[var(--erp-tone-302737)] dark:text-emerald-300"
       : "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300";
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[#111A15]">
+    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-[var(--erp-tone-161318)]">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</p>
         <span className={`rounded-lg p-2 ${color}`}>{icon}</span>
@@ -2324,7 +2324,7 @@ function GuideCard({
   };
 
   return (
-    <div className="rounded-xl border border-slate-100 bg-white p-4 dark:border-slate-700 dark:bg-[#151E19]">
+    <div className="rounded-xl border border-slate-100 bg-card p-4 dark:border-slate-700 dark:bg-[var(--erp-tone-1a171c)]">
       <div className="flex items-center gap-2">
         <span className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-extrabold ${tones[tone]}`}>
           {number}
@@ -2387,7 +2387,7 @@ function MiniSummary({
   description: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-[#19231E]">
+    <div className="rounded-xl border border-slate-200 bg-card p-3.5 dark:border-slate-700 dark:bg-[var(--erp-tone-1e1b21)]">
       <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{label}</p>
       <p className="mt-1.5 break-words text-base font-extrabold text-slate-800 dark:text-slate-100">{value}</p>
       <p className="mt-1 text-[10px] leading-4 text-slate-500 dark:text-slate-400">{description}</p>

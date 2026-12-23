@@ -104,7 +104,7 @@ export default function GlobalDialogHost() {
           <div
             key={item.id}
             role="status"
-            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border ${palette.border} bg-white/95 px-4 py-3.5 text-sm text-slate-800 shadow-[0_18px_55px_rgba(15,40,30,0.16)] backdrop-blur-xl animate-in slide-in-from-top-2 dark:bg-[#10251f]/96 dark:text-emerald-50`}
+            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border ${palette.border} bg-white/95 px-4 py-3.5 text-sm text-slate-800 shadow-[0_18px_55px_rgba(15,40,30,0.16)] backdrop-blur-xl animate-in slide-in-from-top-2 dark:bg-[var(--erp-tone-1b1421)]/96 dark:text-emerald-50`}
           >
             <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-sm font-black ${palette.iconBg}`}>
               {palette.icon}

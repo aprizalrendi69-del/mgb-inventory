@@ -54,10 +54,10 @@ type AttendancePhoto = {
 };
 
 const C = {
-  green: "#497F70",
-  dark: "#18352D",
-  pale: "#EAF3EF",
-  border: "#DDE9E4",
+  green: "var(--erp-legacy-7a4e73)",
+  dark: "#281D30",
+  pale: "#EFEDF0",
+  border: "#E3E0E6",
 };
 
 function formatDate(value?: string | null) {
@@ -102,10 +102,10 @@ function number(value: number) {
 }
 
 const inputClass =
-  "w-full min-w-0 rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-3.5 py-3 text-sm text-[#18352D] outline-none transition placeholder:text-gray-400 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800";
+  "w-full min-w-0 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-3.5 py-3 text-sm text-[var(--erp-arb-281d30)] outline-none transition placeholder:text-gray-400 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800";
 
 const panelClass =
-  "rounded-2xl border border-[#DDE9E4] bg-white shadow-[0_4px_20px_rgba(24,53,45,0.035)] dark:border-slate-700 dark:bg-slate-900";
+  "rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_4px_20px_rgba(24,53,45,0.035)] dark:border-slate-700 dark:bg-slate-900";
 
 export default function AttendanceHistory() {
   const [data, setData] = useState<Attendance[]>([]);
@@ -340,7 +340,7 @@ export default function AttendanceHistory() {
     if (!src) {
       return (
         <div className="flex flex-col items-center gap-1.5">
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-dashed border-[#DDE9E4] bg-[#F7FAF8] text-slate-400 dark:border-slate-700 dark:bg-slate-800">
+          <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-dashed border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8f9)] text-slate-400 dark:border-slate-700 dark:bg-slate-800">
             <Camera size={19} />
           </div>
           <span className="text-[10px] text-slate-400">Tidak tersedia</span>
@@ -364,7 +364,7 @@ export default function AttendanceHistory() {
         onClick={() => openPhoto(photo)}
         title={`Klik untuk melihat ${title.toLowerCase()}`}
         aria-label={`Lihat ${title} ${photo.employee}`}
-        className="group relative mx-auto block overflow-hidden rounded-xl border border-[#DDE9E4] bg-[#F1F6F3] shadow-sm outline-none transition duration-300 hover:-translate-y-0.5 hover:border-[#497F70] hover:shadow-lg hover:shadow-[#18352D]/10 focus-visible:ring-4 focus-visible:ring-[#497F70]/25 dark:border-slate-700 dark:bg-slate-800"
+        className="group relative mx-auto block overflow-hidden rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f4f2f5)] shadow-sm outline-none transition duration-300 hover:-translate-y-0.5 hover:border-[var(--erp-tone-7a4e73)] hover:shadow-lg hover:shadow-[var(--erp-arb-281d30)]/10 focus-visible:ring-4 focus-visible:ring-[var(--erp-tone-7a4e73)]/25 dark:border-slate-700 dark:bg-slate-800"
       >
         <img
           src={src}
@@ -372,13 +372,13 @@ export default function AttendanceHistory() {
           loading="lazy"
           className="h-14 w-14 object-cover transition duration-300 group-hover:scale-110 sm:h-16 sm:w-16"
         />
-        <span className="absolute inset-0 flex items-center justify-center bg-[#18352D]/0 text-white transition duration-200 group-hover:bg-[#18352D]/50">
+        <span className="absolute inset-0 flex items-center justify-center bg-[var(--erp-tone-281d30)]/0 text-white transition duration-200 group-hover:bg-[var(--erp-tone-281d30)]/50">
           <ZoomIn
             size={23}
             className="scale-75 opacity-0 transition duration-200 group-hover:scale-100 group-hover:opacity-100"
           />
         </span>
-        <span className="absolute bottom-1 right-1 rounded-md bg-[#18352D]/75 p-1 text-white">
+        <span className="absolute bottom-1 right-1 rounded-md bg-[var(--erp-tone-281d30)]/75 p-1 text-white">
           <Eye size={11} />
         </span>
       </button>
@@ -391,9 +391,9 @@ export default function AttendanceHistory() {
       value: data.length,
       description: "Catatan sesuai filter",
       icon: Users,
-      iconBg: "bg-[#EAF3EF] dark:bg-emerald-500/10",
-      iconColor: "text-[#497F70] dark:text-emerald-400",
-      line: "bg-[#497F70]",
+      iconBg: "bg-[var(--erp-panel-tone-efedf0)] dark:bg-emerald-500/10",
+      iconColor: "text-[var(--erp-legacy-7a4e73)] dark:text-emerald-400",
+      line: "bg-[var(--erp-tone-7a4e73)]",
     },
     {
       label: "Sudah Pulang",
@@ -425,23 +425,23 @@ export default function AttendanceHistory() {
   ];
 
   return (
-    <div className="min-h-full bg-[#F5F8F6] px-4 py-5 text-[#18352D] sm:px-6 sm:py-7 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f7)] px-4 py-5 text-[var(--erp-arb-281d30)] sm:px-6 sm:py-7 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
       <div className="mx-auto max-w-[1600px]">
         {/* HEADER */}
-        <header className="relative mb-7 overflow-hidden rounded-3xl border border-[#DDE9E4] bg-white shadow-[0_8px_35px_rgba(24,53,45,0.055)] dark:border-slate-700 dark:bg-slate-900">
-          <div className="absolute inset-y-0 left-0 w-1.5 bg-[#497F70]" />
-          <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full bg-[#EAF3EF]/80 blur-3xl dark:bg-emerald-950/40" />
-          <div className="pointer-events-none absolute -bottom-20 right-1/4 h-40 w-40 rounded-full bg-[#497F70]/10 blur-3xl" />
+        <header className="relative mb-7 overflow-hidden rounded-3xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_8px_35px_rgba(24,53,45,0.055)] dark:border-slate-700 dark:bg-slate-900">
+          <div className="absolute inset-y-0 left-0 w-1.5 bg-[var(--erp-tone-7a4e73)]" />
+          <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full bg-[var(--erp-panel-tone-efedf0)]/80 blur-3xl dark:bg-emerald-950/40" />
+          <div className="pointer-events-none absolute -bottom-20 right-1/4 h-40 w-40 rounded-full bg-[var(--erp-tone-7a4e73)]/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-center lg:justify-between lg:p-8">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#18352D] text-white shadow-lg shadow-[#18352D]/15 sm:h-16 sm:w-16">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-281d30)] text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15 sm:h-16 sm:w-16">
                 <CalendarDays size={28} strokeWidth={1.8} />
               </div>
 
               <div className="min-w-0 pt-0.5">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-[#D5E5DC] bg-[#EAF3EF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#497F70] dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                  <span className="rounded-full border border-[var(--erp-tone-ddd9e1)] bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--erp-legacy-7a4e73)] dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
                     Human Resources
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
@@ -450,7 +450,7 @@ export default function AttendanceHistory() {
                   </span>
                 </div>
 
-                <h1 className="text-2xl font-extrabold tracking-tight text-[#18352D] sm:text-3xl lg:text-[34px] dark:text-white">
+                <h1 className="text-2xl font-extrabold tracking-tight text-[var(--erp-arb-281d30)] sm:text-3xl lg:text-[34px] dark:text-white">
                   Riwayat Absensi
                 </h1>
                 <p className="mt-1.5 max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400">
@@ -461,13 +461,13 @@ export default function AttendanceHistory() {
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-              <div className="mr-1 hidden items-center gap-2 rounded-xl border border-[#DDE9E4] bg-[#FAFCFB] px-3.5 py-2.5 sm:flex dark:border-slate-700 dark:bg-slate-800">
-                <CalendarRange size={17} className="text-[#497F70]" />
+              <div className="mr-1 hidden items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-3.5 py-2.5 sm:flex dark:border-slate-700 dark:bg-slate-800">
+                <CalendarRange size={17} className="text-[var(--erp-legacy-7a4e73)]" />
                 <div>
                   <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
                     Data ditampilkan
                   </p>
-                  <p className="text-xs font-bold text-[#18352D] dark:text-slate-100">
+                  <p className="text-xs font-bold text-[var(--erp-arb-281d30)] dark:text-slate-100">
                     {number(data.length)} catatan
                   </p>
                 </div>
@@ -480,7 +480,7 @@ export default function AttendanceHistory() {
                   void load();
                 }}
                 disabled={loading || loadingEmployee}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-3 text-sm font-semibold text-[#35564C] shadow-sm transition hover:border-[#497F70] hover:bg-[#F5F8F6] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-3 text-sm font-semibold text-[var(--erp-arb-473b50)] shadow-sm transition hover:border-[var(--erp-tone-7a4e73)] hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <RefreshCw
                   size={16}
@@ -491,22 +491,22 @@ export default function AttendanceHistory() {
             </div>
           </div>
 
-          <div className="relative grid grid-cols-3 border-t border-[#E7EFEB] bg-[#FAFCFB]/80 dark:border-slate-700 dark:bg-slate-900/80">
+          <div className="relative grid grid-cols-3 border-t border-[var(--erp-tone-ebe9ed)] bg-[#FBFBFB]/80 dark:border-slate-700 dark:bg-slate-900/80">
             <div className="px-4 py-3.5 sm:px-7">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Karyawan
               </p>
-              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-[#18352D] dark:text-slate-100">
-                <Users size={15} className="text-[#497F70]" />
+              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-[var(--erp-arb-281d30)] dark:text-slate-100">
+                <Users size={15} className="text-[var(--erp-legacy-7a4e73)]" />
                 {loadingEmployee ? "Memuat..." : number(employees.length)}
               </p>
             </div>
-            <div className="border-x border-[#E7EFEB] px-4 py-3.5 sm:px-7 dark:border-slate-700">
+            <div className="border-x border-[var(--erp-tone-ebe9ed)] px-4 py-3.5 sm:px-7 dark:border-slate-700">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Foto Tersedia
               </p>
-              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-[#18352D] dark:text-slate-100">
-                <Camera size={15} className="text-[#497F70]" />
+              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-[var(--erp-arb-281d30)] dark:text-slate-100">
+                <Camera size={15} className="text-[var(--erp-legacy-7a4e73)]" />
                 {number(photos.length)}
               </p>
             </div>
@@ -514,7 +514,7 @@ export default function AttendanceHistory() {
               <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Status Data
               </p>
-              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-[#497F70] dark:text-emerald-400">
+              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-[var(--erp-legacy-7a4e73)] dark:text-emerald-400">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 {loading ? "Memuat data" : error ? "Perlu diperiksa" : "Terhubung"}
               </p>
@@ -530,7 +530,7 @@ export default function AttendanceHistory() {
             return (
               <div
                 key={card.label}
-                className={`group relative overflow-hidden ${panelClass} p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#18352D]/5`}
+                className={`group relative overflow-hidden ${panelClass} p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[var(--erp-arb-281d30)]/5`}
               >
                 <div className={`absolute inset-y-0 left-0 w-1 ${card.line}`} />
 
@@ -539,7 +539,7 @@ export default function AttendanceHistory() {
                     <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                       {card.label}
                     </p>
-                    <p className="mt-2 text-3xl font-extrabold tracking-tight text-[#18352D] dark:text-white">
+                    <p className="mt-2 text-3xl font-extrabold tracking-tight text-[var(--erp-arb-281d30)] dark:text-white">
                       {loading ? (
                         <span className="inline-block h-9 w-14 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
                       ) : (
@@ -574,12 +574,12 @@ export default function AttendanceHistory() {
 
         {/* FILTER */}
         <section className={`${panelClass} mb-7 overflow-hidden`}>
-          <div className="flex items-center gap-3 border-b border-[#E7EFEB] px-5 py-4 sm:px-6 dark:border-slate-700">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-500/10 dark:text-emerald-400">
+          <div className="flex items-center gap-3 border-b border-[var(--erp-tone-ebe9ed)] px-5 py-4 sm:px-6 dark:border-slate-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-500/10 dark:text-emerald-400">
               <Search size={19} />
             </div>
             <div className="min-w-0">
-              <h2 className="font-bold text-[#18352D] dark:text-white">
+              <h2 className="font-bold text-[var(--erp-arb-281d30)] dark:text-white">
                 Filter Absensi
               </h2>
               <p className="mt-0.5 text-xs text-slate-400">
@@ -591,8 +591,8 @@ export default function AttendanceHistory() {
           <div className="p-5 sm:p-6">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-[1.35fr_1fr_1fr_auto_auto] xl:items-end">
               <label className="block min-w-0">
-                <span className="mb-2 flex items-center gap-2 text-xs font-bold text-[#35564C] dark:text-slate-300">
-                  <UserCheck size={15} className="text-[#497F70]" />
+                <span className="mb-2 flex items-center gap-2 text-xs font-bold text-[var(--erp-arb-473b50)] dark:text-slate-300">
+                  <UserCheck size={15} className="text-[var(--erp-legacy-7a4e73)]" />
                   Karyawan
                 </span>
                 <select
@@ -613,8 +613,8 @@ export default function AttendanceHistory() {
               </label>
 
               <label className="block min-w-0">
-                <span className="mb-2 flex items-center gap-2 text-xs font-bold text-[#35564C] dark:text-slate-300">
-                  <CalendarDays size={15} className="text-[#497F70]" />
+                <span className="mb-2 flex items-center gap-2 text-xs font-bold text-[var(--erp-arb-473b50)] dark:text-slate-300">
+                  <CalendarDays size={15} className="text-[var(--erp-legacy-7a4e73)]" />
                   Dari Tanggal
                 </span>
                 <input
@@ -627,8 +627,8 @@ export default function AttendanceHistory() {
               </label>
 
               <label className="block min-w-0">
-                <span className="mb-2 flex items-center gap-2 text-xs font-bold text-[#35564C] dark:text-slate-300">
-                  <CalendarDays size={15} className="text-[#497F70]" />
+                <span className="mb-2 flex items-center gap-2 text-xs font-bold text-[var(--erp-arb-473b50)] dark:text-slate-300">
+                  <CalendarDays size={15} className="text-[var(--erp-legacy-7a4e73)]" />
                   Sampai Tanggal
                 </span>
                 <input
@@ -644,7 +644,7 @@ export default function AttendanceHistory() {
                 type="button"
                 onClick={() => void load()}
                 disabled={loading || loadingEmployee || (!!start && !!end && start > end)}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#497F70] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#497F70]/15 transition hover:bg-[#3E6E61] hover:shadow-lg hover:shadow-[#497F70]/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[var(--erp-legacy-7a4e73)]/15 transition hover:bg-[var(--erp-tone-584666)] hover:shadow-lg hover:shadow-[var(--erp-legacy-7a4e73)]/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? (
                   <RefreshCw size={17} className="animate-spin" />
@@ -658,7 +658,7 @@ export default function AttendanceHistory() {
                 type="button"
                 onClick={resetFilters}
                 disabled={loading || (!employeeId && !start && !end)}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-3 text-sm font-semibold text-[#497F70] transition hover:bg-[#EAF3EF] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400 dark:hover:bg-slate-700"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-3 text-sm font-semibold text-[var(--erp-legacy-7a4e73)] transition hover:bg-[var(--erp-panel-tone-efedf0)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400 dark:hover:bg-slate-700"
               >
                 <RotateCcw size={16} />
                 Reset
@@ -672,21 +672,21 @@ export default function AttendanceHistory() {
             )}
 
             {(employeeId || start || end) && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#EDF2EF] pt-4 dark:border-slate-700">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--erp-tone-f0eef1)] pt-4 dark:border-slate-700">
                 <span className="text-xs text-slate-400">Filter aktif:</span>
                 {employeeId && (
-                  <span className="rounded-full bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#497F70] dark:bg-emerald-950/40 dark:text-emerald-300">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/40 dark:text-emerald-300">
                     {employees.find((item) => String(item.id) === employeeId)?.name ||
                       "Karyawan dipilih"}
                   </span>
                 )}
                 {start && (
-                  <span className="rounded-full bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#497F70] dark:bg-emerald-950/40 dark:text-emerald-300">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/40 dark:text-emerald-300">
                     Dari {formatDate(start)}
                   </span>
                 )}
                 {end && (
-                  <span className="rounded-full bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#497F70] dark:bg-emerald-950/40 dark:text-emerald-300">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/40 dark:text-emerald-300">
                     Sampai {formatDate(end)}
                   </span>
                 )}
@@ -697,13 +697,13 @@ export default function AttendanceHistory() {
 
         {/* ATTENDANCE TABLE */}
         <section className={`${panelClass} overflow-hidden`}>
-          <div className="flex flex-col gap-3 border-b border-[#E7EFEB] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:border-slate-700">
+          <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-ebe9ed)] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:border-slate-700">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#18352D] text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-tone-281d30)] text-white">
                 <CalendarRange size={21} />
               </div>
               <div>
-                <h2 className="font-bold text-[#18352D] dark:text-white">
+                <h2 className="font-bold text-[var(--erp-arb-281d30)] dark:text-white">
                   Detail Kehadiran
                 </h2>
                 <p className="mt-1 text-xs text-slate-400">
@@ -713,11 +713,11 @@ export default function AttendanceHistory() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-xl border border-[#DDE9E4] bg-[#FAFCFB] px-3 py-2 text-xs font-semibold text-[#35564C] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                <ImageIcon size={15} className="text-[#497F70]" />
+              <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-3 py-2 text-xs font-semibold text-[var(--erp-arb-473b50)] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <ImageIcon size={15} className="text-[var(--erp-legacy-7a4e73)]" />
                 {number(photos.length)} foto
               </span>
-              <span className="rounded-xl bg-[#EAF3EF] px-3 py-2 text-xs font-bold text-[#497F70] dark:bg-emerald-950/40 dark:text-emerald-300">
+              <span className="rounded-xl bg-[var(--erp-panel-tone-efedf0)] px-3 py-2 text-xs font-bold text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/40 dark:text-emerald-300">
                 {number(data.length)} data
               </span>
             </div>
@@ -743,40 +743,40 @@ export default function AttendanceHistory() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1100px] text-sm">
               <thead>
-                <tr className="border-b border-[#DDE9E4] bg-[#F5F8F6] dark:border-slate-700 dark:bg-slate-800/80">
-                  <th className="px-5 py-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-[#527267]">
+                <tr className="border-b border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f7f6f7)] dark:border-slate-700 dark:bg-slate-800/80">
+                  <th className="px-5 py-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-[var(--erp-arb-6f556b)]">
                     Tanggal
                   </th>
-                  <th className="px-5 py-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-[#527267]">
+                  <th className="px-5 py-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-[var(--erp-arb-6f556b)]">
                     Karyawan
                   </th>
-                  <th className="px-4 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#527267]">
+                  <th className="px-4 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[var(--erp-arb-6f556b)]">
                     Check In
                   </th>
-                  <th className="px-4 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#527267]">
+                  <th className="px-4 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[var(--erp-arb-6f556b)]">
                     Foto In
                   </th>
-                  <th className="px-4 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#527267]">
+                  <th className="px-4 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[var(--erp-arb-6f556b)]">
                     Check Out
                   </th>
-                  <th className="px-4 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#527267]">
+                  <th className="px-4 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[var(--erp-arb-6f556b)]">
                     Foto Out
                   </th>
-                  <th className="px-5 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[#527267]">
+                  <th className="px-5 py-4 text-center text-[11px] font-extrabold uppercase tracking-wider text-[var(--erp-arb-6f556b)]">
                     Status
                   </th>
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#EDF2EF] dark:divide-slate-800">
+              <tbody className="divide-y divide-[var(--erp-arb-f0eef1)] dark:divide-slate-800">
                 {loading && (
                   <tr>
                     <td colSpan={7} className="px-5 py-20 text-center">
                       <div className="flex flex-col items-center">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/40 dark:text-emerald-400">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/40 dark:text-emerald-400">
                           <RefreshCw size={25} className="animate-spin" />
                         </div>
-                        <p className="mt-4 font-bold text-[#18352D] dark:text-white">
+                        <p className="mt-4 font-bold text-[var(--erp-arb-281d30)] dark:text-white">
                           Memuat riwayat absensi
                         </p>
                         <p className="mt-1 text-xs text-slate-400">
@@ -791,10 +791,10 @@ export default function AttendanceHistory() {
                   <tr>
                     <td colSpan={7} className="px-5 py-20 text-center">
                       <div className="mx-auto flex max-w-sm flex-col items-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#DDE9E4] bg-[#F5F8F6] text-[#497F70] dark:border-slate-700 dark:bg-slate-800">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f7f6f7)] text-[var(--erp-legacy-7a4e73)] dark:border-slate-700 dark:bg-slate-800">
                           <CalendarDays size={29} strokeWidth={1.7} />
                         </div>
-                        <h3 className="mt-5 font-bold text-[#18352D] dark:text-white">
+                        <h3 className="mt-5 font-bold text-[var(--erp-arb-281d30)] dark:text-white">
                           Belum ada riwayat absensi
                         </h3>
                         <p className="mt-2 text-sm leading-6 text-slate-400">
@@ -805,7 +805,7 @@ export default function AttendanceHistory() {
                           <button
                             type="button"
                             onClick={resetFilters}
-                            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#3E6E61]"
+                            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--erp-tone-584666)]"
                           >
                             <RotateCcw size={15} />
                             Reset Filter
@@ -820,15 +820,15 @@ export default function AttendanceHistory() {
                   data.map((attendance) => (
                     <tr
                       key={attendance.id}
-                      className="group transition-colors hover:bg-[#F7FAF8] dark:hover:bg-slate-800/60"
+                      className="group transition-colors hover:bg-[var(--erp-panel-tone-f9f8f9)] dark:hover:bg-slate-800/60"
                     >
                       <td className="whitespace-nowrap px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/40 dark:text-emerald-400">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/40 dark:text-emerald-400">
                             <CalendarDays size={17} />
                           </div>
                           <div>
-                            <p className="font-bold text-[#18352D] dark:text-slate-100">
+                            <p className="font-bold text-[var(--erp-arb-281d30)] dark:text-slate-100">
                               {formatDate(attendance.date)}
                             </p>
                             <p className="mt-1 text-[10px] text-slate-400">
@@ -840,11 +840,11 @@ export default function AttendanceHistory() {
 
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D5E5DC] bg-gradient-to-br from-[#EAF3EF] to-[#D7E8DF] text-xs font-extrabold text-[#35564C] dark:border-slate-700 dark:from-slate-700 dark:to-slate-800 dark:text-emerald-300">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--erp-tone-ddd9e1)] bg-gradient-to-br from-[var(--erp-tone-efedf0)] to-[var(--erp-tone-e0dce3)] text-xs font-extrabold text-[var(--erp-arb-473b50)] dark:border-slate-700 dark:from-slate-700 dark:to-slate-800 dark:text-emerald-300">
                             {initials(attendance.employee?.name)}
                           </div>
                           <div className="min-w-0">
-                            <p className="max-w-[200px] truncate font-bold text-[#18352D] dark:text-slate-100">
+                            <p className="max-w-[200px] truncate font-bold text-[var(--erp-arb-281d30)] dark:text-slate-100">
                               {attendance.employee?.name || "-"}
                             </p>
                             <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-400">
@@ -934,10 +934,10 @@ export default function AttendanceHistory() {
           </div>
 
           {/* TABLE FOOTER */}
-          <div className="flex flex-col gap-2 border-t border-[#E7EFEB] bg-[#FAFCFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:border-slate-700 dark:bg-slate-900">
+          <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-ebe9ed)] bg-[#FBFBFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:border-slate-700 dark:bg-slate-900">
             <p className="text-xs text-slate-400">
               Menampilkan{" "}
-              <span className="font-bold text-[#35564C] dark:text-slate-200">
+              <span className="font-bold text-[var(--erp-arb-473b50)] dark:text-slate-200">
                 {number(data.length)}
               </span>{" "}
               catatan absensi
@@ -959,7 +959,7 @@ export default function AttendanceHistory() {
       {/* PHOTO MODAL */}
       {selectedPhoto && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#101D18]/80 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--erp-tone-17121b)]/80 p-3 backdrop-blur-md sm:p-6"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) closePhoto();
           }}
@@ -969,16 +969,16 @@ export default function AttendanceHistory() {
             role="dialog"
             aria-modal="true"
             aria-label={selectedPhoto.title}
-            className="relative flex max-h-[95dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-white shadow-2xl shadow-black/30 dark:border-slate-700 dark:bg-slate-900"
+            className="relative flex max-h-[95dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-card shadow-2xl shadow-black/30 dark:border-slate-700 dark:bg-slate-900"
           >
             {/* MODAL HEADER */}
-            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#E7EFEB] px-4 py-4 sm:px-6 dark:border-slate-700">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--erp-tone-ebe9ed)] px-4 py-4 sm:px-6 dark:border-slate-700">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#18352D] text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-tone-281d30)] text-white">
                   <Camera size={21} />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="truncate font-bold text-[#18352D] dark:text-white">
+                  <h3 className="truncate font-bold text-[var(--erp-arb-281d30)] dark:text-white">
                     {selectedPhoto.title}
                   </h3>
                   <p className="mt-1 truncate text-xs text-slate-400">
@@ -991,20 +991,20 @@ export default function AttendanceHistory() {
                 type="button"
                 onClick={closePhoto}
                 aria-label="Tutup foto"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DDE9E4] bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-rose-950/30"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-rose-950/30"
               >
                 <X size={20} />
               </button>
             </div>
 
             {/* IMAGE VIEWER */}
-            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#E9EFEB] p-3 sm:p-7 dark:bg-slate-950">
+            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[var(--erp-panel-tone-eceaee)] p-3 sm:p-7 dark:bg-slate-950">
               <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(#497F70_0.7px,transparent_0.7px)] [background-size:18px_18px]" />
 
               {imageError ? (
-                <div className="relative z-10 flex max-w-sm flex-col items-center rounded-2xl border border-[#DDE9E4] bg-white p-8 text-center shadow-lg dark:border-slate-700 dark:bg-slate-900">
+                <div className="relative z-10 flex max-w-sm flex-col items-center rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-8 text-center shadow-lg dark:border-slate-700 dark:bg-slate-900">
                   <ImageIcon size={38} className="text-slate-400" />
-                  <p className="mt-4 font-bold text-[#18352D] dark:text-white">
+                  <p className="mt-4 font-bold text-[var(--erp-arb-281d30)] dark:text-white">
                     Foto tidak dapat ditampilkan
                   </p>
                   <p className="mt-2 text-sm text-slate-400">
@@ -1016,7 +1016,7 @@ export default function AttendanceHistory() {
                       setImageError(false);
                       imageRef.current?.setAttribute("src", selectedPhoto.src);
                     }}
-                    className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#3E6E61]"
+                    className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2.5 text-sm font-bold text-white hover:bg-[var(--erp-tone-584666)]"
                   >
                     <RotateCcw size={15} />
                     Coba lagi
@@ -1039,7 +1039,7 @@ export default function AttendanceHistory() {
                     type="button"
                     onClick={() => movePhoto(-1)}
                     aria-label="Foto sebelumnya"
-                    className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[#18352D] shadow-lg transition hover:scale-105 hover:bg-[#EAF3EF] sm:left-5 sm:h-12 sm:w-12 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+                    className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[var(--erp-arb-281d30)] shadow-lg transition hover:scale-105 hover:bg-[var(--erp-panel-tone-efedf0)] sm:left-5 sm:h-12 sm:w-12 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                   >
                     <ChevronLeft size={23} />
                   </button>
@@ -1047,28 +1047,28 @@ export default function AttendanceHistory() {
                     type="button"
                     onClick={() => movePhoto(1)}
                     aria-label="Foto berikutnya"
-                    className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[#18352D] shadow-lg transition hover:scale-105 hover:bg-[#EAF3EF] sm:right-5 sm:h-12 sm:w-12 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+                    className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[var(--erp-arb-281d30)] shadow-lg transition hover:scale-105 hover:bg-[var(--erp-panel-tone-efedf0)] sm:right-5 sm:h-12 sm:w-12 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                   >
                     <ChevronRight size={23} />
                   </button>
                 </>
               )}
 
-              <div className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/50 bg-[#18352D]/85 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur">
+              <div className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/50 bg-[var(--erp-tone-281d30)]/85 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur">
                 {selectedPhotoIndex >= 0 ? selectedPhotoIndex + 1 : 1} /{" "}
                 {photos.length}
               </div>
             </div>
 
             {/* PHOTO DETAILS */}
-            <div className="shrink-0 border-t border-[#E7EFEB] bg-white px-4 py-4 sm:px-6 dark:border-slate-700 dark:bg-slate-900">
+            <div className="shrink-0 border-t border-[var(--erp-tone-ebe9ed)] bg-card px-4 py-4 sm:px-6 dark:border-slate-700 dark:bg-slate-900">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="grid grid-cols-2 gap-x-5 gap-y-3 sm:gap-x-8">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Karyawan
                     </p>
-                    <p className="mt-1 max-w-[180px] truncate text-sm font-bold text-[#18352D] dark:text-white">
+                    <p className="mt-1 max-w-[180px] truncate text-sm font-bold text-[var(--erp-arb-281d30)] dark:text-white">
                       {selectedPhoto.employee}
                     </p>
                     <p className="mt-0.5 max-w-[180px] truncate text-xs text-slate-400">
@@ -1079,7 +1079,7 @@ export default function AttendanceHistory() {
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Tanggal & Waktu
                     </p>
-                    <p className="mt-1 text-sm font-bold text-[#18352D] dark:text-white">
+                    <p className="mt-1 text-sm font-bold text-[var(--erp-arb-281d30)] dark:text-white">
                       {selectedPhoto.date}
                     </p>
                     <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-slate-400">
@@ -1099,7 +1099,7 @@ export default function AttendanceHistory() {
                         "noopener,noreferrer",
                       );
                     }}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-3.5 py-2.5 text-xs font-bold text-[#35564C] transition hover:bg-[#F5F8F6] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3.5 py-2.5 text-xs font-bold text-[var(--erp-arb-473b50)] transition hover:bg-[var(--erp-panel-tone-f7f6f7)] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                   >
                     <ZoomIn size={15} />
                     Buka Asli
@@ -1107,7 +1107,7 @@ export default function AttendanceHistory() {
                   <button
                     type="button"
                     onClick={() => void downloadPhoto()}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#497F70] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#3E6E61]"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-584666)]"
                   >
                     <Download size={15} />
                     Unduh Foto
@@ -1116,7 +1116,7 @@ export default function AttendanceHistory() {
               </div>
 
               {photos.length > 1 && (
-                <div className="mt-4 flex gap-2 overflow-x-auto border-t border-[#EDF2EF] pt-3 dark:border-slate-700">
+                <div className="mt-4 flex gap-2 overflow-x-auto border-t border-[var(--erp-tone-f0eef1)] pt-3 dark:border-slate-700">
                   {photos.map((photo, index) => {
                     const active =
                       photo.attendanceId === selectedPhoto.attendanceId &&
@@ -1133,7 +1133,7 @@ export default function AttendanceHistory() {
                         aria-label={`Pilih ${photo.title}, ${photo.employee}`}
                         className={`relative shrink-0 overflow-hidden rounded-lg border-2 transition ${
                           active
-                            ? "border-[#497F70] ring-2 ring-[#497F70]/15"
+                            ? "border-[var(--erp-tone-7a4e73)] ring-2 ring-[var(--erp-tone-7a4e73)]/15"
                             : "border-transparent opacity-65 hover:opacity-100"
                         }`}
                       >
@@ -1143,7 +1143,7 @@ export default function AttendanceHistory() {
                           className="h-12 w-12 object-cover sm:h-14 sm:w-14"
                         />
                         {active && (
-                          <span className="absolute inset-x-0 bottom-0 h-1 bg-[#497F70]" />
+                          <span className="absolute inset-x-0 bottom-0 h-1 bg-[var(--erp-tone-7a4e73)]" />
                         )}
                       </button>
                     );

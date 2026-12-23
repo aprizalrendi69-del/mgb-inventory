@@ -1567,11 +1567,11 @@ export default function BarcodePage() {
 
   if (loading) {
     return (
-      <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
-        <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+      <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
+        <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
           <Loader2
             size={30}
-            className="animate-spin text-[#497F70]"
+            className="animate-spin text-[var(--erp-legacy-7a4e73)]"
           />
 
           <p className="mt-4 text-sm text-gray-500">
@@ -1588,13 +1588,13 @@ export default function BarcodePage() {
 
   if (!labels.length) {
     return (
-      <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
-        <div className="mx-auto max-w-3xl rounded-2xl border border-[#DDE9E4] bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70]">
+      <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
+        <div className="mx-auto max-w-3xl rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
             <QrCode size={28} />
           </div>
 
-          <h2 className="mt-4 text-lg font-bold text-[#18352D]">
+          <h2 className="mt-4 text-lg font-bold text-[var(--erp-arb-281d30)]">
             Data barcode tidak ditemukan
           </h2>
 
@@ -1608,7 +1608,7 @@ export default function BarcodePage() {
             onClick={() =>
               window.history.back()
             }
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-4 py-2.5 text-sm font-semibold text-white"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2.5 text-sm font-semibold text-white"
           >
             <ArrowLeft size={16} />
             Kembali
@@ -1623,19 +1623,19 @@ export default function BarcodePage() {
   ========================================================= */
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
 
       {/* HEADER */}
 
       <div className="no-print mb-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
             <Barcode size={23} />
           </div>
 
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
               Label Barcode Barang
             </h1>
 
@@ -1671,17 +1671,17 @@ export default function BarcodePage() {
           {/* PRINTER */}
 
           {printerName && (
-            <div className="hidden items-center rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5 text-xs text-gray-600 shadow-sm lg:flex">
+            <div className="hidden items-center rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-xs text-gray-600 shadow-sm lg:flex">
               {printerName}
             </div>
           )}
 
           {/* TOTAL */}
 
-          <div className="hidden items-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5 text-sm text-gray-500 shadow-sm sm:flex">
+          <div className="hidden items-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-sm text-gray-500 shadow-sm sm:flex">
             <QrCode
               size={17}
-              className="text-[#497F70]"
+              className="text-[var(--erp-legacy-7a4e73)]"
             />
             {labels.length} label
           </div>
@@ -1692,7 +1692,7 @@ export default function BarcodePage() {
             type="button"
             onClick={handleTestQz}
             disabled={printing}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5 text-sm font-semibold text-[#497F70] shadow-sm hover:bg-[#F5F8F6] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-sm font-semibold text-[var(--erp-legacy-7a4e73)] shadow-sm hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {printing ? (
               <Loader2
@@ -1712,7 +1712,7 @@ export default function BarcodePage() {
             type="button"
             onClick={handlePrint}
             disabled={printing}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#3E6E61] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[var(--erp-tone-584666)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {printing ? (
               <Loader2
@@ -1734,7 +1734,7 @@ export default function BarcodePage() {
             type="button"
             onClick={handleExportPDF}
             disabled={exporting}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5 text-sm font-semibold text-[#497F70] shadow-sm hover:bg-[#F5F8F6] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-sm font-semibold text-[var(--erp-legacy-7a4e73)] shadow-sm hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {exporting ? (
               <Loader2
@@ -1757,7 +1757,7 @@ export default function BarcodePage() {
             onClick={() =>
               window.history.back()
             }
-            className="inline-flex items-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm hover:bg-[#F5F8F6]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm hover:bg-[var(--erp-panel-tone-f7f6f7)]"
           >
             <ArrowLeft size={17} />
             Kembali
@@ -1767,14 +1767,14 @@ export default function BarcodePage() {
 
       {/* INFO */}
 
-      <div className="no-print mb-6 rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+      <div className="no-print mb-6 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
             <QrCode size={19} />
           </div>
 
           <div>
-            <h2 className="font-semibold text-[#18352D]">
+            <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
               Preview Label
             </h2>
 

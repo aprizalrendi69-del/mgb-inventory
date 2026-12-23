@@ -116,39 +116,39 @@ const THEMES: ThemeItem[] = [
   {
     id: "midnight",
     label: "Forest",
-    className: "from-[#173c2c] via-[#10291f] to-[#07150f]",
-    preview: "bg-gradient-to-br from-[#173c2c] to-[#07150f]",
+    className: "from-[var(--erp-tone-2b2033)] via-[var(--erp-tone-1d1623)] to-[var(--erp-tone-0e0b11)]",
+    preview: "bg-gradient-to-br from-[var(--erp-tone-2b2033)] to-[var(--erp-tone-0e0b11)]",
   },
 ];
 
 const UI = {
   light: {
-    page: "bg-[#f5f7f4] text-[#20352a]",
-    surface: "border-[#e8ede7] bg-white",
+    page: "bg-[#f5f7f4] text-[var(--erp-arb-2b2431)]",
+    surface: "border-[#e8ede7] bg-card",
     muted: "text-[#849489]",
     subtle: "bg-[#f5f8f5]",
     hover: "hover:bg-[#eef4ef]",
     border: "border-[#e8ede7]",
-    accent: "text-[#247b50]",
-    accentBg: "bg-[#247b50]",
+    accent: "text-[var(--erp-arb-523c63)]",
+    accentBg: "bg-[var(--erp-tone-523c63)]",
     input: "bg-[#f3f6f2]",
     card: "shadow-[0_5px_25px_rgba(25,65,40,0.035)]",
     divider: "border-[#edf0eb]",
     soft: "bg-[#edf5ee]",
   },
   dark: {
-    page: "bg-[#0a1510] text-[#e9f1eb]",
-    surface: "border-[#273a2e] bg-[#142219]",
+    page: "bg-[var(--erp-tone-100c13)] text-[#e9f1eb]",
+    surface: "border-[var(--erp-tone-312a37)] bg-[var(--erp-tone-1c1620)]",
     muted: "text-[#8a9b8e]",
-    subtle: "bg-[#192b20]",
-    hover: "hover:bg-[#22372a]",
-    border: "border-[#273a2e]",
+    subtle: "bg-[var(--erp-tone-231c28)]",
+    hover: "hover:bg-[var(--erp-tone-2d2633)]",
+    border: "border-[var(--erp-tone-312a37)]",
     accent: "text-[#70d49a]",
-    accentBg: "bg-[#277e50]",
-    input: "bg-[#192b20]",
+    accentBg: "bg-[var(--erp-tone-553f66)]",
+    input: "bg-[var(--erp-tone-231c28)]",
     card: "shadow-[0_8px_30px_rgba(0,0,0,0.12)]",
-    divider: "border-[#273a2e]",
-    soft: "bg-[#20372a]",
+    divider: "border-[var(--erp-tone-312a37)]",
+    soft: "bg-[var(--erp-tone-2c2433)]",
   },
 };
 
@@ -223,11 +223,11 @@ function Avatar({
     <div
       className={`relative shrink-0 rounded-full ${
         ring
-          ? "bg-gradient-to-tr from-[#d6a94d] via-[#e6bd6a] to-[#39865b] p-[2.5px]"
-          : "bg-[#e5f0e7] dark:bg-[#294735]"
+          ? "bg-gradient-to-tr from-[#d6a94d] via-[#e6bd6a] to-[var(--erp-tone-7e4174)] p-[2.5px]"
+          : "bg-[#e5f0e7] dark:bg-[var(--erp-tone-392e42)]"
       } ${dimensions} ${className}`}
     >
-      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full border-[2px] border-white bg-[#e8f2e9] font-bold text-[#286444] dark:border-[#142219] dark:bg-[#294735] dark:text-[#b9edc9]">
+      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full border-[2px] border-white bg-[#e8f2e9] font-bold text-[var(--erp-arb-483557)] dark:border-[var(--erp-tone-1c1620)] dark:bg-[var(--erp-tone-392e42)] dark:text-[var(--erp-arb-d4ced8)]">
         {person?.photo ? (
           <img
             src={person.photo}
@@ -270,8 +270,8 @@ function IconButton({
       disabled={disabled}
       className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-200 active:scale-90 disabled:opacity-40 ${
         active
-          ? "bg-[#e7f2e9] text-[#247b50] dark:bg-[#24432f] dark:text-[#75d69c]"
-          : "text-[#829187] hover:bg-[#edf4ee] hover:text-[#247b50] dark:text-[#9aafa0] dark:hover:bg-[#263d2d] dark:hover:text-[#80dda3]"
+          ? "bg-[#e7f2e9] text-[var(--erp-arb-523c63)] dark:bg-[var(--erp-tone-35293e)] dark:text-[#75d69c]"
+          : "text-[#829187] hover:bg-[#edf4ee] hover:text-[var(--erp-arb-523c63)] dark:text-[#9aafa0] dark:hover:bg-[var(--erp-tone-322a39)] dark:hover:text-[#80dda3]"
       } ${className}`}
     >
       {children}
@@ -354,25 +354,12 @@ export default function StatusPage() {
   ------------------------------------------------------- */
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const applyTheme = (isDark: boolean) => {
-      setDarkMode(isDark);
-      document.documentElement.classList.toggle("dark", isDark);
-      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-    };
-
-    applyTheme(media.matches);
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      applyTheme(event.matches);
-    };
-
-    media.addEventListener("change", handleChange);
-
-    return () => {
-      media.removeEventListener("change", handleChange);
-    };
+    const root = document.documentElement;
+    const sync = () => setDarkMode(root.dataset.theme === "dark");
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
   }, []);
 
   /* -------------------------------------------------------
@@ -927,7 +914,7 @@ export default function StatusPage() {
 
       <header
         className={`sticky top-0 z-50 border-b backdrop-blur-2xl ${t.border} ${
-          darkMode ? "bg-[#101d15]/95" : "bg-white/95"
+          darkMode ? "bg-[var(--erp-tone-17121b)]/95" : "bg-white/95"
         }`}
       >
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
@@ -937,7 +924,7 @@ export default function StatusPage() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex shrink-0 items-center gap-3 text-left"
           >
-            <div className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-[15px] bg-gradient-to-br from-[#32865a] via-[#23764b] to-[#123e2b] text-white shadow-lg shadow-emerald-950/15">
+            <div className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-[15px] bg-gradient-to-br from-[var(--erp-tone-7c3c72)] via-[var(--erp-tone-4f3a5f)] to-[var(--erp-tone-291e32)] text-white shadow-lg shadow-emerald-950/15">
               <div className="absolute -right-3 -top-3 h-8 w-8 rounded-full border border-white/20" />
               <Sparkles size={21} strokeWidth={1.8} />
             </div>
@@ -973,8 +960,8 @@ export default function StatusPage() {
                   }
                   className={`flex h-10 items-center gap-2 rounded-xl px-4 text-[12px] font-semibold transition ${
                     index === 0
-                      ? "bg-[#eaf3eb] text-[#287b4d] dark:bg-[#24432f] dark:text-[#8cdaa6]"
-                      : "text-[#829187] hover:bg-[#f0f5f0] hover:text-[#287b4d] dark:hover:bg-[#203529]"
+                      ? "bg-[#eaf3eb] text-[var(--erp-arb-543e65)] dark:bg-[var(--erp-tone-35293e)] dark:text-[#8cdaa6]"
+                      : "text-[#829187] hover:bg-[#f0f5f0] hover:text-[var(--erp-arb-543e65)] dark:hover:bg-[var(--erp-tone-2b2431)]"
                   }`}
                 >
                   <Icon size={16} />
@@ -1025,7 +1012,7 @@ export default function StatusPage() {
 
             <button
               onClick={openComposer}
-              className="flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-[#287d50] to-[#1b6941] px-4 text-[11px] font-bold text-white shadow-lg shadow-emerald-950/10 transition hover:brightness-110 active:scale-95 sm:px-5"
+              className="flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-553f66)] to-[var(--erp-tone-443252)] px-4 text-[11px] font-bold text-white shadow-lg shadow-emerald-950/10 transition hover:brightness-110 active:scale-95 sm:px-5"
             >
               <Plus size={17} />
               <span className="hidden sm:inline">Buat postingan</span>
@@ -1095,7 +1082,7 @@ export default function StatusPage() {
               HERO BANNER
           ================================================= */}
 
-          <section className="relative mx-3 mb-7 min-h-[270px] overflow-hidden rounded-[27px] bg-gradient-to-br from-[#123c29] via-[#1c6540] to-[#32865a] p-6 text-white shadow-[0_18px_50px_rgba(18,65,40,0.16)] sm:mx-0 sm:min-h-[290px] sm:p-9">
+          <section className="relative mx-3 mb-7 min-h-[270px] overflow-hidden rounded-[27px] bg-gradient-to-br from-[var(--erp-tone-281e30)] via-[var(--erp-tone-423150)] to-[var(--erp-tone-7c3c72)] p-6 text-white shadow-[0_18px_50px_rgba(18,65,40,0.16)] sm:mx-0 sm:min-h-[290px] sm:p-9">
             {/* Decorative elements */}
 
             <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border-[1px] border-white/10" />
@@ -1163,7 +1150,7 @@ export default function StatusPage() {
               title="Stories"
               subtitle="Momen terbaru dari keluarga besar MGB"
               action={
-                <span className="rounded-full bg-[#edf5ee] px-3 py-1.5 text-[9px] font-bold text-[#39835b] dark:bg-[#24432f] dark:text-[#9ae0b1]">
+                <span className="rounded-full bg-[#edf5ee] px-3 py-1.5 text-[9px] font-bold text-[#7C4072] dark:bg-[var(--erp-tone-35293e)] dark:text-[#9ae0b1]">
                   {stories.length} anggota
                 </span>
               }
@@ -1176,10 +1163,10 @@ export default function StatusPage() {
                 onClick={openComposer}
                 className="group flex w-[76px] shrink-0 flex-col items-center gap-2"
               >
-                <div className="relative rounded-full border-2 border-dashed border-[#b8cbbd] p-[3px] transition group-hover:border-[#2d8a58] dark:border-[#476451]">
+                <div className="relative rounded-full border-2 border-dashed border-[#b8cbbd] p-[3px] transition group-hover:border-[var(--erp-tone-7c3b71)] dark:border-[var(--erp-tone-574c5f)]">
                   <Avatar person={currentUser} size="lg" />
 
-                  <span className="absolute bottom-0 right-0 grid h-6 w-6 place-items-center rounded-full border-[2px] border-white bg-[#25834f] text-white shadow-md dark:border-[#142219]">
+                  <span className="absolute bottom-0 right-0 grid h-6 w-6 place-items-center rounded-full border-[2px] border-white bg-[var(--erp-tone-564068)] text-white shadow-md dark:border-[var(--erp-tone-1c1620)]">
                     <Plus size={13} />
                   </span>
                 </div>
@@ -1195,8 +1182,8 @@ export default function StatusPage() {
                   onClick={() => setStoryIndex(index)}
                   className="group flex w-[76px] shrink-0 flex-col items-center gap-2"
                 >
-                  <div className="rounded-full bg-gradient-to-tr from-[#d6a94d] via-[#e6bd6a] to-[#39865b] p-[2.5px] transition duration-300 group-hover:scale-105">
-                    <div className="rounded-full border-[3px] border-white bg-white p-[1px] dark:border-[#142219] dark:bg-[#142219]">
+                  <div className="rounded-full bg-gradient-to-tr from-[#d6a94d] via-[#e6bd6a] to-[var(--erp-tone-7e4174)] p-[2.5px] transition duration-300 group-hover:scale-105">
+                    <div className="rounded-full border-[3px] border-white bg-card p-[1px] dark:border-[var(--erp-tone-1c1620)] dark:bg-[var(--erp-tone-1c1620)]">
                       <Avatar person={story.author} size="lg" />
                     </div>
                   </div>
@@ -1246,7 +1233,7 @@ export default function StatusPage() {
             <div className={`mt-4 flex items-center gap-2 border-t pt-3 ${t.divider}`}>
               <button
                 onClick={openComposer}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529] sm:text-[11px]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[var(--erp-arb-543e66)] dark:hover:bg-[var(--erp-tone-2b2431)] sm:text-[11px]"
               >
                 <ImagePlus size={17} />
                 Foto
@@ -1256,7 +1243,7 @@ export default function StatusPage() {
 
               <button
                 onClick={openComposer}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529] sm:text-[11px]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[var(--erp-arb-543e66)] dark:hover:bg-[var(--erp-tone-2b2431)] sm:text-[11px]"
               >
                 <Sparkles size={17} />
                 Cerita
@@ -1266,7 +1253,7 @@ export default function StatusPage() {
 
               <button
                 onClick={openComposer}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[#287c4d] dark:hover:bg-[#203529] sm:text-[11px]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-[10px] font-bold text-[#7c9282] transition hover:bg-[#edf5ee] hover:text-[var(--erp-arb-543e66)] dark:hover:bg-[var(--erp-tone-2b2431)] sm:text-[11px]"
               >
                 <Users size={17} />
                 Komunitas
@@ -1284,7 +1271,7 @@ export default function StatusPage() {
           >
             <div>
               <div className="flex items-center gap-2">
-                <span className="h-5 w-1 rounded-full bg-[#32865a]" />
+                <span className="h-5 w-1 rounded-full bg-[var(--erp-tone-7c3c72)]" />
                 <h2 className="text-[19px] font-black tracking-tight">
                   Community Feed
                 </h2>
@@ -1297,7 +1284,7 @@ export default function StatusPage() {
 
             <button
               onClick={() => void loadStatuses(true)}
-              className="flex items-center gap-2 rounded-xl border border-[#e5ebe5] px-3 py-2.5 text-[10px] font-bold text-[#34865a] transition hover:bg-[#e9f3eb] dark:border-[#273a2e] dark:hover:bg-[#203529]"
+              className="flex items-center gap-2 rounded-xl border border-[#e5ebe5] px-3 py-2.5 text-[10px] font-bold text-[#7E3C73] transition hover:bg-[#e9f3eb] dark:border-[var(--erp-tone-312a37)] dark:hover:bg-[var(--erp-tone-2b2431)]"
             >
               <RefreshCw
                 size={13}
@@ -1315,10 +1302,10 @@ export default function StatusPage() {
             <div
               className={`mx-3 flex min-h-[300px] flex-col items-center justify-center rounded-[23px] border sm:mx-0 ${t.surface}`}
             >
-              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#e9f4eb] dark:bg-[#24432f]">
+              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#e9f4eb] dark:bg-[var(--erp-tone-35293e)]">
                 <Loader2
                   size={26}
-                  className="animate-spin text-[#328356]"
+                  className="animate-spin text-[var(--erp-arb-7a3b70)]"
                 />
               </div>
 
@@ -1334,7 +1321,7 @@ export default function StatusPage() {
             <div
               className={`mx-3 rounded-[23px] border px-6 py-20 text-center sm:mx-0 ${t.surface}`}
             >
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-[22px] bg-[#e9f4eb] text-[#36865a] dark:bg-[#24432f] dark:text-[#91d9a7]">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-[22px] bg-[#e9f4eb] text-[var(--erp-arb-7e3e74)] dark:bg-[var(--erp-tone-35293e)] dark:text-[#91d9a7]">
                 {searchQuery ? (
                   <Search size={29} />
                 ) : (
@@ -1358,7 +1345,7 @@ export default function StatusPage() {
                 onClick={() =>
                   searchQuery ? setSearchQuery("") : openComposer()
                 }
-                className="mt-5 rounded-xl bg-[#287c4d] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#1d693e]"
+                className="mt-5 rounded-xl bg-[var(--erp-tone-543e66)] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-453353)]"
               >
                 {searchQuery ? "Hapus pencarian" : "Buat postingan"}
               </button>
@@ -1391,7 +1378,7 @@ export default function StatusPage() {
                           </p>
 
                           {status.author.id === currentUser?.id && (
-                            <span className="rounded-full bg-[#e9f4eb] px-2 py-0.5 text-[9px] font-bold text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                            <span className="rounded-full bg-[#e9f4eb] px-2 py-0.5 text-[9px] font-bold text-[var(--erp-arb-7a3b70)] dark:bg-[var(--erp-tone-35293e)] dark:text-[#91d9a7]">
                               Anda
                             </span>
                           )}
@@ -1438,7 +1425,7 @@ export default function StatusPage() {
                     {/* POST IMAGE */}
 
                     {status.imageUrl ? (
-                      <div className="relative overflow-hidden bg-[#edf1ed] dark:bg-[#0b160f]">
+                      <div className="relative overflow-hidden bg-[#edf1ed] dark:bg-[var(--erp-tone-110d14)]">
                         <img
                           src={status.imageUrl}
                           alt={`Postingan ${status.author.fullname}`}
@@ -1478,7 +1465,7 @@ export default function StatusPage() {
                           className={`flex h-10 items-center gap-2 rounded-xl px-2 transition active:scale-90 ${
                             status.likedByMe
                               ? "text-rose-500"
-                              : "text-[#6f8175] hover:bg-[#f0f5f0] hover:text-rose-500 dark:hover:bg-[#203529]"
+                              : "text-[var(--erp-arb-7f717d)] hover:bg-[#f0f5f0] hover:text-rose-500 dark:hover:bg-[var(--erp-tone-2b2431)]"
                           }`}
                         >
                           <Heart
@@ -1495,7 +1482,7 @@ export default function StatusPage() {
                         <button
                           onClick={() => toggleComments(status.id)}
                           aria-label="Komentar"
-                          className="flex h-10 items-center gap-2 rounded-xl px-2 text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+                          className="flex h-10 items-center gap-2 rounded-xl px-2 text-[var(--erp-arb-7f717d)] transition hover:bg-[#f0f5f0] hover:text-[var(--erp-arb-543e66)] dark:hover:bg-[var(--erp-tone-2b2431)]"
                         >
                           <MessageCircle
                             size={22}
@@ -1506,7 +1493,7 @@ export default function StatusPage() {
                         <button
                           onClick={() => toggleComments(status.id)}
                           aria-label="Kirim komentar"
-                          className="flex h-10 items-center gap-2 rounded-xl px-2 text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+                          className="flex h-10 items-center gap-2 rounded-xl px-2 text-[var(--erp-arb-7f717d)] transition hover:bg-[#f0f5f0] hover:text-[var(--erp-arb-543e66)] dark:hover:bg-[var(--erp-tone-2b2431)]"
                         >
                           <Send size={20} strokeWidth={1.9} />
                         </button>
@@ -1516,7 +1503,7 @@ export default function StatusPage() {
                         type="button"
                         title="Simpan"
                         aria-label="Simpan"
-                        className="grid h-10 w-10 place-items-center rounded-xl text-[#6f8175] transition hover:bg-[#f0f5f0] hover:text-[#287c4d] dark:hover:bg-[#203529]"
+                        className="grid h-10 w-10 place-items-center rounded-xl text-[var(--erp-arb-7f717d)] transition hover:bg-[#f0f5f0] hover:text-[var(--erp-arb-543e66)] dark:hover:bg-[var(--erp-tone-2b2431)]"
                       >
                         <Bookmark
                           size={21}
@@ -1530,7 +1517,7 @@ export default function StatusPage() {
                     <div className="px-5 pb-4 pt-1">
                       <button
                         onClick={() => setLikesFor(status)}
-                        className="text-[12px] font-extrabold transition hover:text-[#328356]"
+                        className="text-[12px] font-extrabold transition hover:text-[var(--erp-arb-7a3b70)]"
                       >
                         {formatNumber(status.likeCount)} suka
                       </button>
@@ -1547,7 +1534,7 @@ export default function StatusPage() {
                       {status.commentCount > 0 && (
                         <button
                           onClick={() => toggleComments(status.id)}
-                          className="mt-2 text-[11px] text-[#87978b] transition hover:text-[#328356]"
+                          className="mt-2 text-[11px] text-[#87978b] transition hover:text-[var(--erp-arb-7a3b70)]"
                         >
                           {commentsOpen
                             ? "Sembunyikan komentar"
@@ -1573,7 +1560,7 @@ export default function StatusPage() {
                         className={`border-t ${t.divider} px-4 py-5 sm:px-5`}
                         style={{
                           background: darkMode
-                            ? "#101d15"
+                            ? "#17121B"
                             : "#fafcf9",
                         }}
                       >
@@ -1602,8 +1589,8 @@ export default function StatusPage() {
                                 <div
                                   className={`rounded-2xl rounded-tl-sm px-3 py-2.5 ${
                                     darkMode
-                                      ? "bg-[#1c3023]"
-                                      : "bg-white"
+                                      ? "bg-[var(--erp-tone-27202c)]"
+                                      : "bg-card"
                                   }`}
                                 >
                                   <p className="text-[11px] font-extrabold">
@@ -1669,7 +1656,7 @@ export default function StatusPage() {
                               !(commentDrafts[status.id] || "").trim() ||
                               sendingComment === status.id
                             }
-                            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#287c4d] text-white transition hover:bg-[#1d693e] disabled:opacity-40"
+                            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--erp-tone-543e66)] text-white transition hover:bg-[var(--erp-tone-453353)] disabled:opacity-40"
                           >
                             {sendingComment === status.id ? (
                               <Loader2
@@ -1693,7 +1680,7 @@ export default function StatusPage() {
 
           {!loading && filteredStatuses.length > 0 && (
             <div className="py-10 text-center">
-              <div className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-2xl border border-[#e4eae3] bg-white text-[#39865a] dark:border-[#273a2e] dark:bg-[#142219] dark:text-[#91d9a7]">
+              <div className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-2xl border border-[#e4eae3] bg-card text-[#7E4174] dark:border-[var(--erp-tone-312a37)] dark:bg-[var(--erp-tone-1c1620)] dark:text-[#91d9a7]">
                 <Check size={17} />
               </div>
 
@@ -1719,7 +1706,7 @@ export default function StatusPage() {
             <section
               className={`overflow-hidden rounded-[23px] border ${t.surface} ${t.card}`}
             >
-              <div className="relative h-[105px] overflow-hidden bg-gradient-to-r from-[#16452e] via-[#287d4f] to-[#4ba36b]">
+              <div className="relative h-[105px] overflow-hidden bg-gradient-to-r from-[var(--erp-tone-2f2338)] via-[var(--erp-tone-553f66)] to-[var(--erp-tone-9a548f)]">
                 <div className="absolute -right-8 -top-16 h-48 w-48 rounded-full border border-white/15" />
                 <div className="absolute right-8 top-4 h-28 w-28 rounded-full border border-white/15" />
                 <Sparkles
@@ -1734,12 +1721,12 @@ export default function StatusPage() {
 
               <div className="px-5 pb-5">
                 <div className="-mt-9 flex items-end justify-between">
-                  <div className="rounded-full border-[4px] border-white dark:border-[#142219]">
+                  <div className="rounded-full border-[4px] border-white dark:border-[var(--erp-tone-1c1620)]">
                     <Avatar person={currentUser} size="xl" />
                   </div>
 
-                  <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#edf5ee] px-3 py-1.5 text-[9px] font-bold text-[#39835b] dark:bg-[#24432f] dark:text-[#9ae0b1]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#38a66b]" />
+                  <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#edf5ee] px-3 py-1.5 text-[9px] font-bold text-[#7C4072] dark:bg-[var(--erp-tone-35293e)] dark:text-[#9ae0b1]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-964889)]" />
                     MGB Member
                   </span>
                 </div>
@@ -1793,7 +1780,7 @@ export default function StatusPage() {
                 title="Anggota komunitas"
                 subtitle="Kenali rekan satu tim"
                 action={
-                  <span className="text-[10px] font-bold text-[#328356]">
+                  <span className="text-[10px] font-bold text-[var(--erp-arb-7a3b70)]">
                     {otherMembers.length}
                   </span>
                 }
@@ -1828,7 +1815,7 @@ export default function StatusPage() {
                           )
                         )
                       }
-                      className="rounded-lg px-2.5 py-1.5 text-[10px] font-bold text-[#328356] transition hover:bg-[#edf5ee] dark:hover:bg-[#203529]"
+                      className="rounded-lg px-2.5 py-1.5 text-[10px] font-bold text-[var(--erp-arb-7a3b70)] transition hover:bg-[#edf5ee] dark:hover:bg-[var(--erp-tone-2b2431)]"
                     >
                       Lihat
                     </button>
@@ -1851,7 +1838,7 @@ export default function StatusPage() {
               <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#d9b86b]/10 blur-2xl" />
 
               <div className="relative flex items-center gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-[#287b50] to-[#145d39] text-white shadow-lg">
+                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-543e65)] to-[var(--erp-tone-3a2b46)] text-white shadow-lg">
                   <Sparkles size={20} />
                 </div>
 
@@ -1865,14 +1852,14 @@ export default function StatusPage() {
                 </div>
               </div>
 
-              <p className="relative mt-4 border-t pt-4 text-[10px] leading-6 text-[#87978b] dark:border-[#273a2e]">
+              <p className="relative mt-4 border-t pt-4 text-[10px] leading-6 text-[#87978b] dark:border-[var(--erp-tone-312a37)]">
                 Ruang digital untuk berbagi informasi, momen,
                 pengalaman, dan inspirasi seluruh keluarga besar
                 PT. MITRA GARAM BOGATAMA.
               </p>
 
               <div className="mt-4 flex items-center gap-2 text-[9px] text-[#87978b]">
-                <span className="h-2 w-2 rounded-full bg-[#36a66b]" />
+                <span className="h-2 w-2 rounded-full bg-[var(--erp-tone-944888)]" />
                 Sinkronisasi otomatis aktif
               </div>
 
@@ -1883,7 +1870,7 @@ export default function StatusPage() {
                 </p>
               )}
 
-              <p className="mt-5 border-t pt-4 text-[9px] tracking-wide text-[#9aa99e] dark:border-[#273a2e]">
+              <p className="mt-5 border-t pt-4 text-[9px] tracking-wide text-[#9aa99e] dark:border-[var(--erp-tone-312a37)]">
                 © {new Date().getFullYear()} MGB COMMUNITY
               </p>
             </section>
@@ -1899,7 +1886,7 @@ export default function StatusPage() {
         className={`fixed inset-x-0 bottom-0 z-40 flex h-[68px] items-center justify-around border-t px-3 backdrop-blur-2xl lg:hidden ${
           t.surface
         } ${
-          darkMode ? "bg-[#142219]/95" : "bg-white/95"
+          darkMode ? "bg-[var(--erp-tone-1c1620)]/95" : "bg-white/95"
         }`}
       >
         {[
@@ -1939,14 +1926,14 @@ export default function StatusPage() {
               onClick={item.action}
               className={`flex min-w-[55px] flex-col items-center justify-center gap-1 ${
                 item.active
-                  ? "text-[#287c4d] dark:text-[#86d9a1]"
+                  ? "text-[var(--erp-arb-543e66)] dark:text-[#86d9a1]"
                   : "text-[#87978b]"
               }`}
             >
               <div
                 className={`grid h-9 w-10 place-items-center rounded-xl ${
                   item.label === "Buat"
-                    ? "bg-[#287c4d] text-white shadow-lg shadow-emerald-900/20"
+                    ? "bg-[var(--erp-tone-543e66)] text-white shadow-lg shadow-emerald-900/20"
                     : ""
                 }`}
               >
@@ -1971,7 +1958,7 @@ export default function StatusPage() {
           onClick={() => setStoryIndex(null)}
         >
           <div
-            className="relative flex h-full w-full max-w-[490px] flex-col overflow-hidden bg-[#101a13] sm:h-[min(92vh,850px)] sm:rounded-[25px] sm:border sm:border-white/10"
+            className="relative flex h-full w-full max-w-[490px] flex-col overflow-hidden bg-[var(--erp-tone-151218)] sm:h-[min(92vh,850px)] sm:rounded-[25px] sm:border sm:border-white/10"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Progress */}
@@ -1982,7 +1969,7 @@ export default function StatusPage() {
                   key={index}
                   className={`h-[3px] flex-1 rounded-full ${
                     index <= (storyIndex ?? 0)
-                      ? "bg-white"
+                      ? "bg-card"
                       : "bg-white/30"
                   }`}
                 />
@@ -2014,7 +2001,7 @@ export default function StatusPage() {
 
             {/* Story Content */}
 
-            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-[#1c3023] to-black">
+            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--erp-tone-27202c)] to-black">
               {activeStory.imageUrl ? (
                 <img
                   src={activeStory.imageUrl}
@@ -2059,7 +2046,7 @@ export default function StatusPage() {
               </button>
             </div>
 
-            <div className="flex items-center gap-3 bg-[#101a13] px-5 py-4 text-white">
+            <div className="flex items-center gap-3 bg-[var(--erp-tone-151218)] px-5 py-4 text-white">
               <span className="flex-1 text-xs text-white/60">
                 Cerita dari komunitas MGB
               </span>
@@ -2137,7 +2124,7 @@ export default function StatusPage() {
                 ))
               ) : (
                 <div className="py-10 text-center">
-                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#e9f4eb] text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#e9f4eb] text-[var(--erp-arb-7a3b70)] dark:bg-[var(--erp-tone-35293e)] dark:text-[#91d9a7]">
                     <Heart size={25} />
                   </div>
 
@@ -2181,13 +2168,13 @@ export default function StatusPage() {
             <header
               className={`sticky top-0 z-20 flex items-center justify-between border-b px-5 py-4 backdrop-blur-xl sm:px-6 ${
                 darkMode
-                  ? "border-[#273a2e] bg-[#142219]/95"
+                  ? "border-[var(--erp-tone-312a37)] bg-[var(--erp-tone-1c1620)]/95"
                   : "border-[#e6ece7] bg-white/95"
               }`}
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#e9f4eb] text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#e9f4eb] text-[var(--erp-arb-7a3b70)] dark:bg-[var(--erp-tone-35293e)] dark:text-[#91d9a7]">
                     <Sparkles size={16} />
                   </span>
 
@@ -2220,7 +2207,7 @@ export default function StatusPage() {
                     {currentUser?.fullname || "Pengguna MGB"}
                   </p>
 
-                  <div className="mt-1 inline-flex items-center gap-1 rounded-md bg-[#edf5ee] px-2 py-1 text-[9px] font-bold text-[#328356] dark:bg-[#24432f] dark:text-[#91d9a7]">
+                  <div className="mt-1 inline-flex items-center gap-1 rounded-md bg-[#edf5ee] px-2 py-1 text-[9px] font-bold text-[var(--erp-arb-7a3b70)] dark:bg-[var(--erp-tone-35293e)] dark:text-[#91d9a7]">
                     <Users size={10} />
                     Komunitas MGB
                   </div>
@@ -2257,7 +2244,7 @@ export default function StatusPage() {
                 <div className="mb-3 flex items-center gap-2">
                   <Sparkles
                     size={15}
-                    className="text-[#328356]"
+                    className="text-[var(--erp-arb-7a3b70)]"
                   />
                   <p className="text-xs font-extrabold">
                     Pilih gaya postingan
@@ -2273,7 +2260,7 @@ export default function StatusPage() {
                       onClick={() => setTheme(item.id)}
                       className={`relative h-9 w-9 rounded-full transition hover:scale-110 ${item.preview} ${
                         theme === item.id
-                          ? "ring-[3px] ring-[#328356] ring-offset-[3px] ring-offset-white dark:ring-offset-[#142219]"
+                          ? "ring-[3px] ring-[var(--erp-arb-7a3b70)] ring-offset-[3px] ring-offset-white dark:ring-offset-[var(--erp-arb-1c1620)]"
                           : ""
                       }`}
                     >
@@ -2304,7 +2291,7 @@ export default function StatusPage() {
 
               {photoPreview ? (
                 <div
-                  className={`relative overflow-hidden rounded-2xl border bg-[#f0f5f0] dark:bg-[#0c1711] ${t.border}`}
+                  className={`relative overflow-hidden rounded-2xl border bg-[#f0f5f0] dark:bg-[var(--erp-tone-120e15)] ${t.border}`}
                 >
                   <img
                     src={photoPreview}
@@ -2348,9 +2335,9 @@ export default function StatusPage() {
                   onClick={() =>
                     fileInputRef.current?.click()
                   }
-                  className="group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#cbdccf] bg-[#f8faf8] py-9 transition hover:border-[#398b5b] hover:bg-[#eff7f0] dark:border-[#385643] dark:bg-[#101d15] dark:hover:bg-[#1c3023]"
+                  className="group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#cbdccf] bg-[#f8faf8] py-9 transition hover:border-[var(--erp-tone-834178)] hover:bg-[#eff7f0] dark:border-[var(--erp-tone-483d51)] dark:bg-[var(--erp-tone-17121b)] dark:hover:bg-[var(--erp-tone-27202c)]"
                 >
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#e6f2e8] text-[#328356] transition group-hover:scale-105 dark:bg-[#24432f] dark:text-[#91d9a7]">
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#e6f2e8] text-[var(--erp-arb-7a3b70)] transition group-hover:scale-105 dark:bg-[var(--erp-tone-35293e)] dark:text-[#91d9a7]">
                     <ImagePlus size={25} />
                   </div>
 
@@ -2381,7 +2368,7 @@ export default function StatusPage() {
                   type="button"
                   onClick={closeComposer}
                   disabled={saving}
-                  className="rounded-xl px-4 py-3 text-xs font-bold text-[#87978b] transition hover:bg-[#f0f5f0] dark:hover:bg-[#203529]"
+                  className="rounded-xl px-4 py-3 text-xs font-bold text-[#87978b] transition hover:bg-[#f0f5f0] dark:hover:bg-[var(--erp-tone-2b2431)]"
                 >
                   Batal
                 </button>
@@ -2392,7 +2379,7 @@ export default function StatusPage() {
                     saving ||
                     (!content.trim() && !photoFile)
                   }
-                  className="flex min-w-[155px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#287e50] to-[#1c6b42] px-5 py-3 text-xs font-extrabold text-white shadow-lg shadow-emerald-900/15 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex min-w-[155px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-553f67)] to-[var(--erp-tone-453354)] px-5 py-3 text-xs font-extrabold text-white shadow-lg shadow-emerald-900/15 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {saving ? (
                     <>

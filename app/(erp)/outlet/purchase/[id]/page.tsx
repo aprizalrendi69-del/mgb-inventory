@@ -1694,9 +1694,9 @@ export default function PurchaseOutletDetailPage() {
           wrapper:
             "border-amber-200 bg-amber-50",
           text:
-            "text-[#7650B5]",
+            "text-[var(--erp-arb-7650b5)]",
           dot:
-            "bg-[#8B63C7]",
+            "bg-[var(--erp-tone-8b63c7)]",
           label:
             "Draft",
         };
@@ -2844,20 +2844,20 @@ export default function PurchaseOutletDetailPage() {
    */
   if (loading) {
     return (
-      <div className="outlet-po-loading min-h-screen bg-[#F5F8F6] dark:bg-[#07110e]">
-        <style jsx global>{`@media (prefers-color-scheme: dark) { .outlet-po-loading { background:#07110e !important; } .outlet-po-loading .bg-white { background:#172720 !important; } }`}</style>
+      <div className="outlet-po-loading min-h-screen bg-[var(--erp-panel-tone-f7f6f7)] dark:bg-[var(--erp-tone-0c090f)]">
+        <style jsx global>{`@media (prefers-color-scheme: dark) { .outlet-po-loading { background:var(--erp-legacy-0c090f) !important; } .outlet-po-loading .bg-card { background:var(--erp-legacy-201a24) !important; } }`}</style>
         <div className="mx-auto max-w-[1500px] p-5 md:p-8">
           <div className="animate-pulse space-y-6">
-            <div className="h-32 rounded-[28px] bg-white" />
+            <div className="h-32 rounded-[28px] bg-card" />
 
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_350px]">
               <div className="space-y-6">
-                <div className="h-64 rounded-[26px] bg-white" />
-                <div className="h-96 rounded-[26px] bg-white" />
-                <div className="h-64 rounded-[26px] bg-white" />
+                <div className="h-64 rounded-[26px] bg-card" />
+                <div className="h-96 rounded-[26px] bg-card" />
+                <div className="h-64 rounded-[26px] bg-card" />
               </div>
 
-              <div className="h-[500px] rounded-[26px] bg-white" />
+              <div className="h-[500px] rounded-[26px] bg-card" />
             </div>
           </div>
         </div>
@@ -2870,9 +2870,9 @@ export default function PurchaseOutletDetailPage() {
   }
 
   return (
-    <div className="outlet-po-detail relative isolate min-h-screen overflow-hidden bg-[#F2F6F4] text-[#18352D]">
+    <div className="outlet-po-detail relative isolate min-h-screen overflow-hidden bg-[var(--erp-panel-tone-f4f3f5)] text-[var(--erp-arb-281d30)]">
       <style jsx global>{`
-        .outlet-po-detail { --po-panel:#fff; --po-soft:#f4f8f6; --po-line:#d8e5de; --po-text:#18352d; --po-muted:#61766c; --po-accent:#3e806d; background-image:radial-gradient(ellipse at 5% 0%,rgba(62,128,109,.13),transparent 35%),radial-gradient(ellipse at 100% 16%,rgba(95,161,142,.12),transparent 30%); }
+        .outlet-po-detail { --po-panel:#fff; --po-soft:#F6F5F7; --po-line:var(--erp-legacy-dfdbe2); --po-text:var(--erp-legacy-281d30); --po-muted:var(--erp-legacy-746371); --po-accent:var(--erp-legacy-794571); background-image:radial-gradient(ellipse at 5% 0%,rgba(62,128,109,.13),transparent 35%),radial-gradient(ellipse at 100% 16%,rgba(95,161,142,.12),transparent 30%); }
         .outlet-po-detail .po-hero { background:linear-gradient(115deg,var(--po-panel) 30%,var(--po-soft) 100%); border-color:var(--po-line); box-shadow:0 16px 50px rgba(24,53,45,.09); }
         .outlet-po-detail .po-hero-title { color:var(--po-text); }
         .outlet-po-detail .po-panel { background:var(--po-panel); border-color:var(--po-line); box-shadow:0 12px 40px rgba(24,53,45,.06); }
@@ -2884,114 +2884,114 @@ export default function PurchaseOutletDetailPage() {
         .outlet-po-detail .po-table th { color:var(--po-muted); }
         .outlet-po-detail .po-table tbody tr { border-color:var(--po-line); }
         .outlet-po-detail .po-actions { background:var(--po-soft); border-color:var(--po-line); }
-        .dark .outlet-po-detail, .outlet-po-detail.dark { --po-panel:#101c18; --po-soft:#172720; --po-line:#294238; --po-text:#e8f2ee; --po-muted:#a2b7ac; --po-accent:#80c6ad; background-color:#07110e; color:var(--po-text); }
+        .dark .outlet-po-detail, .outlet-po-detail.dark { --po-panel:var(--erp-legacy-16121a); --po-soft:var(--erp-legacy-201a24); --po-line:var(--erp-legacy-362d3e); --po-text:var(--erp-legacy-edebef); --po-muted:#a2b7ac; --po-accent:#80c6ad; background-color:var(--erp-legacy-0c090f); color:var(--po-text); }
         .dark .outlet-po-detail .po-panel, .outlet-po-detail.dark .po-panel { color:var(--po-text); }
         .dark .outlet-po-detail .po-panel-head h2, .outlet-po-detail.dark .po-panel-head h2 { color:var(--po-text); }
         .dark .outlet-po-detail .po-table td, .outlet-po-detail.dark .po-table td { color:var(--po-text); }
         .dark .outlet-po-detail .po-panel p, .outlet-po-detail.dark .po-panel p { color:var(--po-text); }
         .dark .outlet-po-detail .po-panel p.text-slate-500, .outlet-po-detail.dark .po-panel p.text-slate-500 { color:var(--po-muted); }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-white"] { background-color:#101c18 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#FAFCFB]"] { background-color:#172720 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#F2F7F4]"] { background-color:#172720 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#F0F6F3]"] { background-color:#20362d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#EAF3EF]"] { background-color:#20362d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#F5F8F6]"] { background-color:#101c18 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#F6F8F7]"] { background-color:#101c18 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#F2F6F4]"] { background-color:#07110e !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-card"] { background-color:var(--erp-legacy-16121a) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#FBFBFB]"] { background-color:var(--erp-legacy-201a24) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[var(--erp-panel-tone-f5f3f6)]"] { background-color:var(--erp-legacy-201a24) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[var(--erp-panel-tone-f3f2f4)]"] { background-color:var(--erp-legacy-2c2432) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[var(--erp-panel-tone-efedf0)]"] { background-color:var(--erp-legacy-2c2432) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[var(--erp-panel-tone-f7f6f7)]"] { background-color:var(--erp-legacy-16121a) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[var(--erp-panel-tone-f7f6f8)]"] { background-color:var(--erp-legacy-16121a) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[var(--erp-panel-tone-f4f3f5)]"] { background-color:var(--erp-legacy-0c090f) !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#FFF8F8]"] { background-color:#2b1c20 !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-[#FFF0F0]"] { background-color:#352127 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-slate-50"] { background-color:#172720 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-gray-100"] { background-color:#20312a !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-emerald-50"] { background-color:#123027 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-emerald-100"] { background-color:#173d30 !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-slate-50"] { background-color:var(--erp-legacy-201a24) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-gray-100"] { background-color:var(--erp-legacy-29232e) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-emerald-50"] { background-color:var(--erp-legacy-221929) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-emerald-100"] { background-color:var(--erp-legacy-2b2034) !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="bg-red-50"] { background-color:#321e23 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[#18352D]"] { color:#e8f2ee !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[#24483E]"] { color:#d3e8de !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[#497F70]"] { color:#9ad4bd !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[#6B8178]"] { color:#a2b7ac !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[#607B72]"] { color:#b1c7bc !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[var(--erp-arb-281d30)]"] { color:var(--erp-legacy-edebef) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[var(--erp-arb-372a42)]"] { color:var(--erp-legacy-ded9e2) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[var(--erp-legacy-7a4e73)]"] { color:#9ad4bd !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[#7F6D7C]"] { color:#a2b7ac !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[var(--erp-arb-786375)]"] { color:#b1c7bc !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-gray-400"] { color:#a0b4a9 !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-gray-500"] { color:#a8bcb2 !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-gray-600"] { color:#bdcfc5 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-gray-700"] { color:#d6e5dc !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-gray-700"] { color:var(--erp-legacy-ded9e2) !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-slate-500"] { color:#a8bcb2 !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-slate-600"] { color:#bdcfc5 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-slate-700"] { color:#d6e5dc !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-slate-900"] { color:#e8f2ee !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-emerald-950"] { color:#d1f4e2 !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-slate-700"] { color:var(--erp-legacy-ded9e2) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-slate-900"] { color:var(--erp-legacy-edebef) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-emerald-950"] { color:var(--erp-legacy-e3dfe6) !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-emerald-800"] { color:#a5e5c6 !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-emerald-700"] { color:#9ad4bd !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-emerald-900"] { color:#c1eed7 !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-emerald-900"] { color:var(--erp-legacy-d8d3dc) !important; }
 :is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-red-600"] { color:#ff9ca6 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[#6D45A8]"] { color:#d6bcff !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[#DDE9E4]"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[#E5ECE9]"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[#D8E7E0]"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[#D5E3DE]"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[#D5E5DC]"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[#BFD3CA]"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-slate-200"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-emerald-100"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-emerald-200"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-red-200"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[#CFE1D8]"] { border-color:#30483d !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) .po-hero { background:linear-gradient(115deg,#101c18 30%,#172720 100%) !important; border-color:#294238 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) .po-panel { background:#101c18 !important; border-color:#294238 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) .po-panel-head { background:linear-gradient(105deg,#172720,#101c18) !important; border-color:#294238 !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) .po-value { color:#e8f2ee !important; } .po-muted { color:#a2b7ac !important; }
-:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="from-[#F3EEFF]"] { --tw-gradient-from:#30233e !important; --tw-gradient-to:rgba(48,35,62,0) !important; --tw-gradient-stops:var(--tw-gradient-from),#243247 !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="text-[var(--erp-arb-6d45a8)]"] { color:var(--erp-legacy-d6bcff) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[var(--erp-tone-e3e0e6)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[var(--erp-tone-e9e7ea)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[var(--erp-tone-e0dce3)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[var(--erp-tone-dcd8e0)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[var(--erp-tone-ddd9e1)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[#BFD3CA]"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-slate-200"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-emerald-100"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-emerald-200"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-red-200"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="border-[var(--erp-tone-d9d3dd)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) .po-hero { background:linear-gradient(115deg,var(--erp-legacy-16121a) 30%,var(--erp-legacy-201a24) 100%) !important; border-color:var(--erp-legacy-362d3e) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) .po-panel { background:var(--erp-legacy-16121a) !important; border-color:var(--erp-legacy-362d3e) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) .po-panel-head { background:linear-gradient(105deg,var(--erp-legacy-201a24),var(--erp-legacy-16121a)) !important; border-color:var(--erp-legacy-362d3e) !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) .po-value { color:var(--erp-legacy-edebef) !important; } .po-muted { color:#a2b7ac !important; }
+:is(.dark .outlet-po-detail, .outlet-po-detail.dark) [class~="from-[var(--erp-arb-f3eeff)]"] { --tw-gradient-from:var(--erp-legacy-30233e) !important; --tw-gradient-to:rgba(48,35,62,0) !important; --tw-gradient-stops:var(--tw-gradient-from),#243247 !important; }
 @media (prefers-color-scheme: dark) {
-.outlet-po-detail [class~="bg-white"] { background-color:#101c18 !important; }
-.outlet-po-detail [class~="bg-[#FAFCFB]"] { background-color:#172720 !important; }
-.outlet-po-detail [class~="bg-[#F2F7F4]"] { background-color:#172720 !important; }
-.outlet-po-detail [class~="bg-[#F0F6F3]"] { background-color:#20362d !important; }
-.outlet-po-detail [class~="bg-[#EAF3EF]"] { background-color:#20362d !important; }
-.outlet-po-detail [class~="bg-[#F5F8F6]"] { background-color:#101c18 !important; }
-.outlet-po-detail [class~="bg-[#F6F8F7]"] { background-color:#101c18 !important; }
-.outlet-po-detail [class~="bg-[#F2F6F4]"] { background-color:#07110e !important; }
+.outlet-po-detail [class~="bg-card"] { background-color:var(--erp-legacy-16121a) !important; }
+.outlet-po-detail [class~="bg-[#FBFBFB]"] { background-color:var(--erp-legacy-201a24) !important; }
+.outlet-po-detail [class~="bg-[var(--erp-panel-tone-f5f3f6)]"] { background-color:var(--erp-legacy-201a24) !important; }
+.outlet-po-detail [class~="bg-[var(--erp-panel-tone-f3f2f4)]"] { background-color:var(--erp-legacy-2c2432) !important; }
+.outlet-po-detail [class~="bg-[var(--erp-panel-tone-efedf0)]"] { background-color:var(--erp-legacy-2c2432) !important; }
+.outlet-po-detail [class~="bg-[var(--erp-panel-tone-f7f6f7)]"] { background-color:var(--erp-legacy-16121a) !important; }
+.outlet-po-detail [class~="bg-[var(--erp-panel-tone-f7f6f8)]"] { background-color:var(--erp-legacy-16121a) !important; }
+.outlet-po-detail [class~="bg-[var(--erp-panel-tone-f4f3f5)]"] { background-color:var(--erp-legacy-0c090f) !important; }
 .outlet-po-detail [class~="bg-[#FFF8F8]"] { background-color:#2b1c20 !important; }
 .outlet-po-detail [class~="bg-[#FFF0F0]"] { background-color:#352127 !important; }
-.outlet-po-detail [class~="bg-slate-50"] { background-color:#172720 !important; }
-.outlet-po-detail [class~="bg-gray-100"] { background-color:#20312a !important; }
-.outlet-po-detail [class~="bg-emerald-50"] { background-color:#123027 !important; }
-.outlet-po-detail [class~="bg-emerald-100"] { background-color:#173d30 !important; }
+.outlet-po-detail [class~="bg-slate-50"] { background-color:var(--erp-legacy-201a24) !important; }
+.outlet-po-detail [class~="bg-gray-100"] { background-color:var(--erp-legacy-29232e) !important; }
+.outlet-po-detail [class~="bg-emerald-50"] { background-color:var(--erp-legacy-221929) !important; }
+.outlet-po-detail [class~="bg-emerald-100"] { background-color:var(--erp-legacy-2b2034) !important; }
 .outlet-po-detail [class~="bg-red-50"] { background-color:#321e23 !important; }
-.outlet-po-detail [class~="text-[#18352D]"] { color:#e8f2ee !important; }
-.outlet-po-detail [class~="text-[#24483E]"] { color:#d3e8de !important; }
-.outlet-po-detail [class~="text-[#497F70]"] { color:#9ad4bd !important; }
-.outlet-po-detail [class~="text-[#6B8178]"] { color:#a2b7ac !important; }
-.outlet-po-detail [class~="text-[#607B72]"] { color:#b1c7bc !important; }
+.outlet-po-detail [class~="text-[var(--erp-arb-281d30)]"] { color:var(--erp-legacy-edebef) !important; }
+.outlet-po-detail [class~="text-[var(--erp-arb-372a42)]"] { color:var(--erp-legacy-ded9e2) !important; }
+.outlet-po-detail [class~="text-[var(--erp-legacy-7a4e73)]"] { color:#9ad4bd !important; }
+.outlet-po-detail [class~="text-[#7F6D7C]"] { color:#a2b7ac !important; }
+.outlet-po-detail [class~="text-[var(--erp-arb-786375)]"] { color:#b1c7bc !important; }
 .outlet-po-detail [class~="text-gray-400"] { color:#a0b4a9 !important; }
 .outlet-po-detail [class~="text-gray-500"] { color:#a8bcb2 !important; }
 .outlet-po-detail [class~="text-gray-600"] { color:#bdcfc5 !important; }
-.outlet-po-detail [class~="text-gray-700"] { color:#d6e5dc !important; }
+.outlet-po-detail [class~="text-gray-700"] { color:var(--erp-legacy-ded9e2) !important; }
 .outlet-po-detail [class~="text-slate-500"] { color:#a8bcb2 !important; }
 .outlet-po-detail [class~="text-slate-600"] { color:#bdcfc5 !important; }
-.outlet-po-detail [class~="text-slate-700"] { color:#d6e5dc !important; }
-.outlet-po-detail [class~="text-slate-900"] { color:#e8f2ee !important; }
-.outlet-po-detail [class~="text-emerald-950"] { color:#d1f4e2 !important; }
+.outlet-po-detail [class~="text-slate-700"] { color:var(--erp-legacy-ded9e2) !important; }
+.outlet-po-detail [class~="text-slate-900"] { color:var(--erp-legacy-edebef) !important; }
+.outlet-po-detail [class~="text-emerald-950"] { color:var(--erp-legacy-e3dfe6) !important; }
 .outlet-po-detail [class~="text-emerald-800"] { color:#a5e5c6 !important; }
 .outlet-po-detail [class~="text-emerald-700"] { color:#9ad4bd !important; }
-.outlet-po-detail [class~="text-emerald-900"] { color:#c1eed7 !important; }
+.outlet-po-detail [class~="text-emerald-900"] { color:var(--erp-legacy-d8d3dc) !important; }
 .outlet-po-detail [class~="text-red-600"] { color:#ff9ca6 !important; }
-.outlet-po-detail [class~="text-[#6D45A8]"] { color:#d6bcff !important; }
-.outlet-po-detail [class~="border-[#DDE9E4]"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-[#E5ECE9]"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-[#D8E7E0]"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-[#D5E3DE]"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-[#D5E5DC]"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-[#BFD3CA]"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-slate-200"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-emerald-100"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-emerald-200"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-red-200"] { border-color:#30483d !important; }
-.outlet-po-detail [class~="border-[#CFE1D8]"] { border-color:#30483d !important; }
-.outlet-po-detail .po-hero { background:linear-gradient(115deg,#101c18 30%,#172720 100%) !important; border-color:#294238 !important; }
-.outlet-po-detail .po-panel { background:#101c18 !important; border-color:#294238 !important; }
-.outlet-po-detail .po-panel-head { background:linear-gradient(105deg,#172720,#101c18) !important; border-color:#294238 !important; }
-.outlet-po-detail .po-value { color:#e8f2ee !important; } .po-muted { color:#a2b7ac !important; }
-.outlet-po-detail [class~="from-[#F3EEFF]"] { --tw-gradient-from:#30233e !important; --tw-gradient-to:rgba(48,35,62,0) !important; --tw-gradient-stops:var(--tw-gradient-from),#243247 !important; }
-.outlet-po-detail { --po-panel:#101c18; --po-soft:#172720; --po-line:#294238; --po-text:#e8f2ee; --po-muted:#a2b7ac; --po-accent:#80c6ad; background-color:#07110e !important; color:#e8f2ee !important; color-scheme:dark; }
+.outlet-po-detail [class~="text-[var(--erp-arb-6d45a8)]"] { color:var(--erp-legacy-d6bcff) !important; }
+.outlet-po-detail [class~="border-[var(--erp-tone-e3e0e6)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-[var(--erp-tone-e9e7ea)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-[var(--erp-tone-e0dce3)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-[var(--erp-tone-dcd8e0)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-[var(--erp-tone-ddd9e1)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-[#BFD3CA]"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-slate-200"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-emerald-100"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-emerald-200"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-red-200"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail [class~="border-[var(--erp-tone-d9d3dd)]"] { border-color:var(--erp-legacy-3d3444) !important; }
+.outlet-po-detail .po-hero { background:linear-gradient(115deg,var(--erp-legacy-16121a) 30%,var(--erp-legacy-201a24) 100%) !important; border-color:var(--erp-legacy-362d3e) !important; }
+.outlet-po-detail .po-panel { background:var(--erp-legacy-16121a) !important; border-color:var(--erp-legacy-362d3e) !important; }
+.outlet-po-detail .po-panel-head { background:linear-gradient(105deg,var(--erp-legacy-201a24),var(--erp-legacy-16121a)) !important; border-color:var(--erp-legacy-362d3e) !important; }
+.outlet-po-detail .po-value { color:var(--erp-legacy-edebef) !important; } .po-muted { color:#a2b7ac !important; }
+.outlet-po-detail [class~="from-[var(--erp-arb-f3eeff)]"] { --tw-gradient-from:var(--erp-legacy-30233e) !important; --tw-gradient-to:rgba(48,35,62,0) !important; --tw-gradient-stops:var(--tw-gradient-from),#243247 !important; }
+.outlet-po-detail { --po-panel:var(--erp-legacy-16121a); --po-soft:var(--erp-legacy-201a24); --po-line:var(--erp-legacy-362d3e); --po-text:var(--erp-legacy-edebef); --po-muted:#a2b7ac; --po-accent:#80c6ad; background-color:var(--erp-legacy-0c090f) !important; color:var(--erp-legacy-edebef) !important; color-scheme:dark; }
 }
       `}</style>
       {isPaidTransaction && (
@@ -3031,10 +3031,10 @@ export default function PurchaseOutletDetailPage() {
         </div>
       )}
 
-      <div className="h-1 w-full bg-gradient-to-r from-[#183A31] via-[#5FA18E] to-[#8EB8A9]" />
+      <div className="h-1 w-full bg-gradient-to-r from-[var(--erp-tone-2a1f33)] via-[#5FA18E] to-[#8EB8A9]" />
       <div className="relative z-10 mx-auto max-w-[1680px] p-4 sm:p-6 lg:p-8">
         <div className="mb-5">
-          <button type="button" onClick={() => router.push("/outlet/purchase")} className="inline-flex items-center gap-2 rounded-xl border border-[#D5E3DE] bg-white px-4 py-2.5 text-sm font-bold text-[#24483E] shadow-sm transition hover:bg-[#EAF3EF] dark:border-[#29483F] dark:bg-[#14221E] dark:text-[#D9E9E3]">
+          <button type="button" onClick={() => router.push("/outlet/purchase")} className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dcd8e0)] bg-card px-4 py-2.5 text-sm font-bold text-[var(--erp-arb-372a42)] shadow-sm transition hover:bg-[var(--erp-panel-tone-efedf0)] dark:border-[var(--erp-tone-3a2e43)] dark:bg-[var(--erp-tone-1c1620)] dark:text-[var(--erp-arb-e1dde5)]">
             <ArrowLeft size={17} /> Kembali ke daftar PO
           </button>
         </div>
@@ -3046,9 +3046,9 @@ export default function PurchaseOutletDetailPage() {
         <div className="po-hero mb-6 overflow-hidden rounded-[28px] border">
           <div className="relative overflow-hidden px-5 py-6 md:px-7">
 
-            <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#497F70]/5" />
+            <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--erp-tone-7a4e73)]/5" />
 
-            <div className="pointer-events-none absolute -bottom-32 right-20 h-64 w-64 rounded-full bg-[#497F70]/5" />
+            <div className="pointer-events-none absolute -bottom-32 right-20 h-64 w-64 rounded-full bg-[var(--erp-tone-7a4e73)]/5" />
 
             <div className="relative flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
 
@@ -3061,14 +3061,14 @@ export default function PurchaseOutletDetailPage() {
                       "/outlet/purchase"
                     )
                   }
-                  className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#DDE9E4] bg-[#FAFCFB] text-gray-500 transition hover:border-[#BFD3CA] hover:bg-[#F0F6F3] hover:text-[#18352D]"
+                  className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] text-gray-500 transition hover:border-[#BFD3CA] hover:bg-[var(--erp-panel-tone-f3f2f4)] hover:text-[var(--erp-arb-281d30)]"
                 >
                   <ArrowLeft
                     size={19}
                   />
                 </button>
 
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#497F70] text-white shadow-lg shadow-[#497F70]/20">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)] text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/20">
                   <Receipt
                     size={22}
                   />
@@ -3081,7 +3081,7 @@ export default function PurchaseOutletDetailPage() {
                     {isPaidTransaction && (
                       <span className="inline-flex rotate-[-8deg] items-center rounded border-2 border-red-500/60 px-2 py-0.5 text-xs font-black tracking-widest text-red-600/70 dark:border-red-400/60 dark:text-red-400">PAID</span>
                     )}
-                    <span className="rounded-full bg-[#EAF3EF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#497F70]">
+                    <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--erp-legacy-7a4e73)]">
                       Purchase Outlet
                     </span>
 
@@ -3097,7 +3097,7 @@ export default function PurchaseOutletDetailPage() {
 
                     {changedPriceCount >
                       0 && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8C7F5] bg-gradient-to-r from-[#F3EEFF] to-[#EAF3FF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6D45A8]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-arb-d8c7f5)] bg-gradient-to-r from-[var(--erp-arb-f3eeff)] to-[#EAF3FF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--erp-arb-6d45a8)]">
                         <AlertTriangle
                           size={12}
                         />
@@ -3121,32 +3121,32 @@ export default function PurchaseOutletDetailPage() {
 
               <div className="grid grid-cols-2 gap-3 sm:flex">
 
-                <div className="rounded-2xl border border-[#E5ECE9] bg-[#FAFCFB] px-4 py-3">
+                <div className="rounded-2xl border border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB] px-4 py-3">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                     Items
                   </p>
 
-                  <p className="mt-1 text-lg font-black text-[#18352D]">
+                  <p className="mt-1 text-lg font-black text-[var(--erp-arb-281d30)]">
                     {items.length}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5ECE9] bg-[#FAFCFB] px-4 py-3">
+                <div className="rounded-2xl border border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB] px-4 py-3">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                     Total Qty
                   </p>
 
-                  <p className="mt-1 text-lg font-black text-[#18352D]">
+                  <p className="mt-1 text-lg font-black text-[var(--erp-arb-281d30)]">
                     {totalQty}
                   </p>
                 </div>
 
-                <div className="col-span-2 rounded-2xl border border-[#D8E7E0] bg-[#F2F7F4] px-5 py-3 sm:col-span-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B8178]">
+                <div className="col-span-2 rounded-2xl border border-[var(--erp-tone-e0dce3)] bg-[var(--erp-panel-tone-f5f3f6)] px-5 py-3 sm:col-span-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#7F6D7C]">
                     Grand Total
                   </p>
 
-                  <p className="mt-1 text-lg font-black text-[#497F70]">
+                  <p className="mt-1 text-lg font-black text-[var(--erp-legacy-7a4e73)]">
                     Rp{" "}
                     {formatRupiah(
                       total
@@ -3199,7 +3199,7 @@ export default function PurchaseOutletDetailPage() {
                   items.length === 0 ||
                   copyingWhatsApp
                 }
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 title="Salin pesan WhatsApp"
               >
                 {copyingWhatsApp ? (
@@ -3270,9 +3270,8 @@ export default function PurchaseOutletDetailPage() {
               )}
 
               {!isFinance &&
-                ["DRAFT", "APPROVED"].includes(
-                  String(purchase.status || "").trim().toUpperCase()
-                ) && (
+                (String(purchase.status || "").trim().toUpperCase() === "DRAFT" ||
+                  (!isOutletUser && String(purchase.status || "").trim().toUpperCase() === "APPROVED")) && (
                 <button
                   type="button"
                   onClick={() => router.push(`/outlet/purchase/${id}/edit`)}
@@ -3285,9 +3284,8 @@ export default function PurchaseOutletDetailPage() {
               )}
 
               {!isFinance &&
-                ["DRAFT", "APPROVED"].includes(
-                  String(purchase.status || "").trim().toUpperCase()
-                ) && (
+                (String(purchase.status || "").trim().toUpperCase() === "DRAFT" ||
+                  (!isOutletUser && String(purchase.status || "").trim().toUpperCase() === "APPROVED")) && (
                 <button
                   type="button"
                   onClick={
@@ -3329,7 +3327,7 @@ export default function PurchaseOutletDetailPage() {
         {/* Reference layout: document metrics and full-width status progress. */}
         <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
           {[
-            { label: "Jumlah Barang", value: String(items.length), caption: "Item dalam PO", icon: Package, tone: "#3e806d" },
+            { label: "Jumlah Barang", value: String(items.length), caption: "Item dalam PO", icon: Package, tone: "#794571" },
             { label: "Total Qty", value: String(totalQty), caption: "Kuantitas pesanan", icon: ShoppingCart, tone: "#b47736" },
             { label: "Metode Bayar", value: purchase.paymentMethod || "-", caption: "Pembayaran", icon: CreditCard, tone: "#5279a1" },
             { label: "Nilai Purchase", value: `Rp ${formatRupiah(total)}`, caption: "Grand total PO", icon: Receipt, tone: "#7956a4" },
@@ -3357,7 +3355,7 @@ export default function PurchaseOutletDetailPage() {
                 return (
                   <div key={step} className="relative flex flex-1 flex-col items-center gap-2">
                     {index < steps.length - 1 && <span className={`absolute left-1/2 top-5 h-0.5 w-full ${current > index ? "bg-[#5FA18E]" : "bg-[#8BA99C]/30"}`} />}
-                    <span className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 ${active ? "border-[#3E806D] bg-[#3E806D] text-white" : "border-[#8BA99C]/40 bg-[#EAF3EF] text-[#607B72] dark:bg-[#172720]"}`}>{current > index ? <Check size={18} /> : <span className="text-sm font-black">{index + 1}</span>}</span>
+                    <span className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 ${active ? "border-[var(--erp-tone-794571)] bg-[var(--erp-tone-794571)] text-white" : "border-[#8BA99C]/40 bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-arb-786375)] dark:bg-[var(--erp-tone-201a24)]"}`}>{current > index ? <Check size={18} /> : <span className="text-sm font-black">{index + 1}</span>}</span>
                     <span className={`text-xs font-black ${active ? "po-value" : "po-muted"}`}>{step}</span>
                   </div>
                 );
@@ -3452,7 +3450,7 @@ export default function PurchaseOutletDetailPage() {
             </section>
 
             {remarks.trim() && (
-              <section className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm dark:border-emerald-950 dark:bg-slate-900 md:p-7">
+              <section className="rounded-3xl border border-emerald-100 bg-card p-5 shadow-sm dark:border-emerald-950 dark:bg-slate-900 md:p-7">
                 <div className="mb-3 flex items-center gap-2 text-emerald-800 dark:text-emerald-300"><MessageSquare size={19} /><h2 className="font-bold">Keterangan PO</h2></div>
                 <p className="whitespace-pre-wrap text-sm leading-6 text-slate-600 dark:text-slate-300">{remarks}</p>
               </section>
@@ -4907,7 +4905,7 @@ function PurchaseOutletCommentSection({
         return (
           <span
             key={index}
-            className="rounded-md bg-[#EAF3EF] px-1.5 py-0.5 font-semibold text-[#497F70]"
+            className="rounded-md bg-[var(--erp-panel-tone-efedf0)] px-1.5 py-0.5 font-semibold text-[var(--erp-legacy-7a4e73)]"
           >
             {part}
           </span>
@@ -5114,12 +5112,12 @@ function PurchaseOutletCommentSection({
 
   if (loading) {
     return (
-      <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+      <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
         <div className="flex min-h-[400px] items-center justify-center">
           <div className="flex items-center gap-3 text-gray-500">
             <RefreshCw
               size={22}
-              className="animate-spin text-[#497F70]"
+              className="animate-spin text-[var(--erp-legacy-7a4e73)]"
             />
 
             Memuat komentar Purchase Outlet...
@@ -5142,14 +5140,14 @@ function PurchaseOutletCommentSection({
   // =====================================================
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-emerald-200/80 bg-white shadow-[0_8px_30px_rgba(16,65,48,0.07)] dark:border-emerald-900/70 dark:bg-[#10221d] dark:shadow-black/20">
+    <div className="overflow-hidden rounded-3xl border border-emerald-200/80 bg-card shadow-[0_8px_30px_rgba(16,65,48,0.07)] dark:border-emerald-900/70 dark:bg-[var(--erp-tone-1a131f)] dark:shadow-black/20">
   {/* HEADER */}
 
-  <div className="flex items-center justify-between gap-3 border-b border-emerald-100 bg-gradient-to-r from-emerald-50 via-white to-white px-5 py-5 dark:border-emerald-900/60 dark:from-[#16382e] dark:via-[#122920] dark:to-[#10221d] sm:px-6">
+  <div className="flex items-center justify-between gap-3 border-b border-emerald-100 bg-gradient-to-r from-emerald-50 via-white to-white px-5 py-5 dark:border-emerald-900/60 dark:from-[var(--erp-tone-281e30)] dark:via-[var(--erp-tone-1e1625)] dark:to-[var(--erp-tone-1a131f)] sm:px-6">
     <div className="flex items-center gap-3">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-md shadow-emerald-700/20"><MessageSquare size={21} /></div>
       <div>
-      <h2 className="text-lg font-bold tracking-tight text-[#18352D] dark:text-emerald-100">
+      <h2 className="text-lg font-bold tracking-tight text-[var(--erp-arb-281d30)] dark:text-emerald-100">
         Comment / Diskusi
       </h2>
 
@@ -5165,7 +5163,7 @@ function PurchaseOutletCommentSection({
         void loadData()
       }
       disabled={loading}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DDE9E4] dark:border-emerald-900 bg-white dark:bg-[#142820] text-gray-500 dark:text-slate-400 transition hover:bg-[#F5F8F6] disabled:opacity-50"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--erp-tone-e3e0e6)] dark:border-emerald-900 bg-card dark:bg-[var(--erp-tone-1f1725)] text-gray-500 dark:text-slate-400 transition hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:opacity-50"
       title="Refresh komentar"
     >
       <RefreshCw
@@ -5183,11 +5181,11 @@ function PurchaseOutletCommentSection({
       COMMENT LIST
   ================================================= */}
 
-  <div className="max-h-[520px] overflow-y-auto bg-[#f6f9f7] px-4 py-5 dark:bg-[#0c1915] sm:px-6">
+  <div className="max-h-[520px] overflow-y-auto bg-[var(--erp-panel-tone-f8f7f8)] px-4 py-5 dark:bg-[var(--erp-tone-130e17)] sm:px-6">
     {comments.length ===
     0 ? (
       <div className="flex flex-col items-center justify-center py-16 text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F0F6F3] text-[#497F70] dark:text-emerald-300">
+        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--erp-panel-tone-f3f2f4)] text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300">
           <MessageSquare
             size={25}
           />
@@ -5232,7 +5230,7 @@ function PurchaseOutletCommentSection({
                 key={
                   item.id
                 }
-                className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-[0_2px_8px_rgba(16,65,48,0.04)] transition hover:border-emerald-300 hover:shadow-md dark:border-emerald-900/70 dark:bg-[#142820] dark:hover:border-emerald-700 sm:p-5"
+                className="rounded-2xl border border-emerald-100 bg-card p-4 shadow-[0_2px_8px_rgba(16,65,48,0.04)] transition hover:border-emerald-300 hover:shadow-md dark:border-emerald-900/70 dark:bg-[var(--erp-tone-1f1725)] dark:hover:border-emerald-700 sm:p-5"
               >
                 {/* USER HEADER */}
 
@@ -5240,7 +5238,7 @@ function PurchaseOutletCommentSection({
                   <div className="flex min-w-0 items-center gap-3">
                     {/* AVATAR */}
 
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#497F70] text-sm font-bold text-white shadow-sm">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--erp-tone-7a4e73)] text-sm font-bold text-white shadow-sm">
                       {item.user?.fullname
                         ?.charAt(
                           0
@@ -5253,7 +5251,7 @@ function PurchaseOutletCommentSection({
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-sm font-semibold text-[#18352D] dark:text-emerald-100">
+                        <p className="truncate text-sm font-semibold text-[var(--erp-arb-281d30)] dark:text-emerald-100">
                           {
                             item
                               .user
@@ -5264,7 +5262,7 @@ function PurchaseOutletCommentSection({
                         {/* OWN COMMENT BADGE */}
 
                         {isOwnComment && (
-                          <span className="inline-flex items-center rounded-full border border-[#D5E5DC] dark:border-emerald-800 bg-[#EAF3EF] dark:bg-emerald-950 px-2 py-0.5 text-[10px] font-semibold text-[#497F70] dark:text-emerald-300">
+                          <span className="inline-flex items-center rounded-full border border-[var(--erp-tone-ddd9e1)] dark:border-emerald-800 bg-[var(--erp-panel-tone-efedf0)] dark:bg-emerald-950 px-2 py-0.5 text-[10px] font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300">
                             Anda
                           </span>
                         )}
@@ -5348,7 +5346,7 @@ function PurchaseOutletCommentSection({
 
                 {/* COMMENT */}
 
-                <div className="mt-3 rounded-xl border border-emerald-50 bg-[#f6f9f7] px-4 py-3 text-sm leading-6 text-gray-700 whitespace-pre-wrap dark:border-emerald-900/50 dark:bg-[#0e1e18] dark:text-slate-200">
+                <div className="mt-3 rounded-xl border border-emerald-50 bg-[var(--erp-panel-tone-f8f7f8)] px-4 py-3 text-sm leading-6 text-gray-700 whitespace-pre-wrap dark:border-emerald-900/50 dark:bg-[var(--erp-tone-17111b)] dark:text-slate-200">
                   {renderCommentText(
                     item
                   )}
@@ -5372,7 +5370,7 @@ function PurchaseOutletCommentSection({
                         href={photoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#D5E5DC] dark:border-emerald-800 bg-white dark:bg-[#142820] px-3 py-2 text-xs font-semibold text-[#497F70] dark:text-emerald-300 transition hover:bg-[#F2F7F4]"
+                        className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] dark:border-emerald-800 bg-card dark:bg-[var(--erp-tone-1f1725)] px-3 py-2 text-xs font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300 transition hover:bg-[var(--erp-panel-tone-f5f3f6)]"
                       >
                         <FileText size={15} />
                         Lihat lampiran
@@ -5389,7 +5387,7 @@ function PurchaseOutletCommentSection({
                           name: "Foto komentar",
                         })
                       }
-                      className="group mt-3 block w-fit max-w-full overflow-hidden rounded-2xl border border-[#DDE9E4] dark:border-emerald-900 bg-white dark:bg-[#142820] text-left shadow-sm transition hover:border-[#BFD3CA] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#497F70] focus:ring-offset-2"
+                      className="group mt-3 block w-fit max-w-full overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-emerald-900 bg-card dark:bg-[var(--erp-tone-1f1725)] text-left shadow-sm transition hover:border-[#BFD3CA] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)] focus:ring-offset-2"
                       title="Lihat foto komentar"
                       aria-label="Buka foto komentar dalam modal"
                     >
@@ -5431,7 +5429,7 @@ function PurchaseOutletCommentSection({
                             key={
                               mention.id
                             }
-                            className="inline-flex items-center gap-1 rounded-full border border-[#D5E5DC] dark:border-emerald-800 bg-[#EAF3EF] dark:bg-emerald-950 px-2.5 py-1 text-[11px] font-medium text-[#497F70] dark:text-emerald-300"
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--erp-tone-ddd9e1)] dark:border-emerald-800 bg-[var(--erp-panel-tone-efedf0)] dark:bg-emerald-950 px-2.5 py-1 text-[11px] font-medium text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300"
                           >
                             <AtSign
                               size={
@@ -5461,7 +5459,7 @@ function PurchaseOutletCommentSection({
       INPUT
   ================================================= */}
 
-  <div className="border-t border-emerald-100 bg-white p-5 dark:border-emerald-900/60 dark:bg-[#10221d] sm:px-6">
+  <div className="border-t border-emerald-100 bg-card p-5 dark:border-emerald-900/60 dark:bg-[var(--erp-tone-1a131f)] sm:px-6">
     <label className="mb-2 block text-sm font-semibold text-gray-700 dark:text-slate-200">
       Tambahkan Komentar
     </label>
@@ -5475,18 +5473,18 @@ function PurchaseOutletCommentSection({
     />
 
     {commentPhoto && (
-      <div className="mb-3 flex items-start gap-3 rounded-xl border border-[#D5E5DC] dark:border-emerald-800 bg-white dark:bg-[#142820] p-3">
+      <div className="mb-3 flex items-start gap-3 rounded-xl border border-[var(--erp-tone-ddd9e1)] dark:border-emerald-800 bg-card dark:bg-[var(--erp-tone-1f1725)] p-3">
         <button
           type="button"
           onClick={() => setSelectedPhoto(commentPhoto)}
-          className="block h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-[#DDE9E4] dark:border-emerald-900 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#497F70] focus:ring-offset-2"
+          className="block h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-[var(--erp-tone-e3e0e6)] dark:border-emerald-900 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)] focus:ring-offset-2"
           title="Perbesar foto"
           aria-label="Lihat foto yang akan dikirim"
         >
           <img src={commentPhoto.url} alt="Foto komentar yang akan dikirim" className="h-full w-full object-cover" />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-[#18352D] dark:text-emerald-100">Foto terlampir</p>
+          <p className="text-xs font-semibold text-[var(--erp-arb-281d30)] dark:text-emerald-100">Foto terlampir</p>
           <p className="mt-1 truncate text-xs text-gray-500 dark:text-slate-400">{commentPhoto.name}</p>
           <button type="button" onClick={() => { setCommentPhoto(null); if (commentPhotoInputRef.current) commentPhotoInputRef.current.value = ""; }} disabled={sending} className="mt-2 text-xs font-semibold text-red-600 disabled:opacity-50">Hapus foto</button>
         </div>
@@ -5508,7 +5506,7 @@ function PurchaseOutletCommentSection({
               key={
                 mention.id
               }
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#CFE1D8] bg-[#EAF3EF] dark:bg-emerald-950 px-2.5 py-1 text-xs font-medium text-[#497F70] dark:text-emerald-300"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-d9d3dd)] bg-[var(--erp-panel-tone-efedf0)] dark:bg-emerald-950 px-2.5 py-1 text-xs font-medium text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300"
             >
               <AtSign
                 size={12}
@@ -5525,7 +5523,7 @@ function PurchaseOutletCommentSection({
                     mention
                   )
                 }
-                className="ml-0.5 rounded-full p-0.5 text-[#497F70] dark:text-emerald-300 transition hover:bg-[#D8EAE2]"
+                className="ml-0.5 rounded-full p-0.5 text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300 transition hover:bg-[var(--erp-panel-tone-e1dde5)]"
                 title={`Hapus mention ${mention.fullname}`}
               >
                 <X
@@ -5569,7 +5567,7 @@ function PurchaseOutletCommentSection({
           rows={3}
           maxLength={2000}
           placeholder="Tulis komentar... ketik @ untuk mention user"
-          className="w-full resize-none rounded-2xl border border-emerald-200 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 dark:border-emerald-800 dark:bg-[#0c1915] dark:text-slate-100 dark:placeholder:text-slate-400 outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10 disabled:bg-gray-100"
+          className="w-full resize-none rounded-2xl border border-emerald-200 bg-card px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 dark:border-emerald-800 dark:bg-[var(--erp-tone-130e17)] dark:text-slate-100 dark:placeholder:text-slate-400 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:bg-gray-100"
         />
 
         {/* =================================================
@@ -5577,17 +5575,17 @@ function PurchaseOutletCommentSection({
         ================================================= */}
 
         {showMentionDropdown && (
-          <div className="absolute bottom-full left-0 z-[10020] mb-2 w-full max-w-[380px] overflow-hidden rounded-2xl border border-[#DDE9E4] dark:border-emerald-900 bg-white dark:bg-[#142820] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#E5ECE9] dark:border-emerald-900 bg-[#FAFCFB] dark:bg-[#142820] px-4 py-3">
+          <div className="absolute bottom-full left-0 z-[10020] mb-2 w-full max-w-[380px] overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-emerald-900 bg-card dark:bg-[var(--erp-tone-1f1725)] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--erp-tone-e9e7ea)] dark:border-emerald-900 bg-[#FBFBFB] dark:bg-[var(--erp-tone-1f1725)] px-4 py-3">
               <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] dark:bg-emerald-950 text-[#497F70] dark:text-emerald-300">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] dark:bg-emerald-950 text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300">
                   <AtSign
                     size={14}
                   />
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold text-[#18352D] dark:text-emerald-100">
+                  <p className="text-xs font-semibold text-[var(--erp-arb-281d30)] dark:text-emerald-100">
                     Mention User
                   </p>
 
@@ -5598,7 +5596,7 @@ function PurchaseOutletCommentSection({
               </div>
 
               {mentionQuery && (
-                <span className="rounded-full bg-[#F0F6F3] px-2 py-1 text-[10px] font-medium text-[#497F70] dark:text-emerald-300">
+                <span className="rounded-full bg-[var(--erp-panel-tone-f3f2f4)] px-2 py-1 text-[10px] font-medium text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300">
                   @{mentionQuery}
                 </span>
               )}
@@ -5608,7 +5606,7 @@ function PurchaseOutletCommentSection({
               <div className="flex items-center justify-center px-4 py-6 text-xs text-gray-500 dark:text-slate-400">
                 <RefreshCw
                   size={14}
-                  className="mr-2 animate-spin text-[#497F70] dark:text-emerald-300"
+                  className="mr-2 animate-spin text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300"
                 />
                 Memuat user...
               </div>
@@ -5652,11 +5650,11 @@ function PurchaseOutletCommentSection({
                       className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
                         index ===
                         activeMentionIndex
-                          ? "bg-[#EAF3EF]"
-                          : "hover:bg-[#F5F8F6]"
+                          ? "bg-[var(--erp-panel-tone-efedf0)]"
+                          : "hover:bg-[var(--erp-panel-tone-f7f6f7)]"
                       }`}
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#497F70] text-xs font-bold text-white">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--erp-tone-7a4e73)] text-xs font-bold text-white">
                         {user.fullname
                           ?.charAt(
                             0
@@ -5666,7 +5664,7 @@ function PurchaseOutletCommentSection({
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-[#18352D] dark:text-emerald-100">
+                        <p className="truncate text-sm font-semibold text-[var(--erp-arb-281d30)] dark:text-emerald-100">
                           {
                             user.fullname
                           }
@@ -5689,7 +5687,7 @@ function PurchaseOutletCommentSection({
                           size={
                             16
                           }
-                          className="shrink-0 text-[#497F70] dark:text-emerald-300"
+                          className="shrink-0 text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300"
                         />
                       )}
                     </button>
@@ -5698,7 +5696,7 @@ function PurchaseOutletCommentSection({
               </div>
             )}
 
-            <div className="border-t border-[#E5ECE9] dark:border-emerald-900 bg-[#FAFCFB] dark:bg-[#142820] px-4 py-2">
+            <div className="border-t border-[var(--erp-tone-e9e7ea)] dark:border-emerald-900 bg-[#FBFBFB] dark:bg-[var(--erp-tone-1f1725)] px-4 py-2">
               <p className="text-[10px] text-gray-400 dark:text-slate-400">
                 ↑ ↓ navigasi · Enter pilih · Esc tutup
               </p>
@@ -5722,7 +5720,7 @@ function PurchaseOutletCommentSection({
         type="button"
         onClick={() => commentPhotoInputRef.current?.click()}
         disabled={sending || commentPhotoLoading}
-        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] dark:border-emerald-800 bg-white dark:bg-[#142820] px-3 text-sm font-semibold text-[#497F70] dark:text-emerald-300 transition hover:bg-[#F2F7F4] disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] dark:border-emerald-800 bg-card dark:bg-[var(--erp-tone-1f1725)] px-3 text-sm font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300 transition hover:bg-[var(--erp-panel-tone-f5f3f6)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {commentPhotoLoading ? <RefreshCw size={16} className="animate-spin" /> : <ImagePlus size={16} />}
         {commentPhotoLoading ? "Memproses..." : "Foto"}
@@ -5737,7 +5735,7 @@ function PurchaseOutletCommentSection({
           commentPhotoLoading ||
           (!comment.trim() && !commentPhoto)
         }
-        className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#497F70] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3D6D60] disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--erp-tone-574565)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {sending ? (
           <>
@@ -5811,7 +5809,7 @@ function PurchaseOutletCommentSection({
           <button
             type="button"
             onClick={() => setSelectedPhoto(null)}
-            className="rounded-xl bg-[#497F70] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#3D6D60]"
+            className="rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--erp-tone-574565)]"
           >
             Selesai
           </button>

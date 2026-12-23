@@ -123,11 +123,11 @@ async function printReceipt(doc: Waste) {
       <head>
         <title>Menyiapkan Struk ${String(doc.number).replace(/[<>&"]/g, "")}</title>
         <style>
-          body{margin:0;background:#eef2ef;color:#18352d;font:13px Arial,sans-serif}
+          body{margin:0;background:#eef2ef;color:var(--erp-legacy-281d30);font:13px Arial,sans-serif}
           .wrap{max-width:360px;margin:36px auto;padding:22px;background:white;border-radius:14px;text-align:center;box-shadow:0 8px 32px #18352d18}
-          .spin{width:24px;height:24px;margin:0 auto 14px;border:3px solid #dce8e0;border-top-color:#497f70;border-radius:50%;animation:s .8s linear infinite}
+          .spin{width:24px;height:24px;margin:0 auto 14px;border:3px solid var(--erp-legacy-e2dfe5);border-top-color:var(--erp-legacy-7a4e73);border-radius:50%;animation:s .8s linear infinite}
           @keyframes s{to{transform:rotate(360deg)}}
-          p{color:#64756b;font-size:12px}
+          p{color:#736671;font-size:12px}
         </style>
       </head>
       <body><div class="wrap"><div class="spin"></div><b>Menyiapkan struk Waste Pusat</b><p>PDF thermal 80 mm sedang dibuat...</p></div></body>
@@ -576,15 +576,15 @@ export default function WastePusatPage() {
   return (
     <main className="min-h-screen bg-[#F3F7F4] p-4 md:p-7">
       <div className="mx-auto max-w-[1600px] space-y-6">
-        <section className="relative overflow-hidden rounded-[28px] border border-white bg-white p-6 shadow-sm md:p-8">
+        <section className="relative overflow-hidden rounded-[28px] border border-white bg-card p-6 shadow-sm md:p-8">
           <div className="absolute -right-10 -top-24 h-72 w-72 rounded-full bg-emerald-100/70 blur-3xl" />
           <div className="relative flex flex-col justify-between gap-5 md:flex-row md:items-center">
             <div>
-              <div className="mb-3 text-[10px] font-black tracking-[.24em] text-[#497F70]">
+              <div className="mb-3 text-[10px] font-black tracking-[.24em] text-[var(--erp-legacy-7a4e73)]">
                 PT. MITRA GARAM BOGATAMA • CENTRAL WAREHOUSE
               </div>
-              <h1 className="flex items-center gap-3 text-3xl font-black tracking-tight text-[#18352D]">
-                <span className="rounded-2xl bg-[#E5F0EA] p-3 text-[#497F70]">
+              <h1 className="flex items-center gap-3 text-3xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
+                <span className="rounded-2xl bg-[var(--erp-panel-tone-ebe8ed)] p-3 text-[var(--erp-legacy-7a4e73)]">
                   <Trash2 size={25} />
                 </span>
                 Waste Pusat
@@ -600,7 +600,7 @@ export default function WastePusatPage() {
                   reset();
                   setShowCreate(true);
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#183F32] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/10 hover:bg-[#275B48]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-2d2136)] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/10 hover:bg-[var(--erp-tone-433151)]"
               >
                 <Plus size={17} /> Buat Dokumen Waste
               </button>
@@ -637,21 +637,21 @@ export default function WastePusatPage() {
           ].map((x) => (
             <div
               key={x.l}
-              className="rounded-2xl border border-white bg-white p-5 shadow-sm"
+              className="rounded-2xl border border-white bg-card p-5 shadow-sm"
             >
               <span
                 className={`rounded-lg px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider ${x.bg} ${x.c}`}
               >
                 {x.l}
               </span>
-              <div className="mt-4 text-2xl font-black tracking-tight text-[#1F332B]">
+              <div className="mt-4 text-2xl font-black tracking-tight text-[var(--erp-arb-2a2230)]">
                 {x.v}
               </div>
             </div>
           ))}
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-[#DCE7E0] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card shadow-sm">
           <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-1">
               {[
@@ -665,7 +665,7 @@ export default function WastePusatPage() {
                   onClick={() => setStatus(v)}
                   className={`rounded-lg px-3 py-2 text-xs font-bold ${
                     status === v
-                      ? "bg-[#E8F1EB] text-[#183F32]"
+                      ? "bg-[var(--erp-panel-tone-edeaef)] text-[var(--erp-arb-2d2136)]"
                       : "text-slate-500 hover:bg-slate-50"
                   }`}
                 >
@@ -689,7 +689,7 @@ export default function WastePusatPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Cari nomor / barang..."
-                  className="w-60 rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-xs outline-none focus:border-[#497F70]"
+                  className="w-60 rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-xs outline-none focus:border-[var(--erp-tone-7a4e73)]"
                 />
               </div>
               <button
@@ -707,7 +707,7 @@ export default function WastePusatPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1050px] text-sm">
-              <thead className="bg-[#F7FAF8]">
+              <thead className="bg-[var(--erp-panel-tone-f9f8f9)]">
                 <tr>
                   {[
                     "No. Dokumen",
@@ -743,10 +743,10 @@ export default function WastePusatPage() {
                   filtered.map((d) => (
                     <tr
                       key={d.number}
-                      className="border-t border-slate-100 hover:bg-[#FAFCFB]"
+                      className="border-t border-slate-100 hover:bg-[#FBFBFB]"
                     >
                       <td className="px-5 py-4">
-                        <div className="font-extrabold text-[#497F70]">
+                        <div className="font-extrabold text-[var(--erp-legacy-7a4e73)]">
                           {d.number}
                         </div>
                         <div className="mt-1 text-[10px] text-slate-400">
@@ -794,7 +794,7 @@ export default function WastePusatPage() {
                           <button
                             title="Cetak struk 80mm"
                             onClick={() => void printReceipt(d)}
-                            className="rounded-lg border border-slate-200 p-2 text-[#497F70] hover:bg-emerald-50"
+                            className="rounded-lg border border-slate-200 p-2 text-[var(--erp-legacy-7a4e73)] hover:bg-emerald-50"
                           >
                             <Printer size={15} />
                           </button>
@@ -803,7 +803,7 @@ export default function WastePusatPage() {
                               <>
                                 <button
                                   onClick={() => action(d, "approve")}
-                                  className="rounded-lg bg-[#183F32] px-3 py-2 text-[11px] font-bold text-white"
+                                  className="rounded-lg bg-[var(--erp-tone-2d2136)] px-3 py-2 text-[11px] font-bold text-white"
                                 >
                                   Approve
                                 </button>
@@ -843,13 +843,13 @@ export default function WastePusatPage() {
 
       {showCreate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-          <div className="max-h-[94vh] w-full max-w-4xl overflow-y-auto rounded-[26px] bg-white shadow-2xl">
-            <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5">
+          <div className="max-h-[94vh] w-full max-w-4xl overflow-y-auto rounded-[26px] bg-card shadow-2xl">
+            <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-card px-6 py-5">
               <div>
-                <div className="text-[10px] font-black tracking-[.2em] text-[#497F70]">
+                <div className="text-[10px] font-black tracking-[.2em] text-[var(--erp-legacy-7a4e73)]">
                   NEW WASTE DOCUMENT
                 </div>
-                <h2 className="mt-1 text-xl font-black text-[#18352D]">
+                <h2 className="mt-1 text-xl font-black text-[var(--erp-arb-281d30)]">
                   Buat Dokumen Waste Pusat
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
@@ -875,7 +875,7 @@ export default function WastePusatPage() {
                     value={itemSearch}
                     onChange={(e) => setItemSearch(e.target.value)}
                     placeholder="Cari kode atau nama barang..."
-                    className="mb-3 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-[#497F70]"
+                    className="mb-3 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-[var(--erp-tone-7a4e73)]"
                   />
                   <select
                     value={draft.barangId}
@@ -952,14 +952,14 @@ export default function WastePusatPage() {
                   <button
                     onClick={addDraft}
                     disabled={!chosen}
-                    className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#E8F1EB] px-4 py-2.5 text-xs font-extrabold text-[#183F32] disabled:opacity-40"
+                    className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-panel-tone-edeaef)] px-4 py-2.5 text-xs font-extrabold text-[var(--erp-arb-2d2136)] disabled:opacity-40"
                   >
                     <Plus size={15} /> Tambahkan ke Dokumen
                   </button>
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-slate-200">
-                  <div className="flex justify-between bg-[#F7FAF8] px-4 py-3">
+                  <div className="flex justify-between bg-[var(--erp-panel-tone-f9f8f9)] px-4 py-3">
                     <span className="text-xs font-extrabold text-slate-700">
                       Daftar Item
                     </span>
@@ -1026,7 +1026,7 @@ export default function WastePusatPage() {
               </div>
 
               <aside className="space-y-4">
-                <div className="rounded-2xl bg-[#183F32] p-5 text-white">
+                <div className="rounded-2xl bg-[var(--erp-tone-2d2136)] p-5 text-white">
                   <div className="text-[10px] font-bold tracking-[.2em] text-emerald-200">
                     DOCUMENT SUMMARY
                   </div>
@@ -1061,7 +1061,7 @@ export default function WastePusatPage() {
                 <button
                   onClick={create}
                   disabled={saving || !drafts.length}
-                  className="w-full rounded-xl bg-[#18352D] px-4 py-3 text-sm font-extrabold text-white disabled:opacity-40"
+                  className="w-full rounded-xl bg-[var(--erp-tone-281d30)] px-4 py-3 text-sm font-extrabold text-white disabled:opacity-40"
                 >
                   {saving ? "Menyimpan..." : "Simpan & Cetak Struk"}
                 </button>
@@ -1080,13 +1080,13 @@ export default function WastePusatPage() {
 
       {detail && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[24px] bg-white shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[24px] bg-card shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 p-5">
               <div>
-                <div className="text-[10px] font-black tracking-widest text-[#497F70]">
+                <div className="text-[10px] font-black tracking-widest text-[var(--erp-legacy-7a4e73)]">
                   WASTE DOCUMENT DETAIL
                 </div>
-                <h2 className="mt-1 text-xl font-black text-[#18352D]">
+                <h2 className="mt-1 text-xl font-black text-[var(--erp-arb-281d30)]">
                   {detail.number}
                 </h2>
               </div>
@@ -1161,13 +1161,13 @@ export default function WastePusatPage() {
                   <div className="text-xs text-slate-400">
                     Total nilai dokumen
                   </div>
-                  <div className="text-xl font-black text-[#183F32]">
+                  <div className="text-xl font-black text-[var(--erp-arb-2d2136)]">
                     {money(detail.totalCost)}
                   </div>
                 </div>
                 <button
                   onClick={() => void printReceipt(detail)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#183F32] px-4 py-3 text-xs font-bold text-white"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-2d2136)] px-4 py-3 text-xs font-bold text-white"
                 >
                   <Printer size={15} /> Cetak Struk 80 mm
                 </button>

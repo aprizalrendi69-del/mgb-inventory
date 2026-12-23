@@ -63,12 +63,12 @@ export default function BarangForm({ reload }: BarangFormProps) {
     }
   }
 
-  const fieldClass = "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10";
+  const fieldClass = "w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10";
   const labelClass = "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500";
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_18px_55px_rgba(15,45,35,0.08)]">
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#102D25] via-[#17483A] to-[#28745D] px-6 py-5 text-white sm:px-8">
+    <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-card shadow-[0_18px_55px_rgba(15,45,35,0.08)]">
+      <div className="relative overflow-hidden bg-gradient-to-r from-[var(--erp-tone-1f1726)] via-[var(--erp-tone-31243b)] to-[var(--erp-tone-503b61)] px-6 py-5 text-white sm:px-8">
         <div className="absolute -right-12 -top-20 h-52 w-52 rounded-full bg-white/10 blur-2xl" />
         <div className="relative flex items-center gap-4">
           <div className="rounded-2xl border border-white/15 bg-white/10 p-3 shadow-inner"><PackagePlus size={23} /></div>
@@ -97,7 +97,7 @@ export default function BarangForm({ reload }: BarangFormProps) {
             <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
               <span className="min-w-0 flex-1 truncate px-2 text-sm font-semibold text-slate-600">1 {form.unit || "Satuan"}</span>
               <span className="text-sm font-bold text-slate-400">=</span>
-              <input type="number" min="0.01" step="0.01" className="w-28 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-center text-sm font-bold text-slate-800 outline-none focus:border-emerald-600" value={form.conversionRate} onChange={(e) => update("conversionRate", Number(e.target.value))} />
+              <input type="number" min="0.01" step="0.01" className="w-28 rounded-lg border border-slate-200 bg-card px-3 py-2.5 text-center text-sm font-bold text-slate-800 outline-none focus:border-emerald-600" value={form.conversionRate} onChange={(e) => update("conversionRate", Number(e.target.value))} />
               <span className="min-w-0 flex-1 truncate px-2 text-right text-sm font-semibold text-slate-600">{form.baseUnit || "Dasar"}</span>
             </div>
             <span className="mt-1.5 block text-xs text-slate-400">Contoh: 1 Dus = 24 PCS.</span>
@@ -110,7 +110,7 @@ export default function BarangForm({ reload }: BarangFormProps) {
         </div>
 
         <div className="mt-7 flex justify-end">
-          <button type="button" disabled={loading} onClick={simpan} className="inline-flex min-w-44 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#17483A] to-[#28745D] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="button" disabled={loading} onClick={simpan} className="inline-flex min-w-44 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-31243b)] to-[var(--erp-tone-503b61)] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60">
             {loading ? <Loader2 size={17} className="animate-spin" /> : <Check size={17} />}
             {loading ? "Menyimpan..." : "Simpan Barang"}
           </button>

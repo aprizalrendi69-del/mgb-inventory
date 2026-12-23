@@ -991,8 +991,8 @@ export default function LaporanCustomer() {
               items-center
               justify-center
               rounded-2xl
-              bg-[#EAF3EF]
-              text-[#497F70]
+              bg-[var(--erp-panel-tone-efedf0)]
+              text-[var(--erp-legacy-7a4e73)]
               shadow-sm
             "
           >
@@ -1048,10 +1048,10 @@ export default function LaporanCustomer() {
               items-center
               justify-center
               rounded-2xl
-              bg-[#497F70]
+              bg-[var(--erp-tone-7a4e73)]
               text-white
               shadow-lg
-              shadow-[#497F70]/20
+              shadow-[var(--erp-legacy-7a4e73)]/20
             "
           >
             <Users size={26} />
@@ -1066,7 +1066,7 @@ export default function LaporanCustomer() {
                   text-2xl
                   font-bold
                   tracking-tight
-                  text-[#18352D]
+                  text-[var(--erp-arb-281d30)]
                   md:text-3xl
                 "
               >
@@ -1077,14 +1077,14 @@ export default function LaporanCustomer() {
                 className="
                   hidden
                   rounded-full
-                  bg-[#EAF3EF]
+                  bg-[var(--erp-panel-tone-efedf0)]
                   px-2.5
                   py-1
                   text-[10px]
                   font-bold
                   uppercase
                   tracking-wider
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                   sm:inline-flex
                 "
               >
@@ -1118,16 +1118,16 @@ export default function LaporanCustomer() {
             gap-2
             rounded-xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             px-4
             py-2.5
             text-sm
             font-semibold
-            text-[#35564C]
+            text-[var(--erp-arb-473b50)]
             shadow-sm
             transition
-            hover:bg-[#F5F8F6]
+            hover:bg-[var(--erp-panel-tone-f7f6f7)]
             disabled:cursor-not-allowed
             disabled:opacity-50
           "
@@ -1157,9 +1157,9 @@ export default function LaporanCustomer() {
           gap-3
           rounded-2xl
           border
-          border-[#DDE9E4]
+          border-[var(--erp-tone-e3e0e6)]
           bg-gradient-to-r
-          from-[#EAF3EF]
+          from-[var(--erp-tone-efedf0)]
           to-white
           p-4
           sm:flex-row
@@ -1179,8 +1179,8 @@ export default function LaporanCustomer() {
               items-center
               justify-center
               rounded-xl
-              bg-white
-              text-[#497F70]
+              bg-card
+              text-[var(--erp-legacy-7a4e73)]
               shadow-sm
             "
           >
@@ -1189,11 +1189,11 @@ export default function LaporanCustomer() {
 
           <div>
 
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#497F70]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--erp-legacy-7a4e73)]">
               Periode Laporan
             </p>
 
-            <p className="mt-0.5 text-sm font-bold text-[#18352D]">
+            <p className="mt-0.5 text-sm font-bold text-[var(--erp-arb-281d30)]">
               {periodLabel}
             </p>
 
@@ -1207,7 +1207,7 @@ export default function LaporanCustomer() {
             <span
               className="
                 rounded-full
-                bg-white
+                bg-card
                 px-3
                 py-1.5
                 text-xs
@@ -1223,7 +1223,7 @@ export default function LaporanCustomer() {
           <span
             className="
               rounded-full
-              bg-[#497F70]
+              bg-[var(--erp-tone-7a4e73)]
               px-3
               py-1.5
               text-xs
@@ -1262,8 +1262,8 @@ export default function LaporanCustomer() {
             group
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
             transition
@@ -1280,7 +1280,7 @@ export default function LaporanCustomer() {
                 Total Customer
               </p>
 
-              <p className="mt-2 text-3xl font-bold tracking-tight text-[#18352D]">
+              <p className="mt-2 text-3xl font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalCustomer
                 )}
@@ -1300,8 +1300,8 @@ export default function LaporanCustomer() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#EAF3EF]
-                text-[#497F70]
+                bg-[var(--erp-panel-tone-efedf0)]
+                text-[var(--erp-legacy-7a4e73)]
                 transition
                 group-hover:scale-105
               "
@@ -1320,8 +1320,8 @@ export default function LaporanCustomer() {
             group
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
             transition
@@ -1338,7 +1338,7 @@ export default function LaporanCustomer() {
                 Total Transaksi
               </p>
 
-              <p className="mt-2 text-3xl font-bold tracking-tight text-[#18352D]">
+              <p className="mt-2 text-3xl font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalTransaksi
                 )}
@@ -1378,8 +1378,8 @@ export default function LaporanCustomer() {
             group
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
             transition
@@ -1396,7 +1396,7 @@ export default function LaporanCustomer() {
                 Total Qty
               </p>
 
-              <p className="mt-2 text-3xl font-bold tracking-tight text-[#18352D]">
+              <p className="mt-2 text-3xl font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalQty
                 )}
@@ -1436,8 +1436,8 @@ export default function LaporanCustomer() {
             group
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
             transition
@@ -1461,7 +1461,7 @@ export default function LaporanCustomer() {
                   text-2xl
                   font-bold
                   tracking-tight
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                 "
               >
                 {formatRupiah(
@@ -1484,8 +1484,8 @@ export default function LaporanCustomer() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#EAF3EF]
-                text-[#497F70]
+                bg-[var(--erp-panel-tone-efedf0)]
+                text-[var(--erp-legacy-7a4e73)]
                 transition
                 group-hover:scale-105
               "
@@ -1508,8 +1508,8 @@ export default function LaporanCustomer() {
           overflow-hidden
           rounded-2xl
           border
-          border-[#DDE9E4]
-          bg-white
+          border-[var(--erp-tone-e3e0e6)]
+          bg-card
           shadow-sm
         "
       >
@@ -1517,7 +1517,7 @@ export default function LaporanCustomer() {
         <div
           className="
             border-b
-            border-[#E5ECE9]
+            border-[var(--erp-tone-e9e7ea)]
             px-5
             py-5
             md:px-6
@@ -1534,8 +1534,8 @@ export default function LaporanCustomer() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#EAF3EF]
-                text-[#497F70]
+                bg-[var(--erp-panel-tone-efedf0)]
+                text-[var(--erp-legacy-7a4e73)]
               "
             >
               <BarChart3 size={17} />
@@ -1543,7 +1543,7 @@ export default function LaporanCustomer() {
 
             <div>
 
-              <h2 className="font-bold text-[#18352D]">
+              <h2 className="font-bold text-[var(--erp-arb-281d30)]">
                 Filter Laporan
               </h2>
 
@@ -1572,7 +1572,7 @@ export default function LaporanCustomer() {
 
             <div className="lg:col-span-2">
 
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#35564C]">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                 Cari Customer / PIC
               </label>
 
@@ -1602,8 +1602,8 @@ export default function LaporanCustomer() {
                     w-full
                     rounded-xl
                     border
-                    border-[#D5E5DC]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-ddd9e1)]
+                    bg-[#FBFBFB]
                     py-3
                     pl-10
                     pr-10
@@ -1611,10 +1611,10 @@ export default function LaporanCustomer() {
                     outline-none
                     transition
                     placeholder:text-gray-400
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
 
@@ -1633,8 +1633,8 @@ export default function LaporanCustomer() {
                       p-1
                       text-gray-400
                       transition
-                      hover:bg-[#EAF3EF]
-                      hover:text-[#497F70]
+                      hover:bg-[var(--erp-panel-tone-efedf0)]
+                      hover:text-[var(--erp-legacy-7a4e73)]
                     "
                   >
                     <X size={16} />
@@ -1649,7 +1649,7 @@ export default function LaporanCustomer() {
 
             <div>
 
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#35564C]">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                 Dari Tanggal
               </label>
 
@@ -1678,18 +1678,18 @@ export default function LaporanCustomer() {
                     w-full
                     rounded-xl
                     border
-                    border-[#D5E5DC]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-ddd9e1)]
+                    bg-[#FBFBFB]
                     py-3
                     pl-10
                     pr-3
                     text-sm
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
 
@@ -1701,7 +1701,7 @@ export default function LaporanCustomer() {
 
             <div>
 
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#35564C]">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                 Sampai Tanggal
               </label>
 
@@ -1730,18 +1730,18 @@ export default function LaporanCustomer() {
                     w-full
                     rounded-xl
                     border
-                    border-[#D5E5DC]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-ddd9e1)]
+                    bg-[#FBFBFB]
                     py-3
                     pl-10
                     pr-3
                     text-sm
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
 
@@ -1760,7 +1760,7 @@ export default function LaporanCustomer() {
               flex-wrap
               gap-2
               border-t
-              border-[#EDF2EF]
+              border-[var(--erp-tone-f0eef1)]
               pt-5
             "
           >
@@ -1774,16 +1774,16 @@ export default function LaporanCustomer() {
                 justify-center
                 gap-2
                 rounded-xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 px-5
                 py-2.5
                 text-sm
                 font-bold
                 text-white
                 shadow-sm
-                shadow-[#497F70]/20
+                shadow-[var(--erp-legacy-7a4e73)]/20
                 transition
-                hover:bg-[#3D6D60]
+                hover:bg-[var(--erp-tone-574565)]
               "
             >
               <Search size={17} />
@@ -1801,15 +1801,15 @@ export default function LaporanCustomer() {
                 gap-2
                 rounded-xl
                 border
-                border-[#D5E5DC]
-                bg-white
+                border-[var(--erp-tone-ddd9e1)]
+                bg-card
                 px-5
                 py-2.5
                 text-sm
                 font-semibold
-                text-[#35564C]
+                text-[var(--erp-arb-473b50)]
                 transition
-                hover:bg-[#F5F8F6]
+                hover:bg-[var(--erp-panel-tone-f7f6f7)]
                 disabled:cursor-not-allowed
                 disabled:opacity-40
               "
@@ -1831,12 +1831,12 @@ export default function LaporanCustomer() {
             <span
               className="
                 rounded-full
-                bg-[#EAF3EF]
+                bg-[var(--erp-panel-tone-efedf0)]
                 px-3
                 py-1.5
                 text-xs
                 font-bold
-                text-[#497F70]
+                text-[var(--erp-legacy-7a4e73)]
               "
             >
               <CalendarDays
@@ -1877,7 +1877,7 @@ export default function LaporanCustomer() {
               flex-col
               gap-3
               border-t
-              border-[#EDF2EF]
+              border-[var(--erp-tone-f0eef1)]
               pt-5
               lg:flex-row
               lg:items-center
@@ -1891,7 +1891,7 @@ export default function LaporanCustomer() {
 
                 Menampilkan{" "}
 
-                <span className="font-bold text-[#35564C]">
+                <span className="font-bold text-[var(--erp-arb-473b50)]">
                   {formatNumber(
                     filteredData.length
                   )}
@@ -1928,7 +1928,7 @@ export default function LaporanCustomer() {
                   justify-center
                   gap-2
                   rounded-xl
-                  bg-[#497F70]
+                  bg-[var(--erp-tone-7a4e73)]
                   px-4
                   py-2.5
                   text-sm
@@ -1936,7 +1936,7 @@ export default function LaporanCustomer() {
                   text-white
                   shadow-sm
                   transition
-                  hover:bg-[#3D6D60]
+                  hover:bg-[var(--erp-tone-574565)]
                   disabled:cursor-not-allowed
                   disabled:opacity-40
                 "
@@ -1964,15 +1964,15 @@ export default function LaporanCustomer() {
                   gap-2
                   rounded-xl
                   border
-                  border-[#D5E5DC]
-                  bg-white
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-card
                   px-4
                   py-2.5
                   text-sm
                   font-semibold
-                  text-[#35564C]
+                  text-[var(--erp-arb-473b50)]
                   transition
-                  hover:bg-[#F5F8F6]
+                  hover:bg-[var(--erp-panel-tone-f7f6f7)]
                   disabled:cursor-not-allowed
                   disabled:opacity-40
                 "
@@ -1999,15 +1999,15 @@ export default function LaporanCustomer() {
                   gap-2
                   rounded-xl
                   border
-                  border-[#D5E5DC]
-                  bg-white
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-card
                   px-4
                   py-2.5
                   text-sm
                   font-semibold
-                  text-[#35564C]
+                  text-[var(--erp-arb-473b50)]
                   transition
-                  hover:bg-[#F5F8F6]
+                  hover:bg-[var(--erp-panel-tone-f7f6f7)]
                   disabled:cursor-not-allowed
                   disabled:opacity-40
                 "
@@ -2033,8 +2033,8 @@ export default function LaporanCustomer() {
           overflow-hidden
           rounded-2xl
           border
-          border-[#DDE9E4]
-          bg-white
+          border-[var(--erp-tone-e3e0e6)]
+          bg-card
           shadow-sm
         "
       >
@@ -2047,7 +2047,7 @@ export default function LaporanCustomer() {
             flex-col
             gap-3
             border-b
-            border-[#E5ECE9]
+            border-[var(--erp-tone-e9e7ea)]
             px-5
             py-5
             md:flex-row
@@ -2067,8 +2067,8 @@ export default function LaporanCustomer() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#EAF3EF]
-                text-[#497F70]
+                bg-[var(--erp-panel-tone-efedf0)]
+                text-[var(--erp-legacy-7a4e73)]
               "
             >
               <TrendingUp size={17} />
@@ -2076,7 +2076,7 @@ export default function LaporanCustomer() {
 
             <div>
 
-              <h2 className="font-bold text-[#18352D]">
+              <h2 className="font-bold text-[var(--erp-arb-281d30)]">
                 Data Customer
               </h2>
 
@@ -2094,12 +2094,12 @@ export default function LaporanCustomer() {
               items-center
               gap-2
               rounded-xl
-              bg-[#F5F8F6]
+              bg-[var(--erp-panel-tone-f7f6f7)]
               px-3
               py-2
               text-xs
               font-semibold
-              text-[#35564C]
+              text-[var(--erp-arb-473b50)]
             "
           >
             <Users size={14} />
@@ -2125,31 +2125,31 @@ export default function LaporanCustomer() {
             "
           >
 
-            <thead className="bg-[#F5F8F6]">
+            <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
-              <tr className="border-b border-[#E5ECE9]">
+              <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                <th className="w-16 px-5 py-4 text-center text-xs font-bold uppercase tracking-wider text-[#35564C]">
+                <th className="w-16 px-5 py-4 text-center text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                   No
                 </th>
 
-                <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-[#35564C]">
+                <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                   Customer
                 </th>
 
-                <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-[#35564C]">
+                <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                   PIC
                 </th>
 
-                <th className="px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-[#35564C]">
+                <th className="px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                   Transaksi
                 </th>
 
-                <th className="px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-[#35564C]">
+                <th className="px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                   Qty
                 </th>
 
-                <th className="px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-[#35564C]">
+                <th className="px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)]">
                   Total Nominal
                 </th>
 
@@ -2180,8 +2180,8 @@ export default function LaporanCustomer() {
                           items-center
                           justify-center
                           rounded-2xl
-                          bg-[#EAF3EF]
-                          text-[#497F70]
+                          bg-[var(--erp-panel-tone-efedf0)]
+                          text-[var(--erp-legacy-7a4e73)]
                         "
                       >
                         <Users size={25} />
@@ -2215,9 +2215,9 @@ export default function LaporanCustomer() {
                       key={item.id}
                       className="
                         border-b
-                        border-[#EDF2EF]
+                        border-[var(--erp-tone-f0eef1)]
                         transition
-                        hover:bg-[#FAFCFB]
+                        hover:bg-[#FBFBFB]
                       "
                     >
 
@@ -2255,9 +2255,9 @@ export default function LaporanCustomer() {
                             items-center
                             gap-2
                             font-semibold
-                            text-[#497F70]
+                            text-[var(--erp-legacy-7a4e73)]
                             transition
-                            hover:text-[#3D6D60]
+                            hover:text-[var(--erp-arb-574565)]
                             hover:underline
                           "
                         >
@@ -2333,7 +2333,7 @@ export default function LaporanCustomer() {
 
                       <td className="px-5 py-4 text-right">
 
-                        <span className="font-bold text-[#497F70]">
+                        <span className="font-bold text-[var(--erp-legacy-7a4e73)]">
                           {formatRupiah(
                             Number(
                               item.nominal ??
@@ -2365,8 +2365,8 @@ export default function LaporanCustomer() {
                 <tr
                   className="
                     border-t-2
-                    border-[#DDE9E4]
-                    bg-[#F5F8F6]
+                    border-[var(--erp-tone-e3e0e6)]
+                    bg-[var(--erp-panel-tone-f7f6f7)]
                   "
                 >
 
@@ -2378,25 +2378,25 @@ export default function LaporanCustomer() {
                       text-right
                       text-sm
                       font-bold
-                      text-[#35564C]
+                      text-[var(--erp-arb-473b50)]
                     "
                   >
                     TOTAL
                   </td>
 
-                  <td className="px-5 py-5 text-right text-sm font-bold text-[#18352D]">
+                  <td className="px-5 py-5 text-right text-sm font-bold text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       totalTransaksi
                     )}
                   </td>
 
-                  <td className="px-5 py-5 text-right text-sm font-bold text-[#18352D]">
+                  <td className="px-5 py-5 text-right text-sm font-bold text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       totalQty
                     )}
                   </td>
 
-                  <td className="px-5 py-5 text-right text-sm font-bold text-[#497F70]">
+                  <td className="px-5 py-5 text-right text-sm font-bold text-[var(--erp-legacy-7a4e73)]">
                     {formatRupiah(
                       totalNominal
                     )}
@@ -2422,8 +2422,8 @@ export default function LaporanCustomer() {
             flex-col
             gap-3
             border-t
-            border-[#E5ECE9]
-            bg-[#FAFCFB]
+            border-[var(--erp-tone-e9e7ea)]
+            bg-[#FBFBFB]
             px-5
             py-4
             md:flex-row
@@ -2437,7 +2437,7 @@ export default function LaporanCustomer() {
 
             Menampilkan{" "}
 
-            <span className="font-bold text-[#35564C]">
+            <span className="font-bold text-[var(--erp-arb-473b50)]">
               {formatNumber(
                 filteredData.length
               )}
@@ -2452,7 +2452,7 @@ export default function LaporanCustomer() {
               Total Nominal
             </span>
 
-            <span className="text-sm font-bold text-[#497F70]">
+            <span className="text-sm font-bold text-[var(--erp-legacy-7a4e73)]">
               {formatRupiah(
                 totalNominal
               )}

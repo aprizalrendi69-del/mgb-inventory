@@ -552,8 +552,8 @@ export default function WasteApprovalPage() {
       <div className="mx-auto max-w-[1700px] space-y-6">
 
         {/* HEADER */}
-        <section className="relative overflow-hidden rounded-[26px] border border-white bg-white p-6 shadow-[0_12px_40px_rgba(24,53,45,0.06)] md:p-8">
-          <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#497F70]/10 blur-3xl" />
+        <section className="relative overflow-hidden rounded-[26px] border border-white bg-card p-6 shadow-[0_12px_40px_rgba(24,53,45,0.06)] md:p-8">
+          <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[var(--erp-tone-7a4e73)]/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 right-52 h-48 w-48 rounded-full bg-amber-100/50 blur-3xl" />
 
           <div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
@@ -563,8 +563,8 @@ export default function WasteApprovalPage() {
                 MGB ERP • CONTROL & APPROVAL
               </div>
 
-              <h1 className="flex items-center gap-3 text-2xl font-black tracking-tight text-[#18352D] md:text-3xl">
-                <span className="rounded-2xl bg-gradient-to-br from-[#183F32] to-[#497F70] p-3 text-white shadow-lg shadow-emerald-900/15">
+              <h1 className="flex items-center gap-3 text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
+                <span className="rounded-2xl bg-gradient-to-br from-[var(--erp-tone-2d2136)] to-[var(--erp-tone-7a4e73)] p-3 text-white shadow-lg shadow-emerald-900/15">
                   <CheckCircle2 size={25} />
                 </span>
                 Approval Waste Outlet
@@ -580,7 +580,7 @@ export default function WasteApprovalPage() {
               type="button"
               onClick={loadData}
               disabled={loading}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#DCE7E0] bg-white px-5 text-xs font-bold text-[#315D4E] shadow-sm transition hover:border-[#497F70] hover:bg-[#F3F8F5] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-5 text-xs font-bold text-[var(--erp-arb-493955)] shadow-sm transition hover:border-[var(--erp-tone-7a4e73)] hover:bg-[var(--erp-panel-tone-f6f4f7)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <RefreshCw
                 size={15}
@@ -625,13 +625,13 @@ export default function WasteApprovalPage() {
 
         {/* SUMMARY */}
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-2xl border border-[#DCE7E0] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[.13em] text-slate-400">
                   Pending
                 </p>
-                <p className="mt-2 text-3xl font-black text-[#18352D]">
+                <p className="mt-2 text-3xl font-black text-[var(--erp-arb-281d30)]">
                   {loading ? "—" : formatNumber(filteredData.length)}
                 </p>
                 <p className="mt-1 text-[10px] text-slate-400">
@@ -644,13 +644,13 @@ export default function WasteApprovalPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DCE7E0] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[.13em] text-slate-400">
                   Total Waste
                 </p>
-                <p className="mt-2 text-3xl font-black text-[#18352D]">
+                <p className="mt-2 text-3xl font-black text-[var(--erp-arb-281d30)]">
                   {loading ? "—" : formatNumber(totalWasteQty)}
                 </p>
                 <p className="mt-1 text-[10px] text-slate-400">
@@ -663,20 +663,20 @@ export default function WasteApprovalPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DCE7E0] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[.13em] text-slate-400">
                   Nilai Waste
                 </p>
-                <p className="mt-2 text-xl font-black text-[#18352D]">
+                <p className="mt-2 text-xl font-black text-[var(--erp-arb-281d30)]">
                   {loading ? "—" : formatCurrency(totalWasteValue)}
                 </p>
                 <p className="mt-1 text-[10px] text-slate-400">
                   Nilai cost pending
                 </p>
               </div>
-              <div className="rounded-2xl bg-emerald-50 p-3 text-[#497F70]">
+              <div className="rounded-2xl bg-emerald-50 p-3 text-[var(--erp-legacy-7a4e73)]">
                 <Wallet size={22} />
               </div>
             </div>
@@ -684,16 +684,16 @@ export default function WasteApprovalPage() {
         </section>
 
         {/* TABLE */}
-        <section className="overflow-hidden rounded-[24px] border border-[#DCE7E0] bg-white shadow-[0_10px_35px_rgba(24,53,45,0.05)]">
+        <section className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e2dee5)] bg-card shadow-[0_10px_35px_rgba(24,53,45,0.05)]">
           <div className="flex flex-col gap-4 border-b border-slate-100 p-5 xl:flex-row xl:items-center xl:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-sm font-black text-[#18352D]">
+                <h2 className="text-sm font-black text-[var(--erp-arb-281d30)]">
                   Waste Menunggu Approval
                 </h2>
 
                 {canDelete && (
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-black tracking-wide text-[#497F70]">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-black tracking-wide text-[var(--erp-legacy-7a4e73)]">
                     HAPUS AKTIF
                   </span>
                 )}
@@ -709,7 +709,7 @@ export default function WasteApprovalPage() {
               <div className="relative">
                 <CalendarDays
                   size={15}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#497F70]"
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 <select
@@ -717,7 +717,7 @@ export default function WasteApprovalPage() {
                   onChange={(event) =>
                     setSelectedMonth(event.target.value)
                   }
-                  className="h-10 w-full appearance-none rounded-xl border border-[#DCE7E0] bg-[#F8FAF8] py-2 pl-9 pr-9 text-xs font-bold text-[#315D4E] outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10 sm:w-[220px]"
+                  className="h-10 w-full appearance-none rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[#F8FAF8] py-2 pl-9 pr-9 text-xs font-bold text-[var(--erp-arb-493955)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10 sm:w-[220px]"
                 >
                   <option value="all">Semua Bulan</option>
 
@@ -744,7 +744,7 @@ export default function WasteApprovalPage() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Cari nomor, outlet, barang..."
-                  className="h-10 w-full rounded-xl border border-[#DCE7E0] bg-[#F8FAF8] pl-9 pr-3 text-xs text-[#263B34] outline-none transition placeholder:text-slate-400 focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                  className="h-10 w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[#F8FAF8] pl-9 pr-3 text-xs text-[var(--erp-arb-312a37)] outline-none transition placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 />
               </div>
             </div>
@@ -765,7 +765,7 @@ export default function WasteApprovalPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1230px] border-collapse">
               <thead>
-                <tr className="border-b border-[#DDE7E2] bg-[#F6F9F7]">
+                <tr className="border-b border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f8f7f8)]">
                   {[
                     "No",
                     "Transaksi",
@@ -795,7 +795,7 @@ export default function WasteApprovalPage() {
                     <td colSpan={11} className="px-4 py-16 text-center">
                       <RefreshCw
                         size={22}
-                        className="mx-auto animate-spin text-[#497F70]"
+                        className="mx-auto animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
                       <p className="mt-3 text-xs font-semibold text-slate-500">
                         Memuat data Waste...
@@ -805,11 +805,11 @@ export default function WasteApprovalPage() {
                 ) : filteredData.length === 0 ? (
                   <tr>
                     <td colSpan={11} className="px-4 py-16 text-center">
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF2EE] text-[#497F70]">
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-legacy-7a4e73)]">
                         <CheckCircle2 size={23} />
                       </div>
 
-                      <p className="mt-3 text-xs font-bold text-[#344A42]">
+                      <p className="mt-3 text-xs font-bold text-[var(--erp-arb-403846)]">
                         Tidak ada Waste Pending
                       </p>
 
@@ -828,14 +828,14 @@ export default function WasteApprovalPage() {
                     return (
                       <tr
                         key={item.id}
-                        className="border-b border-[#E8EFEC] transition hover:bg-[#F8FBF9]"
+                        className="border-b border-[var(--erp-tone-eceaed)] transition hover:bg-[var(--erp-panel-tone-faf9fa)]"
                       >
                         <td className="px-4 py-3 text-[11px] font-semibold text-slate-400">
                           {index + 1}
                         </td>
 
                         <td className="px-4 py-3">
-                          <p className="text-[11px] font-black text-[#344A42]">
+                          <p className="text-[11px] font-black text-[var(--erp-arb-403846)]">
                             {item.number}
                           </p>
                           <p className="mt-1 text-[9px] text-slate-400">
@@ -844,7 +844,7 @@ export default function WasteApprovalPage() {
                         </td>
 
                         <td className="px-4 py-3">
-                          <p className="text-[11px] font-bold text-[#344A42]">
+                          <p className="text-[11px] font-bold text-[var(--erp-arb-403846)]">
                             {item.outlet?.name || "-"}
                           </p>
                           <p className="mt-1 text-[9px] text-slate-400">
@@ -853,7 +853,7 @@ export default function WasteApprovalPage() {
                         </td>
 
                         <td className="px-4 py-3">
-                          <p className="text-[11px] font-bold text-[#344A42]">
+                          <p className="text-[11px] font-bold text-[var(--erp-arb-403846)]">
                             {item.barang?.name || "-"}
                           </p>
                           <p className="mt-1 text-[9px] text-slate-400">
@@ -865,7 +865,7 @@ export default function WasteApprovalPage() {
                         </td>
 
                         <td className="px-4 py-3 text-right">
-                          <span className="text-[11px] font-bold text-[#344A42]">
+                          <span className="text-[11px] font-bold text-[var(--erp-arb-403846)]">
                             {formatNumber(item.qtyProcessed)}
                           </span>
                           <span className="ml-1 text-[9px] text-slate-400">
@@ -883,7 +883,7 @@ export default function WasteApprovalPage() {
                         </td>
 
                         <td className="px-4 py-3 text-right">
-                          <span className="text-[11px] font-bold text-[#344A42]">
+                          <span className="text-[11px] font-bold text-[var(--erp-arb-403846)]">
                             {formatNumber(item.netQty)}
                           </span>
                           <span className="ml-1 text-[9px] text-slate-400">
@@ -892,7 +892,7 @@ export default function WasteApprovalPage() {
                         </td>
 
                         <td className="px-4 py-3 text-right">
-                          <p className="text-[11px] font-bold text-[#344A42]">
+                          <p className="text-[11px] font-bold text-[var(--erp-arb-403846)]">
                             {formatCurrency(item.totalCost)}
                           </p>
                           <p className="mt-1 text-[9px] text-slate-400">
@@ -901,7 +901,7 @@ export default function WasteApprovalPage() {
                         </td>
 
                         <td className="px-4 py-3">
-                          <p className="max-w-[130px] truncate text-[11px] font-semibold text-[#344A42]">
+                          <p className="max-w-[130px] truncate text-[11px] font-semibold text-[var(--erp-arb-403846)]">
                             {item.user?.fullname ||
                               item.user?.username ||
                               "-"}
@@ -931,7 +931,7 @@ export default function WasteApprovalPage() {
                               disabled={
                                 approving || deleting || !pending
                               }
-                              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#183F32] to-[#497F70] px-3 text-[10px] font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[var(--erp-tone-2d2136)] to-[var(--erp-tone-7a4e73)] px-3 text-[10px] font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               {approving ? (
                                 <RefreshCw
@@ -974,10 +974,10 @@ export default function WasteApprovalPage() {
           </div>
 
           {!loading && filteredData.length > 0 && (
-            <div className="flex flex-col gap-2 border-t border-[#E1E9E5] bg-[#FAFCFB] px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-e5e3e7)] bg-[#FBFBFB] px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[10px] text-slate-500">
                 Menampilkan{" "}
-                <span className="font-black text-[#497F70]">
+                <span className="font-black text-[var(--erp-legacy-7a4e73)]">
                   {filteredData.length}
                 </span>{" "}
                 transaksi pending

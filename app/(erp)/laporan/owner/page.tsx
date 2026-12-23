@@ -64,7 +64,7 @@ function Metric({ title, value, note, icon: Icon, tone = "slate" }: {
     amber: "bg-amber-50 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300",
     red: "bg-rose-50 text-rose-700 dark:bg-rose-400/10 dark:text-rose-300",
   };
-  return <article className="group min-w-0 rounded-[22px] border border-slate-200/80 bg-white p-5 shadow-[0_12px_34px_-24px_rgba(15,23,42,.32)] transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_20px_42px_-24px_rgba(6,78,59,.28)] dark:border-emerald-900/70 dark:bg-[#0a2119]">
+  return <article className="group min-w-0 rounded-[22px] border border-slate-200/80 bg-card p-5 shadow-[0_12px_34px_-24px_rgba(15,23,42,.32)] transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_20px_42px_-24px_rgba(6,78,59,.28)] dark:border-emerald-900/70 dark:bg-[var(--erp-tone-16101b)]">
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[.12em] text-slate-500 dark:text-emerald-100/55">{title}</p>
         <p className="mt-3 break-words text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-[1.75rem]">{value}</p></div>
@@ -75,7 +75,7 @@ function Metric({ title, value, note, icon: Icon, tone = "slate" }: {
 }
 
 function Panel({ title, subtitle, children, className = "" }: { title: string; subtitle?: string; children: ReactNode; className?: string }) {
-  return <section className={`min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-emerald-900/70 dark:bg-[#0b241d] sm:p-5 ${className}`}>
+  return <section className={`min-w-0 rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm dark:border-emerald-900/70 dark:bg-[var(--erp-tone-18121d)] sm:p-5 ${className}`}>
     <div className="mb-4 flex flex-wrap items-start justify-between gap-2"><div><h3 className="font-bold tracking-tight text-slate-950 dark:text-white">{title}</h3>
       {subtitle && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-emerald-100/55">{subtitle}</p>}</div></div>{children}
   </section>;
@@ -96,7 +96,7 @@ function DataTable({ rows, columns, empty = "Belum ada data untuk ditampilkan." 
     return String(v);
   };
   return <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-emerald-900/70">
-    <table className="w-full min-w-[680px] text-left text-sm"><thead className="bg-slate-50 text-[11px] uppercase tracking-[.12em] text-slate-500 dark:bg-[#102f25] dark:text-emerald-100/55"><tr>
+    <table className="w-full min-w-[680px] text-left text-sm"><thead className="bg-slate-50 text-[11px] uppercase tracking-[.12em] text-slate-500 dark:bg-[var(--erp-tone-201827)] dark:text-emerald-100/55"><tr>
       {columns.map(c => <th key={c.key} className="whitespace-nowrap px-4 py-3 font-bold">{c.label}</th>)}</tr></thead>
       <tbody className="divide-y divide-slate-100 dark:divide-emerald-950">{rows.map((row, i) => <tr key={String(row.id ?? row.number ?? row.code ?? i)} className="transition hover:bg-emerald-50/50 dark:hover:bg-emerald-900/15">
         {columns.map(c => <td key={c.key} className="max-w-[360px] px-4 py-3 align-top text-slate-700 dark:text-emerald-50/85">{render(row, c)}</td>)}</tr>)}</tbody></table></div>;
@@ -136,7 +136,7 @@ function SalesCurveChart({ rows }: { rows: AnyRow[] }) {
       <div><p className="text-xs font-semibold uppercase tracking-[.14em] text-slate-500 dark:text-emerald-100/50">Akumulasi per hari</p><p className="mt-1 text-lg font-bold tracking-tight text-slate-950 dark:text-white">{money(values.reduce((sum, value) => sum + value, 0))}</p></div>
       <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-emerald-100/55"><span className="h-2 w-2 rounded-full bg-emerald-500"/>Penjualan POS · PAID</div>
     </div>
-    <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-emerald-50/80 to-white px-2 pt-3 dark:from-emerald-950/35 dark:to-[#0b241d] sm:px-4">
+    <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-emerald-50/80 to-white px-2 pt-3 dark:from-emerald-950/35 dark:to-[var(--erp-tone-18121d)] sm:px-4">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Grafik kurva penjualan harian" className="h-auto w-full overflow-visible">
         <defs>
           <linearGradient id="ownerSalesArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#10b981" stopOpacity=".28"/><stop offset="100%" stopColor="#10b981" stopOpacity="0"/></linearGradient>
@@ -347,7 +347,7 @@ export default function OwnerReportPage() {
 
   return <main className="owner-report-page min-h-screen bg-[#f2f6f3] px-3 py-4 text-slate-900 dark:bg-[#04130e] dark:text-emerald-50 sm:px-6 sm:py-7 lg:px-8">
     <style jsx global>{`
-      html.dark .owner-report-page { background:#061710!important; color:#ecfdf5!important; }
+      html.dark .owner-report-page { background:var(--erp-legacy-0f0b12)!important; color:#ecfdf5!important; }
       html.dark .owner-report-page input { color-scheme:dark; }
       @media print { .owner-report-page { background:#fff!important; color:#111827!important; } .no-print { display:none!important; } }
     `}</style>
@@ -378,14 +378,14 @@ export default function OwnerReportPage() {
       </header>
 
       {copyStatus && <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">{copyStatus}</div>}
-      <section className="no-print rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-emerald-900/70 dark:bg-[#0b241d]">
+      <section className="no-print rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm dark:border-emerald-900/70 dark:bg-[var(--erp-tone-18121d)]">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end">
           <div className="flex items-center gap-2 text-sm font-bold"><CalendarDays size={18} className="text-emerald-600"/> Periode laporan</div>
           <div className="grid flex-1 gap-3 sm:grid-cols-2 xl:max-w-xl">
-            <label className="grid gap-1.5 text-xs font-semibold text-slate-500 dark:text-emerald-100/55">Dari tanggal<input type="date" value={from} max={to} onChange={e=>setFrom(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 dark:border-emerald-900 dark:bg-[#071d15] dark:text-white"/></label>
-            <label className="grid gap-1.5 text-xs font-semibold text-slate-500 dark:text-emerald-100/55">Sampai tanggal<input type="date" value={to} min={from} max={initialTo} onChange={e=>setTo(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 dark:border-emerald-900 dark:bg-[#071d15] dark:text-white"/></label>
+            <label className="grid gap-1.5 text-xs font-semibold text-slate-500 dark:text-emerald-100/55">Dari tanggal<input type="date" value={from} max={to} onChange={e=>setFrom(e.target.value)} className="rounded-xl border border-slate-200 bg-card px-3 py-2.5 text-sm text-slate-900 dark:border-emerald-900 dark:bg-[var(--erp-tone-130e16)] dark:text-white"/></label>
+            <label className="grid gap-1.5 text-xs font-semibold text-slate-500 dark:text-emerald-100/55">Sampai tanggal<input type="date" value={to} min={from} max={initialTo} onChange={e=>setTo(e.target.value)} className="rounded-xl border border-slate-200 bg-card px-3 py-2.5 text-sm text-slate-900 dark:border-emerald-900 dark:bg-[var(--erp-tone-130e16)] dark:text-white"/></label>
           </div>
-          <label className="relative block xl:ml-auto xl:w-72"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari pada bagian aktif..." className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm dark:border-emerald-900 dark:bg-[#071d15]"/></label>
+          <label className="relative block xl:ml-auto xl:w-72"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari pada bagian aktif..." className="w-full rounded-xl border border-slate-200 bg-card py-2.5 pl-9 pr-3 text-sm dark:border-emerald-900 dark:bg-[var(--erp-tone-130e16)]"/></label>
           <button onClick={()=>void load()} disabled={loading} className="rounded-xl bg-[#0b3b2c] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#126044] disabled:opacity-50">Terapkan</button>
         </div>
       </section>

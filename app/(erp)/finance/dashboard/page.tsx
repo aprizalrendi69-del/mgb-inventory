@@ -528,27 +528,27 @@ export default function FinanceDashboardPage() {
   return (
     <main
       data-finance-theme={isDarkTheme ? "dark" : "light"}
-      className="mgb-finance min-h-screen overflow-x-hidden selection:bg-emerald-300/20"
+      className="mgb-finance min-h-screen overflow-x-hidden selection:bg-purple-300/20"
     >
       <FinanceThemeStyles />
 
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="finance-glow absolute -right-36 -top-40 h-[480px] w-[480px] rounded-full bg-emerald-400/[0.09] blur-[120px]" />
+        <div className="finance-glow absolute -right-36 -top-40 h-[480px] w-[480px] rounded-full bg-purple-400/[0.09] blur-[120px]" />
 
-        <div className="finance-glow absolute -bottom-40 -left-36 h-[420px] w-[420px] rounded-full bg-teal-400/[0.07] blur-[120px]" />
+        <div className="finance-glow absolute -bottom-40 -left-36 h-[420px] w-[420px] rounded-full bg-purple-400/[0.07] blur-[120px]" />
 
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_48%_30%,rgba(16,185,129,.10),transparent_42%),radial-gradient(ellipse_at_7%_45%,rgba(45,212,191,.06),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_48%_30%,rgba(128,97,142,.10),transparent_42%),radial-gradient(ellipse_at_7%_45%,rgba(185,149,199,.06),transparent_28%)]" />
       </div>
 
       <div className="relative mx-auto max-w-[1840px] px-3 pb-10 pt-4 sm:px-5 lg:px-8">
         {/* NAVIGATION */}
 
-        <header className="finance-navbar mb-6 flex min-h-[54px] items-center justify-between gap-3 rounded-2xl border border-emerald-900/10 bg-white/70 px-3 py-2 shadow-sm backdrop-blur-xl dark:border-emerald-100/10 dark:bg-white/[.025] sm:px-4">
+        <header className="finance-navbar mb-6 flex min-h-[54px] items-center justify-between gap-3 rounded-2xl border border-purple-900/10 bg-white/70 px-3 py-2 shadow-sm backdrop-blur-xl dark:border-purple-100/10 dark:bg-white/[.025] sm:px-4">
           <Link
             href="/finance/dashboard"
             className="flex shrink-0 items-center gap-2.5"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-200/30 bg-emerald-300/10 text-[10px] font-black tracking-tight text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,.15)]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-purple-200/30 bg-purple-300/10 text-[10px] font-black tracking-tight text-purple-100 shadow-[0_0_18px_rgba(185,149,199,.15)]">
               MGB
             </span>
 
@@ -572,15 +572,15 @@ export default function FinanceDashboardPage() {
                   aria-current={active ? "page" : undefined}
                   className={`finance-nav-link group inline-flex shrink-0 items-center gap-2 rounded-xl border px-2.5 py-2 text-[9px] font-semibold tracking-wide transition-all duration-200 sm:px-3.5 sm:py-2.5 sm:text-[10px] ${
                     active
-                      ? "finance-nav-active border-emerald-300/45 bg-gradient-to-br from-emerald-300/25 to-teal-400/10 text-emerald-50 shadow-[0_5px_18px_rgba(16,185,129,.16),inset_0_1px_0_rgba(255,255,255,.10)]"
-                      : "border-white/10 bg-white/[.035] text-slate-300 shadow-sm hover:-translate-y-0.5 hover:border-emerald-300/35 hover:bg-emerald-300/10 hover:text-emerald-100"
+                      ? "finance-nav-active border-purple-300/45 bg-gradient-to-br from-purple-300/25 to-purple-400/10 text-purple-50 shadow-[0_5px_18px_rgba(128,97,142,.16),inset_0_1px_0_rgba(255,255,255,.10)]"
+                      : "border-white/10 bg-white/[.035] text-slate-300 shadow-sm hover:-translate-y-0.5 hover:border-purple-300/35 hover:bg-purple-300/10 hover:text-purple-100"
                   }`}
                 >
                   <span
                     className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
                       active
-                        ? "bg-emerald-300/20 text-emerald-100"
-                        : "bg-white/[.06] text-slate-400 group-hover:bg-emerald-300/15 group-hover:text-emerald-200"
+                        ? "bg-purple-300/20 text-purple-100"
+                        : "bg-white/[.06] text-slate-400 group-hover:bg-purple-300/15 group-hover:text-purple-200"
                     }`}
                   >
                     <Icon
@@ -592,7 +592,7 @@ export default function FinanceDashboardPage() {
                   <span>{menu.title}</span>
 
                   {active && (
-                    <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,.9)]" />
+                    <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-purple-300 shadow-[0_0_8px_rgba(197,168,208,.9)]" />
                   )}
                 </Link>
               );
@@ -691,7 +691,7 @@ export default function FinanceDashboardPage() {
             <Panel className="min-h-[118px] p-4">
               <div className="flex items-center justify-between">
                 <Eyebrow>Payment received</Eyebrow>
-                <CheckCircle2 className="h-4 w-4 text-emerald-200" />
+                <CheckCircle2 className="h-4 w-4 text-purple-200" />
               </div>
 
               <div className="mt-3 flex items-end justify-between gap-2">
@@ -700,7 +700,7 @@ export default function FinanceDashboardPage() {
                     {shortMoney(summary.paid)}
                   </p>
 
-                  <p className="mt-2 text-[9px] text-emerald-100/65">
+                  <p className="mt-2 text-[9px] text-purple-100/65">
                     Akumulasi pembayaran
                   </p>
                 </div>
@@ -711,7 +711,7 @@ export default function FinanceDashboardPage() {
                     summary.paid * 0.62,
                     summary.paid,
                   ]}
-                  color="#34D399"
+                  color="var(--erp-legacy-b995c7)"
                 />
               </div>
             </Panel>
@@ -788,7 +788,7 @@ export default function FinanceDashboardPage() {
               </div>
               <Link
                 href="/purchase-payable"
-                className="finance-action-link shrink-0 rounded-lg border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[9px] font-semibold text-emerald-200 transition hover:border-emerald-300/30 hover:bg-emerald-300/10"
+                className="finance-action-link shrink-0 rounded-lg border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[9px] font-semibold text-purple-200 transition hover:border-purple-300/30 hover:bg-purple-300/10"
               >
                 Detail payable <ArrowUpRight className="ml-1 inline h-3 w-3" />
               </Link>
@@ -797,20 +797,20 @@ export default function FinanceDashboardPage() {
             <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-[10px] font-medium text-slate-400">Total outstanding</p>
-                <p className="mt-1 text-[clamp(23px,2.1vw,34px)] font-bold leading-tight tracking-tight text-emerald-200">
+                <p className="mt-1 text-[clamp(23px,2.1vw,34px)] font-bold leading-tight tracking-tight text-purple-200">
                   {shortMoney(summary.outstanding)}
                 </p>
               </div>
               <div className="text-right">
-                <p className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-200">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+                <p className="flex items-center gap-1.5 text-[10px] font-semibold text-purple-200">
+                  <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_10px_var(--erp-legacy-b995c7)]" />
                   Outstanding
                 </p>
                 <p className="mt-1 text-[9px] text-slate-500">{todayLabel}</p>
               </div>
             </div>
 
-            <div className="mt-4 flex flex-1 flex-col justify-center rounded-2xl border border-emerald-300/15 bg-emerald-400/[.035] p-3">
+            <div className="mt-4 flex flex-1 flex-col justify-center rounded-2xl border border-purple-300/15 bg-purple-400/[.035] p-3">
               {topSuppliers.length ? (() => {
                 const chartSuppliers = [...topSuppliers].sort((a, b) => a.name.localeCompare(b.name, "id"));
                 const points = chartSuppliers.map((supplier, index) => ({
@@ -827,34 +827,34 @@ export default function FinanceDashboardPage() {
                 return (
                   <>
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="text-[10px] font-semibold text-emerald-200">Supplier exposure</span>
+                      <span className="text-[10px] font-semibold text-purple-200">Supplier exposure</span>
                       <span className="text-[9px] text-slate-500">Top {topSuppliers.length} supplier</span>
                     </div>
                     <svg viewBox="0 0 360 162" className="w-full overflow-visible" role="img" aria-label="Kurva outstanding per supplier, diurutkan berdasarkan nama; nomor sesuai peringkat">
                       <defs>
                         <linearGradient id="financeExposureArea" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#34d399" stopOpacity=".42" />
-                          <stop offset="100%" stopColor="#10b981" stopOpacity=".025" />
+                          <stop offset="0%" stopColor="var(--erp-legacy-b995c7)" stopOpacity=".42" />
+                          <stop offset="100%" stopColor="var(--erp-legacy-80618e)" stopOpacity=".025" />
                         </linearGradient>
                         <linearGradient id="financeExposureLine" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0%" stopColor="#059669" />
-                          <stop offset="55%" stopColor="#34d399" />
-                          <stop offset="100%" stopColor="#5eead4" />
+                          <stop offset="0%" stopColor="var(--erp-legacy-714b67)" />
+                          <stop offset="55%" stopColor="var(--erp-legacy-b995c7)" />
+                          <stop offset="100%" stopColor="var(--erp-legacy-5eead4)" />
                         </linearGradient>
                       </defs>
                       {[22, 58, 94, 130].map((y) => (
-                        <line key={y} x1="12" x2="348" y1={y} y2={y} stroke="#10b981" strokeOpacity=".19" strokeDasharray="3 5" />
+                        <line key={y} x1="12" x2="348" y1={y} y2={y} stroke="var(--erp-legacy-80618e)" strokeOpacity=".19" strokeDasharray="3 5" />
                       ))}
                       {points.length > 1 && <>
                         <path d={area} fill="url(#financeExposureArea)" />
-                        <path d={line} fill="none" stroke="#34d399" strokeWidth="7" opacity=".13" strokeLinecap="round" />
+                        <path d={line} fill="none" stroke="var(--erp-legacy-b995c7)" strokeWidth="7" opacity=".13" strokeLinecap="round" />
                         <path d={line} fill="none" stroke="url(#financeExposureLine)" strokeWidth="3" strokeLinecap="round" />
                       </>}
                       {points.map((point, index) => (
                         <g key={chartSuppliers[index].id}>
                           <title>{chartSuppliers[index].name}: {money(chartSuppliers[index].total)}</title>
-                          <circle cx={point.x} cy={point.y} r="6" fill="#10b981" opacity=".2" />
-                          <circle cx={point.x} cy={point.y} r="3.5" fill="#6ee7b7" stroke="#047857" strokeWidth="1.5" />
+                          <circle cx={point.x} cy={point.y} r="6" fill="var(--erp-legacy-80618e)" opacity=".2" />
+                          <circle cx={point.x} cy={point.y} r="3.5" fill="var(--erp-legacy-c5a8d0)" stroke="var(--erp-legacy-714b67)" strokeWidth="1.5" />
                           <text x={point.x} y="157" textAnchor="middle" fontSize="9" fill="currentColor" opacity=".7">{String(topSuppliers.findIndex((s) => s.id === chartSuppliers[index].id) + 1).padStart(2, "0")}</text>
                         </g>
                       ))}
@@ -867,7 +867,7 @@ export default function FinanceDashboardPage() {
             <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
               {topSuppliers.map((supplier, index) => (
                 <div key={supplier.id} className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-emerald-300/20 bg-emerald-400/10 text-[9px] font-bold text-emerald-200">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-purple-300/20 bg-purple-400/10 text-[9px] font-bold text-purple-200">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
@@ -881,7 +881,7 @@ export default function FinanceDashboardPage() {
             <div className="finance-divider mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
               <div>
                 <p className="text-[8px] text-slate-500">Supplier aktif</p>
-                <p className="mt-1 text-[15px] font-semibold text-emerald-200">{number(summary.supplierCount)}</p>
+                <p className="mt-1 text-[15px] font-semibold text-purple-200">{number(summary.supplierCount)}</p>
               </div>
               <div>
                 <p className="text-[8px] text-slate-500">Dokumen lunas</p>
@@ -925,11 +925,11 @@ export default function FinanceDashboardPage() {
             <div className="finance-divider mt-5 space-y-3 border-t border-white/10 pt-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2 text-[9px] text-slate-400">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="h-2 w-2 rounded-full bg-purple-400" />
                   Sudah dibayarkan
                 </span>
 
-                <strong className="text-[10px] font-semibold text-emerald-200">
+                <strong className="text-[10px] font-semibold text-purple-200">
                   {shortMoney(summary.paid)}
                 </strong>
               </div>
@@ -977,7 +977,7 @@ export default function FinanceDashboardPage() {
 
               <Link
                 href="/payment/supplier"
-                className="mt-4 flex items-center justify-between rounded-xl border border-emerald-300/15 bg-emerald-300/[.07] px-3 py-2.5 text-[9px] font-semibold text-emerald-100 transition hover:bg-emerald-300/[.13]"
+                className="mt-4 flex items-center justify-between rounded-xl border border-purple-300/15 bg-purple-300/[.07] px-3 py-2.5 text-[9px] font-semibold text-purple-100 transition hover:bg-purple-300/[.13]"
               >
                 <span className="flex items-center gap-2">
                   <CircleDollarSign className="h-4 w-4" />
@@ -1038,7 +1038,7 @@ export default function FinanceDashboardPage() {
                     {summary.paymentProgress.toFixed(1)}%
                   </p>
 
-                  <p className="mt-1 text-[8px] text-emerald-200">
+                  <p className="mt-1 text-[8px] text-purple-200">
                     Paid ratio
                   </p>
                 </div>
@@ -1052,7 +1052,7 @@ export default function FinanceDashboardPage() {
                     {number(summary.supplierCount)}
                   </p>
 
-                  <p className="mt-1 text-[8px] text-emerald-200">
+                  <p className="mt-1 text-[8px] text-purple-200">
                     With payable
                   </p>
                 </div>
@@ -1062,7 +1062,7 @@ export default function FinanceDashboardPage() {
             <Panel className="p-4">
               <div className="flex items-center justify-between">
                 <Eyebrow>Task queue</Eyebrow>
-                <Receipt className="h-4 w-4 text-emerald-200" />
+                <Receipt className="h-4 w-4 text-purple-200" />
               </div>
 
               <div className="mt-3 space-y-3">
@@ -1131,7 +1131,7 @@ export default function FinanceDashboardPage() {
 
               <Link
                 href="/purchase-payable"
-                className="finance-action-link inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[.04] px-3 py-2 text-[9px] font-semibold text-emerald-200 transition hover:border-emerald-300/25 hover:bg-emerald-300/[.08]"
+                className="finance-action-link inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[.04] px-3 py-2 text-[9px] font-semibold text-purple-200 transition hover:border-purple-300/25 hover:bg-purple-300/[.08]"
               >
                 Semua dokumen
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1175,7 +1175,7 @@ export default function FinanceDashboardPage() {
                       return (
                         <tr
                           key={row.id}
-                          className="finance-table-row border-b border-white/[.055] transition hover:bg-emerald-300/[.025]"
+                          className="finance-table-row border-b border-white/[.055] transition hover:bg-purple-300/[.025]"
                         >
                           <td className="py-3 pr-3">
                             <p className="max-w-[220px] truncate text-[10px] font-semibold text-slate-100">
@@ -1318,9 +1318,9 @@ export default function FinanceDashboardPage() {
 
         {/* FOOTER */}
 
-        <footer className="finance-footer mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-100/10 py-4 text-[8px] text-slate-500">
+        <footer className="finance-footer mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-purple-100/10 py-4 text-[8px] text-slate-500">
           <div className="flex items-center gap-2">
-            <Activity className="h-3 w-3 text-emerald-300" />
+            <Activity className="h-3 w-3 text-purple-300" />
             <span>MGB ERP · Finance & Accounting Center</span>
           </div>
 
@@ -1329,7 +1329,7 @@ export default function FinanceDashboardPage() {
           </span>
 
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="h-3 w-3 text-emerald-300" />
+            <ShieldCheck className="h-3 w-3 text-purple-300" />
             {lastUpdated
               ? `Updated ${lastUpdated.toLocaleTimeString("id-ID", {
                   hour: "2-digit",
@@ -1358,13 +1358,13 @@ function FinanceThemeStyles() {
   return (
     <style jsx global>{`
       .mgb-finance {
-        --finance-bg: #f3f7f4;
+        --finance-bg: #F5F3F6;
         --finance-panel: #ffffff;
-        --finance-panel-alt: #f7faf8;
-        --finance-text: #17352b;
-        --finance-muted: #718278;
-        --finance-border: rgba(23, 71, 52, 0.12);
-        --finance-soft: rgba(23, 71, 52, 0.045);
+        --finance-panel-alt: #F8F6F9;
+        --finance-text: var(--erp-legacy-302939);
+        --finance-muted: var(--erp-legacy-746a7a);
+        --finance-border: rgba(113, 75, 103, 0.12);
+        --finance-soft: rgba(113, 75, 103, 0.045);
 
         position: relative;
         isolation: isolate;
@@ -1379,16 +1379,16 @@ function FinanceThemeStyles() {
       /* LIGHT MODE */
 
       .mgb-finance[data-finance-theme="light"] {
-        --finance-bg: #f3f7f4;
+        --finance-bg: #F5F3F6;
         --finance-panel: #ffffff;
-        --finance-panel-alt: #f7faf8;
-        --finance-text: #17352b;
-        --finance-muted: #718278;
-        --finance-border: rgba(23, 71, 52, 0.12);
-        --finance-soft: rgba(23, 71, 52, 0.045);
+        --finance-panel-alt: #F8F6F9;
+        --finance-text: var(--erp-legacy-302939);
+        --finance-muted: var(--erp-legacy-746a7a);
+        --finance-border: rgba(113, 75, 103, 0.12);
+        --finance-soft: rgba(113, 75, 103, 0.045);
 
-        color: #17352b;
-        background: #f3f7f4;
+        color: var(--erp-legacy-302939);
+        background: #F5F3F6;
         color-scheme: light;
       }
 
@@ -1396,65 +1396,65 @@ function FinanceThemeStyles() {
         background: linear-gradient(
           145deg,
           #ffffff,
-          #f7faf8
+          #F8F6F9
         ) !important;
-        border-color: rgba(23, 71, 52, 0.12) !important;
-        color: #17352b;
+        border-color: rgba(113, 75, 103, 0.12) !important;
+        color: var(--erp-legacy-302939);
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-navbar {
         background: rgba(255, 255, 255, 0.82) !important;
-        border-color: rgba(23, 71, 52, 0.12) !important;
+        border-color: rgba(113, 75, 103, 0.12) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .text-white,
       .mgb-finance[data-finance-theme="light"] .text-slate-100,
       .mgb-finance[data-finance-theme="light"] .text-slate-200 {
-        color: #17352b !important;
+        color: var(--erp-legacy-302939) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .text-slate-300 {
-        color: #496457 !important;
+        color: var(--erp-legacy-514658) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .text-slate-400 {
-        color: #647b70 !important;
+        color: var(--erp-legacy-625969) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .text-slate-500 {
-        color: #7b8d83 !important;
+        color: var(--erp-legacy-827489) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-nav-link:not(.finance-nav-active) {
-        background: rgba(23, 71, 52, 0.035) !important;
-        border-color: rgba(23, 71, 52, 0.1) !important;
-        color: #496457 !important;
+        background: rgba(113, 75, 103, 0.035) !important;
+        border-color: rgba(113, 75, 103, 0.1) !important;
+        color: var(--erp-legacy-514658) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-action-link,
       .mgb-finance[data-finance-theme="light"] .finance-refresh {
-        color: #176344;
+        color: var(--erp-legacy-714b67);
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-table-row:hover {
-        background: rgba(16, 120, 75, 0.045) !important;
+        background: rgba(113, 75, 103, 0.045) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-divider {
-        border-color: rgba(23, 71, 52, 0.12) !important;
+        border-color: rgba(113, 75, 103, 0.12) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-skeleton {
-        background: #e5eee8;
+        background: var(--erp-legacy-e9e2ec);
       }
 
-      .mgb-finance[data-finance-theme="light"] .text-emerald-50,
-      .mgb-finance[data-finance-theme="light"] .text-emerald-100 {
-        color: #176344 !important;
+      .mgb-finance[data-finance-theme="light"] .text-purple-50,
+      .mgb-finance[data-finance-theme="light"] .text-purple-100 {
+        color: var(--erp-legacy-714b67) !important;
       }
 
-      .mgb-finance[data-finance-theme="light"] .text-emerald-200 {
-        color: #18734f !important;
+      .mgb-finance[data-finance-theme="light"] .text-purple-200 {
+        color: var(--erp-legacy-714b67) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .text-amber-100,
@@ -1474,12 +1474,12 @@ function FinanceThemeStyles() {
       }
 
       .mgb-finance[data-finance-theme="light"] .text-violet-200 {
-        color: #6941a5 !important;
+        color: var(--erp-legacy-6941a5) !important;
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-profile-ring {
-        background: linear-gradient(135deg, #059669, #34d399 52%, #a7f3d0);
-        box-shadow: 0 0 0 1px rgba(5, 150, 105, .14), 0 3px 14px rgba(5, 150, 105, .18);
+        background: linear-gradient(135deg, var(--erp-legacy-714b67), var(--erp-legacy-b995c7) 52%, var(--erp-legacy-d9c4dc));
+        box-shadow: 0 0 0 1px rgba(113, 75, 103, .14), 0 3px 14px rgba(113, 75, 103, .18);
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-profile-inner {
@@ -1488,29 +1488,29 @@ function FinanceThemeStyles() {
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-profile-initials {
-        color: #075c40;
-        background: linear-gradient(145deg, #e6fff2, #c5f4dc);
+        color: var(--erp-legacy-714b67);
+        background: linear-gradient(145deg, #F6EFF6, var(--erp-legacy-e6d5e9));
       }
 
       .mgb-finance[data-finance-theme="light"] .finance-profile-online {
         border-color: #ffffff;
-        background: #10b981;
-        box-shadow: 0 0 0 2px rgba(16, 185, 129, .13);
+        background: var(--erp-legacy-80618e);
+        box-shadow: 0 0 0 2px rgba(128, 97, 142, .13);
       }
 
       /* DARK MODE - PREMIUM EMERALD */
 
       .mgb-finance[data-finance-theme="dark"] {
-        --finance-bg: #06291f;
-        --finance-panel: #0b3829;
-        --finance-panel-alt: #104532;
-        --finance-text: #effff6;
-        --finance-muted: #a4c8b4;
-        --finance-border: rgba(110, 231, 183, 0.18);
-        --finance-soft: rgba(52, 211, 153, 0.075);
+        --finance-bg: var(--erp-tone-18151e);
+        --finance-panel: var(--erp-legacy-292332);
+        --finance-panel-alt: var(--erp-legacy-302939);
+        --finance-text: #F7F2F8;
+        --finance-muted: var(--erp-legacy-b8afbf);
+        --finance-border: rgba(197, 168, 208, 0.18);
+        --finance-soft: rgba(185, 149, 199, 0.075);
 
-        color: #effff6 !important;
-        background: #06291f !important;
+        color: #F7F2F8 !important;
+        background: var(--erp-tone-18151e) !important;
         color-scheme: dark !important;
       }
 
@@ -1521,17 +1521,17 @@ function FinanceThemeStyles() {
       .mgb-finance[data-finance-theme="dark"] .finance-panel {
         background: linear-gradient(
           145deg,
-          #0b3829 0%,
-          #104532 100%
+          var(--erp-legacy-292332) 0%,
+          var(--erp-legacy-302939) 100%
         ) !important;
 
-        border-color: rgba(110, 231, 183, 0.18) !important;
+        border-color: rgba(197, 168, 208, 0.18) !important;
 
-        color: #effff6 !important;
+        color: #F7F2F8 !important;
 
         box-shadow:
           0 18px 46px -28px rgba(0, 12, 7, 0.78),
-          inset 0 1px 0 rgba(110, 231, 183, 0.045) !important;
+          inset 0 1px 0 rgba(197, 168, 208, 0.045) !important;
       }
 
       /*
@@ -1540,35 +1540,35 @@ function FinanceThemeStyles() {
        */
 
       .mgb-finance[data-finance-theme="dark"] .finance-navbar {
-        background: rgba(8, 55, 39, 0.94) !important;
-        border-color: rgba(110, 231, 183, 0.18) !important;
+        background: rgba(41, 35, 50, 0.94) !important;
+        border-color: rgba(197, 168, 208, 0.18) !important;
 
         box-shadow:
           0 12px 32px rgba(0, 12, 7, 0.2),
-          inset 0 1px 0 rgba(110, 231, 183, 0.05) !important;
+          inset 0 1px 0 rgba(197, 168, 208, 0.05) !important;
       }
 
       /*
        * PENTING:
-       * Menangkap seluruh utility class yang mengandung bg-white,
+       * Menangkap seluruh utility class yang mengandung bg-card,
        * termasuk bg-white/70, bg-white/[.04], bg-white/[.015],
        * dan variasi opacity lainnya.
        */
 
-      .mgb-finance[data-finance-theme="dark"] [class*="bg-white"] {
-        background-color: rgba(16, 69, 50, 0.48) !important;
+      .mgb-finance[data-finance-theme="dark"] [class*="bg-card"] {
+        background-color: rgba(65, 49, 73, 0.48) !important;
       }
 
-      .mgb-finance[data-finance-theme="dark"] .finance-panel[class*="bg-white"] {
+      .mgb-finance[data-finance-theme="dark"] .finance-panel[class*="bg-card"] {
         background: linear-gradient(
           145deg,
-          #0b3829,
-          #104532
+          var(--erp-legacy-292332),
+          var(--erp-legacy-302939)
         ) !important;
       }
 
-      .mgb-finance[data-finance-theme="dark"] .finance-navbar[class*="bg-white"] {
-        background: rgba(8, 55, 39, 0.94) !important;
+      .mgb-finance[data-finance-theme="dark"] .finance-navbar[class*="bg-card"] {
+        background: rgba(41, 35, 50, 0.94) !important;
       }
 
       /*
@@ -1583,7 +1583,7 @@ function FinanceThemeStyles() {
       .mgb-finance[data-finance-theme="dark"] [class*="bg-gray-100"],
       .mgb-finance[data-finance-theme="dark"] [class*="bg-neutral-50"],
       .mgb-finance[data-finance-theme="dark"] [class*="bg-neutral-100"] {
-        background-color: #104532 !important;
+        background-color: var(--erp-legacy-302939) !important;
       }
 
       /*
@@ -1594,15 +1594,15 @@ function FinanceThemeStyles() {
       .mgb-finance[data-finance-theme="dark"] .text-slate-50,
       .mgb-finance[data-finance-theme="dark"] .text-slate-100,
       .mgb-finance[data-finance-theme="dark"] .text-slate-200 {
-        color: #effff6 !important;
+        color: #F7F2F8 !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .text-slate-300 {
-        color: #c5e5d2 !important;
+        color: var(--erp-legacy-e6d5e9) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .text-slate-400 {
-        color: #a4c8b4 !important;
+        color: var(--erp-legacy-b8afbf) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .text-slate-500 {
@@ -1618,14 +1618,14 @@ function FinanceThemeStyles() {
        */
 
       .mgb-finance[data-finance-theme="dark"] [class*="border-white"] {
-        border-color: rgba(110, 231, 183, 0.16) !important;
+        border-color: rgba(197, 168, 208, 0.16) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] [class*="border-slate-100"],
       .mgb-finance[data-finance-theme="dark"] [class*="border-slate-200"],
       .mgb-finance[data-finance-theme="dark"] [class*="border-gray-100"],
       .mgb-finance[data-finance-theme="dark"] [class*="border-gray-200"] {
-        border-color: rgba(110, 231, 183, 0.16) !important;
+        border-color: rgba(197, 168, 208, 0.16) !important;
       }
 
       /*
@@ -1633,8 +1633,8 @@ function FinanceThemeStyles() {
        */
 
       .mgb-finance[data-finance-theme="dark"] header {
-        background-color: rgba(8, 55, 39, 0.94) !important;
-        border-color: rgba(110, 231, 183, 0.18) !important;
+        background-color: rgba(41, 35, 50, 0.94) !important;
+        border-color: rgba(197, 168, 208, 0.18) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-table thead {
@@ -1642,15 +1642,15 @@ function FinanceThemeStyles() {
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-table-row {
-        border-color: rgba(110, 231, 183, 0.1) !important;
+        border-color: rgba(197, 168, 208, 0.1) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-table-row:hover {
-        background: rgba(52, 211, 153, 0.055) !important;
+        background: rgba(185, 149, 199, 0.055) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-divider {
-        border-color: rgba(110, 231, 183, 0.16) !important;
+        border-color: rgba(197, 168, 208, 0.16) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-progress-track {
@@ -1660,9 +1660,9 @@ function FinanceThemeStyles() {
       .mgb-finance[data-finance-theme="dark"] .finance-skeleton {
         background: linear-gradient(
           110deg,
-          #0b3829 8%,
-          #14513b 18%,
-          #0b3829 33%
+          var(--erp-legacy-292332) 8%,
+          var(--erp-legacy-48384f) 18%,
+          var(--erp-legacy-292332) 33%
         );
 
         background-size: 200% 100%;
@@ -1670,7 +1670,7 @@ function FinanceThemeStyles() {
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-footer {
-        border-color: rgba(110, 231, 183, 0.16) !important;
+        border-color: rgba(197, 168, 208, 0.16) !important;
         color: #83ad96 !important;
       }
 
@@ -1679,26 +1679,26 @@ function FinanceThemeStyles() {
        */
 
       .mgb-finance[data-finance-theme="dark"] .finance-nav-link:not(.finance-nav-active) {
-        background: rgba(16, 69, 50, 0.5) !important;
-        border-color: rgba(110, 231, 183, 0.13) !important;
-        color: #c5e5d2 !important;
+        background: rgba(65, 49, 73, 0.5) !important;
+        border-color: rgba(197, 168, 208, 0.13) !important;
+        color: var(--erp-legacy-e6d5e9) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-nav-link:not(.finance-nav-active):hover {
-        background: rgba(52, 211, 153, 0.12) !important;
-        border-color: rgba(110, 231, 183, 0.28) !important;
-        color: #effff6 !important;
+        background: rgba(185, 149, 199, 0.12) !important;
+        border-color: rgba(197, 168, 208, 0.28) !important;
+        color: #F7F2F8 !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-nav-active {
         background: linear-gradient(
           135deg,
-          rgba(52, 211, 153, 0.22),
-          rgba(20, 184, 166, 0.1)
+          rgba(185, 149, 199, 0.22),
+          rgba(128, 97, 142, 0.1)
         ) !important;
 
-        border-color: rgba(110, 231, 183, 0.32) !important;
-        color: #effff6 !important;
+        border-color: rgba(197, 168, 208, 0.32) !important;
+        color: #F7F2F8 !important;
       }
 
       /*
@@ -1706,53 +1706,53 @@ function FinanceThemeStyles() {
        */
 
       .mgb-finance[data-finance-theme="dark"] .finance-action-link {
-        background: rgba(16, 69, 50, 0.55) !important;
-        border-color: rgba(110, 231, 183, 0.16) !important;
-        color: #a7f3d0 !important;
+        background: rgba(65, 49, 73, 0.55) !important;
+        border-color: rgba(197, 168, 208, 0.16) !important;
+        color: var(--erp-legacy-d9c4dc) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-action-link:hover {
-        background: rgba(52, 211, 153, 0.12) !important;
-        border-color: rgba(110, 231, 183, 0.3) !important;
+        background: rgba(185, 149, 199, 0.12) !important;
+        border-color: rgba(197, 168, 208, 0.3) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-refresh:hover {
-        background: rgba(52, 211, 153, 0.1) !important;
-        color: #effff6 !important;
+        background: rgba(185, 149, 199, 0.1) !important;
+        color: #F7F2F8 !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-profile-ring {
-        background: linear-gradient(135deg, #34d399, #059669 52%, #a7f3d0);
-        box-shadow: 0 0 0 1px rgba(110, 231, 183, .22), 0 0 18px rgba(16, 185, 129, .2);
+        background: linear-gradient(135deg, var(--erp-legacy-b995c7), var(--erp-legacy-714b67) 52%, var(--erp-legacy-d9c4dc));
+        box-shadow: 0 0 0 1px rgba(197, 168, 208, .22), 0 0 18px rgba(128, 97, 142, .2);
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-profile-inner {
-        background: #08291f;
-        border: 2px solid #08291f;
+        background: var(--erp-legacy-211c29);
+        border: 2px solid var(--erp-legacy-211c29);
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-profile-initials {
         color: #d1fae5;
-        background: linear-gradient(145deg, #14513b, #0b3829);
+        background: linear-gradient(145deg, var(--erp-legacy-48384f), var(--erp-legacy-292332));
       }
 
       .mgb-finance[data-finance-theme="dark"] .finance-profile-online {
-        border-color: #08291f;
-        background: #34d399;
-        box-shadow: 0 0 0 2px rgba(52, 211, 153, .14);
+        border-color: var(--erp-legacy-211c29);
+        background: var(--erp-legacy-b995c7);
+        box-shadow: 0 0 0 2px rgba(185, 149, 199, .14);
       }
 
       /*
        * Aksen warna tetap dipertahankan.
        */
 
-      .mgb-finance[data-finance-theme="dark"] .text-emerald-50,
-      .mgb-finance[data-finance-theme="dark"] .text-emerald-100 {
+      .mgb-finance[data-finance-theme="dark"] .text-purple-50,
+      .mgb-finance[data-finance-theme="dark"] .text-purple-100 {
         color: #d1fae5 !important;
       }
 
-      .mgb-finance[data-finance-theme="dark"] .text-emerald-200 {
-        color: #a7f3d0 !important;
+      .mgb-finance[data-finance-theme="dark"] .text-purple-200 {
+        color: var(--erp-legacy-d9c4dc) !important;
       }
 
       .mgb-finance[data-finance-theme="dark"] .text-amber-100,
@@ -1831,7 +1831,7 @@ function FinanceThemeStyles() {
 
       .mgb-finance * {
         scrollbar-width: thin;
-        scrollbar-color: rgba(110, 231, 183, 0.22) transparent;
+        scrollbar-color: rgba(197, 168, 208, 0.22) transparent;
       }
 
       .mgb-finance .finance-glow {
@@ -1903,7 +1903,7 @@ function FinanceThemeStyles() {
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="text-[8px] font-bold uppercase tracking-[.19em] text-emerald-800/70 dark:text-emerald-200/65">
+    <p className="text-[8px] font-bold uppercase tracking-[.19em] text-purple-800/70 dark:text-purple-200/65">
       {children}
     </p>
   );
@@ -1920,7 +1920,7 @@ function Panel({
 }) {
   return (
     <div
-      className={`finance-panel group/panel relative overflow-hidden rounded-[20px] border border-emerald-900/10 bg-white shadow-[0_14px_40px_-30px_rgba(12,55,34,.28)] dark:border-emerald-100/[.09] dark:bg-[#0b211d] dark:shadow-[0_12px_38px_-26px_rgba(0,0,0,.8)] transition duration-300 hover:border-emerald-200/[.17] hover:shadow-[0_18px_45px_-26px_rgba(0,0,0,.85)] ${className}`}
+      className={`finance-panel group/panel relative overflow-hidden rounded-[20px] border border-purple-900/10 bg-card shadow-[0_14px_40px_-30px_rgba(74,49,70,.28)] dark:border-purple-100/[.09] dark:bg-[var(--erp-tone-292332)] dark:shadow-[0_12px_38px_-26px_rgba(0,0,0,.8)] transition duration-300 hover:border-purple-200/[.17] hover:shadow-[0_18px_45px_-26px_rgba(0,0,0,.85)] ${className}`}
     >
       {glow === "amber" && (
         <div className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-amber-300/[.06] blur-3xl transition duration-500 group-hover/panel:bg-amber-300/[.10]" />
@@ -1933,8 +1933,8 @@ function Panel({
 
 function Status({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-300/[.07] px-2 py-1 text-[7px] font-semibold uppercase tracking-wider text-emerald-200">
-      <span className="h-1 w-1 animate-pulse rounded-full bg-emerald-300" />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-300/20 bg-purple-300/[.07] px-2 py-1 text-[7px] font-semibold uppercase tracking-wider text-purple-200">
+      <span className="h-1 w-1 animate-pulse rounded-full bg-purple-300" />
       {children}
     </span>
   );
@@ -2013,8 +2013,8 @@ function ProgressRing({ value }: { value: number }) {
             x2="1"
             y2="1"
           >
-            <stop offset="0%" stopColor="#34D399" />
-            <stop offset="100%" stopColor="#60A5FA" />
+            <stop offset="0%" stopColor="var(--erp-legacy-b995c7)" />
+            <stop offset="100%" stopColor="var(--erp-legacy-60a5fa)" />
           </linearGradient>
         </defs>
       </svg>
@@ -2046,7 +2046,7 @@ function QueueRow({
   const styles = {
     amber: "border-amber-300/70 text-amber-200",
     rose: "border-rose-300/70 text-rose-200",
-    emerald: "border-emerald-300/70 text-emerald-200",
+    emerald: "border-purple-300/70 text-purple-200",
   };
 
   return (
@@ -2091,7 +2091,7 @@ function Action({
 }) {
   const colors = {
     emerald:
-      "bg-emerald-400/10 text-emerald-200 group-hover:bg-emerald-400/15",
+      "bg-purple-400/10 text-purple-200 group-hover:bg-purple-400/15",
     blue:
       "bg-sky-400/10 text-sky-200 group-hover:bg-sky-400/15",
     violet:
@@ -2107,7 +2107,7 @@ function Action({
   return (
     <Link
       href={href}
-      className="finance-workspace-action group flex items-center gap-3 rounded-xl border border-white/[.065] bg-white/[.015] p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/20 hover:bg-emerald-300/[.035]"
+      className="finance-workspace-action group flex items-center gap-3 rounded-xl border border-white/[.065] bg-white/[.015] p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-purple-300/20 hover:bg-purple-300/[.035]"
     >
       <span
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition ${colors[tone]}`}
@@ -2125,7 +2125,7 @@ function Action({
         </span>
       </span>
 
-      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-500 transition duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-200" />
+      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-500 transition duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-purple-200" />
     </Link>
   );
 }
@@ -2133,7 +2133,7 @@ function Action({
 function EmptyState({ message }: { message: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-8 text-center">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-200">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-400/10 text-purple-200">
         <Receipt className="h-4 w-4" />
       </div>
 

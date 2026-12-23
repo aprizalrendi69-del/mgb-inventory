@@ -115,7 +115,7 @@ export default function PrintSuratJalan(){
 
   return (
 
-<div className="max-w-5xl mx-auto bg-white p-10">
+<div className="max-w-5xl mx-auto bg-card p-10">
 
 
 <div className="text-center mb-8">

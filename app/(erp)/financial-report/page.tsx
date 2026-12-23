@@ -699,7 +699,7 @@ export default function FinancialReportPage() {
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-6 pb-12">
-      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#173c32] via-[#245747] to-[#397865] p-6 text-white shadow-xl sm:p-8">
+      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--erp-tone-2b2033)] via-[var(--erp-tone-3f2f4c)] to-[var(--erp-tone-723f6a)] p-6 text-white shadow-xl sm:p-8">
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold">
@@ -711,7 +711,7 @@ export default function FinancialReportPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button onClick={openCreate} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#1b493b]">
+            <button onClick={openCreate} className="inline-flex items-center gap-2 rounded-xl bg-card px-4 py-2.5 text-sm font-semibold text-[#33263E]">
               <Plus size={16} /> Input Manual
             </button>
             <button onClick={exportCsv} className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold">
@@ -724,7 +724,7 @@ export default function FinancialReportPage() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-end">
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-card p-4 shadow-sm md:flex-row md:items-end">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
           <CalendarDays size={18} className="text-emerald-700" /> Periode laporan
         </div>
@@ -759,7 +759,7 @@ export default function FinancialReportPage() {
           { label: "Gross Profit", value: total.grossProfit, icon: Wallet, sub: `Gross margin ${number(total.grossMarginPercent)}%` },
           { label: "Net Profit / (Loss)", value: total.netProfit, icon: total.netProfit >= 0 ? TrendingUp : TrendingDown, sub: "Setelah biaya dan penyesuaian" },
         ].map((item, index) => (
-          <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div key={item.label} className="rounded-2xl border border-slate-200 bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-slate-500">{item.label}</span>
               <span className="rounded-xl bg-emerald-50 p-2 text-emerald-700"><item.icon size={18} /></span>
@@ -770,7 +770,7 @@ export default function FinancialReportPage() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
           <div>
             <h2 className="text-lg font-bold text-slate-900">Profit & Loss</h2>
@@ -829,7 +829,7 @@ export default function FinancialReportPage() {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <section className="rounded-2xl border border-slate-200 bg-card shadow-sm">
           <div className="border-b border-slate-100 p-5">
             <h3 className="font-bold text-slate-900">Rincian Komponen</h3>
             <p className="text-xs text-slate-500">Sumber otomatis + input manual</p>
@@ -853,7 +853,7 @@ export default function FinancialReportPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <section className="rounded-2xl border border-slate-200 bg-card shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 p-5">
             <div>
               <h3 className="font-bold text-slate-900">Input Manual</h3>
@@ -887,7 +887,7 @@ export default function FinancialReportPage() {
 
       {manualOpen && (
         <div className="fixed inset-0 z-[500] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-          <form onSubmit={saveManual} className="w-full max-w-xl rounded-3xl bg-white shadow-2xl">
+          <form onSubmit={saveManual} className="w-full max-w-xl rounded-3xl bg-card shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 p-5">
               <div>
                 <h3 className="text-lg font-bold text-slate-900">{editingId ? "Edit Financial Entry" : "Tambah Financial Entry"}</h3>

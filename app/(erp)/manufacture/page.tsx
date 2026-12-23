@@ -2988,10 +2988,10 @@ export default function ManufacturePage() {
    * ========================================================= */
 
   return (
-    <div className="mgb-manufacture-page min-h-screen bg-[#F5F7F6] text-[#23382F] transition-colors duration-300 dark:bg-[#0B1220] dark:text-slate-100">
+    <div className="mgb-manufacture-page min-h-screen bg-[var(--erp-panel-tone-f6f5f7)] text-[#2E2734] transition-colors duration-300 dark:bg-[#0B1220] dark:text-slate-100">
       <style jsx global>{`
         .dark .mgb-manufacture-page { background-color: #0b1220 !important; color: #e5edf5 !important; color-scheme: dark; }
-        .dark .mgb-manufacture-page [class*="bg-white"],
+        .dark .mgb-manufacture-page [class*="bg-card"],
         .dark .mgb-manufacture-page [class*="bg-[#FB"],
         .dark .mgb-manufacture-page [class*="bg-[#FA"],
         .dark .mgb-manufacture-page [class*="bg-[#F8"],
@@ -3036,32 +3036,32 @@ export default function ManufacturePage() {
         .dark .mgb-manufacture-page label { color: inherit; }
       `}</style>
       {/* TOP ACCENT */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#2F6657] via-[#5F927E] to-[#C89A52]" />
+      <div className="h-1 w-full bg-gradient-to-r from-[var(--erp-tone-4d395c)] via-[var(--erp-tone-8d6486)] to-[#C89A52]" />
 
       <main className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8 xl:px-10">
         {/* ===================================================
             HEADER
            =================================================== */}
 
-        <section className="relative mb-7 overflow-hidden rounded-[28px] border border-[#DCE7E2] bg-white shadow-[0_18px_55px_rgba(35,56,47,0.07)] dark:border-slate-700 dark:bg-slate-900">
-          <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-[#EAF3EE] blur-3xl dark:bg-slate-800" />
+        <section className="relative mb-7 overflow-hidden rounded-[28px] border border-[var(--erp-tone-e2dee5)] bg-card shadow-[0_18px_55px_rgba(35,56,47,0.07)] dark:border-slate-700 dark:bg-slate-900">
+          <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-[var(--erp-panel-tone-efedf0)] blur-3xl dark:bg-slate-800" />
           <div className="absolute bottom-0 left-1/3 h-24 w-24 rounded-full bg-[#F4EBDD] blur-3xl dark:bg-slate-800" />
 
           <div className="relative flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between lg:p-8">
             <div className="flex min-w-0 items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#315F51] to-[#5B8D78] text-white shadow-lg shadow-[#315F51]/20">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-4a3957)] to-[var(--erp-tone-886082)] text-white shadow-lg shadow-[#4A3957]/20">
                 <Factory size={27} />
               </div>
 
               <div className="min-w-0">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3EE] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#3E7462] dark:bg-slate-800 dark:text-slate-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#6F4368] dark:bg-slate-800 dark:text-slate-200">
                     <Sparkles size={12} />
                     Production Center
                   </span>
 
                   {isManufactureStaff && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E1E9E5] bg-white px-3 py-1 text-[11px] font-semibold text-[#64766D] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-e5e3e7)] bg-card px-3 py-1 text-[11px] font-semibold text-[#746672] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                       <ClipboardCheck
                         size={12}
                       />
@@ -3070,7 +3070,7 @@ export default function ManufacturePage() {
                   )}
 
                   {selectedOutlet && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E1E9E5] bg-white px-3 py-1 text-[11px] font-semibold text-[#64766D] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-e5e3e7)] bg-card px-3 py-1 text-[11px] font-semibold text-[#746672] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                       <Store size={12} />
                       {selectedOutlet.code
                         ? `${selectedOutlet.code} · `
@@ -3080,11 +3080,11 @@ export default function ManufacturePage() {
                   )}
                 </div>
 
-                <h1 className="text-2xl font-black tracking-tight text-[#243F34] sm:text-3xl dark:text-slate-200">
+                <h1 className="text-2xl font-black tracking-tight text-[#33293A] sm:text-3xl dark:text-slate-200">
                   Manufacture
                 </h1>
 
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#72827A] dark:text-slate-200">
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#80747E] dark:text-slate-200">
                   Kelola BOM, rencana produksi,
                   pemakaian bahan baku, utility,
                   dan hasil produksi secara
@@ -3103,7 +3103,7 @@ export default function ManufacturePage() {
                   loading ||
                   loadingOutletStock
                 }
-                className="inline-flex items-center gap-2 rounded-xl border border-[#D9E5DF] bg-white px-3.5 py-2.5 text-sm font-bold text-[#46665A] shadow-sm transition hover:border-[#BDD2C8] hover:bg-[#F7FAF8] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card px-3.5 py-2.5 text-sm font-bold text-[#574C60] shadow-sm transition hover:border-[#BDD2C8] hover:bg-[var(--erp-panel-tone-f9f8f9)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700"
               >
                 <RefreshCw
                   size={16}
@@ -3121,7 +3121,7 @@ export default function ManufacturePage() {
                 <button
                   type="button"
                   onClick={openNewRecipe}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#CFE0D7] bg-white px-4 py-2.5 text-sm font-bold text-[#315C4E] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#F5F9F7] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-d8d3dc)] bg-card px-4 py-2.5 text-sm font-bold text-[#483954] shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--erp-panel-tone-f7f6f8)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   <Plus size={17} />
                   Buat BOM
@@ -3133,7 +3133,7 @@ export default function ManufacturePage() {
                 onClick={
                   openNewOrder
                 }
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#315F51] to-[#4E806C] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#315F51]/20 transition hover:-translate-y-0.5 hover:shadow-xl"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-4a3957)] to-[var(--erp-tone-7b5375)] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#4A3957]/20 transition hover:-translate-y-0.5 hover:shadow-xl"
               >
                 <Plus size={17} />
                 Order Produksi
@@ -3147,10 +3147,10 @@ export default function ManufacturePage() {
            =================================================== */}
 
         {isCentralAdmin && (
-          <section className="mb-6 overflow-hidden rounded-[22px] border border-[#DCE7E2] bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <section className="mb-6 overflow-hidden rounded-[22px] border border-[var(--erp-tone-e2dee5)] bg-card shadow-sm dark:border-slate-700 dark:bg-slate-900">
             <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EE] text-[#3D7461] dark:bg-slate-800 dark:text-slate-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[#6E4267] dark:bg-slate-800 dark:text-slate-200">
                   <Store size={20} />
                 </div>
 
@@ -3159,7 +3159,7 @@ export default function ManufacturePage() {
                     Production Outlet
                   </div>
 
-                  <div className="mt-0.5 text-sm font-bold text-[#29473B] dark:text-slate-200">
+                  <div className="mt-0.5 text-sm font-bold text-[#392E42] dark:text-slate-200">
                     Pilih outlet untuk melihat dokumen dan stock
                   </div>
                 </div>
@@ -3175,7 +3175,7 @@ export default function ManufacturePage() {
                       e.target.value
                     )
                   }
-                  className="w-full appearance-none rounded-xl border border-[#D7E3DE] bg-[#FBFCFB] px-4 py-3 pr-10 text-sm font-bold text-[#29473B] outline-none transition focus:border-[#5B8D78] focus:ring-4 focus:ring-[#5B8D78]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-emerald-500"
+                  className="w-full appearance-none rounded-xl border border-[var(--erp-tone-dddae0)] bg-[#FBFCFB] px-4 py-3 pr-10 text-sm font-bold text-[#392E42] outline-none transition focus:border-[var(--erp-tone-886082)] focus:ring-4 focus:ring-[var(--erp-tone-886082)]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-emerald-500"
                 >
                   <option value="">
                     Pilih Outlet
@@ -3210,8 +3210,8 @@ export default function ManufacturePage() {
             </div>
 
             {selectedOutletId && (
-              <div className="flex flex-wrap items-center gap-3 border-t border-[#EDF2EF] bg-[#FAFCFB] px-5 py-3 dark:border-slate-700 dark:bg-slate-800">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#EAF3EE] px-2.5 py-1.5 text-xs font-bold text-[#3F7462] dark:bg-slate-800 dark:text-slate-200">
+              <div className="flex flex-wrap items-center gap-3 border-t border-[var(--erp-tone-f0eef1)] bg-[#FBFBFB] px-5 py-3 dark:border-slate-700 dark:bg-slate-800">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1.5 text-xs font-bold text-[#6F4468] dark:bg-slate-800 dark:text-slate-200">
                   <CircleDot
                     size={11}
                     className="fill-current"
@@ -3219,7 +3219,7 @@ export default function ManufacturePage() {
                   Outlet aktif
                 </span>
 
-                <span className="text-xs font-semibold text-[#52675D] dark:text-slate-200">
+                <span className="text-xs font-semibold text-[#655462] dark:text-slate-200">
                   {selectedOutlet?.name ??
                     `Outlet ${selectedOutletId}`}
                 </span>
@@ -3305,10 +3305,10 @@ export default function ManufacturePage() {
             NAVIGATION
            =================================================== */}
 
-        <section className="mb-5 flex flex-col gap-3 rounded-[22px] border border-[#DCE7E2] bg-white p-2 shadow-sm sm:flex-row dark:border-slate-700 dark:bg-slate-900">
+        <section className="mb-5 flex flex-col gap-3 rounded-[22px] border border-[var(--erp-tone-e2dee5)] bg-card p-2 shadow-sm sm:flex-row dark:border-slate-700 dark:bg-slate-900">
           <Link
             href="/manufacture/cutting"
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#285C4A] px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1F4C3D] dark:hover:bg-slate-700"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-443252)] px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[var(--erp-tone-372942)] dark:hover:bg-slate-700"
           >
             <Scissors size={17} />
             Cutting Process
@@ -3320,8 +3320,8 @@ export default function ManufacturePage() {
             }
             className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition ${
               tab === "orders"
-                ? "bg-[#EAF3EE] text-[#2F6657] shadow-sm"
-                : "text-[#7A8982] hover:bg-[#F7FAF8] hover:text-[#46665A]"
+                ? "bg-[var(--erp-panel-tone-efedf0)] text-[#4D395C] shadow-sm"
+                : "text-[#7A8982] hover:bg-[var(--erp-panel-tone-f9f8f9)] hover:text-[#574C60]"
             }`}
           >
             <ClipboardList size={17} />
@@ -3330,8 +3330,8 @@ export default function ManufacturePage() {
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] ${
                 tab === "orders"
-                  ? "bg-white text-[#3D7461]"
-                  : "bg-[#F1F4F2] text-[#84918B]"
+                  ? "bg-card text-[#6E4267]"
+                  : "bg-[var(--erp-panel-tone-f3f2f3)] text-[#84918B]"
               }`}
             >
               {
@@ -3347,8 +3347,8 @@ export default function ManufacturePage() {
             }
             className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition ${
               tab === "recipes"
-                ? "bg-[#EAF3EE] text-[#2F6657] shadow-sm"
-                : "text-[#7A8982] hover:bg-[#F7FAF8] hover:text-[#46665A]"
+                ? "bg-[var(--erp-panel-tone-efedf0)] text-[#4D395C] shadow-sm"
+                : "text-[#7A8982] hover:bg-[var(--erp-panel-tone-f9f8f9)] hover:text-[#574C60]"
             }`}
           >
             <Layers3 size={17} />
@@ -3357,8 +3357,8 @@ export default function ManufacturePage() {
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] ${
                 tab === "recipes"
-                  ? "bg-white text-[#3D7461]"
-                  : "bg-[#F1F4F2] text-[#84918B]"
+                  ? "bg-card text-[#6E4267]"
+                  : "bg-[var(--erp-panel-tone-f3f2f3)] text-[#84918B]"
               }`}
             >
               {
@@ -3376,7 +3376,7 @@ export default function ManufacturePage() {
               loading ||
               loadingOutletStock
             }
-            className="hidden rounded-xl px-3 py-3 text-[#547469] transition hover:bg-[#F4F8F6] disabled:opacity-50 sm:block dark:text-slate-200 dark:hover:bg-slate-700"
+            className="hidden rounded-xl px-3 py-3 text-[#71576D] transition hover:bg-[var(--erp-panel-tone-f6f5f7)] disabled:opacity-50 sm:block dark:text-slate-200 dark:hover:bg-slate-700"
             title="Refresh data"
           >
             <RefreshCw
@@ -3396,16 +3396,16 @@ export default function ManufacturePage() {
            =================================================== */}
 
         {tab === "orders" && (
-          <section className="overflow-hidden rounded-[24px] border border-[#DCE7E2] bg-white shadow-[0_12px_35px_rgba(35,56,47,0.05)] dark:border-slate-700 dark:bg-slate-900">
-            <div className="border-b border-[#EAF0ED] p-5 lg:p-6 dark:border-slate-700">
+          <section className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e2dee5)] bg-card shadow-[0_12px_35px_rgba(35,56,47,0.05)] dark:border-slate-700 dark:bg-slate-900">
+            <div className="border-b border-[var(--erp-tone-edebef)] p-5 lg:p-6 dark:border-slate-700">
               <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EE] text-[#3E7462] dark:bg-slate-800 dark:text-slate-200">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[#6F4368] dark:bg-slate-800 dark:text-slate-200">
                     <ClipboardList size={19} />
                   </div>
 
                   <div>
-                    <h2 className="font-black text-[#29473B] dark:text-slate-200">
+                    <h2 className="font-black text-[#392E42] dark:text-slate-200">
                       Order Produksi
                     </h2>
 
@@ -3434,7 +3434,7 @@ export default function ManufacturePage() {
                         )
                       }
                       placeholder="Cari order, produk, outlet..."
-                      className="w-full rounded-xl border border-[#DCE7E2] bg-[#FBFCFB] py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-[#5B8D78] focus:ring-4 focus:ring-[#5B8D78]/10 dark:border-slate-700 dark:bg-slate-800 dark:focus:border-emerald-500"
+                      className="w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[#FBFCFB] py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-[var(--erp-tone-886082)] focus:ring-4 focus:ring-[var(--erp-tone-886082)]/10 dark:border-slate-700 dark:bg-slate-800 dark:focus:border-emerald-500"
                     />
                   </div>
 
@@ -3454,7 +3454,7 @@ export default function ManufacturePage() {
                             .value
                         )
                       }
-                      className="w-full appearance-none rounded-xl border border-[#DCE7E2] bg-[#FBFCFB] py-2.5 pl-9 pr-8 text-sm font-semibold text-[#4D6258] outline-none focus:border-[#5B8D78] sm:w-[150px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-emerald-500"
+                      className="w-full appearance-none rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[#FBFCFB] py-2.5 pl-9 pr-8 text-sm font-semibold text-[#604F5D] outline-none focus:border-[var(--erp-tone-886082)] sm:w-[150px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-emerald-500"
                     >
                       <option value="ALL">
                         Semua Status
@@ -3480,9 +3480,9 @@ export default function ManufacturePage() {
                 </div>
               </div>
 
-              <div className="mt-4 space-y-3 rounded-2xl border border-[#DCE7E2] bg-[#FAFCFB] p-3 dark:border-slate-700 dark:bg-slate-800">
+              <div className="mt-4 space-y-3 rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-[#FBFBFB] p-3 dark:border-slate-700 dark:bg-slate-800">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#52675D] dark:text-slate-200">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#655462] dark:text-slate-200">
                     <CalendarDays size={15} />
                     Filter bulan dokumen
                   </div>
@@ -3495,7 +3495,7 @@ export default function ManufacturePage() {
                         setSelectedOrderYear(nextYear);
                         if (selectedOrderMonth !== null) applyOrderMonth(selectedOrderMonth, nextYear);
                       }}
-                      className="rounded-xl border border-[#DCE7E2] bg-white px-3 py-2 text-xs font-bold text-[#405B50] outline-none focus:border-[#5B8D78] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                      className="rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-3 py-2 text-xs font-bold text-[#4F4556] outline-none focus:border-[var(--erp-tone-886082)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     >
                       {Array.from({ length: 12 }, (_, index) => new Date().getFullYear() - 10 + index).map((year) => (
                         <option key={year} value={year}>{year}</option>
@@ -3515,8 +3515,8 @@ export default function ManufacturePage() {
                         onClick={() => applyOrderMonth(index)}
                         className={`rounded-xl border px-2 py-2.5 text-[11px] font-bold transition ${
                           active
-                            ? "border-[#315C4E] bg-[#315C4E] text-white shadow-sm"
-                            : "border-[#DCE7E2] bg-white text-[#52675D] hover:border-[#8EAA9C] hover:bg-[#EFF6F1] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                            ? "border-[var(--erp-tone-483954)] bg-[var(--erp-tone-483954)] text-white shadow-sm"
+                            : "border-[var(--erp-tone-e2dee5)] bg-card text-[#655462] hover:border-[#8EAA9C] hover:bg-[var(--erp-panel-tone-f3f1f4)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
                         }`}
                       >
                         {month}
@@ -3525,8 +3525,8 @@ export default function ManufacturePage() {
                   })}
                 </div>
 
-                <div className="flex flex-col gap-3 border-t border-[#E3EBE6] pt-3 sm:flex-row sm:items-end dark:border-slate-700">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#52675D] dark:text-slate-200">
+                <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-e7e5e9)] pt-3 sm:flex-row sm:items-end dark:border-slate-700">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#655462] dark:text-slate-200">
                     <CalendarDays size={15} />
                     Rentang tanggal otomatis
                   </div>
@@ -3540,7 +3540,7 @@ export default function ManufacturePage() {
                         setSelectedOrderMonth(null);
                         setOrderDateFrom(e.target.value);
                       }}
-                      className="w-full rounded-xl border border-[#DCE7E2] bg-white px-3 py-2 text-xs font-semibold text-[#405B50] outline-none focus:border-[#5B8D78] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                      className="w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-3 py-2 text-xs font-semibold text-[#4F4556] outline-none focus:border-[var(--erp-tone-886082)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     />
                   </label>
                   <label className="flex flex-1 flex-col gap-1 text-[10px] font-bold uppercase tracking-wider text-[#84918B] dark:text-slate-300">
@@ -3553,7 +3553,7 @@ export default function ManufacturePage() {
                         setSelectedOrderMonth(null);
                         setOrderDateTo(e.target.value);
                       }}
-                      className="w-full rounded-xl border border-[#DCE7E2] bg-white px-3 py-2 text-xs font-semibold text-[#405B50] outline-none focus:border-[#5B8D78] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                      className="w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-3 py-2 text-xs font-semibold text-[#4F4556] outline-none focus:border-[var(--erp-tone-886082)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     />
                   </label>
                   <button
@@ -3562,7 +3562,7 @@ export default function ManufacturePage() {
                       const now = new Date();
                       applyOrderMonth(now.getMonth(), now.getFullYear());
                     }}
-                    className="rounded-xl border border-[#D4E2DA] bg-white px-3 py-2.5 text-xs font-bold text-[#315C4E] transition hover:bg-[#EFF6F1] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                    className="rounded-xl border border-[var(--erp-tone-dbd7df)] bg-card px-3 py-2.5 text-xs font-bold text-[#483954] transition hover:bg-[var(--erp-panel-tone-f3f1f4)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
                   >
                     Bulan berjalan
                   </button>
@@ -3570,14 +3570,14 @@ export default function ManufacturePage() {
               </div>
             </div>
 
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE7E2] bg-gradient-to-r from-white to-[#F4F8F5] p-4 shadow-sm dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-gradient-to-r from-white to-[#F4F8F5] p-4 shadow-sm dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E2F0E8] text-[#28634F] dark:bg-slate-800 dark:text-slate-200"><CheckCircle2 size={19} /></div>
-                <div><p className="text-sm font-black text-[#29473B] dark:text-slate-200">Laporan produksi selesai</p><p className="mt-0.5 text-xs text-[#718178] dark:text-slate-200">{completedOrderRows.length} order selesai • data sesuai outlet yang dapat Anda akses</p></div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-e9e6ec)] text-[#483556] dark:bg-slate-800 dark:text-slate-200"><CheckCircle2 size={19} /></div>
+                <div><p className="text-sm font-black text-[#392E42] dark:text-slate-200">Laporan produksi selesai</p><p className="mt-0.5 text-xs text-[#7F737D] dark:text-slate-200">{completedOrderRows.length} order selesai • data sesuai outlet yang dapat Anda akses</p></div>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => void downloadCompletedOrdersPdf()} disabled={exportingPdf || !completedOrderRows.length} className="inline-flex items-center gap-2 rounded-xl bg-[#173B31] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#245746] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-slate-700"><FileDown size={15} />{exportingPdf ? "Menyiapkan PDF…" : "Download PDF"}</button>
-                <button type="button" onClick={() => void copyCompletedOrdersMessage()} disabled={!completedOrderRows.length} className="inline-flex items-center gap-2 rounded-xl border border-[#D4E2DA] bg-white px-3.5 py-2.5 text-xs font-bold text-[#315C4E] transition hover:bg-[#EFF6F1] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"><Copy size={15} />Salin Pesan WA</button>
+                <button type="button" onClick={() => void downloadCompletedOrdersPdf()} disabled={exportingPdf || !completedOrderRows.length} className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-2a1f33)] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-3f2f4c)] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-slate-700"><FileDown size={15} />{exportingPdf ? "Menyiapkan PDF…" : "Download PDF"}</button>
+                <button type="button" onClick={() => void copyCompletedOrdersMessage()} disabled={!completedOrderRows.length} className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dbd7df)] bg-card px-3.5 py-2.5 text-xs font-bold text-[#483954] transition hover:bg-[var(--erp-panel-tone-f3f1f4)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"><Copy size={15} />Salin Pesan WA</button>
                 <button type="button" onClick={openCompletedOrdersWhatsApp} disabled={!completedOrderRows.length} className="inline-flex items-center gap-2 rounded-xl bg-[#16845B] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#116C49] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-slate-700"><MessageCircle size={15} />WhatsApp Web</button>
               </div>
             </div>
@@ -3585,7 +3585,7 @@ export default function ManufacturePage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1180px]">
                 <thead>
-                  <tr className="border-b border-[#EAF0ED] bg-[#F8FAF9] dark:border-slate-700 dark:bg-slate-800">
+                  <tr className="border-b border-[var(--erp-tone-edebef)] bg-[var(--erp-panel-tone-f9f8fa)] dark:border-slate-700 dark:bg-slate-800">
                     {[
                       "#",
                       "Order",
@@ -3638,7 +3638,7 @@ export default function ManufacturePage() {
                             key={
                               item.id
                             }
-                            className="border-b border-[#EEF3F0] last:border-0 transition hover:bg-[#FBFDFC] dark:border-slate-700 dark:hover:bg-slate-700"
+                            className="border-b border-[var(--erp-tone-f1eff2)] last:border-0 transition hover:bg-[#FCFCFC] dark:border-slate-700 dark:hover:bg-slate-700"
                           >
                             <td className="px-5 py-4 text-xs font-semibold text-[#9AA7A1] dark:text-slate-200">
                               {index +
@@ -3647,7 +3647,7 @@ export default function ManufacturePage() {
 
                             <td className="px-5 py-4">
                               <div className="flex items-center gap-2.5">
-                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F1F6F3] text-[#52796A] dark:bg-slate-800 dark:text-slate-200">
+                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f4f2f5)] text-[#755670] dark:bg-slate-800 dark:text-slate-200">
                                   <Hash
                                     size={
                                       15
@@ -3656,7 +3656,7 @@ export default function ManufacturePage() {
                                 </div>
 
                                 <div>
-                                  <div className="font-bold text-[#29473B] dark:text-slate-200">
+                                  <div className="font-bold text-[#392E42] dark:text-slate-200">
                                     {
                                       item.number
                                     }
@@ -3672,9 +3672,9 @@ export default function ManufacturePage() {
                                     const stockIsReady = loadedStockOutletId === outletKey && !loadingOutletStock;
                                     const shortages = stockItems.filter((part) => getOutletStock(Number(part.barang?.id)) < normalizeQty(part.plannedQty, 4));
                                     return (
-                                      <div className="mt-2 max-w-[360px] rounded-xl border border-[#DCE7E2] bg-[#F7F9F8] px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800">
+                                      <div className="mt-2 max-w-[360px] rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-f8f7f9)] px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800">
                                         <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                          <div className="flex items-center gap-1.5 text-[10px] font-black text-[#6F8178] dark:text-slate-300">
+                                          <div className="flex items-center gap-1.5 text-[10px] font-black text-[#7F717D] dark:text-slate-300">
                                             <Boxes size={12} /> Ketersediaan stok bahan
                                           </div>
                                           <span className={`rounded-md px-1.5 py-0.5 text-[9px] font-black ${!stockIsReady ? "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-200" : shortages.length ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"}`}>
@@ -3698,7 +3698,7 @@ export default function ManufacturePage() {
                             </td>
 
                             <td className="px-5 py-4">
-                              <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1F6F3] px-2.5 py-1.5 text-xs font-bold text-[#52796A] dark:bg-slate-800 dark:text-slate-200">
+                              <div className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-panel-tone-f4f2f5)] px-2.5 py-1.5 text-xs font-bold text-[#755670] dark:bg-slate-800 dark:text-slate-200">
                                 <Store
                                   size={
                                     12
@@ -3715,7 +3715,7 @@ export default function ManufacturePage() {
                             </td>
 
                             <td className="px-5 py-4">
-                              <div className="flex items-center gap-2 text-xs font-semibold text-[#64766D] dark:text-slate-200">
+                              <div className="flex items-center gap-2 text-xs font-semibold text-[#746672] dark:text-slate-200">
                                 <CalendarDays
                                   size={
                                     14
@@ -3731,7 +3731,7 @@ export default function ManufacturePage() {
 
                             <td className="px-5 py-4">
                               <div className="max-w-[240px]">
-                                <div className="truncate font-bold text-[#29473B] dark:text-slate-200">
+                                <div className="truncate font-bold text-[#392E42] dark:text-slate-200">
                                   {
                                     item
                                       .recipe
@@ -3751,7 +3751,7 @@ export default function ManufacturePage() {
                             </td>
 
                             <td className="px-5 py-4">
-                              <div className="font-black text-[#405B50] dark:text-slate-200">
+                              <div className="font-black text-[#4F4556] dark:text-slate-200">
                                 {formatNumber(
                                   Number(item.plannedQty) *
                                     Number(
@@ -3785,7 +3785,7 @@ export default function ManufacturePage() {
                               <div
                                 className={`font-black ${
                                   completed
-                                    ? "text-[#39745F]"
+                                    ? "text-[#59436A]"
                                     : "text-[#7B8982]"
                                 }`}
                               >
@@ -3817,7 +3817,7 @@ export default function ManufacturePage() {
 
                             <td className="px-5 py-4">
                               <div className="flex flex-wrap items-center gap-2">
-                                <button type="button" onClick={() => setDetailOrder(item)} className="inline-flex items-center gap-1.5 rounded-lg border border-[#D7E4DC] bg-white px-3 py-2 text-xs font-bold text-[#315C4E] shadow-sm transition hover:border-[#9CBBA9] hover:bg-[#F0F7F2] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700" title="Lihat detail order produksi"><Eye size={14} /></button>
+                                <button type="button" onClick={() => setDetailOrder(item)} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-dedae1)] bg-card px-3 py-2 text-xs font-bold text-[#483954] shadow-sm transition hover:border-[#9CBBA9] hover:bg-[var(--erp-panel-tone-f4f2f5)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700" title="Lihat detail order produksi"><Eye size={14} /></button>
                                 {!completed &&
                                 !cancelled && (
                                   <button
@@ -3828,7 +3828,7 @@ export default function ManufacturePage() {
                                       )
                                     }
                                     title="Masukkan pemakaian dan hasil produksi aktual"
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#3E7462] px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#315F51] hover:shadow-md disabled:cursor-not-allowed disabled:bg-[#AAB9B1] disabled:shadow-none dark:hover:bg-slate-700 dark:disabled:bg-slate-600"
+                                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-tone-6f4368)] px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-4a3957)] hover:shadow-md disabled:cursor-not-allowed disabled:bg-[#AAB9B1] disabled:shadow-none dark:hover:bg-slate-700 dark:disabled:bg-slate-600"
                                   >
                                     <CheckCircle2
                                       size={
@@ -3930,16 +3930,16 @@ export default function ManufacturePage() {
             {!loading &&
               filteredOrders.length >
                 0 && (
-                <div className="flex items-center justify-between border-t border-[#EAF0ED] bg-[#FBFCFB] px-5 py-3 dark:border-slate-700 dark:bg-slate-800">
+                <div className="flex items-center justify-between border-t border-[var(--erp-tone-edebef)] bg-[#FBFCFB] px-5 py-3 dark:border-slate-700 dark:bg-slate-800">
                   <span className="text-[11px] font-semibold text-[#89968F] dark:text-slate-200">
                     Menampilkan{" "}
-                    <b className="text-[#52675D] dark:text-slate-200">
+                    <b className="text-[#655462] dark:text-slate-200">
                       {
                         filteredOrders.length
                       }
                     </b>{" "}
                     dari{" "}
-                    <b className="text-[#52675D] dark:text-slate-200">
+                    <b className="text-[#655462] dark:text-slate-200">
                       {
                         scopedOrders.length
                       }
@@ -3965,12 +3965,12 @@ export default function ManufacturePage() {
             <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EE] text-[#3E7462] dark:bg-slate-800 dark:text-slate-200">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[#6F4368] dark:bg-slate-800 dark:text-slate-200">
                     <Layers3 size={19} />
                   </div>
 
                   <div>
-                    <h2 className="font-black text-[#29473B] dark:text-slate-200">
+                    <h2 className="font-black text-[#392E42] dark:text-slate-200">
                       BOM / Resep
                     </h2>
 
@@ -3990,7 +3990,7 @@ export default function ManufacturePage() {
 
                 {isAdmin && (
                   <label
-                    className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#CFE0D7] bg-white px-4 py-2.5 text-sm font-bold text-[#315C4E] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#F5F9F7] ${
+                    className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-d8d3dc)] bg-card px-4 py-2.5 text-sm font-bold text-[#483954] shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--erp-panel-tone-f7f6f8)] ${
                       importingBom
                         ? "pointer-events-none opacity-60"
                         : ""
@@ -4054,7 +4054,7 @@ export default function ManufacturePage() {
                       )
                     }
                     placeholder="Cari kode atau nama BOM..."
-                    className="w-full rounded-xl border border-[#DCE7E2] bg-white py-2.5 pl-10 pr-3 text-sm outline-none shadow-sm transition focus:border-[#5B8D78] focus:ring-4 focus:ring-[#5B8D78]/10 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-emerald-500"
+                    className="w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card py-2.5 pl-10 pr-3 text-sm outline-none shadow-sm transition focus:border-[var(--erp-tone-886082)] focus:ring-4 focus:ring-[var(--erp-tone-886082)]/10 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -4090,7 +4090,7 @@ export default function ManufacturePage() {
                 )}
               </div>
             ) : (
-              <div className="rounded-[24px] border border-dashed border-[#CBDCD4] bg-white px-6 py-20 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+              <div className="rounded-[24px] border border-dashed border-[var(--erp-tone-d4cfd8)] bg-card px-6 py-20 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
                 <EmptyState
                   icon={
                     <Package
@@ -4127,24 +4127,24 @@ export default function ManufacturePage() {
          ===================================================== */}
 
       {showRecipe && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17271F]/45 p-3 backdrop-blur-sm sm:p-5">
-          <div className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] border border-white/50 bg-white shadow-[0_30px_100px_rgba(15,35,27,0.25)] dark:border-slate-700 dark:bg-slate-900">
-            <div className="flex shrink-0 items-center justify-between border-b border-[#E7EEEA] bg-white px-5 py-4 sm:px-7 sm:py-5 dark:border-slate-700 dark:bg-slate-900">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--erp-tone-201a24)]/45 p-3 backdrop-blur-sm sm:p-5">
+          <div className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] border border-white/50 bg-card shadow-[0_30px_100px_rgba(15,35,27,0.25)] dark:border-slate-700 dark:bg-slate-900">
+            <div className="flex shrink-0 items-center justify-between border-b border-[var(--erp-tone-ebe9ec)] bg-card px-5 py-4 sm:px-7 sm:py-5 dark:border-slate-700 dark:bg-slate-900">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EE] text-[#3E7462] dark:bg-slate-800 dark:text-slate-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[#6F4368] dark:bg-slate-800 dark:text-slate-200">
                   <Boxes size={20} />
                 </div>
 
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-lg font-black text-[#29473B] sm:text-xl dark:text-slate-200">
+                    <h2 className="text-lg font-black text-[#392E42] sm:text-xl dark:text-slate-200">
                       {editingRecipeId !==
                       null
                         ? "Edit BOM / Resep"
                         : "Buat BOM / Resep"}
                     </h2>
 
-                    <span className="rounded-full bg-[#F2F6F4] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-[#789087] dark:bg-slate-800 dark:text-slate-200">
+                    <span className="rounded-full bg-[var(--erp-panel-tone-f4f3f5)] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-[#789087] dark:bg-slate-800 dark:text-slate-200">
                       BOM
                     </span>
                   </div>
@@ -4171,25 +4171,25 @@ export default function ManufacturePage() {
 
                   resetRecipe();
                 }}
-                className="rounded-xl p-2.5 text-[#7C8B84] transition hover:bg-[#F3F7F5] hover:text-[#3E5E52] dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+                className="rounded-xl p-2.5 text-[#7C8B84] transition hover:bg-[var(--erp-panel-tone-f5f4f6)] hover:text-[#4F4458] dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-slate-100"
               >
                 <X size={19} />
               </button>
             </div>
 
             <div className="overflow-y-auto p-5 sm:p-7">
-              <div className="mb-6 rounded-2xl border border-[#DCE9E2] bg-gradient-to-br from-[#F8FBF9] to-[#EEF6F1] p-4 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
+              <div className="mb-6 rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-gradient-to-br from-[var(--erp-tone-faf9fa)] to-[var(--erp-tone-f2f0f4)] p-4 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
                 <div className="flex items-start gap-3">
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#4D806D] shadow-sm dark:bg-slate-900 dark:text-slate-200">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-card text-[#7B5274] shadow-sm dark:bg-slate-900 dark:text-slate-200">
                     <Sparkles size={16} />
                   </div>
 
                   <div>
-                    <div className="text-xs font-black text-[#355B4E] dark:text-slate-200">
+                    <div className="text-xs font-black text-[#493C54] dark:text-slate-200">
                       Struktur BOM
                     </div>
 
-                    <p className="mt-1 text-xs leading-5 text-[#71837A] dark:text-slate-200">
+                    <p className="mt-1 text-xs leading-5 text-[#81737F] dark:text-slate-200">
                       STOCK akan menggunakan master
                       Barang dan menjadi komponen yang
                       memengaruhi stock outlet saat
@@ -4290,14 +4290,14 @@ export default function ManufacturePage() {
                 </Field>
               </div>
 
-              <div className="my-7 h-px bg-[#E8EFEB] dark:bg-slate-800" />
+              <div className="my-7 h-px bg-[var(--erp-panel-tone-eceaed)] dark:bg-slate-800" />
 
               <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-black text-[#29473B] dark:text-slate-200">
+                  <h3 className="font-black text-[#392E42] dark:text-slate-200">
                     Bahan Baku & Utility
                   </h3>
-                  <span className="rounded-full bg-[#F2F6F4] px-2 py-1 text-[9px] font-black text-[#75857D] dark:bg-slate-800 dark:text-slate-200">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-f4f3f5)] px-2 py-1 text-[9px] font-black text-[#75857D] dark:bg-slate-800 dark:text-slate-200">
                     {recipeItems.length} ITEM
                   </span>
                 </div>
@@ -4307,8 +4307,8 @@ export default function ManufacturePage() {
                 </p>
               </div>
 
-              <div className="mt-4 rounded-2xl border border-[#DCE9E2] bg-[#F8FBF9] p-4 sm:p-5 dark:border-slate-700 dark:bg-slate-800">
-                <div className="mb-4 flex rounded-xl bg-[#EAF1ED] p-1 dark:bg-slate-800">
+              <div className="mt-4 rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-faf9fa)] p-4 sm:p-5 dark:border-slate-700 dark:bg-slate-800">
+                <div className="mb-4 flex rounded-xl bg-[var(--erp-panel-tone-eeecef)] p-1 dark:bg-slate-800">
                   <button
                     type="button"
                     onClick={() => {
@@ -4318,7 +4318,7 @@ export default function ManufacturePage() {
                     }}
                     className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-black transition ${
                       draftItemType === "STOCK"
-                        ? "bg-white text-[#3E7462] shadow-sm"
+                        ? "bg-card text-[#6F4368] shadow-sm"
                         : "text-[#83918B]"
                     }`}
                   >
@@ -4335,7 +4335,7 @@ export default function ManufacturePage() {
                     }}
                     className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-black transition ${
                       draftItemType === "UTILITY"
-                        ? "bg-white text-[#A87932] shadow-sm"
+                        ? "bg-card text-[#A87932] shadow-sm"
                         : "text-[#83918B]"
                     }`}
                   >
@@ -4371,7 +4371,7 @@ export default function ManufacturePage() {
                         );
                         if (!selected) return null;
                         return (
-                          <p className="mt-2 text-[10px] text-[#71837A] dark:text-slate-200">
+                          <p className="mt-2 text-[10px] text-[#81737F] dark:text-slate-200">
                             {selected.code ? `${selected.code} · ` : ""}
                             Unit otomatis: <strong>{getBarangBaseUnit(selected) || "Belum diatur"}</strong>
                             {getConversionRate(selected)
@@ -4395,7 +4395,7 @@ export default function ManufacturePage() {
                       <label className="mb-1.5 block text-[10px] font-black uppercase tracking-wider text-[#8B9992] dark:text-slate-200">
                         Unit Otomatis
                       </label>
-                      <div className="flex min-h-[46px] items-center justify-center rounded-xl border border-[#DCE7E2] bg-[#EFF5F1] px-3 text-xs font-black text-[#4D7768] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                      <div className="flex min-h-[46px] items-center justify-center rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-f2f0f4)] px-3 text-xs font-black text-[#73516D] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                         {draftItemUnit || "Pilih barang"}
                       </div>
                     </div>
@@ -4433,7 +4433,7 @@ export default function ManufacturePage() {
                   <button
                     type="button"
                     onClick={addRecipeItem}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3E7462] px-4 py-3 text-xs font-black text-white shadow-sm transition hover:bg-[#315F50] dark:hover:bg-slate-700"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-6f4368)] px-4 py-3 text-xs font-black text-white shadow-sm transition hover:bg-[var(--erp-tone-4a3957)] dark:hover:bg-slate-700"
                   >
                     <Plus size={15} />
                     Tambah Komponen
@@ -4442,7 +4442,7 @@ export default function ManufacturePage() {
               </div>
 
               <div className="mt-5 flex items-center justify-between gap-3">
-                <h4 className="text-sm font-black text-[#29473B] dark:text-slate-200">
+                <h4 className="text-sm font-black text-[#392E42] dark:text-slate-200">
                   Daftar Komponen BOM
                 </h4>
                 <span className="text-[10px] font-semibold text-[#84918B] dark:text-slate-200">
@@ -4452,9 +4452,9 @@ export default function ManufacturePage() {
 
               <div className="mt-3 space-y-3">
                 {recipeItems.length === 0 && (
-                  <div className="rounded-2xl border border-dashed border-[#CBDCD3] bg-white px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-900">
+                  <div className="rounded-2xl border border-dashed border-[var(--erp-tone-d4cfd8)] bg-card px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-900">
                     <Boxes size={24} className="mx-auto text-[#A0B4AA] dark:text-slate-200" />
-                    <p className="mt-2 text-xs font-bold text-[#62776C] dark:text-slate-200">
+                    <p className="mt-2 text-xs font-bold text-[#756472] dark:text-slate-200">
                       Belum ada komponen
                     </p>
                     <p className="mt-1 text-[11px] text-[#8B9992] dark:text-slate-200">
@@ -4471,11 +4471,11 @@ export default function ManufacturePage() {
                       key={
                         index
                       }
-                      className="rounded-2xl border border-[#E0EAE5] bg-[#FBFCFB] p-4 transition hover:border-[#C9DBD2] dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-600"
+                      className="rounded-2xl border border-[var(--erp-tone-e5e2e8)] bg-[#FBFCFB] p-4 transition hover:border-[var(--erp-tone-d3cdd7)] dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-600"
                     >
                       <div className="mb-3 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EDF4F0] text-[10px] font-black text-[#547568] dark:bg-slate-800 dark:text-slate-200">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f1eff2)] text-[10px] font-black text-[#72576D] dark:bg-slate-800 dark:text-slate-200">
                             {String(
                               index +
                                 1
@@ -4485,7 +4485,7 @@ export default function ManufacturePage() {
                             )}
                           </span>
 
-                          <span className="text-xs font-black uppercase tracking-wider text-[#708078] dark:text-slate-200">
+                          <span className="text-xs font-black uppercase tracking-wider text-[#7E727C] dark:text-slate-200">
                             Komponen
                           </span>
                         </div>
@@ -4506,7 +4506,7 @@ export default function ManufacturePage() {
                         </button>
                       </div>
 
-                      <div className="mb-4 flex rounded-xl bg-[#F0F4F2] p-1 dark:bg-slate-800">
+                      <div className="mb-4 flex rounded-xl bg-[var(--erp-panel-tone-f2f1f3)] p-1 dark:bg-slate-800">
                         <button
                           type="button"
                           onClick={() =>
@@ -4524,7 +4524,7 @@ export default function ManufacturePage() {
                           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-black transition ${
                             item.itemType ===
                             "STOCK"
-                              ? "bg-white text-[#3E7462] shadow-sm"
+                              ? "bg-card text-[#6F4368] shadow-sm"
                               : "text-[#83918B]"
                           }`}
                         >
@@ -4552,7 +4552,7 @@ export default function ManufacturePage() {
                           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-black transition ${
                             item.itemType ===
                             "UTILITY"
-                              ? "bg-white text-[#A87932] shadow-sm"
+                              ? "bg-card text-[#A87932] shadow-sm"
                               : "text-[#83918B]"
                           }`}
                         >
@@ -4624,12 +4624,12 @@ export default function ManufacturePage() {
                                const rate = getConversionRate(selectedBarang);
 
                                return (
-                                 <div className="mt-2 rounded-lg border border-[#E5ECE8] bg-[#F7FAF8] px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800">
+                                 <div className="mt-2 rounded-lg border border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-panel-tone-f9f8f9)] px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800">
                                    <div className="flex items-center justify-between gap-3 text-[10px]">
                                      <span className="font-semibold text-[#8A9992] dark:text-slate-200">
                                        Unit BOM
                                      </span>
-                                     <span className="font-black text-[#4D7768] dark:text-slate-200">
+                                     <span className="font-black text-[#73516D] dark:text-slate-200">
                                        {getBarangBaseUnit(selectedBarang)}
                                      </span>
                                    </div>
@@ -4674,7 +4674,7 @@ export default function ManufacturePage() {
                               Unit
                             </label>
 
-                            <div className="flex min-h-[46px] items-center justify-center rounded-xl border border-[#DCE7E2] bg-[#EFF5F1] px-3 text-xs font-black text-[#4D7768] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                            <div className="flex min-h-[46px] items-center justify-center rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-f2f0f4)] px-3 text-xs font-black text-[#73516D] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                               {item.unit ||
                                 "BASE"}
                             </div>
@@ -4706,7 +4706,7 @@ export default function ManufacturePage() {
                                     }
                                   )
                                 }
-                                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#E2CDA9] bg-white px-3 py-2 text-[10px] font-black text-[#A87932] transition hover:bg-[#FFF4DE] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#E2CDA9] bg-card px-3 py-2 text-[10px] font-black text-[#A87932] transition hover:bg-[#FFF4DE] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
                               >
                                 <CircleDot size={12} />
                                 Gunakan AIR RO
@@ -4792,7 +4792,7 @@ export default function ManufacturePage() {
                 )}
               </div>
 
-              <div className="mt-7 flex flex-col-reverse gap-2 border-t border-[#E8EFEB] pt-5 sm:flex-row sm:justify-end dark:border-slate-700">
+              <div className="mt-7 flex flex-col-reverse gap-2 border-t border-[var(--erp-tone-eceaed)] pt-5 sm:flex-row sm:justify-end dark:border-slate-700">
                 <button
                   type="button"
                   onClick={() => {
@@ -4811,7 +4811,7 @@ export default function ManufacturePage() {
                   disabled={
                     savingRecipe
                   }
-                  className="rounded-xl border border-[#D8E3DE] bg-white px-5 py-2.5 text-sm font-bold text-[#566C62] transition hover:bg-[#F7F9F8] disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                  className="rounded-xl border border-[var(--erp-tone-dedae1)] bg-card px-5 py-2.5 text-sm font-bold text-[#6A5867] transition hover:bg-[var(--erp-panel-tone-f8f7f9)] disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   Batal
                 </button>
@@ -4824,7 +4824,7 @@ export default function ManufacturePage() {
                   disabled={
                     savingRecipe
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#315F51] to-[#4E806C] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#315F51]/15 transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-4a3957)] to-[var(--erp-tone-7b5375)] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#4A3957]/15 transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {savingRecipe ? (
                     <>
@@ -4861,9 +4861,9 @@ export default function ManufacturePage() {
           DETAIL ORDER PRODUKSI MODAL
          ===================================================== */}
       {detailOrder && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0B211A]/65 p-3 backdrop-blur-md sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) setDetailOrder(null); }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="production-detail-title" className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[26px] border border-white/20 bg-white shadow-[0_35px_120px_rgba(0,0,0,0.35)] dark:bg-slate-900">
-            <header className="relative overflow-hidden bg-gradient-to-br from-[#15382E] via-[#204C3D] to-[#326B53] px-6 py-6 text-white sm:px-8">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[var(--erp-tone-17111b)]/65 p-3 backdrop-blur-md sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) setDetailOrder(null); }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="production-detail-title" className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[26px] border border-white/20 bg-card shadow-[0_35px_120px_rgba(0,0,0,0.35)] dark:bg-slate-900">
+            <header className="relative overflow-hidden bg-gradient-to-br from-[var(--erp-tone-281d30)] via-[var(--erp-tone-382943)] to-[var(--erp-tone-513c61)] px-6 py-6 text-white sm:px-8">
               <div className="absolute -right-8 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10"><ClipboardCheck size={23} /></div><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-100/80">MGB ERP · Production record</p><h2 id="production-detail-title" className="mt-1 text-xl font-black sm:text-2xl">Detail Order Produksi</h2><p className="mt-1 text-sm text-white/75">{detailOrder.number}</p></div></div>
@@ -4873,17 +4873,17 @@ export default function ManufacturePage() {
             </header>
             <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8">
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <div className="rounded-2xl border border-[#E2EBE5] bg-[#F7FAF8] p-4 dark:border-slate-700 dark:bg-slate-800"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">Tanggal produksi</p><p className="mt-2 text-sm font-black text-[#243D32] dark:text-slate-200">{formatDate(detailOrder.productionDate)}</p></div>
-                <div className="rounded-2xl border border-[#E2EBE5] bg-[#F7FAF8] p-4 dark:border-slate-700 dark:bg-slate-800"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">Produk hasil</p><p className="mt-2 text-sm font-black text-[#243D32] dark:text-slate-200">{detailOrder.recipe?.outputBarang?.name || detailOrder.recipe?.name || "-"}</p></div>
-                <div className="rounded-2xl border border-[#D4E8DA] bg-[#F0F8F2] p-4 dark:border-slate-700 dark:bg-slate-800"><p className="text-[10px] font-bold uppercase tracking-wider text-[#668273] dark:text-slate-200">Hasil aktual</p><p className="mt-2 text-xl font-black text-[#236344] dark:text-slate-200">{formatNumber(detailOrder.producedQty)} <span className="text-xs font-bold">{getOrderOutputUnit(detailOrder)}</span></p></div>
-                <div className="rounded-2xl border border-[#E2EBE5] bg-white p-4 dark:border-slate-700 dark:bg-slate-900"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">Rencana produksi</p><p className="mt-2 text-sm font-black text-[#243D32] dark:text-slate-200">{formatNumber(getOrderPlannedOutput(detailOrder))} {getOrderOutputUnit(detailOrder)}</p></div>
-                <div className="rounded-2xl border border-[#E2EBE5] bg-white p-4 dark:border-slate-700 dark:bg-slate-900"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">BOM / resep</p><p className="mt-2 text-sm font-black text-[#243D32] dark:text-slate-200">{detailOrder.recipe?.name || "-"}</p></div>
-                <div className="rounded-2xl border border-[#E2EBE5] bg-white p-4 dark:border-slate-700 dark:bg-slate-900"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">Jumlah bahan tercatat</p><p className="mt-2 text-sm font-black text-[#243D32] dark:text-slate-200">{detailOrder.items?.length || 0} komponen</p></div>
+                <div className="rounded-2xl border border-[var(--erp-tone-e7e4e9)] bg-[var(--erp-panel-tone-f9f8f9)] p-4 dark:border-slate-700 dark:bg-slate-800"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">Tanggal produksi</p><p className="mt-2 text-sm font-black text-[#312839] dark:text-slate-200">{formatDate(detailOrder.productionDate)}</p></div>
+                <div className="rounded-2xl border border-[var(--erp-tone-e7e4e9)] bg-[var(--erp-panel-tone-f9f8f9)] p-4 dark:border-slate-700 dark:bg-slate-800"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">Produk hasil</p><p className="mt-2 text-sm font-black text-[#312839] dark:text-slate-200">{detailOrder.recipe?.outputBarang?.name || detailOrder.recipe?.name || "-"}</p></div>
+                <div className="rounded-2xl border border-[var(--erp-tone-dedae2)] bg-[#F0F8F2] p-4 dark:border-slate-700 dark:bg-slate-800"><p className="text-[10px] font-bold uppercase tracking-wider text-[#7F697C] dark:text-slate-200">Hasil aktual</p><p className="mt-2 text-xl font-black text-[#453353] dark:text-slate-200">{formatNumber(detailOrder.producedQty)} <span className="text-xs font-bold">{getOrderOutputUnit(detailOrder)}</span></p></div>
+                <div className="rounded-2xl border border-[var(--erp-tone-e7e4e9)] bg-card p-4 dark:border-slate-700 dark:bg-slate-900"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">Rencana produksi</p><p className="mt-2 text-sm font-black text-[#312839] dark:text-slate-200">{formatNumber(getOrderPlannedOutput(detailOrder))} {getOrderOutputUnit(detailOrder)}</p></div>
+                <div className="rounded-2xl border border-[var(--erp-tone-e7e4e9)] bg-card p-4 dark:border-slate-700 dark:bg-slate-900"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">BOM / resep</p><p className="mt-2 text-sm font-black text-[#312839] dark:text-slate-200">{detailOrder.recipe?.name || "-"}</p></div>
+                <div className="rounded-2xl border border-[var(--erp-tone-e7e4e9)] bg-card p-4 dark:border-slate-700 dark:bg-slate-900"><p className="text-[10px] font-bold uppercase tracking-wider text-[#809087] dark:text-slate-200">Jumlah bahan tercatat</p><p className="mt-2 text-sm font-black text-[#312839] dark:text-slate-200">{detailOrder.items?.length || 0} komponen</p></div>
               </div>
-              <div className="mt-6 overflow-hidden rounded-2xl border border-[#E0E9E3] dark:border-slate-700"><div className="flex items-center justify-between bg-[#F5F8F6] px-4 py-3 dark:bg-slate-800"><div><h3 className="text-sm font-black text-[#29473B] dark:text-slate-200">Rincian bahan produksi</h3><p className="mt-0.5 text-xs text-[#819087] dark:text-slate-200">Kebutuhan dan pemakaian yang dikembalikan API order</p></div><Package size={18} className="text-[#638675] dark:text-slate-200" /></div><div className="overflow-x-auto"><table className="w-full min-w-[520px] text-left"><thead className="border-y border-[#E6EEE9] bg-white dark:border-slate-700 dark:bg-slate-900"><tr>{["Bahan", "Rencana", "Aktual", "Satuan"].map((label) => <th key={label} className="px-4 py-3 text-[10px] font-black uppercase tracking-wider text-[#809087] dark:text-slate-200">{label}</th>)}</tr></thead><tbody>{detailOrder.items?.length ? detailOrder.items.map((item, index) => <tr key={`${detailOrder.id}-${item.barang?.id ?? index}`} className="border-b border-[#EDF2EE] last:border-0 dark:border-slate-700"><td className="px-4 py-3 text-sm font-bold text-[#2C4538] dark:text-slate-200">{item.barang?.name || "Bahan tidak tersedia"}</td><td className="px-4 py-3 text-sm font-semibold text-[#52675D] dark:text-slate-200">{formatNumber(item.plannedQty)}</td><td className="px-4 py-3 text-sm font-semibold text-[#52675D] dark:text-slate-200">{formatNumber(item.actualQty)}</td><td className="px-4 py-3 text-xs font-bold text-[#7A8B81] dark:text-slate-200">{item.barang?.baseUnit || item.barang?.unit || "-"}</td></tr>) : <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-[#819087] dark:text-slate-200">API tidak mengembalikan rincian bahan untuk order ini.</td></tr>}</tbody></table></div></div>
-              <p className="mt-4 rounded-xl border border-[#E5EDE8] bg-[#FAFCFA] px-4 py-3 text-xs leading-5 text-[#718178] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Catatan: rincian mengikuti data yang tersedia dari API order produksi. Halaman ini tidak mengubah status maupun stok.</p>
+              <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-e5e2e7)] dark:border-slate-700"><div className="flex items-center justify-between bg-[var(--erp-panel-tone-f7f6f7)] px-4 py-3 dark:bg-slate-800"><div><h3 className="text-sm font-black text-[#392E42] dark:text-slate-200">Rincian bahan produksi</h3><p className="mt-0.5 text-xs text-[#819087] dark:text-slate-200">Kebutuhan dan pemakaian yang dikembalikan API order</p></div><Package size={18} className="text-[#83667E] dark:text-slate-200" /></div><div className="overflow-x-auto"><table className="w-full min-w-[520px] text-left"><thead className="border-y border-[var(--erp-tone-eae8ec)] bg-card dark:border-slate-700 dark:bg-slate-900"><tr>{["Bahan", "Rencana", "Aktual", "Satuan"].map((label) => <th key={label} className="px-4 py-3 text-[10px] font-black uppercase tracking-wider text-[#809087] dark:text-slate-200">{label}</th>)}</tr></thead><tbody>{detailOrder.items?.length ? detailOrder.items.map((item, index) => <tr key={`${detailOrder.id}-${item.barang?.id ?? index}`} className="border-b border-[#EDF2EE] last:border-0 dark:border-slate-700"><td className="px-4 py-3 text-sm font-bold text-[#393041] dark:text-slate-200">{item.barang?.name || "Bahan tidak tersedia"}</td><td className="px-4 py-3 text-sm font-semibold text-[#655462] dark:text-slate-200">{formatNumber(item.plannedQty)}</td><td className="px-4 py-3 text-sm font-semibold text-[#655462] dark:text-slate-200">{formatNumber(item.actualQty)}</td><td className="px-4 py-3 text-xs font-bold text-[#7A8B81] dark:text-slate-200">{item.barang?.baseUnit || item.barang?.unit || "-"}</td></tr>) : <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-[#819087] dark:text-slate-200">API tidak mengembalikan rincian bahan untuk order ini.</td></tr>}</tbody></table></div></div>
+              <p className="mt-4 rounded-xl border border-[var(--erp-tone-e9e7eb)] bg-[#FAFCFA] px-4 py-3 text-xs leading-5 text-[#7F737D] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Catatan: rincian mengikuti data yang tersedia dari API order produksi. Halaman ini tidak mengubah status maupun stok.</p>
             </div>
-            <footer className="flex justify-end border-t border-[#E5EDE8] bg-[#FBFCFB] px-5 py-4 sm:px-8 dark:border-slate-700 dark:bg-slate-800"><button type="button" onClick={() => setDetailOrder(null)} className="rounded-xl bg-[#183D31] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#285B47] dark:hover:bg-slate-700">Tutup detail</button></footer>
+            <footer className="flex justify-end border-t border-[var(--erp-tone-e9e7eb)] bg-[#FBFCFB] px-5 py-4 sm:px-8 dark:border-slate-700 dark:bg-slate-800"><button type="button" onClick={() => setDetailOrder(null)} className="rounded-xl bg-[var(--erp-tone-2c2035)] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-433251)] dark:hover:bg-slate-700">Tutup detail</button></footer>
           </section>
         </div>
       )}
@@ -4893,16 +4893,16 @@ export default function ManufacturePage() {
          ===================================================== */}
 
       {showOrder && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17271F]/45 p-3 backdrop-blur-sm sm:p-5">
-          <div className="flex max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-[24px] border border-white/50 bg-white shadow-[0_30px_100px_rgba(15,35,27,0.25)] sm:rounded-[28px] dark:border-slate-700 dark:bg-slate-900">
-            <div className="flex items-center justify-between border-b border-[#E7EEEA] px-5 py-4 sm:px-7 sm:py-5 dark:border-slate-700">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--erp-tone-201a24)]/45 p-3 backdrop-blur-sm sm:p-5">
+          <div className="flex max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-[24px] border border-white/50 bg-card shadow-[0_30px_100px_rgba(15,35,27,0.25)] sm:rounded-[28px] dark:border-slate-700 dark:bg-slate-900">
+            <div className="flex items-center justify-between border-b border-[var(--erp-tone-ebe9ec)] px-5 py-4 sm:px-7 sm:py-5 dark:border-slate-700">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EE] text-[#3E7462] dark:bg-slate-800 dark:text-slate-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[#6F4368] dark:bg-slate-800 dark:text-slate-200">
                   <Factory size={20} />
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-black text-[#29473B] sm:text-xl dark:text-slate-200">
+                  <h2 className="text-lg font-black text-[#392E42] sm:text-xl dark:text-slate-200">
                     Order Produksi
                   </h2>
 
@@ -4920,16 +4920,16 @@ export default function ManufacturePage() {
                     false
                   )
                 }
-                className="rounded-xl p-2.5 text-[#7C8B84] transition hover:bg-[#F3F7F5] dark:text-slate-200 dark:hover:bg-slate-700"
+                className="rounded-xl p-2.5 text-[#7C8B84] transition hover:bg-[var(--erp-panel-tone-f5f4f6)] dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <X size={19} />
               </button>
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
-              <div className="mb-4 rounded-2xl border border-[#DCE9E2] bg-gradient-to-br from-[#F7FBF9] to-[#EDF6F1] p-4 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
+              <div className="mb-4 rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-gradient-to-br from-[var(--erp-tone-f9f8fa)] to-[var(--erp-tone-f2f0f3)] p-4 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#4D806D] shadow-sm dark:bg-slate-900 dark:text-slate-200">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card text-[#7B5274] shadow-sm dark:bg-slate-900 dark:text-slate-200">
                     <Store size={17} />
                   </div>
 
@@ -4938,7 +4938,7 @@ export default function ManufacturePage() {
                       Outlet Produksi
                     </div>
 
-                    <div className="mt-1 font-black text-[#29473B] dark:text-slate-200">
+                    <div className="mt-1 font-black text-[#392E42] dark:text-slate-200">
                       {selectedOutlet?.name ??
                         "Belum dipilih"}
                     </div>
@@ -4961,9 +4961,9 @@ export default function ManufacturePage() {
                   />
                 </Field>
                 <div className="flex items-end">
-                  <div className="w-full rounded-xl border border-[#E5EDE9] bg-[#FAFCFB] px-3 py-3 dark:border-slate-700 dark:bg-slate-800">
+                  <div className="w-full rounded-xl border border-[var(--erp-tone-e9e7eb)] bg-[#FBFBFB] px-3 py-3 dark:border-slate-700 dark:bg-slate-800">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-[#8B9992] dark:text-slate-200">Tanggal tersimpan</div>
-                    <div className="mt-1 text-sm font-bold text-[#29473B] dark:text-slate-200">
+                    <div className="mt-1 text-sm font-bold text-[#392E42] dark:text-slate-200">
                       {order.productionDate ? formatDate(`${order.productionDate}T12:00:00`) : "Pilih tanggal"}
                     </div>
                   </div>
@@ -4991,7 +4991,7 @@ export default function ManufacturePage() {
                   />
 
                   {showOrderRecipeOptions && (
-                    <div className="absolute z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-[#DCE7E1] bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900">
+                    <div className="absolute z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card shadow-xl dark:border-slate-700 dark:bg-slate-900">
                       {recipes
                         .filter((item) =>
                           [
@@ -5019,10 +5019,10 @@ export default function ManufacturePage() {
                               );
                               setShowOrderRecipeOptions(false);
                             }}
-                            className="block w-full border-b border-[#EEF2EF] px-3 py-2.5 text-left text-sm text-[#29473B] transition hover:bg-[#F1F7F3] last:border-b-0 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700"
+                            className="block w-full border-b border-[#EEF2EF] px-3 py-2.5 text-left text-sm text-[#392E42] transition hover:bg-[var(--erp-panel-tone-f4f3f5)] last:border-b-0 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700"
                           >
                             <span className="block font-bold">{item.code} — {item.name}</span>
-                            <span className="mt-0.5 block text-xs text-[#718078] dark:text-slate-200">
+                            <span className="mt-0.5 block text-xs text-[#7E727D] dark:text-slate-200">
                               Produk hasil: {item.outputBarang?.name ?? "-"}
                             </span>
                           </button>
@@ -5054,7 +5054,7 @@ export default function ManufacturePage() {
               </Field>
 
               {order.recipeId && (
-                <div className="mt-3 rounded-xl border border-[#E5EDE9] bg-[#FAFCFB] p-3 dark:border-slate-700 dark:bg-slate-800">
+                <div className="mt-3 rounded-xl border border-[var(--erp-tone-e9e7eb)] bg-[#FBFBFB] p-3 dark:border-slate-700 dark:bg-slate-800">
                   {(() => {
                     const selectedRecipe =
                       recipes.find(
@@ -5075,7 +5075,7 @@ export default function ManufacturePage() {
 
                     return (
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF3EE] text-[#3E7462] dark:bg-slate-800 dark:text-slate-200">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[#6F4368] dark:bg-slate-800 dark:text-slate-200">
                           <Package
                             size={
                               16
@@ -5084,11 +5084,11 @@ export default function ManufacturePage() {
                         </div>
 
                         <div className="min-w-0">
-                          <div className="truncate text-xs font-black text-[#3D5E51] dark:text-slate-200">
+                          <div className="truncate text-xs font-black text-[#4F4358] dark:text-slate-200">
                             Hasil produksi
                           </div>
 
-                          <div className="truncate text-sm font-bold text-[#29473B] dark:text-slate-200">
+                          <div className="truncate text-sm font-bold text-[#392E42] dark:text-slate-200">
                             {
                               selectedRecipe
                                 .outputBarang
@@ -5102,7 +5102,7 @@ export default function ManufacturePage() {
                             Per Batch
                           </div>
 
-                          <div className="text-xs font-black text-[#4C7767] dark:text-slate-200">
+                          <div className="text-xs font-black text-[#73506D] dark:text-slate-200">
                             {formatNumber(
                               selectedRecipe.outputQty
                             )}{" "}
@@ -5160,10 +5160,10 @@ export default function ManufacturePage() {
                     const batchQty = requestedOutputQty / outputPerBatch;
 
                     return (
-                      <div className="mt-2 rounded-xl border border-[#DCEAE3] bg-[#F4F9F6] px-3 py-2.5 text-xs text-[#567066] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                      <div className="mt-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f7f5f8)] px-3 py-2.5 text-xs text-[#6D596A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span>Request hasil</span>
-                          <strong className="text-[#315F51] dark:text-slate-200">
+                          <strong className="text-[#4A3957] dark:text-slate-200">
                             {formatNumber(requestedOutputQty)} {getBarangBaseUnit(selectedRecipe.outputBarang)}
                           </strong>
                         </div>
@@ -5172,7 +5172,7 @@ export default function ManufacturePage() {
                           = {formatNumber(batchQty)} batch × {formatNumber(outputPerBatch)} {getBarangBaseUnit(selectedRecipe.outputBarang)} per batch
                         </div>
 
-                        <div className="mt-2 border-t border-[#DCEAE3] pt-2 dark:border-slate-700">
+                        <div className="mt-2 border-t border-[var(--erp-tone-e3e0e6)] pt-2 dark:border-slate-700">
                           <div className="mb-1 text-[10px] font-black uppercase tracking-[0.08em] text-[#71857B] dark:text-slate-200">
                             Kebutuhan sesuai BOM
                           </div>
@@ -5198,10 +5198,10 @@ export default function ManufacturePage() {
                                   key={item.id}
                                   className="flex items-center justify-between gap-3 rounded-lg bg-white/70 px-2.5 py-1.5 dark:bg-slate-900/80"
                                 >
-                                  <span className="min-w-0 truncate font-semibold text-[#4D655B] dark:text-slate-200">
+                                  <span className="min-w-0 truncate font-semibold text-[#634F60] dark:text-slate-200">
                                     {itemName}
                                   </span>
-                                  <span className="shrink-0 font-black text-[#315F51] dark:text-slate-200">
+                                  <span className="shrink-0 font-black text-[#4A3957] dark:text-slate-200">
                                     {formatNumber(requiredQty)} {itemUnit}
                                   </span>
                                 </div>
@@ -5235,7 +5235,7 @@ export default function ManufacturePage() {
                 </Field>
               </div>
 
-              <div className="mt-6 flex flex-col-reverse gap-2 border-t border-[#E8EFEB] pt-5 sm:flex-row sm:justify-end dark:border-slate-700">
+              <div className="mt-6 flex flex-col-reverse gap-2 border-t border-[var(--erp-tone-eceaed)] pt-5 sm:flex-row sm:justify-end dark:border-slate-700">
                 <button
                   type="button"
                   onClick={() =>
@@ -5246,7 +5246,7 @@ export default function ManufacturePage() {
                   disabled={
                     savingOrder
                   }
-                  className="rounded-xl border border-[#D8E3DE] bg-white px-5 py-2.5 text-sm font-bold text-[#566C62] transition hover:bg-[#F7F9F8] disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                  className="rounded-xl border border-[var(--erp-tone-dedae1)] bg-card px-5 py-2.5 text-sm font-bold text-[#6A5867] transition hover:bg-[var(--erp-panel-tone-f8f7f9)] disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   Batal
                 </button>
@@ -5259,7 +5259,7 @@ export default function ManufacturePage() {
                   disabled={
                     savingOrder
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#315F51] to-[#4E806C] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#315F51]/15 transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-4a3957)] to-[var(--erp-tone-7b5375)] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#4A3957]/15 transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {savingOrder ? (
                     <>
@@ -5289,7 +5289,7 @@ export default function ManufacturePage() {
       )}
       {completeDialog && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#10251D]/65 p-3 backdrop-blur-sm sm:p-5"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[var(--erp-tone-1b1421)]/65 p-3 backdrop-blur-sm sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="complete-manufacture-title"
@@ -5299,17 +5299,17 @@ export default function ManufacturePage() {
             }
           }}
         >
-          <div className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#DCE7E2] bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[calc(100dvh-2.5rem)]">
-            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#E8EFEB] bg-[#F8FBF9] p-5 dark:border-slate-700 dark:bg-slate-800">
+          <div className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[var(--erp-tone-e2dee5)] bg-card shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[calc(100dvh-2.5rem)]">
+            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-faf9fa)] p-5 dark:border-slate-700 dark:bg-slate-800">
               <div className="flex items-start gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E2F0E8] text-[#28634F] dark:bg-slate-800 dark:text-slate-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-e9e6ec)] text-[#483556] dark:bg-slate-800 dark:text-slate-200">
                   <CheckCircle2 size={21} />
                 </div>
                 <div>
-                  <h2 id="complete-manufacture-title" className="text-base font-black text-[#29473B] dark:text-slate-200">
+                  <h2 id="complete-manufacture-title" className="text-base font-black text-[#392E42] dark:text-slate-200">
                     Selesaikan produksi
                   </h2>
-                  <p className="mt-1 text-xs text-[#718178] dark:text-slate-200">
+                  <p className="mt-1 text-xs text-[#7F737D] dark:text-slate-200">
                     Order {completeDialog.number} • {completeDialog.outletName}
                   </p>
                 </div>
@@ -5318,7 +5318,7 @@ export default function ManufacturePage() {
                 type="button"
                 onClick={() => setCompleteDialog(null)}
                 disabled={completingOrder}
-                className="rounded-xl p-2 text-[#829189] transition hover:bg-[#EAF1ED] disabled:opacity-40 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="rounded-xl p-2 text-[#829189] transition hover:bg-[var(--erp-panel-tone-eeecef)] disabled:opacity-40 dark:text-slate-200 dark:hover:bg-slate-700"
                 aria-label="Tutup dialog"
               >
                 <X size={18} />
@@ -5327,7 +5327,7 @@ export default function ManufacturePage() {
 
             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-5">
               <label className="block">
-                <span className="mb-2 block text-xs font-black text-[#52685D] dark:text-slate-200">
+                <span className="mb-2 block text-xs font-black text-[#665463] dark:text-slate-200">
                   Hasil produksi aktual
                 </span>
                 <span className="mb-2 block text-[11px] text-[#84938B] dark:text-slate-400">
@@ -5351,27 +5351,27 @@ export default function ManufacturePage() {
                       setCompleteDialog(null);
                     }
                   }}
-                  className="w-full rounded-xl border border-[#DCE7E2] bg-white px-4 py-3 text-lg font-black text-[#29473B] outline-none transition focus:border-[#5B8D78] focus:ring-4 focus:ring-[#5B8D78]/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-500"
+                  className="w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-4 py-3 text-lg font-black text-[#392E42] outline-none transition focus:border-[var(--erp-tone-886082)] focus:ring-4 focus:ring-[var(--erp-tone-886082)]/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-500"
                   placeholder="Masukkan jumlah"
                 />
               </label>
-              <div className="space-y-3 rounded-2xl border border-[#DCE7E2] bg-[#F8FBF9] p-4 dark:border-slate-700 dark:bg-slate-800">
+              <div className="space-y-3 rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-faf9fa)] p-4 dark:border-slate-700 dark:bg-slate-800">
                 <div>
-                  <p className="text-xs font-black text-[#29473B] dark:text-slate-100">Pemakaian bahan aktual</p>
+                  <p className="text-xs font-black text-[#392E42] dark:text-slate-100">Pemakaian bahan aktual</p>
                   <p className="mt-1 text-[11px] leading-5 text-[#7D8B84] dark:text-slate-300">Angka rencana dari BOM ditampilkan sebagai acuan. Ubah sesuai berat bahan yang benar-benar digunakan.</p>
                 </div>
                 {completeDialog.materials.map((material, index) => {
                   const check = completionMaterialChecks[index];
                   const isStock = material.itemType === "STOCK" && material.barangId != null;
                   return (
-                    <label key={`${material.itemId}-${index}`} className="block rounded-xl border border-[#E4ECE7] bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-                      <span className="mb-2 flex flex-wrap items-start justify-between gap-2 text-xs font-bold text-[#52685D] dark:text-slate-200">
+                    <label key={`${material.itemId}-${index}`} className="block rounded-xl border border-[var(--erp-tone-e8e6ea)] bg-card p-3 dark:border-slate-700 dark:bg-slate-900">
+                      <span className="mb-2 flex flex-wrap items-start justify-between gap-2 text-xs font-bold text-[#665463] dark:text-slate-200">
                         <span>{material.name}{!isStock && <span className="ml-1.5 rounded bg-amber-50 px-1.5 py-0.5 text-[9px] font-black text-amber-700 dark:bg-amber-950 dark:text-amber-200">UTILITY</span>}</span>
                         <span className="font-medium text-[#84938B] dark:text-slate-400">Standar: {formatNumber(material.plannedQty)} {material.unit}</span>
                       </span>
                       {isStock && (
                         <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[10px]">
-                          <span className="text-[#718178] dark:text-slate-300">Stok tersedia: <strong className="text-[#29473B] dark:text-slate-100">{formatNumber(material.availableQty)} {material.unit}</strong></span>
+                          <span className="text-[#7F737D] dark:text-slate-300">Stok tersedia: <strong className="text-[#392E42] dark:text-slate-100">{formatNumber(material.availableQty)} {material.unit}</strong></span>
                           {!completionStockLoaded ? (
                             <span className="font-bold text-slate-500">Memuat stok…</span>
                           ) : check?.insufficient ? (
@@ -5392,7 +5392,7 @@ export default function ManufacturePage() {
                             ...current,
                             materials: current.materials.map((entry, entryIndex) => entryIndex === index ? { ...entry, actualQty: event.target.value } : entry),
                           }) : current)}
-                          className={`w-full rounded-xl border bg-white px-4 py-3 pr-16 text-sm font-black text-[#29473B] outline-none transition focus:border-[#5B8D78] focus:ring-4 focus:ring-[#5B8D78]/10 dark:bg-slate-900 dark:text-slate-100 ${check?.insufficient ? "border-red-400 dark:border-red-500" : "border-[#DCE7E2] dark:border-slate-600"}`}
+                          className={`w-full rounded-xl border bg-card px-4 py-3 pr-16 text-sm font-black text-[#392E42] outline-none transition focus:border-[var(--erp-tone-886082)] focus:ring-4 focus:ring-[var(--erp-tone-886082)]/10 dark:bg-slate-900 dark:text-slate-100 ${check?.insufficient ? "border-red-400 dark:border-red-500" : "border-[var(--erp-tone-e2dee5)] dark:border-slate-600"}`}
                           placeholder="Pemakaian aktual"
                         />
                         <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-[#819087] dark:text-slate-400">{material.unit}</span>
@@ -5412,12 +5412,12 @@ export default function ManufacturePage() {
               </p>
             </div>
 
-            <div className="flex shrink-0 justify-end gap-2 border-t border-[#E8EFEB] bg-[#FAFCFB] p-4 dark:border-slate-700 dark:bg-slate-800">
+            <div className="flex shrink-0 justify-end gap-2 border-t border-[var(--erp-tone-eceaed)] bg-[#FBFBFB] p-4 dark:border-slate-700 dark:bg-slate-800">
               <button
                 type="button"
                 onClick={() => setCompleteDialog(null)}
                 disabled={completingOrder}
-                className="rounded-xl border border-[#D6E3DD] bg-white px-4 py-2.5 text-xs font-bold text-[#52685D] transition hover:bg-[#F2F7F4] disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="rounded-xl border border-[var(--erp-tone-ddd9e0)] bg-card px-4 py-2.5 text-xs font-bold text-[#665463] transition hover:bg-[var(--erp-panel-tone-f5f3f6)] disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 Batal
               </button>
@@ -5426,7 +5426,7 @@ export default function ManufacturePage() {
                 onClick={() => void confirmComplete()}
                 disabled={completingOrder || !canConfirmCompletion}
                 title={!completionStockLoaded ? "Menunggu data stok outlet" : completionHasStockShortage ? "Stok bahan tidak mencukupi" : completionHasMissingQty ? "Lengkapi pemakaian aktual semua bahan" : completionProducedQty <= 0 ? "Masukkan hasil produksi aktual" : "Konfirmasi produksi"}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3E7462] px-4 py-2.5 text-xs font-black text-white shadow-sm transition hover:bg-[#315F51] disabled:cursor-not-allowed disabled:bg-[#AAB9B1] disabled:opacity-70 dark:hover:bg-slate-700 dark:disabled:bg-slate-600"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-6f4368)] px-4 py-2.5 text-xs font-black text-white shadow-sm transition hover:bg-[var(--erp-tone-4a3957)] disabled:cursor-not-allowed disabled:bg-[#AAB9B1] disabled:opacity-70 dark:hover:bg-slate-700 dark:disabled:bg-slate-600"
               >
                 {completingOrder ? (
                   <>
@@ -5480,22 +5480,22 @@ function RecipeCard({
   canDelete: boolean;
 }) {
   return (
-    <article className="group overflow-hidden rounded-[24px] border border-[#DCE7E2] bg-white shadow-[0_10px_30px_rgba(35,56,47,0.045)] transition duration-300 hover:-translate-y-1 hover:border-[#C8DAD2] hover:shadow-[0_20px_45px_rgba(35,56,47,0.09)] dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600">
-      <div className="border-b border-[#EDF2EF] bg-gradient-to-br from-[#FBFDFC] to-[#F5F9F7] p-5 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
+    <article className="group overflow-hidden rounded-[24px] border border-[var(--erp-tone-e2dee5)] bg-card shadow-[0_10px_30px_rgba(35,56,47,0.045)] transition duration-300 hover:-translate-y-1 hover:border-[#C8DAD2] hover:shadow-[0_20px_45px_rgba(35,56,47,0.09)] dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600">
+      <div className="border-b border-[var(--erp-tone-f0eef1)] bg-gradient-to-br from-[#FCFCFC] to-[var(--erp-tone-f7f6f8)] p-5 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EE] text-[#3E7462] dark:bg-slate-800 dark:text-slate-200">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[#6F4368] dark:bg-slate-800 dark:text-slate-200">
               <Package size={18} />
             </div>
 
             <div className="min-w-0">
-              <div className="mb-1 text-[10px] font-black uppercase tracking-[0.14em] text-[#4D806D] dark:text-slate-200">
+              <div className="mb-1 text-[10px] font-black uppercase tracking-[0.14em] text-[#7B5274] dark:text-slate-200">
                 {
                   recipe.code
                 }
               </div>
 
-              <h3 className="truncate text-base font-black text-[#29473B] dark:text-slate-200">
+              <h3 className="truncate text-base font-black text-[#392E42] dark:text-slate-200">
                 {
                   recipe.name
                 }
@@ -5509,7 +5509,7 @@ function RecipeCard({
               onClick={() => onDownloadReceipt(recipe)}
               disabled={exportingReceipt}
               title="Download struk BOM / resep"
-              className="flex items-center gap-1.5 rounded-lg border border-[#CFE1D7] bg-[#EDF6F0] px-2.5 py-2 text-[11px] font-bold text-[#356B54] shadow-sm transition hover:border-[#AFCDBB] hover:bg-[#E1F0E6] disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-slate-700"
+              className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-d9d3dd)] bg-[var(--erp-panel-tone-f2f0f3)] px-2.5 py-2 text-[11px] font-bold text-[#523E62] shadow-sm transition hover:border-[#AFCDBB] hover:bg-[var(--erp-panel-tone-e9e6eb)] disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-slate-700"
             >
               {exportingReceipt ? <Loader2 size={12} className="animate-spin" /> : <FileDown size={12} />}
               {exportingReceipt ? "PDF..." : "Struk BOM"}
@@ -5518,7 +5518,7 @@ function RecipeCard({
               <button
                 type="button"
                 onClick={() => onEdit(recipe)}
-                className="flex items-center gap-1.5 rounded-lg border border-[#D6E3DD] bg-white px-2.5 py-2 text-[11px] font-bold text-[#527568] shadow-sm transition hover:border-[#BFD4C9] hover:bg-[#F5F9F7] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700"
+                className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-ddd9e0)] bg-card px-2.5 py-2 text-[11px] font-bold text-[#72566D] shadow-sm transition hover:border-[#BFD4C9] hover:bg-[var(--erp-panel-tone-f7f6f8)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700"
               >
                 <Pencil size={12} />
                 Edit
@@ -5543,7 +5543,7 @@ function RecipeCard({
       </div>
 
       <div className="p-5">
-        <div className="rounded-2xl border border-[#E2EBE6] bg-[#FAFCFB] p-4 dark:border-slate-700 dark:bg-slate-800">
+        <div className="rounded-2xl border border-[var(--erp-tone-e7e4e9)] bg-[#FBFBFB] p-4 dark:border-slate-700 dark:bg-slate-800">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-[0.13em] text-[#95A19B] dark:text-slate-200">
               Produk Hasil
@@ -5555,7 +5555,7 @@ function RecipeCard({
             />
           </div>
 
-          <div className="font-black text-[#29473B] dark:text-slate-200">
+          <div className="font-black text-[#392E42] dark:text-slate-200">
             {
               recipe.outputBarang
                 ?.name
@@ -5577,11 +5577,11 @@ function RecipeCard({
 
           {selectedOutletId &&
             recipe.outputBarang && (
-              <div className="mt-4 flex items-center justify-between rounded-xl border border-[#E6EEE9] bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-900">
+              <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--erp-tone-eae8ec)] bg-card px-3 py-2.5 dark:border-slate-700 dark:bg-slate-900">
                 <div className="flex items-center gap-2">
                   <PackageCheck
                     size={14}
-                    className="text-[#4B806C] dark:text-slate-200"
+                    className="text-[#7B5074] dark:text-slate-200"
                   />
 
                   <span className="text-[11px] font-semibold text-[#788881] dark:text-slate-200">
@@ -5589,7 +5589,7 @@ function RecipeCard({
                   </span>
                 </div>
 
-                <span className="text-sm font-black text-[#3E7462] dark:text-slate-200">
+                <span className="text-sm font-black text-[#6F4368] dark:text-slate-200">
                   {formatNumber(
                     getOutletStock(
                       recipe
@@ -5610,7 +5610,7 @@ function RecipeCard({
 
         <div className="mt-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F0F5F2] text-[#5C7B6E] dark:bg-slate-800 dark:text-slate-200">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f1f4)] text-[#785F74] dark:bg-slate-800 dark:text-slate-200">
               <Boxes size={14} />
             </div>
 
@@ -5619,7 +5619,7 @@ function RecipeCard({
             </span>
           </div>
 
-          <span className="rounded-full bg-[#F3F6F4] px-2 py-1 text-[10px] font-black text-[#76847E] dark:bg-slate-800 dark:text-slate-200">
+          <span className="rounded-full bg-[var(--erp-panel-tone-f5f4f5)] px-2 py-1 text-[10px] font-black text-[#76847E] dark:bg-slate-800 dark:text-slate-200">
             {
               recipe.items
                 ?.length ??
@@ -5672,11 +5672,11 @@ function RecipeCard({
                   key={
                     item.id
                   }
-                  className="rounded-xl border border-[#EDF2EF] bg-[#FCFDFC] px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800"
+                  className="rounded-xl border border-[var(--erp-tone-f0eef1)] bg-[#FCFDFC] px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-bold text-[#455D53] dark:text-slate-200">
+                      <div className="truncate text-xs font-bold text-[#524959] dark:text-slate-200">
                         {utility
                           ? item.name
                           : item
@@ -5708,7 +5708,7 @@ function RecipeCard({
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <div className="text-xs font-black text-[#405B50] dark:text-slate-200">
+                      <div className="text-xs font-black text-[#4F4556] dark:text-slate-200">
                         {formatNumber(
                           item.qty
                         )}{" "}
@@ -5725,7 +5725,7 @@ function RecipeCard({
 
                   {!utility &&
                     selectedOutletId && (
-                      <div className="mt-2 flex items-center justify-between border-t border-[#EEF3F0] pt-2 dark:border-slate-700">
+                      <div className="mt-2 flex items-center justify-between border-t border-[var(--erp-tone-f1eff2)] pt-2 dark:border-slate-700">
                         <span className="text-[10px] font-semibold text-[#9AA6A0] dark:text-slate-200">
                           Stock outlet
                         </span>
@@ -5734,7 +5734,7 @@ function RecipeCard({
                           className={`text-[11px] font-black ${
                             insufficient
                               ? "text-[#C35C5C]"
-                              : "text-[#4B806C]"
+                              : "text-[#7B5074]"
                           }`}
                         >
                           {formatNumber(
@@ -5751,7 +5751,7 @@ function RecipeCard({
                     )}
 
                   {utility && (
-                    <div className="mt-2 border-t border-[#EEF3F0] pt-2 text-right text-[9px] font-bold uppercase tracking-wider text-[#B1884B] dark:border-slate-700 dark:text-slate-200">
+                    <div className="mt-2 border-t border-[var(--erp-tone-f1eff2)] pt-2 text-right text-[9px] font-bold uppercase tracking-wider text-[#B1884B] dark:border-slate-700 dark:text-slate-200">
                       Tidak mengurangi
                       stock
                     </div>
@@ -5855,15 +5855,15 @@ function SearchableBarangSelect({
 
           setSearch("");
         }}
-        className={`flex min-h-[46px] w-full items-center justify-between rounded-xl border bg-white px-3.5 text-left outline-none transition ${
+        className={`flex min-h-[46px] w-full items-center justify-between rounded-xl border bg-card px-3.5 text-left outline-none transition ${
           open
-            ? "border-[#5B8D78] ring-4 ring-[#5B8D78]/10"
-            : "border-[#DCE7E2] hover:border-[#C4D7CD]"
+            ? "border-[var(--erp-tone-886082)] ring-4 ring-[var(--erp-tone-886082)]/10"
+            : "border-[var(--erp-tone-e2dee5)] hover:border-[#C4D7CD]"
         }`}
       >
         {selected ? (
           <div className="min-w-0">
-            <div className="truncate text-xs font-black text-[#34594C] dark:text-slate-200">
+            <div className="truncate text-xs font-black text-[#483A53] dark:text-slate-200">
               {
                 selected.code
               }
@@ -5902,8 +5902,8 @@ function SearchableBarangSelect({
             }
           />
 
-          <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-[#D8E4DE] bg-white shadow-[0_20px_50px_rgba(25,45,36,0.16)] dark:border-slate-700 dark:bg-slate-900">
-            <div className="border-b border-[#E8EFEB] bg-[#FAFCFB] p-3 dark:border-slate-700 dark:bg-slate-800">
+          <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-[var(--erp-tone-dedbe1)] bg-card shadow-[0_20px_50px_rgba(25,45,36,0.16)] dark:border-slate-700 dark:bg-slate-900">
+            <div className="border-b border-[var(--erp-tone-eceaed)] bg-[#FBFBFB] p-3 dark:border-slate-700 dark:bg-slate-800">
               <div className="relative">
                 <Search
                   size={15}
@@ -5925,7 +5925,7 @@ function SearchableBarangSelect({
                     e.stopPropagation()
                   }
                   placeholder="Cari kode atau nama barang..."
-                  className="w-full rounded-xl border border-[#DCE7E2] bg-white py-2.5 pl-9 pr-3 text-xs outline-none focus:border-[#5B8D78] focus:ring-4 focus:ring-[#5B8D78]/10 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-emerald-500"
+                  className="w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card py-2.5 pl-9 pr-3 text-xs outline-none focus:border-[var(--erp-tone-886082)] focus:ring-4 focus:ring-[var(--erp-tone-886082)]/10 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-emerald-500"
                 />
               </div>
             </div>
@@ -5970,21 +5970,21 @@ function SearchableBarangSelect({
                             ""
                           );
                         }}
-                        className={`w-full border-b border-[#F0F4F2] px-3.5 py-3 text-left transition last:border-0 ${
+                        className={`w-full border-b border-[var(--erp-tone-f2f1f3)] px-3.5 py-3 text-left transition last:border-0 ${
                           isSelected
-                            ? "bg-[#EAF3EE]"
-                            : "bg-white hover:bg-[#F7FAF8]"
+                            ? "bg-[var(--erp-panel-tone-efedf0)]"
+                            : "bg-card hover:bg-[var(--erp-panel-tone-f9f8f9)]"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="truncate text-xs font-black text-[#34594C] dark:text-slate-200">
+                            <div className="truncate text-xs font-black text-[#483A53] dark:text-slate-200">
                               {
                                 barang.code
                               }
                             </div>
 
-                            <div className="mt-0.5 truncate text-xs text-[#65776E] dark:text-slate-200">
+                            <div className="mt-0.5 truncate text-xs text-[#756773] dark:text-slate-200">
                               {
                                 barang.name
                               }
@@ -5995,7 +5995,7 @@ function SearchableBarangSelect({
                             className={`shrink-0 rounded-lg px-2 py-1 text-[9px] font-black ${
                               stock >
                               0
-                                ? "bg-[#EDF5F1] text-[#4B806C]"
+                                ? "bg-[var(--erp-panel-tone-f1eff3)] text-[#7B5074]"
                                 : "bg-[#FFF0F0] text-[#B55B5B]"
                             }`}
                           >
@@ -6018,7 +6018,7 @@ function SearchableBarangSelect({
                     className="mx-auto text-[#B1BDB7] dark:text-slate-200"
                   />
 
-                  <div className="mt-2 text-xs font-bold text-[#687A71] dark:text-slate-200">
+                  <div className="mt-2 text-xs font-bold text-[#786A76] dark:text-slate-200">
                     Barang tidak
                     ditemukan
                   </div>
@@ -6026,7 +6026,7 @@ function SearchableBarangSelect({
               )}
             </div>
 
-            <div className="border-t border-[#E8EFEB] bg-[#FAFCFB] px-3.5 py-2 text-[10px] font-semibold text-[#98A49F] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            <div className="border-t border-[var(--erp-tone-eceaed)] bg-[#FBFBFB] px-3.5 py-2 text-[10px] font-semibold text-[#98A49F] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
               Menampilkan{" "}
               {
                 filtered.length
@@ -6069,7 +6069,7 @@ function Field({
         )}
       </div>
 
-      <div className="[&>input]:w-full [&>input]:rounded-xl [&>input]:border [&>input]:border-[#DCE7E2] [&>input]:bg-white [&>input]:px-3.5 [&>input]:py-2.5 [&>input]:text-sm [&>input]:outline-none [&>input]:transition [&>input]:focus:border-[#5B8D78] [&>input]:focus:ring-4 [&>input]:focus:ring-[#5B8D78]/10 [&>select]:w-full [&>select]:rounded-xl [&>select]:border [&>select]:border-[#DCE7E2] [&>select]:bg-white [&>select]:px-3.5 [&>select]:py-2.5 [&>select]:text-sm [&>select]:outline-none [&>select]:focus:border-[#5B8D78] [&>select]:focus:ring-4 [&>select]:focus:ring-[#5B8D78]/10 [&>textarea]:w-full [&>textarea]:resize-none [&>textarea]:rounded-xl [&>textarea]:border [&>textarea]:border-[#DCE7E2] [&>textarea]:bg-white [&>textarea]:px-3.5 [&>textarea]:py-2.5 [&>textarea]:text-sm [&>textarea]:outline-none [&>textarea]:focus:border-[#5B8D78] [&>textarea]:focus:ring-4 [&>textarea]:focus:ring-[#5B8D78]/10 [&>input]:dark:border-slate-700 [&>input]:dark:bg-slate-900 [&>select]:dark:border-slate-700 [&>select]:dark:bg-slate-900 [&>textarea]:dark:border-slate-700 [&>textarea]:dark:bg-slate-900">
+      <div className="[&>input]:w-full [&>input]:rounded-xl [&>input]:border [&>input]:border-[var(--erp-tone-e2dee5)] [&>input]:bg-white [&>input]:px-3.5 [&>input]:py-2.5 [&>input]:text-sm [&>input]:outline-none [&>input]:transition [&>input]:focus:border-[var(--erp-tone-886082)] [&>input]:focus:ring-4 [&>input]:focus:ring-[var(--erp-tone-886082)]/10 [&>select]:w-full [&>select]:rounded-xl [&>select]:border [&>select]:border-[var(--erp-tone-e2dee5)] [&>select]:bg-white [&>select]:px-3.5 [&>select]:py-2.5 [&>select]:text-sm [&>select]:outline-none [&>select]:focus:border-[var(--erp-tone-886082)] [&>select]:focus:ring-4 [&>select]:focus:ring-[var(--erp-tone-886082)]/10 [&>textarea]:w-full [&>textarea]:resize-none [&>textarea]:rounded-xl [&>textarea]:border [&>textarea]:border-[var(--erp-tone-e2dee5)] [&>textarea]:bg-white [&>textarea]:px-3.5 [&>textarea]:py-2.5 [&>textarea]:text-sm [&>textarea]:outline-none [&>textarea]:focus:border-[var(--erp-tone-886082)] [&>textarea]:focus:ring-4 [&>textarea]:focus:ring-[var(--erp-tone-886082)]/10 [&>input]:dark:border-slate-700 [&>input]:dark:bg-slate-900 [&>select]:dark:border-slate-700 [&>select]:dark:bg-slate-900 [&>textarea]:dark:border-slate-700 [&>textarea]:dark:bg-slate-900">
         {children}
       </div>
     </label>
@@ -6098,8 +6098,8 @@ function SummaryCard({
 }) {
   const styles = {
     green: {
-      icon: "bg-[#EAF3EE] text-[#3E7462] dark:bg-slate-800 dark:text-slate-200",
-      dot: "bg-[#4E806C]",
+      icon: "bg-[var(--erp-panel-tone-efedf0)] text-[#6F4368] dark:bg-slate-800 dark:text-slate-200",
+      dot: "bg-[var(--erp-tone-7b5375)]",
     },
 
     amber: {
@@ -6114,7 +6114,7 @@ function SummaryCard({
   };
 
   return (
-    <div className="group rounded-[22px] border border-[#DCE7E2] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
+    <div className="group rounded-[22px] border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
       <div className="flex items-start justify-between gap-3">
         <div
           className={`flex h-10 w-10 items-center justify-center rounded-xl ${styles[accent].icon}`}
@@ -6132,7 +6132,7 @@ function SummaryCard({
           {label}
         </div>
 
-        <div className="mt-1 text-2xl font-black tracking-tight text-[#29473B] dark:text-slate-200">
+        <div className="mt-1 text-2xl font-black tracking-tight text-[#392E42] dark:text-slate-200">
           {formatNumber(
             value
           )}
@@ -6171,8 +6171,8 @@ function StatusBadge({
     COMPLETED: {
       label: "COMPLETED",
       className:
-        "bg-[#EAF5EF] text-[#39745F] border-[#D3E8DB] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
-      dot: "bg-[#4E806C]",
+        "bg-[var(--erp-panel-tone-f0eef1)] text-[#59436A] border-[var(--erp-tone-ded9e2)] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
+      dot: "bg-[var(--erp-tone-7b5375)]",
     },
 
     CANCELLED: {
@@ -6204,7 +6204,7 @@ function StatusBadge({
         "UNKNOWN",
 
       className:
-        "bg-[#F2F4F3] text-[#6E7B75] border-[#E0E5E2] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
+        "bg-[var(--erp-panel-tone-f3f2f4)] text-[#7A6F78] border-[var(--erp-tone-e3e1e4)] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
 
       dot: "bg-[#8B9992]",
     };
@@ -6242,11 +6242,11 @@ function EmptyState({
 }) {
   return (
     <div className="mx-auto max-w-md">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0F5F2] text-[#71857B] dark:bg-slate-800 dark:text-slate-200">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f1f4)] text-[#71857B] dark:bg-slate-800 dark:text-slate-200">
         {icon}
       </div>
 
-      <div className="mt-4 text-sm font-black text-[#4A6258] dark:text-slate-200">
+      <div className="mt-4 text-sm font-black text-[#574E5E] dark:text-slate-200">
         {title}
       </div>
 
@@ -6260,7 +6260,7 @@ function EmptyState({
           onClick={
             action.onClick
           }
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#3E7462] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#315F51] dark:hover:bg-slate-700"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-6f4368)] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-4a3957)] dark:hover:bg-slate-700"
         >
           <Plus size={14} />
           {
@@ -6284,7 +6284,7 @@ function OrderLoadingRows() {
       }).map((_, index) => (
         <tr
           key={index}
-          className="border-b border-[#EEF3F0] dark:border-slate-700"
+          className="border-b border-[var(--erp-tone-f1eff2)] dark:border-slate-700"
         >
           {Array.from({
             length: 9,
@@ -6294,7 +6294,7 @@ function OrderLoadingRows() {
                 key={column}
                 className="px-5 py-5"
               >
-                <div className="h-4 animate-pulse rounded-lg bg-[#EDF2EF] dark:bg-slate-800" />
+                <div className="h-4 animate-pulse rounded-lg bg-[var(--erp-panel-tone-f0eef1)] dark:bg-slate-800" />
               </td>
             )
           )}
@@ -6316,18 +6316,18 @@ function RecipeLoadingGrid() {
       }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-[24px] border border-[#DCE7E2] bg-white dark:border-slate-700 dark:bg-slate-900"
+          className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e2dee5)] bg-card dark:border-slate-700 dark:bg-slate-900"
         >
-          <div className="h-28 animate-pulse bg-[#F0F4F2] dark:bg-slate-800" />
+          <div className="h-28 animate-pulse bg-[var(--erp-panel-tone-f2f1f3)] dark:bg-slate-800" />
 
           <div className="space-y-3 p-5">
-            <div className="h-20 animate-pulse rounded-2xl bg-[#F2F5F3] dark:bg-slate-800" />
+            <div className="h-20 animate-pulse rounded-2xl bg-[var(--erp-panel-tone-f4f3f4)] dark:bg-slate-800" />
 
-            <div className="h-4 w-1/2 animate-pulse rounded bg-[#EDF2EF] dark:bg-slate-800" />
+            <div className="h-4 w-1/2 animate-pulse rounded bg-[var(--erp-panel-tone-f0eef1)] dark:bg-slate-800" />
 
-            <div className="h-10 animate-pulse rounded-xl bg-[#F2F5F3] dark:bg-slate-800" />
+            <div className="h-10 animate-pulse rounded-xl bg-[var(--erp-panel-tone-f4f3f4)] dark:bg-slate-800" />
 
-            <div className="h-10 animate-pulse rounded-xl bg-[#F2F5F3] dark:bg-slate-800" />
+            <div className="h-10 animate-pulse rounded-xl bg-[var(--erp-panel-tone-f4f3f4)] dark:bg-slate-800" />
           </div>
         </div>
       ))}

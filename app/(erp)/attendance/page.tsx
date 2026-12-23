@@ -443,16 +443,16 @@ export default function AttendancePage() {
   // =========================================================
 
   return (
-    <div className="min-h-full bg-[#F5F8F6]">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f7)]">
       <div className="mx-auto max-w-[1500px] p-5 md:p-7 xl:p-9">
 
         {/* ===================================================
             PREMIUM HEADER
         =================================================== */}
 
-        <div className="relative mb-7 overflow-hidden rounded-[30px] border border-[#DCE9E3] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
+        <div className="relative mb-7 overflow-hidden rounded-[30px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
 
-          <div className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full bg-[#497F70]/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full bg-[var(--erp-tone-7a4e73)]/10 blur-3xl" />
 
           <div className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-emerald-100/30 blur-3xl" />
 
@@ -472,7 +472,7 @@ export default function AttendancePage() {
 
               <div className="relative shrink-0">
 
-                <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#18352D] text-white shadow-[0_12px_28px_rgba(24,53,45,0.2)]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-[var(--erp-tone-281d30)] text-white shadow-[0_12px_28px_rgba(24,53,45,0.2)]">
                   <Fingerprint
                     size={27}
                     strokeWidth={1.8}
@@ -493,7 +493,7 @@ export default function AttendancePage() {
 
                 <div className="mb-1 flex flex-wrap items-center gap-2">
 
-                  <span className="text-[9px] font-bold uppercase tracking-[0.24em] text-[#497F70]">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.24em] text-[var(--erp-legacy-7a4e73)]">
                     MGB Human Resources
                   </span>
 
@@ -505,7 +505,7 @@ export default function AttendancePage() {
 
                 </div>
 
-                <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-[30px]">
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-[30px]">
                   Absensi Pegawai
                 </h1>
 
@@ -523,7 +523,7 @@ export default function AttendancePage() {
 
             <div className="flex flex-wrap items-center gap-2">
 
-              <div className="flex items-center gap-2 rounded-2xl border border-[#DDEAE4] bg-[#F8FBF9] px-3.5 py-2.5">
+              <div className="flex items-center gap-2 rounded-2xl border border-[var(--erp-tone-e4e0e7)] bg-[var(--erp-panel-tone-faf9fa)] px-3.5 py-2.5">
 
                 <span
                   className={`relative flex h-2.5 w-2.5 ${
@@ -555,11 +555,11 @@ export default function AttendancePage() {
 
               </div>
 
-              <div className="flex items-center gap-2 rounded-2xl border border-[#DDEAE4] bg-white px-3.5 py-2.5">
+              <div className="flex items-center gap-2 rounded-2xl border border-[var(--erp-tone-e4e0e7)] bg-card px-3.5 py-2.5">
 
                 <ShieldCheck
                   size={15}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
@@ -583,13 +583,13 @@ export default function AttendancePage() {
               CAMERA CONSOLE
           ================================================= */}
 
-          <section className="overflow-hidden rounded-[30px] border border-[#DCE9E3] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.055)]">
+          <section className="overflow-hidden rounded-[30px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.055)]">
 
-            <div className="flex flex-col gap-4 border-b border-[#E9EFEC] px-6 py-5 md:flex-row md:items-center md:justify-between md:px-7">
+            <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-eceaee)] px-6 py-5 md:flex-row md:items-center md:justify-between md:px-7">
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Camera
                     size={20}
                     strokeWidth={1.8}
@@ -598,11 +598,11 @@ export default function AttendancePage() {
 
                 <div>
 
-                  <div className="text-[8px] font-bold uppercase tracking-[0.22em] text-[#497F70]">
+                  <div className="text-[8px] font-bold uppercase tracking-[0.22em] text-[var(--erp-legacy-7a4e73)]">
                     Capture Station
                   </div>
 
-                  <h2 className="mt-0.5 text-base font-bold tracking-tight text-[#18352D]">
+                  <h2 className="mt-0.5 text-base font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                     Kamera Selfie
                   </h2>
 
@@ -641,7 +641,7 @@ export default function AttendancePage() {
 
             <div className="p-5 md:p-7">
 
-              <div className="relative overflow-hidden rounded-[27px] border border-[#D7E5DF] bg-[#101816] shadow-[0_20px_50px_rgba(15,23,42,0.14)]">
+              <div className="relative overflow-hidden rounded-[27px] border border-[var(--erp-tone-dedae2)] bg-[var(--erp-tone-141117)] shadow-[0_20px_50px_rgba(15,23,42,0.14)]">
 
                 <video
                   ref={videoRef}
@@ -750,7 +750,7 @@ export default function AttendancePage() {
                     justify-center
                     gap-2.5
                     rounded-2xl
-                    bg-[#497F70]
+                    bg-[var(--erp-tone-7a4e73)]
                     px-5
                     text-sm
                     font-bold
@@ -759,7 +759,7 @@ export default function AttendancePage() {
                     transition-all
                     duration-300
                     hover:-translate-y-0.5
-                    hover:bg-[#3F6F62]
+                    hover:bg-[var(--erp-tone-6a4464)]
                     hover:shadow-[0_16px_32px_rgba(73,127,112,0.26)]
                     disabled:cursor-not-allowed
                     disabled:opacity-45
@@ -787,15 +787,15 @@ export default function AttendancePage() {
                     gap-2
                     rounded-2xl
                     border
-                    border-[#D9E6E0]
-                    bg-[#F8FBF9]
+                    border-[var(--erp-tone-e0dce3)]
+                    bg-[var(--erp-panel-tone-faf9fa)]
                     px-5
                     text-xs
                     font-bold
-                    text-[#497F70]
+                    text-[var(--erp-legacy-7a4e73)]
                     transition-all
                     hover:border-[#BFD5CB]
-                    hover:bg-[#EFF7F3]
+                    hover:bg-[var(--erp-panel-tone-f3f2f4)]
                     disabled:cursor-not-allowed
                     disabled:opacity-50
                   "
@@ -814,9 +814,9 @@ export default function AttendancePage() {
               {/* PREVIEW */}
 
               {preview ? (
-                <div className="mt-6 overflow-hidden rounded-[25px] border border-[#DDE9E4] bg-[#F7FAF8]">
+                <div className="mt-6 overflow-hidden rounded-[25px] border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8f9)]">
 
-                  <div className="flex items-center justify-between border-b border-[#E5ECE9] px-5 py-4">
+                  <div className="flex items-center justify-between border-b border-[var(--erp-tone-e9e7ea)] px-5 py-4">
 
                     <div className="flex items-center gap-3">
 
@@ -828,7 +828,7 @@ export default function AttendancePage() {
 
                       <div>
 
-                        <p className="text-xs font-bold text-[#18352D]">
+                        <p className="text-xs font-bold text-[var(--erp-arb-281d30)]">
                           Foto Siap
                         </p>
 
@@ -866,7 +866,7 @@ export default function AttendancePage() {
 
                 </div>
               ) : (
-                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-dashed border-[#D5E4DD] bg-[#FAFCFB] px-4 py-4">
+                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-dashed border-[var(--erp-tone-ddd8e1)] bg-[#FBFBFB] px-4 py-4">
 
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
                     <Camera
@@ -902,11 +902,11 @@ export default function AttendancePage() {
 
             {/* EMPLOYEE */}
 
-            <section className="rounded-[30px] border border-[#DCE9E3] bg-white p-6 shadow-[0_18px_60px_rgba(24,53,45,0.055)]">
+            <section className="rounded-[30px] border border-[var(--erp-tone-e3dfe6)] bg-card p-6 shadow-[0_18px_60px_rgba(24,53,45,0.055)]">
 
               <div className="mb-5 flex items-center gap-3">
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <UserRound
                     size={20}
                     strokeWidth={1.8}
@@ -915,11 +915,11 @@ export default function AttendancePage() {
 
                 <div>
 
-                  <div className="text-[8px] font-bold uppercase tracking-[0.22em] text-[#497F70]">
+                  <div className="text-[8px] font-bold uppercase tracking-[0.22em] text-[var(--erp-legacy-7a4e73)]">
                     Identity
                   </div>
 
-                  <h2 className="mt-0.5 text-base font-bold tracking-tight text-[#18352D]">
+                  <h2 className="mt-0.5 text-base font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                     Pilih Pegawai
                   </h2>
 
@@ -954,8 +954,8 @@ export default function AttendancePage() {
                     appearance-none
                     rounded-2xl
                     border
-                    border-[#D7E5DF]
-                    bg-[#F9FBFA]
+                    border-[var(--erp-tone-dedae2)]
+                    bg-[var(--erp-panel-tone-faf9fb)]
                     px-4
                     py-3.5
                     pr-10
@@ -964,10 +964,10 @@ export default function AttendancePage() {
                     text-slate-700
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/8
+                    focus:ring-[var(--erp-legacy-7a4e73)]/8
                     disabled:cursor-not-allowed
                     disabled:opacity-60
                   "
@@ -1018,13 +1018,13 @@ export default function AttendancePage() {
               {/* SELECTED EMPLOYEE */}
 
               {selectedEmployee ? (
-                <div className="mt-5 overflow-hidden rounded-[23px] border border-[#D9E8E1] bg-gradient-to-br from-[#EFF7F3] to-[#F8FBF9]">
+                <div className="mt-5 overflow-hidden rounded-[23px] border border-[var(--erp-tone-e1dde4)] bg-gradient-to-br from-[var(--erp-tone-f3f2f4)] to-[var(--erp-tone-faf9fa)]">
 
                   <div className="p-4">
 
                     <div className="flex items-center gap-3">
 
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[#18352D] text-sm font-bold text-white shadow-sm">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[var(--erp-tone-281d30)] text-sm font-bold text-white shadow-sm">
                         {getInitials(
                           selectedEmployee.name
                         )}
@@ -1032,11 +1032,11 @@ export default function AttendancePage() {
 
                       <div className="min-w-0 flex-1">
 
-                        <div className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#497F70]">
+                        <div className="text-[8px] font-bold uppercase tracking-[0.2em] text-[var(--erp-legacy-7a4e73)]">
                           Pegawai Terpilih
                         </div>
 
-                        <p className="mt-1 truncate text-sm font-bold text-[#18352D]">
+                        <p className="mt-1 truncate text-sm font-bold text-[var(--erp-arb-281d30)]">
                           {selectedEmployee.name ||
                             "Tanpa Nama"}
                         </p>
@@ -1086,7 +1086,7 @@ export default function AttendancePage() {
 
                 </div>
               ) : (
-                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-dashed border-[#D9E5DF] bg-[#FAFCFB] px-4 py-4">
+                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-dashed border-[var(--erp-tone-dfdce2)] bg-[#FBFBFB] px-4 py-4">
 
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
                     <UsersRound
@@ -1114,13 +1114,13 @@ export default function AttendancePage() {
 
             {/* ATTENDANCE ACTION */}
 
-            <section className="overflow-hidden rounded-[30px] border border-[#DCE9E3] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.055)]">
+            <section className="overflow-hidden rounded-[30px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.055)]">
 
-              <div className="border-b border-[#E9EFEC] px-6 py-5">
+              <div className="border-b border-[var(--erp-tone-eceaee)] px-6 py-5">
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <Clock3
                       size={20}
                       strokeWidth={1.8}
@@ -1129,11 +1129,11 @@ export default function AttendancePage() {
 
                   <div>
 
-                    <div className="text-[8px] font-bold uppercase tracking-[0.22em] text-[#497F70]">
+                    <div className="text-[8px] font-bold uppercase tracking-[0.22em] text-[var(--erp-legacy-7a4e73)]">
                       Attendance Action
                     </div>
 
-                    <h2 className="mt-0.5 text-base font-bold tracking-tight text-[#18352D]">
+                    <h2 className="mt-0.5 text-base font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                       Catat Kehadiran
                     </h2>
 
@@ -1151,7 +1151,7 @@ export default function AttendancePage() {
 
                 {/* READINESS */}
 
-                <div className="mb-5 rounded-[21px] border border-[#E2ECE7] bg-[#F8FAF9] p-4">
+                <div className="mb-5 rounded-[21px] border border-[var(--erp-tone-e7e4ea)] bg-[var(--erp-panel-tone-f9f8fa)] p-4">
 
                   <div className="mb-3 flex items-center justify-between">
 
@@ -1205,14 +1205,14 @@ export default function AttendancePage() {
                     items-center
                     justify-between
                     rounded-[19px]
-                    bg-[#18352D]
+                    bg-[var(--erp-tone-281d30)]
                     px-5
                     text-white
                     shadow-[0_14px_30px_rgba(24,53,45,0.18)]
                     transition-all
                     duration-300
                     hover:-translate-y-0.5
-                    hover:bg-[#21473C]
+                    hover:bg-[var(--erp-tone-352840)]
                     hover:shadow-[0_18px_35px_rgba(24,53,45,0.24)]
                     disabled:cursor-not-allowed
                     disabled:opacity-35
@@ -1352,9 +1352,9 @@ export default function AttendancePage() {
 
                 {/* INFO */}
 
-                <div className="mt-5 flex gap-3 rounded-[19px] border border-[#E5ECE9] bg-[#F8FAF9] p-4">
+                <div className="mt-5 flex gap-3 rounded-[19px] border border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-panel-tone-f9f8fa)] p-4">
 
-                  <div className="mt-0.5 shrink-0 text-[#497F70]">
+                  <div className="mt-0.5 shrink-0 text-[var(--erp-legacy-7a4e73)]">
 
                     <ShieldCheck
                       size={16}
@@ -1364,7 +1364,7 @@ export default function AttendancePage() {
 
                   <div>
 
-                    <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-[#35564C]">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-[var(--erp-arb-473b50)]">
                       Attendance Policy
                     </p>
 
@@ -1514,12 +1514,12 @@ function StatusCard({
   ready: boolean;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-[20px] border border-[#DCE9E3] bg-white px-4 py-3.5 shadow-[0_8px_28px_rgba(24,53,45,0.035)]">
+    <div className="flex items-center gap-3 rounded-[20px] border border-[var(--erp-tone-e3dfe6)] bg-card px-4 py-3.5 shadow-[0_8px_28px_rgba(24,53,45,0.035)]">
 
       <div
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
           ready
-            ? "bg-emerald-50 text-[#497F70]"
+            ? "bg-emerald-50 text-[var(--erp-legacy-7a4e73)]"
             : "bg-slate-100 text-slate-400"
         }`}
       >
@@ -1535,7 +1535,7 @@ function StatusCard({
         <div
           className={`mt-0.5 truncate text-[10px] font-bold ${
             ready
-              ? "text-[#18352D]"
+              ? "text-[var(--erp-arb-281d30)]"
               : "text-slate-500"
           }`}
         >

@@ -170,7 +170,7 @@ const number = (value: unknown) => {
 };
 
 const inputClass =
-  "w-full min-w-0 rounded-xl border border-[#DCE7E1] dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-3 text-sm font-medium text-[#365447] dark:text-slate-100 outline-none transition placeholder:text-[#AAB6AF] placeholder:dark:text-slate-500 focus:border-[#6D9A82] focus:ring-4 focus:ring-[#6D9A82]/10 disabled:bg-[#F4F7F5] disabled:dark:bg-slate-800";
+  "w-full min-w-0 rounded-xl border border-[var(--erp-tone-e2dee5)] dark:border-slate-700 bg-card dark:bg-slate-900 px-3.5 py-3 text-sm font-medium text-[var(--erp-arb-463b4f)] dark:text-slate-100 outline-none transition placeholder:text-[#AAB6AF] placeholder:dark:text-slate-500 focus:border-[#6D9A82] focus:ring-4 focus:ring-[#6D9A82]/10 disabled:bg-[var(--erp-panel-tone-f6f5f6)] disabled:dark:bg-slate-800";
 
 const outputLabel = (type: string) => {
   if (type === "DAGING_MANIS") return "Daging Manis";
@@ -1298,15 +1298,15 @@ export default function CuttingProcessPage() {
 
   if (loading && !me) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F4F7F5] dark:bg-slate-950">
+      <main className="flex min-h-screen items-center justify-center bg-[var(--erp-panel-tone-f6f5f6)] dark:bg-slate-950">
         <div className="flex flex-col items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#285C4A] text-white shadow-xl">
+          <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[var(--erp-tone-443252)] text-white shadow-xl">
             <Scissors size={30} />
           </div>
 
           <Loader2
             size={23}
-            className="animate-spin text-[#497F70]"
+            className="animate-spin text-[var(--erp-legacy-7a4e73)]"
           />
 
           <p className="text-sm font-semibold text-[#71847A] dark:text-slate-100">
@@ -1323,12 +1323,12 @@ export default function CuttingProcessPage() {
 
   return (
     <>
-      <main className="cutting-screen min-h-screen bg-[#F3F7F4] dark:bg-slate-950 px-3 py-5 text-[#203B31] dark:text-slate-100 sm:px-5 md:px-8 md:py-8">
+      <main className="cutting-screen min-h-screen bg-[#F3F7F4] dark:bg-slate-950 px-3 py-5 text-[var(--erp-arb-2f2536)] dark:text-slate-100 sm:px-5 md:px-8 md:py-8">
         <div className="mx-auto max-w-[1500px] space-y-6">
 
           {/* HEADER */}
 
-          <header className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#173F31] via-[#285C49] to-[#497F70] p-6 text-white shadow-[0_20px_60px_rgba(30,75,55,.18)] md:p-8">
+          <header className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--erp-tone-2c2135)] via-[var(--erp-tone-443252)] to-[var(--erp-tone-7a4e73)] p-6 text-white shadow-[0_20px_60px_rgba(30,75,55,.18)] md:p-8">
             <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[35px] border-white/5" />
 
             <div className="pointer-events-none absolute -bottom-32 right-40 h-64 w-64 rounded-full bg-white/[0.04] blur-2xl" />
@@ -1438,15 +1438,15 @@ export default function CuttingProcessPage() {
 
             <form
               onSubmit={submit}
-              className="overflow-visible rounded-[26px] border border-[#DDE8E2] dark:border-slate-700 bg-white dark:bg-slate-900 shadow-[0_15px_50px_rgba(29,65,49,.055)]"
+              className="overflow-visible rounded-[26px] border border-[var(--erp-tone-e3dfe6)] dark:border-slate-700 bg-card dark:bg-slate-900 shadow-[0_15px_50px_rgba(29,65,49,.055)]"
             >
-              <div className="flex items-center gap-3 rounded-t-[26px] border-b border-[#EAF0EC] dark:border-slate-700 px-5 py-5 md:px-7">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#285C4A] to-[#497F70] text-white shadow-lg">
+              <div className="flex items-center gap-3 rounded-t-[26px] border-b border-[var(--erp-tone-edebef)] dark:border-slate-700 px-5 py-5 md:px-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-443252)] to-[var(--erp-tone-7a4e73)] text-white shadow-lg">
                   <Scissors size={23} />
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-extrabold text-[#254B39] dark:text-slate-100">
+                  <h2 className="font-extrabold text-[var(--erp-arb-392c44)] dark:text-slate-100">
                     Buat proses cutting baru
                   </h2>
 
@@ -1455,7 +1455,7 @@ export default function CuttingProcessPage() {
                   </p>
                 </div>
 
-                <span className="rounded-full bg-[#EAF4ED] dark:bg-slate-800 px-3 py-1.5 text-[10px] font-bold text-[#47735F] dark:text-slate-200">
+                <span className="rounded-full bg-[var(--erp-panel-tone-efedf1)] dark:bg-slate-800 px-3 py-1.5 text-[10px] font-bold text-[#6F4B69] dark:text-slate-200">
                   NEW PROCESS
                 </span>
               </div>
@@ -1511,7 +1511,7 @@ export default function CuttingProcessPage() {
                   description="Pilih bahan baku dari saldo OutletStock CK."
                   icon={<Beef size={17} />}
                 >
-                  <div className="rounded-2xl border border-[#E4EDE7] dark:border-slate-700 bg-[#F8FBF9] dark:bg-slate-800 p-4">
+                  <div className="rounded-2xl border border-[var(--erp-tone-e9e6eb)] dark:border-slate-700 bg-[var(--erp-panel-tone-faf9fa)] dark:bg-slate-800 p-4">
                     <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_170px]">
                       <SearchableSelect
                         label="Barang bahan baku"
@@ -1552,12 +1552,12 @@ export default function CuttingProcessPage() {
                     </div>
 
                     {selectedInput && (
-                      <div className="mt-3 rounded-xl border border-[#DDEBE1] dark:border-slate-700 bg-white dark:bg-slate-900 p-3">
+                      <div className="mt-3 rounded-xl border border-[var(--erp-tone-e4e1e7)] dark:border-slate-700 bg-card dark:bg-slate-900 p-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <CheckCircle2
                               size={15}
-                              className="text-[#4D8B68]"
+                              className="text-[#85537D]"
                             />
 
                             <span className="text-[11px] font-semibold text-[#70857A] dark:text-slate-200">
@@ -1580,7 +1580,7 @@ export default function CuttingProcessPage() {
                             <p
                               className={`mt-1 text-lg font-black ${
                                 selectedInputStock
-                                  ? "text-[#356B4B] dark:text-emerald-300"
+                                  ? "text-[var(--erp-arb-523e62)] dark:text-emerald-300"
                                   : "text-red-500"
                               }`}
                             >
@@ -1595,7 +1595,7 @@ export default function CuttingProcessPage() {
                               Estimasi stok setelah
                             </p>
 
-                            <p className="mt-1 text-lg font-black text-[#426A55] dark:text-slate-200">
+                            <p className="mt-1 text-lg font-black text-[var(--erp-arb-584963)] dark:text-slate-200">
                               {qty(
                                 Math.max(
                                   0,
@@ -1786,14 +1786,14 @@ export default function CuttingProcessPage() {
 
                 {/* RECONCILIATION */}
 
-                <section className="rounded-2xl border border-[#DDE9E1] dark:border-slate-700 bg-gradient-to-br from-[#F2F8F3] to-[#FAFCFA] dark:from-slate-800 dark:to-slate-900 p-4 md:p-5">
+                <section className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] dark:border-slate-700 bg-gradient-to-br from-[#F2F8F3] to-[#FAFCFA] dark:from-slate-800 dark:to-slate-900 p-4 md:p-5">
                   <div className="mb-4 flex items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#285C4A] text-white">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-tone-443252)] text-white">
                       <TrendingUp size={17} />
                     </div>
 
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#365B45] dark:text-slate-100">
+                      <h3 className="text-sm font-extrabold text-[var(--erp-arb-4a3c55)] dark:text-slate-100">
                         Rekonsiliasi Berat Cutting
                       </h3>
 
@@ -1843,13 +1843,13 @@ export default function CuttingProcessPage() {
                     />
                   </div>
 
-                  <div className="mt-4 rounded-xl border border-[#DDE9E0] dark:border-slate-700 bg-white dark:bg-slate-900 p-3">
+                  <div className="mt-4 rounded-xl border border-[#DDE9E0] dark:border-slate-700 bg-card dark:bg-slate-900 p-3">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-semibold text-[#789084] dark:text-slate-300">
                         Distribusi bahan
                       </span>
 
-                      <b className="text-[#416B56] dark:text-slate-100">
+                      <b className="text-[var(--erp-arb-584864)] dark:text-slate-100">
                         {qty(yieldPercent)}% hasil utama
                       </b>
                     </div>
@@ -1927,7 +1927,7 @@ export default function CuttingProcessPage() {
                           Total teralokasi
                         </span>
 
-                        <b className="text-[#315744] dark:text-slate-100">
+                        <b className="text-[var(--erp-arb-453850)] dark:text-slate-100">
                           {qty(
                             saleableQty +
                               shrinkageRequested +
@@ -1960,7 +1960,7 @@ export default function CuttingProcessPage() {
                   </div>
 
                   {inputRequested > 0 && !overAllocated && (
-                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#D6E9DB] dark:border-slate-700 bg-[#EDF7EF] dark:bg-slate-900 p-3 text-[10px] font-semibold text-[#477B58] dark:text-emerald-300">
+                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#D6E9DB] dark:border-slate-700 bg-[#EDF7EF] dark:bg-slate-900 p-3 text-[10px] font-semibold text-[#764C6F] dark:text-emerald-300">
                       <CheckCircle2 size={14} />
 
                       Berat sudah seimbang. Trimming otomatis dihitung
@@ -1980,7 +1980,7 @@ export default function CuttingProcessPage() {
                     inputStockInsufficient ||
                     overAllocated
                   }
-                  className="group flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#285C4A] to-[#39785D] px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#285C4A]/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                  className="group flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[var(--erp-tone-443252)] to-[var(--erp-tone-723f6a)] px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-[var(--erp-arb-443252)]/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
                   {saving ? (
                     <Loader2
@@ -2011,14 +2011,14 @@ export default function CuttingProcessPage() {
 
               {/* HPP */}
 
-              <section className="overflow-hidden rounded-[25px] border border-[#DDE8E2] dark:border-slate-700 bg-white dark:bg-slate-900 shadow-[0_15px_45px_rgba(29,65,49,.05)]">
-                <div className="flex items-center gap-3 border-b border-[#EAF0EC] dark:border-slate-700 p-5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6F1] dark:bg-slate-800 text-[#568267]">
+              <section className="overflow-hidden rounded-[25px] border border-[var(--erp-tone-e3dfe6)] dark:border-slate-700 bg-card dark:bg-slate-900 shadow-[0_15px_45px_rgba(29,65,49,.05)]">
+                <div className="flex items-center gap-3 border-b border-[var(--erp-tone-edebef)] dark:border-slate-700 p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f1f4)] dark:bg-slate-800 text-[#7E5A78]">
                     <Sparkles size={19} />
                   </div>
 
                   <div>
-                    <h2 className="text-sm font-extrabold text-[#315744] dark:text-slate-100">
+                    <h2 className="text-sm font-extrabold text-[var(--erp-arb-453850)] dark:text-slate-100">
                       Kalkulasi HPP
                     </h2>
 
@@ -2034,7 +2034,7 @@ export default function CuttingProcessPage() {
                       Bahan Baku
                     </p>
 
-                    <p className="mt-1 text-sm font-bold text-[#355B46] dark:text-slate-100">
+                    <p className="mt-1 text-sm font-bold text-[var(--erp-arb-493c54)] dark:text-slate-100">
                       {selectedInput?.name || "Belum dipilih"}
                     </p>
                   </div>
@@ -2052,11 +2052,11 @@ export default function CuttingProcessPage() {
                   </div>
 
                   <div className="rounded-xl border border-[#DDE9E0] dark:border-slate-700 bg-[#F0F7F1] dark:bg-slate-800 p-3">
-                    <p className="text-[11px] font-bold text-[#53765E] dark:text-slate-200">
+                    <p className="text-[11px] font-bold text-[#73566E] dark:text-slate-200">
                       Estimasi Nilai Bahan Baku
                     </p>
 
-                    <p className="mt-1 text-lg font-black text-[#376A52] dark:text-emerald-300">
+                    <p className="mt-1 text-lg font-black text-[var(--erp-arb-524061)] dark:text-emerald-300">
                       {money(totalInputCost)}
                     </p>
 
@@ -2067,11 +2067,11 @@ export default function CuttingProcessPage() {
                   </div>
 
                   <div className="rounded-xl border border-[#DDE9E0] dark:border-slate-700 bg-[#F0F7F1] dark:bg-slate-800 p-3">
-                    <p className="text-[11px] font-bold text-[#53765E] dark:text-slate-200">
+                    <p className="text-[11px] font-bold text-[#73566E] dark:text-slate-200">
                       Estimasi HPP per KG
                     </p>
 
-                    <p className="mt-1 text-lg font-black text-[#376A52] dark:text-emerald-300">
+                    <p className="mt-1 text-lg font-black text-[var(--erp-arb-524061)] dark:text-emerald-300">
                       {money(estimatedHppPerKg)}
                     </p>
 
@@ -2085,15 +2085,15 @@ export default function CuttingProcessPage() {
 
               {/* HISTORY */}
 
-              <section className="overflow-hidden rounded-[25px] border border-[#DDE8E2] dark:border-slate-700 bg-white dark:bg-slate-900 shadow-[0_15px_45px_rgba(29,65,49,.05)]">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAF0EC] dark:border-slate-700 p-5">
+              <section className="overflow-hidden rounded-[25px] border border-[var(--erp-tone-e3dfe6)] dark:border-slate-700 bg-card dark:bg-slate-900 shadow-[0_15px_45px_rgba(29,65,49,.05)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--erp-tone-edebef)] dark:border-slate-700 p-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6F1] dark:bg-slate-800 text-[#568267]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f1f4)] dark:bg-slate-800 text-[#7E5A78]">
                       <History size={19} />
                     </div>
 
                     <div>
-                      <h2 className="text-sm font-extrabold text-[#315744] dark:text-slate-100">
+                      <h2 className="text-sm font-extrabold text-[var(--erp-arb-453850)] dark:text-slate-100">
                         Histori Cutting
                       </h2>
 
@@ -2116,7 +2116,7 @@ export default function CuttingProcessPage() {
                           setSelectedHistoryMonth(event.target.value)
                         }
                         aria-label="Pilih bulan histori cutting"
-                        className="min-w-[170px] appearance-none rounded-xl border border-[#DCE8E0] dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 pl-9 pr-9 text-[10px] font-bold text-[#42634F] dark:text-slate-100 outline-none transition focus:border-[#6D9A82] focus:ring-4 focus:ring-[#6D9A82]/10"
+                        className="min-w-[170px] appearance-none rounded-xl border border-[var(--erp-tone-e2dfe5)] dark:border-slate-700 bg-card dark:bg-slate-800 py-2.5 pl-9 pr-9 text-[10px] font-bold text-[var(--erp-arb-54485d)] dark:text-slate-100 outline-none transition focus:border-[#6D9A82] focus:ring-4 focus:ring-[#6D9A82]/10"
                       >
                         {historyMonthOptions.map((month) => (
                           <option key={month.value} value={month.value}>
@@ -2137,7 +2137,7 @@ export default function CuttingProcessPage() {
                       onClick={() =>
                         downloadTransactions(filteredHistory)
                       }
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#285C4A] px-3 py-2.5 text-[10px] font-extrabold text-white transition hover:bg-[#39785D] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-443252)] px-3 py-2.5 text-[10px] font-extrabold text-white transition hover:bg-[var(--erp-tone-723f6a)] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Printer size={14} />
                       Unduh PDF Bulan Terpilih
@@ -2159,7 +2159,7 @@ export default function CuttingProcessPage() {
                         <ClipboardList size={25} />
                       </div>
 
-                      <p className="mt-3 text-sm font-bold text-[#587366] dark:text-slate-100">
+                      <p className="mt-3 text-sm font-bold text-[var(--erp-arb-705b6d)] dark:text-slate-100">
                         Belum Ada Histori
                       </p>
 
@@ -2174,7 +2174,7 @@ export default function CuttingProcessPage() {
                         <CalendarDays size={25} />
                       </div>
 
-                      <p className="mt-3 text-sm font-bold text-[#587366] dark:text-slate-100">
+                      <p className="mt-3 text-sm font-bold text-[var(--erp-arb-705b6d)] dark:text-slate-100">
                         Belum Ada Cutting pada Bulan Ini
                       </p>
 
@@ -2193,7 +2193,7 @@ export default function CuttingProcessPage() {
                           Menampilkan {filteredHistory.length} transaksi
                         </p>
 
-                        <p className="text-[10px] font-bold capitalize text-[#54745F] dark:text-emerald-300">
+                        <p className="text-[10px] font-bold capitalize text-[var(--erp-arb-71576d)] dark:text-emerald-300">
                           {historyMonthOptions.find(
                             (month) => month.value === selectedHistoryMonth,
                           )?.label || selectedHistoryMonth}
@@ -2301,14 +2301,14 @@ function OutputInput({
   optional?: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-[#E6ECE7] dark:border-slate-700 bg-white dark:bg-slate-900 p-4 transition hover:border-[#A9CBB3]">
+    <div className="rounded-2xl border border-[#E6ECE7] dark:border-slate-700 bg-card dark:bg-slate-900 p-4 transition hover:border-[#A9CBB3]">
       <div className="mb-4 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4ED] dark:bg-slate-800 text-[#477B5C]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf1)] dark:bg-slate-800 text-[#764C6F]">
           <Beef size={19} />
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-extrabold text-[#365B45] dark:text-slate-100">
+          <p className="text-sm font-extrabold text-[var(--erp-arb-4a3c55)] dark:text-slate-100">
             {title}
           </p>
 
@@ -2448,20 +2448,20 @@ function SearchableSelect({
               setSearch("");
             }
           }}
-          className={`flex min-h-[46px] w-full items-center gap-2 rounded-xl border bg-white dark:bg-slate-900 px-3.5 py-3 text-left text-sm outline-none transition ${
+          className={`flex min-h-[46px] w-full items-center gap-2 rounded-xl border bg-card dark:bg-slate-900 px-3.5 py-3 text-left text-sm outline-none transition ${
             open
               ? "border-[#6D9A82] ring-4 ring-[#6D9A82]/10"
-              : "border-[#DCE7E1] dark:border-slate-700 hover:border-[#A7C3B1]"
+              : "border-[var(--erp-tone-e2dee5)] dark:border-slate-700 hover:border-[#A7C3B1]"
           } ${
             disabled
-              ? "cursor-not-allowed bg-[#F4F7F5] dark:bg-slate-950 opacity-70"
+              ? "cursor-not-allowed bg-[var(--erp-panel-tone-f6f5f6)] dark:bg-slate-950 opacity-70"
               : ""
           }`}
         >
           <span
             className={`min-w-0 flex-1 truncate font-medium ${
               selected
-                ? "text-[#365447] dark:text-slate-100"
+                ? "text-[var(--erp-arb-463b4f)] dark:text-slate-100"
                 : "text-[#AAB6AF] dark:text-slate-400"
             }`}
           >
@@ -2485,7 +2485,7 @@ function SearchableSelect({
               onClick={() => setOpen(false)}
             />
 
-            <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-[#DCE8E0] dark:border-slate-700 bg-white dark:bg-slate-900 shadow-[0_18px_55px_rgba(24,55,39,.18)]">
+            <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dfe5)] dark:border-slate-700 bg-card dark:bg-slate-900 shadow-[0_18px_55px_rgba(24,55,39,.18)]">
               <div className="border-b border-[#EDF1EE] dark:border-slate-700 bg-[#FAFCFA] dark:bg-slate-800 p-3">
                 <div className="relative">
                   <Search
@@ -2515,7 +2515,7 @@ function SearchableSelect({
                       }
                     }}
                     placeholder={searchPlaceholder}
-                    className="w-full rounded-xl border border-[#DCE7E1] dark:border-slate-700 bg-white dark:bg-slate-900 py-3 pl-10 pr-4 text-xs font-medium text-[#365447] dark:text-slate-100 outline-none focus:border-[#6D9A82]"
+                    className="w-full rounded-xl border border-[var(--erp-tone-e2dee5)] dark:border-slate-700 bg-card dark:bg-slate-900 py-3 pl-10 pr-4 text-xs font-medium text-[var(--erp-arb-463b4f)] dark:text-slate-100 outline-none focus:border-[#6D9A82]"
                   />
                 </div>
 
@@ -2524,7 +2524,7 @@ function SearchableSelect({
                     Ketik kode atau nama barang
                   </span>
 
-                  <span className="text-[10px] font-bold text-[#64856F] dark:text-emerald-300">
+                  <span className="text-[10px] font-bold text-[#82677D] dark:text-emerald-300">
                     {filtered.length} hasil
                   </span>
                 </div>
@@ -2570,7 +2570,7 @@ function SearchableSelect({
                         <div
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                             active
-                              ? "bg-[#D7EBDD] dark:bg-slate-700 text-[#397052]"
+                              ? "bg-[var(--erp-panel-tone-e1dde5)] dark:bg-slate-700 text-[var(--erp-arb-574366)]"
                               : "bg-[#F0F4F1] dark:bg-slate-800 text-[#82958A]"
                           }`}
                         >
@@ -2582,7 +2582,7 @@ function SearchableSelect({
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-bold text-[#405B4B] dark:text-slate-100">
+                          <p className="truncate text-xs font-bold text-[var(--erp-arb-4f4556)] dark:text-slate-100">
                             {option.label}
                           </p>
 
@@ -2590,7 +2590,7 @@ function SearchableSelect({
                             <p
                               className={`mt-1 truncate text-[10px] font-medium ${
                                 hasStock && stockAmount > 0
-                                  ? "text-[#548064] dark:text-emerald-300"
+                                  ? "text-[#7C5876] dark:text-emerald-300"
                                   : option.hasStockRecord === false
                                     ? "text-red-500"
                                     : "text-[#97A39B] dark:text-slate-400"
@@ -2605,7 +2605,7 @@ function SearchableSelect({
                           <div
                             className={`shrink-0 rounded-lg px-2 py-1 text-[9px] font-extrabold ${
                               stockAmount > 0
-                                ? "bg-[#EAF4ED] dark:bg-slate-700 text-[#477653] dark:text-emerald-300"
+                                ? "bg-[var(--erp-panel-tone-efedf1)] dark:bg-slate-700 text-[#477653] dark:text-emerald-300"
                                 : "bg-red-50 dark:bg-red-950 text-red-500"
                             }`}
                           >
@@ -2651,7 +2651,7 @@ function FormSection({
   return (
     <section className="space-y-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EFF6F1] dark:bg-slate-800 text-[#568267]">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f1f4)] dark:bg-slate-800 text-[#7E5A78]">
           {icon}
         </div>
 
@@ -2660,7 +2660,7 @@ function FormSection({
             STEP {stepNumber}
           </span>
 
-          <h3 className="mt-0.5 text-sm font-extrabold text-[#365B45] dark:text-slate-100">
+          <h3 className="mt-0.5 text-sm font-extrabold text-[var(--erp-arb-4a3c55)] dark:text-slate-100">
             {title}
           </h3>
 
@@ -2691,8 +2691,8 @@ function SummaryCard({
   description: string;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-[#DDE8E2] dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-[0_8px_25px_rgba(29,65,49,.035)]">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6F1] dark:bg-slate-800 text-[#568267]">
+    <div className="flex items-center gap-4 rounded-2xl border border-[var(--erp-tone-e3dfe6)] dark:border-slate-700 bg-card dark:bg-slate-900 p-4 shadow-[0_8px_25px_rgba(29,65,49,.035)]">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f1f4)] dark:bg-slate-800 text-[#7E5A78]">
         {icon}
       </div>
 
@@ -2701,7 +2701,7 @@ function SummaryCard({
           {label}
         </p>
 
-        <p className="mt-1 truncate text-xl font-black text-[#315B44] dark:text-slate-100">
+        <p className="mt-1 truncate text-xl font-black text-[var(--erp-arb-483854)] dark:text-slate-100">
           {value}
         </p>
 
@@ -2728,7 +2728,7 @@ function Metric({
 }) {
   const styles = {
     green:
-      "bg-[#EAF4ED] dark:bg-slate-800 text-[#447653] dark:text-emerald-300",
+      "bg-[var(--erp-panel-tone-efedf1)] dark:bg-slate-800 text-[var(--erp-arb-71496b)] dark:text-emerald-300",
     blue:
       "bg-[#EDF3F9] dark:bg-slate-800 text-[#557A9C] dark:text-sky-300",
     orange:
@@ -2736,12 +2736,12 @@ function Metric({
   };
 
   return (
-    <div className="rounded-xl border border-[#E6EEE9] dark:border-slate-700 bg-white dark:bg-slate-900 p-3">
+    <div className="rounded-xl border border-[var(--erp-tone-eae8ec)] dark:border-slate-700 bg-card dark:bg-slate-900 p-3">
       <p className="text-[9px] font-bold uppercase tracking-wide text-[#92A098] dark:text-slate-400">
         {label}
       </p>
 
-      <p className="mt-2 text-sm font-extrabold text-[#416B56] dark:text-slate-100">
+      <p className="mt-2 text-sm font-extrabold text-[var(--erp-arb-584864)] dark:text-slate-100">
         {value}
       </p>
 
@@ -2769,11 +2769,11 @@ function HistoryCard({
   const trimming = number(item.trimmingQty);
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-[#E6EDE8] dark:border-slate-700 bg-white dark:bg-slate-900 transition hover:border-[#BDD5C4] hover:shadow-md">
+    <article className="overflow-hidden rounded-2xl border border-[var(--erp-tone-eae8eb)] dark:border-slate-700 bg-card dark:bg-slate-900 transition hover:border-[#BDD5C4] hover:shadow-md">
       <div className="border-b border-[#EEF2EF] dark:border-slate-700 bg-[#FAFCFA] dark:bg-slate-800 p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-xs font-extrabold text-[#315744] dark:text-slate-100">
+            <p className="truncate text-xs font-extrabold text-[var(--erp-arb-453850)] dark:text-slate-100">
               {item.number}
             </p>
 
@@ -2790,7 +2790,7 @@ function HistoryCard({
             </div>
           </div>
 
-          <span className="shrink-0 rounded-full border border-[#D8EBDD] dark:border-slate-700 bg-[#EDF7EF] dark:bg-slate-800 px-2.5 py-1 text-[9px] font-extrabold text-[#4A805B] dark:text-emerald-300">
+          <span className="shrink-0 rounded-full border border-[#D8EBDD] dark:border-slate-700 bg-[#EDF7EF] dark:bg-slate-800 px-2.5 py-1 text-[9px] font-extrabold text-[var(--erp-arb-7b4f74)] dark:text-emerald-300">
             <CheckCircle2
               size={10}
               className="mr-1 inline"
@@ -2802,26 +2802,26 @@ function HistoryCard({
 
       <div className="space-y-3 p-4">
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-xl bg-[#F6F9F7] dark:bg-slate-800 p-3">
+          <div className="rounded-xl bg-[var(--erp-panel-tone-f8f7f8)] dark:bg-slate-800 p-3">
             <p className="text-[9px] font-bold uppercase tracking-wide text-[#94A098] dark:text-slate-400">
               Bahan Baku
             </p>
 
-            <p className="mt-1 line-clamp-2 text-[11px] font-bold text-[#466A54] dark:text-slate-100">
+            <p className="mt-1 line-clamp-2 text-[11px] font-bold text-[var(--erp-arb-664a62)] dark:text-slate-100">
               {item.inputBarang?.name || "-"}
             </p>
 
-            <p className="mt-1 text-xs font-extrabold text-[#355E45] dark:text-slate-100">
+            <p className="mt-1 text-xs font-extrabold text-[var(--erp-arb-4b3c57)] dark:text-slate-100">
               {qty(item.inputQty)} kg
             </p>
           </div>
 
-          <div className="rounded-xl bg-[#EFF6F1] dark:bg-slate-800 p-3">
+          <div className="rounded-xl bg-[var(--erp-panel-tone-f3f1f4)] dark:bg-slate-800 p-3">
             <p className="text-[9px] font-bold uppercase tracking-wide text-[#82978A] dark:text-slate-400">
               HPP / KG
             </p>
 
-            <p className="mt-2 text-sm font-extrabold text-[#376A52] dark:text-slate-100">
+            <p className="mt-2 text-sm font-extrabold text-[var(--erp-arb-524061)] dark:text-slate-100">
               {money(item.unitCostPerKg)}
             </p>
 
@@ -2838,7 +2838,7 @@ function HistoryCard({
               className="text-[#72917D]"
             />
 
-            <p className="text-[10px] font-extrabold text-[#668070] dark:text-slate-300">
+            <p className="text-[10px] font-extrabold text-[var(--erp-arb-7d697a)] dark:text-slate-300">
               Hasil Utama · Masuk Stok
             </p>
           </div>
@@ -2854,12 +2854,12 @@ function HistoryCard({
                     {outputLabel(line.outputType)}
                   </p>
 
-                  <p className="mt-0.5 truncate text-[11px] font-semibold text-[#466A54] dark:text-slate-100">
+                  <p className="mt-0.5 truncate text-[11px] font-semibold text-[var(--erp-arb-664a62)] dark:text-slate-100">
                     {line.barang?.name || "-"}
                   </p>
                 </div>
 
-                <p className="shrink-0 text-xs font-extrabold text-[#3D6D50] dark:text-slate-100">
+                <p className="shrink-0 text-xs font-extrabold text-[var(--erp-arb-574565)] dark:text-slate-100">
                   {qty(line.qty)} kg
                 </p>
               </div>
@@ -2906,7 +2906,7 @@ function HistoryCard({
         <button
           type="button"
           onClick={onDownload}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DCE8E0] dark:border-slate-700 bg-[#F8FBF9] dark:bg-slate-800 px-3 py-2.5 text-[10px] font-extrabold text-[#47735F] dark:text-slate-200 transition hover:bg-[#EDF6EF] dark:hover:bg-slate-700"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-e2dfe5)] dark:border-slate-700 bg-[var(--erp-panel-tone-faf9fa)] dark:bg-slate-800 px-3 py-2.5 text-[10px] font-extrabold text-[#6F4B69] dark:text-slate-200 transition hover:bg-[#EDF6EF] dark:hover:bg-slate-700"
         >
           <Printer size={14} />
           Unduh Struk PDF
@@ -2946,12 +2946,12 @@ function CostTile({
   value: string;
 }) {
   return (
-    <div className="rounded-xl bg-[#F6F9F7] dark:bg-slate-800 p-3">
+    <div className="rounded-xl bg-[var(--erp-panel-tone-f8f7f8)] dark:bg-slate-800 p-3">
       <p className="text-[10px] text-[#8D9B92] dark:text-slate-400">
         {label}
       </p>
 
-      <p className="mt-1 text-sm font-extrabold text-[#416B56] dark:text-slate-100">
+      <p className="mt-1 text-sm font-extrabold text-[var(--erp-arb-584864)] dark:text-slate-100">
         {value}
       </p>
     </div>

@@ -152,7 +152,7 @@ export default function BarangPage() {
           rounded-2xl
           border
           border-slate-200
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -197,7 +197,7 @@ export default function BarangPage() {
           rounded-2xl
           border
           border-slate-200
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -242,7 +242,7 @@ export default function BarangPage() {
           rounded-2xl
           border
           border-slate-200
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -287,7 +287,7 @@ export default function BarangPage() {
           rounded-2xl
           border
           border-slate-200
-          bg-white
+          bg-card
           p-5
           shadow-sm
         ">
@@ -338,7 +338,7 @@ export default function BarangPage() {
         rounded-[24px]
         border
         border-slate-200/80
-        bg-white
+        bg-card
         shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)]
       ">
 
@@ -449,7 +449,7 @@ export default function BarangPage() {
         {/* Form body */}
         <div className="
           relative
-          bg-white
+          bg-card
           px-4
           py-5
           sm:px-6
@@ -517,7 +517,7 @@ export default function BarangPage() {
         rounded-2xl
         border
         border-slate-200
-        bg-white
+        bg-card
         shadow-sm
       ">
 

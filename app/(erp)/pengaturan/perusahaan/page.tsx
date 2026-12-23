@@ -243,12 +243,12 @@ export default function CompanyPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f8f7] p-5 md:p-8 lg:p-10">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f7)] p-5 md:p-8 lg:p-10">
         <div className="mx-auto max-w-[1500px]">
 
-          <div className="flex min-h-[500px] items-center justify-center rounded-[28px] border border-slate-200 bg-white shadow-sm">
+          <div className="flex min-h-[500px] items-center justify-center rounded-[28px] border border-slate-200 bg-card shadow-sm">
             <div className="flex flex-col items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#18352D]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-tone-281d30)]">
                 <Loader2
                   size={25}
                   className="animate-spin text-white"
@@ -256,7 +256,7 @@ export default function CompanyPage() {
               </div>
 
               <div className="text-center">
-                <p className="text-sm font-black text-[#18352D]">
+                <p className="text-sm font-black text-[var(--erp-arb-281d30)]">
                   Memuat Profil Perusahaan
                 </p>
 
@@ -273,14 +273,14 @@ export default function CompanyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f8f7]">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f7)]">
 
       {/* =====================================================
           BACKGROUND DECORATION
       ====================================================== */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#497F70]/5 blur-3xl" />
-        <div className="absolute -left-40 top-[50%] h-[360px] w-[360px] rounded-full bg-[#18352D]/5 blur-3xl" />
+        <div className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-[var(--erp-tone-7a4e73)]/5 blur-3xl" />
+        <div className="absolute -left-40 top-[50%] h-[360px] w-[360px] rounded-full bg-[var(--erp-tone-281d30)]/5 blur-3xl" />
       </div>
 
       <div className="relative p-5 md:p-8 lg:p-10">
@@ -289,17 +289,17 @@ export default function CompanyPage() {
           {/* =====================================================
               HEADER
           ====================================================== */}
-          <div className="mb-8 overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-[0_18px_55px_rgba(24,53,45,0.08)]">
+          <div className="mb-8 overflow-hidden rounded-[28px] border border-white/80 bg-card shadow-[0_18px_55px_rgba(24,53,45,0.08)]">
 
             <div className="relative">
 
-              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#18352D] via-[#497F70] to-[#8db7a9]" />
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[var(--erp-tone-281d30)] via-[var(--erp-tone-7a4e73)] to-[#8db7a9]" />
 
               <div className="flex flex-col gap-5 p-6 md:p-8 lg:flex-row lg:items-center lg:justify-between">
 
                 <div className="flex items-start gap-4">
 
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#18352D] shadow-lg shadow-[#18352D]/20">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-281d30)] shadow-lg shadow-[var(--erp-arb-281d30)]/20">
                     <Building2
                       size={27}
                       strokeWidth={1.8}
@@ -309,18 +309,18 @@ export default function CompanyPage() {
 
                   <div>
                     <div className="mb-1 flex items-center gap-2">
-                      <span className="text-[10px] font-black uppercase tracking-[0.22em] text-[#497F70]">
+                      <span className="text-[10px] font-black uppercase tracking-[0.22em] text-[var(--erp-legacy-7a4e73)]">
                         Company Configuration
                       </span>
 
-                      <span className="h-1 w-1 rounded-full bg-[#497F70]" />
+                      <span className="h-1 w-1 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         MGB ERP
                       </span>
                     </div>
 
-                    <h1 className="text-2xl font-black tracking-tight text-[#18352D] md:text-3xl">
+                    <h1 className="text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
                       Profil Perusahaan
                     </h1>
 
@@ -334,10 +334,10 @@ export default function CompanyPage() {
 
                 <div className="flex w-fit items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/70 px-4 py-3">
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-sm">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-card shadow-sm">
                     <CheckCircle2
                       size={19}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                       strokeWidth={2}
                     />
                   </div>
@@ -347,7 +347,7 @@ export default function CompanyPage() {
                       Company Profile
                     </p>
 
-                    <p className="mt-0.5 text-xs font-bold text-[#18352D]">
+                    <p className="mt-0.5 text-xs font-bold text-[var(--erp-arb-281d30)]">
                       Konfigurasi Aktif
                     </p>
                   </div>
@@ -395,12 +395,12 @@ export default function CompanyPage() {
             {/* ===================================================
                 LOGO CARD
             ==================================================== */}
-            <div className="h-fit overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
+            <div className="h-fit overflow-hidden rounded-[26px] border border-slate-200/80 bg-card shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
 
               <div className="border-b border-slate-100 px-6 py-5">
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#497F70]/10 text-[#497F70]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)]/10 text-[var(--erp-legacy-7a4e73)]">
                     <ImageIcon
                       size={19}
                       strokeWidth={1.8}
@@ -408,7 +408,7 @@ export default function CompanyPage() {
                   </div>
 
                   <div>
-                    <h2 className="text-sm font-black text-[#18352D]">
+                    <h2 className="text-sm font-black text-[var(--erp-arb-281d30)]">
                       Logo Perusahaan
                     </h2>
 
@@ -464,7 +464,7 @@ export default function CompanyPage() {
                       onChange={(e) =>
                         updateField("logo", e.target.value)
                       }
-                      className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-xs font-medium text-slate-700 outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-xs font-medium text-slate-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
                   </div>
 
@@ -473,7 +473,7 @@ export default function CompanyPage() {
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/webp"
-                      className="mt-2 block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#18352D] file:px-3 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-[#285448]"
+                      className="mt-2 block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--erp-tone-281d30)] file:px-3 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-[var(--erp-tone-40304c)]"
                       onChange={async (event) => {
                         const input = event.currentTarget;
                         const file = input.files?.[0];
@@ -551,14 +551,14 @@ export default function CompanyPage() {
             {/* ===================================================
                 COMPANY INFORMATION
             ==================================================== */}
-            <div className="overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
+            <div className="overflow-hidden rounded-[26px] border border-slate-200/80 bg-card shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
 
               {/* CARD HEADER */}
               <div className="border-b border-slate-100 px-6 py-5 md:px-7">
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#497F70]/10 text-[#497F70]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)]/10 text-[var(--erp-legacy-7a4e73)]">
                     <PencilLine
                       size={19}
                       strokeWidth={1.8}
@@ -566,7 +566,7 @@ export default function CompanyPage() {
                   </div>
 
                   <div>
-                    <h2 className="text-sm font-black text-[#18352D]">
+                    <h2 className="text-sm font-black text-[var(--erp-arb-281d30)]">
                       Informasi Perusahaan
                     </h2>
 
@@ -589,10 +589,10 @@ export default function CompanyPage() {
                   <div className="mb-4 flex items-center gap-2">
                     <Building2
                       size={15}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
-                    <h3 className="text-[11px] font-black uppercase tracking-widest text-[#18352D]">
+                    <h3 className="text-[11px] font-black uppercase tracking-widest text-[var(--erp-arb-281d30)]">
                       Identitas
                     </h3>
 
@@ -643,10 +643,10 @@ export default function CompanyPage() {
                   <div className="mb-4 flex items-center gap-2">
                     <MapPin
                       size={15}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
-                    <h3 className="text-[11px] font-black uppercase tracking-widest text-[#18352D]">
+                    <h3 className="text-[11px] font-black uppercase tracking-widest text-[var(--erp-arb-281d30)]">
                       Alamat Perusahaan
                     </h3>
 
@@ -706,10 +706,10 @@ export default function CompanyPage() {
                   <div className="mb-4 flex items-center gap-2">
                     <Phone
                       size={15}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
-                    <h3 className="text-[11px] font-black uppercase tracking-widest text-[#18352D]">
+                    <h3 className="text-[11px] font-black uppercase tracking-widest text-[var(--erp-arb-281d30)]">
                       Kontak
                     </h3>
 
@@ -760,10 +760,10 @@ export default function CompanyPage() {
                   <div className="mb-4 flex items-center gap-2">
                     <FileText
                       size={15}
-                      className="text-[#497F70]"
+                      className="text-[var(--erp-legacy-7a4e73)]"
                     />
 
-                    <h3 className="text-[11px] font-black uppercase tracking-widest text-[#18352D]">
+                    <h3 className="text-[11px] font-black uppercase tracking-widest text-[var(--erp-arb-281d30)]">
                       Dokumen & Print
                     </h3>
 
@@ -783,7 +783,7 @@ export default function CompanyPage() {
                       onChange={(e) =>
                         updateField("footer", e.target.value)
                       }
-                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-medium leading-5 text-slate-700 outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-medium leading-5 text-slate-700 outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
 
                     <p className="mt-2 text-[10px] text-slate-400">
@@ -811,7 +811,7 @@ export default function CompanyPage() {
                   type="button"
                   onClick={save}
                   disabled={saving}
-                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#18352D] px-6 text-xs font-black text-white shadow-lg shadow-[#18352D]/15 transition-all hover:-translate-y-0.5 hover:bg-[#497F70] hover:shadow-[#497F70]/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-6 text-xs font-black text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15 transition-all hover:-translate-y-0.5 hover:bg-[var(--erp-tone-7a4e73)] hover:shadow-[var(--erp-legacy-7a4e73)]/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
                   {saving ? (
                     <>
@@ -847,7 +847,7 @@ export default function CompanyPage() {
             <div className="flex items-center gap-2">
               <Building2
                 size={14}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
 
               <span className="text-[10px] font-bold text-slate-500">
@@ -903,7 +903,7 @@ function FormField({
           value={value ?? ""}
           placeholder={placeholder}
           onChange={(e) => onChange(e.target.value)}
-          className={`h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-3 text-xs font-medium text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 ${
+          className={`h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-3 text-xs font-medium text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 ${
             icon ? "pl-10" : "pl-3"
           }`}
         />

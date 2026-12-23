@@ -277,9 +277,9 @@ export default function BarcodeInputScanner({
             px-3
             py-2
             outline-none
-            focus:border-[#497F70]
+            focus:border-[var(--erp-tone-7a4e73)]
             focus:ring-2
-            focus:ring-[#497F70]/10
+            focus:ring-[var(--erp-legacy-7a4e73)]/10
           "
         />
 

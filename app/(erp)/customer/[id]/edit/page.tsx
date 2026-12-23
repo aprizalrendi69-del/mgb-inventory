@@ -279,20 +279,20 @@ export default function EditCustomerPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6FAF8] p-4 md:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f8f7f9)] p-4 md:p-8">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-6 h-8 w-48 animate-pulse rounded-lg bg-[#E4EEE9]" />
+          <div className="mb-6 h-8 w-48 animate-pulse rounded-lg bg-[var(--erp-panel-tone-e9e6ec)]" />
 
-          <div className="rounded-2xl border border-[#D9E7E0] bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-[var(--erp-tone-e0dce4)] bg-card p-6 shadow-sm">
             <div className="space-y-5">
-              <div className="h-16 animate-pulse rounded-xl bg-[#F1F6F3]" />
+              <div className="h-16 animate-pulse rounded-xl bg-[var(--erp-panel-tone-f4f2f5)]" />
               <div className="grid gap-5 md:grid-cols-2">
-                <div className="h-20 animate-pulse rounded-xl bg-[#F1F6F3]" />
-                <div className="h-20 animate-pulse rounded-xl bg-[#F1F6F3]" />
-                <div className="h-20 animate-pulse rounded-xl bg-[#F1F6F3]" />
-                <div className="h-20 animate-pulse rounded-xl bg-[#F1F6F3]" />
+                <div className="h-20 animate-pulse rounded-xl bg-[var(--erp-panel-tone-f4f2f5)]" />
+                <div className="h-20 animate-pulse rounded-xl bg-[var(--erp-panel-tone-f4f2f5)]" />
+                <div className="h-20 animate-pulse rounded-xl bg-[var(--erp-panel-tone-f4f2f5)]" />
+                <div className="h-20 animate-pulse rounded-xl bg-[var(--erp-panel-tone-f4f2f5)]" />
               </div>
-              <div className="h-24 animate-pulse rounded-xl bg-[#F1F6F3]" />
+              <div className="h-24 animate-pulse rounded-xl bg-[var(--erp-panel-tone-f4f2f5)]" />
             </div>
           </div>
         </div>
@@ -301,7 +301,7 @@ export default function EditCustomerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6FAF8] p-4 md:p-6 lg:p-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f8f7f9)] p-4 md:p-6 lg:p-8">
       <div className="mx-auto max-w-5xl">
         {/* =====================================================
             TOP HEADER
@@ -314,13 +314,13 @@ export default function EditCustomerPage() {
               className="
                 flex h-11 w-11 shrink-0 items-center justify-center
                 rounded-xl
-                border border-[#D8E5DF]
-                bg-white
-                text-[#53675E]
+                border border-[var(--erp-tone-dfdbe2)]
+                bg-card
+                text-[#655562]
                 shadow-sm
                 transition
                 hover:border-[#BFD2C9]
-                hover:bg-[#F5F9F7]
+                hover:bg-[var(--erp-panel-tone-f7f6f8)]
               "
               title="Kembali"
             >
@@ -329,7 +329,7 @@ export default function EditCustomerPage() {
 
             <div>
               <div className="mb-1 flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#497F70]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--erp-legacy-7a4e73)]">
                   Master Data
                 </span>
 
@@ -342,11 +342,11 @@ export default function EditCustomerPage() {
                 </span>
               </div>
 
-              <h1 className="text-2xl font-bold tracking-tight text-[#203D32] md:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-302538)] md:text-3xl">
                 Edit Customer
               </h1>
 
-              <p className="mt-1 text-sm text-[#71827A]">
+              <p className="mt-1 text-sm text-[var(--erp-arb-80737e)]">
                 Perbarui seluruh informasi customer.
               </p>
             </div>
@@ -397,23 +397,23 @@ export default function EditCustomerPage() {
           className="
             overflow-hidden
             rounded-2xl
-            border border-[#D7E5DE]
-            bg-white
+            border border-[var(--erp-tone-dedae2)]
+            bg-card
             shadow-[0_8px_30px_rgba(31,61,50,0.05)]
           "
         >
           {/* CARD HEADER */}
-          <div className="border-b border-[#E5EEE9] bg-[#FBFDFC] px-5 py-5 md:px-7">
+          <div className="border-b border-[var(--erp-tone-eae7ec)] bg-[#FCFCFC] px-5 py-5 md:px-7">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F3EC]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-eeebf0)]">
                 <UserRoundPen
                   size={21}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
               <div>
-                <h2 className="text-sm font-bold text-[#29483A]">
+                <h2 className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                   Informasi Customer
                 </h2>
 
@@ -431,7 +431,7 @@ export default function EditCustomerPage() {
               <div>
                 <label
                   htmlFor="code"
-                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5C7168]"
+                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6F5E6C]"
                 >
                   <Hash size={14} />
                   Kode Customer
@@ -448,16 +448,16 @@ export default function EditCustomerPage() {
                   placeholder="Contoh: CUST-001"
                   className="
                     h-12 w-full rounded-xl
-                    border border-[#D8E5DF]
-                    bg-white
+                    border border-[var(--erp-tone-dfdbe2)]
+                    bg-card
                     px-4
-                    text-sm font-medium text-[#29483A]
+                    text-sm font-medium text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A6B2AC]
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
               </div>
@@ -466,7 +466,7 @@ export default function EditCustomerPage() {
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5C7168]"
+                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6F5E6C]"
                 >
                   <UserRound size={14} />
                   Nama Customer
@@ -483,16 +483,16 @@ export default function EditCustomerPage() {
                   placeholder="Nama perusahaan / customer"
                   className="
                     h-12 w-full rounded-xl
-                    border border-[#D8E5DF]
-                    bg-white
+                    border border-[var(--erp-tone-dfdbe2)]
+                    bg-card
                     px-4
-                    text-sm font-medium text-[#29483A]
+                    text-sm font-medium text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A6B2AC]
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
               </div>
@@ -501,7 +501,7 @@ export default function EditCustomerPage() {
               <div>
                 <label
                   htmlFor="city"
-                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5C7168]"
+                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6F5E6C]"
                 >
                   <MapPin size={14} />
                   Kota
@@ -515,16 +515,16 @@ export default function EditCustomerPage() {
                   placeholder="Contoh: Jakarta"
                   className="
                     h-12 w-full rounded-xl
-                    border border-[#D8E5DF]
-                    bg-white
+                    border border-[var(--erp-tone-dfdbe2)]
+                    bg-card
                     px-4
-                    text-sm text-[#29483A]
+                    text-sm text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A6B2AC]
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
               </div>
@@ -533,7 +533,7 @@ export default function EditCustomerPage() {
               <div>
                 <label
                   htmlFor="contactPerson"
-                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5C7168]"
+                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6F5E6C]"
                 >
                   <Users size={14} />
                   Contact Person
@@ -547,16 +547,16 @@ export default function EditCustomerPage() {
                   placeholder="Nama PIC customer"
                   className="
                     h-12 w-full rounded-xl
-                    border border-[#D8E5DF]
-                    bg-white
+                    border border-[var(--erp-tone-dfdbe2)]
+                    bg-card
                     px-4
-                    text-sm text-[#29483A]
+                    text-sm text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A6B2AC]
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
               </div>
@@ -565,7 +565,7 @@ export default function EditCustomerPage() {
               <div>
                 <label
                   htmlFor="phone"
-                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5C7168]"
+                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6F5E6C]"
                 >
                   <Phone size={14} />
                   Telepon
@@ -580,16 +580,16 @@ export default function EditCustomerPage() {
                   placeholder="Contoh: 08123456789"
                   className="
                     h-12 w-full rounded-xl
-                    border border-[#D8E5DF]
-                    bg-white
+                    border border-[var(--erp-tone-dfdbe2)]
+                    bg-card
                     px-4
-                    text-sm text-[#29483A]
+                    text-sm text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A6B2AC]
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
               </div>
@@ -598,7 +598,7 @@ export default function EditCustomerPage() {
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5C7168]"
+                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6F5E6C]"
                 >
                   <Mail size={14} />
                   Email
@@ -613,16 +613,16 @@ export default function EditCustomerPage() {
                   placeholder="customer@email.com"
                   className="
                     h-12 w-full rounded-xl
-                    border border-[#D8E5DF]
-                    bg-white
+                    border border-[var(--erp-tone-dfdbe2)]
+                    bg-card
                     px-4
-                    text-sm text-[#29483A]
+                    text-sm text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A6B2AC]
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
               </div>
@@ -631,7 +631,7 @@ export default function EditCustomerPage() {
               <div className="md:col-span-2">
                 <label
                   htmlFor="address"
-                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5C7168]"
+                  className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6F5E6C]"
                 >
                   <MapPin size={14} />
                   Alamat
@@ -646,16 +646,16 @@ export default function EditCustomerPage() {
                   placeholder="Alamat lengkap customer"
                   className="
                     w-full resize-none rounded-xl
-                    border border-[#D8E5DF]
-                    bg-white
+                    border border-[var(--erp-tone-dfdbe2)]
+                    bg-card
                     px-4 py-3
-                    text-sm leading-6 text-[#29483A]
+                    text-sm leading-6 text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A6B2AC]
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
               </div>
@@ -668,8 +668,8 @@ export default function EditCustomerPage() {
           <div
             className="
               flex flex-col-reverse gap-3
-              border-t border-[#E5EEE9]
-              bg-[#FBFDFC]
+              border-t border-[var(--erp-tone-eae7ec)]
+              bg-[#FCFCFC]
               p-5
               sm:flex-row
               sm:items-center
@@ -685,12 +685,12 @@ export default function EditCustomerPage() {
                 className="
                   inline-flex items-center justify-center gap-2
                   rounded-xl
-                  border border-[#D8E5DF]
-                  bg-white
+                  border border-[var(--erp-tone-dfdbe2)]
+                  bg-card
                   px-4 py-2.5
-                  text-sm font-semibold text-[#53675E]
+                  text-sm font-semibold text-[#655562]
                   transition
-                  hover:bg-[#F4F8F6]
+                  hover:bg-[var(--erp-panel-tone-f6f5f7)]
                   disabled:cursor-not-allowed
                   disabled:opacity-50
                 "
@@ -706,12 +706,12 @@ export default function EditCustomerPage() {
                 className="
                   inline-flex items-center justify-center gap-2
                   rounded-xl
-                  border border-[#D8E5DF]
-                  bg-white
+                  border border-[var(--erp-tone-dfdbe2)]
+                  bg-card
                   px-4 py-2.5
-                  text-sm font-semibold text-[#53675E]
+                  text-sm font-semibold text-[#655562]
                   transition
-                  hover:bg-[#F4F8F6]
+                  hover:bg-[var(--erp-panel-tone-f6f5f7)]
                   disabled:cursor-not-allowed
                   disabled:opacity-40
                 "
@@ -733,13 +733,13 @@ export default function EditCustomerPage() {
               className="
                 inline-flex items-center justify-center gap-2
                 rounded-xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 px-5 py-2.5
                 text-sm font-semibold text-white
                 shadow-[0_7px_18px_rgba(73,127,112,0.18)]
                 transition-all
                 hover:-translate-y-0.5
-                hover:bg-[#3E6E61]
+                hover:bg-[var(--erp-tone-584666)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
                 disabled:hover:translate-y-0
@@ -764,14 +764,14 @@ export default function EditCustomerPage() {
         </div>
 
         {/* INFO */}
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#DDE9E3] bg-[#F4F9F6] p-4">
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f7f5f8)] p-4">
           <CheckCircle2
             size={18}
-            className="mt-0.5 shrink-0 text-[#497F70]"
+            className="mt-0.5 shrink-0 text-[var(--erp-legacy-7a4e73)]"
           />
 
           <div>
-            <p className="text-xs font-semibold text-[#4C655A]">
+            <p className="text-xs font-semibold text-[var(--erp-arb-624e5f)]">
               Informasi perubahan
             </p>
 

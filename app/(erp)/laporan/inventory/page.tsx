@@ -385,7 +385,7 @@ export default function LaporanInventoryPage() {
           ${
             selected
               ? style.active
-              : "border-[#D5E5DC] bg-white text-[#35564C] hover:border-[#BBD5C9] hover:bg-[#FAFCFB]"
+              : "border-[var(--erp-tone-ddd9e1)] bg-card text-[var(--erp-arb-473b50)] hover:border-[#BBD5C9] hover:bg-[#FBFBFB]"
           }
         `}
       >
@@ -401,7 +401,7 @@ export default function LaporanInventoryPage() {
             ${
               selected
                 ? style.icon
-                : "bg-[#EAF3EF] text-[#497F70]"
+                : "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]"
             }
           `}
         >
@@ -428,7 +428,7 @@ export default function LaporanInventoryPage() {
               ${
                 selected
                   ? ""
-                  : "text-[#35564C]"
+                  : "text-[var(--erp-arb-473b50)]"
               }
             `}
           >
@@ -463,7 +463,7 @@ export default function LaporanInventoryPage() {
             ${
               selected
                 ? "bg-white/70"
-                : "bg-[#F5F8F6] text-[#497F70]"
+                : "bg-[var(--erp-panel-tone-f7f6f7)] text-[var(--erp-legacy-7a4e73)]"
             }
           `}
         >
@@ -482,7 +482,7 @@ export default function LaporanInventoryPage() {
               items-center
               justify-center
               rounded-full
-              bg-white
+              bg-card
               text-[10px]
               font-bold
               shadow-sm
@@ -585,8 +585,8 @@ export default function LaporanInventoryPage() {
               items-center
               justify-center
               rounded-xl
-              bg-[#EAF3EF]
-              text-[#497F70]
+              bg-[var(--erp-panel-tone-efedf0)]
+              text-[var(--erp-legacy-7a4e73)]
             "
           >
             <RefreshCw
@@ -654,7 +654,7 @@ export default function LaporanInventoryPage() {
               items-center
               justify-center
               rounded-xl
-              bg-[#497F70]
+              bg-[var(--erp-tone-7a4e73)]
               text-white
               shadow-sm
             "
@@ -668,7 +668,7 @@ export default function LaporanInventoryPage() {
                 text-2xl
                 font-bold
                 tracking-tight
-                text-[#18352D]
+                text-[var(--erp-arb-281d30)]
                 md:text-3xl
               "
             >
@@ -693,16 +693,16 @@ export default function LaporanInventoryPage() {
             gap-2
             rounded-xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             px-4
             py-2.5
             text-sm
             font-semibold
-            text-[#35564C]
+            text-[var(--erp-arb-473b50)]
             shadow-sm
             transition
-            hover:bg-[#F5F8F6]
+            hover:bg-[var(--erp-panel-tone-f7f6f7)]
             disabled:cursor-not-allowed
             disabled:opacity-50
           "
@@ -739,8 +739,8 @@ export default function LaporanInventoryPage() {
           className="
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
           "
@@ -751,7 +751,7 @@ export default function LaporanInventoryPage() {
                 Total Barang
               </p>
 
-              <p className="mt-2 text-2xl font-bold text-[#18352D]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   filteredData.length
                 )}
@@ -770,8 +770,8 @@ export default function LaporanInventoryPage() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#EAF3EF]
-                text-[#497F70]
+                bg-[var(--erp-panel-tone-efedf0)]
+                text-[var(--erp-legacy-7a4e73)]
               "
             >
               <Package size={20} />
@@ -785,8 +785,8 @@ export default function LaporanInventoryPage() {
           className="
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
           "
@@ -797,7 +797,7 @@ export default function LaporanInventoryPage() {
                 Total Stock
               </p>
 
-              <p className="mt-2 text-2xl font-bold text-[#18352D]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-281d30)]">
                 {formatNumber(totalStock)}
               </p>
 
@@ -814,8 +814,8 @@ export default function LaporanInventoryPage() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#EAF3EF]
-                text-[#497F70]
+                bg-[var(--erp-panel-tone-efedf0)]
+                text-[var(--erp-legacy-7a4e73)]
               "
             >
               <Boxes size={20} />
@@ -829,8 +829,8 @@ export default function LaporanInventoryPage() {
           className="
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
           "
@@ -875,8 +875,8 @@ export default function LaporanInventoryPage() {
           className="
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
           "
@@ -921,8 +921,8 @@ export default function LaporanInventoryPage() {
           className="
             rounded-2xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             p-5
             shadow-sm
           "
@@ -933,7 +933,7 @@ export default function LaporanInventoryPage() {
                 Nilai Asset
               </p>
 
-              <p className="mt-2 truncate text-xl font-bold text-[#497F70] md:text-2xl">
+              <p className="mt-2 truncate text-xl font-bold text-[var(--erp-legacy-7a4e73)] md:text-2xl">
                 {formatRupiah(totalAsset)}
               </p>
 
@@ -951,8 +951,8 @@ export default function LaporanInventoryPage() {
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#EAF3EF]
-                text-[#497F70]
+                bg-[var(--erp-panel-tone-efedf0)]
+                text-[var(--erp-legacy-7a4e73)]
               "
             >
               <Wallet size={20} />
@@ -969,8 +969,8 @@ export default function LaporanInventoryPage() {
         className="
           rounded-2xl
           border
-          border-[#DDE9E4]
-          bg-white
+          border-[var(--erp-tone-e3e0e6)]
+          bg-card
           p-5
           shadow-sm
           md:p-6
@@ -997,7 +997,7 @@ export default function LaporanInventoryPage() {
             {/* SEARCH */}
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[#35564C]">
+              <label className="mb-1.5 block text-sm font-medium text-[var(--erp-arb-473b50)]">
                 Pencarian
               </label>
 
@@ -1026,8 +1026,8 @@ export default function LaporanInventoryPage() {
                     w-full
                     rounded-xl
                     border
-                    border-[#D5E5DC]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-ddd9e1)]
+                    bg-[#FBFBFB]
                     py-3
                     pl-10
                     pr-10
@@ -1036,10 +1036,10 @@ export default function LaporanInventoryPage() {
                     outline-none
                     transition
                     placeholder:text-gray-400
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-2
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
 
@@ -1058,8 +1058,8 @@ export default function LaporanInventoryPage() {
                       p-1
                       text-gray-400
                       transition
-                      hover:bg-[#EAF3EF]
-                      hover:text-[#497F70]
+                      hover:bg-[var(--erp-panel-tone-efedf0)]
+                      hover:text-[var(--erp-legacy-7a4e73)]
                     "
                     title="Hapus pencarian"
                   >
@@ -1073,7 +1073,7 @@ export default function LaporanInventoryPage() {
 
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <label className="block text-sm font-medium text-[#35564C]">
+                <label className="block text-sm font-medium text-[var(--erp-arb-473b50)]">
                   Status Stock
                 </label>
 
@@ -1086,9 +1086,9 @@ export default function LaporanInventoryPage() {
                     className="
                       text-xs
                       font-semibold
-                      text-[#497F70]
+                      text-[var(--erp-legacy-7a4e73)]
                       transition
-                      hover:text-[#3D6D60]
+                      hover:text-[var(--erp-arb-574565)]
                     "
                   >
                     Semua Status
@@ -1141,7 +1141,7 @@ export default function LaporanInventoryPage() {
               items-center
               gap-2
               border-t
-              border-[#EDF2EF]
+              border-[var(--erp-tone-f0eef1)]
               pt-4
             "
           >
@@ -1163,7 +1163,7 @@ export default function LaporanInventoryPage() {
                 justify-center
                 gap-2
                 rounded-xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 px-4
                 py-3
                 text-sm
@@ -1171,7 +1171,7 @@ export default function LaporanInventoryPage() {
                 text-white
                 shadow-sm
                 transition
-                hover:bg-[#3D6D60]
+                hover:bg-[var(--erp-tone-574565)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
               "
@@ -1199,16 +1199,16 @@ export default function LaporanInventoryPage() {
                 gap-2
                 rounded-xl
                 border
-                border-[#D5E5DC]
-                bg-white
+                border-[var(--erp-tone-ddd9e1)]
+                bg-card
                 px-4
                 py-3
                 text-sm
                 font-semibold
-                text-[#35564C]
+                text-[var(--erp-arb-473b50)]
                 shadow-sm
                 transition
-                hover:bg-[#F5F8F6]
+                hover:bg-[var(--erp-panel-tone-f7f6f7)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
               "
@@ -1235,16 +1235,16 @@ export default function LaporanInventoryPage() {
                 gap-2
                 rounded-xl
                 border
-                border-[#D5E5DC]
-                bg-white
+                border-[var(--erp-tone-ddd9e1)]
+                bg-card
                 px-4
                 py-3
                 text-sm
                 font-semibold
-                text-[#35564C]
+                text-[var(--erp-arb-473b50)]
                 shadow-sm
                 transition
-                hover:bg-[#F5F8F6]
+                hover:bg-[var(--erp-panel-tone-f7f6f7)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
               "
@@ -1267,9 +1267,9 @@ export default function LaporanInventoryPage() {
                   py-2.5
                   text-sm
                   font-semibold
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                   transition
-                  hover:bg-[#EAF3EF]
+                  hover:bg-[var(--erp-panel-tone-efedf0)]
                 "
               >
                 <X size={15} />
@@ -1288,7 +1288,7 @@ export default function LaporanInventoryPage() {
             flex-col
             gap-2
             border-t
-            border-[#EDF2EF]
+            border-[var(--erp-tone-f0eef1)]
             pt-4
             text-xs
             sm:flex-row
@@ -1298,13 +1298,13 @@ export default function LaporanInventoryPage() {
         >
           <p className="text-gray-500">
             Menampilkan{" "}
-            <span className="font-semibold text-[#35564C]">
+            <span className="font-semibold text-[var(--erp-arb-473b50)]">
               {formatNumber(
                 filteredData.length
               )}
             </span>{" "}
             dari{" "}
-            <span className="font-semibold text-[#35564C]">
+            <span className="font-semibold text-[var(--erp-arb-473b50)]">
               {formatNumber(
                 data.length
               )}
@@ -1325,11 +1325,11 @@ export default function LaporanInventoryPage() {
                       key={status}
                       className="
                         rounded-full
-                        bg-[#EAF3EF]
+                        bg-[var(--erp-panel-tone-efedf0)]
                         px-2.5
                         py-1
                         font-semibold
-                        text-[#497F70]
+                        text-[var(--erp-legacy-7a4e73)]
                       "
                     >
                       {status === "AMAN"
@@ -1360,8 +1360,8 @@ export default function LaporanInventoryPage() {
           overflow-hidden
           rounded-2xl
           border
-          border-[#DDE9E4]
-          bg-white
+          border-[var(--erp-tone-e3e0e6)]
+          bg-card
           shadow-sm
         "
       >
@@ -1373,7 +1373,7 @@ export default function LaporanInventoryPage() {
             flex-col
             gap-2
             border-b
-            border-[#E5ECE9]
+            border-[var(--erp-tone-e9e7ea)]
             px-5
             py-4
             md:flex-row
@@ -1383,7 +1383,7 @@ export default function LaporanInventoryPage() {
           "
         >
           <div>
-            <h2 className="font-semibold text-[#18352D]">
+            <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
               Daftar Inventory
             </h2>
 
@@ -1397,12 +1397,12 @@ export default function LaporanInventoryPage() {
             className="
               w-fit
               rounded-full
-              bg-[#EAF3EF]
+              bg-[var(--erp-panel-tone-efedf0)]
               px-3
               py-1
               text-xs
               font-semibold
-              text-[#497F70]
+              text-[var(--erp-legacy-7a4e73)]
             "
           >
             {formatNumber(
@@ -1416,37 +1416,37 @@ export default function LaporanInventoryPage() {
 
         <div className="overflow-x-auto">
           <table className="min-w-[1050px] w-full text-sm">
-            <thead className="bg-[#F5F8F6]">
-              <tr className="border-b border-[#E5ECE9]">
-                <th className="w-16 px-5 py-4 text-center font-semibold text-[#35564C]">
+            <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
+              <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
+                <th className="w-16 px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                   No
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Kode
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Nama Barang
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Kategori
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Stock
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Harga
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Nilai Asset
                 </th>
 
-                <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                   Status
                 </th>
               </tr>
@@ -1469,8 +1469,8 @@ export default function LaporanInventoryPage() {
                           items-center
                           justify-center
                           rounded-full
-                          bg-[#EAF3EF]
-                          text-[#497F70]
+                          bg-[var(--erp-panel-tone-efedf0)]
+                          text-[var(--erp-legacy-7a4e73)]
                         "
                       >
                         <Package size={25} />
@@ -1521,9 +1521,9 @@ export default function LaporanInventoryPage() {
                         key={item.id}
                         className="
                           border-b
-                          border-[#EDF2EF]
+                          border-[var(--erp-tone-f0eef1)]
                           transition
-                          hover:bg-[#FAFCFB]
+                          hover:bg-[#FBFBFB]
                         "
                       >
                         {/* NO */}
@@ -1535,7 +1535,7 @@ export default function LaporanInventoryPage() {
                         {/* KODE */}
 
                         <td className="px-5 py-4">
-                          <span className="font-semibold text-[#18352D]">
+                          <span className="font-semibold text-[var(--erp-arb-281d30)]">
                             {item.code ??
                               "-"}
                           </span>
@@ -1544,7 +1544,7 @@ export default function LaporanInventoryPage() {
                         {/* NAMA */}
 
                         <td className="px-5 py-4">
-                          <div className="font-semibold text-[#18352D]">
+                          <div className="font-semibold text-[var(--erp-arb-281d30)]">
                             {item.name ??
                               "-"}
                           </div>
@@ -1557,12 +1557,12 @@ export default function LaporanInventoryPage() {
                             className="
                               inline-flex
                               rounded-full
-                              bg-[#EAF3EF]
+                              bg-[var(--erp-panel-tone-efedf0)]
                               px-3
                               py-1
                               text-xs
                               font-semibold
-                              text-[#497F70]
+                              text-[var(--erp-legacy-7a4e73)]
                             "
                           >
                             {getCategory(
@@ -1600,7 +1600,7 @@ export default function LaporanInventoryPage() {
                                     : status ===
                                       "MENIPIS"
                                     ? "text-amber-600"
-                                    : "text-[#18352D]"
+                                    : "text-[var(--erp-arb-281d30)]"
                                 }
                               `}
                             >
@@ -1622,7 +1622,7 @@ export default function LaporanInventoryPage() {
                         {/* ASSET */}
 
                         <td className="whitespace-nowrap px-5 py-4 text-right">
-                          <span className="font-semibold text-[#497F70]">
+                          <span className="font-semibold text-[var(--erp-legacy-7a4e73)]">
                             {formatRupiah(
                               asset
                             )}
@@ -1652,8 +1652,8 @@ export default function LaporanInventoryPage() {
         <div
           className="
             border-t
-            border-[#E5ECE9]
-            bg-[#F5F8F6]
+            border-[var(--erp-tone-e9e7ea)]
+            bg-[var(--erp-panel-tone-f7f6f7)]
             px-5
             py-4
             md:px-6
@@ -1672,7 +1672,7 @@ export default function LaporanInventoryPage() {
           >
             <div className="text-gray-500">
               Menampilkan{" "}
-              <span className="font-semibold text-[#35564C]">
+              <span className="font-semibold text-[var(--erp-arb-473b50)]">
                 {formatNumber(
                   filteredData.length
                 )}
@@ -1680,9 +1680,9 @@ export default function LaporanInventoryPage() {
               barang
             </div>
 
-            <div className="font-semibold text-[#35564C]">
+            <div className="font-semibold text-[var(--erp-arb-473b50)]">
               Total Asset:{" "}
-              <span className="text-[#497F70]">
+              <span className="text-[var(--erp-legacy-7a4e73)]">
                 {formatRupiah(
                   totalAsset
                 )}

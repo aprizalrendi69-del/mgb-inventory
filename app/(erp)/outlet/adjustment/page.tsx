@@ -1034,7 +1034,7 @@ export default function OutletAdjustmentPage() {
 
         {/* HEADER */}
 
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-card shadow-sm">
           <div className="relative px-5 py-6 md:px-7">
             <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-slate-100 blur-3xl" />
 
@@ -1112,7 +1112,7 @@ export default function OutletAdjustmentPage() {
                         event.target.value
                       )
                     }
-                    className="h-11 min-w-[250px] appearance-none rounded-xl border border-slate-200 bg-white pl-10 pr-10 text-sm font-semibold text-slate-800 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100 disabled:cursor-not-allowed disabled:bg-slate-100"
+                    className="h-11 min-w-[250px] appearance-none rounded-xl border border-slate-200 bg-card pl-10 pr-10 text-sm font-semibold text-slate-800 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100 disabled:cursor-not-allowed disabled:bg-slate-100"
                   >
                     <option value="">
                       Pilih Outlet
@@ -1151,7 +1151,7 @@ export default function OutletAdjustmentPage() {
                     loading ||
                     !selectedOutletId
                   }
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-card px-4 text-sm font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RefreshCw
                     size={16}
@@ -1185,7 +1185,7 @@ export default function OutletAdjustmentPage() {
         {/* KPI */}
 
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Total
@@ -1290,7 +1290,7 @@ export default function OutletAdjustmentPage() {
 
         {/* MAIN TABLE */}
 
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-card shadow-sm">
           <div className="border-b border-slate-200 p-4 md:p-5">
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
               <div>
@@ -1746,7 +1746,7 @@ export default function OutletAdjustmentPage() {
                                       )
                                     }
                                     title="Tolak adjustment"
-                                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 text-xs font-bold text-rose-600 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-rose-200 bg-card px-3 text-xs font-bold text-rose-600 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50"
                                   >
                                     {isProcessing ? (
                                       <Loader2
@@ -1809,7 +1809,7 @@ export default function OutletAdjustmentPage() {
 
       {openForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm md:p-6">
-          <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl">
+          <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-card shadow-2xl">
 
             {/* MODAL HEADER */}
 
@@ -1851,7 +1851,7 @@ export default function OutletAdjustmentPage() {
 
                 {/* BASIC INFORMATION */}
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                <div className="rounded-2xl border border-slate-200 bg-card p-5">
                   <div className="mb-5 flex items-center gap-2">
                     <div className="h-1.5 w-1.5 rounded-full bg-slate-900" />
 
@@ -1932,7 +1932,7 @@ export default function OutletAdjustmentPage() {
                             form.type ===
                             "IN"
                               ? "h-11 rounded-xl bg-emerald-600 text-xs font-bold text-white shadow-sm"
-                              : "h-11 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50"
+                              : "h-11 rounded-xl border border-slate-200 bg-card text-xs font-bold text-slate-600 hover:bg-slate-50"
                           }
                         >
                           PLUS / IN
@@ -1949,7 +1949,7 @@ export default function OutletAdjustmentPage() {
                             form.type ===
                             "OUT"
                               ? "h-11 rounded-xl bg-rose-600 text-xs font-bold text-white shadow-sm"
-                              : "h-11 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50"
+                              : "h-11 rounded-xl border border-slate-200 bg-card text-xs font-bold text-slate-600 hover:bg-slate-50"
                           }
                         >
                           MINUS / OUT
@@ -1961,7 +1961,7 @@ export default function OutletAdjustmentPage() {
 
                 {/* SEARCH BARANG */}
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                <div className="rounded-2xl border border-slate-200 bg-card p-5">
                   <div className="mb-4">
                     <div className="flex items-center justify-between">
                       <div>
@@ -2003,7 +2003,7 @@ export default function OutletAdjustmentPage() {
 
                     {barangList.length >
                       0 && (
-                      <div className="absolute left-0 right-0 top-14 z-30 max-h-80 overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+                      <div className="absolute left-0 right-0 top-14 z-30 max-h-80 overflow-y-auto rounded-2xl border border-slate-200 bg-card shadow-2xl">
                         {barangList.map(
                           (barang) => {
                             const alreadyAdded =
@@ -2092,7 +2092,7 @@ export default function OutletAdjustmentPage() {
 
                 {/* ITEMS */}
 
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card">
                   <div className="border-b border-slate-200 px-5 py-4">
                     <div className="flex items-center justify-between">
                       <div>
@@ -2334,7 +2334,7 @@ export default function OutletAdjustmentPage() {
                 {/* REASON + REMARKS */}
 
                 <div className="grid gap-5 md:grid-cols-2">
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                  <div className="rounded-2xl border border-slate-200 bg-card p-5">
                     <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Reason
                     </label>
@@ -2363,7 +2363,7 @@ export default function OutletAdjustmentPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                  <div className="rounded-2xl border border-slate-200 bg-card p-5">
                     <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Keterangan
                     </label>
@@ -2416,7 +2416,7 @@ export default function OutletAdjustmentPage() {
 
             {/* MODAL FOOTER */}
 
-            <div className="flex flex-col gap-3 border-t border-slate-200 bg-white px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+            <div className="flex flex-col gap-3 border-t border-slate-200 bg-card px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
               <div className="text-xs text-slate-400">
                 {items.length > 0
                   ? `${items.length} barang • ${formatNumber(
@@ -2442,7 +2442,7 @@ export default function OutletAdjustmentPage() {
                   onClick={() =>
                     setOpenForm(false)
                   }
-                  className="h-11 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-50"
+                  className="h-11 rounded-xl border border-slate-200 bg-card px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-50"
                 >
                   Batal
                 </button>

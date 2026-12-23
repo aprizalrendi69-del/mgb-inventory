@@ -141,7 +141,7 @@ export default function CustomerPage() {
   }, [customer, search]);
 
   return (
-    <div className="min-h-screen bg-[#F6FAF8] p-4 md:p-6 lg:p-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f8f7f9)] p-4 md:p-6 lg:p-8">
       {/* =====================================================
           HEADER
       ====================================================== */}
@@ -152,20 +152,20 @@ export default function CustomerPage() {
               className="
                 flex h-14 w-14 shrink-0 items-center justify-center
                 rounded-2xl
-                bg-[#E7F2ED]
+                bg-[var(--erp-panel-tone-edeaef)]
                 shadow-sm
               "
             >
               <Users
                 size={27}
                 strokeWidth={2}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
             </div>
 
             <div>
               <div className="mb-1 flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#497F70]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--erp-legacy-7a4e73)]">
                   Master Data
                 </span>
 
@@ -179,11 +179,11 @@ export default function CustomerPage() {
                 </span>
               </div>
 
-              <h1 className="text-2xl font-bold tracking-tight text-[#203D32] md:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-302538)] md:text-3xl">
                 Master Customer
               </h1>
 
-              <p className="mt-1 text-sm text-[#71827A]">
+              <p className="mt-1 text-sm text-[var(--erp-arb-80737e)]">
                 Kelola informasi customer perusahaan secara terpusat.
               </p>
             </div>
@@ -194,13 +194,13 @@ export default function CustomerPage() {
             className="
               group inline-flex items-center justify-center gap-2
               rounded-xl
-              bg-[#497F70]
+              bg-[var(--erp-tone-7a4e73)]
               px-5 py-3
               text-sm font-semibold text-white
               shadow-[0_8px_20px_rgba(73,127,112,0.18)]
               transition-all
               hover:-translate-y-0.5
-              hover:bg-[#3E6E61]
+              hover:bg-[var(--erp-tone-584666)]
               hover:shadow-[0_10px_24px_rgba(73,127,112,0.25)]
             "
           >
@@ -220,8 +220,8 @@ export default function CustomerPage() {
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <div
           className="
-            rounded-2xl border border-[#D9E7E0]
-            bg-white
+            rounded-2xl border border-[var(--erp-tone-e0dce4)]
+            bg-card
             p-5
             shadow-[0_4px_20px_rgba(31,61,50,0.04)]
           "
@@ -232,7 +232,7 @@ export default function CustomerPage() {
                 Total Customer
               </p>
 
-              <p className="mt-2 text-2xl font-bold text-[#29483A]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-3a2e43)]">
                 {customer.length}
               </p>
 
@@ -241,10 +241,10 @@ export default function CustomerPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F3EC]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-eeebf0)]">
               <Users
                 size={21}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
             </div>
           </div>
@@ -252,8 +252,8 @@ export default function CustomerPage() {
 
         <div
           className="
-            rounded-2xl border border-[#D9E7E0]
-            bg-white
+            rounded-2xl border border-[var(--erp-tone-e0dce4)]
+            bg-card
             p-5
             shadow-[0_4px_20px_rgba(31,61,50,0.04)]
           "
@@ -264,7 +264,7 @@ export default function CustomerPage() {
                 Ditampilkan
               </p>
 
-              <p className="mt-2 text-2xl font-bold text-[#29483A]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-3a2e43)]">
                 {filteredCustomer.length}
               </p>
 
@@ -273,10 +273,10 @@ export default function CustomerPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F4F2]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f1f3)]">
               <Database
                 size={20}
-                className="text-[#667B72]"
+                className="text-[#796876]"
               />
             </div>
           </div>
@@ -284,8 +284,8 @@ export default function CustomerPage() {
 
         <div
           className="
-            hidden rounded-2xl border border-[#D9E7E0]
-            bg-white p-5
+            hidden rounded-2xl border border-[var(--erp-tone-e0dce4)]
+            bg-card p-5
             shadow-[0_4px_20px_rgba(31,61,50,0.04)]
             xl:block
           "
@@ -296,7 +296,7 @@ export default function CustomerPage() {
                 Status Data
               </p>
 
-              <p className="mt-2 text-lg font-bold text-[#29483A]">
+              <p className="mt-2 text-lg font-bold text-[var(--erp-arb-3a2e43)]">
                 Master Aktif
               </p>
 
@@ -305,10 +305,10 @@ export default function CustomerPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F3EC]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-eeebf0)]">
               <UserRoundPlus
                 size={20}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
             </div>
           </div>
@@ -322,30 +322,30 @@ export default function CustomerPage() {
         className="
           overflow-hidden
           rounded-2xl
-          border border-[#D7E5DE]
-          bg-white
+          border border-[var(--erp-tone-dedae2)]
+          bg-card
           shadow-[0_8px_30px_rgba(31,61,50,0.05)]
         "
       >
         {/* Toolbar */}
         <div
           className="
-            border-b border-[#E5EEE9]
-            bg-[#FBFDFC]
+            border-b border-[var(--erp-tone-eae7ec)]
+            bg-[#FCFCFC]
             p-4 md:p-5
           "
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F3EC]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-eeebf0)]">
                 <UserRoundPlus
                   size={19}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
               </div>
 
               <div>
-                <h2 className="text-sm font-bold text-[#29483A]">
+                <h2 className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                   Data Customer
                 </h2>
 
@@ -373,16 +373,16 @@ export default function CustomerPage() {
                   placeholder="Cari customer..."
                   className="
                     h-10 w-full rounded-xl
-                    border border-[#D8E5DF]
-                    bg-white
+                    border border-[var(--erp-tone-dfdbe2)]
+                    bg-card
                     pl-10 pr-4
-                    text-sm text-[#29483A]
+                    text-sm text-[var(--erp-arb-3a2e43)]
                     outline-none
                     transition
                     placeholder:text-[#A2B0AA]
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:ring-4
-                    focus:ring-[#497F70]/10
+                    focus:ring-[var(--erp-legacy-7a4e73)]/10
                   "
                 />
               </div>
@@ -396,13 +396,13 @@ export default function CustomerPage() {
                 className="
                   inline-flex h-10 items-center justify-center gap-2
                   rounded-xl
-                  border border-[#D8E5DF]
-                  bg-white
+                  border border-[var(--erp-tone-dfdbe2)]
+                  bg-card
                   px-4
-                  text-sm font-semibold text-[#50655C]
+                  text-sm font-semibold text-[#635260]
                   transition
                   hover:border-[#B9D0C6]
-                  hover:bg-[#F4F8F6]
+                  hover:bg-[var(--erp-panel-tone-f6f5f7)]
                   disabled:cursor-not-allowed
                   disabled:opacity-60
                 "
@@ -426,32 +426,32 @@ export default function CustomerPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1050px] border-collapse">
             <thead>
-              <tr className="border-b border-[#DDEAE3] bg-[#EEF6F1]">
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#5D7469]">
+              <tr className="border-b border-[var(--erp-tone-e4e0e7)] bg-[var(--erp-panel-tone-f2f0f4)]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-725f6f)]">
                   Kode
                 </th>
 
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#5D7469]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-725f6f)]">
                   Customer
                 </th>
 
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#5D7469]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-725f6f)]">
                   Kota
                 </th>
 
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#5D7469]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-725f6f)]">
                   Contact Person
                 </th>
 
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#5D7469]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-725f6f)]">
                   Telepon
                 </th>
 
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#5D7469]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-725f6f)]">
                   Email
                 </th>
 
-                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#5D7469]">
+                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[var(--erp-arb-725f6f)]">
                   Aksi
                 </th>
               </tr>
@@ -467,10 +467,10 @@ export default function CustomerPage() {
                     <div className="flex flex-col items-center justify-center">
                       <Loader2
                         size={28}
-                        className="animate-spin text-[#497F70]"
+                        className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
 
-                      <p className="mt-3 text-sm font-medium text-[#667B72]">
+                      <p className="mt-3 text-sm font-medium text-[#796876]">
                         Memuat data customer...
                       </p>
 
@@ -487,7 +487,7 @@ export default function CustomerPage() {
                     className="px-5 py-16"
                   >
                     <div className="flex flex-col items-center justify-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0F5F2]">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f1f4)]">
                         {search ? (
                           <Search
                             size={24}
@@ -501,7 +501,7 @@ export default function CustomerPage() {
                         )}
                       </div>
 
-                      <p className="mt-4 text-sm font-semibold text-[#4E625A]">
+                      <p className="mt-4 text-sm font-semibold text-[#60505D]">
                         {search
                           ? "Customer tidak ditemukan"
                           : "Belum ada data customer"}
@@ -518,10 +518,10 @@ export default function CustomerPage() {
                           href="/customer/new"
                           className="
                             mt-4 inline-flex items-center gap-2
-                            rounded-xl bg-[#497F70]
+                            rounded-xl bg-[var(--erp-tone-7a4e73)]
                             px-4 py-2.5
                             text-xs font-semibold text-white
-                            transition hover:bg-[#3E6E61]
+                            transition hover:bg-[var(--erp-tone-584666)]
                           "
                         >
                           <Plus size={15} />
@@ -537,22 +537,22 @@ export default function CustomerPage() {
                     key={c.id}
                     className="
                       group
-                      border-b border-[#EDF2EF]
+                      border-b border-[var(--erp-tone-f0eef1)]
                       transition-colors
-                      hover:bg-[#F8FBF9]
+                      hover:bg-[var(--erp-panel-tone-faf9fa)]
                     "
                   >
                     {/* KODE */}
                     <td className="px-5 py-4">
                       <div className="inline-flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F1F6F3]">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f4f2f5)]">
                           <Hash
                             size={14}
-                            className="text-[#6D8379]"
+                            className="text-[#816F7E]"
                           />
                         </div>
 
-                        <span className="text-sm font-semibold text-[#41574E]">
+                        <span className="text-sm font-semibold text-[var(--erp-arb-4d4553)]">
                           {c.code || "-"}
                         </span>
                       </div>
@@ -561,15 +561,15 @@ export default function CustomerPage() {
                     {/* NAMA */}
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E8F3EC]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-eeebf0)]">
                           <UserRound
                             size={17}
-                            className="text-[#497F70]"
+                            className="text-[var(--erp-legacy-7a4e73)]"
                           />
                         </div>
 
                         <div>
-                          <p className="text-sm font-semibold text-[#29483A]">
+                          <p className="text-sm font-semibold text-[var(--erp-arb-3a2e43)]">
                             {c.name || "-"}
                           </p>
 
@@ -588,7 +588,7 @@ export default function CustomerPage() {
                           className="text-[#799188]"
                         />
 
-                        <span className="text-sm text-[#53675E]">
+                        <span className="text-sm text-[#655562]">
                           {c.city || "-"}
                         </span>
                       </div>
@@ -602,7 +602,7 @@ export default function CustomerPage() {
                           className="text-[#799188]"
                         />
 
-                        <span className="text-sm text-[#53675E]">
+                        <span className="text-sm text-[#655562]">
                           {c.contactPerson || "-"}
                         </span>
                       </div>
@@ -617,7 +617,7 @@ export default function CustomerPage() {
                             className="text-[#799188]"
                           />
 
-                          <span className="text-sm text-[#53675E]">
+                          <span className="text-sm text-[#655562]">
                             {c.phone}
                           </span>
                         </div>
@@ -637,7 +637,7 @@ export default function CustomerPage() {
                             className="shrink-0 text-[#799188]"
                           />
 
-                          <span className="truncate text-sm text-[#53675E]">
+                          <span className="truncate text-sm text-[#655562]">
                             {c.email}
                           </span>
                         </div>
@@ -711,21 +711,21 @@ export default function CustomerPage() {
 
         {/* FOOTER */}
         {!loading && customer.length > 0 && (
-          <div className="flex flex-col gap-2 border-t border-[#E5EEE9] bg-[#FBFDFC] px-5 py-4 text-xs text-[#81918A] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-eae7ec)] bg-[#FCFCFC] px-5 py-4 text-xs text-[#81918A] sm:flex-row sm:items-center sm:justify-between">
             <span>
               Menampilkan{" "}
-              <span className="font-semibold text-[#53675E]">
+              <span className="font-semibold text-[#655562]">
                 {filteredCustomer.length}
               </span>{" "}
               dari{" "}
-              <span className="font-semibold text-[#53675E]">
+              <span className="font-semibold text-[#655562]">
                 {customer.length}
               </span>{" "}
               customer
             </span>
 
             <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
               Data tersinkron dengan database
             </span>
           </div>

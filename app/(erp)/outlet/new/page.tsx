@@ -398,12 +398,12 @@ export default function PurchaseOutletNewPage() {
 
   if (loading) {
     return (
-      <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+      <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
         <div className="flex min-h-[400px] items-center justify-center">
           <div className="flex items-center gap-3 text-gray-500">
             <RefreshCw
               size={22}
-              className="animate-spin text-[#497F70]"
+              className="animate-spin text-[var(--erp-legacy-7a4e73)]"
             />
             Memuat data...
           </div>
@@ -413,7 +413,7 @@ export default function PurchaseOutletNewPage() {
   }
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
 
       {/* HEADER */}
 
@@ -428,17 +428,17 @@ export default function PurchaseOutletNewPage() {
                 "/outlet/purchase"
               )
             }
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DDE9E4] bg-white text-gray-600 shadow-sm transition hover:bg-[#F5F8F6]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card text-gray-600 shadow-sm transition hover:bg-[var(--erp-panel-tone-f7f6f7)]"
           >
             <ArrowLeft size={20} />
           </button>
 
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#497F70] text-white shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
             <ShoppingCart size={23} />
           </div>
 
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
               Purchase Outlet Baru
             </h1>
 
@@ -458,10 +458,10 @@ export default function PurchaseOutletNewPage() {
 
         {/* INFORMASI PO */}
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-          <div className="border-b border-[#E5ECE9] px-5 py-4">
-            <h2 className="font-semibold text-[#18352D]">
+          <div className="border-b border-[var(--erp-tone-e9e7ea)] px-5 py-4">
+            <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
               Informasi Purchase Order
             </h2>
 
@@ -487,7 +487,7 @@ export default function PurchaseOutletNewPage() {
                 onChange={(e) =>
                   setOutletId(e.target.value)
                 }
-                className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
               >
                 <option value="">
                   Pilih Outlet
@@ -520,7 +520,7 @@ export default function PurchaseOutletNewPage() {
                 onChange={(e) =>
                   setSupplierId(e.target.value)
                 }
-                className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
               >
                 <option value="">
                   Pilih Supplier
@@ -552,7 +552,7 @@ export default function PurchaseOutletNewPage() {
                 }
                 rows={3}
                 placeholder="Keterangan Purchase Order..."
-                className="w-full resize-none rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                className="w-full resize-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
               />
             </div>
 
@@ -562,11 +562,11 @@ export default function PurchaseOutletNewPage() {
 
         {/* TAMBAH BARANG */}
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-          <div className="border-b border-[#E5ECE9] px-5 py-4">
+          <div className="border-b border-[var(--erp-tone-e9e7ea)] px-5 py-4">
 
-            <h2 className="font-semibold text-[#18352D]">
+            <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
               Tambah Barang
             </h2>
 
@@ -604,7 +604,7 @@ export default function PurchaseOutletNewPage() {
                       )
                     }
                     placeholder="Cari kode / nama / barcode..."
-                    className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] py-3 pl-10 pr-4 text-sm outline-none focus:border-[#497F70]"
+                    className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] py-3 pl-10 pr-4 text-sm outline-none focus:border-[var(--erp-tone-7a4e73)]"
                   />
 
                 </div>
@@ -616,7 +616,7 @@ export default function PurchaseOutletNewPage() {
                       e.target.value
                     )
                   }
-                  className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm outline-none focus:border-[#497F70]"
+                  className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm outline-none focus:border-[var(--erp-tone-7a4e73)]"
                 >
                   <option value="">
                     Pilih Barang
@@ -653,7 +653,7 @@ export default function PurchaseOutletNewPage() {
                   onChange={(e) =>
                     setQty(e.target.value)
                   }
-                  className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm outline-none focus:border-[#497F70]"
+                  className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm outline-none focus:border-[var(--erp-tone-7a4e73)]"
                 />
 
               </div>
@@ -675,7 +675,7 @@ export default function PurchaseOutletNewPage() {
                     setPrice(e.target.value)
                   }
                   placeholder="0"
-                  className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm outline-none focus:border-[#497F70]"
+                  className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm outline-none focus:border-[var(--erp-tone-7a4e73)]"
                 />
 
                 {selectedBarang && (
@@ -699,7 +699,7 @@ export default function PurchaseOutletNewPage() {
                 <button
                   type="button"
                   onClick={addItem}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#497F70] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#3D6D60]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[var(--erp-tone-574565)]"
                 >
                   <Plus size={17} />
                   Tambah
@@ -715,12 +715,12 @@ export default function PurchaseOutletNewPage() {
 
         {/* ITEM TABLE */}
 
-        <div className="overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-          <div className="flex flex-col gap-1 border-b border-[#E5ECE9] px-5 py-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-1 border-b border-[var(--erp-tone-e9e7ea)] px-5 py-4 md:flex-row md:items-center md:justify-between">
 
             <div>
-              <h2 className="font-semibold text-[#18352D]">
+              <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
                 Detail Barang
               </h2>
 
@@ -734,7 +734,7 @@ export default function PurchaseOutletNewPage() {
                 Total Purchase Order
               </p>
 
-              <p className="text-xl font-bold text-[#18352D]">
+              <p className="text-xl font-bold text-[var(--erp-arb-281d30)]">
                 Rp {formatRupiah(total)}
               </p>
             </div>
@@ -745,35 +745,35 @@ export default function PurchaseOutletNewPage() {
 
             <table className="min-w-full text-sm">
 
-              <thead className="bg-[#F5F8F6]">
+              <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
-                <tr className="border-b border-[#E5ECE9]">
+                <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     No
                   </th>
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     Barang
                   </th>
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     Satuan
                   </th>
 
-                  <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                     Qty
                   </th>
 
-                  <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                     Harga
                   </th>
 
-                  <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                     Subtotal
                   </th>
 
-                  <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                     Aksi
                   </th>
 
@@ -793,7 +793,7 @@ export default function PurchaseOutletNewPage() {
 
                       <div className="flex flex-col items-center">
 
-                        <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF3EF] text-[#497F70]">
+                        <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                           <ShoppingCart
                             size={25}
                           />
@@ -817,7 +817,7 @@ export default function PurchaseOutletNewPage() {
                     (item, index) => (
                       <tr
                         key={item.barangId}
-                        className="border-b border-[#EDF2EF] hover:bg-[#FAFCFB]"
+                        className="border-b border-[var(--erp-tone-f0eef1)] hover:bg-[#FBFBFB]"
                       >
 
                         <td className="px-5 py-4 text-gray-500">
@@ -826,7 +826,7 @@ export default function PurchaseOutletNewPage() {
 
                         <td className="px-5 py-4">
 
-                          <div className="font-semibold text-[#18352D]">
+                          <div className="font-semibold text-[var(--erp-arb-281d30)]">
                             {item.barang.name}
                           </div>
 
@@ -854,7 +854,7 @@ export default function PurchaseOutletNewPage() {
                                 e.target.value
                               )
                             }
-                            className="w-24 rounded-lg border border-[#D5E5DC] bg-white px-3 py-2 text-right text-sm outline-none focus:border-[#497F70]"
+                            className="w-24 rounded-lg border border-[var(--erp-tone-ddd9e1)] bg-card px-3 py-2 text-right text-sm outline-none focus:border-[var(--erp-tone-7a4e73)]"
                           />
 
                         </td>
@@ -872,12 +872,12 @@ export default function PurchaseOutletNewPage() {
                                 e.target.value
                               )
                             }
-                            className="w-36 rounded-lg border border-[#D5E5DC] bg-white px-3 py-2 text-right text-sm outline-none focus:border-[#497F70]"
+                            className="w-36 rounded-lg border border-[var(--erp-tone-ddd9e1)] bg-card px-3 py-2 text-right text-sm outline-none focus:border-[var(--erp-tone-7a4e73)]"
                           />
 
                         </td>
 
-                        <td className="px-5 py-4 text-right font-semibold text-[#18352D]">
+                        <td className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-281d30)]">
                           Rp{" "}
                           {formatRupiah(
                             item.subtotal
@@ -913,16 +913,16 @@ export default function PurchaseOutletNewPage() {
               {items.length > 0 && (
                 <tfoot>
 
-                  <tr className="bg-[#F5F8F6]">
+                  <tr className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
                     <td
                       colSpan={5}
-                      className="px-5 py-5 text-right font-bold text-[#18352D]"
+                      className="px-5 py-5 text-right font-bold text-[var(--erp-arb-281d30)]"
                     >
                       TOTAL
                     </td>
 
-                    <td className="px-5 py-5 text-right text-lg font-bold text-[#18352D]">
+                    <td className="px-5 py-5 text-right text-lg font-bold text-[var(--erp-arb-281d30)]">
                       Rp{" "}
                       {formatRupiah(total)}
                     </td>
@@ -952,7 +952,7 @@ export default function PurchaseOutletNewPage() {
               )
             }
             disabled={saving}
-            className="rounded-xl border border-[#D5E5DC] bg-white px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-[#F5F8F6] disabled:opacity-50"
+            className="rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:opacity-50"
           >
             Batal
           </button>
@@ -965,7 +965,7 @@ export default function PurchaseOutletNewPage() {
               !supplierId ||
               items.length === 0
             }
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#497F70] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3D6D60] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--erp-tone-574565)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? (
               <>

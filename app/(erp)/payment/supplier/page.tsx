@@ -344,7 +344,7 @@ export default function SupplierPaymentPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f3f6fb] text-slate-900 transition-colors duration-500 dark:bg-[#061A14] dark:text-white">
+    <main className="min-h-screen overflow-hidden bg-[#f3f6fb] text-slate-900 transition-colors duration-500 dark:bg-[var(--erp-tone-100c14)] dark:text-white">
 
       {/* Ambient background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -355,7 +355,7 @@ export default function SupplierPaymentPage() {
       <div className="relative mx-auto max-w-[1600px] space-y-7 p-4 md:p-7 xl:p-9">
 
         {/* Header */}
-        <header className="relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-sm dark:border-white/[.08] dark:bg-[#101d30]">
+        <header className="relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-card shadow-sm dark:border-white/[.08] dark:bg-[#101d30]">
 
           <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-transparent to-cyan-50/70 dark:from-blue-500/[.08] dark:via-transparent dark:to-cyan-500/[.04]" />
 
@@ -440,7 +440,7 @@ export default function SupplierPaymentPage() {
               <button
                 onClick={() => void load()}
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-xs font-bold shadow-sm transition hover:border-blue-300 hover:bg-blue-50 disabled:opacity-50 dark:border-white/10 dark:bg-white/[.05] dark:hover:bg-blue-400/10"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-card px-5 py-3 text-xs font-bold shadow-sm transition hover:border-blue-300 hover:bg-blue-50 disabled:opacity-50 dark:border-white/10 dark:bg-white/[.05] dark:hover:bg-blue-400/10"
               >
                 <RefreshCw
                   size={15}
@@ -522,7 +522,7 @@ export default function SupplierPaymentPage() {
 
         {/* Allocation success */}
         {lastResult && (
-          <section className="overflow-hidden rounded-[24px] border border-emerald-200 bg-white shadow-sm dark:border-emerald-400/20 dark:bg-[#101e2c] animate-in fade-in slide-in-from-top-3 duration-500">
+          <section className="overflow-hidden rounded-[24px] border border-emerald-200 bg-card shadow-sm dark:border-emerald-400/20 dark:bg-[#101e2c] animate-in fade-in slide-in-from-top-3 duration-500">
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 bg-emerald-50/70 p-5 dark:border-emerald-400/10 dark:bg-emerald-400/[.06]">
               <div className="flex items-center gap-3">
@@ -540,7 +540,7 @@ export default function SupplierPaymentPage() {
                 </div>
               </div>
 
-              <span className="rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/[.08] dark:text-emerald-300">
+              <span className="rounded-full border border-emerald-200 bg-card px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/[.08] dark:text-emerald-300">
                 Completed
               </span>
             </div>
@@ -590,7 +590,7 @@ export default function SupplierPaymentPage() {
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_440px]">
 
           {/* Supplier list */}
-          <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition-colors dark:border-white/[.08] dark:bg-[#101d30]">
+          <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-card shadow-sm transition-colors dark:border-white/[.08] dark:bg-[#101d30]">
 
             <div className="border-b border-slate-100 p-5 dark:border-white/[.07]">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -755,7 +755,7 @@ export default function SupplierPaymentPage() {
           </section>
 
           {/* Payment form */}
-          <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm dark:border-white/[.08] dark:bg-[#101d30] xl:sticky xl:top-5">
+          <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-card shadow-sm dark:border-white/[.08] dark:bg-[#101d30] xl:sticky xl:top-5">
 
             {!selected ? (
               <div className="flex min-h-[560px] flex-col items-center justify-center p-8 text-center">
@@ -1187,7 +1187,7 @@ function Metric({
   const style = styles[color];
 
   return (
-    <div className="group relative overflow-hidden rounded-[22px] border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/[.04] dark:border-white/[.08] dark:bg-[#101d30] dark:hover:shadow-black/20">
+    <div className="group relative overflow-hidden rounded-[22px] border border-slate-200/80 bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/[.04] dark:border-white/[.08] dark:bg-[#101d30] dark:hover:shadow-black/20">
 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">

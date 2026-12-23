@@ -7,7 +7,7 @@ export default function GoodsReceiptPage() {
         Goods Receipt
       </h1>
 
-      <div className="bg-white rounded-lg shadow p-6">
+      <div className="bg-card rounded-lg shadow p-6">
         <p className="text-gray-600">
           Halaman Goods Receipt.
         </p>

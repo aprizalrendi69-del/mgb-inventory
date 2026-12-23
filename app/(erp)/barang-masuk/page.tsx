@@ -56,6 +56,10 @@ export default function BarangMasukPage() {
   // =====================================================
 
   const [invoiceNumber, setInvoiceNumber] = useState("");
+  const [tempoBasis, setTempoBasis] = useState<"PO_DATE" | "INVOICE_EXCHANGE_DATE">("PO_DATE");
+  const [invoiceExchangeDate, setInvoiceExchangeDate] = useState("");
+  const [showTempoSettings, setShowTempoSettings] = useState(false);
+  const isTempo = String(selected?.paymentMethod ?? "").trim().toUpperCase() === "TEMPO";
 
   // =====================================================
   // RECEIVE ROWS
@@ -137,6 +141,9 @@ export default function BarangMasukPage() {
 
   function pilihPO(po: any) {
     setSelected(po);
+    setTempoBasis("PO_DATE");
+    setInvoiceExchangeDate("");
+    setShowTempoSettings(false);
 
     setInvoiceNumber("");
 
@@ -738,6 +745,7 @@ export default function BarangMasukPage() {
         items: receiveItems,
 
         invoiceNumber: invoiceNumber.trim(),
+        ...(isTempo ? { tempoBasis, invoiceExchangeDate: tempoBasis === "INVOICE_EXCHANGE_DATE" ? invoiceExchangeDate || null : null } : {}),
       };
 
       console.log("GOODS RECEIPT PAYLOAD:", payload);
@@ -866,6 +874,9 @@ export default function BarangMasukPage() {
     if (receiving) return;
 
     setSelected(null);
+    setTempoBasis("PO_DATE");
+    setInvoiceExchangeDate("");
+    setShowTempoSettings(false);
     setInvoiceNumber("");
     setRows([]);
 
@@ -922,34 +933,34 @@ export default function BarangMasukPage() {
   // =====================================================
 
   return (
-    <div className="mgb-barang-masuk-page min-h-screen bg-[#F4F7F5] text-[#18352D]">
+    <div className="mgb-barang-masuk-page min-h-screen bg-[var(--erp-panel-tone-f6f5f6)] text-[var(--erp-arb-281d30)]">
       <div className="mx-auto max-w-[1600px] p-4 md:p-6 lg:p-8">
 
         {/* PREMIUM HEADER */}
 
-        <div className="relative mb-7 overflow-hidden rounded-[24px] border border-[#DDE9E4] bg-white shadow-[0_8px_35px_rgba(24,53,45,0.06)]">
-          <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#EAF3EF] blur-3xl" />
-          <div className="absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-[#F0F6F3] blur-3xl" />
+        <div className="relative mb-7 overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_8px_35px_rgba(24,53,45,0.06)]">
+          <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--erp-panel-tone-efedf0)] blur-3xl" />
+          <div className="absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-[var(--erp-panel-tone-f3f2f4)] blur-3xl" />
 
           <div className="relative flex flex-col gap-6 p-6 md:p-7 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#497F70] text-white shadow-[0_8px_20px_rgba(73,127,112,0.25)]">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)] text-white shadow-[0_8px_20px_rgba(73,127,112,0.25)]">
                 <PackageCheck size={27} />
               </div>
 
               <div>
                 <div className="mb-2 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3EF] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#497F70]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--erp-legacy-7a4e73)]">
                     <Sparkles size={12} />
                     Inventory Receiving
                   </span>
 
-                  <span className="rounded-full border border-[#DDE9E4] bg-white px-3 py-1 text-[11px] font-semibold text-gray-500">
+                  <span className="rounded-full border border-[var(--erp-tone-e3e0e6)] bg-card px-3 py-1 text-[11px] font-semibold text-gray-500">
                     Gudang Pusat
                   </span>
                 </div>
 
-                <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-3xl">
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
                   Barang Masuk
                 </h1>
 
@@ -965,7 +976,7 @@ export default function BarangMasukPage() {
               type="button"
               onClick={loadPurchase}
               disabled={loadingPurchase}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-5 text-sm font-semibold text-[#35564C] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#F8FBF9] disabled:opacity-50"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-5 text-sm font-semibold text-[var(--erp-arb-473b50)] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--erp-panel-tone-faf9fa)] disabled:opacity-50"
             >
               <RefreshCw
                 size={17}
@@ -980,17 +991,17 @@ export default function BarangMasukPage() {
 
         <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-          <div className="group rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+          <div className="group rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                   PO Siap Diproses
                 </p>
-                <p className="mt-2 text-3xl font-bold text-[#18352D]">
+                <p className="mt-2 text-3xl font-bold text-[var(--erp-arb-281d30)]">
                   {loadingPurchase ? "—" : purchase.length.toLocaleString("id-ID")}
                 </p>
               </div>
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                 <ShoppingCart size={20} />
               </div>
             </div>
@@ -1000,17 +1011,17 @@ export default function BarangMasukPage() {
             </div>
           </div>
 
-          <div className="group rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+          <div className="group rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                   Item PO Aktif
                 </p>
-                <p className="mt-2 text-3xl font-bold text-[#18352D]">
+                <p className="mt-2 text-3xl font-bold text-[var(--erp-arb-281d30)]">
                   {selected ? totalItem.toLocaleString("id-ID") : "—"}
                 </p>
               </div>
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF4F1] text-[#497F70]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
                 <Boxes size={20} />
               </div>
             </div>
@@ -1020,13 +1031,13 @@ export default function BarangMasukPage() {
             </div>
           </div>
 
-          <div className="group rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+          <div className="group rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                   Qty Penerimaan
                 </p>
-                <p className="mt-2 text-3xl font-bold text-[#18352D]">
+                <p className="mt-2 text-3xl font-bold text-[var(--erp-arb-281d30)]">
                   {selected ? totalReceive.toLocaleString("id-ID") : "—"}
                 </p>
               </div>
@@ -1040,7 +1051,7 @@ export default function BarangMasukPage() {
             </div>
           </div>
 
-          <div className="group rounded-2xl border border-[#DDE9E4] bg-[#18352D] p-5 shadow-sm">
+          <div className="group rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-tone-281d30)] p-5 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#BFD6CE]">
@@ -1057,7 +1068,7 @@ export default function BarangMasukPage() {
             <div className="mt-4">
               <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-white transition-all duration-500"
+                  className="h-full rounded-full bg-card transition-all duration-500"
                   style={{ width: `${selected ? receiveProgress : 0}%` }}
                 />
               </div>
@@ -1072,18 +1083,18 @@ export default function BarangMasukPage() {
 
         {/* PO LIST */}
 
-        <div className="mb-7 overflow-hidden rounded-[24px] border border-[#DDE9E4] bg-white shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
-          <div className="flex flex-col gap-4 border-b border-[#E8EEEB] bg-[#FBFCFB] p-5 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="mb-7 overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
+          <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-ebe9ed)] bg-[#FBFCFB] p-5 md:flex-row md:items-center md:justify-between md:px-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                 <ShoppingCart size={20} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-bold text-[#18352D]">
+                  <h2 className="font-bold text-[var(--erp-arb-281d30)]">
                     Purchase Order Siap Diterima
                   </h2>
-                  <span className="rounded-full bg-[#EAF3EF] px-2.5 py-1 text-[10px] font-bold text-[#497F70]">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                     {purchase.length}
                   </span>
                 </div>
@@ -1105,7 +1116,7 @@ export default function BarangMasukPage() {
                 {[1, 2, 3].map((item) => (
                   <div
                     key={item}
-                    className="animate-pulse rounded-2xl border border-[#E8EEEB] p-5"
+                    className="animate-pulse rounded-2xl border border-[var(--erp-tone-ebe9ed)] p-5"
                   >
                     <div className="flex items-center justify-between">
                       <div className="space-y-2">
@@ -1118,11 +1129,11 @@ export default function BarangMasukPage() {
                 ))}
               </div>
             ) : purchase.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D6E3DD] bg-[#FBFCFB] px-6 py-16 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--erp-tone-ddd9e0)] bg-[#FBFCFB] px-6 py-16 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <CheckCircle2 size={30} />
                 </div>
-                <h3 className="mt-5 text-base font-bold text-[#18352D]">
+                <h3 className="mt-5 text-base font-bold text-[var(--erp-arb-281d30)]">
                   Semua PO Sudah Tertangani
                 </h3>
                 <p className="mt-2 max-w-md text-sm leading-6 text-gray-400">
@@ -1131,7 +1142,7 @@ export default function BarangMasukPage() {
                 <button
                   type="button"
                   onClick={loadPurchase}
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5 text-sm font-semibold text-[#497F70]"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-sm font-semibold text-[var(--erp-legacy-7a4e73)]"
                 >
                   <RefreshCw size={15} />
                   Periksa Lagi
@@ -1153,23 +1164,23 @@ export default function BarangMasukPage() {
                       type="button"
                       key={po.id}
                       onClick={() => pilihPO(po)}
-                      className="group w-full rounded-2xl border border-[#E3EBE7] bg-white p-4 text-left transition-all hover:border-[#B8D0C5] hover:bg-[#FBFDFC] hover:shadow-md md:p-5"
+                      className="group w-full rounded-2xl border border-[var(--erp-tone-e7e5e9)] bg-card p-4 text-left transition-all hover:border-[#B8D0C5] hover:bg-[#FCFCFC] hover:shadow-md md:p-5"
                     >
                       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                         <div className="flex min-w-0 items-start gap-4">
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F1] text-[#497F70]">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
                             <ShoppingCart size={21} />
                           </div>
 
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="truncate font-bold text-[#18352D]">
+                              <span className="truncate font-bold text-[var(--erp-arb-281d30)]">
                                 {po.number}
                               </span>
                               <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
                                 APPROVED
                               </span>
-                              <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF3EF] px-2.5 py-1 text-[10px] font-bold text-[#497F70]">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                                 <ScanLine size={11} />
                                 BUKA PENERIMAAN
                               </span>
@@ -1196,16 +1207,16 @@ export default function BarangMasukPage() {
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between gap-4 border-t border-[#E8EEEB] pt-4 lg:min-w-[210px] lg:border-0 lg:pt-0">
+                        <div className="flex items-center justify-between gap-4 border-t border-[var(--erp-tone-ebe9ed)] pt-4 lg:min-w-[210px] lg:border-0 lg:pt-0">
                           <div className="lg:text-right">
                             <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
                               Total PO
                             </p>
-                            <p className="mt-1 text-base font-bold text-[#18352D]">
+                            <p className="mt-1 text-base font-bold text-[var(--erp-arb-281d30)]">
                               Rp {Number(po.total ?? 0).toLocaleString("id-ID")}
                             </p>
                           </div>
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] transition group-hover:bg-[#497F70] group-hover:text-white">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] transition group-hover:bg-[var(--erp-tone-7a4e73)] group-hover:text-white">
                             <ChevronRight size={19} />
                           </div>
                         </div>
@@ -1225,7 +1236,7 @@ export default function BarangMasukPage() {
 
       {selected && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#102720]/75 p-2 backdrop-blur-md sm:p-4 lg:p-6"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[var(--erp-tone-1c1522)]/75 p-2 backdrop-blur-md sm:p-4 lg:p-6"
           onMouseDown={(e) => {
             if (
               e.target === e.currentTarget &&
@@ -1236,17 +1247,17 @@ export default function BarangMasukPage() {
           }}
         >
           <div
-            className="relative flex max-h-[96vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-[22px] border border-[#DDE9E4] bg-white shadow-[0_25px_100px_rgba(0,0,0,0.35)] sm:max-h-[94vh] sm:rounded-[28px]"
+            className="relative flex max-h-[96vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_25px_100px_rgba(0,0,0,0.35)] sm:max-h-[94vh] sm:rounded-[28px]"
             onMouseDown={(e) => e.stopPropagation()}
           >
             {/* MODAL TOP BAR */}
 
-            <div className="flex shrink-0 items-center justify-between border-b border-[#E5ECE9] bg-white px-5 py-3.5 md:px-6">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#668177]">
-                <PackageCheck size={16} className="text-[#497F70]" />
+            <div className="flex shrink-0 items-center justify-between border-b border-[var(--erp-tone-e9e7ea)] bg-card px-5 py-3.5 md:px-6">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--erp-arb-7e697b)]">
+                <PackageCheck size={16} className="text-[var(--erp-legacy-7a4e73)]" />
                 INVENTORY RECEIVING
                 <ChevronRight size={13} />
-                <span className="text-[#18352D]">
+                <span className="text-[var(--erp-arb-281d30)]">
                   {selected.number}
                 </span>
               </div>
@@ -1255,7 +1266,7 @@ export default function BarangMasukPage() {
                 type="button"
                 onClick={resetForm}
                 disabled={receiving}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E1E9E5] bg-white text-gray-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--erp-tone-e5e3e7)] bg-card text-gray-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
                 title="Tutup modal"
               >
                 <X size={19} />
@@ -1268,8 +1279,8 @@ export default function BarangMasukPage() {
 
               {/* WORKSPACE HEADER */}
 
-              <div className="relative overflow-hidden border-b border-[#E5ECE9] bg-[#18352D]">
-                <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#497F70]/30 blur-3xl" />
+              <div className="relative overflow-hidden border-b border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-tone-281d30)]">
+                <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[var(--erp-tone-7a4e73)]/30 blur-3xl" />
 
                 <div className="relative p-5 md:p-6">
                   <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
@@ -1306,7 +1317,7 @@ export default function BarangMasukPage() {
                           setBarangScanMessage("");
                           setShowBarangScanner(true);
                         }}
-                        className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#18352D]"
+                        className="inline-flex h-11 items-center gap-2 rounded-xl bg-card px-4 text-sm font-bold text-[var(--erp-arb-281d30)]"
                       >
                         <ScanBarcode size={17} />
                         Scan Barang
@@ -1365,7 +1376,7 @@ export default function BarangMasukPage() {
 
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full rounded-full bg-white transition-all duration-500"
+                        className="h-full rounded-full bg-card transition-all duration-500"
                         style={{ width: `${receiveProgress}%` }}
                       />
                     </div>
@@ -1375,14 +1386,14 @@ export default function BarangMasukPage() {
 
               {/* INVOICE SUPPLIER */}
 
-              <div className="border-b border-[#E8EEEB] bg-white p-5 md:p-6">
+              <div className="border-b border-[var(--erp-tone-ebe9ed)] bg-card p-5 md:p-6">
                 <div className="rounded-2xl border border-[#E4CACA] bg-[#FFFBFA] p-5">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <label
                           htmlFor="supplier-invoice-number"
-                          className="text-sm font-bold text-[#18352D]"
+                          className="text-sm font-bold text-[var(--erp-arb-281d30)]"
                         >
                           Nomor Invoice Supplier
                         </label>
@@ -1404,7 +1415,7 @@ export default function BarangMasukPage() {
                       <div className="relative">
                         <ClipboardCheck
                           size={17}
-                          className="absolute left-3.5 top-3.5 text-[#497F70]"
+                          className="absolute left-3.5 top-3.5 text-[var(--erp-legacy-7a4e73)]"
                         />
 
                         <input
@@ -1417,10 +1428,10 @@ export default function BarangMasukPage() {
                           placeholder="Masukkan nomor invoice supplier"
                           autoComplete="off"
                           required
-                          className={`h-12 w-full rounded-xl border bg-white pl-10 pr-4 text-sm font-semibold text-[#18352D] outline-none transition placeholder:font-normal placeholder:text-gray-300 focus:ring-4 ${
+                          className={`h-12 w-full rounded-xl border bg-card pl-10 pr-4 text-sm font-semibold text-[var(--erp-arb-281d30)] outline-none transition placeholder:font-normal placeholder:text-gray-300 focus:ring-4 ${
                             !invoiceNumber.trim()
                               ? "border-red-200 focus:border-red-400 focus:ring-red-400/10"
-                              : "border-[#AFCBC0] focus:border-[#497F70] focus:ring-[#497F70]/10"
+                              : "border-[#AFCBC0] focus:border-[var(--erp-tone-7a4e73)] focus:ring-[var(--erp-tone-7a4e73)]/10"
                           }`}
                         />
                       </div>
@@ -1430,7 +1441,7 @@ export default function BarangMasukPage() {
                           Nomor invoice wajib diisi sebelum penerimaan diproses.
                         </p>
                       ) : (
-                        <p className="mt-2 text-[11px] font-medium text-[#497F70]">
+                        <p className="mt-2 text-[11px] font-medium text-[var(--erp-legacy-7a4e73)]">
                           <CheckCircle2 size={12} className="mr-1 inline" />
                           Nomor invoice sudah diisi.
                         </p>
@@ -1440,22 +1451,59 @@ export default function BarangMasukPage() {
                 </div>
               </div>
 
+              {/* PENGATURAN TEMPO — hanya untuk PO TEMPO */}
+              {isTempo && (
+                <div className="border-b border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-900 dark:bg-emerald-950/30 md:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-start gap-3">
+                      <div className="rounded-xl bg-emerald-100 p-3 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"><CalendarDays size={22} /></div>
+                      <div>
+                        <h3 className="font-bold text-emerald-950 dark:text-emerald-100">Penghitungan Tempo Supplier</h3>
+                        <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-300">
+                          {tempoBasis === "PO_DATE" ? "Dasar: tanggal dokumen PO" : "Dasar: tanggal tukar faktur"} · {selected?.supplier?.tempoDays ?? "-"} hari
+                        </p>
+                      </div>
+                    </div>
+                    <button type="button" disabled={receiving} onClick={() => setShowTempoSettings(!showTempoSettings)} className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-50">
+                      <Clock3 size={16} /> {showTempoSettings ? "Tutup pengaturan" : "Atur penghitungan tempo"}
+                    </button>
+                  </div>
+                  {showTempoSettings && (
+                    <div className="mt-4 space-y-3 rounded-2xl border border-emerald-200 bg-card p-4 dark:border-emerald-800 dark:bg-slate-900">
+                      <p className="text-sm font-semibold text-emerald-950 dark:text-emerald-100">Dasar perhitungan jatuh tempo</p>
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {([['PO_DATE', 'Dari tanggal dokumen'], ['INVOICE_EXCHANGE_DATE', 'Dari tukar faktur']] as const).map(([value, label]) => (
+                          <button key={value} type="button" onClick={() => setTempoBasis(value)} aria-pressed={tempoBasis === value} className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition ${tempoBasis === value ? "border-emerald-600 bg-emerald-100 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100" : "border-slate-200 text-slate-700 hover:border-emerald-400 dark:border-slate-700 dark:text-slate-200"}`}>{label}</button>
+                        ))}
+                      </div>
+                      {tempoBasis === "INVOICE_EXCHANGE_DATE" && (
+                        <div>
+                          <label htmlFor="central-exchange-date" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Tanggal tukar faktur</label>
+                          <input id="central-exchange-date" type="date" value={invoiceExchangeDate} onChange={e => setInvoiceExchangeDate(e.target.value)} className="rounded-xl border border-slate-300 bg-card px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+                          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Kosongkan jika belum tukar faktur. Jatuh tempo menunggu tanggal tukar faktur.</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* SCANNER INFO */}
 
-              <div className="border-b border-[#E8EEEB] bg-[#FBFCFB] p-5 md:p-6">
+              <div className="border-b border-[var(--erp-tone-ebe9ed)] bg-[#FBFCFB] p-5 md:p-6">
                 <div className="grid gap-4 lg:grid-cols-2">
 
-                  <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+                  <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
                     <div className="flex items-start gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                         <ScanLine size={20} />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm font-bold text-[#18352D]">
+                          <h3 className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                             Scanner Barang
                           </h3>
-                          <span className="rounded-full bg-[#EAF3EF] px-2 py-0.5 text-[9px] font-bold text-[#497F70]">
+                          <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2 py-0.5 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)]">
                             BARCODE
                           </span>
                         </div>
@@ -1466,7 +1514,7 @@ export default function BarangMasukPage() {
                     </div>
 
                     {barangScanMessage && (
-                      <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#CDE1D8] bg-[#F0F8F4] px-3.5 py-3 text-xs font-semibold text-[#35564C]">
+                      <div className="mt-4 flex items-start gap-2 rounded-xl border border-[var(--erp-tone-d8d2dc)] bg-[var(--erp-panel-tone-f4f3f5)] px-3.5 py-3 text-xs font-semibold text-[var(--erp-arb-473b50)]">
                         <CheckCircle2 size={15} className="mt-0.5 shrink-0" />
                         <span>{barangScanMessage}</span>
                       </div>
@@ -1474,14 +1522,14 @@ export default function BarangMasukPage() {
                   </div>
 
                   {batchTargets.length > 0 && (
-                    <div className="rounded-2xl border border-[#E8DEC5] bg-white p-5 shadow-sm">
+                    <div className="rounded-2xl border border-[#E8DEC5] bg-card p-5 shadow-sm">
                       <div className="flex items-start gap-3">
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F7F1E4] text-[#8A6A28]">
                           <Barcode size={20} />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
-                            <h3 className="text-sm font-bold text-[#18352D]">
+                            <h3 className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                               Scanner Batch
                             </h3>
                             <span className="rounded-full bg-[#F7F1E4] px-2 py-0.5 text-[9px] font-bold text-[#8A6A28]">
@@ -1504,7 +1552,7 @@ export default function BarangMasukPage() {
                           onChange={(e) =>
                             setBatchScanTarget(e.target.value)
                           }
-                          className="h-10 w-full rounded-xl border border-[#D5E5DC] bg-white px-3 text-sm font-medium text-gray-700 outline-none focus:border-[#497F70]"
+                          className="h-10 w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3 text-sm font-medium text-gray-700 outline-none focus:border-[var(--erp-tone-7a4e73)]"
                         >
                           <option value="">Pilih barang / batch</option>
                           {batchTargets.map((row) => (
@@ -1522,7 +1570,7 @@ export default function BarangMasukPage() {
                       </div>
 
                       {batchScanMessage && (
-                        <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#CDE1D8] bg-[#F0F8F4] px-3.5 py-3 text-xs font-semibold text-[#35564C]">
+                        <div className="mt-3 flex items-start gap-2 rounded-xl border border-[var(--erp-tone-d8d2dc)] bg-[var(--erp-panel-tone-f4f3f5)] px-3.5 py-3 text-xs font-semibold text-[var(--erp-arb-473b50)]">
                           <CheckCircle2 size={15} className="mt-0.5 shrink-0" />
                           <span>{batchScanMessage}</span>
                         </div>
@@ -1537,7 +1585,7 @@ export default function BarangMasukPage() {
               <div className="p-5 md:p-6">
                 <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h3 className="font-bold text-[#18352D]">
+                    <h3 className="font-bold text-[var(--erp-arb-281d30)]">
                       Detail Barang
                     </h3>
                     <p className="mt-1 text-xs text-gray-400">
@@ -1552,40 +1600,40 @@ export default function BarangMasukPage() {
                         {totalBatch} batch tambahan
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3EF] px-3 py-1.5 text-[11px] font-semibold text-[#497F70]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-[11px] font-semibold text-[var(--erp-legacy-7a4e73)]">
                       <Package size={13} />
                       {totalItem} item
                     </span>
                   </div>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-[#E1E9E5]">
+                <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e5e3e7)]">
                   <div className="overflow-x-auto">
                     <table className="min-w-[1280px] w-full text-sm">
-                      <thead className="bg-[#F5F8F6]">
-                        <tr className="border-b border-[#E3EBE7]">
-                          <th className="w-14 px-4 py-3.5 text-center text-[11px] font-bold uppercase tracking-wide text-[#668177]">
+                      <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
+                        <tr className="border-b border-[var(--erp-tone-e7e5e9)]">
+                          <th className="w-14 px-4 py-3.5 text-center text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                             No
                           </th>
-                          <th className="px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wide text-[#668177]">
+                          <th className="px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                             Barang
                           </th>
-                          <th className="w-28 px-4 py-3.5 text-right text-[11px] font-bold uppercase tracking-wide text-[#668177]">
+                          <th className="w-28 px-4 py-3.5 text-right text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                             Qty PO
                           </th>
-                          <th className="w-32 px-4 py-3.5 text-right text-[11px] font-bold uppercase tracking-wide text-[#668177]">
+                          <th className="w-32 px-4 py-3.5 text-right text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                             Diterima
                           </th>
-                          <th className="w-36 px-4 py-3.5 text-center text-[11px] font-bold uppercase tracking-wide text-[#668177]">
+                          <th className="w-36 px-4 py-3.5 text-center text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                             Qty Terima
                           </th>
-                          <th className="w-64 px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wide text-[#668177]">
+                          <th className="w-64 px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                             Batch Number
                           </th>
-                          <th className="w-56 px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wide text-[#668177]">
+                          <th className="w-56 px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                             Expired Date
                           </th>
-                          <th className="w-48 px-4 py-3.5 text-center text-[11px] font-bold uppercase tracking-wide text-[#668177]">
+                          <th className="w-48 px-4 py-3.5 text-center text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                             Aksi
                           </th>
                         </tr>
@@ -1615,20 +1663,20 @@ export default function BarangMasukPage() {
                           return (
                             <tr
                               key={row.rowId}
-                              className={`border-b border-[#EDF2EF] transition ${
+                              className={`border-b border-[var(--erp-tone-f0eef1)] transition ${
                                 row.isBatchRow
-                                  ? "bg-[#F2F8F5]"
+                                  ? "bg-[var(--erp-panel-tone-f5f4f6)]"
                                   : isScanned
-                                  ? "bg-[#FBFDFC]"
-                                  : "bg-white"
-                              } hover:bg-[#F8FBF9]`}
+                                  ? "bg-[#FCFCFC]"
+                                  : "bg-card"
+                              } hover:bg-[var(--erp-panel-tone-faf9fa)]`}
                             >
                               <td className="px-4 py-4 text-center align-top">
                                 <span
                                   className={`inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold ${
                                     row.isBatchRow
-                                      ? "bg-[#E2F0EA] text-[#497F70]"
-                                      : "bg-[#F1F4F2] text-gray-500"
+                                      ? "bg-[var(--erp-panel-tone-e9e6ec)] text-[var(--erp-legacy-7a4e73)]"
+                                      : "bg-[var(--erp-panel-tone-f3f2f3)] text-gray-500"
                                   }`}
                                 >
                                   {index + 1}
@@ -1638,23 +1686,23 @@ export default function BarangMasukPage() {
                               <td className="px-4 py-4 align-top">
                                 <div className={`flex items-start gap-3 ${row.isBatchRow ? "pl-5" : ""}`}>
                                   {row.isBatchRow && (
-                                    <div className="mt-1 text-[#497F70]">↳</div>
+                                    <div className="mt-1 text-[var(--erp-legacy-7a4e73)]">↳</div>
                                   )}
 
                                   {!row.isBatchRow && isScanned && (
-                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#497F70] text-white">
+                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--erp-tone-7a4e73)] text-white">
                                       <CheckCircle2 size={17} />
                                     </div>
                                   )}
 
                                   {!row.isBatchRow && !isScanned && (
-                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F0F3F1] text-gray-400">
+                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--erp-panel-tone-f2f1f2)] text-gray-400">
                                       <Package size={16} />
                                     </div>
                                   )}
 
                                   <div className="min-w-0">
-                                    <p className="font-bold text-[#18352D]">
+                                    <p className="font-bold text-[var(--erp-arb-281d30)]">
                                       {row.name}
                                     </p>
 
@@ -1668,15 +1716,15 @@ export default function BarangMasukPage() {
                                     )}
 
                                     {row.isBatchRow && (
-                                      <p className="mt-1 text-[11px] font-medium text-[#668177]">
+                                      <p className="mt-1 text-[11px] font-medium text-[var(--erp-arb-7e697b)]">
                                         Batch tambahan
                                       </p>
                                     )}
 
                                     {!row.isBatchRow && (
-                                      <div className="mt-2 h-1 w-28 overflow-hidden rounded-full bg-[#E8EEEB]">
+                                      <div className="mt-2 h-1 w-28 overflow-hidden rounded-full bg-[var(--erp-panel-tone-ebe9ed)]">
                                         <div
-                                          className="h-full rounded-full bg-[#497F70] transition-all"
+                                          className="h-full rounded-full bg-[var(--erp-tone-7a4e73)] transition-all"
                                           style={{ width: `${rowProgress}%` }}
                                         />
                                       </div>
@@ -1720,7 +1768,7 @@ export default function BarangMasukPage() {
                               <td className="px-4 py-4 text-center align-top">
                                 <div className="flex flex-col items-center">
                                   <div className={`relative rounded-xl transition ${
-                                    isScanned ? "ring-2 ring-[#497F70]/10" : ""
+                                    isScanned ? "ring-2 ring-[var(--erp-legacy-7a4e73)]/10" : ""
                                   }`}>
                                     <input
                                       type="number"
@@ -1730,7 +1778,7 @@ export default function BarangMasukPage() {
                                       onChange={(e) =>
                                         updateQty(index, e.target.value)
                                       }
-                                      className="h-11 w-28 rounded-xl border border-[#AFCBC0] bg-white px-3 text-center text-sm font-bold text-[#18352D] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                                      className="h-11 w-28 rounded-xl border border-[#AFCBC0] bg-card px-3 text-center text-sm font-bold text-[var(--erp-arb-281d30)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                                     />
                                   </div>
 
@@ -1742,12 +1790,12 @@ export default function BarangMasukPage() {
                                     <span>•</span>
                                     <span>
                                       Sisa{" "}
-                                      <b className="text-[#497F70]">{remaining}</b>
+                                      <b className="text-[var(--erp-legacy-7a4e73)]">{remaining}</b>
                                     </span>
                                   </div>
 
                                   {!row.isBatchRow && (
-                                    <span className="mt-1 text-[9px] font-semibold text-[#497F70]">
+                                    <span className="mt-1 text-[9px] font-semibold text-[var(--erp-legacy-7a4e73)]">
                                       OTOMATIS DARI PO
                                     </span>
                                   )}
@@ -1761,7 +1809,7 @@ export default function BarangMasukPage() {
                                   <div className="relative">
                                     <Barcode
                                       size={16}
-                                      className="absolute left-3 top-3.5 text-[#497F70]"
+                                      className="absolute left-3 top-3.5 text-[var(--erp-legacy-7a4e73)]"
                                     />
                                     <input
                                       type="text"
@@ -1770,11 +1818,11 @@ export default function BarangMasukPage() {
                                         updateBatch(index, e.target.value)
                                       }
                                       placeholder="BATCH-001"
-                                      className="h-11 w-full rounded-xl border border-[#D5E5DC] bg-white pl-9 pr-3 text-sm font-medium text-gray-700 outline-none focus:border-[#497F70]"
+                                      className="h-11 w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card pl-9 pr-3 text-sm font-medium text-gray-700 outline-none focus:border-[var(--erp-tone-7a4e73)]"
                                     />
                                   </div>
                                 ) : (
-                                  <div className="flex items-center gap-2 rounded-xl bg-[#F7F9F8] px-3 py-3 text-xs text-gray-400">
+                                  <div className="flex items-center gap-2 rounded-xl bg-[var(--erp-panel-tone-f8f7f9)] px-3 py-3 text-xs text-gray-400">
                                     <Barcode size={15} />
                                     Tidak menggunakan batch
                                   </div>
@@ -1788,7 +1836,7 @@ export default function BarangMasukPage() {
                                   <div className="relative">
                                     <CalendarDays
                                       size={16}
-                                      className="absolute left-3 top-3.5 text-[#497F70]"
+                                      className="absolute left-3 top-3.5 text-[var(--erp-legacy-7a4e73)]"
                                     />
                                     <input
                                       type="date"
@@ -1796,11 +1844,11 @@ export default function BarangMasukPage() {
                                       onChange={(e) =>
                                         updateExpired(index, e.target.value)
                                       }
-                                      className="h-11 w-full rounded-xl border border-[#D5E5DC] bg-white pl-9 pr-3 text-sm font-medium text-gray-700 outline-none focus:border-[#497F70]"
+                                      className="h-11 w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card pl-9 pr-3 text-sm font-medium text-gray-700 outline-none focus:border-[var(--erp-tone-7a4e73)]"
                                     />
                                   </div>
                                 ) : (
-                                  <div className="flex items-center gap-2 rounded-xl bg-[#F7F9F8] px-3 py-3 text-xs text-gray-400">
+                                  <div className="flex items-center gap-2 rounded-xl bg-[var(--erp-panel-tone-f8f7f9)] px-3 py-3 text-xs text-gray-400">
                                     <CalendarDays size={15} />
                                     Tidak menggunakan expired
                                   </div>
@@ -1815,7 +1863,7 @@ export default function BarangMasukPage() {
                                     <button
                                       type="button"
                                       onClick={() => addBatch(index)}
-                                      className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#497F70] px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#3E6F62]"
+                                      className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--erp-tone-7a4e73)] px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-584766)]"
                                     >
                                       <Plus size={14} />
                                       Batch
@@ -1842,18 +1890,18 @@ export default function BarangMasukPage() {
                       </tbody>
 
                       <tfoot>
-                        <tr className="bg-[#F5F8F6]">
+                        <tr className="bg-[var(--erp-panel-tone-f7f6f7)]">
                           <td colSpan={4} className="px-4 py-5 text-right">
-                            <div className="text-xs font-semibold uppercase tracking-wide text-[#668177]">
+                            <div className="text-xs font-semibold uppercase tracking-wide text-[var(--erp-arb-7e697b)]">
                               Total Qty Penerimaan
                             </div>
                           </td>
                           <td className="px-4 py-5 text-center">
-                            <div className="inline-flex min-w-[90px] flex-col items-center rounded-xl bg-white px-4 py-2 shadow-sm ring-1 ring-[#E0E9E4]">
-                              <span className="text-xl font-bold text-[#18352D]">
+                            <div className="inline-flex min-w-[90px] flex-col items-center rounded-xl bg-card px-4 py-2 shadow-sm ring-1 ring-[var(--erp-tone-e5e2e7)]">
+                              <span className="text-xl font-bold text-[var(--erp-arb-281d30)]">
                                 {totalReceive.toLocaleString("id-ID")}
                               </span>
-                              <span className="text-[9px] font-bold uppercase tracking-wide text-[#497F70]">
+                              <span className="text-[9px] font-bold uppercase tracking-wide text-[var(--erp-legacy-7a4e73)]">
                                 Qty
                               </span>
                             </div>
@@ -1890,13 +1938,13 @@ export default function BarangMasukPage() {
 
                 {/* ACTION BAR */}
 
-                <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-[#E1E9E5] bg-[#FBFCFB] p-4 md:flex-row md:items-center md:justify-between">
+                <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-[var(--erp-tone-e5e3e7)] bg-[#FBFCFB] p-4 md:flex-row md:items-center md:justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                       <ShieldCheck size={19} />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#35564C]">
+                      <p className="text-xs font-bold text-[var(--erp-arb-473b50)]">
                         Validasi penerimaan aktif
                       </p>
                       <p className="mt-0.5 text-[11px] text-gray-400">
@@ -1910,7 +1958,7 @@ export default function BarangMasukPage() {
                       type="button"
                       onClick={resetForm}
                       disabled={receiving}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-5 text-sm font-semibold text-gray-600 transition hover:bg-[#F4F7F5] disabled:opacity-50"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-5 text-sm font-semibold text-gray-600 transition hover:bg-[var(--erp-panel-tone-f6f5f6)] disabled:opacity-50"
                     >
                       <X size={16} />
                       Batal
@@ -1924,7 +1972,7 @@ export default function BarangMasukPage() {
                         totalReceive <= 0 ||
                         !invoiceNumber.trim()
                       }
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#497F70] px-6 text-sm font-bold text-white shadow-[0_6px_18px_rgba(73,127,112,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#3E6F62] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-6 text-sm font-bold text-white shadow-[0_6px_18px_rgba(73,127,112,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[var(--erp-tone-584766)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
                     >
                       {receiving ? (
                         <>
@@ -1952,10 +2000,10 @@ export default function BarangMasukPage() {
       ===================================================== */}
 
       {showBarangScanner && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#102720]/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl overflow-hidden rounded-[24px] border border-white/10 bg-white shadow-[0_25px_80px_rgba(0,0,0,0.30)]">
-            <div className="relative overflow-hidden bg-[#18352D] px-5 py-5 text-white">
-              <div className="absolute -right-10 -top-14 h-36 w-36 rounded-full bg-[#497F70]/30 blur-2xl" />
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[var(--erp-tone-1c1522)]/75 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-xl overflow-hidden rounded-[24px] border border-white/10 bg-card shadow-[0_25px_80px_rgba(0,0,0,0.30)]">
+            <div className="relative overflow-hidden bg-[var(--erp-tone-281d30)] px-5 py-5 text-white">
+              <div className="absolute -right-10 -top-14 h-36 w-36 rounded-full bg-[var(--erp-tone-7a4e73)]/30 blur-2xl" />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
@@ -1979,8 +2027,8 @@ export default function BarangMasukPage() {
             </div>
 
             <div className="p-5 md:p-6">
-              <div className="mb-4 rounded-xl border border-[#E2EAE6] bg-[#F8FAF9] p-3.5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#497F70]">
+              <div className="mb-4 rounded-xl border border-[var(--erp-tone-e6e4e8)] bg-[var(--erp-panel-tone-f9f8fa)] p-3.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
                   <ScanLine size={15} />
                   <span>PO {selected?.number}</span>
                 </div>
@@ -1989,7 +2037,7 @@ export default function BarangMasukPage() {
               <BarcodeInputScanner onScan={handleBarangScan} />
 
               {barangScanMessage && (
-                <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#CDE1D8] bg-[#F0F8F4] px-4 py-3 text-xs font-semibold text-[#35564C]">
+                <div className="mt-4 flex items-start gap-2 rounded-xl border border-[var(--erp-tone-d8d2dc)] bg-[var(--erp-panel-tone-f4f3f5)] px-4 py-3 text-xs font-semibold text-[var(--erp-arb-473b50)]">
                   <CheckCircle2 size={15} className="mt-0.5 shrink-0" />
                   <span>{barangScanMessage}</span>
                 </div>
@@ -1998,7 +2046,7 @@ export default function BarangMasukPage() {
               <button
                 type="button"
                 onClick={() => setShowBarangScanner(false)}
-                className="mt-5 h-11 w-full rounded-xl border border-[#DDE5E1] bg-white text-sm font-semibold text-gray-600 hover:bg-[#F5F8F6]"
+                className="mt-5 h-11 w-full rounded-xl border border-[var(--erp-tone-e1dfe3)] bg-card text-sm font-semibold text-gray-600 hover:bg-[var(--erp-panel-tone-f7f6f7)]"
               >
                 Selesai
               </button>
@@ -2012,10 +2060,10 @@ export default function BarangMasukPage() {
       ===================================================== */}
 
       {showBatchScanner && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#102720]/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl overflow-hidden rounded-[24px] border border-white/10 bg-white shadow-[0_25px_80px_rgba(0,0,0,0.30)]">
-            <div className="relative overflow-hidden bg-[#18352D] px-5 py-5 text-white">
-              <div className="absolute -right-10 -top-14 h-36 w-36 rounded-full bg-[#497F70]/30 blur-2xl" />
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[var(--erp-tone-1c1522)]/75 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-xl overflow-hidden rounded-[24px] border border-white/10 bg-card shadow-[0_25px_80px_rgba(0,0,0,0.30)]">
+            <div className="relative overflow-hidden bg-[var(--erp-tone-281d30)] px-5 py-5 text-white">
+              <div className="absolute -right-10 -top-14 h-36 w-36 rounded-full bg-[var(--erp-tone-7a4e73)]/30 blur-2xl" />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
@@ -2041,7 +2089,7 @@ export default function BarangMasukPage() {
             <div className="space-y-5 p-5 md:p-6">
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <label className="text-xs font-bold uppercase tracking-wide text-[#35564C]">
+                  <label className="text-xs font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                     Target Batch
                   </label>
                   <span className="text-[10px] font-medium text-gray-400">
@@ -2054,7 +2102,7 @@ export default function BarangMasukPage() {
                   onChange={(e) =>
                     setBatchScanTarget(e.target.value)
                   }
-                  className="h-12 w-full rounded-xl border border-[#D5E5DC] bg-white px-4 text-sm font-medium text-gray-700 outline-none focus:border-[#497F70]"
+                  className="h-12 w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 text-sm font-medium text-gray-700 outline-none focus:border-[var(--erp-tone-7a4e73)]"
                 >
                   <option value="">Pilih barang / batch</option>
                   {batchTargets.map((row) => (
@@ -2071,12 +2119,12 @@ export default function BarangMasukPage() {
                 </select>
               </div>
 
-              <div className="rounded-2xl border border-[#E3EBE7] bg-[#FBFCFB] p-4">
+              <div className="rounded-2xl border border-[var(--erp-tone-e7e5e9)] bg-[#FBFCFB] p-4">
                 <BarcodeInputScanner onScan={handleBatchScan} />
               </div>
 
               {batchScanMessage && (
-                <div className="flex items-start gap-2 rounded-xl border border-[#CDE1D8] bg-[#F0F8F4] px-4 py-3 text-xs font-semibold text-[#35564C]">
+                <div className="flex items-start gap-2 rounded-xl border border-[var(--erp-tone-d8d2dc)] bg-[var(--erp-panel-tone-f4f3f5)] px-4 py-3 text-xs font-semibold text-[var(--erp-arb-473b50)]">
                   <CheckCircle2 size={15} className="mt-0.5 shrink-0" />
                   <span>{batchScanMessage}</span>
                 </div>
@@ -2085,7 +2133,7 @@ export default function BarangMasukPage() {
               <button
                 type="button"
                 onClick={() => setShowBatchScanner(false)}
-                className="h-11 w-full rounded-xl border border-[#DDE5E1] bg-white text-sm font-semibold text-gray-600 hover:bg-[#F5F8F6]"
+                className="h-11 w-full rounded-xl border border-[var(--erp-tone-e1dfe3)] bg-card text-sm font-semibold text-gray-600 hover:bg-[var(--erp-panel-tone-f7f6f7)]"
               >
                 Selesai
               </button>
@@ -2098,25 +2146,25 @@ export default function BarangMasukPage() {
       <style jsx global>{`
         @media (prefers-color-scheme: dark) {
           .mgb-barang-masuk-page {
-            background: #071a14 !important;
-            color: #e5f2ec !important;
+            background: var(--erp-legacy-110d14) !important;
+            color: var(--erp-legacy-ece9ee) !important;
             color-scheme: dark;
           }
 
           /* Surface utama, kartu, panel, modal, field, dan area tabel. */
-          .mgb-barang-masuk-page [class*="bg-white"],
+          .mgb-barang-masuk-page [class*="bg-card"],
           .mgb-barang-masuk-page [class*="bg-[#F"],
           .mgb-barang-masuk-page [class*="bg-[#E"],
           .mgb-barang-masuk-page [class*="bg-[#D"],
           .mgb-barang-masuk-page [class*="bg-gray-50"],
           .mgb-barang-masuk-page [class*="bg-gray-100"] {
-            background-color: #10271f !important;
+            background-color: var(--erp-legacy-1c1522) !important;
           }
 
           /* Elemen aksen utama tetap emerald, bukan berubah menjadi abu-abu. */
-          .mgb-barang-masuk-page [class*="bg-[#497F70]"],
-          .mgb-barang-masuk-page [class*="bg-[#18352D]"] {
-            background-color: #183d31 !important;
+          .mgb-barang-masuk-page [class*="bg-[var(--erp-tone-7a4e73)]"],
+          .mgb-barang-masuk-page [class*="bg-[var(--erp-tone-281d30)]"] {
+            background-color: var(--erp-legacy-2c2035) !important;
           }
 
           /* Transparansi pada header gelap tetap transparan. */
@@ -2127,14 +2175,14 @@ export default function BarangMasukPage() {
           .mgb-barang-masuk-page [class*="border-[#"],
           .mgb-barang-masuk-page [class*="border-gray-"],
           .mgb-barang-masuk-page [class*="border-amber-200"] {
-            border-color: #29483b !important;
+            border-color: var(--erp-legacy-3a2e43) !important;
           }
 
-          .mgb-barang-masuk-page [class*="text-[#18352D]"],
-          .mgb-barang-masuk-page [class*="text-[#35564C]"],
-          .mgb-barang-masuk-page [class*="text-[#497F70]"],
+          .mgb-barang-masuk-page [class*="text-[var(--erp-arb-281d30)]"],
+          .mgb-barang-masuk-page [class*="text-[var(--erp-arb-473b50)]"],
+          .mgb-barang-masuk-page [class*="text-[var(--erp-legacy-7a4e73)]"],
           .mgb-barang-masuk-page [class*="text-[#607E4D]"],
-          .mgb-barang-masuk-page [class*="text-[#668177]"],
+          .mgb-barang-masuk-page [class*="text-[var(--erp-arb-7e697b)]"],
           .mgb-barang-masuk-page [class*="text-gray-700"],
           .mgb-barang-masuk-page [class*="text-gray-600"],
           .mgb-barang-masuk-page [class*="text-gray-500"],
@@ -2142,18 +2190,18 @@ export default function BarangMasukPage() {
             color: #b7cec3 !important;
           }
 
-          .mgb-barang-masuk-page [class*="text-[#18352D]"],
-          .mgb-barang-masuk-page [class*="text-[#35564C]"] {
-            color: #e3f1e9 !important;
+          .mgb-barang-masuk-page [class*="text-[var(--erp-arb-281d30)]"],
+          .mgb-barang-masuk-page [class*="text-[var(--erp-arb-473b50)]"] {
+            color: var(--erp-legacy-eae7ed) !important;
           }
 
           /* Input, select, date, dan textarea harus terbaca di tema gelap. */
           .mgb-barang-masuk-page input,
           .mgb-barang-masuk-page select,
           .mgb-barang-masuk-page textarea {
-            background-color: #0a2119 !important;
-            color: #e5f2ec !important;
-            border-color: #355b49 !important;
+            background-color: var(--erp-legacy-16101b) !important;
+            color: var(--erp-legacy-ece9ee) !important;
+            border-color: var(--erp-legacy-493c54) !important;
             color-scheme: dark;
           }
 
@@ -2164,8 +2212,8 @@ export default function BarangMasukPage() {
           }
 
           .mgb-barang-masuk-page option {
-            background: #10271f;
-            color: #e5f2ec;
+            background: var(--erp-legacy-1c1522);
+            color: var(--erp-legacy-ece9ee);
           }
 
           /* Hover dan baris tabel. */
@@ -2177,12 +2225,12 @@ export default function BarangMasukPage() {
           .mgb-barang-masuk-page tr,
           .mgb-barang-masuk-page thead,
           .mgb-barang-masuk-page tfoot {
-            border-color: #29483b !important;
+            border-color: var(--erp-legacy-3a2e43) !important;
           }
 
           .mgb-barang-masuk-page [class*="border-b"],
           .mgb-barang-masuk-page [class*="border-t"] {
-            border-color: #29483b !important;
+            border-color: var(--erp-legacy-3a2e43) !important;
           }
 
           /* Peringatan batch dan tombol hapus tetap memiliki penanda warna. */
@@ -2213,7 +2261,7 @@ export default function BarangMasukPage() {
           /* Placeholder skeleton dan indikator nonaktif. */
           .mgb-barang-masuk-page [class*="bg-gray-200"],
           .mgb-barang-masuk-page [class*="bg-gray-100"] {
-            background-color: #294238 !important;
+            background-color: var(--erp-legacy-362d3e) !important;
           }
           .mgb-barang-masuk-page [class*="text-gray-300"] {
             color: #789488 !important;

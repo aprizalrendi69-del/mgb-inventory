@@ -74,7 +74,7 @@ useEffect(() => {
         }
       `}</style>
 
-      <div className="max-w-5xl mx-auto bg-white p-10">
+      <div className="max-w-5xl mx-auto bg-card p-10">
 
         <div className="flex justify-between items-start mb-10">
 

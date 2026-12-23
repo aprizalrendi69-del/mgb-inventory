@@ -193,7 +193,7 @@ export default function OutletStockOpnameApprovalPage() {
   function typeClass(type: string) {
     switch (String(type || "").toUpperCase()) {
       case "MONTHLY":
-        return "bg-[#EAF3EF] text-[#497F70]";
+        return "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]";
 
       case "WEEKLY":
         return "bg-gray-100 text-gray-600";
@@ -427,13 +427,13 @@ export default function OutletStockOpnameApprovalPage() {
   function statusClass(status: string) {
     switch (String(status).toUpperCase()) {
       case "APPROVED":
-        return "bg-[#E8F4EC] text-[#2F7A4F]";
+        return "bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-arb-574069)]";
 
       case "COUNTING":
         return "bg-[#FFF4DD] text-[#9A6A18]";
 
       case "COMPLETED":
-        return "bg-[#EAF3EF] text-[#497F70]";
+        return "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]";
 
       default:
         return "bg-gray-100 text-gray-600";
@@ -1488,7 +1488,7 @@ export default function OutletStockOpnameApprovalPage() {
   // =====================================================
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
 
       {/* HEADER */}
 
@@ -1496,13 +1496,13 @@ export default function OutletStockOpnameApprovalPage() {
 
         <div className="flex items-center gap-3">
 
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#497F70] text-white shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
             <ClipboardCheck size={23} />
           </div>
 
           <div>
 
-            <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
               Approval Stock Opname
             </h1>
 
@@ -1512,7 +1512,7 @@ export default function OutletStockOpnameApprovalPage() {
 
             {isOutletAdmin &&
               outlet && (
-                <p className="mt-1 text-xs font-semibold text-[#497F70]">
+                <p className="mt-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
                   Outlet:{" "}
                   {outlet.code} -{" "}
                   {outlet.name}
@@ -1520,13 +1520,13 @@ export default function OutletStockOpnameApprovalPage() {
               )}
 
             {isAdminPusat && (
-              <p className="mt-1 text-xs font-semibold text-[#497F70]">
+              <p className="mt-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
                 Admin Pusat
               </p>
             )}
 
             {isManager && (
-              <p className="mt-1 text-xs font-semibold text-[#497F70]">
+              <p className="mt-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
                 Manager — Read Only
               </p>
             )}
@@ -1548,15 +1548,15 @@ export default function OutletStockOpnameApprovalPage() {
             gap-2
             rounded-xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             px-4
             py-2.5
             text-sm
             font-semibold
-            text-[#35564C]
+            text-[var(--erp-arb-473b50)]
             shadow-sm
-            hover:bg-[#F5F8F6]
+            hover:bg-[var(--erp-panel-tone-f7f6f7)]
             disabled:opacity-50
           "
         >
@@ -1578,19 +1578,19 @@ export default function OutletStockOpnameApprovalPage() {
 
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
             Total Opname
           </p>
 
-          <p className="mt-2 text-2xl font-bold text-[#18352D]">
+          <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-281d30)]">
             {formatNumber(
               totalOpname
             )}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
 
           <div className="flex items-center justify-between">
 
@@ -1617,7 +1617,7 @@ export default function OutletStockOpnameApprovalPage() {
 
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
 
           <div className="flex items-center justify-between">
 
@@ -1627,7 +1627,7 @@ export default function OutletStockOpnameApprovalPage() {
                 Sudah Approved
               </p>
 
-              <p className="mt-2 text-2xl font-bold text-[#2F7A4F]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-574069)]">
                 {formatNumber(
                   totalApproved
                 )}
@@ -1637,7 +1637,7 @@ export default function OutletStockOpnameApprovalPage() {
 
             <CheckCircle2
               size={21}
-              className="text-[#2F7A4F]"
+              className="text-[var(--erp-arb-574069)]"
             />
 
           </div>
@@ -1648,11 +1648,11 @@ export default function OutletStockOpnameApprovalPage() {
 
       {/* TABLE */}
 
-      <div className="overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
         {/* TOOLBAR */}
 
-        <div className="border-b border-[#E5ECE9] px-5 py-4 md:px-6">
+        <div className="border-b border-[var(--erp-tone-e9e7ea)] px-5 py-4 md:px-6">
 
           <div className="flex flex-col gap-4">
 
@@ -1660,7 +1660,7 @@ export default function OutletStockOpnameApprovalPage() {
 
               <div>
 
-                <h2 className="font-semibold text-[#18352D]">
+                <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
                   Daftar Stock Opname
                 </h2>
 
@@ -1693,14 +1693,14 @@ export default function OutletStockOpnameApprovalPage() {
                     w-full
                     rounded-xl
                     border
-                    border-[#D5E5DC]
-                    bg-[#FAFCFB]
+                    border-[var(--erp-tone-ddd9e1)]
+                    bg-[#FBFBFB]
                     py-2.5
                     pl-9
                     pr-4
                     text-sm
                     outline-none
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                   "
                 />
 
@@ -1712,20 +1712,20 @@ export default function OutletStockOpnameApprovalPage() {
 
             {(isAdminPusat ||
               isManager) && (
-              <div className="rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4">
+              <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] p-4">
 
                 <div className="mb-3 flex items-center gap-2">
 
                   <CalendarDays
                     size={16}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
-                  <span className="text-sm font-semibold text-[#35564C]">
+                  <span className="text-sm font-semibold text-[var(--erp-arb-473b50)]">
                     Filter Stock Opname
                   </span>
 
-                  <span className="rounded-full bg-[#EAF3EF] px-2 py-0.5 text-[10px] font-bold text-[#497F70]">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2 py-0.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                     {isAdminPusat
                       ? "ADMIN PUSAT"
                       : "MANAGER"}
@@ -1756,14 +1756,14 @@ export default function OutletStockOpnameApprovalPage() {
                         w-full
                         rounded-xl
                         border
-                        border-[#D5E5DC]
-                        bg-white
+                        border-[var(--erp-tone-ddd9e1)]
+                        bg-card
                         px-3
                         py-2.5
                         text-sm
-                        text-[#35564C]
+                        text-[var(--erp-arb-473b50)]
                         outline-none
-                        focus:border-[#497F70]
+                        focus:border-[var(--erp-tone-7a4e73)]
                       "
                     >
 
@@ -1812,14 +1812,14 @@ export default function OutletStockOpnameApprovalPage() {
                         w-full
                         rounded-xl
                         border
-                        border-[#D5E5DC]
-                        bg-white
+                        border-[var(--erp-tone-ddd9e1)]
+                        bg-card
                         px-3
                         py-2.5
                         text-sm
-                        text-[#35564C]
+                        text-[var(--erp-arb-473b50)]
                         outline-none
-                        focus:border-[#497F70]
+                        focus:border-[var(--erp-tone-7a4e73)]
                       "
                     />
 
@@ -1845,14 +1845,14 @@ export default function OutletStockOpnameApprovalPage() {
                         w-full
                         rounded-xl
                         border
-                        border-[#D5E5DC]
-                        bg-white
+                        border-[var(--erp-tone-ddd9e1)]
+                        bg-card
                         px-3
                         py-2.5
                         text-sm
-                        text-[#35564C]
+                        text-[var(--erp-arb-473b50)]
                         outline-none
-                        focus:border-[#497F70]
+                        focus:border-[var(--erp-tone-7a4e73)]
                       "
                     />
 
@@ -1879,14 +1879,14 @@ export default function OutletStockOpnameApprovalPage() {
                         w-full
                         rounded-xl
                         border
-                        border-[#D5E5DC]
-                        bg-white
+                        border-[var(--erp-tone-ddd9e1)]
+                        bg-card
                         px-3
                         py-2.5
                         text-sm
-                        text-[#35564C]
+                        text-[var(--erp-arb-473b50)]
                         outline-none
-                        focus:border-[#497F70]
+                        focus:border-[var(--erp-tone-7a4e73)]
                       "
                     >
 
@@ -1919,13 +1919,13 @@ export default function OutletStockOpnameApprovalPage() {
                       className="
                         flex-1
                         rounded-xl
-                        bg-[#497F70]
+                        bg-[var(--erp-tone-7a4e73)]
                         px-4
                         py-2.5
                         text-sm
                         font-semibold
                         text-white
-                        hover:bg-[#3F7063]
+                        hover:bg-[var(--erp-tone-6b4465)]
                         disabled:opacity-50
                       "
                     >
@@ -1941,14 +1941,14 @@ export default function OutletStockOpnameApprovalPage() {
                       className="
                         rounded-xl
                         border
-                        border-[#D5E5DC]
-                        bg-white
+                        border-[var(--erp-tone-ddd9e1)]
+                        bg-card
                         px-4
                         py-2.5
                         text-sm
                         font-semibold
-                        text-[#35564C]
-                        hover:bg-[#F5F8F6]
+                        text-[var(--erp-arb-473b50)]
+                        hover:bg-[var(--erp-panel-tone-f7f6f7)]
                         disabled:opacity-50
                       "
                     >
@@ -1972,47 +1972,47 @@ export default function OutletStockOpnameApprovalPage() {
 
           <table className="min-w-[1200px] w-full text-sm">
 
-            <thead className="bg-[#F5F8F6]">
+            <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
-              <tr className="border-b border-[#E5ECE9]">
+              <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Tanggal
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Nomor Opname
                 </th>
 
-                <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                   Jenis
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Outlet
                 </th>
 
-                <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                   Barang
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Sistem
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Fisik
                 </th>
 
-                <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                   Selisih
                 </th>
 
-                <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                   Status
                 </th>
 
-                <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                   Aksi
                 </th>
 
@@ -2033,7 +2033,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                     <RefreshCw
                       size={20}
-                      className="mx-auto mb-2 animate-spin text-[#497F70]"
+                      className="mx-auto mb-2 animate-spin text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <p className="text-sm text-gray-500">
@@ -2113,15 +2113,15 @@ export default function OutletStockOpnameApprovalPage() {
                         }
                         className="
                           border-b
-                          border-[#EDF2EF]
-                          hover:bg-[#FAFCFB]
+                          border-[var(--erp-tone-f0eef1)]
+                          hover:bg-[#FBFBFB]
                         "
                       >
 
                         {/* TANGGAL */}
 
                         <td className="px-5 py-4 align-top">
-                          <span className="text-[#35564C]">
+                          <span className="text-[var(--erp-arb-473b50)]">
                             {formatDate(
                               opname.date
                             )}
@@ -2132,7 +2132,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                         <td className="px-5 py-4 align-top">
 
-                          <div className="font-semibold text-[#18352D]">
+                          <div className="font-semibold text-[var(--erp-arb-281d30)]">
                             {opname.code}
                           </div>
 
@@ -2174,7 +2174,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                         <td className="px-5 py-4 align-top">
 
-                          <div className="font-semibold text-[#18352D]">
+                          <div className="font-semibold text-[var(--erp-arb-281d30)]">
                             {
                               opname
                                 .outlet
@@ -2196,7 +2196,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                         <td className="px-5 py-4 text-center align-top">
 
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#497F70]">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
 
                             <Package
                               size={13}
@@ -2228,7 +2228,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                         <td className="px-5 py-4 text-right align-top">
 
-                          <span className="font-semibold text-[#18352D]">
+                          <span className="font-semibold text-[var(--erp-arb-281d30)]">
                             {formatNumber(
                               physical
                             )}
@@ -2243,7 +2243,7 @@ export default function OutletStockOpnameApprovalPage() {
                           <div
                             className={`font-bold ${
                               difference > 0
-                                ? "text-[#2F7A4F]"
+                                ? "text-[var(--erp-arb-574069)]"
                                 : difference <
                                   0
                                 ? "text-[#C84B4B]"
@@ -2325,7 +2325,7 @@ export default function OutletStockOpnameApprovalPage() {
                               type="button"
                               onClick={() => copyWhatsAppReview(opname)}
                               title="Salin pesan review untuk WhatsApp"
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#BFD6CC] bg-[#F3F8F5] px-3 py-2 text-xs font-semibold text-[#356B55] hover:bg-[#E7F1EB]"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#BFD6CC] bg-[var(--erp-panel-tone-f6f4f7)] px-3 py-2 text-xs font-semibold text-[var(--erp-arb-523e62)] hover:bg-[var(--erp-panel-tone-eceaee)]"
                             >
                               {copiedOpnameId === opname.id ? <Check size={14} /> : <Copy size={14} />}
                               {copiedOpnameId === opname.id ? "Tersalin" : "Pesan WA"}
@@ -2344,14 +2344,14 @@ export default function OutletStockOpnameApprovalPage() {
                                 gap-1.5
                                 rounded-lg
                                 border
-                                border-[#D5E5DC]
-                                bg-white
+                                border-[var(--erp-tone-ddd9e1)]
+                                bg-card
                                 px-3
                                 py-2
                                 text-xs
                                 font-semibold
-                                text-[#35564C]
-                                hover:bg-[#F5F8F6]
+                                text-[var(--erp-arb-473b50)]
+                                hover:bg-[var(--erp-panel-tone-f7f6f7)]
                               "
                             >
 
@@ -2383,13 +2383,13 @@ export default function OutletStockOpnameApprovalPage() {
                                     items-center
                                     gap-1.5
                                     rounded-lg
-                                    bg-[#497F70]
+                                    bg-[var(--erp-tone-7a4e73)]
                                     px-3
                                     py-2
                                     text-xs
                                     font-semibold
                                     text-white
-                                    hover:bg-[#3F7063]
+                                    hover:bg-[var(--erp-tone-6b4465)]
                                     disabled:opacity-50
                                   "
                                 >
@@ -2482,15 +2482,15 @@ export default function OutletStockOpnameApprovalPage() {
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
 
-          <div className="max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-2xl bg-card shadow-2xl">
 
             {/* HEADER */}
 
-            <div className="flex items-center justify-between border-b border-[#E5ECE9] px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[var(--erp-tone-e9e7ea)] px-6 py-5">
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <ClipboardCheck
                     size={19}
                   />
@@ -2500,7 +2500,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                   <div className="flex items-center gap-2">
 
-                    <h2 className="font-bold text-[#18352D]">
+                    <h2 className="font-bold text-[var(--erp-arb-281d30)]">
                       {selected.code}
                     </h2>
 
@@ -2556,7 +2556,7 @@ export default function OutletStockOpnameApprovalPage() {
 
             {/* INFO */}
 
-            <div className="border-b border-[#E5ECE9] bg-[#FAFCFB] px-6 py-4">
+            <div className="border-b border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB] px-6 py-4">
 
               <div className="grid grid-cols-2 gap-4 md:grid-cols-6">
 
@@ -2604,7 +2604,7 @@ export default function OutletStockOpnameApprovalPage() {
                     Outlet
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#18352D]">
+                  <p className="mt-1 text-sm font-semibold text-[var(--erp-arb-281d30)]">
                     {
                       selected
                         .outlet
@@ -2628,7 +2628,7 @@ export default function OutletStockOpnameApprovalPage() {
                     Barang
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#18352D]">
+                  <p className="mt-1 text-sm font-semibold text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       selected
                         .items
@@ -2644,7 +2644,7 @@ export default function OutletStockOpnameApprovalPage() {
                     Sistem
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#18352D]">
+                  <p className="mt-1 text-sm font-semibold text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       getTotalSystem(
                         selected
@@ -2660,7 +2660,7 @@ export default function OutletStockOpnameApprovalPage() {
                     Fisik
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#18352D]">
+                  <p className="mt-1 text-sm font-semibold text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       getTotalPhysical(
                         selected
@@ -2681,11 +2681,11 @@ export default function OutletStockOpnameApprovalPage() {
                       getTotalDifference(
                         selected
                       ) === 0
-                        ? "text-[#2F7A4F]"
+                        ? "text-[var(--erp-arb-574069)]"
                         : getTotalDifference(
                             selected
                           ) > 0
-                        ? "text-[#2F7A4F]"
+                        ? "text-[var(--erp-arb-574069)]"
                         : "text-[#C84B4B]"
                     }`}
                   >
@@ -2712,13 +2712,13 @@ export default function OutletStockOpnameApprovalPage() {
 
             {/* DETAIL FILTER */}
 
-            <div className="border-b border-[#E5ECE9] bg-white px-6 py-4">
+            <div className="border-b border-[var(--erp-tone-e9e7ea)] bg-card px-6 py-4">
 
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
 
                 <div>
 
-                  <p className="text-sm font-bold text-[#18352D]">
+                  <p className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                     Detail Barang
                   </p>
 
@@ -2747,7 +2747,7 @@ export default function OutletStockOpnameApprovalPage() {
                         )
                       }
                       placeholder="Cari kode, nama, kategori..."
-                      className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] py-2.5 pl-9 pr-4 text-sm text-[#35564C] outline-none focus:border-[#497F70]"
+                      className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] py-2.5 pl-9 pr-4 text-sm text-[var(--erp-arb-473b50)] outline-none focus:border-[var(--erp-tone-7a4e73)]"
                     />
 
                   </div>
@@ -2756,7 +2756,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                     <SlidersHorizontal
                       size={15}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#497F70]"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <select
@@ -2768,7 +2768,7 @@ export default function OutletStockOpnameApprovalPage() {
                           e.target.value
                         )
                       }
-                      className="w-full appearance-none rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] py-2.5 pl-9 pr-8 text-sm text-[#35564C] outline-none focus:border-[#497F70]"
+                      className="w-full appearance-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] py-2.5 pl-9 pr-8 text-sm text-[var(--erp-arb-473b50)] outline-none focus:border-[var(--erp-tone-7a4e73)]"
                     >
 
                       <option value="">
@@ -2810,39 +2810,39 @@ export default function OutletStockOpnameApprovalPage() {
 
               <table className="min-w-[1050px] w-full text-sm">
 
-                <thead className="sticky top-0 bg-[#F5F8F6]">
+                <thead className="sticky top-0 bg-[var(--erp-panel-tone-f7f6f7)]">
 
-                  <tr className="border-b border-[#E5ECE9]">
+                  <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                    <th className="px-5 py-3 text-left font-semibold text-[#35564C]">
+                    <th className="px-5 py-3 text-left font-semibold text-[var(--erp-arb-473b50)]">
                       Kode
                     </th>
 
-                    <th className="px-5 py-3 text-left font-semibold text-[#35564C]">
+                    <th className="px-5 py-3 text-left font-semibold text-[var(--erp-arb-473b50)]">
                       Barang
                     </th>
 
-                    <th className="px-5 py-3 text-left font-semibold text-[#35564C]">
+                    <th className="px-5 py-3 text-left font-semibold text-[var(--erp-arb-473b50)]">
                       Kategori
                     </th>
 
-                    <th className="px-5 py-3 text-center font-semibold text-[#35564C]">
+                    <th className="px-5 py-3 text-center font-semibold text-[var(--erp-arb-473b50)]">
                       Satuan
                     </th>
 
-                    <th className="px-5 py-3 text-right font-semibold text-[#35564C]">
+                    <th className="px-5 py-3 text-right font-semibold text-[var(--erp-arb-473b50)]">
                       Sistem
                     </th>
 
-                    <th className="px-5 py-3 text-right font-semibold text-[#35564C]">
+                    <th className="px-5 py-3 text-right font-semibold text-[var(--erp-arb-473b50)]">
                       Fisik
                     </th>
 
-                    <th className="px-5 py-3 text-right font-semibold text-[#35564C]">
+                    <th className="px-5 py-3 text-right font-semibold text-[var(--erp-arb-473b50)]">
                       Selisih
                     </th>
 
-                    <th className="px-5 py-3 text-left font-semibold text-[#35564C]">
+                    <th className="px-5 py-3 text-left font-semibold text-[var(--erp-arb-473b50)]">
                       Catatan
                     </th>
 
@@ -2882,12 +2882,12 @@ export default function OutletStockOpnameApprovalPage() {
                           key={
                             detailKey
                           }
-                          className="border-b border-[#EDF2EF]"
+                          className="border-b border-[var(--erp-tone-f0eef1)]"
                         >
 
                           <td className="px-5 py-3">
 
-                            <span className="font-semibold text-[#35564C]">
+                            <span className="font-semibold text-[var(--erp-arb-473b50)]">
                               {
                                 item
                                   .barang
@@ -2899,7 +2899,7 @@ export default function OutletStockOpnameApprovalPage() {
 
                           <td className="px-5 py-3">
 
-                            <span className="font-semibold text-[#18352D]">
+                            <span className="font-semibold text-[var(--erp-arb-281d30)]">
                               {
                                 item
                                   .barang
@@ -2914,7 +2914,7 @@ export default function OutletStockOpnameApprovalPage() {
                               isWaitingApproval(
                                 selected
                               ) && (
-                                <span className="ml-2 inline-flex rounded-full bg-[#EAF3EF] px-2 py-0.5 text-[9px] font-bold text-[#497F70]">
+                                <span className="ml-2 inline-flex rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2 py-0.5 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)]">
                                   MASTER BARU
                                 </span>
                               )}
@@ -2971,7 +2971,7 @@ export default function OutletStockOpnameApprovalPage() {
                                       .value
                                   )
                                 }
-                                className="w-28 rounded-lg border border-[#BFD6CC] bg-white px-3 py-2 text-right text-sm font-semibold text-[#18352D] outline-none focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                                className="w-28 rounded-lg border border-[#BFD6CC] bg-card px-3 py-2 text-right text-sm font-semibold text-[var(--erp-arb-281d30)] outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
                               />
                             ) : (
                               formatNumber(
@@ -2987,7 +2987,7 @@ export default function OutletStockOpnameApprovalPage() {
                               className={`font-bold ${
                                 difference >
                                 0
-                                  ? "text-[#2F7A4F]"
+                                  ? "text-[var(--erp-arb-574069)]"
                                   : difference <
                                     0
                                   ? "text-[#C84B4B]"
@@ -3034,7 +3034,7 @@ export default function OutletStockOpnameApprovalPage() {
                                   )
                                 }
                                 placeholder="Catatan"
-                                className="min-w-[180px] rounded-lg border border-[#BFD6CC] bg-white px-3 py-2 text-sm text-[#35564C] outline-none focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                                className="min-w-[180px] rounded-lg border border-[#BFD6CC] bg-card px-3 py-2 text-sm text-[var(--erp-arb-473b50)] outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
                               />
                             ) : (
                               item.note ||
@@ -3056,13 +3056,13 @@ export default function OutletStockOpnameApprovalPage() {
 
             {/* FOOTER */}
 
-            <div className="flex flex-col gap-3 border-t border-[#E5ECE9] bg-[#FAFCFB] px-6 py-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB] px-6 py-4 md:flex-row md:items-center md:justify-between">
 
               <div className="flex items-center gap-2 text-xs text-gray-500">
 
                 <UserCheck
                   size={15}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
 
                 Status:
@@ -3090,7 +3090,7 @@ export default function OutletStockOpnameApprovalPage() {
                 <button
                   type="button"
                   onClick={() => copyWhatsAppReview(selected)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#BFD6CC] bg-[#F3F8F5] px-4 py-2.5 text-sm font-semibold text-[#356B55] hover:bg-[#E7F1EB]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#BFD6CC] bg-[var(--erp-panel-tone-f6f4f7)] px-4 py-2.5 text-sm font-semibold text-[var(--erp-arb-523e62)] hover:bg-[var(--erp-panel-tone-eceaee)]"
                 >
                   {copiedOpnameId === selected.id ? <Check size={16} /> : <Copy size={16} />}
                   {copiedOpnameId === selected.id ? "Pesan Tersalin" : "Salin Pesan WhatsApp"}
@@ -3110,9 +3110,9 @@ export default function OutletStockOpnameApprovalPage() {
                   }
                   className="
                     inline-flex items-center gap-2 rounded-xl
-                    border border-[#BFD6CC] bg-white px-4 py-2.5
-                    text-sm font-semibold text-[#35564C]
-                    hover:bg-[#F5F8F6] disabled:opacity-50
+                    border border-[#BFD6CC] bg-card px-4 py-2.5
+                    text-sm font-semibold text-[var(--erp-arb-473b50)]
+                    hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:opacity-50
                   "
                 >
 
@@ -3145,14 +3145,14 @@ export default function OutletStockOpnameApprovalPage() {
                   className="
                     rounded-xl
                     border
-                    border-[#D5E5DC]
-                    bg-white
+                    border-[var(--erp-tone-ddd9e1)]
+                    bg-card
                     px-4
                     py-2.5
                     text-sm
                     font-semibold
-                    text-[#35564C]
-                    hover:bg-[#F5F8F6]
+                    text-[var(--erp-arb-473b50)]
+                    hover:bg-[var(--erp-panel-tone-f7f6f7)]
                   "
                 >
                   Tutup
@@ -3180,9 +3180,9 @@ export default function OutletStockOpnameApprovalPage() {
                       }
                       className="
                         inline-flex items-center gap-2 rounded-xl border
-                        border-[#BFD6CC] bg-[#EAF3EF] px-4 py-2.5
-                        text-sm font-semibold text-[#497F70]
-                        hover:bg-[#DDEDE7] disabled:opacity-50
+                        border-[#BFD6CC] bg-[var(--erp-panel-tone-efedf0)] px-4 py-2.5
+                        text-sm font-semibold text-[var(--erp-legacy-7a4e73)]
+                        hover:bg-[var(--erp-panel-tone-e5e2e8)] disabled:opacity-50
                       "
                     >
                       <Pencil
@@ -3209,9 +3209,9 @@ export default function OutletStockOpnameApprovalPage() {
                           savingEdit
                         }
                         className="
-                          rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5
-                          text-sm font-semibold text-[#35564C]
-                          hover:bg-[#F5F8F6] disabled:opacity-50
+                          rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5
+                          text-sm font-semibold text-[var(--erp-arb-473b50)]
+                          hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:opacity-50
                         "
                       >
                         Batal
@@ -3226,9 +3226,9 @@ export default function OutletStockOpnameApprovalPage() {
                           savingEdit
                         }
                         className="
-                          inline-flex items-center gap-2 rounded-xl bg-[#497F70]
+                          inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)]
                           px-5 py-2.5 text-sm font-semibold text-white
-                          hover:bg-[#3F7063] disabled:opacity-50
+                          hover:bg-[var(--erp-tone-6b4465)] disabled:opacity-50
                         "
                       >
 
@@ -3277,13 +3277,13 @@ export default function OutletStockOpnameApprovalPage() {
                         items-center
                         gap-2
                         rounded-xl
-                        bg-[#497F70]
+                        bg-[var(--erp-tone-7a4e73)]
                         px-5
                         py-2.5
                         text-sm
                         font-semibold
                         text-white
-                        hover:bg-[#3F7063]
+                        hover:bg-[var(--erp-tone-6b4465)]
                         disabled:opacity-50
                       "
                     >

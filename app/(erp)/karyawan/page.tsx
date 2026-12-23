@@ -94,19 +94,19 @@ export default function EmployeePage() {
   const totalNonAktif = employee.filter((item) => !item.active).length;
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
 
       {/* HEADER */}
       <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
         <div>
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#497F70] text-white shadow-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
               <Users size={22} />
             </div>
 
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
                 Master Karyawan
               </h1>
 
@@ -119,7 +119,7 @@ export default function EmployeePage() {
 
         <Link
           href="/karyawan/new"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#497F70] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3D6D60]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--erp-tone-574565)]"
         >
           <Plus size={18} />
           Tambah Karyawan
@@ -129,25 +129,25 @@ export default function EmployeePage() {
       {/* SUMMARY */}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500">
                 Total Karyawan
               </p>
 
-              <p className="mt-1 text-2xl font-bold text-[#18352D]">
+              <p className="mt-1 text-2xl font-bold text-[var(--erp-arb-281d30)]">
                 {employee.length}
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <Users size={21} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500">
@@ -165,7 +165,7 @@ export default function EmployeePage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500">
@@ -186,10 +186,10 @@ export default function EmployeePage() {
       </div>
 
       {/* TABLE CARD */}
-      <div className="overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
         {/* TOOLBAR */}
-        <div className="border-b border-[#E5ECE9] p-4 md:p-5">
+        <div className="border-b border-[var(--erp-tone-e9e7ea)] p-4 md:p-5">
 
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
 
@@ -204,7 +204,7 @@ export default function EmployeePage() {
                 placeholder="Cari nama, NIK, atau jabatan..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#497F70] focus:ring-2 focus:ring-[#497F70]/10"
+                className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-2 focus:ring-[var(--erp-tone-7a4e73)]/10"
               />
             </div>
 
@@ -213,7 +213,7 @@ export default function EmployeePage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-2.5 text-sm outline-none focus:border-[#497F70]"
+                className="rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-2.5 text-sm outline-none focus:border-[var(--erp-tone-7a4e73)]"
               >
                 <option value="SEMUA">
                   Semua Status
@@ -230,7 +230,7 @@ export default function EmployeePage() {
 
               <button
                 onClick={load}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D5E5DC] bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-[#F5F8F6]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-[var(--erp-panel-tone-f7f6f7)]"
               >
                 <RefreshCw size={16} />
                 Refresh
@@ -242,11 +242,11 @@ export default function EmployeePage() {
 
           <div className="mt-4 text-sm text-gray-500">
             Menampilkan{" "}
-            <span className="font-semibold text-[#18352D]">
+            <span className="font-semibold text-[var(--erp-arb-281d30)]">
               {filteredEmployee.length}
             </span>{" "}
             dari{" "}
-            <span className="font-semibold text-[#18352D]">
+            <span className="font-semibold text-[var(--erp-arb-281d30)]">
               {employee.length}
             </span>{" "}
             karyawan
@@ -259,31 +259,31 @@ export default function EmployeePage() {
 
           <table className="min-w-full text-sm">
 
-            <thead className="bg-[#F5F8F6]">
+            <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
-              <tr className="border-b border-[#E5ECE9]">
+              <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   No
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   NIK
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Nama Karyawan
                 </th>
 
-                <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                   Jabatan
                 </th>
 
-                <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                   Status
                 </th>
 
-                <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                   Aksi
                 </th>
 
@@ -304,7 +304,7 @@ export default function EmployeePage() {
 
                       <RefreshCw
                         size={24}
-                        className="animate-spin text-[#497F70]"
+                        className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
 
                       <span>
@@ -324,7 +324,7 @@ export default function EmployeePage() {
                   >
                     <div className="flex flex-col items-center">
 
-                      <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF3EF] text-[#497F70]">
+                      <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                         <Users size={25} />
                       </div>
 
@@ -346,7 +346,7 @@ export default function EmployeePage() {
 
                   <tr
                     key={e.id}
-                    className="border-b border-[#EDF2EF] transition hover:bg-[#FAFCFB]"
+                    className="border-b border-[var(--erp-tone-f0eef1)] transition hover:bg-[#FBFBFB]"
                   >
 
                     <td className="px-5 py-4 text-gray-500">
@@ -363,14 +363,14 @@ export default function EmployeePage() {
 
                       <div className="flex items-center gap-3">
 
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF3EF] font-semibold text-[#497F70]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--erp-panel-tone-efedf0)] font-semibold text-[var(--erp-legacy-7a4e73)]">
                           {e.name
                             ? e.name.charAt(0).toUpperCase()
                             : "?"}
                         </div>
 
                         <div>
-                          <p className="font-semibold text-[#18352D]">
+                          <p className="font-semibold text-[var(--erp-arb-281d30)]">
                             {e.name}
                           </p>
                         </div>

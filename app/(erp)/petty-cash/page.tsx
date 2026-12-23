@@ -122,6 +122,7 @@ interface PettyCashTransaction {
   BUKAN createdAt.
   */
   trxDate: string;
+  createdAt?: string | null;
 
   type: PettyCashType;
 
@@ -293,6 +294,21 @@ function formatDateTime(
     hour: "2-digit",
     minute: "2-digit",
   });
+}
+
+// Tanggal mutasi tetap trxDate; jam pencatatan diambil dari createdAt.
+// Ini juga menampilkan jam untuk PO lama yang trxDate-nya pukul 00:00.
+function formatTransactionClock(transaction: PettyCashTransaction) {
+  const value = transaction.createdAt || transaction.trxDate;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "-";
+  return date.toLocaleTimeString("id-ID", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }) + " WIB";
 }
 
 function getTodayInput() {
@@ -2458,7 +2474,7 @@ function exportPettyCashPDF() {
                   loadPettyCash
                 }
                 disabled={loading}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#C8DCE8] bg-white px-3.5 text-[10px] font-bold text-[#315A78] shadow-sm transition hover:border-[#9DBDD0] hover:bg-[#F4F9FC] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#C8DCE8] bg-card px-3.5 text-[10px] font-bold text-[#315A78] shadow-sm transition hover:border-[#9DBDD0] hover:bg-[#F4F9FC] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RefreshCw
                   size={14}
@@ -2616,7 +2632,7 @@ function exportPettyCashPDF() {
 
           {/* TOTAL IN */}
 
-          <div className="group rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
+          <div className="group rounded-2xl border border-[var(--erp-panel-tone-a7f3d0)] bg-gradient-to-br from-[var(--erp-panel-tone-ecfdf5)] via-[var(--erp-panel-tone-d1fae5)] to-[var(--erp-panel-tone-a7f3d0)] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
 
             <div className="flex items-start justify-between">
 
@@ -2660,7 +2676,7 @@ function exportPettyCashPDF() {
 
           {/* TOTAL OUT */}
 
-          <div className="group rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
+          <div className="group rounded-2xl border border-[var(--erp-panel-tone-a7f3d0)] bg-gradient-to-br from-[var(--erp-panel-tone-ecfdf5)] via-[var(--erp-panel-tone-d1fae5)] to-[var(--erp-panel-tone-a7f3d0)] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
 
             <div className="flex items-start justify-between">
 
@@ -2704,7 +2720,7 @@ function exportPettyCashPDF() {
 
           {/* PENDING */}
 
-          <div className="group rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
+          <div className="group rounded-2xl border border-[var(--erp-panel-tone-a7f3d0)] bg-gradient-to-br from-[var(--erp-panel-tone-ecfdf5)] via-[var(--erp-panel-tone-d1fae5)] to-[var(--erp-panel-tone-a7f3d0)] p-5 shadow-[0_8px_28px_rgba(5,150,105,0.10)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(5,150,105,0.16)]">
 
             <div className="flex items-start justify-between">
 
@@ -2752,7 +2768,7 @@ function exportPettyCashPDF() {
 
         <section className="mt-4 grid gap-3 sm:grid-cols-3">
 
-          <div className="flex items-center justify-between rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#BBF7D0] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
+          <div className="flex items-center justify-between rounded-2xl border border-[var(--erp-panel-tone-a7f3d0)] bg-gradient-to-br from-[var(--erp-panel-tone-ecfdf5)] via-[var(--erp-panel-tone-d1fae5)] to-[var(--erp-panel-tone-bbf7d0)] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
 
             <div className="flex items-center gap-2.5">
 
@@ -2778,11 +2794,11 @@ function exportPettyCashPDF() {
 
           </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#BBF7D0] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
+          <div className="flex items-center justify-between rounded-2xl border border-[var(--erp-panel-tone-a7f3d0)] bg-gradient-to-br from-[var(--erp-panel-tone-ecfdf5)] via-[var(--erp-panel-tone-d1fae5)] to-[var(--erp-panel-tone-bbf7d0)] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
 
             <div className="flex items-center gap-2.5">
 
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF8F1] text-[#006BBA]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f1eff3)] text-[#006BBA]">
                 <Check size={14} />
               </div>
 
@@ -2804,7 +2820,7 @@ function exportPettyCashPDF() {
 
           </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-[#A7F3D0] bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#BBF7D0] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
+          <div className="flex items-center justify-between rounded-2xl border border-[var(--erp-panel-tone-a7f3d0)] bg-gradient-to-br from-[var(--erp-panel-tone-ecfdf5)] via-[var(--erp-panel-tone-d1fae5)] to-[var(--erp-panel-tone-bbf7d0)] px-4 py-3.5 shadow-[0_8px_24px_rgba(5,150,105,0.10)] backdrop-blur-sm">
 
             <div className="flex items-center gap-2.5">
 
@@ -2836,7 +2852,7 @@ function exportPettyCashPDF() {
             REKENING KORAN
             \================================================= */}
 
-        <section className="pc-statement mt-5 overflow-hidden rounded-[22px] border border-[#D2E0E8] bg-white shadow-[0_18px_55px_rgba(18,59,93,0.09)] ring-1 ring-white">
+        <section className="pc-statement mt-5 overflow-hidden rounded-[22px] border border-[#D2E0E8] bg-card shadow-[0_18px_55px_rgba(18,59,93,0.09)] ring-1 ring-white">
 
           {/* SECTION HEADER */}
 
@@ -2898,7 +2914,7 @@ function exportPettyCashPDF() {
                     filteredTransactions.length ===
                       0
                   }
-                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#C7DBE7] bg-white px-3.5 text-[9px] font-bold text-[#00529C] shadow-sm transition hover:border-[#94BAD0] hover:bg-[#F0F7FB] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#C7DBE7] bg-card px-3.5 text-[9px] font-bold text-[#00529C] shadow-sm transition hover:border-[#94BAD0] hover:bg-[#F0F7FB] disabled:cursor-not-allowed disabled:opacity-50"
                 >
 
                   <FileDown
@@ -2937,7 +2953,7 @@ function exportPettyCashPDF() {
                       )
                     }
                     placeholder="Cari nomor, keterangan, kategori, referensi..."
-                    className="h-10 w-full rounded-lg border border-[#C9DCE8] bg-white pl-9 pr-3 text-[10px] font-medium text-[#344B5B] outline-none transition placeholder:text-[#9AAAB5] focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-10 w-full rounded-lg border border-[#C9DCE8] bg-card pl-9 pr-3 text-[10px] font-medium text-[#344B5B] outline-none transition placeholder:text-[#9AAAB5] focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                   />
 
                 </div>
@@ -2955,7 +2971,7 @@ function exportPettyCashPDF() {
                         e.target.value
                       )
                     }
-                    className="h-10 w-full appearance-none rounded-lg border border-[#C9DCE8] bg-white px-3 pr-8 text-[10px] font-semibold text-[#4D6271] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-10 w-full appearance-none rounded-lg border border-[#C9DCE8] bg-card px-3 pr-8 text-[10px] font-semibold text-[#4D6271] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                   >
 
                     <option value="ALL">
@@ -3002,7 +3018,7 @@ function exportPettyCashPDF() {
                         e.target.value
                       )
                     }
-                    className="h-10 w-full rounded-lg border border-[#C9DCE8] bg-white pl-9 pr-2 text-[10px] font-medium text-[#4D6271] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-10 w-full rounded-lg border border-[#C9DCE8] bg-card pl-9 pr-2 text-[10px] font-medium text-[#4D6271] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                   />
 
                 </div>
@@ -3026,7 +3042,7 @@ function exportPettyCashPDF() {
                         e.target.value
                       )
                     }
-                    className="h-10 w-full rounded-lg border border-[#C9DCE8] bg-white pl-9 pr-2 text-[10px] font-medium text-[#4D6271] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-10 w-full rounded-lg border border-[#C9DCE8] bg-card pl-9 pr-2 text-[10px] font-medium text-[#4D6271] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                   />
 
                 </div>
@@ -3045,7 +3061,7 @@ function exportPettyCashPDF() {
                     onClick={
                       resetFilter
                     }
-                    className="h-10 rounded-lg border border-[#C7DBE7] bg-white px-3.5 text-[9px] font-bold text-[#00529C] transition hover:bg-[#EAF5FB]"
+                    className="h-10 rounded-lg border border-[#C7DBE7] bg-card px-3.5 text-[9px] font-bold text-[#00529C] transition hover:bg-[#EAF5FB]"
                   >
                     Reset Filter
                   </button>
@@ -3065,7 +3081,7 @@ function exportPettyCashPDF() {
 
             <div className="flex items-center gap-2.5">
 
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#CFE0E9] bg-white text-[#00529C] shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#CFE0E9] bg-card text-[#00529C] shadow-sm">
 
                 {selectedLocationId ===
                 null ? (
@@ -3251,7 +3267,7 @@ function exportPettyCashPDF() {
                             onClick={
                               resetFilter
                             }
-                            className="mt-4 rounded-lg border border-[#C7DBE7] bg-white px-3.5 py-2 text-[9px] font-bold text-[#00529C] shadow-sm transition hover:bg-[#EAF5FB]"
+                            className="mt-4 rounded-lg border border-[#C7DBE7] bg-card px-3.5 py-2 text-[9px] font-bold text-[#00529C] shadow-sm transition hover:bg-[#EAF5FB]"
                           >
                             Hapus Filter
                           </button>
@@ -3336,7 +3352,7 @@ function exportPettyCashPDF() {
                               : index %
                                     2 ===
                                   0
-                                ? "bg-white hover:bg-[#F4F9FC]"
+                                ? "bg-card hover:bg-[#F4F9FC]"
                                 : "bg-[#F8FAFC] hover:bg-[#F1F6F9]")
                           }
                         >
@@ -3378,20 +3394,9 @@ function exportPettyCashPDF() {
                                   )}
                                 </div>
 
-                                <div className="mt-1 inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#DCE7ED] bg-white px-2 py-1 text-[9px] font-bold text-[#5C7484]">
+                                <div className="mt-1 inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#DCE7ED] bg-card px-2 py-1 text-[9px] font-bold text-[#5C7484]">
                                   <Clock3 size={9} />
-                                  {formatDateTime(
-                                    transaction.trxDate
-                                  )
-                                    .split(
-                                      " "
-                                    )
-                                    .slice(
-                                      1
-                                    )
-                                    .join(
-                                      " "
-                                    )}
+                                  {formatTransactionClock(transaction)}
                                 </div>
 
                               </div>
@@ -3673,7 +3678,7 @@ function exportPettyCashPDF() {
                                   type="button"
                                   disabled={isApproving || isRejecting || isDeleting}
                                   onClick={() => rejectTransaction(transaction)}
-                                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E3CACA] bg-white px-2.5 text-[8px] font-extrabold text-[#C62828] transition hover:bg-[#FFF4F4] disabled:cursor-not-allowed disabled:opacity-50"
+                                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E3CACA] bg-card px-2.5 text-[8px] font-extrabold text-[#C62828] transition hover:bg-[#FFF4F4] disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   {isRejecting ? <RefreshCw size={10} className="animate-spin" /> : <CircleX size={10} />}
                                   {isRejecting ? "..." : "Reject"}
@@ -3687,7 +3692,7 @@ function exportPettyCashPDF() {
                                     disabled={isApproving || isRejecting || isDeleting}
                                     onClick={() => deleteManualOrTopUpTransaction(transaction)}
                                     title="Hapus transaksi manual / Top Up"
-                                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E3CACA] bg-white px-2.5 text-[8px] font-extrabold text-[#C62828] transition hover:bg-[#FFF4F4] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E3CACA] bg-card px-2.5 text-[8px] font-extrabold text-[#C62828] transition hover:bg-[#FFF4F4] disabled:cursor-not-allowed disabled:opacity-50"
                                   >
                                     {isDeleting ? <RefreshCw size={10} className="animate-spin" /> : <Trash2 size={10} />}
                                     {isDeleting ? "..." : "Hapus"}
@@ -3786,7 +3791,7 @@ function exportPettyCashPDF() {
           }}
         >
 
-          <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/60 bg-white shadow-[0_30px_100px_rgba(0,30,50,0.30)]">
+          <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/60 bg-card shadow-[0_30px_100px_rgba(0,30,50,0.30)]">
 
             {/* MODAL HEADER */}
 
@@ -3845,7 +3850,7 @@ function exportPettyCashPDF() {
 
                 <div className="flex items-center gap-3 rounded-xl border border-[#D2E1E9] bg-[#F5F9FC] px-3.5 py-3">
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#00529C] shadow-sm">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-card text-[#00529C] shadow-sm">
 
                     {selectedLocationId ===
                     null ? (
@@ -3882,7 +3887,7 @@ function exportPettyCashPDF() {
 
                 <div className="flex items-center gap-3 rounded-xl border border-[#CBE0EB] bg-[#F0F8FC] px-3.5 py-3">
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#00529C] shadow-sm">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-card text-[#00529C] shadow-sm">
                     <ArrowUpRight size={15} />
                   </div>
 
@@ -3921,7 +3926,7 @@ function exportPettyCashPDF() {
                         e.target.value
                       )
                     }
-                    className="h-11 w-full appearance-none rounded-xl border border-[#D0E0E8] bg-white px-3.5 pr-10 text-[10px] font-semibold text-[#465B69] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-11 w-full appearance-none rounded-xl border border-[#D0E0E8] bg-card px-3.5 pr-10 text-[10px] font-semibold text-[#465B69] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                   >
 
                     <option value="LALAMOVE">
@@ -3997,7 +4002,7 @@ function exportPettyCashPDF() {
                       );
                     }}
                     placeholder="0"
-                    className="h-12 w-full rounded-xl border border-[#D0E0E8] bg-white pl-10 pr-4 text-[17px] font-extrabold tracking-tight text-[#123B5D] outline-none transition placeholder:text-[#C2CDD4] focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-12 w-full rounded-xl border border-[#D0E0E8] bg-card pl-10 pr-4 text-[17px] font-extrabold tracking-tight text-[#123B5D] outline-none transition placeholder:text-[#C2CDD4] focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                   />
 
                 </div>
@@ -4045,7 +4050,7 @@ function exportPettyCashPDF() {
                           e.target.value
                         )
                       }
-                      className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-white pl-10 pr-3 text-[10px] font-semibold text-[#465B69] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                      className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-card pl-10 pr-3 text-[10px] font-semibold text-[#465B69] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                     />
 
                   </div>
@@ -4073,7 +4078,7 @@ function exportPettyCashPDF() {
                       )
                     }
                     placeholder="Contoh: LLMV-001"
-                    className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-white px-3.5 text-[10px] font-medium text-[#465B69] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                    className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-card px-3.5 text-[10px] font-medium text-[#465B69] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                   />
 
                 </div>
@@ -4104,7 +4109,7 @@ function exportPettyCashPDF() {
                       ? "Contoh: Ongkir Lalamove pengiriman barang..."
                       : "Keterangan transaksi..."
                   }
-                  className="w-full resize-none rounded-xl border border-[#D0E0E8] bg-white px-3.5 py-3 text-[10px] font-medium leading-5 text-[#465B69] outline-none transition placeholder:text-[#A3B1BA] focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                  className="w-full resize-none rounded-xl border border-[#D0E0E8] bg-card px-3.5 py-3 text-[10px] font-medium leading-5 text-[#465B69] outline-none transition placeholder:text-[#A3B1BA] focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                 />
 
               </div>
@@ -4113,7 +4118,7 @@ function exportPettyCashPDF() {
 
               <div className="flex gap-3 rounded-xl border border-[#CDE1EC] bg-gradient-to-r from-[#EFF8FC] to-[#F8FBFD] px-4 py-3.5">
 
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#00529C] shadow-sm">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-card text-[#00529C] shadow-sm">
                   <Clock3 size={13} />
                 </div>
 
@@ -4148,7 +4153,7 @@ function exportPettyCashPDF() {
                     false
                   )
                 }
-                className="h-10 rounded-xl border border-[#CBDDE7] bg-white px-5 text-[9px] font-bold text-[#687B88] transition hover:bg-[#EDF5FA] disabled:opacity-50"
+                className="h-10 rounded-xl border border-[#CBDDE7] bg-card px-5 text-[9px] font-bold text-[#687B88] transition hover:bg-[#EDF5FA] disabled:opacity-50"
               >
                 Batal
               </button>
@@ -4206,11 +4211,11 @@ function exportPettyCashPDF() {
           }}
         >
 
-          <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/60 bg-white shadow-[0_30px_100px_rgba(0,30,50,0.30)]">
+          <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/60 bg-card shadow-[0_30px_100px_rgba(0,30,50,0.30)]">
 
             {/* HEADER */}
 
-            <div className="relative overflow-hidden border-b border-[#D9E6ED] bg-gradient-to-br from-[#EFFAF5] via-white to-[#F8FCFA] px-6 py-5">
+            <div className="relative overflow-hidden border-b border-[#D9E6ED] bg-gradient-to-br from-[var(--erp-tone-f5f3f6)] via-white to-[var(--erp-tone-faf9fb)] px-6 py-5">
 
               <div className="absolute -right-10 -top-16 h-40 w-40 rounded-full bg-[#006BBA]/[0.04]" />
 
@@ -4218,7 +4223,7 @@ function exportPettyCashPDF() {
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF8F1] text-[#006BBA] shadow-sm">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[#006BBA] shadow-sm">
                     <Wallet size={19} />
                   </div>
 
@@ -4267,7 +4272,7 @@ function exportPettyCashPDF() {
                   value={topUpAccountId}
                   onChange={(e) => setTopUpAccountId(e.target.value ? Number(e.target.value) : "")}
                   disabled={savingTopUp}
-                  className="h-12 w-full rounded-xl border border-[#D2E1E9] bg-white px-3.5 text-[11px] font-bold text-[#315A78] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10 disabled:opacity-60"
+                  className="h-12 w-full rounded-xl border border-[#D2E1E9] bg-card px-3.5 text-[11px] font-bold text-[#315A78] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10 disabled:opacity-60"
                 >
                   <option value="">Pilih rekening tujuan</option>
                   {accounts.filter((account) => account.isActive && (!isOutletAdmin || account.outletId === user?.outletId)).map((account) => (
@@ -4327,7 +4332,7 @@ function exportPettyCashPDF() {
                       );
                     }}
                     placeholder="0"
-                    className="h-12 w-full rounded-xl border border-[#D0E0E8] bg-white pl-10 pr-4 text-[17px] font-extrabold tracking-tight text-[#123B5D] outline-none transition placeholder:text-[#C2CDD4] focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
+                    className="h-12 w-full rounded-xl border border-[#D0E0E8] bg-card pl-10 pr-4 text-[17px] font-extrabold tracking-tight text-[#123B5D] outline-none transition placeholder:text-[#C2CDD4] focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
                   />
 
                 </div>
@@ -4379,7 +4384,7 @@ function exportPettyCashPDF() {
 
                         setTopUpDate(value);
                       }}
-                      className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-white pl-10 pr-3 text-[10px] font-semibold text-[#465B69] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
+                      className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-card pl-10 pr-3 text-[10px] font-semibold text-[#465B69] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
                     />
 
                   </div>
@@ -4410,7 +4415,7 @@ function exportPettyCashPDF() {
                           e.target.value
                         )
                       }
-                      className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-white pl-10 pr-3 text-[10px] font-semibold text-[#465B69] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
+                      className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-card pl-10 pr-3 text-[10px] font-semibold text-[#465B69] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
                     />
 
                   </div>
@@ -4438,7 +4443,7 @@ function exportPettyCashPDF() {
                       )
                     }
                     placeholder="Contoh: TOPUP-001"
-                    className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-white px-3.5 text-[10px] font-medium text-[#465B69] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
+                    className="h-11 w-full rounded-xl border border-[#D0E0E8] bg-card px-3.5 text-[10px] font-medium text-[#465B69] outline-none transition focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
                   />
 
                 </div>
@@ -4464,20 +4469,20 @@ function exportPettyCashPDF() {
                   }
                   rows={3}
                   placeholder="Keterangan Top Up..."
-                  className="w-full resize-none rounded-xl border border-[#D0E0E8] bg-white px-3.5 py-3 text-[10px] font-medium leading-5 text-[#465B69] outline-none transition placeholder:text-[#A3B1BA] focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
+                  className="w-full resize-none rounded-xl border border-[#D0E0E8] bg-card px-3.5 py-3 text-[10px] font-medium leading-5 text-[#465B69] outline-none transition placeholder:text-[#A3B1BA] focus:border-[#006BBA] focus:ring-4 focus:ring-[#006BBA]/10"
                 />
 
               </div>
 
               {/* INFO */}
 
-              <div className="flex gap-3 rounded-xl border border-[#CDE7DB] bg-gradient-to-r from-[#EFFBF5] to-[#F8FCFA] px-4 py-3.5">
+              <div className="flex gap-3 rounded-xl border border-[var(--erp-tone-dbd6de)] bg-gradient-to-r from-[var(--erp-tone-f5f4f6)] to-[var(--erp-tone-faf9fb)] px-4 py-3.5">
 
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#006BBA] shadow-sm">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-card text-[#006BBA] shadow-sm">
                   <Check size={13} />
                 </div>
 
-                <div className="text-[9px] leading-5 text-[#637B70]">
+                <div className="text-[9px] leading-5 text-[#796576]">
 
                   <span className="font-extrabold text-[#006BBA]">
                     {isCentralAdmin ? "Top Up langsung approved." : "Menunggu approval Admin Pusat."}
@@ -4508,7 +4513,7 @@ function exportPettyCashPDF() {
                     false
                   )
                 }
-                className="h-10 rounded-xl border border-[#CBDDE7] bg-white px-5 text-[9px] font-bold text-[#687B88] transition hover:bg-[#EDF5FA] disabled:opacity-50"
+                className="h-10 rounded-xl border border-[#CBDDE7] bg-card px-5 text-[9px] font-bold text-[#687B88] transition hover:bg-[#EDF5FA] disabled:opacity-50"
               >
                 Batal
               </button>
@@ -4552,19 +4557,19 @@ function exportPettyCashPDF() {
 
       <style jsx global>{`
         .dark .petty-cash-page {
-          background: radial-gradient(circle at top right, rgba(73,127,112,.12), transparent 28%), linear-gradient(180deg, #101916 0%, #0b1210 100%) !important;
-          color: #e2e8e5 !important;
+          background: radial-gradient(circle at top right, rgba(137,91,158,.12), transparent 28%), linear-gradient(180deg, var(--erp-legacy-151217) 0%, var(--erp-legacy-0f0c11) 100%) !important;
+          color: var(--erp-legacy-e5e3e7) !important;
         }
         .dark .petty-cash-page header,
         .dark .petty-cash-page section,
-        .dark .petty-cash-page [class*="bg-white"],
+        .dark .petty-cash-page [class*="bg-card"],
         .dark .petty-cash-page [class*="bg-[#F"],
         .dark .petty-cash-page [class*="bg-[#E"],
         .dark .petty-cash-page [class*="bg-[#D"] {
-          background-color: #151f1b !important;
+          background-color: var(--erp-legacy-1a171d) !important;
         }
-        .dark .petty-cash-page header { border-color: #2b3b34 !important; }
-        .dark .petty-cash-page [class*="border-[#"] { border-color: #304239 !important; }
+        .dark .petty-cash-page header { border-color: var(--erp-legacy-342e38) !important; }
+        .dark .petty-cash-page [class*="border-[#"] { border-color: var(--erp-legacy-3a333f) !important; }
         .dark .petty-cash-page [class*="text-[#1"],
         .dark .petty-cash-page [class*="text-[#2"],
         .dark .petty-cash-page [class*="text-[#3"],
@@ -4573,21 +4578,21 @@ function exportPettyCashPDF() {
         .dark .petty-cash-page [class*="text-[#6"],
         .dark .petty-cash-page [class*="text-[#7"],
         .dark .petty-cash-page [class*="text-[#8"],
-        .dark .petty-cash-page [class*="text-[#9"] { color: #c1cec7 !important; }
+        .dark .petty-cash-page [class*="text-[#9"] { color: var(--erp-legacy-c9bdcf) !important; }
         .dark .petty-cash-page input,
         .dark .petty-cash-page textarea,
         .dark .petty-cash-page select,
         .dark .petty-cash-page option {
-          background-color: #101814 !important;
-          color: #e2e8e5 !important;
-          border-color: #3a4c42 !important;
+          background-color: var(--erp-legacy-141117) !important;
+          color: var(--erp-legacy-e5e3e7) !important;
+          border-color: var(--erp-legacy-443d49) !important;
           color-scheme: dark;
         }
         .dark .petty-cash-page table tbody tr,
-        .dark .petty-cash-page table tbody td { border-color: #2b3b34 !important; }
-        .dark .petty-cash-page [class*="hover:bg-[#"]\:hover { background-color: #202d26 !important; }
+        .dark .petty-cash-page table tbody td { border-color: var(--erp-legacy-342e38) !important; }
+        .dark .petty-cash-page [class*="hover:bg-[#"]\:hover { background-color: var(--erp-legacy-27222b) !important; }
         .dark .petty-cash-page [class*="bg-gradient-to-br from-[#F"],
-        .dark .petty-cash-page [class*="bg-gradient-to-r from-[#F"] { background-image: linear-gradient(135deg, #17251e, #111a15) !important; }
+        .dark .petty-cash-page [class*="bg-gradient-to-r from-[#F"] { background-image: linear-gradient(135deg, var(--erp-legacy-1f1923), var(--erp-legacy-161318)) !important; }
         .dark .petty-cash-page [class*="bg-[#FFF"],
         .dark .petty-cash-page [class*="bg-[#EFF"],
         .dark .petty-cash-page [class*="bg-[#F0"],
@@ -4596,44 +4601,44 @@ function exportPettyCashPDF() {
         .dark .petty-cash-page [class*="bg-[#F4"],
         .dark .petty-cash-page [class*="bg-[#F5"],
         .dark .petty-cash-page [class*="bg-[#F7"],
-        .dark .petty-cash-page [class*="bg-[#F8"] { background-color: #18241e !important; }
+        .dark .petty-cash-page [class*="bg-[#F8"] { background-color: var(--erp-legacy-1e1a22) !important; }
         .dark .petty-cash-page [class*="text-[#00529C"] { color: #83c8ad !important; }
 
         /* Dark theme compatibility: support the common theme markers used by the ERP shell. */
         html.dark .petty-cash-page,
         body.dark .petty-cash-page,
         [data-theme="dark"] .petty-cash-page {
-          background: radial-gradient(circle at top right, rgba(73,127,112,.12), transparent 28%), linear-gradient(180deg, #101916 0%, #0b1210 100%) !important;
-          color: #e2e8e5 !important;
+          background: radial-gradient(circle at top right, rgba(137,91,158,.12), transparent 28%), linear-gradient(180deg, var(--erp-legacy-151217) 0%, var(--erp-legacy-0f0c11) 100%) !important;
+          color: var(--erp-legacy-e5e3e7) !important;
         }
 
         html.dark .petty-cash-page header,
         body.dark .petty-cash-page header,
         [data-theme="dark"] .petty-cash-page header {
-          background-color: rgba(17, 27, 22, .96) !important;
-          border-color: #304239 !important;
+          background-color: rgba(28, 22, 33, .96) !important;
+          border-color: var(--erp-legacy-3a333f) !important;
         }
 
         /* Replace remaining light surfaces (cards, tables, modal bodies and footers). */
-        html.dark .petty-cash-page [class\~="bg-white"],
+        html.dark .petty-cash-page [class\~="bg-card"],
         html.dark .petty-cash-page [class*="bg-white/"],
         html.dark .petty-cash-page [class*="bg-[#F"],
         html.dark .petty-cash-page [class*="bg-[#E"],
         html.dark .petty-cash-page [class*="bg-[#D"],
         html.dark .petty-cash-page [class*="bg-[#C"],
-        body.dark .petty-cash-page [class\~="bg-white"],
+        body.dark .petty-cash-page [class\~="bg-card"],
         body.dark .petty-cash-page [class*="bg-white/"],
         body.dark .petty-cash-page [class*="bg-[#F"],
         body.dark .petty-cash-page [class*="bg-[#E"],
         body.dark .petty-cash-page [class*="bg-[#D"],
         body.dark .petty-cash-page [class*="bg-[#C"],
-        [data-theme="dark"] .petty-cash-page [class\~="bg-white"],
+        [data-theme="dark"] .petty-cash-page [class\~="bg-card"],
         [data-theme="dark"] .petty-cash-page [class*="bg-white/"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#F"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#E"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#D"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#C"] {
-          background-color: #151f1b !important;
+          background-color: var(--erp-legacy-1a171d) !important;
           background-image: none;
         }
 
@@ -4643,13 +4648,13 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="bg-gradient-to-br from-[#F"],
         [data-theme="dark"] .petty-cash-page [class*="bg-gradient-to-r from-[#F"],
         [data-theme="dark"] .petty-cash-page [class*="bg-gradient-to-br from-[#F"] {
-          background-image: linear-gradient(135deg, #17251e, #111a15) !important;
+          background-image: linear-gradient(135deg, var(--erp-legacy-1f1923), var(--erp-legacy-161318)) !important;
         }
 
         html.dark .petty-cash-page [class*="text-[#"],
         body.dark .petty-cash-page [class*="text-[#"],
         [data-theme="dark"] .petty-cash-page [class*="text-[#"] {
-          color: #c1cec7 !important;
+          color: var(--erp-legacy-c9bdcf) !important;
         }
 
         html.dark .petty-cash-page input,
@@ -4664,9 +4669,9 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page textarea,
         [data-theme="dark"] .petty-cash-page select,
         [data-theme="dark"] .petty-cash-page option {
-          background-color: #101814 !important;
-          color: #e2e8e5 !important;
-          border-color: #3a4c42 !important;
+          background-color: var(--erp-legacy-141117) !important;
+          color: var(--erp-legacy-e5e3e7) !important;
+          border-color: var(--erp-legacy-443d49) !important;
           color-scheme: dark;
         }
 
@@ -4679,15 +4684,15 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page table,
         [data-theme="dark"] .petty-cash-page table tbody tr,
         [data-theme="dark"] .petty-cash-page table tbody td {
-          background-color: #151f1b !important;
-          color: #d6e1da !important;
-          border-color: #2b3b34 !important;
+          background-color: var(--erp-legacy-1a171d) !important;
+          color: var(--erp-legacy-dcd8df) !important;
+          border-color: var(--erp-legacy-342e38) !important;
         }
 
         html.dark .petty-cash-page [class*="hover:bg-[#"]\:hover,
         body.dark .petty-cash-page [class*="hover:bg-[#"]\:hover,
         [data-theme="dark"] .petty-cash-page [class*="hover:bg-[#"]\:hover {
-          background-color: #202d26 !important;
+          background-color: var(--erp-legacy-27222b) !important;
         }
 
         /*
@@ -4699,12 +4704,12 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page,
         body.dark .petty-cash-page,
         [data-theme="dark"] .petty-cash-page {
-          background-color: #0b1210 !important;
-          color: #e5eee8 !important;
+          background-color: var(--erp-legacy-0f0c11) !important;
+          color: var(--erp-legacy-eae7ec) !important;
           color-scheme: dark;
         }
 
-        html.dark .petty-cash-page [class\~="bg-white"],
+        html.dark .petty-cash-page [class\~="bg-card"],
         html.dark .petty-cash-page [class*="bg-white/"],
         html.dark .petty-cash-page [class*="bg-slate-50"],
         html.dark .petty-cash-page [class*="bg-slate-100"],
@@ -4734,7 +4739,7 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page [class*="bg-yellow-100"],
         html.dark .petty-cash-page [class*="bg-orange-50"],
         html.dark .petty-cash-page [class*="bg-orange-100"],
-        body.dark .petty-cash-page [class\~="bg-white"],
+        body.dark .petty-cash-page [class\~="bg-card"],
         body.dark .petty-cash-page [class*="bg-white/"],
         body.dark .petty-cash-page [class*="bg-slate-50"],
         body.dark .petty-cash-page [class*="bg-slate-100"],
@@ -4764,7 +4769,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="bg-yellow-100"],
         body.dark .petty-cash-page [class*="bg-orange-50"],
         body.dark .petty-cash-page [class*="bg-orange-100"],
-        [data-theme="dark"] .petty-cash-page [class\~="bg-white"],
+        [data-theme="dark"] .petty-cash-page [class\~="bg-card"],
         [data-theme="dark"] .petty-cash-page [class*="bg-white/"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-100"],
@@ -4779,7 +4784,7 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page [class*="bg-amber-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-yellow-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-orange-50"] {
-          background-color: #17221c !important;
+          background-color: var(--erp-legacy-1d1920) !important;
           background-image: none !important;
         }
 
@@ -4796,7 +4801,7 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page [class*="bg-[#E"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#D"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#C"] {
-          background-color: #17221c !important;
+          background-color: var(--erp-legacy-1d1920) !important;
           background-image: none !important;
         }
 
@@ -4807,7 +4812,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="bg-gradient-to-"][class*="from-[#E"],
         [data-theme="dark"] .petty-cash-page [class*="bg-gradient-to-"][class*="from-[#F"],
         [data-theme="dark"] .petty-cash-page [class*="bg-gradient-to-"][class*="from-[#E"] {
-          background-image: linear-gradient(135deg, #1a2921, #111a15) !important;
+          background-image: linear-gradient(135deg, var(--erp-legacy-221d26), var(--erp-legacy-161318)) !important;
         }
 
         html.dark .petty-cash-page table thead,
@@ -4819,9 +4824,9 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page table thead,
         [data-theme="dark"] .petty-cash-page table thead tr,
         [data-theme="dark"] .petty-cash-page table thead th {
-          background-color: #1c2a22 !important;
-          color: #dce9e0 !important;
-          border-color: #35483b !important;
+          background-color: var(--erp-legacy-241e28) !important;
+          color: var(--erp-legacy-e3dfe6) !important;
+          border-color: var(--erp-legacy-3f3845) !important;
         }
 
         html.dark .petty-cash-page header,
@@ -4836,7 +4841,7 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page section,
         [data-theme="dark"] .petty-cash-page article,
         [data-theme="dark"] .petty-cash-page [role="dialog"] {
-          border-color: #304239 !important;
+          border-color: var(--erp-legacy-3a333f) !important;
         }
 
         html.dark .petty-cash-page [class*="text-[#"],
@@ -4857,9 +4862,9 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page textarea,
         [data-theme="dark"] .petty-cash-page select,
         [data-theme="dark"] .petty-cash-page option {
-          background-color: #0f1712 !important;
-          color: #e5eee8 !important;
-          border-color: #3a4c40 !important;
+          background-color: var(--erp-legacy-131016) !important;
+          color: var(--erp-legacy-eae7ec) !important;
+          border-color: var(--erp-legacy-443d49) !important;
           color-scheme: dark;
         }
 
@@ -4877,7 +4882,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="divide-"],
         [data-theme="dark"] .petty-cash-page [class*="divide-"] {
           \--tw-divide-opacity: 1 !important;
-          \--tw-divide-color: #2b3b31 !important;
+          \--tw-divide-color: var(--erp-legacy-342e38) !important;
         }
 
         html.dark .petty-cash-page [class*="shadow-"],
@@ -4892,7 +4897,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="hover:bg-[#"]\:hover,
         [data-theme="dark"] .petty-cash-page [class*="hover:bg-white"]\:hover,
         [data-theme="dark"] .petty-cash-page [class*="hover:bg-[#"]\:hover {
-          background-color: #24352a !important;
+          background-color: var(--erp-legacy-2d2732) !important;
         }
 
 
@@ -4900,7 +4905,7 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page [class*="bg-[linear-gradient(135deg,#F"],
         body.dark .petty-cash-page [class*="bg-[linear-gradient(135deg,#F"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[linear-gradient(135deg,#F"] {
-          background-image: linear-gradient(135deg, #1a2921 0%, #17221c 48%, #111a15 100%) !important;
+          background-image: linear-gradient(135deg, var(--erp-legacy-221d26) 0%, var(--erp-legacy-1d1920) 48%, var(--erp-legacy-161318) 100%) !important;
         }
 
         /* Preserve the intentional high-contrast danger action. */
@@ -4920,15 +4925,15 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page,
         body.dark .petty-cash-page,
         [data-theme="dark"] .petty-cash-page {
-          background: radial-gradient(circle at top right, rgba(31, 94, 72, 0.12), transparent 28%),
-            linear-gradient(180deg, #0b1512 0%, #080f0d 100%) !important;
-          background-color: #080f0d !important;
-          color: #e2ece6 !important;
+          background: radial-gradient(circle at top right, rgba(107, 71, 126, 0.12), transparent 28%),
+            linear-gradient(180deg, var(--erp-legacy-100d13) 0%, var(--erp-legacy-0c090e) 100%) !important;
+          background-color: var(--erp-legacy-0c090e) !important;
+          color: var(--erp-legacy-e7e4ea) !important;
           color-scheme: dark;
         }
 
         /* Replace hard-coded light card, panel, filter, modal and footer surfaces. */
-        .dark .petty-cash-page [class\~="bg-white"],
+        .dark .petty-cash-page [class\~="bg-card"],
         .dark .petty-cash-page [class*="bg-white/"],
         .dark .petty-cash-page [class*="bg-slate-50"],
         .dark .petty-cash-page [class*="bg-slate-100"],
@@ -4946,7 +4951,7 @@ function exportPettyCashPDF() {
         .dark .petty-cash-page [class*="bg-amber-50"],
         .dark .petty-cash-page [class*="bg-yellow-50"],
         .dark .petty-cash-page [class*="bg-orange-50"],
-        html.dark .petty-cash-page [class\~="bg-white"],
+        html.dark .petty-cash-page [class\~="bg-card"],
         html.dark .petty-cash-page [class*="bg-white/"],
         html.dark .petty-cash-page [class*="bg-slate-50"],
         html.dark .petty-cash-page [class*="bg-gray-50"],
@@ -4954,7 +4959,7 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page [class*="bg-emerald-50"],
         html.dark .petty-cash-page [class*="bg-green-50"],
         html.dark .petty-cash-page [class*="bg-red-50"],
-        body.dark .petty-cash-page [class\~="bg-white"],
+        body.dark .petty-cash-page [class\~="bg-card"],
         body.dark .petty-cash-page [class*="bg-white/"],
         body.dark .petty-cash-page [class*="bg-slate-50"],
         body.dark .petty-cash-page [class*="bg-gray-50"],
@@ -4962,7 +4967,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="bg-emerald-50"],
         body.dark .petty-cash-page [class*="bg-green-50"],
         body.dark .petty-cash-page [class*="bg-red-50"],
-        [data-theme="dark"] .petty-cash-page [class\~="bg-white"],
+        [data-theme="dark"] .petty-cash-page [class\~="bg-card"],
         [data-theme="dark"] .petty-cash-page [class*="bg-white/"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-gray-50"],
@@ -4970,10 +4975,10 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page [class*="bg-emerald-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-green-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-red-50"] {
-          background-color: #14221c !important;
+          background-color: var(--erp-legacy-1c1620) !important;
           background-image: none !important;
-          color: #dce8e0 !important;
-          border-color: #30453a !important;
+          color: var(--erp-legacy-e2dfe5) !important;
+          border-color: var(--erp-legacy-3b3441) !important;
         }
 
         /* Hard-coded pale hex backgrounds, including #F7FAFC and #FFFFFF. */
@@ -4993,10 +4998,10 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page [class*="bg-[#E"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#D"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#C"] {
-          background-color: #14221c !important;
+          background-color: var(--erp-legacy-1c1620) !important;
           background-image: none !important;
-          color: #dce8e0 !important;
-          border-color: #30453a !important;
+          color: var(--erp-legacy-e2dfe5) !important;
+          border-color: var(--erp-legacy-3b3441) !important;
         }
 
         /* The page wrapper uses a pale arbitrary gradient rather than a bg color. */
@@ -5008,8 +5013,8 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page[class*="bg-[linear-gradient"],
         [data-theme="dark"] .petty-cash-page[class*="bg-[radial-gradient"],
         [data-theme="dark"] .petty-cash-page[class*="bg-[linear-gradient"] {
-          background: radial-gradient(circle at top right, rgba(31, 94, 72, 0.12), transparent 28%),
-            linear-gradient(180deg, #0b1512 0%, #080f0d 100%) !important;
+          background: radial-gradient(circle at top right, rgba(107, 71, 126, 0.12), transparent 28%),
+            linear-gradient(180deg, var(--erp-legacy-100d13) 0%, var(--erp-legacy-0c090e) 100%) !important;
         }
 
         /* Keep action buttons visibly distinct; don't turn their blue gradients into panels. */
@@ -5052,9 +5057,9 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page textarea,
         [data-theme="dark"] .petty-cash-page select,
         [data-theme="dark"] .petty-cash-page option {
-          background-color: #0e1914 !important;
-          color: #e2ece6 !important;
-          border-color: #30453a !important;
+          background-color: var(--erp-legacy-141017) !important;
+          color: var(--erp-legacy-e7e4ea) !important;
+          border-color: var(--erp-legacy-3b3441) !important;
           color-scheme: dark;
         }
 
@@ -5070,9 +5075,9 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page table,
         [data-theme="dark"] .petty-cash-page table tbody tr,
         [data-theme="dark"] .petty-cash-page table tbody td {
-          background-color: #101c16 !important;
-          color: #dce8e0 !important;
-          border-color: #2b3d32 !important;
+          background-color: var(--erp-legacy-16121a) !important;
+          color: var(--erp-legacy-e2dfe5) !important;
+          border-color: var(--erp-legacy-352e3a) !important;
         }
 
         .dark .petty-cash-page table thead,
@@ -5131,7 +5136,7 @@ function exportPettyCashPDF() {
           border-color: #2a3a50 !important;
         }
 
-        .dark .petty-cash-page [class\~="bg-white"],
+        .dark .petty-cash-page [class\~="bg-card"],
         .dark .petty-cash-page [class*="bg-white/"],
         .dark .petty-cash-page [class*="bg-slate-50"],
         .dark .petty-cash-page [class*="bg-slate-100"],
@@ -5143,7 +5148,7 @@ function exportPettyCashPDF() {
         .dark .petty-cash-page [class*="bg-[#E"],
         .dark .petty-cash-page [class*="bg-[#D"],
         .dark .petty-cash-page [class*="bg-[#C"],
-        html.dark .petty-cash-page [class\~="bg-white"],
+        html.dark .petty-cash-page [class\~="bg-card"],
         html.dark .petty-cash-page [class*="bg-white/"],
         html.dark .petty-cash-page [class*="bg-slate-50"],
         html.dark .petty-cash-page [class*="bg-slate-100"],
@@ -5153,7 +5158,7 @@ function exportPettyCashPDF() {
         html.dark .petty-cash-page [class*="bg-[#E"],
         html.dark .petty-cash-page [class*="bg-[#D"],
         html.dark .petty-cash-page [class*="bg-[#C"],
-        body.dark .petty-cash-page [class\~="bg-white"],
+        body.dark .petty-cash-page [class\~="bg-card"],
         body.dark .petty-cash-page [class*="bg-white/"],
         body.dark .petty-cash-page [class*="bg-slate-50"],
         body.dark .petty-cash-page [class*="bg-slate-100"],
@@ -5163,7 +5168,7 @@ function exportPettyCashPDF() {
         body.dark .petty-cash-page [class*="bg-[#E"],
         body.dark .petty-cash-page [class*="bg-[#D"],
         body.dark .petty-cash-page [class*="bg-[#C"],
-        [data-theme="dark"] .petty-cash-page [class\~="bg-white"],
+        [data-theme="dark"] .petty-cash-page [class\~="bg-card"],
         [data-theme="dark"] .petty-cash-page [class*="bg-white/"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-50"],
         [data-theme="dark"] .petty-cash-page [class*="bg-slate-100"],
@@ -5173,7 +5178,7 @@ function exportPettyCashPDF() {
         [data-theme="dark"] .petty-cash-page [class*="bg-[#E"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#D"],
         [data-theme="dark"] .petty-cash-page [class*="bg-[#C"],
-        [data-mode="dark"] .petty-cash-page [class\~="bg-white"],
+        [data-mode="dark"] .petty-cash-page [class\~="bg-card"],
         [data-mode="dark"] .petty-cash-page [class*="bg-white/"],
         [data-mode="dark"] .petty-cash-page [class*="bg-slate-50"],
         [data-mode="dark"] .petty-cash-page [class*="bg-slate-100"],
@@ -5252,7 +5257,7 @@ function exportPettyCashPDF() {
             border-color: #2a3a50 !important;
           }
 
-          .petty-cash-page [class\~="bg-white"],
+          .petty-cash-page [class\~="bg-card"],
           .petty-cash-page [class*="bg-white/"],
           .petty-cash-page [class*="bg-slate-50"],
           .petty-cash-page [class*="bg-slate-100"],
@@ -5296,41 +5301,41 @@ function exportPettyCashPDF() {
          */
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement {
-          color: #f0fdf4 !important;
-          background: linear-gradient(145deg, #101d17 0%, #0d1712 58%, #14251b 100%) !important;
+          color: #f4eaf8 !important;
+          background: linear-gradient(145deg, var(--erp-legacy-17121b) 0%, var(--erp-legacy-120f15) 58%, var(--erp-legacy-1d1722) 100%) !important;
           background-image: none !important;
-          border: 1px solid #166534 !important;
-          box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(16, 185, 129, .10) !important;
-          ring-color: #10b981 !important;
+          border: 1px solid var(--erp-legacy-3f2f4c) !important;
+          box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(155, 110, 177, .10) !important;
+          ring-color: var(--erp-legacy-79528b) !important;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement > div:first-child {
           color: #ffffff !important;
-          background: linear-gradient(120deg, #064e3b 0%, #047857 48%, #10b981 100%) !important;
-          border-color: #34d399 !important;
+          background: linear-gradient(120deg, var(--erp-legacy-34233e) 0%, var(--erp-legacy-51345f) 48%, var(--erp-legacy-79528b) 100%) !important;
+          border-color: var(--erp-legacy-b28bc4) !important;
           box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement > div:first-child > div:last-child {
-          background: rgba(2, 44, 34, .42) !important;
-          border-color: rgba(209, 250, 229, .32) !important;
+          background: rgba(47, 29, 59, .42) !important;
+          border-color: rgba(222, 198, 235, .32) !important;
           color: #ffffff !important;
           backdrop-filter: blur(10px);
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement > div:nth-child(2) {
-          background: linear-gradient(145deg, #17291f 0%, #122219 100%) !important;
-          border-color: #24543b !important;
+          background: linear-gradient(145deg, var(--erp-legacy-211a26) 0%, var(--erp-legacy-1b151f) 100%) !important;
+          border-color: var(--erp-legacy-3e2e4a) !important;
           box-shadow: inset 0 1px 0 rgba(255,255,255,.035) !important;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement > div:last-child {
-          background: #101c15 !important;
-          border-color: #24543b !important;
+          background: var(--erp-legacy-16121a) !important;
+          border-color: var(--erp-legacy-3e2e4a) !important;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
@@ -5345,7 +5350,7 @@ function exportPettyCashPDF() {
           .petty-cash-page .pc-statement > div:first-child p,
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement > div:first-child label {
-          color: #ecfdf5 !important;
+          color: #f3eaf6 !important;
           opacity: 1 !important;
           font-weight: 650 !important;
         }
@@ -5356,9 +5361,9 @@ function exportPettyCashPDF() {
           .petty-cash-page .pc-statement select,
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement option {
-          background-color: #102219 !important;
-          color: #f0fdf4 !important;
-          border-color: #28734e !important;
+          background-color: var(--erp-legacy-1a131f) !important;
+          color: #f4eaf8 !important;
+          border-color: var(--erp-legacy-503b60) !important;
           font-weight: 650 !important;
           color-scheme: dark;
         }
@@ -5371,12 +5376,12 @@ function exportPettyCashPDF() {
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement button {
-          border-color: #28734e !important;
+          border-color: var(--erp-legacy-503b60) !important;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement-table {
-          border-color: #24543b !important;
+          border-color: var(--erp-legacy-3e2e4a) !important;
           border-collapse: separate !important;
           border-spacing: 0 !important;
           overflow: hidden;
@@ -5385,7 +5390,7 @@ function exportPettyCashPDF() {
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement-table thead tr {
-          background: linear-gradient(105deg, #065f46 0%, #047857 54%, #059669 100%) !important;
+          background: linear-gradient(105deg, var(--erp-legacy-40294d) 0%, var(--erp-legacy-51345f) 54%, var(--erp-legacy-684578) 100%) !important;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
@@ -5396,27 +5401,27 @@ function exportPettyCashPDF() {
           font-weight: 900 !important;
           letter-spacing: .105em !important;
           text-transform: uppercase;
-          border-bottom: 1px solid #34d399 !important;
+          border-bottom: 1px solid var(--erp-legacy-b28bc4) !important;
           padding-top: 14px !important;
           padding-bottom: 14px !important;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement-table tbody tr {
-          background: #122219 !important;
+          background: var(--erp-legacy-1b151f) !important;
           transition: background-color .18s ease, box-shadow .18s ease;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement-table tbody tr:nth-child(even) {
-          background: #172a20 !important;
+          background: var(--erp-legacy-211a27) !important;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement-table tbody td {
-          color: #ecfdf5 !important;
+          color: #f3eaf6 !important;
           background: transparent !important;
-          border-color: #294b37 !important;
+          border-color: var(--erp-legacy-3b2f45) !important;
           font-size: 11px !important;
           font-weight: 650 !important;
           padding-top: 12px !important;
@@ -5445,10 +5450,10 @@ function exportPettyCashPDF() {
           .petty-cash-page main > section.grid > div:not(:first-child),
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page main > section.mt-4.grid > div {
-          border-color: #166534 !important;
-          background: linear-gradient(145deg, #101d17 0%, #0d1712 58%, #14251b 100%) !important;
+          border-color: var(--erp-legacy-3f2f4c) !important;
+          background: linear-gradient(145deg, var(--erp-legacy-17121b) 0%, var(--erp-legacy-120f15) 58%, var(--erp-legacy-1d1722) 100%) !important;
           background-image: none !important;
-          box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(16, 185, 129, .10) !important;
+          box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(155, 110, 177, .10) !important;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -5456,10 +5461,10 @@ function exportPettyCashPDF() {
             .petty-cash-page main > section.grid > div:not(:first-child),
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
             .petty-cash-page main > section.mt-4.grid > div {
-            border-color: #166534 !important;
-            background: linear-gradient(145deg, #101d17 0%, #0d1712 58%, #14251b 100%) !important;
+            border-color: var(--erp-legacy-3f2f4c) !important;
+            background: linear-gradient(145deg, var(--erp-legacy-17121b) 0%, var(--erp-legacy-120f15) 58%, var(--erp-legacy-1d1722) 100%) !important;
             background-image: none !important;
-            box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(16, 185, 129, .10) !important;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(155, 110, 177, .10) !important;
           }
         }
 
@@ -5513,7 +5518,7 @@ function exportPettyCashPDF() {
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
           [class*="text-[#8AA0AE"] {
-          color: #F0FDF4 !important;
+          color: #F4EAF8 !important;
         }
 
 
@@ -5544,31 +5549,31 @@ function exportPettyCashPDF() {
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement-table tbody td a {
-          color: #6ee7b7 !important;
+          color: var(--erp-legacy-d6b9e6) !important;
           font-weight: 850 !important;
           text-decoration: underline;
-          text-decoration-color: rgba(110, 231, 183, .55);
+          text-decoration-color: rgba(205, 174, 223, .55);
           text-underline-offset: 3px;
         }
 
         :is(.dark, html.dark, body.dark, [data-theme="dark"], [data-mode="dark"])
           .petty-cash-page .pc-statement-table tbody tr:hover {
-          background: #1d3b2b !important;
-          box-shadow: inset 3px 0 0 #10b981;
+          background: var(--erp-legacy-2d2236) !important;
+          box-shadow: inset 3px 0 0 var(--erp-legacy-79528b);
         }
 
         @media (prefers-color-scheme: dark) {
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
             .petty-cash-page .pc-statement {
-            background: linear-gradient(145deg, #1e7941 0%, #0a4022 58%, #045e28 100%) !important;
-            border-color: #166534 !important;
-            color: #f0fdf4 !important;
+            background: linear-gradient(145deg, var(--erp-legacy-4e395e) 0%, var(--erp-legacy-34233e) 58%, var(--erp-legacy-49334f) 100%) !important;
+            border-color: var(--erp-legacy-3f2f4c) !important;
+            color: #f4eaf8 !important;
           }
 
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
             .petty-cash-page .pc-statement > div:first-child {
-            background: linear-gradient(120deg, #064e3b 0%, #047857 48%, #10b981 100%) !important;
-            border-color: #34d399 !important;
+            background: linear-gradient(120deg, var(--erp-legacy-34233e) 0%, var(--erp-legacy-51345f) 48%, var(--erp-legacy-79528b) 100%) !important;
+            border-color: var(--erp-legacy-b28bc4) !important;
           }
 
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
@@ -5579,24 +5584,24 @@ function exportPettyCashPDF() {
 
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
             .petty-cash-page .pc-statement-table thead tr {
-            background: linear-gradient(105deg, #065f46 0%, #047857 54%, #059669 100%) !important;
+            background: linear-gradient(105deg, var(--erp-legacy-40294d) 0%, var(--erp-legacy-51345f) 54%, var(--erp-legacy-684578) 100%) !important;
           }
 
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
             .petty-cash-page .pc-statement-table tbody tr {
-            background: #122219 !important;
+            background: var(--erp-legacy-1b151f) !important;
           }
 
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
             .petty-cash-page .pc-statement-table tbody tr:nth-child(even) {
-            background: #172a20 !important;
+            background: var(--erp-legacy-211a27) !important;
           }
 
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
             .petty-cash-page .pc-statement-table tbody td {
             background: transparent !important;
-            color: #ecfdf5 !important;
-            border-color: #294b37 !important;
+            color: #f3eaf6 !important;
+            border-color: var(--erp-legacy-3b2f45) !important;
           }
 
 
@@ -5631,7 +5636,7 @@ function exportPettyCashPDF() {
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])
             .petty-cash-page .pc-statement-table tbody td:not(:nth-child(9))
             [class*="text-[#8AA0AE]"] {
-            color: #F0FDF4 !important;
+            color: #F4EAF8 !important;
           }
 
           html:not(.light):not([data-theme="light"]):not([data-mode="light"])

@@ -951,7 +951,7 @@ export default function NewPurchasePage() {
 
     return createPortal(
       <div
-        className="fixed z-[9998] overflow-hidden rounded-2xl border border-[#D5E1DC] bg-white shadow-[0_24px_60px_rgba(25,50,42,0.22)]"
+        className="fixed z-[9998] overflow-hidden rounded-2xl border border-[var(--erp-tone-dbd8de)] bg-card shadow-[0_24px_60px_rgba(25,50,42,0.22)]"
         style={{
           top:
             barangDropdownPosition.top,
@@ -961,9 +961,9 @@ export default function NewPurchasePage() {
             barangDropdownPosition.width,
         }}
       >
-        <div className="flex items-center justify-between border-b border-[#EDF1EF] bg-[#FAFCFB] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-[var(--erp-tone-efeef0)] bg-[#FBFBFB] px-4 py-3">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <Package size={13} />
             </div>
 
@@ -985,7 +985,7 @@ export default function NewPurchasePage() {
                 index
               )
             }
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-[#A1ADA8] transition hover:bg-[#EEF4F1] hover:text-[#497F70]"
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-[#A1ADA8] transition hover:bg-[var(--erp-panel-tone-f1eff3)] hover:text-[var(--erp-legacy-7a4e73)]"
           >
             <X size={13} />
           </button>
@@ -1002,7 +1002,7 @@ export default function NewPurchasePage() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="px-4 py-9 text-center">
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1F5F3] text-[#9AA8A3]">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f2f4)] text-[#9AA8A3]">
                 <Search size={16} />
               </div>
 
@@ -1048,15 +1048,15 @@ export default function NewPurchasePage() {
                       item
                     )
                   }
-                  className="group flex w-full items-start gap-3 border-b border-[#F0F3F2] px-4 py-3 text-left transition last:border-0 hover:bg-[#F5F9F7]"
+                  className="group flex w-full items-start gap-3 border-b border-[var(--erp-tone-f2f1f2)] px-4 py-3 text-left transition last:border-0 hover:bg-[var(--erp-panel-tone-f7f6f8)]"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF2EE] text-[#497F70] transition group-hover:bg-[#DCEEE6]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-legacy-7a4e73)] transition group-hover:bg-[var(--erp-panel-tone-e5e2e8)]">
                     <Package size={15} />
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 truncate text-sm font-bold text-[#30443D]">
+                      <div className="min-w-0 truncate text-sm font-bold text-[var(--erp-arb-3b3440)]">
                         {item.name}
                       </div>
 
@@ -1119,7 +1119,7 @@ export default function NewPurchasePage() {
                       {item.minimumStock !==
                         undefined && (
                         <>
-                          <span className="text-[#D2DAD6]">
+                          <span className="text-[var(--erp-arb-d6d4d8)]">
                             •
                           </span>
 
@@ -1158,7 +1158,7 @@ export default function NewPurchasePage() {
                     form.items[
                       index
                     ]?.barangId && (
-                    <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E5F2EC] text-[#497F70]">
+                    <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--erp-panel-tone-ece9ee)] text-[var(--erp-legacy-7a4e73)]">
                       <Check size={14} />
                     </div>
                   )}
@@ -1251,12 +1251,12 @@ export default function NewPurchasePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F3F7F5] text-[#18352D]">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f5f4f6)] text-[var(--erp-arb-281d30)]">
       {/* =====================================================
           TOP HEADER
       ===================================================== */}
 
-      <header className="sticky top-0 z-50 border-b border-[#DCE7E2] bg-white/90 shadow-[0_4px_20px_rgba(24,53,45,0.035)] backdrop-blur-2xl">
+      <header className="sticky top-0 z-50 border-b border-[var(--erp-tone-e2dee5)] bg-white/90 shadow-[0_4px_20px_rgba(24,53,45,0.035)] backdrop-blur-2xl">
         <div className="mx-auto max-w-[1500px] px-5 py-4 lg:px-8">
           <div className="flex items-center justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3">
@@ -1267,7 +1267,7 @@ export default function NewPurchasePage() {
                     "/purchase"
                   )
                 }
-                className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D8E3DE] bg-white text-[#60746D] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9FC1B4] hover:bg-[#F3F8F5] hover:text-[#497F70] hover:shadow-md"
+                className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dedae1)] bg-card text-[#72626F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9FC1B4] hover:bg-[var(--erp-panel-tone-f6f4f7)] hover:text-[var(--erp-legacy-7a4e73)] hover:shadow-md"
                 title="Kembali"
               >
                 <ArrowLeft
@@ -1278,11 +1278,11 @@ export default function NewPurchasePage() {
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h1 className="truncate text-lg font-extrabold tracking-tight text-[#17372E] sm:text-xl">
+                  <h1 className="truncate text-lg font-extrabold tracking-tight text-[var(--erp-arb-281e30)] sm:text-xl">
                     Purchase Order Baru
                   </h1>
 
-                  <span className="hidden rounded-full border border-[#CFE2D9] bg-[#EDF6F1] px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#497F70] sm:inline-flex">
+                  <span className="hidden rounded-full border border-[var(--erp-tone-d9d4dd)] bg-[var(--erp-panel-tone-f2f0f3)] px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-[var(--erp-legacy-7a4e73)] sm:inline-flex">
                     Draft
                   </span>
                 </div>
@@ -1295,12 +1295,12 @@ export default function NewPurchasePage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="hidden rounded-xl border border-[#E0E8E4] bg-[#F8FAF9] px-4 py-2.5 shadow-sm sm:block">
+              <div className="hidden rounded-xl border border-[var(--erp-tone-e4e2e6)] bg-[var(--erp-panel-tone-f9f8fa)] px-4 py-2.5 shadow-sm sm:block">
                 <div className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-[#9AA8A3]">
                   Total PO
                 </div>
 
-                <div className="mt-0.5 text-sm font-extrabold tracking-tight text-[#18352D]">
+                <div className="mt-0.5 text-sm font-extrabold tracking-tight text-[var(--erp-arb-281d30)]">
                   Rp{" "}
                   {formatRupiah(
                     grandTotal
@@ -1308,8 +1308,8 @@ export default function NewPurchasePage() {
                 </div>
               </div>
 
-              <span className="flex items-center gap-1.5 rounded-xl border border-[#D9E8E1] bg-[#F0F7F3] px-3 py-2 text-[9px] font-extrabold tracking-wider text-[#497F70] sm:hidden">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+              <span className="flex items-center gap-1.5 rounded-xl border border-[var(--erp-tone-e1dde4)] bg-[var(--erp-panel-tone-f4f2f5)] px-3 py-2 text-[9px] font-extrabold tracking-wider text-[var(--erp-legacy-7a4e73)] sm:hidden">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
                 DRAFT
               </span>
             </div>
@@ -1328,15 +1328,15 @@ export default function NewPurchasePage() {
           <div className="space-y-5">
             {/* INFORMASI PO */}
 
-            <section className="overflow-visible rounded-[24px] border border-[#DDE7E2] bg-white shadow-[0_8px_35px_rgba(30,60,50,0.045)]">
-              <div className="border-b border-[#E8EEEB] px-5 py-4 lg:px-6">
+            <section className="overflow-visible rounded-[24px] border border-[var(--erp-tone-e2dfe5)] bg-card shadow-[0_8px_35px_rgba(30,60,50,0.045)]">
+              <div className="border-b border-[var(--erp-tone-ebe9ed)] px-5 py-4 lg:px-6">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8E9E1] bg-gradient-to-br from-[#EDF7F2] to-[#E6F1EC] text-[#497F70] shadow-sm">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--erp-tone-e1dde4)] bg-gradient-to-br from-[var(--erp-tone-f2f0f4)] to-[var(--erp-tone-ece9ee)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                     <FileText size={18} />
                   </div>
 
                   <div>
-                    <h2 className="text-sm font-extrabold text-[#18352D]">
+                    <h2 className="text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                       Informasi Purchase
                       Order
                     </h2>
@@ -1358,7 +1358,7 @@ export default function NewPurchasePage() {
                     ref={supplierRef}
                     className="relative lg:col-span-2"
                   >
-                    <label className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#687A73]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[var(--erp-arb-786a76)]">
                       <UserRound size={12} />
                       Supplier
                       <span className="text-red-500">
@@ -1393,7 +1393,7 @@ export default function NewPurchasePage() {
                             true
                           );
                         }}
-                        className="h-[46px] w-full rounded-xl border border-[#D6E2DD] bg-[#FBFCFC] px-3.5 pr-10 text-sm font-medium text-[#30443D] outline-none transition-all placeholder:text-[#A7B2AE] hover:border-[#BFCFC8] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                        className="h-[46px] w-full rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFC] px-3.5 pr-10 text-sm font-medium text-[var(--erp-arb-3b3440)] outline-none transition-all placeholder:text-[#A7B2AE] hover:border-[#BFCFC8] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                       />
 
                       <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#9AA8A3]">
@@ -1406,10 +1406,10 @@ export default function NewPurchasePage() {
                     </div>
 
                     {supplierOpen && (
-                      <div className="absolute left-0 right-0 top-[78px] z-[200] overflow-hidden rounded-2xl border border-[#D5E1DC] bg-white shadow-[0_20px_50px_rgba(25,50,42,0.16)]">
-                        <div className="flex items-center justify-between border-b border-[#EDF1EF] bg-[#FAFCFB] px-4 py-3">
+                      <div className="absolute left-0 right-0 top-[78px] z-[200] overflow-hidden rounded-2xl border border-[var(--erp-tone-dbd8de)] bg-card shadow-[0_20px_50px_rgba(25,50,42,0.16)]">
+                        <div className="flex items-center justify-between border-b border-[var(--erp-tone-efeef0)] bg-[#FBFBFB] px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                               <UserRound size={13} />
                             </div>
 
@@ -1425,7 +1425,7 @@ export default function NewPurchasePage() {
                                 false
                               )
                             }
-                            className="flex h-7 w-7 items-center justify-center rounded-lg text-[#A1ADA8] transition hover:bg-[#EEF4F1] hover:text-[#497F70]"
+                            className="flex h-7 w-7 items-center justify-center rounded-lg text-[#A1ADA8] transition hover:bg-[var(--erp-panel-tone-f1eff3)] hover:text-[var(--erp-legacy-7a4e73)]"
                           >
                             <X size={13} />
                           </button>
@@ -1435,7 +1435,7 @@ export default function NewPurchasePage() {
                           {filteredSupplier.length ===
                           0 ? (
                             <div className="px-4 py-9 text-center">
-                              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1F5F3] text-[#9AA8A3]">
+                              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f2f4)] text-[#9AA8A3]">
                                 <Search size={16} />
                               </div>
 
@@ -1457,14 +1457,14 @@ export default function NewPurchasePage() {
                                       item
                                     )
                                   }
-                                  className="group flex w-full items-center gap-3 border-b border-[#F0F3F2] px-4 py-3 text-left transition last:border-0 hover:bg-[#F5F9F7]"
+                                  className="group flex w-full items-center gap-3 border-b border-[var(--erp-tone-f2f1f2)] px-4 py-3 text-left transition last:border-0 hover:bg-[var(--erp-panel-tone-f7f6f8)]"
                                 >
-                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF2EE] text-[#497F70] transition group-hover:bg-[#DCEEE6]">
+                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-legacy-7a4e73)] transition group-hover:bg-[var(--erp-panel-tone-e5e2e8)]">
                                     <UserRound size={14} />
                                   </div>
 
                                   <div className="min-w-0 flex-1">
-                                    <div className="truncate text-sm font-bold text-[#30443D]">
+                                    <div className="truncate text-sm font-bold text-[var(--erp-arb-3b3440)]">
                                       {
                                         item.name
                                       }
@@ -1479,7 +1479,7 @@ export default function NewPurchasePage() {
                                     item.id
                                   ) ===
                                     form.supplierId && (
-                                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E5F2EC] text-[#497F70]">
+                                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--erp-panel-tone-ece9ee)] text-[var(--erp-legacy-7a4e73)]">
                                       <Check size={14} />
                                     </div>
                                   )}
@@ -1495,7 +1495,7 @@ export default function NewPurchasePage() {
                   {/* TANGGAL */}
 
                   <div>
-                    <label className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#687A73]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[var(--erp-arb-786a76)]">
                       <CalendarDays size={12} />
                       Tanggal PO
                       <span className="text-red-500">
@@ -1517,14 +1517,14 @@ export default function NewPurchasePage() {
                           })
                         )
                       }
-                      className="h-[46px] w-full rounded-xl border border-[#D6E2DD] bg-[#FBFCFC] px-3.5 text-sm font-medium text-[#30443D] outline-none transition-all hover:border-[#BFCFC8] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                      className="h-[46px] w-full rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFC] px-3.5 text-sm font-medium text-[var(--erp-arb-3b3440)] outline-none transition-all hover:border-[#BFCFC8] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
                   </div>
 
                   {/* PAYMENT */}
 
                   <div>
-                    <label className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#687A73]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[var(--erp-arb-786a76)]">
                       <CreditCard size={12} />
                       Metode Pembayaran
                     </label>
@@ -1544,7 +1544,7 @@ export default function NewPurchasePage() {
                             })
                           )
                         }
-                        className="h-[46px] w-full appearance-none rounded-xl border border-[#D6E2DD] bg-[#FBFCFC] px-3.5 pr-9 text-sm font-semibold text-[#30443D] outline-none transition-all hover:border-[#BFCFC8] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                        className="h-[46px] w-full appearance-none rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFC] px-3.5 pr-9 text-sm font-semibold text-[var(--erp-arb-3b3440)] outline-none transition-all hover:border-[#BFCFC8] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                       >
                         <option value="CASH">
                           Cash
@@ -1573,7 +1573,7 @@ export default function NewPurchasePage() {
                   {/* KETERANGAN */}
 
                   <div className="lg:col-span-4">
-                    <label className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#687A73]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[var(--erp-arb-786a76)]">
                       <FileText size={12} />
                       Keterangan
                     </label>
@@ -1594,7 +1594,7 @@ export default function NewPurchasePage() {
                         )
                       }
                       placeholder="Tambahkan keterangan atau catatan untuk Purchase Order..."
-                      className="w-full resize-none rounded-xl border border-[#D6E2DD] bg-[#FBFCFC] px-3.5 py-3 text-sm font-medium text-[#30443D] outline-none transition-all placeholder:text-[#A7B2AE] hover:border-[#BFCFC8] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                      className="w-full resize-none rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFC] px-3.5 py-3 text-sm font-medium text-[var(--erp-arb-3b3440)] outline-none transition-all placeholder:text-[#A7B2AE] hover:border-[#BFCFC8] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
                   </div>
                 </div>
@@ -1603,16 +1603,16 @@ export default function NewPurchasePage() {
 
             {/* DETAIL BARANG */}
 
-            <section className="overflow-visible rounded-[24px] border border-[#DDE7E2] bg-white shadow-[0_8px_35px_rgba(30,60,50,0.045)]">
-              <div className="border-b border-[#E8EEEB] px-5 py-4 lg:px-6">
+            <section className="overflow-visible rounded-[24px] border border-[var(--erp-tone-e2dfe5)] bg-card shadow-[0_8px_35px_rgba(30,60,50,0.045)]">
+              <div className="border-b border-[var(--erp-tone-ebe9ed)] px-5 py-4 lg:px-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8E9E1] bg-gradient-to-br from-[#EDF7F2] to-[#E6F1EC] text-[#497F70] shadow-sm">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--erp-tone-e1dde4)] bg-gradient-to-br from-[var(--erp-tone-f2f0f4)] to-[var(--erp-tone-ece9ee)] text-[var(--erp-legacy-7a4e73)] shadow-sm">
                       <Package size={18} />
                     </div>
 
                     <div>
-                      <h2 className="text-sm font-extrabold text-[#18352D]">
+                      <h2 className="text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                         Detail Barang
                       </h2>
 
@@ -1625,7 +1625,7 @@ export default function NewPurchasePage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="rounded-lg border border-[#E1E9E5] bg-[#F8FAF9] px-3 py-2 text-[10px] font-bold text-[#70807A]">
+                    <span className="rounded-lg border border-[var(--erp-tone-e5e3e7)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 py-2 text-[10px] font-bold text-[#7E727C]">
                       {form.items.length}{" "}
                       {form.items.length ===
                       1
@@ -1633,7 +1633,7 @@ export default function NewPurchasePage() {
                         : "ITEMS"}
                     </span>
 
-                    <span className="rounded-lg border border-[#E1E9E5] bg-[#F8FAF9] px-3 py-2 text-[10px] font-bold text-[#70807A]">
+                    <span className="rounded-lg border border-[var(--erp-tone-e5e3e7)] bg-[var(--erp-panel-tone-f9f8fa)] px-3 py-2 text-[10px] font-bold text-[#7E727C]">
                       QTY {totalQty}
                     </span>
                   </div>
@@ -1643,7 +1643,7 @@ export default function NewPurchasePage() {
               <div className="p-5 lg:p-6">
                 <div className="overflow-x-auto">
                   <div className="min-w-[850px]">
-                    <div className="grid grid-cols-[minmax(330px,1fr)_110px_190px_60px] gap-4 border-b border-[#E8EEEB] px-1 pb-3">
+                    <div className="grid grid-cols-[minmax(330px,1fr)_110px_190px_60px] gap-4 border-b border-[var(--erp-tone-ebe9ed)] px-1 pb-3">
                       <div className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#98A49F]">
                         Barang
                       </div>
@@ -1693,7 +1693,7 @@ export default function NewPurchasePage() {
                               className={`group border-b py-5 last:border-b-0 ${
                                 warning
                                   ? "border-[#F1E6C7]"
-                                  : "border-[#EEF2F0]"
+                                  : "border-[var(--erp-tone-f0eff1)]"
                               }`}
                             >
                               <div className="grid grid-cols-[minmax(330px,1fr)_110px_190px_60px] items-start gap-4">
@@ -1713,7 +1713,7 @@ export default function NewPurchasePage() {
                                     </span>
 
                                     {row.barangId && (
-                                      <span className="flex items-center gap-1 rounded-full bg-[#EEF7F3] px-2 py-1 text-[9px] font-bold text-[#497F70]">
+                                      <span className="flex items-center gap-1 rounded-full bg-[var(--erp-panel-tone-f3f1f4)] px-2 py-1 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)]">
                                         <Check
                                           size={
                                             10
@@ -1798,7 +1798,7 @@ export default function NewPurchasePage() {
                                             )
                                         );
                                       }}
-                                      className="h-[46px] w-full rounded-xl border border-[#D6E2DD] bg-[#FBFCFC] px-3.5 pr-10 text-sm font-medium text-[#30443D] outline-none transition-all placeholder:text-[#A7B2AE] hover:border-[#BFCFC8] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                                      className="h-[46px] w-full rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFC] px-3.5 pr-10 text-sm font-medium text-[var(--erp-arb-3b3440)] outline-none transition-all placeholder:text-[#A7B2AE] hover:border-[#BFCFC8] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                                     />
 
                                     <Search
@@ -1834,7 +1834,7 @@ export default function NewPurchasePage() {
                                         )
                                       )
                                     }
-                                    className="h-[46px] w-full rounded-xl border border-[#D6E2DD] bg-[#FBFCFC] px-2 text-center text-sm font-bold text-[#30443D] outline-none transition-all hover:border-[#BFCFC8] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                                    className="h-[46px] w-full rounded-xl border border-[var(--erp-tone-dcd9df)] bg-[#FBFCFC] px-2 text-center text-sm font-bold text-[var(--erp-arb-3b3440)] outline-none transition-all hover:border-[#BFCFC8] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                                   />
                                 </div>
 
@@ -1852,7 +1852,7 @@ export default function NewPurchasePage() {
                                           direction ===
                                           "up"
                                             ? "bg-[#FFF4E5] text-[#B46B14]"
-                                            : "bg-[#EEF7F3] text-[#497F70]"
+                                            : "bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-legacy-7a4e73)]"
                                         }`}
                                       >
                                         {direction ===
@@ -1920,7 +1920,7 @@ export default function NewPurchasePage() {
                                       className={`h-[46px] w-full rounded-xl border bg-[#FBFCFC] pl-9 pr-3 text-right text-sm font-bold outline-none transition-all focus:bg-white focus:ring-4 ${
                                         warning
                                           ? "border-[#DDB86A] text-[#76571D] focus:border-[#C8953D] focus:ring-[#D7A84B]/10"
-                                          : "border-[#D6E2DD] text-[#30443D] hover:border-[#BFCFC8] focus:border-[#497F70] focus:ring-[#497F70]/10"
+                                          : "border-[var(--erp-tone-dcd9df)] text-[var(--erp-arb-3b3440)] hover:border-[#BFCFC8] focus:border-[var(--erp-tone-7a4e73)] focus:ring-[var(--erp-tone-7a4e73)]/10"
                                       }`}
                                     />
                                   </div>
@@ -1930,7 +1930,7 @@ export default function NewPurchasePage() {
                                       Subtotal
                                     </span>
 
-                                    <span className="text-[11px] font-extrabold text-[#52665E]">
+                                    <span className="text-[11px] font-extrabold text-[var(--erp-legacy-645461)]">
                                       Rp{" "}
                                       {formatRupiah(
                                         subtotal
@@ -1969,7 +1969,7 @@ export default function NewPurchasePage() {
                                     direction ===
                                     "up"
                                       ? "border-[#EED8A8] bg-gradient-to-r from-[#FFFCF5] via-[#FFF9EC] to-[#FFFDF8]"
-                                      : "border-[#CFE3DA] bg-gradient-to-r from-[#F6FBF8] via-[#F0F8F4] to-[#FAFCFB]"
+                                      : "border-[var(--erp-tone-dad4de)] bg-gradient-to-r from-[var(--erp-tone-f9f8f9)] via-[var(--erp-tone-f4f3f5)] to-[#FBFBFB]"
                                   }`}
                                 >
                                   <div
@@ -1977,7 +1977,7 @@ export default function NewPurchasePage() {
                                       direction ===
                                       "up"
                                         ? "bg-[#D7A84B]"
-                                        : "bg-[#497F70]"
+                                        : "bg-[var(--erp-tone-7a4e73)]"
                                     }`}
                                   />
 
@@ -1988,7 +1988,7 @@ export default function NewPurchasePage() {
                                           direction ===
                                           "up"
                                             ? "border border-[#F0DEB4] bg-[#FFF4D8] text-[#A9781E]"
-                                            : "border border-[#D5E8DF] bg-[#E8F4EE] text-[#497F70]"
+                                            : "border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-legacy-7a4e73)]"
                                         }`}
                                       >
                                         {direction ===
@@ -2014,7 +2014,7 @@ export default function NewPurchasePage() {
                                               direction ===
                                               "up"
                                                 ? "text-[#805D1A]"
-                                                : "text-[#356A5A]"
+                                                : "text-[var(--erp-arb-523e61)]"
                                             }`}
                                           >
                                             Perubahan
@@ -2027,7 +2027,7 @@ export default function NewPurchasePage() {
                                               direction ===
                                               "up"
                                                 ? "bg-[#F9E8BE] text-[#916817]"
-                                                : "bg-[#DCEEE6] text-[#39705F]"
+                                                : "bg-[var(--erp-panel-tone-e5e2e8)] text-[var(--erp-arb-574366)]"
                                             }`}
                                           >
                                             {direction ===
@@ -2066,7 +2066,7 @@ export default function NewPurchasePage() {
                                               Sebelumnya
                                             </div>
 
-                                            <div className="mt-1 text-xs font-extrabold text-[#455A52]">
+                                            <div className="mt-1 text-xs font-extrabold text-[var(--erp-arb-504956)]">
                                               Rp{" "}
                                               {formatRupiah(
                                                 Number(
@@ -2092,7 +2092,7 @@ export default function NewPurchasePage() {
                                                 direction ===
                                                 "up"
                                                   ? "text-[#9B6A17]"
-                                                  : "text-[#39705F]"
+                                                  : "text-[var(--erp-arb-574366)]"
                                               }`}
                                             >
                                               Rp{" "}
@@ -2129,7 +2129,7 @@ export default function NewPurchasePage() {
                                                 direction ===
                                                 "up"
                                                   ? "text-[#9B6A17]"
-                                                  : "text-[#39705F]"
+                                                  : "text-[var(--erp-arb-574366)]"
                                               }`}
                                             >
                                               {direction ===
@@ -2158,13 +2158,13 @@ export default function NewPurchasePage() {
                                             Referensi
                                             supplier:
 
-                                            <span className="font-bold text-[#5E7068]">
+                                            <span className="font-bold text-[var(--erp-arb-6e606c)]">
                                               {warning.supplier ||
                                                 "-"}
                                             </span>
                                           </div>
 
-                                          <div className="h-3 w-px bg-[#D8E1DD]" />
+                                          <div className="h-3 w-px bg-[var(--erp-panel-tone-dddadf)]" />
 
                                           <div className="flex items-center gap-1.5 text-[9px] font-medium text-[#89958F]">
                                             <ShieldAlert
@@ -2191,11 +2191,11 @@ export default function NewPurchasePage() {
 
                 {/* ADD ITEM */}
 
-                <div className="mt-5 flex flex-col gap-4 border-t border-[#E8EEEB] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-5 flex flex-col gap-4 border-t border-[var(--erp-tone-ebe9ed)] pt-5 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="button"
                     onClick={addItem}
-                    className="group flex w-fit items-center gap-2 rounded-xl border border-[#C9DCD4] bg-gradient-to-r from-[#F2F8F5] to-[#EEF7F3] px-4 py-2.5 text-xs font-extrabold text-[#497F70] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#AFCBBF] hover:shadow-md"
+                    className="group flex w-fit items-center gap-2 rounded-xl border border-[var(--erp-tone-d3cdd8)] bg-gradient-to-r from-[var(--erp-tone-f5f4f6)] to-[var(--erp-tone-f3f1f4)] px-4 py-2.5 text-xs font-extrabold text-[var(--erp-legacy-7a4e73)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#AFCBBF] hover:shadow-md"
                   >
                     <Plus
                       size={15}
@@ -2217,10 +2217,10 @@ export default function NewPurchasePage() {
                       </div>
                     </div>
 
-                    <div className="h-9 w-px bg-[#DCE5E1]" />
+                    <div className="h-9 w-px bg-[var(--erp-panel-tone-e1dee3)]" />
 
                     <div className="text-right">
-                      <div className="text-xl font-extrabold tracking-tight text-[#18352D]">
+                      <div className="text-xl font-extrabold tracking-tight text-[var(--erp-arb-281d30)]">
                         Rp{" "}
                         {formatRupiah(
                           grandTotal
@@ -2237,15 +2237,15 @@ export default function NewPurchasePage() {
 
           <aside className="hidden xl:block">
             <div className="sticky top-[90px] space-y-4">
-              <div className="overflow-hidden rounded-[24px] border border-[#DDE7E2] bg-white shadow-[0_8px_35px_rgba(30,60,50,0.045)]">
-                <div className="border-b border-[#E8EEEB] px-5 py-4">
+              <div className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e2dfe5)] bg-card shadow-[0_8px_35px_rgba(30,60,50,0.045)]">
+                <div className="border-b border-[var(--erp-tone-ebe9ed)] px-5 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D8E9E1] bg-[#EAF3EF] text-[#497F70]">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--erp-tone-e1dde4)] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                       <ShoppingCart size={16} />
                     </div>
 
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#18352D]">
+                      <h3 className="text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                         Ringkasan PO
                       </h3>
 
@@ -2265,18 +2265,18 @@ export default function NewPurchasePage() {
                       </div>
 
                       <div className="mt-1.5 flex items-center gap-2">
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F0F5F2] text-[#647A71]">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f1f4)] text-[#786675]">
                           <UserRound size={13} />
                         </div>
 
-                        <div className="min-w-0 flex-1 truncate text-xs font-bold text-[#40544C]">
+                        <div className="min-w-0 flex-1 truncate text-xs font-bold text-[var(--erp-arb-4b4350)]">
                           {selectedSupplierName() ||
                             "Belum dipilih"}
                         </div>
                       </div>
                     </div>
 
-                    <div className="h-px bg-[#EEF2F0]" />
+                    <div className="h-px bg-[var(--erp-panel-tone-f0eff1)]" />
 
                     <div className="grid grid-cols-2 gap-4">
                       <div>
@@ -2284,7 +2284,7 @@ export default function NewPurchasePage() {
                           Item
                         </div>
 
-                        <div className="mt-1 text-sm font-extrabold text-[#30443D]">
+                        <div className="mt-1 text-sm font-extrabold text-[var(--erp-arb-3b3440)]">
                           {
                             form.items
                               .length
@@ -2297,19 +2297,19 @@ export default function NewPurchasePage() {
                           Qty
                         </div>
 
-                        <div className="mt-1 text-sm font-extrabold text-[#30443D]">
+                        <div className="mt-1 text-sm font-extrabold text-[var(--erp-arb-3b3440)]">
                           {totalQty}
                         </div>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-[#E2EBE6] bg-gradient-to-br from-[#F7FAF8] to-[#F1F6F3] p-4">
+                    <div className="rounded-2xl border border-[var(--erp-tone-e7e4e9)] bg-gradient-to-br from-[var(--erp-tone-f9f8f9)] to-[var(--erp-tone-f4f2f5)] p-4">
                       <div className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-[#8D9B95]">
                         Total Purchase
                         Order
                       </div>
 
-                      <div className="mt-1 text-xl font-extrabold tracking-tight text-[#18352D]">
+                      <div className="mt-1 text-xl font-extrabold tracking-tight text-[var(--erp-arb-281d30)]">
                         Rp{" "}
                         {formatRupiah(
                           grandTotal
@@ -2322,7 +2322,7 @@ export default function NewPurchasePage() {
                         Pembayaran
                       </span>
 
-                      <span className="rounded-lg border border-[#DCE9E3] bg-[#EFF5F2] px-2.5 py-1 font-extrabold text-[#497F70]">
+                      <span className="rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f2f0f4)] px-2.5 py-1 font-extrabold text-[var(--erp-legacy-7a4e73)]">
                         {
                           form.paymentMethod
                         }
@@ -2371,7 +2371,7 @@ export default function NewPurchasePage() {
                 </div>
               </div>
 
-              <div className="relative overflow-hidden rounded-[24px] border border-[#234A40] bg-[#18352D] p-5 text-white shadow-[0_12px_35px_rgba(24,53,45,0.16)]">
+              <div className="relative overflow-hidden rounded-[24px] border border-[var(--erp-tone-382a43)] bg-[var(--erp-tone-281d30)] p-5 text-white shadow-[0_12px_35px_rgba(24,53,45,0.16)]">
                 <div className="absolute right-0 top-0 h-28 w-28 translate-x-8 -translate-y-8 rounded-full bg-white/[0.035]" />
 
                 <div className="relative">
@@ -2410,12 +2410,12 @@ export default function NewPurchasePage() {
           MOBILE / DESKTOP ACTION BAR
       ===================================================== */}
 
-      <div className="fixed bottom-0 left-0 right-0 z-[100] border-t border-[#DCE6E1] bg-white/90 shadow-[0_-10px_35px_rgba(20,45,37,0.08)] backdrop-blur-2xl">
+      <div className="fixed bottom-0 left-0 right-0 z-[100] border-t border-[var(--erp-tone-e1dee4)] bg-white/90 shadow-[0_-10px_35px_rgba(20,45,37,0.08)] backdrop-blur-2xl">
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-3 lg:px-8">
           <div className="hidden min-w-0 sm:block">
             {form.supplierId ? (
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF2EE] text-[#497F70]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Check size={14} />
                 </div>
 
@@ -2424,7 +2424,7 @@ export default function NewPurchasePage() {
                     Supplier
                   </div>
 
-                  <div className="max-w-[300px] truncate text-xs font-bold text-[#40544C]">
+                  <div className="max-w-[300px] truncate text-xs font-bold text-[var(--erp-arb-4b4350)]">
                     {selectedSupplierName()}
                   </div>
                 </div>
@@ -2446,7 +2446,7 @@ export default function NewPurchasePage() {
                 Total
               </div>
 
-              <div className="text-sm font-extrabold text-[#18352D]">
+              <div className="text-sm font-extrabold text-[var(--erp-arb-281d30)]">
                 Rp{" "}
                 {formatRupiah(
                   grandTotal
@@ -2462,7 +2462,7 @@ export default function NewPurchasePage() {
                 )
               }
               disabled={saving}
-              className="rounded-xl border border-[#D5E1DC] bg-white px-4 py-2.5 text-xs font-extrabold text-[#66766F] shadow-sm transition-all hover:border-[#C2D1CA] hover:bg-[#F5F8F6] disabled:opacity-50"
+              className="rounded-xl border border-[var(--erp-tone-dbd8de)] bg-card px-4 py-2.5 text-xs font-extrabold text-[#746872] shadow-sm transition-all hover:border-[#C2D1CA] hover:bg-[var(--erp-panel-tone-f7f6f7)] disabled:opacity-50"
             >
               Batal
             </button>
@@ -2471,7 +2471,7 @@ export default function NewPurchasePage() {
               type="button"
               onClick={savePurchase}
               disabled={saving}
-              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#497F70] to-[#3F7062] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_5px_16px_rgba(73,127,112,0.24)] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(73,127,112,0.28)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-6b4465)] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_5px_16px_rgba(73,127,112,0.24)] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(73,127,112,0.28)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving ? (
                 <>

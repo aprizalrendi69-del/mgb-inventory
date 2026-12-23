@@ -124,7 +124,7 @@ export default function BarcodeInputScanner({
 
   return (
 
-    <div className="bg-white rounded-xl shadow border p-6">
+    <div className="bg-card rounded-xl shadow border p-6">
 
       <div className="flex items-center justify-between mb-5">
 

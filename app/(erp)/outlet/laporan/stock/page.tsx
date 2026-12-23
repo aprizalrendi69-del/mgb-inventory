@@ -2589,7 +2589,7 @@ export default function OutletStockReportPage() {
       return "bg-[#FFF4DD] text-[#9A6A18] border-[#F0D9A5]";
     }
 
-    return "bg-[#E8F4EC] text-[#2F7A4F] border-[#CBE5D3]";
+    return "bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-arb-574069)] border-[var(--erp-tone-d9d3dd)]";
   }
 
   /*
@@ -2717,7 +2717,7 @@ export default function OutletStockReportPage() {
    */
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-4 md:p-6 xl:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 xl:p-8">
 
       {/* HEADER */}
 
@@ -2725,7 +2725,7 @@ export default function OutletStockReportPage() {
 
         <div className="flex items-center gap-3">
 
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#497F70] text-white shadow-[0_10px_30px_rgba(73,127,112,0.18)]">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)] text-white shadow-[0_10px_30px_rgba(73,127,112,0.18)]">
             <Boxes size={23} />
           </div>
 
@@ -2733,11 +2733,11 @@ export default function OutletStockReportPage() {
 
             <div className="flex flex-wrap items-center gap-2">
 
-              <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
                 Laporan Stock Outlet
               </h1>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CFE3DA] bg-[#EAF3EF] px-2.5 py-1 text-[11px] font-bold text-[#497F70]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-dad4de)] bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[11px] font-bold text-[var(--erp-legacy-7a4e73)]">
                 <CalendarDays size={12} />
                 {periodLabel}
               </span>
@@ -2778,16 +2778,16 @@ export default function OutletStockReportPage() {
             gap-2
             rounded-xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             px-4
             py-2.5
             text-sm
             font-semibold
-            text-[#35564C]
+            text-[var(--erp-arb-473b50)]
             shadow-sm
             transition
-            hover:bg-[#F5F8F6]
+            hover:bg-[var(--erp-panel-tone-f7f6f7)]
             disabled:cursor-not-allowed
             disabled:opacity-50
           "
@@ -2809,19 +2809,19 @@ export default function OutletStockReportPage() {
 
       {/* PERIOD */}
 
-      <div className="mb-6 rounded-2xl border border-[#DDE9E4] bg-white p-4 shadow-sm md:p-5">
+      <div className="mb-6 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-4 shadow-sm md:p-5">
 
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
 
           <div className="flex items-start gap-3">
 
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <History size={18} />
             </div>
 
             <div>
 
-              <p className="text-sm font-bold text-[#18352D]">
+              <p className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                 Periode Laporan
               </p>
 
@@ -2872,31 +2872,31 @@ export default function OutletStockReportPage() {
                 className="
                   rounded-xl
                   border
-                  border-[#D5E5DC]
-                  bg-[#FAFCFB]
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-[#FBFBFB]
                   px-3
                   py-2.5
                   text-sm
                   font-semibold
-                  text-[#35564C]
+                  text-[var(--erp-arb-473b50)]
                   outline-none
                   transition
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                   focus:ring-2
-                  focus:ring-[#497F70]/10
+                  focus:ring-[var(--erp-legacy-7a4e73)]/10
                 "
               />
 
             </div>
 
-            <div className="rounded-xl border border-[#DDE9E4] bg-[#FAFCFB] px-4 py-3">
+            <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-4 py-3">
 
               <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
                 Dibandingkan
               </p>
 
-              <p className="mt-1 text-sm font-bold text-[#35564C]">
+              <p className="mt-1 text-sm font-bold text-[var(--erp-arb-473b50)]">
                 {previousPeriod}
               </p>
 
@@ -2908,15 +2908,15 @@ export default function OutletStockReportPage() {
 
         <div className="mt-4 grid grid-cols-1 gap-2 md:grid-cols-3">
 
-          <div className="flex items-center gap-2 rounded-xl bg-[#F5F8F6] px-3 py-2.5 text-xs text-gray-600">
-            <span className="h-2 w-2 rounded-full bg-[#497F70]" />
+          <div className="flex items-center gap-2 rounded-xl bg-[var(--erp-panel-tone-f7f6f7)] px-3 py-2.5 text-xs text-gray-600">
+            <span className="h-2 w-2 rounded-full bg-[var(--erp-tone-7a4e73)]" />
             <span>
               Stock Awal = saldo pembuka
               periode
             </span>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl bg-[#F5F8F6] px-3 py-2.5 text-xs text-gray-600">
+          <div className="flex items-center gap-2 rounded-xl bg-[var(--erp-panel-tone-f7f6f7)] px-3 py-2.5 text-xs text-gray-600">
             <span className="h-2 w-2 rounded-full bg-[#79A99A]" />
             <span>
               Stock Opname APPROVED menjadi
@@ -2924,7 +2924,7 @@ export default function OutletStockReportPage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl bg-[#F5F8F6] px-3 py-2.5 text-xs text-gray-600">
+          <div className="flex items-center gap-2 rounded-xl bg-[var(--erp-panel-tone-f7f6f7)] px-3 py-2.5 text-xs text-gray-600">
             <span className="h-2 w-2 rounded-full bg-[#D39A54]" />
             <span>
               Cost dan perbandingan
@@ -2938,13 +2938,13 @@ export default function OutletStockReportPage() {
 
       {/* FILTER */}
 
-      <div className="mb-6 rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+      <div className="mb-6 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
 
           <div>
 
-            <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#35564C]">
+            <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--erp-arb-473b50)]">
               <Store size={16} />
               Outlet
             </label>
@@ -2972,19 +2972,19 @@ export default function OutletStockReportPage() {
                 w-full
                 rounded-xl
                 border
-                border-[#D5E5DC]
-                bg-[#FAFCFB]
+                border-[var(--erp-tone-ddd9e1)]
+                bg-[#FBFBFB]
                 px-4
                 py-3
                 text-sm
                 font-medium
-                text-[#35564C]
+                text-[var(--erp-arb-473b50)]
                 outline-none
                 transition
-                focus:border-[#497F70]
+                focus:border-[var(--erp-tone-7a4e73)]
                 focus:bg-white
                 focus:ring-2
-                focus:ring-[#497F70]/10
+                focus:ring-[var(--erp-legacy-7a4e73)]/10
                 disabled:cursor-not-allowed
                 disabled:bg-gray-100
                 disabled:text-gray-500
@@ -3035,7 +3035,7 @@ export default function OutletStockReportPage() {
 
           <div className="lg:col-span-2">
 
-            <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#35564C]">
+            <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--erp-arb-473b50)]">
               <Search size={16} />
               Cari Barang
             </label>
@@ -3059,18 +3059,18 @@ export default function OutletStockReportPage() {
                   w-full
                   rounded-xl
                   border
-                  border-[#D5E5DC]
-                  bg-[#FAFCFB]
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-[#FBFBFB]
                   py-3
                   pl-9
                   pr-4
                   text-sm
                   outline-none
                   transition
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                   focus:ring-2
-                  focus:ring-[#497F70]/10
+                  focus:ring-[var(--erp-legacy-7a4e73)]/10
                 "
               />
 
@@ -3082,7 +3082,7 @@ export default function OutletStockReportPage() {
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
 
-          <span className="rounded-full bg-[#EAF3EF] px-3 py-1.5 text-xs font-semibold text-[#497F70]">
+          <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
             {user?.role ===
             "ADMIN"
               ? selectedOutletData
@@ -3103,7 +3103,7 @@ export default function OutletStockReportPage() {
             {previousPeriod}
           </span>
 
-          <span className="rounded-full bg-[#EAF3EF] px-3 py-1.5 text-xs font-semibold text-[#497F70]">
+          <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
             Master Barang:{" "}
             {masterBarangLoading
               ? "Memuat..."
@@ -3115,7 +3115,7 @@ export default function OutletStockReportPage() {
           </span>
 
           {isCurrentPeriod && (
-            <span className="rounded-full bg-[#EAF3EF] px-3 py-1.5 text-xs font-bold text-[#497F70]">
+            <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-xs font-bold text-[var(--erp-legacy-7a4e73)]">
               Bulan berjalan
             </span>
           )}
@@ -3128,70 +3128,70 @@ export default function OutletStockReportPage() {
 
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                 Total Barang
               </p>
-              <p className="mt-2 text-2xl font-bold text-[#18352D]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalBarang
                 )}
               </p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <Package size={19} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                 Stock Awal
               </p>
-              <p className="mt-2 text-2xl font-bold text-[#18352D]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalStockAwal
                 )}
               </p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <History size={19} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                 Barang Masuk
               </p>
-              <p className="mt-2 text-2xl font-bold text-[#18352D]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalBarangMasuk
                 )}
               </p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <ArrowUp size={19} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                 Pemakaian
               </p>
-              <p className="mt-2 text-2xl font-bold text-[#18352D]">
+              <p className="mt-2 text-2xl font-bold text-[var(--erp-arb-281d30)]">
                 {formatNumber(
                   totalPemakaian
                 )}
@@ -3204,20 +3204,20 @@ export default function OutletStockReportPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                 Nilai Stock
               </p>
-              <p className="mt-2 text-lg font-bold text-[#18352D]">
+              <p className="mt-2 text-lg font-bold text-[var(--erp-arb-281d30)]">
                 {formatRupiah(
                   totalNilai
                 )}
               </p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <Wallet size={19} />
             </div>
           </div>
@@ -3229,7 +3229,7 @@ export default function OutletStockReportPage() {
 
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white px-5 py-4 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card px-5 py-4 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDECEC] text-[#C84B4B]">
               <TrendingUp size={18} />
@@ -3239,7 +3239,7 @@ export default function OutletStockReportPage() {
               <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
                 Cost Naik
               </p>
-              <p className="text-lg font-bold text-[#18352D]">
+              <p className="text-lg font-bold text-[var(--erp-arb-281d30)]">
                 {totalCostNaik}
               </p>
               <p className="text-[10px] text-gray-400">
@@ -3249,9 +3249,9 @@ export default function OutletStockReportPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white px-5 py-4 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card px-5 py-4 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F4EC] text-[#2F7A4F]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-eeecf0)] text-[var(--erp-arb-574069)]">
               <TrendingDown size={18} />
             </div>
 
@@ -3259,7 +3259,7 @@ export default function OutletStockReportPage() {
               <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
                 Cost Turun
               </p>
-              <p className="text-lg font-bold text-[#18352D]">
+              <p className="text-lg font-bold text-[var(--erp-arb-281d30)]">
                 {totalCostTurun}
               </p>
               <p className="text-[10px] text-gray-400">
@@ -3269,9 +3269,9 @@ export default function OutletStockReportPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white px-5 py-4 shadow-sm">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card px-5 py-4 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <CircleDollarSign size={18} />
             </div>
 
@@ -3280,7 +3280,7 @@ export default function OutletStockReportPage() {
                 Cost
               </p>
 
-              <p className="text-lg font-bold text-[#18352D]">
+              <p className="text-lg font-bold text-[var(--erp-arb-281d30)]">
                 %
               </p>
 
@@ -3296,19 +3296,19 @@ export default function OutletStockReportPage() {
 
       {/* TABLE */}
 
-      <div className="overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-        <div className="flex flex-col gap-3 border-b border-[#E5ECE9] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-e9e7ea)] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <FileText size={19} />
             </div>
 
             <div>
 
-              <h2 className="font-semibold text-[#18352D]">
+              <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
                 Rekap Stock & Cost
               </h2>
 
@@ -3325,7 +3325,7 @@ export default function OutletStockReportPage() {
 
           <div className="flex flex-wrap items-center gap-2">
 
-            <span className="rounded-full bg-[#EAF3EF] px-3 py-1.5 text-xs font-semibold text-[#497F70]">
+            <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
               {formatNumber(
                 reportRows.length
               )}{" "}
@@ -3351,13 +3351,13 @@ export default function OutletStockReportPage() {
 
             <thead>
 
-              <tr className="border-b border-[#DDE9E4] bg-[#EAF3EF]">
+              <tr className="border-b border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-efedf0)]">
 
                 {user?.role ===
                   "ADMIN" && (
                   <th
                     rowSpan={2}
-                    className="sticky left-0 z-20 border-r border-[#DDE9E4] bg-[#EAF3EF] px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wide text-[#35564C]"
+                    className="sticky left-0 z-20 border-r border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-efedf0)] px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]"
                   >
                     Outlet
                   </th>
@@ -3365,90 +3365,90 @@ export default function OutletStockReportPage() {
 
                 <th
                   rowSpan={2}
-                  className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wide text-[#35564C]"
+                  className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]"
                 >
                   Kode
                 </th>
 
                 <th
                   rowSpan={2}
-                  className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wide text-[#35564C]"
+                  className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]"
                 >
                   Barang
                 </th>
 
                 <th
                   rowSpan={2}
-                  className="px-4 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-[#35564C]"
+                  className="px-4 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]"
                 >
                   Satuan
                 </th>
 
                 <th
                   colSpan={4}
-                  className="border-l border-r border-[#DDE9E4] px-4 py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.08em] text-[#497F70]"
+                  className="border-l border-r border-[var(--erp-tone-e3e0e6)] px-4 py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--erp-legacy-7a4e73)]"
                 >
                   Pergerakan Stock
                 </th>
 
                 <th
                   colSpan={2}
-                  className="border-r border-[#DDE9E4] px-4 py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.08em] text-[#497F70]"
+                  className="border-r border-[var(--erp-tone-e3e0e6)] px-4 py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--erp-legacy-7a4e73)]"
                 >
                   Nilai Persediaan
                 </th>
 
                 <th
                   colSpan={3}
-                  className="border-r border-[#DDE9E4] px-4 py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.08em] text-[#497F70]"
+                  className="border-r border-[var(--erp-tone-e3e0e6)] px-4 py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--erp-legacy-7a4e73)]"
                 >
                   Cost (%)
                 </th>
 
                 <th
                   rowSpan={2}
-                  className="px-4 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-[#35564C]"
+                  className="px-4 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]"
                 >
                   Status
                 </th>
 
               </tr>
 
-              <tr className="border-b border-[#E5ECE9] bg-[#F5F8F6]">
+              <tr className="border-b border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-panel-tone-f7f6f7)]">
 
-                <th className="border-l border-[#DDE9E4] px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="border-l border-[var(--erp-tone-e3e0e6)] px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Stock Awal
                 </th>
 
-                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Barang Masuk
                 </th>
 
-                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Stock Akhir
                 </th>
 
-                <th className="border-r border-[#DDE9E4] px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="border-r border-[var(--erp-tone-e3e0e6)] px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Pemakaian
                 </th>
 
-                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Harga
                 </th>
 
-                <th className="border-r border-[#DDE9E4] px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="border-r border-[var(--erp-tone-e3e0e6)] px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Nilai Stock
                 </th>
 
-                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Cost Bulan Ini
                 </th>
 
-                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Cost Bulan Sebelumnya
                 </th>
 
-                <th className="border-r border-[#DDE9E4] px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[#35564C]">
+                <th className="border-r border-[var(--erp-tone-e3e0e6)] px-4 py-3 text-right text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)]">
                   Perbandingan
                 </th>
 
@@ -3475,7 +3475,7 @@ export default function OutletStockReportPage() {
 
                     <RefreshCw
                       size={22}
-                      className="mx-auto mb-3 animate-spin text-[#497F70]"
+                      className="mx-auto mb-3 animate-spin text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <p className="text-sm font-medium text-gray-500">
@@ -3550,17 +3550,17 @@ export default function OutletStockReportPage() {
                         key={`${row.outletId}-${row.barangId}`}
                         className="
                           border-b
-                          border-[#EDF2EF]
+                          border-[var(--erp-tone-f0eef1)]
                           transition
-                          hover:bg-[#FAFCFB]
+                          hover:bg-[#FBFBFB]
                         "
                       >
 
                         {user?.role ===
                           "ADMIN" && (
-                          <td className="sticky left-0 z-10 border-r border-[#EDF2EF] bg-white px-4 py-4 align-top">
+                          <td className="sticky left-0 z-10 border-r border-[var(--erp-tone-f0eef1)] bg-card px-4 py-4 align-top">
 
-                            <div className="font-semibold text-[#18352D]">
+                            <div className="font-semibold text-[var(--erp-arb-281d30)]">
                               {
                                 row
                                   .outlet
@@ -3581,7 +3581,7 @@ export default function OutletStockReportPage() {
 
                         <td className="px-4 py-4 align-top">
 
-                          <span className="rounded-lg bg-[#F5F8F6] px-2 py-1 font-semibold text-[#35564C]">
+                          <span className="rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] px-2 py-1 font-semibold text-[var(--erp-arb-473b50)]">
                             {
                               row
                                 .barang
@@ -3593,7 +3593,7 @@ export default function OutletStockReportPage() {
 
                         <td className="px-4 py-4 align-top">
 
-                          <div className="font-semibold text-[#18352D]">
+                          <div className="font-semibold text-[var(--erp-arb-281d30)]">
                             {
                               row
                                 .barang
@@ -3629,9 +3629,9 @@ export default function OutletStockReportPage() {
 
                         </td>
 
-                        <td className="border-l border-[#EDF2EF] px-4 py-4 text-right align-top">
+                        <td className="border-l border-[var(--erp-tone-f0eef1)] px-4 py-4 text-right align-top">
 
-                          <div className="font-bold text-[#35564C]">
+                          <div className="font-bold text-[var(--erp-arb-473b50)]">
                             {formatNumber(
                               row.stockAwalValue
                             )}
@@ -3645,7 +3645,7 @@ export default function OutletStockReportPage() {
 
                         <td className="px-4 py-4 text-right align-top">
 
-                          <div className="font-bold text-[#497F70]">
+                          <div className="font-bold text-[var(--erp-legacy-7a4e73)]">
                             {formatNumber(
                               row.barangMasukValue
                             )}
@@ -3654,7 +3654,7 @@ export default function OutletStockReportPage() {
                           {row
                             .barangMasukValue >
                             0 && (
-                            <div className="mt-1 inline-flex items-center gap-1 text-[9px] font-semibold text-[#497F70]">
+                            <div className="mt-1 inline-flex items-center gap-1 text-[9px] font-semibold text-[var(--erp-legacy-7a4e73)]">
                               <ArrowUp
                                 size={10}
                               />
@@ -3666,7 +3666,7 @@ export default function OutletStockReportPage() {
 
                         <td className="px-4 py-4 text-right align-top">
 
-                          <div className="font-bold text-[#18352D]">
+                          <div className="font-bold text-[var(--erp-arb-281d30)]">
                             {formatNumber(
                               row.stockBerjalanValue
                             )}
@@ -3678,7 +3678,7 @@ export default function OutletStockReportPage() {
 
                         </td>
 
-                        <td className="border-r border-[#EDF2EF] px-4 py-4 text-right align-top">
+                        <td className="border-r border-[var(--erp-tone-f0eef1)] px-4 py-4 text-right align-top">
 
                           <div className="font-bold text-[#9A6A18]">
                             {formatNumber(
@@ -3701,7 +3701,7 @@ export default function OutletStockReportPage() {
 
                         <td className="whitespace-nowrap px-4 py-4 text-right align-top">
 
-                          <span className="font-medium text-[#35564C]">
+                          <span className="font-medium text-[var(--erp-arb-473b50)]">
                             {formatRupiah(
                               row.hargaValue
                             )}
@@ -3709,9 +3709,9 @@ export default function OutletStockReportPage() {
 
                         </td>
 
-                        <td className="whitespace-nowrap border-r border-[#EDF2EF] px-4 py-4 text-right align-top">
+                        <td className="whitespace-nowrap border-r border-[var(--erp-tone-f0eef1)] px-4 py-4 text-right align-top">
 
-                          <span className="font-bold text-[#18352D]">
+                          <span className="font-bold text-[var(--erp-arb-281d30)]">
                             {formatRupiah(
                               row.nilaiStockValue
                             )}
@@ -3731,7 +3731,7 @@ export default function OutletStockReportPage() {
                               -
                             </span>
                           ) : (
-                            <span className="inline-flex rounded-full bg-[#EAF3EF] px-3 py-1.5 text-xs font-bold text-[#497F70]">
+                            <span className="inline-flex rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-xs font-bold text-[var(--erp-legacy-7a4e73)]">
                               {formatPlainPercent(
                                 row.costPercentValue
                               )}
@@ -3757,7 +3757,7 @@ export default function OutletStockReportPage() {
 
                         </td>
 
-                        <td className="border-r border-[#EDF2EF] px-4 py-4 text-right align-top">
+                        <td className="border-r border-[var(--erp-tone-f0eef1)] px-4 py-4 text-right align-top">
 
                           {costTrend ===
                           "NONE" ? (
@@ -3811,14 +3811,14 @@ export default function OutletStockReportPage() {
 
                             <div className="inline-flex flex-col items-end gap-1">
 
-                              <span className="inline-flex items-center gap-1 rounded-full border border-[#CBE5D3] bg-[#E8F4EC] px-2.5 py-1 text-[10px] font-bold text-[#2F7A4F]">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--erp-tone-d9d3dd)] bg-[var(--erp-panel-tone-eeecf0)] px-2.5 py-1 text-[10px] font-bold text-[var(--erp-arb-574069)]">
                                 <TrendingDown
                                   size={11}
                                 />
                                 TURUN
                               </span>
 
-                              <span className="text-[9px] font-semibold text-[#2F7A4F]">
+                              <span className="text-[9px] font-semibold text-[var(--erp-arb-574069)]">
                                 {formatPercent(
                                   row.costDifferencePoint
                                 )}
@@ -3885,7 +3885,7 @@ export default function OutletStockReportPage() {
           !masterBarangLoading &&
           reportRows.length >
             0 && (
-            <div className="border-t border-[#E5ECE9] bg-[#FAFCFB]">
+            <div className="border-t border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB]">
 
               <div className="grid grid-cols-2 gap-4 px-5 py-5 md:grid-cols-4 xl:grid-cols-7">
 
@@ -3894,7 +3894,7 @@ export default function OutletStockReportPage() {
                     Barang
                   </p>
 
-                  <p className="mt-1 text-sm font-bold text-[#18352D]">
+                  <p className="mt-1 text-sm font-bold text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       totalBarang
                     )}
@@ -3906,7 +3906,7 @@ export default function OutletStockReportPage() {
                     Stock Awal
                   </p>
 
-                  <p className="mt-1 text-sm font-bold text-[#35564C]">
+                  <p className="mt-1 text-sm font-bold text-[var(--erp-arb-473b50)]">
                     {formatNumber(
                       totalStockAwal
                     )}
@@ -3918,7 +3918,7 @@ export default function OutletStockReportPage() {
                     Barang Masuk
                   </p>
 
-                  <p className="mt-1 text-sm font-bold text-[#497F70]">
+                  <p className="mt-1 text-sm font-bold text-[var(--erp-legacy-7a4e73)]">
                     {formatNumber(
                       totalBarangMasuk
                     )}
@@ -3930,7 +3930,7 @@ export default function OutletStockReportPage() {
                     Stock Akhir
                   </p>
 
-                  <p className="mt-1 text-sm font-bold text-[#18352D]">
+                  <p className="mt-1 text-sm font-bold text-[var(--erp-arb-281d30)]">
                     {formatNumber(
                       totalStockBerjalan
                     )}
@@ -3954,7 +3954,7 @@ export default function OutletStockReportPage() {
                     Nilai Stock
                   </p>
 
-                  <p className="mt-1 text-sm font-bold text-[#18352D]">
+                  <p className="mt-1 text-sm font-bold text-[var(--erp-arb-281d30)]">
                     {formatRupiah(
                       totalNilai
                     )}
@@ -3966,7 +3966,7 @@ export default function OutletStockReportPage() {
                     Cost Trend
                   </p>
 
-                  <p className="mt-1 text-sm font-bold text-[#497F70]">
+                  <p className="mt-1 text-sm font-bold text-[var(--erp-legacy-7a4e73)]">
                     %
                   </p>
 
@@ -3981,11 +3981,11 @@ export default function OutletStockReportPage() {
 
               </div>
 
-              <div className="flex flex-col gap-2 border-t border-[#E5ECE9] px-5 py-3 text-[10px] text-gray-400 md:flex-row md:items-center md:justify-between">
+              <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-e9e7ea)] px-5 py-3 text-[10px] text-gray-400 md:flex-row md:items-center md:justify-between">
 
                 <span>
                   Menampilkan{" "}
-                  <strong className="text-[#35564C]">
+                  <strong className="text-[var(--erp-arb-473b50)]">
                     {formatNumber(
                       reportRows.length
                     )}
@@ -3996,12 +3996,12 @@ export default function OutletStockReportPage() {
 
                 <span>
                   Periode{" "}
-                  <strong className="text-[#35564C]">
+                  <strong className="text-[var(--erp-arb-473b50)]">
                     {periodLabel}
                   </strong>
                   {" · "}
                   Cost dibandingkan{" "}
-                  <strong className="text-[#35564C]">
+                  <strong className="text-[var(--erp-arb-473b50)]">
                     {previousPeriod}
                   </strong>
                 </span>
@@ -4015,21 +4015,21 @@ export default function OutletStockReportPage() {
 
       {/* INFORMATION */}
 
-      <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#DDE9E4] bg-white px-4 py-3 text-[11px] leading-5 text-gray-500 shadow-sm">
+      <div className="mt-4 flex items-start gap-2 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-4 py-3 text-[11px] leading-5 text-gray-500 shadow-sm">
 
         <CircleDollarSign
           size={15}
-          className="mt-0.5 shrink-0 text-[#497F70]"
+          className="mt-0.5 shrink-0 text-[var(--erp-legacy-7a4e73)]"
         />
 
         <p>
 
-          <span className="font-semibold text-[#35564C]">
+          <span className="font-semibold text-[var(--erp-arb-473b50)]">
             Siklus Stock:
           </span>{" "}
 
           Stock Opname yang sudah
-          <strong className="text-[#35564C]">
+          <strong className="text-[var(--erp-arb-473b50)]">
             {" "}APPROVED
           </strong>{" "}
           pada akhir suatu bulan menjadi
@@ -4059,7 +4059,7 @@ export default function OutletStockReportPage() {
 
           {" "}
 
-          <span className="font-semibold text-[#35564C]">
+          <span className="font-semibold text-[var(--erp-arb-473b50)]">
             Cost ditampilkan dalam
             persentase dan perbandingan
             menggunakan percentage point.

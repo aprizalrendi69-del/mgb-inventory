@@ -71,7 +71,7 @@ function Metric({
   label: string; value: string; detail?: string; icon: any; tone?: string;
 }) {
   const tones: Record<string, string> = {
-    slate: "bg-slate-100 text-slate-700 dark:bg-[#103d2d] dark:text-slate-200",
+    slate: "bg-slate-100 text-slate-700 dark:bg-[var(--erp-tone-281d30)] dark:text-slate-200",
     green: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
     blue: "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300",
     orange: "bg-orange-50 text-orange-700 dark:bg-orange-950/50 dark:text-orange-300",
@@ -79,7 +79,7 @@ function Metric({
   };
 
   return (
-    <div className="group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_12px_rgba(15,23,42,0.035)] transition hover:-translate-y-0.5 hover:shadow-md dark:border-emerald-950 dark:bg-[#0d281f]">
+    <div className="group rounded-2xl border border-slate-200/80 bg-card p-4 shadow-[0_2px_12px_rgba(15,23,42,0.035)] transition hover:-translate-y-0.5 hover:shadow-md dark:border-emerald-950 dark:bg-[var(--erp-tone-1b1421)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">{label}</p>
@@ -649,9 +649,9 @@ export default function InventoryCostControlPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#f2f7f3] px-3 py-5 text-slate-900 dark:bg-[#071a13] dark:text-slate-100 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#f2f7f3] px-3 py-5 text-slate-900 dark:bg-[var(--erp-tone-110d14)] dark:text-slate-100 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1600px] space-y-5">
-        <section className="relative overflow-hidden rounded-[26px] bg-[#103d2d] px-5 py-6 text-white shadow-[0_14px_40px_rgba(11,54,39,0.20)] sm:px-7 sm:py-7">
+        <section className="relative overflow-hidden rounded-[26px] bg-[var(--erp-tone-281d30)] px-5 py-6 text-white shadow-[0_14px_40px_rgba(11,54,39,0.20)] sm:px-7 sm:py-7">
           <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border-[36px] border-white/[0.035]" />
           <div className="pointer-events-none absolute -bottom-32 right-1/4 h-64 w-64 rounded-full bg-emerald-400/[0.08] blur-3xl" />
 
@@ -751,7 +751,7 @@ export default function InventoryCostControlPage() {
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
               Management dashboard
             </p>
-            <h2 className="mt-1 text-lg font-extrabold tracking-tight text-[#103d2d] dark:text-emerald-100">
+            <h2 className="mt-1 text-lg font-extrabold tracking-tight text-[#281D30] dark:text-emerald-100">
               Ikhtisar Persediaan
             </h2>
           </div>
@@ -759,7 +759,7 @@ export default function InventoryCostControlPage() {
           <button
             onClick={exportCsv}
             disabled={!data}
-            className="inline-flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-800 disabled:opacity-50 dark:border-emerald-900 dark:bg-[#0d281f] dark:text-slate-300"
+            className="inline-flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-card px-3.5 text-xs font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-800 disabled:opacity-50 dark:border-emerald-900 dark:bg-[var(--erp-tone-1b1421)] dark:text-slate-300"
           >
             <FileSpreadsheet size={14} /> Export CSV
           </button>
@@ -795,14 +795,14 @@ export default function InventoryCostControlPage() {
         )}
 
         {locationsLoading ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-emerald-950 dark:bg-[#0d281f]">
+          <div className="rounded-2xl border border-slate-200 bg-card p-8 text-center dark:border-emerald-950 dark:bg-[var(--erp-tone-1b1421)]">
             <RefreshCw size={22} className="mx-auto animate-spin text-emerald-600" />
             <p className="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
               Memuat daftar lokasi...
             </p>
           </div>
         ) : !outletId ? (
-          <div className="rounded-2xl border border-dashed border-emerald-300 bg-white px-5 py-14 text-center shadow-sm dark:border-emerald-900 dark:bg-[#0d281f]">
+          <div className="rounded-2xl border border-dashed border-emerald-300 bg-card px-5 py-14 text-center shadow-sm dark:border-emerald-900 dark:bg-[var(--erp-tone-1b1421)]">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
               <Warehouse size={25} />
             </div>
@@ -823,7 +823,7 @@ export default function InventoryCostControlPage() {
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className="h-28 animate-pulse rounded-2xl bg-slate-200 dark:bg-[#103d2d]"
+                className="h-28 animate-pulse rounded-2xl bg-slate-200 dark:bg-[var(--erp-tone-281d30)]"
               />
             ))}
           </div>
@@ -891,7 +891,7 @@ export default function InventoryCostControlPage() {
               />
             </div>
 
-            <section className="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-[0_8px_28px_rgba(11,54,39,0.055)] dark:border-emerald-950 dark:bg-[#0d281f]">
+            <section className="overflow-hidden rounded-2xl border border-emerald-100 bg-card shadow-[0_8px_28px_rgba(11,54,39,0.055)] dark:border-emerald-950 dark:bg-[var(--erp-tone-1b1421)]">
               <div className="border-b border-slate-100 px-4 py-4 dark:border-emerald-950 sm:px-5">
                 <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
                   <div>
@@ -903,7 +903,7 @@ export default function InventoryCostControlPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-[#081b14]">
+                  <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-[var(--erp-tone-120d16)]">
                     {tabs.map((t) => {
                       const Icon = t.icon;
 
@@ -916,7 +916,7 @@ export default function InventoryCostControlPage() {
                           }}
                           className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition ${
                             tab === t.id
-                              ? "bg-white text-slate-900 shadow-sm dark:bg-[#103d2d] dark:text-white"
+                              ? "bg-card text-slate-900 shadow-sm dark:bg-[var(--erp-tone-281d30)] dark:text-white"
                               : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
                           }`}
                         >
@@ -935,7 +935,7 @@ export default function InventoryCostControlPage() {
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder={tab === "movements" ? "Cari barang, dokumen, tipe..." : "Cari kode, nama barang, lokasi..."}
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 dark:border-emerald-900 dark:bg-[#081b14]"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 dark:border-emerald-900 dark:bg-[var(--erp-tone-120d16)]"
                     />
                   </div>
 
@@ -948,7 +948,7 @@ export default function InventoryCostControlPage() {
                     <button
                       onClick={exportPdf}
                       disabled={!data || exportingPdf}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#103d2d] px-3 text-xs font-bold text-white transition hover:bg-[#185640] disabled:opacity-50 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--erp-tone-281d30)] px-3 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-392a44)] disabled:opacity-50 dark:bg-emerald-700 dark:hover:bg-emerald-600"
                     >
                       <Download size={13} />
                       PDF {tab === "movements" ? "Mutasi" : tab === "items" ? "Barang" : "Ringkasan"}
@@ -1010,7 +1010,7 @@ export default function InventoryCostControlPage() {
               {tab === "items" && (
                 <div className="overflow-x-auto">
                   <table className="min-w-[1250px] w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-[10px] uppercase tracking-[0.12em] text-slate-500 dark:bg-[#081b14] dark:text-slate-400">
+                    <thead className="bg-slate-50 text-[10px] uppercase tracking-[0.12em] text-slate-500 dark:bg-[var(--erp-tone-120d16)] dark:text-slate-400">
                       <tr>
                         {["Lokasi / Barang", "Stock Awal", "Masuk", "Keluar", "Ending Sistem", "Stock Fisik", "Selisih", "WAC", "Nilai Ending", "Baseline"].map((h) => (
                           <th key={h} className="whitespace-nowrap px-3 py-3.5 font-extrabold">{h}</th>
@@ -1073,7 +1073,7 @@ export default function InventoryCostControlPage() {
               {tab === "movements" && (
                 <div className="overflow-x-auto">
                   <table className="min-w-[1100px] w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-[10px] uppercase tracking-[0.12em] text-slate-500 dark:bg-[#081b14] dark:text-slate-400">
+                    <thead className="bg-slate-50 text-[10px] uppercase tracking-[0.12em] text-slate-500 dark:bg-[var(--erp-tone-120d16)] dark:text-slate-400">
                       <tr>
                         {["Tanggal", "Lokasi", "Dokumen", "Barang", "Kategori", "Arah", "Qty", "Unit Cost", "Nilai"].map((h) => (
                           <th key={h} className="whitespace-nowrap px-3 py-3.5 font-extrabold">{h}</th>
@@ -1121,7 +1121,7 @@ export default function InventoryCostControlPage() {
             </section>
 
             <section className="grid gap-4 xl:grid-cols-2">
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm dark:border-emerald-950 dark:bg-[#0d281f] sm:p-5">
+              <div className="rounded-2xl border border-emerald-100 bg-card p-4 shadow-sm dark:border-emerald-950 dark:bg-[var(--erp-tone-1b1421)] sm:p-5">
                 <h3 className="flex items-center gap-2 text-sm font-extrabold">
                   <CheckCircle2 size={17} className="text-emerald-600" />
                   Status Stock Opname
@@ -1131,7 +1131,7 @@ export default function InventoryCostControlPage() {
                   {data.currentFinalized.map((loc) => (
                     <div
                       key={loc.locationId}
-                      className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-3 dark:bg-[#081b14]"
+                      className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-3 dark:bg-[var(--erp-tone-120d16)]"
                     >
                       <div>
                         <p className="text-sm font-bold">{loc.locationName}</p>
@@ -1152,7 +1152,7 @@ export default function InventoryCostControlPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm dark:border-emerald-950 dark:bg-[#0d281f] sm:p-5">
+              <div className="rounded-2xl border border-emerald-100 bg-card p-4 shadow-sm dark:border-emerald-950 dark:bg-[var(--erp-tone-1b1421)] sm:p-5">
                 <h3 className="flex items-center gap-2 text-sm font-extrabold">
                   <ArrowLeftRight size={17} className="text-emerald-700" />
                   Basis Stock Awal
@@ -1162,7 +1162,7 @@ export default function InventoryCostControlPage() {
                   {data.priorBaselines.map((loc) => (
                     <div
                       key={loc.locationId}
-                      className="rounded-xl bg-slate-50 px-3 py-3 dark:bg-[#081b14]"
+                      className="rounded-xl bg-slate-50 px-3 py-3 dark:bg-[var(--erp-tone-120d16)]"
                     >
                       <p className="text-sm font-bold">{loc.locationName}</p>
                       <p className="mt-1 text-[11px] leading-5 text-slate-500">

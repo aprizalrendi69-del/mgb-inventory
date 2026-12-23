@@ -681,6 +681,11 @@ export async function processOutletPurchasePayment(
         balanceBefore -
         paymentAmount;
 
+      // Tanggal mutasi mengikuti tanggal PO, jam mengikuti waktu pencatatan WIB.
+      const now = new Date();
+      const trxDate = new Date(purchase.purchaseDate);
+      trxDate.setUTCHours(now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds(), now.getUTCMilliseconds());
+
       const payment =
         await tx.payment.create({
           data: {
@@ -723,8 +728,7 @@ export async function processOutletPurchasePayment(
           number:
             generatePettyCashNumber(),
 
-          trxDate:
-            new Date(),
+          trxDate,
 
           type:
             PettyCashType.OUT,

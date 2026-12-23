@@ -649,9 +649,9 @@ export default function OutletBarangKeluarPage() {
     role !== "OUTLET_ADMIN"
   ) {
     return (
-      <div className="min-h-screen bg-[#f4f7f6] p-6">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f6f5f6)] p-6">
         <div className="mx-auto max-w-6xl">
-          <div className="rounded-3xl border border-red-200 bg-white p-8 shadow-sm">
+          <div className="rounded-3xl border border-red-200 bg-card p-8 shadow-sm">
             <div className="flex items-center gap-4">
               <div className="rounded-2xl bg-red-50 p-3 text-red-600">
                 <XCircle size={24} />
@@ -679,7 +679,7 @@ export default function OutletBarangKeluarPage() {
   // =====================================================
 
   return (
-    <div className="min-h-screen bg-[#f4f7f6] p-4 md:p-6">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f6f5f6)] p-4 md:p-6">
       <div className="mx-auto max-w-[1500px] space-y-5">
 
         {/* =================================================
@@ -823,7 +823,7 @@ export default function OutletBarangKeluarPage() {
         ================================================= */}
 
         {role === "ADMIN" && (
-          <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+          <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-card shadow-sm">
 
             <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 md:flex-row md:items-center md:justify-between">
 
@@ -927,7 +927,7 @@ export default function OutletBarangKeluarPage() {
                 <button
                   type="button"
                   onClick={resetFilter}
-                  className="flex h-[43px] w-[43px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+                  className="flex h-[43px] w-[43px] items-center justify-center rounded-xl border border-slate-200 bg-card text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
                   title="Reset filter"
                 >
                   <XCircle size={17} />
@@ -938,7 +938,7 @@ export default function OutletBarangKeluarPage() {
         )}
 
         {role === "OUTLET_ADMIN" && (
-          <section className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between md:px-5">
+          <section className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-card px-4 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between md:px-5">
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-slate-100 p-2.5 text-slate-600">
                 <Filter size={18} />
@@ -969,7 +969,7 @@ export default function OutletBarangKeluarPage() {
         {message && (
           <div className="overflow-hidden rounded-2xl border border-green-200 bg-green-50 shadow-sm">
             <div className="flex items-start gap-3 px-4 py-3.5 text-sm text-green-700">
-              <div className="mt-0.5 rounded-lg bg-white p-1.5 shadow-sm">
+              <div className="mt-0.5 rounded-lg bg-card p-1.5 shadow-sm">
                 <CheckCircle2 size={17} />
               </div>
 
@@ -997,7 +997,7 @@ export default function OutletBarangKeluarPage() {
         {error && (
           <div className="overflow-hidden rounded-2xl border border-red-200 bg-red-50 shadow-sm">
             <div className="flex items-start gap-3 px-4 py-3.5 text-sm text-red-700">
-              <div className="mt-0.5 rounded-lg bg-white p-1.5 shadow-sm">
+              <div className="mt-0.5 rounded-lg bg-card p-1.5 shadow-sm">
                 <CircleAlert size={17} />
               </div>
 
@@ -1034,7 +1034,7 @@ export default function OutletBarangKeluarPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="overflow-visible rounded-3xl border border-slate-200/80 bg-white shadow-sm"
+            className="overflow-visible rounded-3xl border border-slate-200/80 bg-card shadow-sm"
           >
 
             <div className="border-b border-slate-100 px-5 py-5 md:px-6">
@@ -1099,7 +1099,7 @@ export default function OutletBarangKeluarPage() {
                 currentOutlet && (
                   <div className="overflow-hidden rounded-2xl border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
                     <div className="flex items-center gap-3 p-4">
-                      <div className="rounded-xl bg-white p-2.5 text-green-600 shadow-sm">
+                      <div className="rounded-xl bg-card p-2.5 text-green-600 shadow-sm">
                         <Factory size={19} />
                       </div>
 
@@ -1177,7 +1177,7 @@ export default function OutletBarangKeluarPage() {
                       transactionType ===
                       "PEMAKAIAN"
                         ? "border-green-300 bg-green-50 shadow-sm"
-                        : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+                        : "border-slate-200 bg-card hover:border-slate-300 hover:bg-slate-50"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -1233,7 +1233,7 @@ export default function OutletBarangKeluarPage() {
                       transactionType ===
                       "WASTE"
                         ? "border-red-300 bg-red-50 shadow-sm"
-                        : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+                        : "border-slate-200 bg-card hover:border-slate-300 hover:bg-slate-50"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -1378,7 +1378,7 @@ export default function OutletBarangKeluarPage() {
                           className="fixed inset-0 z-40 cursor-default"
                         />
 
-                        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+                        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-2xl">
 
                           <div className="border-b border-slate-100 bg-slate-50 px-4 py-3">
                             <div className="flex items-center justify-between">
@@ -1386,7 +1386,7 @@ export default function OutletBarangKeluarPage() {
                                 Daftar Barang
                               </p>
 
-                              <span className="rounded-full bg-white px-2 py-1 text-[10px] font-bold text-slate-500 shadow-sm">
+                              <span className="rounded-full bg-card px-2 py-1 text-[10px] font-bold text-slate-500 shadow-sm">
                                 {
                                   filteredBarang.length
                                 }{" "}
@@ -1437,7 +1437,7 @@ export default function OutletBarangKeluarPage() {
                                       className={`flex w-full items-center gap-3 border-b border-slate-100 px-4 py-3 text-left transition ${
                                         selected
                                           ? "bg-green-50"
-                                          : "bg-white hover:bg-slate-50"
+                                          : "bg-card hover:bg-slate-50"
                                       }`}
                                     >
                                       <div
@@ -1519,7 +1519,7 @@ export default function OutletBarangKeluarPage() {
                         </p>
 
                         <div className="mt-1 flex flex-wrap items-center gap-2">
-                          <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500 shadow-sm">
+                          <span className="rounded-md bg-card px-2 py-0.5 text-[10px] font-bold text-slate-500 shadow-sm">
                             {selectedBarang.code}
                           </span>
 
@@ -1605,7 +1605,7 @@ export default function OutletBarangKeluarPage() {
                     }}
                     disabled={saving}
                     placeholder="0"
-                    className={`w-full rounded-2xl border bg-white px-4 py-4 pr-20 text-2xl font-bold outline-none transition ${
+                    className={`w-full rounded-2xl border bg-card px-4 py-4 pr-20 text-2xl font-bold outline-none transition ${
                       transactionType ===
                       "WASTE"
                         ? "border-red-200 focus:border-red-500 focus:ring-4 focus:ring-red-50"
@@ -1863,7 +1863,7 @@ export default function OutletBarangKeluarPage() {
                       ? "Contoh: bahan rusak, jatuh, overproduction, expired, dll..."
                       : "Contoh: produksi shift pagi, bahan untuk menu A, dll..."
                   }
-                  className="w-full resize-none rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm leading-6 outline-none transition focus:border-green-500 focus:ring-4 focus:ring-green-50"
+                  className="w-full resize-none rounded-2xl border border-slate-200 bg-card px-4 py-3 text-sm leading-6 outline-none transition focus:border-green-500 focus:ring-4 focus:ring-green-50"
                 />
               </FormSection>
 
@@ -1933,7 +1933,7 @@ export default function OutletBarangKeluarPage() {
 
             {/* TRANSACTION SUMMARY */}
 
-            <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-card shadow-sm">
 
               <div className="border-b border-slate-100 px-5 py-5">
                 <div className="flex items-center gap-3">
@@ -2220,7 +2220,7 @@ export default function OutletBarangKeluarPage() {
               if (e.target === e.currentTarget) setHistoryOpen(false);
             }}
           >
-            <section className="flex max-h-[94vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-t-[28px] border border-white/10 bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-[28px]">
+            <section className="flex max-h-[94vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-t-[28px] border border-white/10 bg-card shadow-2xl sm:max-h-[90vh] sm:rounded-[28px]">
               <div className="relative shrink-0 overflow-hidden bg-slate-950 px-5 py-5 text-white md:px-7">
                 <div className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full bg-emerald-500/20 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-orange-500/10 blur-3xl" />
@@ -2243,8 +2243,8 @@ export default function OutletBarangKeluarPage() {
                   </button>
                 </div>
               </div>
-              <div className="min-h-0 flex-1 overflow-auto bg-white"> 
-          <section className="overflow-hidden border-0 bg-white shadow-none">
+              <div className="min-h-0 flex-1 overflow-auto bg-card"> 
+          <section className="overflow-hidden border-0 bg-card shadow-none">
 
           <div className="overflow-x-auto">
 
@@ -2576,7 +2576,7 @@ function KpiCard({
   danger?: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className="rounded-2xl border border-slate-200/80 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
 
       <div className="flex items-start justify-between gap-3">
 

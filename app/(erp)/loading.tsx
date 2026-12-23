@@ -1,121 +1,259 @@
-
-import Loading from "@/components/loading";
-
 export default function LoadingPage() {
   return (
-    <div className="
-      relative flex min-h-[70vh] w-full
-      items-center justify-center
-      overflow-hidden
-      bg-slate-50
-      px-4 py-10
-      transition-colors duration-300
-      dark:bg-[#080f1e]
-    ">
-      {/* Background Decoration */}
-      <div className="
-        pointer-events-none absolute inset-0
-        overflow-hidden
-      ">
-        <div className="
-          absolute -left-24 -top-24
-          h-72 w-72 rounded-full
-          bg-blue-400/10 blur-[100px]
-          dark:bg-blue-500/10
-        " />
+    <main
+      className="
+        relative isolate flex min-h-[70vh] w-full
+        items-center justify-center overflow-hidden
+        bg-[#dedde9] px-5 py-12
+        dark:bg-[var(--erp-tone-18151e)]
+      "
+    >
+      {/* ODOO STYLE BACKGROUND */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <svg
+          viewBox="0 0 1600 1000"
+          preserveAspectRatio="xMidYMid slice"
+          className="h-full w-full"
+        >
+          <defs>
+            <linearGradient
+              id="loading-light-bg"
+              x1="0"
+              y1="0"
+              x2="1"
+              y2="1"
+            >
+              <stop offset="0%" stopColor="#d5d4e5" />
+              <stop offset="100%" stopColor="#ebeaf0" />
+            </linearGradient>
 
-        <div className="
-          absolute -bottom-24 -right-24
-          h-72 w-72 rounded-full
-          bg-emerald-400/10 blur-[100px]
-          dark:bg-emerald-500/10
-        " />
+            <linearGradient
+              id="loading-dark-bg"
+              x1="0"
+              y1="0"
+              x2="1"
+              y2="1"
+            >
+              <stop offset="0%" stopColor="#211c2a" />
+              <stop offset="48%" stopColor="var(--erp-legacy-292332)" />
+              <stop offset="100%" stopColor="var(--erp-legacy-2a2330)" />
+            </linearGradient>
+          </defs>
+
+          {/* LIGHT MODE */}
+          <g className="dark:hidden">
+            <path
+              d="M0 0h1600v1000H0Z"
+              fill="url(#loading-light-bg)"
+            />
+
+            <path
+              d="M0 0h1150L150 1000H0Z"
+              fill="#d5d4e5"
+              opacity=".55"
+            />
+
+            <path
+              d="M1150 0h450v200L800 1000H150Z"
+              fill="#dedde9"
+              opacity=".55"
+            />
+
+            <path
+              d="M1600 200v800H800Z"
+              fill="#ebeaf0"
+              opacity=".55"
+            />
+          </g>
+
+          {/* DARK MODE — PURPLE EMERALD */}
+          <g className="hidden dark:block">
+            <path
+              d="M0 0h1600v1000H0Z"
+              fill="url(#loading-dark-bg)"
+            />
+
+            <path
+              d="M0 0h1150L150 1000H0Z"
+              fill="var(--erp-legacy-302939)"
+              opacity=".55"
+            />
+
+            <path
+              d="M1150 0h450v200L800 1000H150Z"
+              fill="var(--erp-tone-18151e)"
+              opacity=".45"
+            />
+
+            <path
+              d="M1600 200v800H800Z"
+              fill="var(--erp-legacy-382e3f)"
+              opacity=".65"
+            />
+
+            <path
+              d="M1600 500v500h-450Z"
+              fill="var(--erp-legacy-4e3d5b)"
+              opacity=".2"
+            />
+          </g>
+        </svg>
       </div>
 
-      {/* Loading Content */}
-      <div className="
-        relative z-10 w-full max-w-md
-        rounded-3xl
-        border border-slate-200/80
-        bg-white/85
-        px-6 py-10
-        shadow-xl shadow-slate-200/40
-        backdrop-blur-xl
-        transition-all duration-300
-        dark:border-slate-700/60
-        dark:bg-[#111c30]/85
-        dark:shadow-black/20
-        sm:px-10 sm:py-12
-      ">
-        {/* Brand Indicator */}
-        <div className="mb-7 flex flex-col items-center">
-          <div className="
-            flex h-14 w-14 items-center justify-center
-            rounded-2xl
-            border border-blue-100
-            bg-gradient-to-br from-blue-50 to-emerald-50
-            shadow-sm shadow-blue-500/10
-            dark:border-slate-600/60
-            dark:from-blue-500/15
-            dark:to-emerald-500/15
-          ">
-            <div className="
-              h-6 w-6 rounded-full
-              border-[3px] border-blue-200
-              border-t-blue-600
-              animate-spin
-              dark:border-slate-600
-              dark:border-t-emerald-400
-            " />
-          </div>
+      {/* LOADING CONTENT */}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-label="Sedang memuat halaman"
+        className="
+          relative z-10 flex w-full max-w-sm
+          flex-col items-center text-center
+        "
+      >
+        {/* BRAND SYMBOL */}
+        <div
+          className="
+            relative flex h-24 w-24
+            items-center justify-center
+            rounded-[26px]
+            border border-white/70
+            bg-white/80
+            shadow-[0_12px_40px_rgba(73,56,91,0.12)]
+            backdrop-blur-xl
+            dark:border-[var(--erp-tone-484052)]
+            dark:bg-[var(--erp-tone-302b38)]/90
+            dark:shadow-[0_12px_40px_rgba(0,0,0,0.25)]
+          "
+        >
+          <svg
+            viewBox="0 0 64 64"
+            className="h-14 w-14"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient
+                id="loading-brand"
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
+                <stop offset="0%" stopColor="var(--erp-legacy-a78bb4)" />
+                <stop offset="50%" stopColor="var(--erp-legacy-80618e)" />
+                <stop offset="100%" stopColor="var(--erp-legacy-9e5292)" />
+              </linearGradient>
+            </defs>
 
-          <h2 className="
-            mt-5 text-lg font-bold tracking-tight
-            text-slate-800
-            dark:text-white
-          ">
-            MGB ERP
-          </h2>
+            <path
+              d="M32 3 58 18v28L32 61 6 46V18Z"
+              fill="url(#loading-brand)"
+            />
 
-          <p className="
-            mt-1 text-xs font-medium tracking-[0.18em]
-            text-slate-400 uppercase
-            dark:text-slate-500
-          ">
-            Enterprise Management System
-          </p>
+            <path
+              d="m32 11 19 11-19 11-19-11Z"
+              fill="var(--erp-legacy-e4d9ec)"
+            />
+
+            <path
+              d="m13 27 15 9v17l-15-9Z"
+              fill="var(--erp-legacy-8c6b9b)"
+            />
+
+            <path
+              d="m36 36 15-9v17l-15 9Z"
+              fill="#68bd94"
+            />
+          </svg>
         </div>
 
-        {/* Main Loading Component */}
-        <div className="
-          w-full
-          [&_*]:transition-colors
-          [&_*]:duration-300
-        ">
-          <Loading text="Memuat halaman..." />
+        {/* BRAND NAME */}
+        <h1
+          className="
+            mt-6 text-3xl font-bold tracking-[-0.045em]
+            text-[var(--erp-arb-40354b)]
+            dark:text-[var(--erp-arb-f1edf5)]
+          "
+        >
+          MGB ERP
+        </h1>
+
+        <p
+          className="
+            mt-2 text-[11px] font-semibold uppercase
+            tracking-[0.22em] text-[var(--erp-arb-756780)]
+            dark:text-[var(--erp-arb-b9b1c5)]
+          "
+        >
+          Enterprise Management System
+        </p>
+
+        {/* LOADING INDICATOR */}
+        <div
+          aria-hidden="true"
+          className="
+            relative mt-9 h-1 w-48
+            overflow-hidden rounded-full
+            bg-[var(--erp-tone-c9c3d4)]
+            dark:bg-[var(--erp-tone-484052)]
+          "
+        >
+          <div
+            className="
+              absolute inset-y-0 left-0 w-1/2
+              rounded-full
+              bg-gradient-to-r
+              from-[var(--erp-tone-925084)]
+              via-[var(--erp-tone-a78bb4)]
+              to-[#54b58a]
+              motion-safe:animate-pulse
+            "
+          />
         </div>
 
-        {/* Footer */}
-        <div className="
-          mt-8 flex items-center justify-center gap-2
-          border-t border-slate-100 pt-5
-          dark:border-slate-700/60
-        ">
-          <span className="
-            h-1.5 w-1.5 rounded-full
-            bg-emerald-500
-            animate-pulse
-          " />
+        {/* LOADING TEXT */}
+        <div className="mt-5 flex items-center gap-2">
+          <span
+            className="
+              text-sm font-medium text-[#656276]
+              dark:text-[var(--erp-arb-c7bed2)]
+            "
+          >
+            Memuat halaman
+          </span>
 
-          <p className="
-            text-[11px] font-medium
-            text-slate-400
-            dark:text-slate-500
-          ">
-            Mohon tunggu, sedang menyiapkan data
-          </p>
+          <span
+            aria-hidden="true"
+            className="flex items-center gap-1"
+          >
+            {[0, 1, 2].map((index) => (
+              <span
+                key={index}
+                className="
+                  h-1.5 w-1.5 rounded-full
+                  bg-[var(--erp-tone-80618e)]
+                  motion-safe:animate-bounce
+                  dark:bg-[#83c9a4]
+                "
+                style={{
+                  animationDelay: `${index * 150}ms`,
+                }}
+              />
+            ))}
+          </span>
         </div>
+
+        <p
+          className="
+            mt-2 text-xs text-[var(--erp-arb-81798b)]
+            dark:text-[var(--erp-arb-a69caf)]
+          "
+        >
+          Mohon tunggu sebentar
+        </p>
       </div>
-    </div>
+    </main>
   );
 }

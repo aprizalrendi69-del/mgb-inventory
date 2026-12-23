@@ -1,4 +1,5 @@
 import "./globals.css";
+import GlobalTheme from "@/components/GlobalTheme";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className="min-h-screen bg-background text-foreground">
-        {children}
+        <GlobalTheme>{children}</GlobalTheme>
       </body>
     </html>
   );

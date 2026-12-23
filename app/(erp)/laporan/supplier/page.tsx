@@ -101,7 +101,7 @@ export default function LaporanSupplierPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
 
       {/* HEADER */}
       <div className="mb-6">
@@ -112,7 +112,7 @@ export default function LaporanSupplierPage() {
 
             <div className="flex items-center gap-3">
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#497F70] text-white shadow-sm">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
                 <FileText size={22} />
               </div>
 
@@ -145,7 +145,7 @@ export default function LaporanSupplierPage() {
                 rounded-xl
                 border
                 border-gray-200
-                bg-white
+                bg-card
                 px-4
                 py-2.5
                 text-sm
@@ -178,7 +178,7 @@ export default function LaporanSupplierPage() {
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
         {/* TOTAL SUPPLIER */}
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
 
           <div className="flex items-start justify-between">
 
@@ -207,7 +207,7 @@ export default function LaporanSupplierPage() {
         </div>
 
         {/* TOTAL PO */}
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
 
           <div className="flex items-start justify-between">
 
@@ -236,7 +236,7 @@ export default function LaporanSupplierPage() {
         </div>
 
         {/* TOTAL VALUE */}
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
 
           <div className="flex items-start justify-between">
 
@@ -267,7 +267,7 @@ export default function LaporanSupplierPage() {
       </div>
 
       {/* MAIN CARD */}
-      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-card shadow-sm">
 
         {/* TOOLBAR */}
         <div className="flex flex-col gap-4 border-b border-gray-100 p-5 lg:flex-row lg:items-center lg:justify-between">
@@ -317,7 +317,7 @@ export default function LaporanSupplierPage() {
                   text-sm
                   outline-none
                   transition
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                 "
               />
@@ -408,7 +408,7 @@ export default function LaporanSupplierPage() {
 
                       <RefreshCw
                         size={28}
-                        className="mb-3 animate-spin text-[#497F70]"
+                        className="mb-3 animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
 
                       <p className="text-sm text-gray-500">
@@ -476,7 +476,7 @@ export default function LaporanSupplierPage() {
 
                       <div className="flex items-center gap-3">
 
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EDF5F2] text-[#497F70]">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
                           <Users size={17} />
                         </div>
 
@@ -488,7 +488,7 @@ export default function LaporanSupplierPage() {
                               font-semibold
                               text-gray-900
                               transition
-                              hover:text-[#497F70]
+                              hover:text-[var(--erp-legacy-7a4e73)]
                               hover:underline
                             "
                           >
@@ -552,7 +552,7 @@ export default function LaporanSupplierPage() {
                           rounded-lg
                           border
                           border-gray-200
-                          bg-white
+                          bg-card
                           px-3
                           py-2
                           text-xs
@@ -560,9 +560,9 @@ export default function LaporanSupplierPage() {
                           text-gray-700
                           shadow-sm
                           transition
-                          hover:border-[#497F70]
-                          hover:bg-[#EDF5F2]
-                          hover:text-[#497F70]
+                          hover:border-[var(--erp-tone-7a4e73)]
+                          hover:bg-[var(--erp-panel-tone-f1eff3)]
+                          hover:text-[var(--erp-legacy-7a4e73)]
                         "
                       >
 
@@ -600,7 +600,7 @@ export default function LaporanSupplierPage() {
                     {formatNumber(totalPO)}
                   </td>
 
-                  <td className="px-5 py-4 text-right text-base font-bold text-[#497F70]">
+                  <td className="px-5 py-4 text-right text-base font-bold text-[var(--erp-legacy-7a4e73)]">
                     Rp {formatNumber(totalValue)}
                   </td>
 

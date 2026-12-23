@@ -1008,7 +1008,7 @@ export default function UserPage() {
         return {
           label: "STAFF OUTLET",
           className:
-            "border-[#BFD4CA] bg-[#EDF5F1] text-[#497F70]",
+            "border-[#BFD4CA] bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]",
           icon: UserRound,
         };
 
@@ -1016,7 +1016,7 @@ export default function UserPage() {
         return {
           label: "KASIR",
           className:
-            "border-[#BFD4CA] bg-[#EDF5F1] text-[#497F70]",
+            "border-[#BFD4CA] bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]",
           icon: UserRound,
         };
 
@@ -1073,7 +1073,7 @@ export default function UserPage() {
   // =========================================================
 
   return (
-    <div className="min-h-full bg-[#F4F7F5] p-4 md:p-6 lg:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f6f5f6)] p-4 md:p-6 lg:p-8">
 
       {/* =====================================================
           PAGE HEADER
@@ -1084,16 +1084,16 @@ export default function UserPage() {
 
           <div>
             <div className="mb-3 flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
-              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#497F70]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--erp-legacy-7a4e73)]">
                 Enterprise Resource Planning
               </span>
             </div>
 
             <div className="flex items-center gap-4">
 
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-[#18352D] text-white shadow-[0_12px_30px_rgba(24,53,45,0.18)]">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-[var(--erp-tone-281d30)] text-white shadow-[0_12px_30px_rgba(24,53,45,0.18)]">
                 <Users
                   size={25}
                   strokeWidth={1.8}
@@ -1137,7 +1137,7 @@ export default function UserPage() {
               rounded-xl
               border
               border-slate-200
-              bg-white
+              bg-card
               px-4
               text-sm
               font-semibold
@@ -1145,7 +1145,7 @@ export default function UserPage() {
               shadow-[0_6px_20px_rgba(15,23,42,0.05)]
               transition
               hover:border-[#BFD4CA]
-              hover:bg-[#FAFCFB]
+              hover:bg-[#FBFBFB]
               disabled:cursor-not-allowed
               disabled:opacity-50
             "
@@ -1174,9 +1174,9 @@ export default function UserPage() {
 
         {/* TOTAL */}
 
-        <div className="group relative overflow-hidden rounded-[22px] border border-[#DCE8E2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
+        <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
 
-          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#EDF5F1]" />
+          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-panel-tone-f1eff3)]" />
 
           <div className="relative flex items-start justify-between">
 
@@ -1195,7 +1195,7 @@ export default function UserPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EDF5F1] text-[#497F70]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
               <Users size={20} />
             </div>
 
@@ -1204,7 +1204,7 @@ export default function UserPage() {
 
         {/* ACTIVE */}
 
-        <div className="group relative overflow-hidden rounded-[22px] border border-[#DCE8E2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
+        <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
 
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-50" />
 
@@ -1234,7 +1234,7 @@ export default function UserPage() {
 
         {/* ONLINE */}
 
-        <div className="group relative overflow-hidden rounded-[22px] border border-[#DCE8E2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
+        <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
 
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-teal-50" />
 
@@ -1247,7 +1247,7 @@ export default function UserPage() {
 
               <div className="mt-3 flex items-center gap-2">
 
-                <p className="text-3xl font-bold tracking-tight text-[#497F70]">
+                <p className="text-3xl font-bold tracking-tight text-[var(--erp-legacy-7a4e73)]">
                   {onlineCount}
                 </p>
 
@@ -1265,7 +1265,7 @@ export default function UserPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-[#497F70]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-[var(--erp-legacy-7a4e73)]">
               <Activity size={20} />
             </div>
 
@@ -1274,7 +1274,7 @@ export default function UserPage() {
 
         {/* OUTLET ADMIN */}
 
-        <div className="group relative overflow-hidden rounded-[22px] border border-[#DCE8E2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
+        <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
 
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue-50" />
 
@@ -1304,9 +1304,9 @@ export default function UserPage() {
 
         {/* KASIR */}
 
-        <div className="group relative overflow-hidden rounded-[22px] border border-[#DCE8E2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
+        <div className="group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e2dfe5)] bg-card p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
 
-          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#EDF5F1]" />
+          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-panel-tone-f1eff3)]" />
 
           <div className="relative flex items-start justify-between">
 
@@ -1315,7 +1315,7 @@ export default function UserPage() {
                 Kasir
               </p>
 
-              <p className="mt-3 text-3xl font-bold tracking-tight text-[#497F70]">
+              <p className="mt-3 text-3xl font-bold tracking-tight text-[var(--erp-legacy-7a4e73)]">
                 {kasirCount}
               </p>
 
@@ -1324,7 +1324,7 @@ export default function UserPage() {
               </p>
             </div>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EDF5F1] text-[#497F70]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
               <UserRound size={20} />
             </div>
 
@@ -1348,14 +1348,14 @@ export default function UserPage() {
             overflow-hidden
             rounded-[24px]
             border
-            bg-white
+            bg-card
             shadow-[0_10px_35px_rgba(15,23,42,0.055)]
             xl:sticky
             xl:top-6
             ${
               editingUserId !== null
                 ? "border-blue-200"
-                : "border-[#DCE8E2]"
+                : "border-[var(--erp-tone-e2dfe5)]"
             }
           `}
         >
@@ -1372,7 +1372,7 @@ export default function UserPage() {
               ${
                 editingUserId !== null
                   ? "border-blue-100 bg-gradient-to-br from-blue-50/80 via-white to-white"
-                  : "border-[#E7EEE9] bg-gradient-to-br from-[#F3F8F5] via-white to-white"
+                  : "border-[var(--erp-tone-ebe9ec)] bg-gradient-to-br from-[var(--erp-tone-f6f4f7)] via-white to-white"
               }
             `}
           >
@@ -1394,7 +1394,7 @@ export default function UserPage() {
                     ${
                       editingUserId !== null
                         ? "bg-blue-100 text-blue-600"
-                        : "bg-[#DDEDE5] text-[#497F70]"
+                        : "bg-[var(--erp-panel-tone-e5e2e8)] text-[var(--erp-legacy-7a4e73)]"
                     }
                   `}
                 >
@@ -1450,7 +1450,7 @@ export default function UserPage() {
                     rounded-xl
                     border
                     border-slate-200
-                    bg-white
+                    bg-card
                     text-slate-400
                     shadow-sm
                     transition
@@ -1488,13 +1488,13 @@ export default function UserPage() {
 
               </div>
 
-              <div className="overflow-hidden rounded-[20px] border border-[#DCE8E2] bg-gradient-to-br from-[#F4F8F6] via-white to-white p-4">
+              <div className="overflow-hidden rounded-[20px] border border-[var(--erp-tone-e2dfe5)] bg-gradient-to-br from-[var(--erp-tone-f6f5f7)] via-white to-white p-4">
 
                 <div className="flex items-center gap-4">
 
                   <div className="relative shrink-0">
 
-                    <div className="flex h-[82px] w-[82px] items-center justify-center overflow-hidden rounded-[22px] border-4 border-white bg-[#E8F2ED] text-2xl font-bold text-[#497F70] shadow-[0_8px_24px_rgba(24,53,45,0.10)]">
+                    <div className="flex h-[82px] w-[82px] items-center justify-center overflow-hidden rounded-[22px] border-4 border-white bg-[var(--erp-panel-tone-edebef)] text-2xl font-bold text-[var(--erp-legacy-7a4e73)] shadow-[0_8px_24px_rgba(24,53,45,0.10)]">
 
                       {form.photo ? (
                         <img
@@ -1510,7 +1510,7 @@ export default function UserPage() {
 
                     </div>
 
-                    <div className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#18352D] text-white shadow-sm">
+                    <div className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[var(--erp-tone-281d30)] text-white shadow-sm">
                       <Camera size={13} />
                     </div>
 
@@ -1548,13 +1548,13 @@ export default function UserPage() {
                           justify-center
                           gap-1.5
                           rounded-lg
-                          bg-[#18352D]
+                          bg-[var(--erp-tone-281d30)]
                           px-3
                           text-[10px]
                           font-bold
                           text-white
                           transition
-                          hover:bg-[#21483D]
+                          hover:bg-[var(--erp-tone-362841)]
                           disabled:cursor-not-allowed
                           disabled:opacity-50
                         "
@@ -1690,10 +1690,10 @@ export default function UserPage() {
                     outline-none
                     transition
                     placeholder:text-slate-400
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/8
+                    focus:ring-[var(--erp-legacy-7a4e73)]/8
                   "
                 />
 
@@ -1740,10 +1740,10 @@ export default function UserPage() {
                     outline-none
                     transition
                     placeholder:text-slate-400
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/8
+                    focus:ring-[var(--erp-legacy-7a4e73)]/8
                   "
                 />
 
@@ -1809,10 +1809,10 @@ export default function UserPage() {
                     outline-none
                     transition
                     placeholder:text-slate-400
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/8
+                    focus:ring-[var(--erp-legacy-7a4e73)]/8
                   "
                 />
 
@@ -1887,10 +1887,10 @@ export default function UserPage() {
                     text-slate-800
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/8
+                    focus:ring-[var(--erp-legacy-7a4e73)]/8
                   "
                 >
 
@@ -1936,18 +1936,18 @@ export default function UserPage() {
               </div>
 
               {form.role === "KASIR" && (
-                <div className="mt-2 rounded-xl border border-[#DCE8E2] bg-[#F4F8F6] px-3 py-2.5">
+                <div className="mt-2 rounded-xl border border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f6f5f7)] px-3 py-2.5">
 
                   <div className="flex items-start gap-2">
 
                     <UserRound
                       size={14}
-                      className="mt-0.5 shrink-0 text-[#497F70]"
+                      className="mt-0.5 shrink-0 text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <div>
 
-                      <p className="text-[10px] font-bold text-[#497F70]">
+                      <p className="text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                         Kasir Outlet
                       </p>
 
@@ -1966,18 +1966,18 @@ export default function UserPage() {
               )}
 
               {form.role === "STAFF_OUTLET" && (
-                <div className="mt-2 rounded-xl border border-[#DCE8E2] bg-[#F4F8F6] px-3 py-2.5">
+                <div className="mt-2 rounded-xl border border-[var(--erp-tone-e2dfe5)] bg-[var(--erp-panel-tone-f6f5f7)] px-3 py-2.5">
 
                   <div className="flex items-start gap-2">
 
                     <UserRound
                       size={14}
-                      className="mt-0.5 shrink-0 text-[#497F70]"
+                      className="mt-0.5 shrink-0 text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <div>
 
-                      <p className="text-[10px] font-bold text-[#497F70]">
+                      <p className="text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                         Staff Outlet
                       </p>
 
@@ -2008,7 +2008,7 @@ export default function UserPage() {
                   ${
                     form.role === "KASIR" ||
                     form.role === "STAFF_OUTLET"
-                      ? "border-[#BFD4CA] bg-[#F1F7F4]"
+                      ? "border-[#BFD4CA] bg-[var(--erp-panel-tone-f4f3f5)]"
                       : "border-emerald-100 bg-emerald-50/50"
                   }
                 `}
@@ -2025,7 +2025,7 @@ export default function UserPage() {
                     ${
                       form.role === "KASIR" ||
                       form.role === "STAFF_OUTLET"
-                        ? "text-[#497F70]"
+                        ? "text-[var(--erp-legacy-7a4e73)]"
                         : "text-emerald-700"
                     }
                   `}
@@ -2045,7 +2045,7 @@ export default function UserPage() {
                       ${
                         form.role === "KASIR" ||
                         form.role === "STAFF_OUTLET"
-                          ? "text-[#497F70]"
+                          ? "text-[var(--erp-legacy-7a4e73)]"
                           : "text-emerald-600"
                       }
                     `}
@@ -2066,7 +2066,7 @@ export default function UserPage() {
                       appearance-none
                       rounded-xl
                       border
-                      bg-white
+                      bg-card
                       pl-10
                       pr-10
                       text-sm
@@ -2077,7 +2077,7 @@ export default function UserPage() {
                       ${
                         form.role === "KASIR" ||
                         form.role === "STAFF_OUTLET"
-                          ? "border-[#BFD4CA] focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/8"
+                          ? "border-[#BFD4CA] focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/8"
                           : "border-emerald-100 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/8"
                       }
                     `}
@@ -2108,7 +2108,7 @@ export default function UserPage() {
                 </div>
 
                 {form.role === "KASIR" && (
-                  <p className="mt-2 text-[9px] font-medium text-[#497F70]">
+                  <p className="mt-2 text-[9px] font-medium text-[var(--erp-legacy-7a4e73)]">
                     Kasir hanya dapat
                     bekerja pada outlet
                     yang dipilih.
@@ -2116,7 +2116,7 @@ export default function UserPage() {
                 )}
 
                 {form.role === "STAFF_OUTLET" && (
-                  <p className="mt-2 text-[9px] font-medium text-[#497F70]">
+                  <p className="mt-2 text-[9px] font-medium text-[var(--erp-legacy-7a4e73)]">
                     Staff Outlet hanya dapat
                     mengakses Manufacture pada
                     outlet yang dipilih.
@@ -2173,7 +2173,7 @@ export default function UserPage() {
                       rounded-xl
                       border
                       border-emerald-100
-                      bg-white
+                      bg-card
                       pl-10
                       pr-10
                       text-sm
@@ -2286,10 +2286,10 @@ export default function UserPage() {
                       text-slate-800
                       outline-none
                       transition
-                      focus:border-[#497F70]
+                      focus:border-[var(--erp-tone-7a4e73)]
                       focus:bg-white
                       focus:ring-4
-                      focus:ring-[#497F70]/8
+                      focus:ring-[var(--erp-legacy-7a4e73)]/8
                     "
                   >
 
@@ -2345,7 +2345,7 @@ export default function UserPage() {
                 ${
                   editingUserId !== null
                     ? "bg-blue-600 hover:bg-blue-700"
-                    : "bg-[#18352D] hover:bg-[#21483D]"
+                    : "bg-[var(--erp-tone-281d30)] hover:bg-[var(--erp-tone-362841)]"
                 }
               `}
             >
@@ -2390,7 +2390,7 @@ export default function UserPage() {
                   rounded-xl
                   border
                   border-slate-200
-                  bg-white
+                  bg-card
                   text-sm
                   font-semibold
                   text-slate-600
@@ -2411,11 +2411,11 @@ export default function UserPage() {
             USER TABLE
         =================================================== */}
 
-        <div className="min-w-0 overflow-hidden rounded-[24px] border border-[#DCE8E2] bg-white shadow-[0_10px_35px_rgba(15,23,42,0.055)]">
+        <div className="min-w-0 overflow-hidden rounded-[24px] border border-[var(--erp-tone-e2dfe5)] bg-card shadow-[0_10px_35px_rgba(15,23,42,0.055)]">
 
           {/* TABLE HEADER */}
 
-          <div className="border-b border-[#E7EEE9] bg-white px-5 py-5 md:px-6">
+          <div className="border-b border-[var(--erp-tone-ebe9ec)] bg-card px-5 py-5 md:px-6">
 
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 
@@ -2427,7 +2427,7 @@ export default function UserPage() {
                     Daftar User
                   </h2>
 
-                  <span className="rounded-full bg-[#EDF5F1] px-2.5 py-1 text-[10px] font-bold text-[#497F70]">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-f1eff3)] px-2.5 py-1 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                     {filteredUsers.length}
                   </span>
 
@@ -2471,10 +2471,10 @@ export default function UserPage() {
                     outline-none
                     transition
                     placeholder:text-slate-400
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                     focus:ring-4
-                    focus:ring-[#497F70]/8
+                    focus:ring-[var(--erp-legacy-7a4e73)]/8
                   "
                 />
 
@@ -2503,7 +2503,7 @@ export default function UserPage() {
 
               <thead>
 
-                <tr className="border-b border-[#E8EEE9] bg-[#F8FAF9]">
+                <tr className="border-b border-[#E8EEE9] bg-[var(--erp-panel-tone-f9f8fa)]">
 
                   <th className="px-6 py-4 text-left text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">
                     User
@@ -2552,11 +2552,11 @@ export default function UserPage() {
                       className="px-6 py-16 text-center"
                     >
 
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EDF5F1]">
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f1eff3)]">
 
                         <RefreshCw
                           size={21}
-                          className="animate-spin text-[#497F70]"
+                          className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                         />
 
                       </div>
@@ -2625,7 +2625,7 @@ export default function UserPage() {
                               editingUserId ===
                               user.id
                                 ? "bg-blue-50/50"
-                                : "hover:bg-[#FAFCFB]"
+                                : "hover:bg-[#FBFBFB]"
                             }
                           `}
                         >
@@ -2653,7 +2653,7 @@ export default function UserPage() {
                                       editingUserId ===
                                       user.id
                                         ? "bg-blue-100 text-blue-600"
-                                        : "bg-[#E8F2ED] text-[#497F70]"
+                                        : "bg-[var(--erp-panel-tone-edebef)] text-[var(--erp-legacy-7a4e73)]"
                                     }
                                   `}
                                 >
@@ -2782,7 +2782,7 @@ export default function UserPage() {
                                         "KASIR" ||
                                       user.role ===
                                         "STAFF_OUTLET"
-                                        ? "bg-[#EDF5F1] text-[#497F70]"
+                                        ? "bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]"
                                         : "bg-slate-50 text-slate-400"
                                     }
                                   `}
@@ -2800,14 +2800,14 @@ export default function UserPage() {
 
                                   {user.role ===
                                     "KASIR" && (
-                                    <span className="text-[9px] font-medium text-[#497F70]">
+                                    <span className="text-[9px] font-medium text-[var(--erp-legacy-7a4e73)]">
                                       Outlet Kasir
                                     </span>
                                   )}
 
                                   {user.role ===
                                     "STAFF_OUTLET" && (
-                                    <span className="text-[9px] font-medium text-[#497F70]">
+                                    <span className="text-[9px] font-medium text-[var(--erp-legacy-7a4e73)]">
                                       Outlet Staff
                                     </span>
                                   )}
@@ -2988,7 +2988,7 @@ export default function UserPage() {
                                 rounded-xl
                                 border
                                 border-slate-200
-                                bg-white
+                                bg-card
                                 px-3
                                 text-xs
                                 font-bold

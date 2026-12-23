@@ -138,14 +138,14 @@ type DeliveryRequest = {
 
 const UI = {
   primary: "#041C17",
-  secondary: "#09261F",
+  secondary: "#18121D",
   emerald: "#0B6B55",
   emeraldBright: "#10B981",
-  soft: "#ECF7F3",
-  page: "#F3F8F6",
-  border: "#DCEAE5",
-  text: "#10201C",
-  muted: "#70817C",
+  soft: "#F2F0F3",
+  page: "#F6F4F7",
+  border: "#E3E0E6",
+  text: "#19131D",
+  muted: "#7F727D",
 };
 
 // ============================================================
@@ -935,7 +935,7 @@ export default function DeliveryRequestPage() {
 
   return (
     <div
-      className="delivery-request-page min-h-screen bg-[#F3F8F6] p-4 md:p-6"
+      className="delivery-request-page min-h-screen bg-[var(--erp-panel-tone-f6f4f7)] p-4 md:p-6"
       style={{
         backgroundImage:
           "radial-gradient(circle at 10% 0%, rgba(16,185,129,0.055), transparent 28%), radial-gradient(circle at 90% 15%, rgba(4,28,23,0.045), transparent 30%)",
@@ -944,29 +944,29 @@ export default function DeliveryRequestPage() {
       <style jsx global>{`
         .delivery-request-page {
           color-scheme: light;
-          --dr-page: #f3f8f6;
+          --dr-page: #F6F4F7;
           --dr-surface: #ffffff;
-          --dr-surface-soft: #f7faf9;
-          --dr-surface-muted: #eef5f2;
-          --dr-border: #dceae5;
-          --dr-text: #10201c;
-          --dr-text-soft: #40534d;
-          --dr-muted: #70817c;
+          --dr-surface-soft: #F9F8F9;
+          --dr-surface-muted: #F2F0F3;
+          --dr-border: var(--erp-legacy-e3e0e6);
+          --dr-text: var(--erp-legacy-19131d);
+          --dr-text-soft: var(--erp-legacy-4a4350);
+          --dr-muted: #7F727D;
           --dr-accent: #0b6b55;
         }
 
         @media (prefers-color-scheme: dark) {
           .delivery-request-page {
             color-scheme: dark;
-            background-color: #061b16 !important;
+            background-color: var(--erp-legacy-110d14) !important;
             background-image:
               radial-gradient(circle at 8% 0%, rgba(16,185,129,.10), transparent 28%),
               radial-gradient(circle at 92% 12%, rgba(20,184,166,.07), transparent 30%) !important;
-            color: #e7f3ed;
+            color: var(--erp-legacy-edebef);
           }
 
           .delivery-request-page :is(
-            [class*="bg-white"],
+            [class*="bg-card"],
             [class*="bg-[#F"],
             [class*="bg-[#E"],
             [class*="bg-[#FA"],
@@ -977,46 +977,46 @@ export default function DeliveryRequestPage() {
             [class*="bg-[#F1"],
             [class*="bg-[#EC"]
           ) {
-            background-color: #0d241e !important;
+            background-color: var(--erp-legacy-19131e) !important;
             background-image: none !important;
           }
 
           .delivery-request-page :is(
-            [class*="bg-[#F3F8F6]"],
-            [class*="bg-[#F7FAF9]"],
-            [class*="bg-[#F8FBFA]"],
-            [class*="bg-[#FAFCFB]"],
-            [class*="bg-[#F1F8F5]"],
-            [class*="bg-[#F4FAF7]"],
-            [class*="bg-[#F8FCFA]"]
+            [class*="bg-[var(--erp-panel-tone-f6f4f7)]"],
+            [class*="bg-[var(--erp-panel-tone-f9f8f9)]"],
+            [class*="bg-[var(--erp-panel-tone-faf9fa)]"],
+            [class*="bg-[#FBFBFB]"],
+            [class*="bg-[var(--erp-panel-tone-f5f3f6)]"],
+            [class*="bg-[var(--erp-panel-tone-f7f6f8)]"],
+            [class*="bg-[var(--erp-panel-tone-faf9fb)]"]
           ) {
-            background-color: #102b23 !important;
+            background-color: var(--erp-legacy-1e1625) !important;
           }
 
           .delivery-request-page :is(
-            [class*="bg-[#EAF5F1]"],
-            [class*="bg-[#EAF6F1]"],
-            [class*="bg-[#DDF1EA]"],
-            [class*="bg-[#EAF4F0]"],
-            [class*="bg-[#ECF7F3]"]
+            [class*="bg-[var(--erp-panel-tone-f0eef1)]"],
+            [class*="bg-[var(--erp-panel-tone-f0eef2)]"],
+            [class*="bg-[var(--erp-panel-tone-e7e4ea)]"],
+            [class*="bg-[var(--erp-panel-tone-efedf1)]"],
+            [class*="bg-[var(--erp-panel-tone-f2f0f3)]"]
           ) {
-            background-color: #12382d !important;
+            background-color: var(--erp-legacy-261c2e) !important;
           }
 
           .delivery-request-page :is(
-            [class*="text-[#10201C]"],
-            [class*="text-[#243A34]"],
-            [class*="text-[#30443E]"],
-            [class*="text-[#40534D]"],
-            [class*="text-[#52645E]"],
-            [class*="text-[#536A62]"],
-            [class*="text-[#09261F]"]
+            [class*="text-[#19131D]"],
+            [class*="text-[#302836]"],
+            [class*="text-[#3B3440]"],
+            [class*="text-[#4A4350]"],
+            [class*="text-[#625460]"],
+            [class*="text-[#685565]"],
+            [class*="text-[#18121D]"]
           ) {
-            color: #e5f2eb !important;
+            color: var(--erp-legacy-ece9ee) !important;
           }
 
           .delivery-request-page :is(
-            [class*="text-[#70817C]"],
+            [class*="text-[#7F727D]"],
             [class*="text-[#879892]"],
             [class*="text-[#8A9B95]"],
             [class*="text-[#9AA9A4]"],
@@ -1035,8 +1035,8 @@ export default function DeliveryRequestPage() {
           }
 
           .delivery-request-page :is(input, select, textarea) {
-            color: #e5f2eb !important;
-            background-color: #102b23 !important;
+            color: var(--erp-legacy-ece9ee) !important;
+            background-color: var(--erp-legacy-1e1625) !important;
             border-color: rgba(133, 176, 157, .24) !important;
             color-scheme: dark;
           }
@@ -1046,8 +1046,8 @@ export default function DeliveryRequestPage() {
           }
 
           .delivery-request-page select option {
-            color: #e5f2eb;
-            background: #102b23;
+            color: var(--erp-legacy-ece9ee);
+            background: var(--erp-legacy-1e1625);
           }
 
           .delivery-request-page table tbody tr {
@@ -1067,12 +1067,12 @@ export default function DeliveryRequestPage() {
           }
 
           .delivery-request-page [class*="bg-gradient-to-r"] {
-            background-image: linear-gradient(90deg, #102b23, #0d241e, #102b23) !important;
+            background-image: linear-gradient(90deg, var(--erp-legacy-1e1625), var(--erp-legacy-19131e), var(--erp-legacy-1e1625)) !important;
           }
 
           .delivery-request-page [class*="hover:bg-[#F"]:hover,
           .delivery-request-page [class*="hover:bg-[#E"]:hover {
-            background-color: #17392e !important;
+            background-color: var(--erp-legacy-291e32) !important;
           }
 
           .delivery-request-page [class*="text-red-900"],
@@ -1120,7 +1120,7 @@ export default function DeliveryRequestPage() {
           }
 
           .delivery-request-page [class*="bg-slate-100"] {
-            background-color: #263a34 !important;
+            background-color: var(--erp-legacy-312937) !important;
           }
 
           .delivery-request-page [class*="border-dashed"] {
@@ -1145,7 +1145,7 @@ export default function DeliveryRequestPage() {
             PREMIUM HEADER
         ================================================== */}
 
-        <section className="relative overflow-hidden rounded-[30px] border border-[#12382F] bg-[#041C17] shadow-[0_24px_70px_rgba(4,28,23,0.18)]">
+        <section className="relative overflow-hidden rounded-[30px] border border-[var(--erp-tone-261c2e)] bg-[#041C17] shadow-[0_24px_70px_rgba(4,28,23,0.18)]">
           <div
             className="absolute inset-0 opacity-90"
             style={{
@@ -1161,7 +1161,7 @@ export default function DeliveryRequestPage() {
             <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
 
               <div className="flex items-start gap-4">
-                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] border border-emerald-300/20 bg-[#09261F] text-emerald-300 shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
+                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] border border-emerald-300/20 bg-[var(--erp-tone-18121d)] text-emerald-300 shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
                   <Package className="h-7 w-7" />
 
                   <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-[3px] border-[#041C17] bg-emerald-400" />
@@ -1248,19 +1248,19 @@ export default function DeliveryRequestPage() {
             FLOW
         ================================================== */}
 
-        <section className="overflow-hidden rounded-[26px] border border-[#CFE3DC] bg-white shadow-[0_12px_38px_rgba(4,28,23,0.055)]">
+        <section className="overflow-hidden rounded-[26px] border border-[var(--erp-tone-dad4de)] bg-card shadow-[0_12px_38px_rgba(4,28,23,0.055)]">
           <div className="p-5 md:p-6">
             <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#09261F] text-emerald-300 shadow-[0_8px_20px_rgba(4,28,23,0.14)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-tone-18121d)] text-emerald-300 shadow-[0_8px_20px_rgba(4,28,23,0.14)]">
                 <PackageCheck className="h-5 w-5" />
               </div>
 
               <div>
-                <h2 className="text-sm font-extrabold text-[#10201C]">
+                <h2 className="text-sm font-extrabold text-[#19131D]">
                   Alur Delivery Request
                 </h2>
 
-                <p className="mt-0.5 text-xs text-[#70817C]">
+                <p className="mt-0.5 text-xs text-[#7F727D]">
                   Request outlet diproses melalui
                   Gudang Pusat.
                 </p>
@@ -1300,8 +1300,8 @@ export default function DeliveryRequestPage() {
                   key={step.no}
                   className={`group relative rounded-2xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-md ${
                     step.active
-                      ? "border-emerald-200 bg-[#F3FAF7] shadow-sm"
-                      : "border-[#E1EBE7] bg-[#FAFCFB]"
+                      ? "border-emerald-200 bg-[var(--erp-panel-tone-f7f5f8)] shadow-sm"
+                      : "border-[var(--erp-tone-e6e3e9)] bg-[#FBFBFB]"
                   }`}
                 >
                   <div className="mb-3 flex items-center justify-between">
@@ -1320,11 +1320,11 @@ export default function DeliveryRequestPage() {
                     )}
                   </div>
 
-                  <p className="text-sm font-extrabold text-[#10201C]">
+                  <p className="text-sm font-extrabold text-[#19131D]">
                     {step.title}
                   </p>
 
-                  <p className="mt-1 text-[11px] leading-5 text-[#70817C]">
+                  <p className="mt-1 text-[11px] leading-5 text-[#7F727D]">
                     {step.text}
                   </p>
                 </div>
@@ -1386,24 +1386,24 @@ export default function DeliveryRequestPage() {
             PREMIUM FILTER BAR
         ================================================== */}
 
-        <section className="overflow-hidden rounded-[28px] border border-[#DCEAE5] bg-white shadow-[0_12px_38px_rgba(4,28,23,0.055)]">
-          <div className="border-b border-[#E8EFEC] bg-gradient-to-r from-[#F8FCFA] via-white to-[#F4FAF7] px-5 py-4 md:px-6">
+        <section className="overflow-hidden rounded-[28px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_12px_38px_rgba(4,28,23,0.055)]">
+          <div className="border-b border-[var(--erp-tone-eceaed)] bg-gradient-to-r from-[var(--erp-tone-faf9fb)] via-white to-[var(--erp-tone-f7f6f8)] px-5 py-4 md:px-6">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#09261F] text-emerald-300"><CalendarDays className="h-5 w-5" /></div>
-                <div><div className="flex items-center gap-2"><h2 className="text-sm font-black text-[#10201C]">Filter & Pencarian</h2>{hasActiveFilters && <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#0B6B55]">Aktif</span>}</div><p className="mt-0.5 text-[11px] text-[#70817C]">Persempit data berdasarkan periode, outlet, status, atau kata kunci.</p></div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-tone-18121d)] text-emerald-300"><CalendarDays className="h-5 w-5" /></div>
+                <div><div className="flex items-center gap-2"><h2 className="text-sm font-black text-[#19131D]">Filter & Pencarian</h2>{hasActiveFilters && <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#0B6B55]">Aktif</span>}</div><p className="mt-0.5 text-[11px] text-[#7F727D]">Persempit data berdasarkan periode, outlet, status, atau kata kunci.</p></div>
               </div>
-              {hasActiveFilters && <button type="button" onClick={resetFilters} className="inline-flex h-9 items-center justify-center gap-2 self-start rounded-xl border border-[#DCE7E3] bg-white px-3.5 text-xs font-bold text-[#52645E] shadow-sm transition hover:border-emerald-300 hover:bg-[#EAF5F1] hover:text-[#09261F] lg:self-auto"><XCircle className="h-4 w-4" />Reset Filter</button>}
+              {hasActiveFilters && <button type="button" onClick={resetFilters} className="inline-flex h-9 items-center justify-center gap-2 self-start rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-3.5 text-xs font-bold text-[#625460] shadow-sm transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] hover:text-[#18121D] lg:self-auto"><XCircle className="h-4 w-4" />Reset Filter</button>}
             </div>
           </div>
           <div className="grid gap-3 p-4 md:grid-cols-2 md:p-5 xl:grid-cols-[minmax(260px,1.5fr)_180px_180px_190px_180px]">
-            <div className="relative"><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">Pencarian</label><Search className="pointer-events-none absolute left-3.5 top-[38px] h-4 w-4 -translate-y-1/2 text-[#8A9B95]" /><input type="text" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nomor, customer, outlet, user, barang..." className="h-11 w-full rounded-xl border border-[#DCEAE5] bg-[#F7FAF9] pl-10 pr-10 text-sm font-medium text-[#10201C] outline-none transition placeholder:text-[#9AA9A4] focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />{search && <button type="button" onClick={() => setSearch("")} className="absolute right-3 top-[38px] flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-lg text-[#8A9B95] hover:bg-[#EAF4F0] hover:text-[#09261F]"><XCircle className="h-4 w-4" /></button>}</div>
+            <div className="relative"><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">Pencarian</label><Search className="pointer-events-none absolute left-3.5 top-[38px] h-4 w-4 -translate-y-1/2 text-[#8A9B95]" /><input type="text" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nomor, customer, outlet, user, barang..." className="h-11 w-full rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8f9)] pl-10 pr-10 text-sm font-medium text-[#19131D] outline-none transition placeholder:text-[#9AA9A4] focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />{search && <button type="button" onClick={() => setSearch("")} className="absolute right-3 top-[38px] flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-lg text-[#8A9B95] hover:bg-[var(--erp-panel-tone-efedf1)] hover:text-[#18121D]"><XCircle className="h-4 w-4" /></button>}</div>
             <FilterSelect label="Dari Tanggal" value={fromDate} onChange={setFromDate} type="date" />
             <FilterSelect label="Sampai Tanggal" value={toDate} onChange={setToDate} type="date" />
-            {isAdmin && <div className="relative"><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">Outlet</label><select value={outletFilter} onChange={(event) => setOutletFilter(event.target.value)} className="h-11 w-full appearance-none rounded-xl border border-[#DCEAE5] bg-white px-3.5 pr-9 text-sm font-bold text-[#30443E] outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"><option value="ALL">Semua Outlet</option>{outletOptions.map((outlet) => <option key={outlet.id} value={outlet.id}>{outlet.code} - {outlet.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 -translate-y-1/2 text-[#8A9B95]" /></div>}
-            <div className="relative"><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">Status</label><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as "ALL" | DeliveryRequestStatus)} className="h-11 w-full appearance-none rounded-xl border border-[#DCEAE5] bg-white px-3.5 pr-9 text-sm font-bold text-[#30443E] outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"><option value="ALL">Semua Status</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="PROCESSING">Processing</option><option value="COMPLETED">Completed</option><option value="REJECTED">Rejected</option><option value="CANCELLED">Cancelled</option></select><ChevronDown className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 -translate-y-1/2 text-[#8A9B95]" /></div>
+            {isAdmin && <div className="relative"><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">Outlet</label><select value={outletFilter} onChange={(event) => setOutletFilter(event.target.value)} className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-3.5 pr-9 text-sm font-bold text-[#3B3440] outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"><option value="ALL">Semua Outlet</option>{outletOptions.map((outlet) => <option key={outlet.id} value={outlet.id}>{outlet.code} - {outlet.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 -translate-y-1/2 text-[#8A9B95]" /></div>}
+            <div className="relative"><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">Status</label><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as "ALL" | DeliveryRequestStatus)} className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-3.5 pr-9 text-sm font-bold text-[#3B3440] outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"><option value="ALL">Semua Status</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="PROCESSING">Processing</option><option value="COMPLETED">Completed</option><option value="REJECTED">Rejected</option><option value="CANCELLED">Cancelled</option></select><ChevronDown className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 -translate-y-1/2 text-[#8A9B95]" /></div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E8EFEC] bg-[#F8FBFA] px-5 py-3"><div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#70817C]"><span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE7E3] bg-white px-2.5 py-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{filteredData.length} hasil</span>{(fromDate || toDate) && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[#0B6B55]">{fromDate || "Awal"} → {toDate || "Sekarang"}</span>}{isAdmin && outletFilter !== "ALL" && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[#0B6B55]">{outletOptions.find((x) => String(x.id) === outletFilter)?.code || "Outlet"}</span>}</div><span className="text-[10px] font-medium text-[#8A9B95]">Tanggal berdasarkan tanggal request.</span></div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-faf9fa)] px-5 py-3"><div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#7F727D]"><span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-e2dee5)] bg-card px-2.5 py-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{filteredData.length} hasil</span>{(fromDate || toDate) && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[#0B6B55]">{fromDate || "Awal"} → {toDate || "Sekarang"}</span>}{isAdmin && outletFilter !== "ALL" && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[#0B6B55]">{outletOptions.find((x) => String(x.id) === outletFilter)?.code || "Outlet"}</span>}</div><span className="text-[10px] font-medium text-[#8A9B95]">Tanggal berdasarkan tanggal request.</span></div>
         </section>
 
         {/* ==================================================
@@ -1411,7 +1411,7 @@ export default function DeliveryRequestPage() {
         ================================================== */}
 
         {error && (
-          <div className="overflow-hidden rounded-2xl border border-red-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-red-200 bg-card shadow-sm">
             <div className="border-l-4 border-red-500 bg-red-50 p-4">
               <div className="flex items-start gap-3">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600">
@@ -1437,12 +1437,12 @@ export default function DeliveryRequestPage() {
         ================================================== */}
 
         {loading ? (
-          <div className="rounded-[26px] border border-[#DCEAE5] bg-white p-16 text-center shadow-[0_10px_35px_rgba(4,28,23,0.045)]">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[#EAF5F1]">
+          <div className="rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card p-16 text-center shadow-[0_10px_35px_rgba(4,28,23,0.045)]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[var(--erp-panel-tone-f0eef1)]">
               <Loader2 className="h-7 w-7 animate-spin text-[#0B6B55]" />
             </div>
 
-            <p className="mt-5 text-sm font-extrabold text-[#10201C]">
+            <p className="mt-5 text-sm font-extrabold text-[#19131D]">
               Memuat Delivery Request...
             </p>
 
@@ -1451,16 +1451,16 @@ export default function DeliveryRequestPage() {
             </p>
           </div>
         ) : filteredData.length === 0 ? (
-          <div className="rounded-[26px] border border-dashed border-[#BFD3CC] bg-white p-14 text-center shadow-sm">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[#EAF5F1] text-[#0B6B55]">
+          <div className="rounded-[26px] border border-dashed border-[#BFD3CC] bg-card p-14 text-center shadow-sm">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
               <Package className="h-8 w-8" />
             </div>
 
-            <h3 className="mt-5 text-lg font-black text-[#10201C]">
+            <h3 className="mt-5 text-lg font-black text-[#19131D]">
               Belum ada Delivery Request
             </h3>
 
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#70817C]">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#7F727D]">
               Belum ada permintaan barang yang
               sesuai dengan filter saat ini.
             </p>
@@ -1471,20 +1471,20 @@ export default function DeliveryRequestPage() {
              TABLE
           ================================================== */
 
-          <section className="overflow-hidden rounded-[26px] border border-[#DCEAE5] bg-white shadow-[0_14px_40px_rgba(4,28,23,0.055)]">
-            <div className="flex flex-col gap-3 border-b border-[#E3ECE9] bg-[#F8FBFA] px-5 py-4 md:flex-row md:items-center md:justify-between">
+          <section className="overflow-hidden rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_14px_40px_rgba(4,28,23,0.055)]">
+            <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-faf9fa)] px-5 py-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <p className="text-sm font-black text-[#10201C]">
+                <p className="text-sm font-black text-[#19131D]">
                   Daftar Delivery Request
                 </p>
 
-                <p className="mt-0.5 text-xs text-[#70817C]">
+                <p className="mt-0.5 text-xs text-[#7F727D]">
                   Request outlet yang tercatat
                   dalam sistem.
                 </p>
               </div>
 
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-[#EAF6F1] px-3 py-1.5 text-xs font-bold text-[#0B6B55]">
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-[var(--erp-panel-tone-f0eef2)] px-3 py-1.5 text-xs font-bold text-[#0B6B55]">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_7px_rgba(16,185,129,0.5)]" />
                 {filteredData.length} Request
               </div>
@@ -1493,7 +1493,7 @@ export default function DeliveryRequestPage() {
             <div className="overflow-x-auto">
               <table className="min-w-[1180px] w-full">
                 <thead>
-                  <tr className="border-b border-[#173B32] bg-[#09261F]">
+                  <tr className="border-b border-[var(--erp-tone-2a1f33)] bg-[var(--erp-tone-18121d)]">
                     <th className="px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.14em] text-emerald-100/60">
                       Request
                     </th>
@@ -1524,7 +1524,7 @@ export default function DeliveryRequestPage() {
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-[#E8EFEC]">
+                <tbody className="divide-y divide-[#ECEAED]">
                   {filteredData.map(
                     (request) => {
                       const StatusIcon =
@@ -1566,24 +1566,24 @@ export default function DeliveryRequestPage() {
                       return (
                         <tr
                           key={request.id}
-                          className="group transition-all hover:bg-[#F1F8F5]"
+                          className="group transition-all hover:bg-[var(--erp-panel-tone-f5f3f6)]"
                         >
                           {/* REQUEST */}
 
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5E8E1] bg-[#EAF5F1] text-[#0B6B55] transition group-hover:border-emerald-200 group-hover:bg-[#DDF1EA]">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55] transition group-hover:border-emerald-200 group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
                                 <FileText className="h-4 w-4" />
                               </div>
 
                               <div>
-                                <p className="font-black text-[#10201C]">
+                                <p className="font-black text-[#19131D]">
                                   {request.number}
                                 </p>
 
-                                <p className="mt-1 text-[11px] text-[#70817C]">
+                                <p className="mt-1 text-[11px] text-[#7F727D]">
                                   Dibuat oleh{" "}
-                                  <span className="font-semibold text-[#40534D]">
+                                  <span className="font-semibold text-[#4A4350]">
                                     {request
                                       .createdBy
                                       ?.fullname ||
@@ -1601,12 +1601,12 @@ export default function DeliveryRequestPage() {
 
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-2.5">
-                              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF5F1] text-[#0B6B55]">
+                              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
                                 <Store className="h-4 w-4" />
                               </div>
 
                               <div>
-                                <p className="text-sm font-bold text-[#243A34]">
+                                <p className="text-sm font-bold text-[#302836]">
                                   {
                                     request
                                       .outlet
@@ -1628,7 +1628,7 @@ export default function DeliveryRequestPage() {
                           {/* CUSTOMER */}
 
                           <td className="px-5 py-4">
-                            <p className="text-sm font-bold text-[#243A34]">
+                            <p className="text-sm font-bold text-[#302836]">
                               {
                                 request
                                   .customer
@@ -1648,7 +1648,7 @@ export default function DeliveryRequestPage() {
                           {/* ITEMS */}
 
                           <td className="px-5 py-4">
-                            <p className="text-sm font-bold text-[#243A34]">
+                            <p className="text-sm font-bold text-[#302836]">
                               {
                                 request.items
                                   .length
@@ -1656,9 +1656,9 @@ export default function DeliveryRequestPage() {
                               jenis barang
                             </p>
 
-                            <p className="mt-1 text-[11px] text-[#70817C]">
+                            <p className="mt-1 text-[11px] text-[#7F727D]">
                               Total qty:{" "}
-                              <span className="font-bold text-[#40534D]">
+                              <span className="font-bold text-[#4A4350]">
                                 {formatNumber(
                                   totalQty
                                 )}
@@ -1676,10 +1676,10 @@ export default function DeliveryRequestPage() {
                           {/* DATE */}
 
                           <td className="px-5 py-4">
-                            <div className="inline-flex items-center gap-2 rounded-lg border border-[#E3ECE9] bg-[#F7FAF9] px-2.5 py-1.5">
+                            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-f9f8f9)] px-2.5 py-1.5">
                               <CalendarDays className="h-3.5 w-3.5 text-[#0B8064]" />
 
-                              <span className="text-xs font-semibold text-[#40534D]">
+                              <span className="text-xs font-semibold text-[#4A4350]">
                                 {formatDate(
                                   request.requestDate
                                 )}
@@ -1714,7 +1714,7 @@ export default function DeliveryRequestPage() {
                                     request
                                   )
                                 }
-                                className="inline-flex items-center gap-2 rounded-xl border border-[#D6E4DF] bg-white px-3.5 py-2 text-xs font-bold text-[#30443E] shadow-sm transition-all hover:border-emerald-300 hover:bg-[#EAF5F1] hover:text-[#09261F] hover:shadow"
+                                className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3.5 py-2 text-xs font-bold text-[#3B3440] shadow-sm transition-all hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] hover:text-[#18121D] hover:shadow"
                               >
                                 <Eye className="h-4 w-4" />
                                 Detail
@@ -1732,7 +1732,7 @@ export default function DeliveryRequestPage() {
                                     isDeleting
                                   }
                                   title="Hapus Delivery Request"
-                                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-3.5 py-2 text-xs font-bold text-red-600 shadow-sm transition-all hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-card px-3.5 py-2 text-xs font-bold text-red-600 shadow-sm transition-all hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                   {isDeleting ? (
                                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -1755,14 +1755,14 @@ export default function DeliveryRequestPage() {
               </table>
             </div>
 
-            <div className="flex flex-col gap-2 border-t border-[#E3ECE9] bg-[#F7FAF9] px-5 py-4 text-[11px] text-[#70817C] md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-f9f8f9)] px-5 py-4 text-[11px] text-[#7F727D] md:flex-row md:items-center md:justify-between">
               <span>
                 Menampilkan{" "}
-                <strong className="text-[#243A34]">
+                <strong className="text-[#302836]">
                   {filteredData.length}
                 </strong>{" "}
                 dari{" "}
-                <strong className="text-[#243A34]">
+                <strong className="text-[#302836]">
                   {data.length}
                 </strong>{" "}
                 request
@@ -1833,7 +1833,7 @@ function HeaderMiniStat({
 function FilterSelect({
   label, value, onChange, type = "text",
 }: { label: string; value: string; onChange: (value: string) => void; type?: "text" | "date"; }) {
-  return <div><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">{label}</label><input type={type} value={value} onChange={(event) => onChange(event.target.value)} className="h-11 w-full rounded-xl border border-[#DCEAE5] bg-white px-3.5 text-sm font-bold text-[#30443E] outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10" /></div>;
+  return <div><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">{label}</label><input type={type} value={value} onChange={(event) => onChange(event.target.value)} className="h-11 w-full rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-3.5 text-sm font-bold text-[#3B3440] outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10" /></div>;
 }
 
 // ============================================================
@@ -1858,7 +1858,7 @@ function SummaryCard({
 }) {
   const styles = {
     slate: {
-      icon: "border-[#DCE7E3] bg-[#F1F5F3] text-[#52645E]",
+      icon: "border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-f3f2f4)] text-[#625460]",
       glow: "group-hover:border-[#BFD2CB]",
     },
 
@@ -1885,7 +1885,7 @@ function SummaryCard({
 
   return (
     <div
-      className={`group relative overflow-hidden rounded-[22px] border border-[#DCE7E3] bg-white p-4 shadow-[0_7px_24px_rgba(4,28,23,0.035)] transition-all hover:-translate-y-1 hover:shadow-[0_15px_34px_rgba(4,28,23,0.08)] ${styles[highlight].glow}`}
+      className={`group relative overflow-hidden rounded-[22px] border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-[0_7px_24px_rgba(4,28,23,0.035)] transition-all hover:-translate-y-1 hover:shadow-[0_15px_34px_rgba(4,28,23,0.08)] ${styles[highlight].glow}`}
     >
       <div className="absolute -right-8 -top-8 h-20 w-20 rounded-full bg-emerald-100/50 opacity-0 blur-2xl transition group-hover:opacity-100" />
 
@@ -1895,7 +1895,7 @@ function SummaryCard({
             {title}
           </p>
 
-          <p className="mt-1.5 text-xl font-black tracking-tight text-[#10201C]">
+          <p className="mt-1.5 text-xl font-black tracking-tight text-[#19131D]">
             {value}
           </p>
         </div>
@@ -1965,10 +1965,10 @@ function SearchableBarangSelect({
   return (
     <div className="relative">
       <div
-        className={`flex min-h-11 w-full items-center rounded-xl border bg-[#F8FBFA] transition ${
+        className={`flex min-h-11 w-full items-center rounded-xl border bg-[var(--erp-panel-tone-faf9fa)] transition ${
           open
-            ? "border-emerald-500 bg-white ring-4 ring-emerald-500/10"
-            : "border-[#DCE7E3]"
+            ? "border-emerald-500 bg-card ring-4 ring-emerald-500/10"
+            : "border-[var(--erp-tone-e2dee5)]"
         } ${
           disabled
             ? "cursor-not-allowed opacity-60"
@@ -2004,7 +2004,7 @@ function SearchableBarangSelect({
                 ? `${selectedBarang.code} - ${selectedBarang.name}`
                 : "Pilih barang..."
           }
-          className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm font-bold text-[#243A34] outline-none placeholder:text-[#9AA9A4] disabled:cursor-not-allowed"
+          className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm font-bold text-[#302836] outline-none placeholder:text-[#9AA9A4] disabled:cursor-not-allowed"
         />
 
         <button
@@ -2016,7 +2016,7 @@ function SearchableBarangSelect({
             }
           }}
           disabled={disabled}
-          className="flex h-10 w-10 shrink-0 items-center justify-center text-[#70817C] transition hover:text-[#0B6B55] disabled:cursor-not-allowed"
+          className="flex h-10 w-10 shrink-0 items-center justify-center text-[#7F727D] transition hover:text-[#0B6B55] disabled:cursor-not-allowed"
           aria-label="Buka pilihan barang"
         >
           <ChevronDown
@@ -2028,12 +2028,12 @@ function SearchableBarangSelect({
       </div>
 
       {open && !disabled && (
-        <div className="absolute left-0 right-0 z-[80] mt-2 max-h-72 overflow-hidden rounded-2xl border border-[#DCE7E3] bg-white shadow-[0_18px_45px_rgba(4,28,23,0.16)]">
-          <div className="border-b border-[#E8EFEC] bg-[#F7FAF9] px-3 py-2">
+        <div className="absolute left-0 right-0 z-[80] mt-2 max-h-72 overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card shadow-[0_18px_45px_rgba(4,28,23,0.16)]">
+          <div className="border-b border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-f9f8f9)] px-3 py-2">
             <p className="text-[10px] font-black uppercase tracking-wider text-[#8A9B95]">
               Pilih Barang
             </p>
-            <p className="mt-0.5 text-[10px] text-[#70817C]">
+            <p className="mt-0.5 text-[10px] text-[#7F727D]">
               Ketik kode atau nama barang untuk mencari.
             </p>
           </div>
@@ -2042,7 +2042,7 @@ function SearchableBarangSelect({
             {filteredBarangs.length === 0 ? (
               <div className="px-3 py-6 text-center">
                 <Package className="mx-auto h-5 w-5 text-[#A7B8B2]" />
-                <p className="mt-2 text-xs font-bold text-[#52645E]">
+                <p className="mt-2 text-xs font-bold text-[#625460]">
                   Barang tidak ditemukan
                 </p>
                 <p className="mt-1 text-[10px] text-[#8A9B95]">
@@ -2071,17 +2071,17 @@ function SearchableBarangSelect({
                     disabled={isExcluded}
                     className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition ${
                       isSelected
-                        ? "bg-[#EAF5F1] text-[#0B6B55]"
+                        ? "bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]"
                         : isExcluded
                           ? "cursor-not-allowed opacity-35"
-                          : "text-[#243A34] hover:bg-[#F1F8F5]"
+                          : "text-[#302836] hover:bg-[var(--erp-panel-tone-f5f3f6)]"
                     }`}
                   >
                     <div
                       className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                         isSelected
-                          ? "bg-[#09261F] text-emerald-300"
-                          : "bg-[#F1F6F4] text-[#0B6B55]"
+                          ? "bg-[var(--erp-tone-18121d)] text-emerald-300"
+                          : "bg-[var(--erp-panel-tone-f4f2f5)] text-[#0B6B55]"
                       }`}
                     >
                       <Package className="h-4 w-4" />
@@ -2091,8 +2091,8 @@ function SearchableBarangSelect({
                       <p className="truncate text-xs font-black">
                         {barang.name}
                       </p>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-[#70817C]">
-                        <span className="font-bold text-[#40534D]">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-[#7F727D]">
+                        <span className="font-bold text-[#4A4350]">
                           {barang.code}
                         </span>
                         <span>•</span>
@@ -4096,13 +4096,13 @@ function DetailModal({
         }
       }}
     >
-      <div className="flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-[30px] border border-emerald-900/20 bg-white shadow-[0_35px_120px_rgba(4,28,23,0.35)]">
+      <div className="flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-[30px] border border-emerald-900/20 bg-card shadow-[0_35px_120px_rgba(4,28,23,0.35)]">
 
         {/* ==================================================
             MODAL HEADER
         ================================================== */}
 
-        <div className="relative overflow-hidden border-b border-[#12382F] bg-[#041C17]">
+        <div className="relative overflow-hidden border-b border-[var(--erp-tone-261c2e)] bg-[#041C17]">
           <div
             className="absolute inset-0"
             style={{
@@ -4115,7 +4115,7 @@ function DetailModal({
 
           <div className="relative flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/20 bg-[#09261F] text-emerald-300 shadow-[0_12px_28px_rgba(0,0,0,0.20)]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/20 bg-[var(--erp-tone-18121d)] text-emerald-300 shadow-[0_12px_28px_rgba(0,0,0,0.20)]">
                 <FileText className="h-6 w-6" />
               </div>
 
@@ -4245,7 +4245,7 @@ function DetailModal({
             MODAL BODY
         ================================================== */}
 
-        <div className="overflow-y-auto bg-[#F3F8F6] p-4 md:p-6">
+        <div className="overflow-y-auto bg-[var(--erp-panel-tone-f6f4f7)] p-4 md:p-6">
           <div className="space-y-5">
 
             {/* METRICS */}
@@ -4325,8 +4325,8 @@ function DetailModal({
 
             {/* STATUS */}
 
-            <div className="overflow-hidden rounded-2xl border border-[#CFE3DC] bg-white shadow-sm">
-              <div className="h-1 bg-gradient-to-r from-[#041C17] via-emerald-500 to-[#09261F]" />
+            <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-dad4de)] bg-card shadow-sm">
+              <div className="h-1 bg-gradient-to-r from-[#041C17] via-emerald-500 to-[var(--erp-tone-18121d)]" />
 
               <div className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
                 <div>
@@ -4356,18 +4356,18 @@ function DetailModal({
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#DCEAE5] bg-[#F7FAF9] px-4 py-3 md:min-w-[200px] md:text-right">
+                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f9f8f9)] px-4 py-3 md:min-w-[200px] md:text-right">
                   <p className="text-[10px] font-black uppercase tracking-wider text-[#879892]">
                     Total Permintaan
                   </p>
 
-                  <p className="mt-1 text-xl font-black text-[#09261F]">
+                  <p className="mt-1 text-xl font-black text-[#18121D]">
                     {formatNumber(
                       totalQty
                     )}
                   </p>
 
-                  <p className="text-xs text-[#70817C]">
+                  <p className="text-xs text-[#7F727D]">
                     qty dari{" "}
                     {request.items.length}{" "}
                     jenis barang
@@ -4381,11 +4381,11 @@ function DetailModal({
             <div>
               <div className="mb-3 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <h3 className="font-black text-[#10201C]">
+                  <h3 className="font-black text-[#19131D]">
                     Barang yang Diminta
                   </h3>
 
-                  <p className="text-xs text-[#70817C]">
+                  <p className="text-xs text-[#7F727D]">
                     {editingRequest
                       ? "Atur barang, quantity, satuan, dan catatan sebelum dikirim untuk diproses Gudang Pusat."
                       : "Detail barang, satuan, quantity, dan catatan khusus."}
@@ -4394,7 +4394,7 @@ function DetailModal({
 
                 <div className="flex flex-wrap items-center gap-2">
                   {totalNotes > 0 && (
-                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-[#EAF5F1] px-3 py-1.5 text-xs font-bold text-[#0B6B55]">
+                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-3 py-1.5 text-xs font-bold text-[#0B6B55]">
                       <FileText className="h-3.5 w-3.5" />
                       {totalNotes} catatan
                     </div>
@@ -4405,7 +4405,7 @@ function DetailModal({
                       type="button"
                       onClick={startEditRequest}
                       disabled={savingEdit || loadingBarang}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#09261F] px-3.5 py-2 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0B6B55] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-18121d)] px-3.5 py-2 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0B6B55] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       Edit Request
@@ -4414,16 +4414,16 @@ function DetailModal({
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-[#DCE7E3] bg-white shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card shadow-sm">
                 {editingRequest ? (
                   <>
-                    <div className="border-b border-[#DCE7E3] bg-[#F7FAF9] p-4">
+                    <div className="border-b border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-f9f8f9)] p-4">
                       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                         <div>
-                          <p className="text-sm font-black text-[#09261F]">
+                          <p className="text-sm font-black text-[#18121D]">
                             Mode Edit Request
                           </p>
-                          <p className="mt-1 text-xs leading-5 text-[#70817C]">
+                          <p className="mt-1 text-xs leading-5 text-[#7F727D]">
                             Status masih Menunggu Proses Pusat. Kamu dapat mengubah qty, catatan, menghapus item, dan menambah barang baru. Stock Gudang Pusat hanya ditampilkan sebagai informasi dan tidak menjadi syarat untuk membuat Delivery Request.
                           </p>
                         </div>
@@ -4432,16 +4432,16 @@ function DetailModal({
                     </div>
 
                     {/* FORM TAMBAH BARANG - SELALU DI ATAS TABEL */}
-                    <div className="border-b border-[#DCE7E3] bg-white p-4">
+                    <div className="border-b border-[var(--erp-tone-e2dee5)] bg-card p-4">
                       <div className="mb-3 flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF5F1] text-[#0B6B55]">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
                           <Plus className="h-4 w-4" />
                         </div>
                         <div>
-                          <p className="text-xs font-black text-[#09261F]">
+                          <p className="text-xs font-black text-[#18121D]">
                             Tambah Barang
                           </p>
-                          <p className="text-[10px] text-[#70817C]">
+                          <p className="text-[10px] text-[#7F727D]">
                             Pilih barang, isi qty dan catatan, lalu tambahkan ke tabel.
                           </p>
                         </div>
@@ -4484,7 +4484,7 @@ function DetailModal({
                               )
                             }
                             disabled={savingEdit}
-                            className="h-11 w-full rounded-xl border border-[#DCE7E3] bg-[#F8FBFA] px-3 text-right text-sm font-black text-[#10201C] outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="h-11 w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-faf9fa)] px-3 text-right text-sm font-black text-[#19131D] outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
                           />
                         </div>
 
@@ -4500,7 +4500,7 @@ function DetailModal({
                             }
                             disabled={savingEdit}
                             placeholder="Catatan barang (opsional)"
-                            className="h-11 w-full rounded-xl border border-[#DCE7E3] bg-[#F8FBFA] px-3 text-sm font-medium text-[#40534D] outline-none transition placeholder:text-[#9AA9A4] focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="h-11 w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-faf9fa)] px-3 text-sm font-medium text-[#4A4350] outline-none transition placeholder:text-[#9AA9A4] focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
                           />
                         </div>
 
@@ -4513,7 +4513,7 @@ function DetailModal({
                             !newBarangId ||
                             editItems.length >= barangs.length
                           }
-                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#09261F] px-4 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0B6B55] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-18121d)] px-4 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0B6B55] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <Plus className="h-4 w-4" />
                           Tambah
@@ -4524,7 +4524,7 @@ function DetailModal({
                     <div className="overflow-x-auto">
                       <table className="min-w-[900px] w-full">
                         <thead>
-                          <tr className="border-b border-[#173B32] bg-[#09261F]">
+                          <tr className="border-b border-[var(--erp-tone-2a1f33)] bg-[var(--erp-tone-18121d)]">
                             <th className="w-[32%] px-4 py-3 text-left text-[10px] font-black uppercase tracking-wider text-emerald-100/60">
                               Barang
                             </th>
@@ -4543,7 +4543,7 @@ function DetailModal({
                           </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-[#E8EFEC]">
+                        <tbody className="divide-y divide-[#ECEAED]">
                           {editItems.map((item, index) => {
                             const selectedBarang = barangs.find(
                               (barang) =>
@@ -4558,7 +4558,7 @@ function DetailModal({
                             );
 
                             return (
-                              <tr key={`${item.id ?? "new"}-${index}`} className="bg-white transition hover:bg-[#F7FBF9]">
+                              <tr key={`${item.id ?? "new"}-${index}`} className="bg-card transition hover:bg-[var(--erp-panel-tone-f9f8fa)]">
                                 <td className="px-4 py-3">
                                   <SearchableBarangSelect
                                     value={Number(item.barangId)}
@@ -4599,12 +4599,12 @@ function DetailModal({
                                       )
                                     }
                                     disabled={savingEdit}
-                                    className="h-11 w-full rounded-xl border border-[#DCE7E3] bg-[#F8FBFA] px-3 text-right text-sm font-black text-[#10201C] outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="h-11 w-full rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-faf9fa)] px-3 text-right text-sm font-black text-[#19131D] outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
                                   />
                                 </td>
 
                                 <td className="px-4 py-3">
-                                  <span className="inline-flex rounded-lg border border-emerald-200 bg-[#EAF5F1] px-2.5 py-1 text-xs font-bold text-[#0B6B55]">
+                                  <span className="inline-flex rounded-lg border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-2.5 py-1 text-xs font-bold text-[#0B6B55]">
                                     {getTransactionUnit(selectedBarang)}
                                   </span>
                                 </td>
@@ -4622,7 +4622,7 @@ function DetailModal({
                                     }
                                     disabled={savingEdit}
                                     placeholder="Catatan barang (opsional)"
-                                    className="w-full resize-none rounded-xl border border-[#DCE7E3] bg-[#F8FBFA] px-3 py-2.5 text-xs font-medium text-[#40534D] outline-none transition placeholder:text-[#9AA9A4] focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="w-full resize-none rounded-xl border border-[var(--erp-tone-e2dee5)] bg-[var(--erp-panel-tone-faf9fa)] px-3 py-2.5 text-xs font-medium text-[#4A4350] outline-none transition placeholder:text-[#9AA9A4] focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
                                   />
                                 </td>
 
@@ -4632,7 +4632,7 @@ function DetailModal({
                                     onClick={() => removeEditItem(index)}
                                     disabled={savingEdit || editItems.length <= 1}
                                     title="Hapus item"
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-red-200 bg-white text-red-600 transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-red-200 bg-card text-red-600 transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
                                   >
                                     <Trash2 className="h-4 w-4" />
                                   </button>
@@ -4644,8 +4644,8 @@ function DetailModal({
                       </table>
                     </div>
 
-                    <div className="flex flex-col gap-2 border-t border-[#E3ECE9] bg-[#F7FAF9] p-4 md:flex-row md:items-center md:justify-between">
-                      <p className="text-xs text-[#70817C]">
+                    <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-f9f8f9)] p-4 md:flex-row md:items-center md:justify-between">
+                      <p className="text-xs text-[#7F727D]">
                         {editItems.length} jenis barang • Perubahan belum tersimpan
                       </p>
 
@@ -4654,7 +4654,7 @@ function DetailModal({
                           type="button"
                           onClick={cancelEditRequest}
                           disabled={savingEdit}
-                          className="inline-flex items-center gap-2 rounded-xl border border-[#D6E4DF] bg-white px-4 py-2.5 text-xs font-black text-[#40534D] transition hover:bg-[#F1F8F5] disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-4 py-2.5 text-xs font-black text-[#4A4350] transition hover:bg-[var(--erp-panel-tone-f5f3f6)] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           <XCircle className="h-4 w-4" />
                           Batal
@@ -4664,7 +4664,7 @@ function DetailModal({
                           type="button"
                           onClick={saveEditRequest}
                           disabled={savingEdit || loadingBarang}
-                          className="inline-flex items-center gap-2 rounded-xl bg-[#041C17] px-4 py-2.5 text-xs font-black text-white shadow-[0_8px_20px_rgba(4,28,23,0.18)] transition hover:bg-[#09261F] disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex items-center gap-2 rounded-xl bg-[#041C17] px-4 py-2.5 text-xs font-black text-white shadow-[0_8px_20px_rgba(4,28,23,0.18)] transition hover:bg-[var(--erp-tone-18121d)] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {savingEdit ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -4681,7 +4681,7 @@ function DetailModal({
                     <div className="overflow-x-auto">
                       <table className="min-w-[720px] w-full">
                         <thead>
-                          <tr className="border-b border-[#173B32] bg-[#09261F]">
+                          <tr className="border-b border-[var(--erp-tone-2a1f33)] bg-[var(--erp-tone-18121d)]">
                             <th className="w-[45%] px-4 py-3 text-left text-[10px] font-black uppercase tracking-wider text-emerald-100/60">
                               Barang
                             </th>
@@ -4697,16 +4697,16 @@ function DetailModal({
                           </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-[#E8EFEC]">
+                        <tbody className="divide-y divide-[#ECEAED]">
                           {request.items.map((item) => (
-                            <tr key={item.id} className="transition hover:bg-[#F1F8F5]">
+                            <tr key={item.id} className="transition hover:bg-[var(--erp-panel-tone-f5f3f6)]">
                               <td className="px-4 py-4">
                                 <div className="flex items-start gap-3">
-                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D5E8E1] bg-[#EAF5F1] text-[#0B6B55]">
+                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
                                     <Package className="h-4 w-4" />
                                   </div>
                                   <div className="min-w-0">
-                                    <p className="text-sm font-black text-[#243A34]">
+                                    <p className="text-sm font-black text-[#302836]">
                                       {item.barang?.name}
                                     </p>
                                     <p className="mt-0.5 text-xs font-medium text-[#8A9B95]">
@@ -4716,12 +4716,12 @@ function DetailModal({
                                 </div>
                               </td>
                               <td className="px-4 py-4 text-right">
-                                <span className="text-sm font-black text-[#10201C]">
+                                <span className="text-sm font-black text-[#19131D]">
                                   {formatNumber(item.qty)}
                                 </span>
                               </td>
                               <td className="px-4 py-4">
-                                <span className="inline-flex rounded-lg border border-emerald-200 bg-[#EAF5F1] px-2.5 py-1 text-xs font-bold text-[#0B6B55]">
+                                <span className="inline-flex rounded-lg border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-2.5 py-1 text-xs font-bold text-[#0B6B55]">
                                   {getTransactionUnit(item.barang)}
                                 </span>
                               </td>
@@ -4747,11 +4747,11 @@ function DetailModal({
                       </table>
                     </div>
 
-                    <div className="flex flex-col gap-2 border-t border-[#E3ECE9] bg-[#F7FAF9] px-4 py-3 text-xs md:flex-row md:items-center md:justify-between">
-                      <span className="text-[#70817C]">
+                    <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-f9f8f9)] px-4 py-3 text-xs md:flex-row md:items-center md:justify-between">
+                      <span className="text-[#7F727D]">
                         {request.items.length} jenis barang
                       </span>
-                      <span className="font-black text-[#243A34]">
+                      <span className="font-black text-[#302836]">
                         Total {formatNumber(totalQty)} qty
                       </span>
                     </div>
@@ -4763,9 +4763,9 @@ function DetailModal({
             {/* REMARKS */}
 
             {request.remarks && (
-              <div className="rounded-2xl border border-[#DCE7E3] bg-white p-4 shadow-sm">
+              <div className="rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF5F1] text-[#0B6B55]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
                     <FileText className="h-5 w-5" />
                   </div>
 
@@ -4774,7 +4774,7 @@ function DetailModal({
                       Keterangan Request
                     </p>
 
-                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#40534D]">
+                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#4A4350]">
                       {request.remarks}
                     </p>
                   </div>
@@ -4784,9 +4784,9 @@ function DetailModal({
 
             {/* CREATED BY */}
 
-            <div className="rounded-2xl border border-[#DCE7E3] bg-white p-4 shadow-sm">
+            <div className="rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5F1] text-[#0B6B55]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
                   <UserRound className="h-5 w-5" />
                 </div>
 
@@ -4795,14 +4795,14 @@ function DetailModal({
                     Dibuat oleh
                   </p>
 
-                  <p className="mt-1 text-sm font-black text-[#10201C]">
+                  <p className="mt-1 text-sm font-black text-[#19131D]">
                     {
                       request.createdBy
                         ?.fullname
                     }
                   </p>
 
-                  <p className="text-xs text-[#70817C]">
+                  <p className="text-xs text-[#7F727D]">
                     @
                     {
                       request.createdBy
@@ -4816,11 +4816,11 @@ function DetailModal({
             {/* DELIVERY */}
 
             {request.delivery && (
-              <div className="overflow-hidden rounded-2xl border border-emerald-200 bg-[#EAF6F1] shadow-sm">
-                <div className="h-1 bg-gradient-to-r from-[#041C17] via-emerald-500 to-[#09261F]" />
+              <div className="overflow-hidden rounded-2xl border border-emerald-200 bg-[var(--erp-panel-tone-f0eef2)] shadow-sm">
+                <div className="h-1 bg-gradient-to-r from-[#041C17] via-emerald-500 to-[var(--erp-tone-18121d)]" />
 
                 <div className="flex items-start gap-4 p-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white bg-white text-[#0B6B55] shadow-sm">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white bg-card text-[#0B6B55] shadow-sm">
                     <PackageCheck className="h-5 w-5" />
                   </div>
 
@@ -4831,7 +4831,7 @@ function DetailModal({
                           Delivery sudah terbentuk
                         </p>
 
-                        <p className="mt-1 text-base font-black text-[#10201C]">
+                        <p className="mt-1 text-base font-black text-[#19131D]">
                           {
                             request
                               .delivery
@@ -4845,7 +4845,7 @@ function DetailModal({
                           Status Delivery
                         </p>
 
-                        <p className="mt-1 text-xs font-black text-[#243A34]">
+                        <p className="mt-1 text-xs font-black text-[#302836]">
                           {
                             request
                               .delivery
@@ -4857,7 +4857,7 @@ function DetailModal({
 
                     {request.delivery
                       .deliveryDate && (
-                      <div className="mt-3 flex items-center gap-2 text-xs text-[#40534D]">
+                      <div className="mt-3 flex items-center gap-2 text-xs text-[#4A4350]">
                         <CalendarDays className="h-3.5 w-3.5 text-[#0B6B55]" />
 
                         Tanggal Delivery:{" "}
@@ -4877,20 +4877,20 @@ function DetailModal({
 
             {/* BUSINESS RULE */}
 
-            <div className="overflow-hidden rounded-2xl border border-[#BFD3CC] bg-white shadow-sm">
-              <div className="h-1 bg-[#09261F]" />
+            <div className="overflow-hidden rounded-2xl border border-[#BFD3CC] bg-card shadow-sm">
+              <div className="h-1 bg-[var(--erp-tone-18121d)]" />
 
               <div className="flex items-start gap-3 p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF5F1] text-[#09261F]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[#18121D]">
                   <Package className="h-5 w-5" />
                 </div>
 
                 <div>
-                  <p className="text-sm font-black text-[#09261F]">
+                  <p className="text-sm font-black text-[#18121D]">
                     Informasi Stock
                   </p>
 
-                  <p className="mt-1 text-xs leading-5 text-[#536A62]">
+                  <p className="mt-1 text-xs leading-5 text-[#685565]">
                     Pembuatan Delivery Request
                     belum mengurangi stock
                     Gudang Pusat. Pengurangan
@@ -4962,7 +4962,7 @@ function DetailModal({
             FOOTER
         ================================================== */}
 
-        <div className="flex flex-col gap-3 border-t border-[#DCE7E3] bg-white p-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-e2dee5)] bg-card p-4 md:flex-row md:items-center md:justify-between">
           <div>
             {canDelete && (
               <button
@@ -4974,7 +4974,7 @@ function DetailModal({
                   isDeleting ||
                   downloadingPdf
                 }
-                className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-bold text-red-600 transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-card px-4 py-2.5 text-sm font-bold text-red-600 transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isDeleting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -4998,7 +4998,7 @@ function DetailModal({
                 isDeleting ||
                 downloadingPdf
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[#EAF5F1] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-card px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp
@@ -5012,7 +5012,7 @@ function DetailModal({
                 isDeleting ||
                 downloadingPdf
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[#EAF5F1] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-card px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {copiedWhatsApp ? (
                 <CheckCircle2 className="h-4 w-4" />
@@ -5031,7 +5031,7 @@ function DetailModal({
                 downloadingPdf ||
                 isDeleting
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-[#EAF5F1] px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[#DDF1EA] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-e7e4ea)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {downloadingPdf ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -5051,7 +5051,7 @@ function DetailModal({
                 isDeleting ||
                 downloadingPdf
               }
-              className="inline-flex items-center gap-2 rounded-xl bg-[#041C17] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(4,28,23,0.18)] transition hover:bg-[#09261F] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#041C17] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(4,28,23,0.18)] transition hover:bg-[var(--erp-tone-18121d)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <ArrowLeft className="h-4 w-4" />
               Tutup
@@ -5077,9 +5077,9 @@ function DetailMetric({
   icon: React.ElementType;
 }) {
   return (
-    <div className="group rounded-2xl border border-[#DCE7E3] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
+    <div className="group rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5E8E1] bg-[#EAF5F1] text-[#0B6B55] transition group-hover:bg-[#DDF1EA]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55] transition group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
           <Icon className="h-5 w-5" />
         </div>
 
@@ -5088,7 +5088,7 @@ function DetailMetric({
             {label}
           </p>
 
-          <p className="mt-1 truncate text-sm font-black text-[#10201C]">
+          <p className="mt-1 truncate text-sm font-black text-[#19131D]">
             {value}
           </p>
         </div>
@@ -5113,9 +5113,9 @@ function InfoBox({
   subValue?: string | null;
 }) {
   return (
-    <div className="group rounded-2xl border border-[#DCE7E3] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
+    <div className="group rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5E8E1] bg-[#EAF5F1] text-[#0B6B55] transition group-hover:bg-[#DDF1EA]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55] transition group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
           <Icon className="h-5 w-5" />
         </div>
 
@@ -5124,12 +5124,12 @@ function InfoBox({
             {label}
           </p>
 
-          <p className="mt-1 truncate text-sm font-black text-[#10201C]">
+          <p className="mt-1 truncate text-sm font-black text-[#19131D]">
             {value}
           </p>
 
           {subValue && (
-            <p className="mt-0.5 truncate text-xs font-medium text-[#70817C]">
+            <p className="mt-0.5 truncate text-xs font-medium text-[#7F727D]">
               {subValue}
             </p>
           )}

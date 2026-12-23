@@ -1474,24 +1474,24 @@ export default function OutletMasterBarangPage() {
   }, [data]);
 
   return (
-    <div className="min-h-screen bg-[#F6F8F7]">
-      <div className="h-1.5 bg-gradient-to-r from-[#29483A] via-[#527A6B] to-[#A8C7B8]" />
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)]">
+      <div className="h-1.5 bg-gradient-to-r from-[var(--erp-tone-3a2e43)] via-[var(--erp-tone-765671)] to-[#A8C7B8]" />
 
       <div className="p-5 md:p-7 lg:p-8">
         <div className="mb-7">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <div className="mb-3 flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#29483A] text-white shadow-sm">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-tone-3a2e43)] text-white shadow-sm">
                   <Boxes size={18} />
                 </div>
 
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#527A6B]">
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--erp-arb-765671)]">
                   Outlet Catalog
                 </span>
               </div>
 
-              <h1 className="text-3xl font-bold tracking-tight text-[#20372D]">
+              <h1 className="text-3xl font-bold tracking-tight text-[var(--erp-arb-2c2433)]">
                 Master Barang Outlet
               </h1>
 
@@ -1507,7 +1507,7 @@ export default function OutletMasterBarangPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <label className="group flex cursor-pointer items-center gap-2 rounded-xl border border-[#C9D9D1] bg-white px-4 py-2.5 text-sm font-semibold text-[#29483A] shadow-sm transition hover:border-[#527A6B] hover:bg-[#F4F8F5]">
+              <label className="group flex cursor-pointer items-center gap-2 rounded-xl border border-[#C9D9D1] bg-card px-4 py-2.5 text-sm font-semibold text-[var(--erp-arb-3a2e43)] shadow-sm transition hover:border-[var(--erp-tone-765671)] hover:bg-[#F4F8F5]">
                 <Upload
                   size={17}
                   className="transition-transform group-hover:-translate-y-0.5"
@@ -1533,7 +1533,7 @@ export default function OutletMasterBarangPage() {
                 onClick={
                   openAddForm
                 }
-                className="flex items-center gap-2 rounded-xl bg-[#29483A] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1F382D] hover:shadow-md active:scale-[0.98]"
+                className="flex items-center gap-2 rounded-xl bg-[var(--erp-tone-3a2e43)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--erp-tone-2c2334)] hover:shadow-md active:scale-[0.98]"
               >
                 <Plus size={17} />
                 Hubungkan Barang Central
@@ -1542,20 +1542,20 @@ export default function OutletMasterBarangPage() {
           </div>
         </div>
 
-        <div className="mb-6 overflow-hidden rounded-2xl border border-[#D8E6DF] bg-white shadow-sm">
+        <div className="mb-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-dfdbe3)] bg-card shadow-sm">
           <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5F1] text-[#29483A]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-arb-3a2e43)]">
                 <Database size={19} />
               </div>
 
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-bold text-[#29483A]">
+                  <h2 className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                     Arsitektur Master Barang
                   </h2>
 
-                  <span className="rounded-full bg-[#E9F3EE] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#527A6B]">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-eeecf0)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--erp-arb-765671)]">
                     Central Source
                   </span>
                 </div>
@@ -1573,14 +1573,14 @@ export default function OutletMasterBarangPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 rounded-xl bg-[#F7FAF8] px-4 py-3 text-xs text-gray-600">
+            <div className="flex items-center gap-2 rounded-xl bg-[var(--erp-panel-tone-f9f8f9)] px-4 py-3 text-xs text-gray-600">
               <Link2
                 size={15}
-                className="text-[#527A6B]"
+                className="text-[var(--erp-arb-765671)]"
               />
 
               <span>
-                <b className="text-[#29483A]">
+                <b className="text-[var(--erp-arb-3a2e43)]">
                   Barang Central
                 </b>{" "}
                 → Mapping Outlet
@@ -1622,9 +1622,9 @@ export default function OutletMasterBarangPage() {
           />
         </div>
 
-        <div className="mb-5 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div className="mb-5 rounded-2xl border border-gray-200 bg-card p-4 shadow-sm">
           <div className="mb-3 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F0F5F2] text-[#527A6B]">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-arb-765671)]">
               <Search size={14} />
             </div>
 
@@ -1662,7 +1662,7 @@ export default function OutletMasterBarangPage() {
                       })
                     );
                   }}
-                  className="w-full appearance-none rounded-xl border border-gray-300 bg-white py-2.5 pl-10 pr-10 text-sm font-medium text-gray-700 outline-none transition focus:border-[#527A6B] focus:ring-4 focus:ring-[#527A6B]/10"
+                  className="w-full appearance-none rounded-xl border border-gray-300 bg-card py-2.5 pl-10 pr-10 text-sm font-medium text-gray-700 outline-none transition focus:border-[var(--erp-tone-765671)] focus:ring-4 focus:ring-[var(--erp-tone-765671)]/10"
                 >
                   <option value="">
                     Semua Outlet
@@ -1706,7 +1706,7 @@ export default function OutletMasterBarangPage() {
                   )
                 }
                 placeholder="Cari kode, barcode, nama, kategori..."
-                className="w-full rounded-xl border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition placeholder:text-gray-400 focus:border-[#527A6B] focus:ring-4 focus:ring-[#527A6B]/10"
+                className="w-full rounded-xl border border-gray-300 bg-card py-2.5 pl-10 pr-4 text-sm outline-none transition placeholder:text-gray-400 focus:border-[var(--erp-tone-765671)] focus:ring-4 focus:ring-[var(--erp-tone-765671)]/10"
               />
             </div>
 
@@ -1716,7 +1716,7 @@ export default function OutletMasterBarangPage() {
                 void loadData()
               }
               disabled={loading}
-              className="flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-[#527A6B] hover:bg-[#F7FAF8] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-card px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-[var(--erp-tone-765671)] hover:bg-[var(--erp-panel-tone-f9f8f9)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RefreshCw
                 size={16}
@@ -1732,10 +1732,10 @@ export default function OutletMasterBarangPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-card shadow-sm">
           <div className="flex flex-col gap-3 border-b border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-sm font-bold text-[#29483A]">
+              <h2 className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                 Daftar Barang
               </h2>
 
@@ -1747,7 +1747,7 @@ export default function OutletMasterBarangPage() {
               </p>
             </div>
 
-            <div className="rounded-full bg-[#F1F6F3] px-3 py-1.5 text-xs font-semibold text-[#527A6B]">
+            <div className="rounded-full bg-[var(--erp-panel-tone-f4f2f5)] px-3 py-1.5 text-xs font-semibold text-[var(--erp-arb-765671)]">
               {data.length.toLocaleString(
                 "id-ID"
               )}{" "}
@@ -1757,7 +1757,7 @@ export default function OutletMasterBarangPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1450px] text-sm">
-              <thead className="bg-[#F5F8F6]">
+              <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
                 <tr className="border-b border-gray-100">
                   <th className="px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wide text-gray-500">
                     No
@@ -1810,7 +1810,7 @@ export default function OutletMasterBarangPage() {
                     >
                       <RefreshCw
                         size={24}
-                        className="mx-auto mb-3 animate-spin text-[#527A6B]"
+                        className="mx-auto mb-3 animate-spin text-[var(--erp-arb-765671)]"
                       />
 
                       <p className="text-sm font-semibold text-gray-500">
@@ -1831,7 +1831,7 @@ export default function OutletMasterBarangPage() {
                       colSpan={13}
                       className="py-16 text-center"
                     >
-                      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1F5F3] text-gray-300">
+                      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f2f4)] text-gray-300">
                         <Package
                           size={27}
                         />
@@ -1951,8 +1951,8 @@ export default function OutletMasterBarangPage() {
                           key={`${item.barang.id}-${rowScope}`}
                           className={`border-b border-gray-50 transition ${
                             airRO
-                              ? "bg-[#FAFCFB] hover:bg-[#F1F8F4]"
-                              : "hover:bg-[#FAFCFB]"
+                              ? "bg-[#FBFBFB] hover:bg-[var(--erp-panel-tone-f5f3f6)]"
+                              : "hover:bg-[#FBFBFB]"
                           }`}
                         >
                           <td className="px-4 py-4 text-xs font-medium text-gray-400">
@@ -1968,15 +1968,15 @@ export default function OutletMasterBarangPage() {
                             {isMapped &&
                             displayOutlet ? (
                               <>
-                                <div className="inline-flex items-center gap-2 rounded-lg bg-[#F3F7F5] px-2.5 py-1.5">
+                                <div className="inline-flex items-center gap-2 rounded-lg bg-[var(--erp-panel-tone-f5f4f6)] px-2.5 py-1.5">
                                   <Building2
                                     size={
                                       13
                                     }
-                                    className="text-[#527A6B]"
+                                    className="text-[var(--erp-arb-765671)]"
                                   />
 
-                                  <span className="font-semibold text-[#29483A]">
+                                  <span className="font-semibold text-[var(--erp-arb-3a2e43)]">
                                     {
                                       displayOutlet.code
                                     }
@@ -2040,8 +2040,8 @@ export default function OutletMasterBarangPage() {
                               <div
                                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                                   airRO
-                                    ? "bg-[#E7F3ED] text-[#497F70]"
-                                    : "bg-[#EEF5F1] text-[#29483A]"
+                                    ? "bg-[var(--erp-panel-tone-edebef)] text-[var(--erp-legacy-7a4e73)]"
+                                    : "bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-arb-3a2e43)]"
                                 }`}
                               >
                                 {airRO ? (
@@ -2061,7 +2061,7 @@ export default function OutletMasterBarangPage() {
 
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <span className="font-bold text-[#263D33]">
+                                  <span className="font-bold text-[var(--erp-arb-322a39)]">
                                     {
                                       item
                                         .barang
@@ -2070,7 +2070,7 @@ export default function OutletMasterBarangPage() {
                                   </span>
 
                                   {airRO && (
-                                    <span className="rounded-full bg-[#E4F2EB] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#497F70]">
+                                    <span className="rounded-full bg-[var(--erp-panel-tone-ebe9ed)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[var(--erp-legacy-7a4e73)]">
                                       Internal
                                     </span>
                                   )}
@@ -2140,7 +2140,7 @@ export default function OutletMasterBarangPage() {
                           </td>
 
                           <td className="px-4 py-4">
-                            <div className="font-bold text-[#29483A]">
+                            <div className="font-bold text-[var(--erp-arb-3a2e43)]">
                               {item
                                 .barang
                                 .baseUnit ||
@@ -2157,7 +2157,7 @@ export default function OutletMasterBarangPage() {
                               .barang
                               .baseUnit ? (
                               <div className="inline-flex flex-col items-center">
-                                <span className="text-sm font-bold text-[#29483A]">
+                                <span className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                                   {formatNumber(
                                     conversionRate
                                   )}
@@ -2212,7 +2212,7 @@ export default function OutletMasterBarangPage() {
                             <div
                               className={
                                 hasLatestPrice
-                                  ? "font-bold text-[#29483A]"
+                                  ? "font-bold text-[var(--erp-arb-3a2e43)]"
                                   : "font-semibold text-gray-600"
                               }
                             >
@@ -2224,7 +2224,7 @@ export default function OutletMasterBarangPage() {
                             <div
                               className={`mt-1 text-[10px] font-medium ${
                                 hasLatestPrice
-                                  ? "text-[#527A6B]"
+                                  ? "text-[var(--erp-arb-765671)]"
                                   : "text-gray-400"
                               }`}
                             >
@@ -2255,14 +2255,14 @@ export default function OutletMasterBarangPage() {
                             <div
                               className={`inline-flex min-w-[110px] flex-col items-center rounded-xl px-3 py-2 ${
                                 airRO
-                                  ? "border border-[#CFE3D8] bg-[#F1F8F4]"
-                                  : "bg-[#F7F9F8]"
+                                  ? "border border-[var(--erp-tone-dad4de)] bg-[var(--erp-panel-tone-f5f3f6)]"
+                                  : "bg-[var(--erp-panel-tone-f8f7f9)]"
                               }`}
                             >
                               <span
                                 className={`text-sm font-bold ${
                                   airRO
-                                    ? "text-[#29483A]"
+                                    ? "text-[var(--erp-arb-3a2e43)]"
                                     : "text-gray-700"
                                 }`}
                               >
@@ -2312,7 +2312,7 @@ export default function OutletMasterBarangPage() {
                                   !item.aktif ||
                                   !displayOutlet
                                 }
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#497F70] px-3 py-2 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#3D6F62] hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--erp-tone-7a4e73)] px-3 py-2 text-[11px] font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-584666)] hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                               >
                                 <Plus
                                   size={
@@ -2340,24 +2340,24 @@ export default function OutletMasterBarangPage() {
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#102019]/55 p-4 backdrop-blur-sm">
-          <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/60 bg-white shadow-[0_30px_80px_rgba(25,55,43,0.22)]">
-            <div className="relative overflow-hidden border-b border-gray-100 bg-gradient-to-br from-[#F4F8F5] via-white to-[#EDF5F1] px-6 py-5">
-              <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#DCEBE3]/60 blur-2xl" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--erp-tone-19131d)]/55 p-4 backdrop-blur-sm">
+          <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/60 bg-card shadow-[0_30px_80px_rgba(25,55,43,0.22)]">
+            <div className="relative overflow-hidden border-b border-gray-100 bg-gradient-to-br from-[#F4F8F5] via-white to-[var(--erp-tone-f1eff3)] px-6 py-5">
+              <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[var(--erp-panel-tone-e4e0e7)]/60 blur-2xl" />
 
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#29483A] text-white shadow-sm">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-3a2e43)] text-white shadow-sm">
                     <Link2 size={19} />
                   </div>
 
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-lg font-bold text-[#20372D]">
+                      <h2 className="text-lg font-bold text-[var(--erp-arb-2c2433)]">
                         Hubungkan Master Barang
                       </h2>
 
-                      <span className="rounded-full bg-[#E1F0E8] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#527A6B]">
+                      <span className="rounded-full bg-[var(--erp-panel-tone-e9e6eb)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[var(--erp-arb-765671)]">
                         Multi Select
                       </span>
                     </div>
@@ -2401,7 +2401,7 @@ export default function OutletMasterBarangPage() {
                     <div className="relative">
                       <Building2
                         size={17}
-                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#527A6B]"
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--erp-arb-765671)]"
                       />
 
                       <select
@@ -2433,7 +2433,7 @@ export default function OutletMasterBarangPage() {
                             value
                           );
                         }}
-                        className="w-full appearance-none rounded-xl border border-gray-300 bg-white py-3 pl-11 pr-10 text-sm font-medium outline-none transition focus:border-[#527A6B] focus:ring-4 focus:ring-[#527A6B]/10"
+                        className="w-full appearance-none rounded-xl border border-gray-300 bg-card py-3 pl-11 pr-10 text-sm font-medium outline-none transition focus:border-[var(--erp-tone-765671)] focus:ring-4 focus:ring-[var(--erp-tone-765671)]/10"
                       >
                         <option value="">
                           Pilih outlet
@@ -2477,12 +2477,12 @@ export default function OutletMasterBarangPage() {
                       Master Barang Central
                     </label>
 
-                    <span className="text-[10px] font-medium text-[#527A6B]">
+                    <span className="text-[10px] font-medium text-[var(--erp-arb-765671)]">
                       Multi-select aktif
                     </span>
                   </div>
 
-                  <div className="rounded-2xl border border-[#D7E4DE] bg-[#FAFCFB] p-3">
+                  <div className="rounded-2xl border border-[var(--erp-tone-dedae1)] bg-[#FBFBFB] p-3">
                     <div className="relative">
                       <Search
                         size={17}
@@ -2521,13 +2521,13 @@ export default function OutletMasterBarangPage() {
                           }
                         }}
                         placeholder="Cari kode, barcode, nama atau kategori..."
-                        className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#527A6B] focus:ring-4 focus:ring-[#527A6B]/10"
+                        className="w-full rounded-xl border border-gray-200 bg-card py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[var(--erp-tone-765671)] focus:ring-4 focus:ring-[var(--erp-tone-765671)]/10"
                       />
                     </div>
 
-                    <div className="mt-3 flex flex-col gap-2 rounded-xl border border-[#DDEAE3] bg-white px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mt-3 flex flex-col gap-2 rounded-xl border border-[var(--erp-tone-e4e0e7)] bg-card px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-[#E9F3EE] px-2.5 py-1 text-[10px] font-bold text-[#527A6B]">
+                        <span className="rounded-full bg-[var(--erp-panel-tone-eeecf0)] px-2.5 py-1 text-[10px] font-bold text-[var(--erp-arb-765671)]">
                           {form.barangIds.length} barang dipilih
                         </span>
 
@@ -2547,7 +2547,7 @@ export default function OutletMasterBarangPage() {
                             filteredCentralBarang.length ===
                             0
                           }
-                          className="rounded-lg px-2.5 py-1.5 text-[10px] font-bold text-[#527A6B] transition hover:bg-[#EEF6F1] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-lg px-2.5 py-1.5 text-[10px] font-bold text-[var(--erp-arb-765671)] transition hover:bg-[var(--erp-panel-tone-f2f0f4)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Pilih Semua
                         </button>
@@ -2573,7 +2573,7 @@ export default function OutletMasterBarangPage() {
                         <div className="flex flex-col items-center justify-center py-10 text-center">
                           <RefreshCw
                             size={21}
-                            className="mb-2 animate-spin text-[#527A6B]"
+                            className="mb-2 animate-spin text-[var(--erp-arb-765671)]"
                           />
 
                           <p className="text-xs font-semibold text-gray-500">
@@ -2583,7 +2583,7 @@ export default function OutletMasterBarangPage() {
                         </div>
                       ) : filteredCentralBarang.length ===
                         0 ? (
-                        <div className="rounded-xl border border-dashed border-gray-200 bg-white px-5 py-10 text-center">
+                        <div className="rounded-xl border border-dashed border-gray-200 bg-card px-5 py-10 text-center">
                           <Package
                             size={25}
                             className="mx-auto mb-2 text-gray-300"
@@ -2635,16 +2635,16 @@ export default function OutletMasterBarangPage() {
                                   }
                                   className={`w-full rounded-xl border p-3 text-left transition ${
                                     selected
-                                      ? "border-[#527A6B] bg-[#EEF6F1] ring-2 ring-[#527A6B]/10"
-                                      : "border-gray-200 bg-white hover:border-[#BFD4C9] hover:bg-[#F8FBF9]"
+                                      ? "border-[var(--erp-tone-765671)] bg-[var(--erp-panel-tone-f2f0f4)] ring-2 ring-[var(--erp-tone-765671)]/10"
+                                      : "border-gray-200 bg-card hover:border-[#BFD4C9] hover:bg-[var(--erp-panel-tone-faf9fa)]"
                                   }`}
                                 >
                                   <div className="flex items-center gap-3">
                                     <div
                                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                                         selected
-                                          ? "bg-[#29483A] text-white"
-                                          : "bg-[#F0F5F2] text-[#527A6B]"
+                                          ? "bg-[var(--erp-tone-3a2e43)] text-white"
+                                          : "bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-arb-765671)]"
                                       }`}
                                     >
                                       {selected ? (
@@ -2664,7 +2664,7 @@ export default function OutletMasterBarangPage() {
 
                                     <div className="min-w-0 flex-1">
                                       <div className="flex flex-wrap items-center gap-2">
-                                        <span className="font-bold text-[#29483A]">
+                                        <span className="font-bold text-[var(--erp-arb-3a2e43)]">
                                           {
                                             item.name
                                           }
@@ -2677,7 +2677,7 @@ export default function OutletMasterBarangPage() {
                                         </span>
 
                                         {selected && (
-                                          <span className="rounded-full bg-[#29483A] px-2 py-0.5 text-[9px] font-bold text-white">
+                                          <span className="rounded-full bg-[var(--erp-tone-3a2e43)] px-2 py-0.5 text-[9px] font-bold text-white">
                                             Dipilih
                                           </span>
                                         )}
@@ -2713,7 +2713,7 @@ export default function OutletMasterBarangPage() {
 
                                         <span>
                                           Base:{" "}
-                                          <b className="text-[#527A6B]">
+                                          <b className="text-[var(--erp-arb-765671)]">
                                             {item.baseUnit ||
                                               "-"}
                                           </b>
@@ -2746,8 +2746,8 @@ export default function OutletMasterBarangPage() {
                                     <div
                                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
                                         selected
-                                          ? "border-[#29483A] bg-[#29483A] text-white"
-                                          : "border-gray-300 bg-white text-transparent"
+                                          ? "border-[var(--erp-tone-3a2e43)] bg-[var(--erp-tone-3a2e43)] text-white"
+                                          : "border-gray-300 bg-card text-transparent"
                                       }`}
                                     >
                                       <Check
@@ -2769,16 +2769,16 @@ export default function OutletMasterBarangPage() {
 
                 {selectedCentralBarang.length >
                   0 && (
-                  <div className="mt-5 overflow-hidden rounded-2xl border border-[#CFE0D7] bg-gradient-to-br from-[#F4F8F5] to-white">
-                    <div className="border-b border-[#DDEAE3] px-4 py-3">
+                  <div className="mt-5 overflow-hidden rounded-2xl border border-[var(--erp-tone-d8d3dc)] bg-gradient-to-br from-[#F4F8F5] to-white">
+                    <div className="border-b border-[var(--erp-tone-e4e0e7)] px-4 py-3">
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
                           <Check
                             size={15}
-                            className="text-[#527A6B]"
+                            className="text-[var(--erp-arb-765671)]"
                           />
 
-                          <span className="text-xs font-bold text-[#29483A]">
+                          <span className="text-xs font-bold text-[var(--erp-arb-3a2e43)]">
                             {
                               selectedCentralBarang.length
                             }{" "}
@@ -2787,7 +2787,7 @@ export default function OutletMasterBarangPage() {
                           </span>
                         </div>
 
-                        <span className="rounded-full bg-[#E9F3EE] px-2.5 py-1 text-[10px] font-bold text-[#527A6B]">
+                        <span className="rounded-full bg-[var(--erp-panel-tone-eeecf0)] px-2.5 py-1 text-[10px] font-bold text-[var(--erp-arb-765671)]">
                           Akan dihubungkan
                           sekaligus
                         </span>
@@ -2804,9 +2804,9 @@ export default function OutletMasterBarangPage() {
                               key={
                                 item.id
                               }
-                              className="flex items-center gap-3 rounded-xl border border-[#DDEAE3] bg-white px-3 py-2.5"
+                              className="flex items-center gap-3 rounded-xl border border-[var(--erp-tone-e4e0e7)] bg-card px-3 py-2.5"
                             >
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF5F1] text-[#29483A]">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-arb-3a2e43)]">
                                 <Package
                                   size={
                                     16
@@ -2816,7 +2816,7 @@ export default function OutletMasterBarangPage() {
 
                               <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <span className="truncate text-xs font-bold text-[#29483A]">
+                                  <span className="truncate text-xs font-bold text-[var(--erp-arb-3a2e43)]">
                                     {
                                       item.name
                                     }
@@ -2845,7 +2845,7 @@ export default function OutletMasterBarangPage() {
 
                                   <span>
                                     Base:{" "}
-                                    <b className="text-[#527A6B]">
+                                    <b className="text-[var(--erp-arb-765671)]">
                                       {item.baseUnit ||
                                         "-"}
                                     </b>
@@ -2905,7 +2905,7 @@ export default function OutletMasterBarangPage() {
                   <div className="relative">
                     <CircleDollarSign
                       size={17}
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#527A6B]"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--erp-arb-765671)]"
                     />
 
                     <input
@@ -2929,7 +2929,7 @@ export default function OutletMasterBarangPage() {
                           })
                         )
                       }
-                      className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm font-semibold outline-none transition focus:border-[#527A6B] focus:ring-4 focus:ring-[#527A6B]/10"
+                      className="w-full rounded-xl border border-gray-300 bg-card py-3 pl-10 pr-4 text-sm font-semibold outline-none transition focus:border-[var(--erp-tone-765671)] focus:ring-4 focus:ring-[var(--erp-tone-765671)]/10"
                       placeholder="0"
                     />
                   </div>
@@ -2993,7 +2993,7 @@ export default function OutletMasterBarangPage() {
                         false
                       )
                     }
-                    className="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                    className="rounded-xl border border-gray-300 bg-card px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                   >
                     Batal
                   </button>
@@ -3007,7 +3007,7 @@ export default function OutletMasterBarangPage() {
                         0 ||
                       !form.outletId
                     }
-                    className="flex items-center gap-2 rounded-xl bg-[#29483A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1F382D] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex items-center gap-2 rounded-xl bg-[var(--erp-tone-3a2e43)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--erp-tone-2c2334)] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {saving ? (
                       <>
@@ -3047,29 +3047,29 @@ export default function OutletMasterBarangPage() {
       )}
 
       {showAirROForm && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#102019]/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_30px_90px_rgba(25,55,43,0.28)]">
-            <div className="relative overflow-hidden border-b border-[#DDEAE3] bg-gradient-to-br from-[#EEF7F2] via-white to-[#E4F1EB] px-6 py-5">
-              <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#CFE5DA]/70 blur-2xl" />
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[var(--erp-tone-19131d)]/60 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/70 bg-card shadow-[0_30px_90px_rgba(25,55,43,0.28)]">
+            <div className="relative overflow-hidden border-b border-[var(--erp-tone-e4e0e7)] bg-gradient-to-br from-[var(--erp-tone-f3f1f4)] via-white to-[var(--erp-tone-ebe8ed)] px-6 py-5">
+              <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[var(--erp-panel-tone-dbd6de)]/70 blur-2xl" />
 
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#497F70] text-white shadow-sm">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
                     <Droplets size={20} />
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#527A6B]">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--erp-arb-765671)]">
                       Internal Production
                     </span>
 
-                    <h2 className="mt-1 text-lg font-bold text-[#20372D]">
+                    <h2 className="mt-1 text-lg font-bold text-[var(--erp-arb-2c2433)]">
                       Isi Stock Air RO
                     </h2>
 
                     <p className="mt-1 text-xs leading-5 text-gray-500">
                       Input ini akan
-                      <b className="text-[#29483A]">
+                      <b className="text-[var(--erp-arb-3a2e43)]">
                         {" "}
                         menambah stock
                       </b>
@@ -3100,7 +3100,7 @@ export default function OutletMasterBarangPage() {
               }
             >
               <div className="space-y-4 p-6">
-                <div className="rounded-2xl border border-[#CFE3D8] bg-[#F4F9F6] p-4">
+                <div className="rounded-2xl border border-[var(--erp-tone-dad4de)] bg-[var(--erp-panel-tone-f7f5f8)] p-4">
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-400">
@@ -3110,10 +3110,10 @@ export default function OutletMasterBarangPage() {
                       <div className="mt-1 flex items-center gap-2">
                         <Droplets
                           size={16}
-                          className="text-[#497F70]"
+                          className="text-[var(--erp-legacy-7a4e73)]"
                         />
 
-                        <span className="font-bold text-[#29483A]">
+                        <span className="font-bold text-[var(--erp-arb-3a2e43)]">
                           {
                             airROForm.barangName
                           }
@@ -3121,7 +3121,7 @@ export default function OutletMasterBarangPage() {
                       </div>
                     </div>
 
-                    <span className="rounded-full bg-[#E1F0E8] px-2.5 py-1 text-[10px] font-bold text-[#497F70]">
+                    <span className="rounded-full bg-[var(--erp-panel-tone-e9e6eb)] px-2.5 py-1 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                       Internal
                     </span>
                   </div>
@@ -3133,7 +3133,7 @@ export default function OutletMasterBarangPage() {
                       Stock Saat Ini
                     </p>
 
-                    <p className="mt-2 text-xl font-bold text-[#29483A]">
+                    <p className="mt-2 text-xl font-bold text-[var(--erp-arb-3a2e43)]">
                       {formatNumber(
                         airROForm.currentStock
                       )}
@@ -3146,12 +3146,12 @@ export default function OutletMasterBarangPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#DDEAE3] bg-white p-4">
+                  <div className="rounded-2xl border border-[var(--erp-tone-e4e0e7)] bg-card p-4">
                     <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
                       Setelah Input
                     </p>
 
-                    <p className="mt-2 text-xl font-bold text-[#497F70]">
+                    <p className="mt-2 text-xl font-bold text-[var(--erp-legacy-7a4e73)]">
                       {formatNumber(
                         airROForm.currentStock +
                           (Number(
@@ -3193,7 +3193,7 @@ export default function OutletMasterBarangPage() {
                         )
                       }
                       placeholder="Contoh: 5000"
-                      className="w-full rounded-2xl border border-gray-300 bg-white py-4 pl-4 pr-16 text-lg font-bold text-[#29483A] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                      className="w-full rounded-2xl border border-gray-300 bg-card py-4 pl-4 pr-16 text-lg font-bold text-[var(--erp-arb-3a2e43)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     />
 
                     <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">
@@ -3252,7 +3252,7 @@ export default function OutletMasterBarangPage() {
                   disabled={
                     savingAirRO
                   }
-                  className="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl border border-gray-300 bg-card px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Batal
                 </button>
@@ -3266,7 +3266,7 @@ export default function OutletMasterBarangPage() {
                       airROForm.qty
                     ) <= 0
                   }
-                  className="flex items-center gap-2 rounded-xl bg-[#497F70] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#3D6F62] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-584666)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {savingAirRO ? (
                     <>
@@ -3317,8 +3317,8 @@ function StatCard({
 }) {
   const toneClass = {
     default: {
-      icon: "bg-[#EEF5F1] text-[#29483A]",
-      value: "text-[#29483A]",
+      icon: "bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-arb-3a2e43)]",
+      value: "text-[var(--erp-arb-3a2e43)]",
     },
     green: {
       icon: "bg-emerald-50 text-emerald-600",
@@ -3335,7 +3335,7 @@ function StatCard({
   }[tone];
 
   return (
-    <div className="group rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className="group rounded-2xl border border-gray-200 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gray-400">
@@ -3387,8 +3387,8 @@ function InfoMini({
       <div
         className={`mt-1.5 truncate text-xs font-bold ${
           accent
-            ? "text-[#527A6B]"
-            : "text-[#29483A]"
+            ? "text-[var(--erp-arb-765671)]"
+            : "text-[var(--erp-arb-3a2e43)]"
         }`}
         title={value}
       >

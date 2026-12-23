@@ -161,7 +161,7 @@ function getStockStatus(
   return {
     label: "AMAN",
     className:
-      "border border-[#CBE3D4] dark:border-[#325D42] bg-[#EDF8F1] dark:bg-[#173B24] text-[#3F7D5D] dark:text-[#86C7A6]",
+      "border border-[var(--erp-tone-d8d2dc)] dark:border-[var(--erp-tone-493a55)] bg-[var(--erp-panel-tone-f3f1f4)] dark:bg-[var(--erp-tone-2a1f33)] text-[var(--erp-arb-77456f)] dark:text-[#86C7A6]",
   };
 }
 
@@ -564,13 +564,13 @@ function BarangSearch({
           <div
             ref={dropdownRef}
             style={dropdownStyle}
-            className="overflow-hidden rounded-2xl border border-[#D7E3DE] dark:border-[#3B544A] bg-white dark:bg-[#0D1714] shadow-[0_22px_55px_rgba(28,58,48,0.20)]"
+            className="overflow-hidden rounded-2xl border border-[var(--erp-tone-dddae0)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_22px_55px_rgba(28,58,48,0.20)]"
           >
             {/* DROPDOWN HEADER */}
-            <div className="border-b border-[#E9EFEC] dark:border-[#3B5447] bg-[#FAFCFB] dark:bg-[#161D18] px-4 py-3">
+            <div className="border-b border-[var(--erp-tone-eceaee)] dark:border-[var(--erp-tone-483f50)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-1a171c)] px-4 py-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#497F70] dark:text-[#79B8A3]">
+                  <div className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
                     Master Barang
                   </div>
 
@@ -579,7 +579,7 @@ function BarangSearch({
                   </div>
                 </div>
 
-                <span className="shrink-0 rounded-lg border border-[#DFE9E4] dark:border-[#3A5547] bg-white dark:bg-[#0D1714] px-2.5 py-1 text-[10px] font-bold text-[#7D8C85] dark:text-[#8DB09F]">
+                <span className="shrink-0 rounded-lg border border-[var(--erp-tone-e4e1e7)] dark:border-[var(--erp-tone-493f50)] bg-card dark:bg-[var(--erp-tone-120f15)] px-2.5 py-1 text-[10px] font-bold text-[#7D8C85] dark:text-[#8DB09F]">
                   {filteredBarangs.length} hasil
                 </span>
               </div>
@@ -598,7 +598,7 @@ function BarangSearch({
                   MENIPIS
                 </span>
 
-                <span className="rounded-md border border-[#CBE3D4] dark:border-[#325D42] bg-[#EDF8F1] dark:bg-[#173B24] px-2 py-1 text-[8px] font-extrabold text-[#3F7D5D] dark:text-[#86C7A6]">
+                <span className="rounded-md border border-[var(--erp-tone-d8d2dc)] dark:border-[var(--erp-tone-493a55)] bg-[var(--erp-panel-tone-f3f1f4)] dark:bg-[var(--erp-tone-2a1f33)] px-2 py-1 text-[8px] font-extrabold text-[var(--erp-arb-77456f)] dark:text-[#86C7A6]">
                   AMAN
                 </span>
               </div>
@@ -607,11 +607,11 @@ function BarangSearch({
             <div className="max-h-[330px] overflow-y-auto p-1.5">
               {filteredBarangs.length === 0 ? (
                 <div className="px-4 py-8 text-center">
-                  <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F1F5F3] dark:bg-[#161D19] text-[#95A29D] dark:text-[#8DB0A2]">
+                  <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f2f4)] dark:bg-[var(--erp-tone-1a171c)] text-[#95A29D] dark:text-[#8DB0A2]">
                     <Package size={18} />
                   </div>
 
-                  <p className="text-xs font-bold text-[#64736C] dark:text-[#9FBCAE]">
+                  <p className="text-xs font-bold text-[#726670] dark:text-[#9FBCAE]">
                     Barang tidak ditemukan
                   </p>
 
@@ -660,14 +660,14 @@ function BarangSearch({
                         }
                         className={`flex w-full items-center justify-between gap-4 rounded-xl px-3 py-3 text-left transition-all ${
                           selected
-                            ? "bg-[#EAF4EF] dark:bg-[#1B3428]"
-                            : "hover:bg-[#F5F8F6] dark:hover:bg-[#161D18]"
+                            ? "bg-[var(--erp-panel-tone-efedf1)] dark:bg-[var(--erp-tone-281f30)]"
+                            : "hover:bg-[var(--erp-panel-tone-f7f6f7)] dark:hover:bg-[var(--erp-tone-1a171c)]"
                         }`}
                       >
                         {/* BARANG INFO */}
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-md bg-[#EFF4F1] dark:bg-[#1E2923] px-2 py-1 font-mono text-[10px] font-bold text-[#497F70] dark:text-[#79B8A3]">
+                            <span className="rounded-md bg-[var(--erp-panel-tone-f2f0f3)] dark:bg-[var(--erp-tone-242027)] px-2 py-1 font-mono text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
                               {barang.code}
                             </span>
 
@@ -678,7 +678,7 @@ function BarangSearch({
                             )}
                           </div>
 
-                          <div className="mt-1.5 truncate text-sm font-bold text-[#29443B] dark:text-[#C9DDD5]">
+                          <div className="mt-1.5 truncate text-sm font-bold text-[var(--erp-arb-382e3f)] dark:text-[var(--erp-arb-d4ced8)]">
                             {barang.name}
                           </div>
                         </div>
@@ -690,7 +690,7 @@ function BarangSearch({
                               Stock
                             </div>
 
-                            <div className="mt-0.5 text-xs font-extrabold tabular-nums text-[#30473F] dark:text-[#C5D9D1]">
+                            <div className="mt-0.5 text-xs font-extrabold tabular-nums text-[var(--erp-arb-3c3443)] dark:text-[#C5D9D1]">
                               {formatNumber(stock)}
                               {barang.unit
                                 ? ` ${barang.unit}`
@@ -717,7 +717,7 @@ function BarangSearch({
                           </div>
 
                           {selected && (
-                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#497F70] dark:bg-[#17382F] text-white shadow-sm">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)] text-white shadow-sm">
                               <Check size={14} />
                             </div>
                           )}
@@ -753,7 +753,7 @@ function BarangSearch({
             onChange={handleChange}
             placeholder="Cari kode atau nama barang..."
             autoComplete="off"
-            className="h-11 w-full rounded-xl border border-[#D8E3DE] dark:border-[#3B5449] bg-[#FBFCFB] dark:bg-[#161D16] pl-10 pr-10 text-sm font-medium text-[#30473F] dark:text-[#C5D9D1] outline-none transition-all placeholder:text-[#A7B1AD] dark:placeholder:text-[#8DB0A2] hover:border-[#C3D4CC] dark:hover:border-[#3B5448] focus:border-[#497F70] dark:focus:border-[#3B6F60] focus:bg-white dark:bg-[#0D1714] focus:ring-4 focus:ring-[#497F70]/10 dark:focus:ring-[#17382F]/10"
+            className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] dark:border-[var(--erp-tone-483f50)] bg-[#FBFCFB] dark:bg-[#161D16] pl-10 pr-10 text-sm font-medium text-[var(--erp-arb-3c3443)] dark:text-[#C5D9D1] outline-none transition-all placeholder:text-[#A7B1AD] dark:placeholder:text-[#8DB0A2] hover:border-[#C3D4CC] dark:hover:border-[var(--erp-tone-483f50)] focus:border-[var(--erp-tone-7a4e73)] dark:focus:border-[var(--erp-tone-574466)] focus:bg-white dark:bg-[var(--erp-tone-120f15)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:focus:ring-[var(--erp-tone-291e31)]/10"
           />
 
           <ChevronDown
@@ -890,7 +890,7 @@ function SupplierSearch({
           onChange={handleChange}
           placeholder="Ketik nama supplier..."
           autoComplete="off"
-          className="h-11 w-full rounded-xl border border-[#D8E3DE] dark:border-[#3B5449] bg-[#FBFCFB] dark:bg-[#161D16] pl-10 pr-10 text-sm font-medium text-[#30473F] dark:text-[#C5D9D1] outline-none transition-all placeholder:text-[#A7B1AD] dark:placeholder:text-[#8DB0A2] hover:border-[#C3D4CC] dark:hover:border-[#3B5448] focus:border-[#497F70] dark:focus:border-[#3B6F60] focus:bg-white dark:bg-[#0D1714] focus:ring-4 focus:ring-[#497F70]/10 dark:focus:ring-[#17382F]/10"
+          className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] dark:border-[var(--erp-tone-483f50)] bg-[#FBFCFB] dark:bg-[#161D16] pl-10 pr-10 text-sm font-medium text-[var(--erp-arb-3c3443)] dark:text-[#C5D9D1] outline-none transition-all placeholder:text-[#A7B1AD] dark:placeholder:text-[#8DB0A2] hover:border-[#C3D4CC] dark:hover:border-[var(--erp-tone-483f50)] focus:border-[var(--erp-tone-7a4e73)] dark:focus:border-[var(--erp-tone-574466)] focus:bg-white dark:bg-[var(--erp-tone-120f15)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:focus:ring-[var(--erp-tone-291e31)]/10"
         />
 
         <ChevronDown
@@ -902,11 +902,11 @@ function SupplierSearch({
       </div>
 
       {open && (
-        <div className="absolute left-0 top-full z-[100] mt-2 w-full overflow-hidden rounded-2xl border border-[#D7E3DE] dark:border-[#3B544A] bg-white dark:bg-[#0D1714] shadow-[0_22px_55px_rgba(28,58,48,0.16)]">
-          <div className="border-b border-[#E9EFEC] dark:border-[#3B5447] bg-[#FAFCFB] dark:bg-[#161D18] px-4 py-3">
+        <div className="absolute left-0 top-full z-[100] mt-2 w-full overflow-hidden rounded-2xl border border-[var(--erp-tone-dddae0)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_22px_55px_rgba(28,58,48,0.16)]">
+          <div className="border-b border-[var(--erp-tone-eceaee)] dark:border-[var(--erp-tone-483f50)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-1a171c)] px-4 py-3">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#497F70] dark:text-[#79B8A3]">
+                <div className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
                   Supplier
                 </div>
 
@@ -915,7 +915,7 @@ function SupplierSearch({
                 </div>
               </div>
 
-              <span className="rounded-lg border border-[#DFE9E4] dark:border-[#3A5547] bg-white dark:bg-[#0D1714] px-2.5 py-1 text-[10px] font-bold text-[#7D8C85] dark:text-[#8DB09F]">
+              <span className="rounded-lg border border-[var(--erp-tone-e4e1e7)] dark:border-[var(--erp-tone-493f50)] bg-card dark:bg-[var(--erp-tone-120f15)] px-2.5 py-1 text-[10px] font-bold text-[#7D8C85] dark:text-[#8DB09F]">
                 {filteredSuppliers.length} hasil
               </span>
             </div>
@@ -924,11 +924,11 @@ function SupplierSearch({
           <div className="max-h-72 overflow-y-auto p-1.5">
             {filteredSuppliers.length === 0 ? (
               <div className="px-4 py-8 text-center">
-                <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F1F5F3] dark:bg-[#161D19] text-[#95A29D] dark:text-[#8DB0A2]">
+                <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f2f4)] dark:bg-[var(--erp-tone-1a171c)] text-[#95A29D] dark:text-[#8DB0A2]">
                   <Package size={18} />
                 </div>
 
-                <p className="text-xs font-bold text-[#64736C] dark:text-[#9FBCAE]">
+                <p className="text-xs font-bold text-[#726670] dark:text-[#9FBCAE]">
                   Supplier tidak ditemukan
                 </p>
 
@@ -958,22 +958,22 @@ function SupplierSearch({
                       }
                       className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-left transition-all ${
                         selected
-                          ? "bg-[#EAF4EF] dark:bg-[#1B3428]"
-                          : "hover:bg-[#F5F8F6] dark:hover:bg-[#161D18]"
+                          ? "bg-[var(--erp-panel-tone-efedf1)] dark:bg-[var(--erp-tone-281f30)]"
+                          : "hover:bg-[var(--erp-panel-tone-f7f6f7)] dark:hover:bg-[var(--erp-tone-1a171c)]"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EFF4F1] dark:bg-[#1E2923] text-[#497F70] dark:text-[#79B8A3]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f3)] dark:bg-[var(--erp-tone-242027)] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
                           <Package size={14} />
                         </span>
 
-                        <span className="truncate text-sm font-bold text-[#29443B] dark:text-[#C9DDD5]">
+                        <span className="truncate text-sm font-bold text-[var(--erp-arb-382e3f)] dark:text-[var(--erp-arb-d4ced8)]">
                           {supplier.name}
                         </span>
                       </div>
 
                       {selected && (
-                        <div className="ml-3 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#497F70] dark:bg-[#17382F] text-white shadow-sm">
+                        <div className="ml-3 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)] text-white shadow-sm">
                           <Check size={14} />
                         </div>
                       )}
@@ -1008,7 +1008,7 @@ function PriceWarningPanel({
   const theme = isIncrease
     ? {
         panel:
-          "border-[#F0CFC5] dark:border-[#6B3424] bg-gradient-to-r from-[#FFF7F4] dark:from-[#502211] via-[#FFF9F7] dark:via-[#502111] to-white dark:to-[#0D1714]",
+          "border-[#F0CFC5] dark:border-[#6B3424] bg-gradient-to-r from-[#FFF7F4] dark:from-[#502211] via-[#FFF9F7] dark:via-[#502111] to-white dark:to-[var(--erp-tone-120f15)]",
 
         icon:
           "bg-[#FFE7DF] dark:bg-[#502111] text-[#C45B3D] dark:text-[#D2816A]",
@@ -1023,7 +1023,7 @@ function PriceWarningPanel({
           "border border-[#F5C9BC] dark:border-[#6B3424] bg-[#FFE8E1] dark:bg-[#502011] text-[#B84F32] dark:text-[#D67F67]",
 
         oldBox:
-          "border-[#EBDDD8] dark:border-[#5E3D30] bg-white dark:bg-[#0D1714]",
+          "border-[#EBDDD8] dark:border-[#5E3D30] bg-card dark:bg-[var(--erp-tone-120f15)]",
 
         oldLabel:
           "text-[#9C8178] dark:text-[#B0958D]",
@@ -1063,58 +1063,58 @@ function PriceWarningPanel({
       }
     : {
         panel:
-          "border-[#C8E2D3] dark:border-[#315E44] bg-gradient-to-r from-[#F3FBF6] dark:from-[#153F25] via-[#F8FCF9] dark:via-[#161D18] to-white dark:to-[#0D1714]",
+          "border-[var(--erp-tone-d6d0da)] dark:border-[var(--erp-tone-493956)] bg-gradient-to-r from-[var(--erp-tone-f7f6f8)] dark:from-[var(--erp-tone-2b2034)] via-[#F8FCF9] dark:via-[var(--erp-tone-1a171c)] to-white dark:to-[var(--erp-tone-120f15)]",
 
         icon:
-          "bg-[#DDF2E5] dark:bg-[#173C25] text-[#3F8062] dark:text-[#86C7A6]",
+          "bg-[var(--erp-panel-tone-e8e5ea)] dark:bg-[var(--erp-tone-2b2033)] text-[#7A4671] dark:text-[#86C7A6]",
 
         title:
-          "text-[#397258] dark:text-[#86C5AE]",
+          "text-[var(--erp-arb-584368)] dark:text-[#86C5AE]",
 
         description:
           "text-[#6C897B] dark:text-[#8DB09F]",
 
         badge:
-          "border border-[#BFE0CD] dark:border-[#2F6044] bg-[#DFF3E7] dark:bg-[#173C26] text-[#3C795B] dark:text-[#92C9AE]",
+          "border border-[#BFE0CD] dark:border-[var(--erp-tone-493857)] bg-[var(--erp-panel-tone-e9e6ec)] dark:bg-[var(--erp-tone-2b2033)] text-[#73426B] dark:text-[#92C9AE]",
 
         oldBox:
-          "border-[#DCE8E1] dark:border-[#395645] bg-white dark:bg-[#0D1714]",
+          "border-[var(--erp-tone-e2dfe5)] dark:border-[var(--erp-tone-493e51)] bg-card dark:bg-[var(--erp-tone-120f15)]",
 
         oldLabel:
           "text-[#80958B] dark:text-[#8DB09F]",
 
         oldPrice:
-          "text-[#4F655C] dark:text-[#9FBCB0]",
+          "text-[#635160] dark:text-[#9FBCB0]",
 
         arrow:
           "text-[#94B5A4] dark:text-[#8CB09E]",
 
         newBox:
-          "border-[#BFDCCB] dark:border-[#325C44] bg-[#F5FBF7] dark:bg-[#161D18]",
+          "border-[#BFDCCB] dark:border-[var(--erp-tone-493955)] bg-[var(--erp-panel-tone-f8f7f9)] dark:bg-[var(--erp-tone-1a171c)]",
 
         newLabel:
-          "text-[#648977] dark:text-[#8DB09F]",
+          "text-[var(--erp-arb-856881)] dark:text-[#8DB09F]",
 
         newPrice:
-          "text-[#397258] dark:text-[#86C5AE]",
+          "text-[var(--erp-arb-584368)] dark:text-[#86C5AE]",
 
         bottom:
-          "border-[#D5E8DD] dark:border-[#335C44] bg-[#F8FCF9] dark:bg-[#161D18]",
+          "border-[var(--erp-tone-dfdbe2)] dark:border-[var(--erp-tone-493a55)] bg-[#F8FCF9] dark:bg-[var(--erp-tone-1a171c)]",
 
         bottomIcon:
-          "text-[#4D8469] dark:text-[#98C3AE]",
+          "text-[#7F5277] dark:text-[#98C3AE]",
 
         bottomText:
-          "text-[#698276] dark:text-[#8DB09F]",
+          "text-[var(--erp-arb-7f6c7c)] dark:text-[#8DB09F]",
 
         bottomStrong:
-          "text-[#397258] dark:text-[#86C5AE]",
+          "text-[var(--erp-arb-584368)] dark:text-[#86C5AE]",
 
         bottomDivider:
-          "bg-[#CDE2D5] dark:bg-[#1D3125]",
+          "bg-[var(--erp-panel-tone-d8d3dc)] dark:bg-[var(--erp-tone-28202e)]",
 
         bottomBadge:
-          "bg-[#DFF3E7] dark:bg-[#173C26] text-[#3C795B] dark:text-[#92C9AE]",
+          "bg-[var(--erp-panel-tone-e9e6ec)] dark:bg-[var(--erp-tone-2b2033)] text-[#73426B] dark:text-[#92C9AE]",
       };
 
   return (
@@ -2255,22 +2255,22 @@ export default function EditPurchasePage() {
 
   if (loading) {
     return (
-      <div className="purchase-edit-light-root min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.06),transparent_28%),#F8FBF9] dark:bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.16),transparent_28%),#07110E]">
+      <div className="purchase-edit-light-root min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.06),transparent_28%),#FAF9FA] dark:bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.16),transparent_28%),#0C090F]">
         <div className="mx-auto max-w-7xl px-5 py-8 lg:px-8">
           <div className="mb-6 flex items-center gap-3">
-            <div className="h-11 w-11 animate-pulse rounded-2xl bg-[#DCE7E2] dark:bg-[#1D3027]" />
+            <div className="h-11 w-11 animate-pulse rounded-2xl bg-[var(--erp-panel-tone-e2dee5)] dark:bg-[var(--erp-tone-27202d)]" />
 
             <div className="space-y-2">
-              <div className="h-3 w-28 animate-pulse rounded bg-[#DCE7E2] dark:bg-[#1D3027]" />
+              <div className="h-3 w-28 animate-pulse rounded bg-[var(--erp-panel-tone-e2dee5)] dark:bg-[var(--erp-tone-27202d)]" />
 
-              <div className="h-6 w-52 animate-pulse rounded-lg bg-[#DCE7E2] dark:bg-[#1D3027]" />
+              <div className="h-6 w-52 animate-pulse rounded-lg bg-[var(--erp-panel-tone-e2dee5)] dark:bg-[var(--erp-tone-27202d)]" />
             </div>
           </div>
 
           <div className="space-y-5">
-            <div className="h-64 animate-pulse rounded-[24px] border border-[#DDE7E2] dark:border-[#3B5447] bg-white dark:bg-[#0D1714] shadow-sm" />
+            <div className="h-64 animate-pulse rounded-[24px] border border-[var(--erp-tone-e2dfe5)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-sm" />
 
-            <div className="h-[520px] animate-pulse rounded-[24px] border border-[#DDE7E2] dark:border-[#3B5447] bg-white dark:bg-[#0D1714] shadow-sm" />
+            <div className="h-[520px] animate-pulse rounded-[24px] border border-[var(--erp-tone-e2dfe5)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-sm" />
           </div>
         </div>
       </div>
@@ -2283,14 +2283,14 @@ export default function EditPurchasePage() {
 
   if (!purchase) {
     return (
-      <div className="min-h-screen bg-[#F8FBF9] dark:bg-[#07110E] px-5 py-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-faf9fa)] dark:bg-[var(--erp-tone-0c090f)] px-5 py-8">
         <div className="mx-auto max-w-5xl">
-          <div className="rounded-[24px] border border-[#DDE7E2] dark:border-[#3B5447] bg-white dark:bg-[#0D1714] p-10 text-center shadow-[0_12px_40px_rgba(31,59,50,0.06)]">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[#F1F5F3] dark:bg-[#161D19] text-[#8A9892] dark:text-[#8DB0A1]">
+          <div className="rounded-[24px] border border-[var(--erp-tone-e2dfe5)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] p-10 text-center shadow-[0_12px_40px_rgba(31,59,50,0.06)]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[var(--erp-panel-tone-f3f2f4)] dark:bg-[var(--erp-tone-1a171c)] text-[#8A9892] dark:text-[#8DB0A1]">
               <FileText size={24} />
             </div>
 
-            <h1 className="mt-5 text-xl font-extrabold tracking-tight text-[#18352D] dark:text-[#D8E8E2]">
+            <h1 className="mt-5 text-xl font-extrabold tracking-tight text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e0dce4)]">
               Purchase Order tidak ditemukan
             </h1>
 
@@ -2302,7 +2302,7 @@ export default function EditPurchasePage() {
 
             <Link
               href="/purchase"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#497F70] dark:bg-[#17382F] px-5 py-3 text-xs font-bold text-white shadow-[0_6px_18px_rgba(73,127,112,0.2)] transition-all hover:bg-[#3D6D60] dark:hover:bg-[#1C322C]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)] px-5 py-3 text-xs font-bold text-white shadow-[0_6px_18px_rgba(73,127,112,0.2)] transition-all hover:bg-[var(--erp-tone-574565)] dark:hover:bg-[var(--erp-tone-28202e)]"
             >
               <ArrowLeft size={15} />
               Kembali ke Purchase
@@ -2319,10 +2319,10 @@ export default function EditPurchasePage() {
 
   if (purchase.status !== "DRAFT") {
     return (
-      <div className="min-h-screen bg-[#F8FBF9] dark:bg-[#07110E] px-5 py-8 md:px-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-faf9fa)] dark:bg-[var(--erp-tone-0c090f)] px-5 py-8 md:px-8">
         <div className="mx-auto max-w-5xl">
-          <div className="overflow-hidden rounded-[24px] border border-[#E6D5D5] dark:border-[#5A3535] bg-white dark:bg-[#0D1714] shadow-[0_12px_40px_rgba(80,40,40,0.06)]">
-            <div className="border-b border-[#F0E2E2] dark:border-[#5E3131] bg-gradient-to-r from-[#FFF8F8] dark:from-[#1D1616] to-white dark:to-[#0D1714] px-6 py-6">
+          <div className="overflow-hidden rounded-[24px] border border-[#E6D5D5] dark:border-[#5A3535] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_12px_40px_rgba(80,40,40,0.06)]">
+            <div className="border-b border-[#F0E2E2] dark:border-[#5E3131] bg-gradient-to-r from-[#FFF8F8] dark:from-[#1D1616] to-white dark:to-[var(--erp-tone-120f15)] px-6 py-6">
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDECEC] dark:bg-[#4C1010] text-[#C85C5C] dark:text-[#CE6E6E]">
                   <LockKeyhole size={20} />
@@ -2356,7 +2356,7 @@ export default function EditPurchasePage() {
               <div className="mt-6">
                 <Link
                   href={`/purchase/${id}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#497F70] dark:bg-[#17382F] px-5 py-3 text-xs font-bold text-white shadow-[0_6px_18px_rgba(73,127,112,0.2)] transition hover:bg-[#3D6D60] dark:hover:bg-[#1C322C]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)] px-5 py-3 text-xs font-bold text-white shadow-[0_6px_18px_rgba(73,127,112,0.2)] transition hover:bg-[var(--erp-tone-574565)] dark:hover:bg-[var(--erp-tone-28202e)]"
                 >
                   <ArrowLeft size={15} />
                   Kembali ke Detail
@@ -2377,17 +2377,17 @@ export default function EditPurchasePage() {
     <>
       <PurchaseThemeGuard />
       <style dangerouslySetInnerHTML={{ __html: PURCHASE_LIGHT_MODE_CSS }} />
-      <div className="purchase-edit-light-root min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.055),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.02),transparent_25%),#F8FBF9] dark:bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.16),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(73,127,112,0.08),transparent_25%),#07110E] text-[#18352D] dark:text-[#D8E8E2]">
-      <div className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-transparent via-[#497F70] dark:via-[#17382F] to-transparent" />
+      <div className="purchase-edit-light-root min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.055),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.02),transparent_25%),#FAF9FA] dark:bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.16),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(73,127,112,0.08),transparent_25%),#0C090F] text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e0dce4)]">
+      <div className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-transparent via-[var(--erp-tone-7a4e73)] dark:via-[var(--erp-tone-291e31)] to-transparent" />
 
       {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-[#DDE7E2] dark:border-[#3B5447] bg-white/95 dark:bg-[#0D1714]/95 shadow-[0_4px_24px_rgba(31,59,50,0.045)] backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-[var(--erp-tone-e2dfe5)] dark:border-[var(--erp-tone-483f50)] bg-white/95 dark:bg-[var(--erp-tone-120f15)]/95 shadow-[0_4px_24px_rgba(31,59,50,0.045)] backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-5 py-4 lg:px-8">
           <div className="flex items-center justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3">
               <Link
                 href={`/purchase/${id}`}
-                className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D6E2DD] dark:border-[#3B544A] bg-white dark:bg-[#0D1714] text-[#687871] dark:text-[#9FBCAF] shadow-sm transition-all hover:border-[#BFD1C9] dark:hover:border-[#3B5449] hover:bg-[#F4F8F6] dark:hover:bg-[#161D1A] hover:text-[#497F70] dark:hover:text-[#79B8A3]"
+                className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dcd9df)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] text-[#766A74] dark:text-[#9FBCAF] shadow-sm transition-all hover:border-[#BFD1C9] dark:hover:border-[var(--erp-tone-483f50)] hover:bg-[var(--erp-panel-tone-f6f5f7)] dark:hover:bg-[var(--erp-tone-1a171c)] hover:text-[var(--erp-legacy-7a4e73)] dark:hover:text-[#79B8A3]"
                 title="Kembali"
               >
                 <ArrowLeft
@@ -2398,7 +2398,7 @@ export default function EditPurchasePage() {
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="hidden text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#497F70] dark:text-[#79B8A3] sm:inline">
+                  <span className="hidden text-[10px] font-extrabold uppercase tracking-[0.16em] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3] sm:inline">
                     Procurement
                   </span>
 
@@ -2412,12 +2412,12 @@ export default function EditPurchasePage() {
                 </div>
 
                 <div className="mt-0.5 flex items-center gap-2.5">
-                  <h1 className="truncate text-lg font-extrabold tracking-tight text-[#18352D] dark:text-[#D8E8E2] sm:text-xl">
+                  <h1 className="truncate text-lg font-extrabold tracking-tight text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e0dce4)] sm:text-xl">
                     {purchase.number}
                   </h1>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9EAE1] dark:border-[#335C46] bg-[#EDF7F1] dark:bg-[#193825] px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#497F70] dark:text-[#79B8A3]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#497F70] dark:bg-[#17382F] shadow-[0_0_0_3px_rgba(73,127,112,0.12)]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e2dee5)] dark:border-[var(--erp-tone-493a55)] bg-[var(--erp-panel-tone-f2f0f4)] dark:bg-[var(--erp-tone-2a1f32)] px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)] shadow-[0_0_0_3px_rgba(73,127,112,0.12)]" />
                     Draft
                   </span>
                 </div>
@@ -2426,7 +2426,7 @@ export default function EditPurchasePage() {
 
             <Link
               href={`/purchase/${id}`}
-              className="hidden items-center gap-2 rounded-xl border border-[#D6E2DD] dark:border-[#3B544A] bg-white dark:bg-[#0D1714] px-4 py-2.5 text-xs font-bold text-[#667770] dark:text-[#9FBCB0] shadow-sm transition hover:border-[#C3D2CB] dark:hover:border-[#3B5448] hover:bg-[#F6F9F7] dark:hover:bg-[#161D18] hover:text-[#497F70] dark:hover:text-[#79B8A3] md:inline-flex"
+              className="hidden items-center gap-2 rounded-xl border border-[var(--erp-tone-dcd9df)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] px-4 py-2.5 text-xs font-bold text-[var(--erp-arb-756873)] dark:text-[#9FBCB0] shadow-sm transition hover:border-[#C3D2CB] dark:hover:border-[var(--erp-tone-483f50)] hover:bg-[var(--erp-panel-tone-f8f7f8)] dark:hover:bg-[var(--erp-tone-1a171c)] hover:text-[var(--erp-legacy-7a4e73)] dark:hover:text-[#79B8A3] md:inline-flex"
             >
               Batal
             </Link>
@@ -2438,15 +2438,15 @@ export default function EditPurchasePage() {
         <form onSubmit={handleSubmit}>
           <div className="space-y-5">
             {/* INFORMATION */}
-            <section className="overflow-visible rounded-[24px] border border-[#DDE7E2] dark:border-[#3B5447] bg-white dark:bg-[#0D1714] shadow-[0_10px_35px_rgba(31,59,50,0.055)]">
-              <div className="flex items-center justify-between border-b border-[#E8EEEB] dark:border-[#3B5447] bg-gradient-to-r from-white dark:from-[#0D1714] via-white dark:via-[#0D1714] to-[#F8FBF9] dark:to-[#161D18] px-5 py-5 lg:px-6">
+            <section className="overflow-visible rounded-[24px] border border-[var(--erp-tone-e2dfe5)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_10px_35px_rgba(31,59,50,0.055)]">
+              <div className="flex items-center justify-between border-b border-[var(--erp-tone-ebe9ed)] dark:border-[var(--erp-tone-483f50)] bg-gradient-to-r from-white dark:from-[var(--erp-tone-120f15)] via-white dark:via-[var(--erp-tone-120f15)] to-[var(--erp-tone-faf9fa)] dark:to-[var(--erp-tone-1a171c)] px-5 py-5 lg:px-6">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF3EE] dark:bg-[#1C3226] text-[#497F70] dark:text-[#79B8A3] shadow-[inset_0_0_0_1px_rgba(73,127,112,0.06)]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-28202e)] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3] shadow-[inset_0_0_0_1px_rgba(73,127,112,0.06)]">
                     <ClipboardList size={18} />
                   </div>
 
                   <div>
-                    <h2 className="text-sm font-extrabold tracking-tight text-[#18352D] dark:text-[#D8E8E2]">
+                    <h2 className="text-sm font-extrabold tracking-tight text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e0dce4)]">
                       Informasi Purchase Order
                     </h2>
 
@@ -2456,10 +2456,10 @@ export default function EditPurchasePage() {
                   </div>
                 </div>
 
-                <div className="hidden items-center gap-2 rounded-xl border border-[#E2EBE6] dark:border-[#3A5546] bg-[#FBFDFC] dark:bg-[#161D1A] px-3 py-2 sm:flex">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#497F70] dark:bg-[#17382F]" />
+                <div className="hidden items-center gap-2 rounded-xl border border-[var(--erp-tone-e7e4e9)] dark:border-[var(--erp-tone-493f50)] bg-[#FCFCFC] dark:bg-[var(--erp-tone-1a171c)] px-3 py-2 sm:flex">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)]" />
 
-                  <span className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#718079] dark:text-[#8DB09F]">
+                  <span className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-[var(--erp-arb-7e727d)] dark:text-[#8DB09F]">
                     Editable Draft
                   </span>
                 </div>
@@ -2469,7 +2469,7 @@ export default function EditPurchasePage() {
                 <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
                   {/* PO NUMBER */}
                   <div>
-                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#687871] dark:text-[#9FBCAF]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#766A74] dark:text-[#9FBCAF]">
                       Nomor PO
                     </label>
 
@@ -2485,14 +2485,14 @@ export default function EditPurchasePage() {
                           ""
                         }
                         disabled
-                        className="h-11 w-full rounded-xl border border-[#E0E7E4] dark:border-[#3B5449] bg-[#F8FAF9] dark:bg-[#171C1A] pl-10 pr-3 text-sm font-bold text-[#7A8782] dark:text-[#8DB0A2] outline-none"
+                        className="h-11 w-full rounded-xl border border-[var(--erp-tone-e4e2e5)] dark:border-[var(--erp-tone-483f50)] bg-[var(--erp-panel-tone-f9f8fa)] dark:bg-[var(--erp-tone-1a181b)] pl-10 pr-3 text-sm font-bold text-[#7A8782] dark:text-[#8DB0A2] outline-none"
                       />
                     </div>
                   </div>
 
                   {/* TANGGAL PO */}
                   <div>
-                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#687871] dark:text-[#9FBCAF]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#766A74] dark:text-[#9FBCAF]">
                       Tanggal PO
                       <span className="text-red-500">*</span>
                     </label>
@@ -2504,7 +2504,7 @@ export default function EditPurchasePage() {
                         setPurchaseDate(e.target.value)
                       }
                       required
-                      className="h-11 w-full rounded-xl border border-[#D8E3DE] dark:border-[#3B5449] bg-[#FBFCFB] dark:bg-[#161D16] px-3 text-sm font-bold text-[#30473F] dark:text-[#C5D9D1] outline-none transition-all hover:border-[#C3D4CC] dark:hover:border-[#3B5448] focus:border-[#497F70] dark:focus:border-[#3B6F60] focus:bg-white dark:focus:bg-[#0D1714] focus:ring-4 focus:ring-[#497F70]/10 dark:focus:ring-[#17382F]/10"
+                      className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] dark:border-[var(--erp-tone-483f50)] bg-[#FBFCFB] dark:bg-[#161D16] px-3 text-sm font-bold text-[var(--erp-arb-3c3443)] dark:text-[#C5D9D1] outline-none transition-all hover:border-[#C3D4CC] dark:hover:border-[var(--erp-tone-483f50)] focus:border-[var(--erp-tone-7a4e73)] dark:focus:border-[var(--erp-tone-574466)] focus:bg-white dark:focus:bg-[var(--erp-tone-120f15)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:focus:ring-[var(--erp-tone-291e31)]/10"
                     />
 
                     <p className="mt-1.5 text-[9px] font-medium text-[#8E9A95] dark:text-[#8DB0A2]">
@@ -2514,7 +2514,7 @@ export default function EditPurchasePage() {
 
                   {/* SUPPLIER */}
                   <div>
-                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#687871] dark:text-[#9FBCAF]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#766A74] dark:text-[#9FBCAF]">
                       Supplier
                       <span className="text-red-500">
                         *
@@ -2532,7 +2532,7 @@ export default function EditPurchasePage() {
 
                   {/* PAYMENT */}
                   <div>
-                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#687871] dark:text-[#9FBCAF]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#766A74] dark:text-[#9FBCAF]">
                       Metode Pembayaran
                       <span className="text-red-500">
                         *
@@ -2555,7 +2555,7 @@ export default function EditPurchasePage() {
                           )
                         }
                         required
-                        className="h-11 w-full appearance-none rounded-xl border border-[#D8E3DE] dark:border-[#3B5449] bg-[#FBFCFB] dark:bg-[#161D16] pl-10 pr-10 text-sm font-medium text-[#30473F] dark:text-[#C5D9D1] outline-none transition-all hover:border-[#C3D4CC] dark:hover:border-[#3B5448] focus:border-[#497F70] dark:focus:border-[#3B6F60] focus:bg-white dark:bg-[#0D1714] focus:ring-4 focus:ring-[#497F70]/10 dark:focus:ring-[#17382F]/10"
+                        className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-dedae1)] dark:border-[var(--erp-tone-483f50)] bg-[#FBFCFB] dark:bg-[#161D16] pl-10 pr-10 text-sm font-medium text-[var(--erp-arb-3c3443)] dark:text-[#C5D9D1] outline-none transition-all hover:border-[#C3D4CC] dark:hover:border-[var(--erp-tone-483f50)] focus:border-[var(--erp-tone-7a4e73)] dark:focus:border-[var(--erp-tone-574466)] focus:bg-white dark:bg-[var(--erp-tone-120f15)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:focus:ring-[var(--erp-tone-291e31)]/10"
                       >
                         <option value="">
                           Pilih Metode Pembayaran
@@ -2586,17 +2586,17 @@ export default function EditPurchasePage() {
 
                   {/* STATUS */}
                   <div>
-                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#687871] dark:text-[#9FBCAF]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#766A74] dark:text-[#9FBCAF]">
                       Status Dokumen
                     </label>
 
-                    <div className="flex h-11 items-center gap-2.5 rounded-xl border border-[#DDE8E2] dark:border-[#3A5546] bg-[#FAFCFB] dark:bg-[#161D18] px-3.5">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6F1EB] dark:bg-[#1C3226] text-[#497F70] dark:text-[#79B8A3]">
+                    <div className="flex h-11 items-center gap-2.5 rounded-xl border border-[var(--erp-tone-e3dfe6)] dark:border-[var(--erp-tone-493f50)] bg-[#FBFBFB] dark:bg-[var(--erp-tone-1a171c)] px-3.5">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-ece9ee)] dark:bg-[var(--erp-tone-28202e)] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
                         <Check size={14} />
                       </span>
 
                       <div>
-                        <div className="text-xs font-extrabold text-[#3D6256] dark:text-[#9AC0B4]">
+                        <div className="text-xs font-extrabold text-[var(--erp-arb-51435c)] dark:text-[#9AC0B4]">
                           DRAFT
                         </div>
 
@@ -2609,7 +2609,7 @@ export default function EditPurchasePage() {
 
                   {/* REMARKS */}
                   <div className="lg:col-span-5">
-                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#687871] dark:text-[#9FBCAF]">
+                    <label className="mb-2 flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#766A74] dark:text-[#9FBCAF]">
                       Keterangan
                       <span className="font-normal normal-case tracking-normal text-[#A0AAA6] dark:text-[#8DB0A2]">
                         Opsional
@@ -2631,7 +2631,7 @@ export default function EditPurchasePage() {
                         }
                         rows={3}
                         placeholder="Tambahkan keterangan atau catatan Purchase Order..."
-                        className="w-full resize-none rounded-xl border border-[#D8E3DE] dark:border-[#3B5449] bg-[#FBFCFB] dark:bg-[#161D16] px-10 py-3 text-sm leading-6 text-[#30473F] dark:text-[#C5D9D1] outline-none transition-all placeholder:text-[#A3ADA9] dark:placeholder:text-[#8DB0A2] hover:border-[#C3D4CC] dark:hover:border-[#3B5448] focus:border-[#497F70] dark:focus:border-[#3B6F60] focus:bg-white dark:bg-[#0D1714] focus:ring-4 focus:ring-[#497F70]/10 dark:focus:ring-[#17382F]/10"
+                        className="w-full resize-none rounded-xl border border-[var(--erp-tone-dedae1)] dark:border-[var(--erp-tone-483f50)] bg-[#FBFCFB] dark:bg-[#161D16] px-10 py-3 text-sm leading-6 text-[var(--erp-arb-3c3443)] dark:text-[#C5D9D1] outline-none transition-all placeholder:text-[#A3ADA9] dark:placeholder:text-[#8DB0A2] hover:border-[#C3D4CC] dark:hover:border-[var(--erp-tone-483f50)] focus:border-[var(--erp-tone-7a4e73)] dark:focus:border-[var(--erp-tone-574466)] focus:bg-white dark:bg-[var(--erp-tone-120f15)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:focus:ring-[var(--erp-tone-291e31)]/10"
                       />
                     </div>
                   </div>
@@ -2640,15 +2640,15 @@ export default function EditPurchasePage() {
             </section>
 
             {/* ITEMS */}
-            <section className="overflow-visible rounded-[24px] border border-[#DDE7E2] dark:border-[#3B5447] bg-white dark:bg-[#0D1714] shadow-[0_10px_35px_rgba(31,59,50,0.055)]">
-              <div className="flex flex-col gap-4 border-b border-[#E8EEEB] dark:border-[#3B5447] bg-gradient-to-r from-white dark:from-[#0D1714] via-white dark:via-[#0D1714] to-[#F8FBF9] dark:to-[#161D18] px-5 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-6">
+            <section className="overflow-visible rounded-[24px] border border-[var(--erp-tone-e2dfe5)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] shadow-[0_10px_35px_rgba(31,59,50,0.055)]">
+              <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-ebe9ed)] dark:border-[var(--erp-tone-483f50)] bg-gradient-to-r from-white dark:from-[var(--erp-tone-120f15)] via-white dark:via-[var(--erp-tone-120f15)] to-[var(--erp-tone-faf9fa)] dark:to-[var(--erp-tone-1a171c)] px-5 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-6">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF3EE] dark:bg-[#1C3226] text-[#497F70] dark:text-[#79B8A3]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-28202e)] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
                     <Package size={18} />
                   </div>
 
                   <div>
-                    <h2 className="text-sm font-extrabold tracking-tight text-[#18352D] dark:text-[#D8E8E2]">
+                    <h2 className="text-sm font-extrabold tracking-tight text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e0dce4)]">
                       Detail Barang
                     </h2>
 
@@ -2666,7 +2666,7 @@ export default function EditPurchasePage() {
                     </div>
                   )}
 
-                  <div className="rounded-xl border border-[#E2EAE6] dark:border-[#3B5447] bg-[#FBFDFC] dark:bg-[#161D1A] px-3 py-2 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#718079] dark:text-[#8DB09F]">
+                  <div className="rounded-xl border border-[var(--erp-tone-e6e4e8)] dark:border-[var(--erp-tone-483f50)] bg-[#FCFCFC] dark:bg-[var(--erp-tone-1a171c)] px-3 py-2 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[var(--erp-arb-7e727d)] dark:text-[#8DB09F]">
                     {items.length}{" "}
                     {items.length === 1
                       ? "Item"
@@ -2676,7 +2676,7 @@ export default function EditPurchasePage() {
                   <button
                     type="button"
                     onClick={addItem}
-                    className="group inline-flex items-center gap-2 rounded-xl bg-[#497F70] dark:bg-[#17382F] px-4 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_16px_rgba(73,127,112,0.2)] transition-all hover:bg-[#3D6D60] dark:hover:bg-[#1C322C] hover:shadow-[0_8px_20px_rgba(73,127,112,0.26)] active:scale-[0.98]"
+                    className="group inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)] px-4 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_16px_rgba(73,127,112,0.2)] transition-all hover:bg-[var(--erp-tone-574565)] dark:hover:bg-[var(--erp-tone-28202e)] hover:shadow-[0_8px_20px_rgba(73,127,112,0.26)] active:scale-[0.98]"
                   >
                     <Plus
                       size={15}
@@ -2688,10 +2688,10 @@ export default function EditPurchasePage() {
               </div>
 
               <div className="p-5 lg:p-6">
-                <div className="overflow-x-auto rounded-[20px] border border-[#E0E9E4] dark:border-[#3B5446] shadow-[0_4px_18px_rgba(31,59,50,0.025)]">
+                <div className="overflow-x-auto rounded-[20px] border border-[var(--erp-tone-e5e2e7)] dark:border-[var(--erp-tone-483f50)] shadow-[0_4px_18px_rgba(31,59,50,0.025)]">
                   <table className="min-w-[1080px] w-full text-sm">
-                    <thead className="bg-[#FAFCFB] dark:bg-[#161D1A]">
-                      <tr className="border-b border-[#E1E9E5] dark:border-[#3B5447]">
+                    <thead className="bg-[#FBFBFB] dark:bg-[var(--erp-tone-1a171c)]">
+                      <tr className="border-b border-[var(--erp-tone-e5e3e7)] dark:border-[var(--erp-tone-483f50)]">
                         <th className="w-16 px-4 py-3.5 text-center text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#899690] dark:text-[#8DB09F]">
                           No
                         </th>
@@ -2765,14 +2765,14 @@ export default function EditPurchasePage() {
                               }
                             >
                               <tr
-                                className={`group border-b border-[#EDF1EF] dark:border-[#3B5447] transition-all ${
+                                className={`group border-b border-[var(--erp-tone-efeef0)] dark:border-[var(--erp-tone-483f50)] transition-all ${
                                   warning
                                     ? "bg-[#FFFDF8] dark:bg-[#1D1B16]"
-                                    : "bg-white dark:bg-[#0D1714] hover:bg-[#FCFDFC] dark:hover:bg-[#161D16]"
+                                    : "bg-card dark:bg-[var(--erp-tone-120f15)] hover:bg-[#FCFDFC] dark:hover:bg-[#161D16]"
                                 }`}
                               >
                                 <td className="px-4 py-5 text-center align-top">
-                                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2F6F4] dark:bg-[#161D1A] text-[10px] font-extrabold text-[#7F8D87] dark:text-[#8DB0A1]">
+                                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f4f3f5)] dark:bg-[var(--erp-tone-1a171c)] text-[10px] font-extrabold text-[#7F8D87] dark:text-[#8DB0A1]">
                                     {String(
                                       index + 1
                                     ).padStart(
@@ -2821,7 +2821,7 @@ export default function EditPurchasePage() {
                                         value
                                       )
                                     }
-                                    className="h-11 w-full rounded-xl border border-[#D8E3DE] dark:border-[#3B5449] bg-[#FBFCFB] dark:bg-[#161D16] px-3 text-center text-sm font-extrabold tabular-nums text-[#30473F] dark:text-[#C5D9D1] outline-none transition-all hover:border-[#C3D4CC] dark:hover:border-[#3B5448] focus:border-[#497F70] dark:focus:border-[#3B6F60] focus:bg-white dark:bg-[#0D1714] focus:ring-4 focus:ring-[#497F70]/10 dark:focus:ring-[#17382F]/10"
+                                    className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] dark:border-[var(--erp-tone-483f50)] bg-[#FBFCFB] dark:bg-[#161D16] px-3 text-center text-sm font-extrabold tabular-nums text-[var(--erp-arb-3c3443)] dark:text-[#C5D9D1] outline-none transition-all hover:border-[#C3D4CC] dark:hover:border-[var(--erp-tone-483f50)] focus:border-[var(--erp-tone-7a4e73)] dark:focus:border-[var(--erp-tone-574466)] focus:bg-white dark:bg-[var(--erp-tone-120f15)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:focus:ring-[var(--erp-tone-291e31)]/10"
                                   />
                                 </td>
 
@@ -2835,7 +2835,7 @@ export default function EditPurchasePage() {
                                       <div className="pointer-events-none absolute right-3.5 top-1/2 z-10 -translate-y-1/2">
                                         <Loader2
                                           size={14}
-                                          className="animate-spin text-[#497F70] dark:text-[#79B8A3]"
+                                          className="animate-spin text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]"
                                         />
                                       </div>
                                     )}
@@ -2864,14 +2864,14 @@ export default function EditPurchasePage() {
                                           value
                                         )
                                       }
-                                      className={`h-11 w-full rounded-xl border bg-[#FBFCFB] dark:bg-[#161D16] pl-9 pr-9 text-right text-sm font-extrabold tabular-nums text-[#30473F] dark:text-[#C5D9D1] outline-none transition-all hover:border-[#C3D4CC] dark:hover:border-[#3B5448] focus:border-[#497F70] dark:focus:border-[#3B6F60] focus:bg-white dark:bg-[#0D1714] focus:ring-4 focus:ring-[#497F70]/10 dark:focus:ring-[#17382F]/10 ${
+                                      className={`h-11 w-full rounded-xl border bg-[#FBFCFB] dark:bg-[#161D16] pl-9 pr-9 text-right text-sm font-extrabold tabular-nums text-[var(--erp-arb-3c3443)] dark:text-[#C5D9D1] outline-none transition-all hover:border-[#C3D4CC] dark:hover:border-[var(--erp-tone-483f50)] focus:border-[var(--erp-tone-7a4e73)] dark:focus:border-[var(--erp-tone-574466)] focus:bg-white dark:bg-[var(--erp-tone-120f15)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:focus:ring-[var(--erp-tone-291e31)]/10 ${
                                         warning
                                           ? isIncreaseWarning(
                                               warning
                                             )
                                               ? "border-[#E3A28D] dark:border-[#6B3524] bg-[#FFF7F4] dark:bg-[#502211] focus:border-[#C45B3D] dark:focus:border-[#6B3424] focus:ring-[#C45B3D]/10 dark:focus:ring-[#411E14]/10"
-                                              : "border-[#9BC8AE] dark:border-[#335C44] bg-[#F4FBF7] dark:bg-[#161D19] focus:border-[#3F8062] dark:focus:border-[#2F6049] focus:ring-[#3F8062]/10 dark:focus:ring-[#1A3629]/10"
-                                          : "border-[#D8E3DE] dark:border-[#3B5449]"
+                                              : "border-[#9BC8AE] dark:border-[var(--erp-tone-493a55)] bg-[var(--erp-panel-tone-f8f7f8)] dark:bg-[var(--erp-tone-1a171c)] focus:border-[var(--erp-tone-7a4671)] dark:focus:border-[var(--erp-tone-493857)] focus:ring-[var(--erp-tone-7a4671)]/10 dark:focus:ring-[var(--erp-tone-291f31)]/10"
+                                          : "border-[var(--erp-tone-dedae1)] dark:border-[var(--erp-tone-483f50)]"
                                       }`}
                                     />
                                   </div>
@@ -2880,8 +2880,8 @@ export default function EditPurchasePage() {
                                     "success" &&
                                     !isLoadingPrice &&
                                     !warning && (
-                                      <div className="mt-2 flex items-center justify-end gap-1.5 text-[9px] font-bold text-[#497F70] dark:text-[#79B8A3]">
-                                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#EAF4EF] dark:bg-[#1B3428]">
+                                      <div className="mt-2 flex items-center justify-end gap-1.5 text-[9px] font-bold text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
+                                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--erp-panel-tone-efedf1)] dark:bg-[var(--erp-tone-281f30)]">
                                           <Check
                                             size={
                                               9
@@ -2943,8 +2943,8 @@ export default function EditPurchasePage() {
                                 </td>
 
                                 <td className="px-4 py-5 text-right align-top">
-                                  <div className="rounded-xl bg-[#FBFDFC] dark:bg-[#161D1A] px-3.5 py-2.5">
-                                    <div className="text-sm font-extrabold tabular-nums text-[#18352D] dark:text-[#D8E8E2]">
+                                  <div className="rounded-xl bg-[#FCFCFC] dark:bg-[var(--erp-tone-1a171c)] px-3.5 py-2.5">
+                                    <div className="text-sm font-extrabold tabular-nums text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e0dce4)]">
                                       {formatRupiah(
                                         subtotal
                                       )}
@@ -3025,7 +3025,7 @@ export default function EditPurchasePage() {
                         onClick={
                           addItem
                         }
-                        className="ml-auto hidden rounded-xl bg-[#497F70] dark:bg-[#17382F] px-3 py-2 text-[10px] font-bold text-white sm:inline-flex"
+                        className="ml-auto hidden rounded-xl bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)] px-3 py-2 text-[10px] font-bold text-white sm:inline-flex"
                       >
                         Tambah
                       </button>
@@ -3034,10 +3034,10 @@ export default function EditPurchasePage() {
                 )}
 
                 {/* SUMMARY */}
-                <div className="mt-6 grid gap-4 border-t border-[#E8EEEB] dark:border-[#3B5447] pt-6 lg:grid-cols-[1fr_auto] lg:items-center">
+                <div className="mt-6 grid gap-4 border-t border-[var(--erp-tone-ebe9ed)] dark:border-[var(--erp-tone-483f50)] pt-6 lg:grid-cols-[1fr_auto] lg:items-center">
                   <div>
                     <div className="flex items-center gap-2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EAF3EE] dark:bg-[#1C3226] text-[#497F70] dark:text-[#79B8A3]">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-28202e)] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
                         <ClipboardList size={14} />
                       </div>
 
@@ -3046,7 +3046,7 @@ export default function EditPurchasePage() {
                           Ringkasan Pembelian
                         </div>
 
-                        <div className="mt-0.5 text-xs font-semibold text-[#596A63] dark:text-[#9FBCB0]">
+                        <div className="mt-0.5 text-xs font-semibold text-[var(--erp-arb-685b66)] dark:text-[#9FBCB0]">
                           {items.length}{" "}
                           {items.length ===
                           1
@@ -3073,8 +3073,8 @@ export default function EditPurchasePage() {
                     )}
                   </div>
 
-                  <div className="relative overflow-hidden rounded-[20px] border border-[#D5E4DD] dark:border-[#385748] bg-gradient-to-br from-[#F7FBF8] dark:from-[#161D18] via-[#F3F9F5] dark:via-[#161D18] to-white dark:to-[#0D1714] px-5 py-4 shadow-[0_8px_25px_rgba(31,59,50,0.045)] sm:min-w-[390px]">
-                    <div className="absolute -right-8 -top-10 h-24 w-24 rounded-full bg-[#497F70]/[0.07] dark:bg-[#17382F]/[0.07]" />
+                  <div className="relative overflow-hidden rounded-[20px] border border-[var(--erp-tone-ddd8e1)] dark:border-[var(--erp-tone-493d52)] bg-gradient-to-br from-[#F7FBF8] dark:from-[var(--erp-tone-1a171c)] via-[var(--erp-tone-f6f5f7)] dark:via-[var(--erp-tone-1a171c)] to-white dark:to-[var(--erp-tone-120f15)] px-5 py-4 shadow-[0_8px_25px_rgba(31,59,50,0.045)] sm:min-w-[390px]">
+                    <div className="absolute -right-8 -top-10 h-24 w-24 rounded-full bg-[var(--erp-tone-7a4e73)]/[0.07] dark:bg-[var(--erp-tone-291e31)]/[0.07]" />
 
                     <div className="relative flex items-center justify-between gap-8">
                       <div>
@@ -3092,7 +3092,7 @@ export default function EditPurchasePage() {
                           Grand Total
                         </div>
 
-                        <div className="mt-0.5 text-2xl font-black tracking-tight text-[#18352D] dark:text-[#D8E8E2]">
+                        <div className="mt-0.5 text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-e0dce4)]">
                           {formatRupiah(
                             total
                           )}
@@ -3108,7 +3108,7 @@ export default function EditPurchasePage() {
       </main>
 
       {/* STICKY ACTION BAR */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#DDE7E2] dark:border-[#3B5447] bg-white/95 dark:bg-[#0D1714]/95 shadow-[0_-10px_35px_rgba(31,59,50,0.09)] backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--erp-tone-e2dfe5)] dark:border-[var(--erp-tone-483f50)] bg-white/95 dark:bg-[var(--erp-tone-120f15)]/95 shadow-[0_-10px_35px_rgba(31,59,50,0.09)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
           <div className="hidden min-w-0 sm:block">
             {warningCount > 0 ? (
@@ -3129,7 +3129,7 @@ export default function EditPurchasePage() {
               </div>
             ) : (
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EAF3EE] dark:bg-[#1C3226] text-[#497F70] dark:text-[#79B8A3]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] dark:bg-[var(--erp-tone-28202e)] text-[var(--erp-legacy-7a4e73)] dark:text-[#79B8A3]">
                   <Check size={14} />
                 </span>
 
@@ -3138,7 +3138,7 @@ export default function EditPurchasePage() {
                     Siap disimpan
                   </div>
 
-                  <div className="text-xs font-bold text-[#4A5D55] dark:text-[#9FBCB0]">
+                  <div className="text-xs font-bold text-[var(--erp-arb-544d5a)] dark:text-[#9FBCB0]">
                     {items.length}{" "}
                     {items.length ===
                     1
@@ -3153,7 +3153,7 @@ export default function EditPurchasePage() {
           <div className="flex w-full gap-2 sm:w-auto">
             <Link
               href={`/purchase/${id}`}
-              className="flex flex-1 items-center justify-center rounded-xl border border-[#D6E2DD] dark:border-[#3B544A] bg-white dark:bg-[#0D1714] px-5 py-2.5 text-xs font-extrabold text-[#697871] dark:text-[#9FBCAE] transition-all hover:border-[#C3D2CB] dark:hover:border-[#3B5448] hover:bg-[#F5F8F6] dark:hover:bg-[#161D18] hover:text-[#497F70] dark:hover:text-[#79B8A3] sm:flex-none"
+              className="flex flex-1 items-center justify-center rounded-xl border border-[var(--erp-tone-dcd9df)] dark:border-[var(--erp-tone-483f50)] bg-card dark:bg-[var(--erp-tone-120f15)] px-5 py-2.5 text-xs font-extrabold text-[var(--erp-arb-766a75)] dark:text-[#9FBCAE] transition-all hover:border-[#C3D2CB] dark:hover:border-[var(--erp-tone-483f50)] hover:bg-[var(--erp-panel-tone-f7f6f7)] dark:hover:bg-[var(--erp-tone-1a171c)] hover:text-[var(--erp-legacy-7a4e73)] dark:hover:text-[#79B8A3] sm:flex-none"
             >
               Batal
             </Link>
@@ -3169,7 +3169,7 @@ export default function EditPurchasePage() {
                 form?.requestSubmit();
               }}
               disabled={saving}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#497F70] dark:bg-[#17382F] px-6 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_18px_rgba(73,127,112,0.22)] transition-all hover:bg-[#3D6D60] dark:hover:bg-[#1C322C] hover:shadow-[0_8px_22px_rgba(73,127,112,0.28)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] dark:bg-[var(--erp-tone-291e31)] px-6 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_18px_rgba(73,127,112,0.22)] transition-all hover:bg-[var(--erp-tone-574565)] dark:hover:bg-[var(--erp-tone-28202e)] hover:shadow-[0_8px_22px_rgba(73,127,112,0.28)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
             >
               {saving ? (
                 <>

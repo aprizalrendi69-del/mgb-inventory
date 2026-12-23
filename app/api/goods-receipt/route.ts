@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { addCalendarDays, parseCalendarDate } from "@/lib/outlet-payable-terms";
 import { PurchaseStatus } from "@prisma/client";
 import { notifyPurchasePayable } from "@/lib/purchase-payable-notifications";
 
@@ -190,6 +191,18 @@ export async function POST(req: NextRequest) {
         .toUpperCase();
 
       // =================================================
+      // Pengaturan hanya berlaku untuk pembayaran TEMPO.
+      const tempoBasis = body.tempoBasis ?? "PO_DATE";
+      if (paymentMethod === "TEMPO" && !["PO_DATE", "INVOICE_EXCHANGE_DATE"].includes(tempoBasis)) {
+        throw new Error("Dasar penghitungan tempo tidak valid.");
+      }
+      const exchangeInput = body.invoiceExchangeDate;
+      const exchangeDate = paymentMethod === "TEMPO" && tempoBasis === "INVOICE_EXCHANGE_DATE" && exchangeInput
+        ? parseCalendarDate(exchangeInput) : null;
+      if (paymentMethod === "TEMPO" && tempoBasis === "INVOICE_EXCHANGE_DATE" && exchangeInput && !exchangeDate) {
+        throw new Error("Tanggal tukar faktur tidak valid.");
+      }
+
       // TEMPO
       //
       // Invoice Supplier WAJIB.
@@ -1276,11 +1289,8 @@ export async function POST(req: NextRequest) {
         // receiptDate + tempoDays
         // ===============================================
 
-        const dueDate =
-          addDays(
-            receiptDate,
-            tempoDays
-          );
+        const tempoBaseDate = tempoBasis === "PO_DATE" ? purchase.purchaseDate : exchangeDate;
+        const dueDate = tempoBaseDate ? addCalendarDays(tempoBaseDate, tempoDays) : null;
 
         // ===============================================
         // PAYABLE AMOUNT
@@ -1369,6 +1379,10 @@ export async function POST(req: NextRequest) {
                 data: {
                   invoiceNumber:
                     payableInvoiceNumber,
+                  tempoBasis,
+                  tempoDays,
+                  invoiceExchangeDate: exchangeDate,
+                  dueDate,
 
                   invoiceDate:
                     purchase.payable.invoiceDate ??
@@ -1419,6 +1433,9 @@ export async function POST(req: NextRequest) {
                   receiptDate,
 
                 dueDate,
+                tempoBasis,
+                tempoDays,
+                invoiceExchangeDate: exchangeDate,
 
                 amount,
 

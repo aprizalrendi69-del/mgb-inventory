@@ -237,12 +237,12 @@ export default function EditBarangPage() {
   }
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-8">
       <h1 className="mb-6 text-3xl font-bold">
         Edit Barang
       </h1>
 
-      <div className="space-y-4 rounded-xl bg-white p-6 shadow">
+      <div className="space-y-4 rounded-xl bg-card p-6 shadow">
         {/* KODE */}
 
         <input
@@ -454,8 +454,8 @@ export default function EditBarangPage() {
           className="
             rounded-lg
             border
-            border-[#DDE9E4]
-            bg-[#F5F8F6]
+            border-[var(--erp-tone-e3e0e6)]
+            bg-[var(--erp-panel-tone-f7f6f7)]
             p-4
           "
         >
@@ -463,7 +463,7 @@ export default function EditBarangPage() {
             Konversi stock
           </p>
 
-          <p className="mt-1 font-semibold text-[#18352D]">
+          <p className="mt-1 font-semibold text-[#281D30]">
             {Number(
               1
             ).toLocaleString(

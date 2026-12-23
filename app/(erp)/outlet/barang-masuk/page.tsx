@@ -1655,28 +1655,28 @@ export default function OutletBarangMasukPage() {
   // =====================================================
 
   return (
-    <div className="min-h-full bg-[#F4F7F5]">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f6f5f6)]">
       <div className="mx-auto max-w-[1700px] p-4 md:p-6 lg:p-8">
 
         {/* HERO */}
-        <section className="relative mb-6 overflow-hidden rounded-[28px] border border-[#D8E7E0] bg-white shadow-[0_12px_40px_rgba(24,53,45,0.06)]">
+        <section className="relative mb-6 overflow-hidden rounded-[28px] border border-[var(--erp-tone-e0dce3)] bg-card shadow-[0_12px_40px_rgba(24,53,45,0.06)]">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.12),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(73,127,112,0.06),transparent_30%)]" />
 
           <div className="relative flex flex-col gap-6 p-6 md:p-7 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
-              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#497F70] text-white shadow-lg shadow-[#497F70]/20">
+              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-7a4e73)] text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/20">
                 <PackageCheck size={26} />
                 <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-[3px] border-white bg-emerald-400" />
               </div>
 
               <div>
                 <div className="mb-1 flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#497F70]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--erp-legacy-7a4e73)]">
                     Inventory · Receiving
                   </span>
 
                   {isAdminPusat && (
-                    <span className="rounded-full bg-[#EAF3EF] px-2.5 py-1 text-[10px] font-bold text-[#497F70]">
+                    <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)]">
                       PUSAT
                     </span>
                   )}
@@ -1695,7 +1695,7 @@ export default function OutletBarangMasukPage() {
                   )}
                 </div>
 
-                <h1 className="text-2xl font-black tracking-tight text-[#18352D] md:text-3xl">
+                <h1 className="text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
                   Barang Masuk Outlet
                 </h1>
 
@@ -1707,12 +1707,12 @@ export default function OutletBarangMasukPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="hidden rounded-2xl border border-[#DDE9E4] bg-[#FAFCFB] px-4 py-3 sm:block">
+              <div className="hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-4 py-3 sm:block">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Total Transaksi
                 </div>
 
-                <div className="mt-0.5 text-xl font-black text-[#18352D]">
+                <div className="mt-0.5 text-xl font-black text-[var(--erp-arb-281d30)]">
                   {statistics.total.toLocaleString(
                     "id-ID"
                   )}
@@ -1730,7 +1730,7 @@ export default function OutletBarangMasukPage() {
                   loading ||
                   !userReady
                 }
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-[#D5E5DC] bg-white px-5 text-sm font-bold text-[#35564C] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#BFD6CC] hover:bg-[#F7FAF8] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--erp-tone-ddd9e1)] bg-card px-5 text-sm font-bold text-[var(--erp-arb-473b50)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#BFD6CC] hover:bg-[var(--erp-panel-tone-f9f8f9)] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RefreshCw
                   size={17}
@@ -1748,8 +1748,8 @@ export default function OutletBarangMasukPage() {
 
         {/* KPI */}
         <section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
-            <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#497F70]/5 transition-transform group-hover:scale-125" />
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
+            <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[var(--erp-tone-7a4e73)]/5 transition-transform group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
               <div>
@@ -1757,7 +1757,7 @@ export default function OutletBarangMasukPage() {
                   Total Transaksi
                 </p>
 
-                <p className="mt-2 text-2xl font-black text-[#18352D]">
+                <p className="mt-2 text-2xl font-black text-[var(--erp-arb-281d30)]">
                   {statistics.total.toLocaleString(
                     "id-ID"
                   )}
@@ -1768,13 +1768,13 @@ export default function OutletBarangMasukPage() {
                 </p>
               </div>
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                 <Boxes size={19} />
               </div>
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          <div className="group relative overflow-hidden rounded-2xl border border-emerald-100 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
             <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-emerald-50 transition-transform group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
@@ -1800,7 +1800,7 @@ export default function OutletBarangMasukPage() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          <div className="group relative overflow-hidden rounded-2xl border border-blue-100 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
             <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-blue-50 transition-transform group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
@@ -1826,7 +1826,7 @@ export default function OutletBarangMasukPage() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-red-100 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          <div className="group relative overflow-hidden rounded-2xl border border-red-100 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
             <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-red-50 transition-transform group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
@@ -1855,15 +1855,15 @@ export default function OutletBarangMasukPage() {
 
         {/* FILTER */}
         {hasPeriodFilterRole && (
-          <section className="mb-6 overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
-            <div className="flex flex-col gap-3 border-b border-[#E8EEEB] px-5 py-4 md:flex-row md:items-center md:justify-between">
+          <section className="mb-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
+            <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-ebe9ed)] px-5 py-4 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <SlidersHorizontal size={17} />
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-black text-[#18352D]">
+                  <h2 className="text-sm font-black text-[var(--erp-arb-281d30)]">
                     Filter Data
                   </h2>
 
@@ -1880,7 +1880,7 @@ export default function OutletBarangMasukPage() {
                 onClick={
                   resetFilter
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-slate-500 transition hover:bg-[#F4F7F5] hover:text-[#35564C]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-slate-500 transition hover:bg-[var(--erp-panel-tone-f6f5f6)] hover:text-[var(--erp-arb-473b50)]"
               >
                 <RotateCcw size={13} />
                 Reset ke Bulan Berjalan
@@ -1911,7 +1911,7 @@ export default function OutletBarangMasukPage() {
                         e.target.value
                       )
                     }
-                    className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] px-4 py-3 text-sm font-semibold text-[#35564C] outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] px-4 py-3 text-sm font-semibold text-[var(--erp-arb-473b50)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
                     <option value="ALL">
                       Semua Outlet
@@ -1979,7 +1979,7 @@ export default function OutletBarangMasukPage() {
                 <div className="relative">
                   <CalendarDays
                     size={16}
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#497F70]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   <select
@@ -2020,7 +2020,7 @@ export default function OutletBarangMasukPage() {
                         range.to
                       );
                     }}
-                    className="w-full appearance-none rounded-xl border border-[#BFD8CE] bg-[#EAF3EF] py-3 pl-10 pr-10 text-sm font-bold text-[#35564C] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full appearance-none rounded-xl border border-[#BFD8CE] bg-[var(--erp-panel-tone-efedf0)] py-3 pl-10 pr-10 text-sm font-bold text-[var(--erp-arb-473b50)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
                     {monthOptions.map(
                       (month) => (
@@ -2044,7 +2044,7 @@ export default function OutletBarangMasukPage() {
 
                   <ChevronDown
                     size={16}
-                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#497F70]"
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]"
                   />
                 </div>
 
@@ -2067,7 +2067,7 @@ export default function OutletBarangMasukPage() {
                     size={16}
                     className={`pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 ${
                       customDateMode
-                        ? "text-[#497F70]"
+                        ? "text-[var(--erp-legacy-7a4e73)]"
                         : "text-slate-300"
                     }`}
                   />
@@ -2097,8 +2097,8 @@ export default function OutletBarangMasukPage() {
                     }}
                     className={`w-full rounded-xl border py-3 pl-10 pr-4 text-sm font-semibold outline-none transition ${
                       customDateMode
-                        ? "border-[#D5E5DC] bg-[#FAFCFB] text-[#35564C] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
-                        : "cursor-not-allowed border-[#E5ECE8] bg-slate-50 text-slate-400"
+                        ? "border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] text-[var(--erp-arb-473b50)] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
+                        : "cursor-not-allowed border-[var(--erp-tone-e9e7ea)] bg-slate-50 text-slate-400"
                     }`}
                   />
                 </div>
@@ -2116,7 +2116,7 @@ export default function OutletBarangMasukPage() {
                     size={16}
                     className={`pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 ${
                       customDateMode
-                        ? "text-[#497F70]"
+                        ? "text-[var(--erp-legacy-7a4e73)]"
                         : "text-slate-300"
                     }`}
                   />
@@ -2146,16 +2146,16 @@ export default function OutletBarangMasukPage() {
                     }}
                     className={`w-full rounded-xl border py-3 pl-10 pr-4 text-sm font-semibold outline-none transition ${
                       customDateMode
-                        ? "border-[#D5E5DC] bg-[#FAFCFB] text-[#35564C] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
-                        : "cursor-not-allowed border-[#E5ECE8] bg-slate-50 text-slate-400"
+                        ? "border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] text-[var(--erp-arb-473b50)] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
+                        : "cursor-not-allowed border-[var(--erp-tone-e9e7ea)] bg-slate-50 text-slate-400"
                     }`}
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 border-t border-[#E8EEEB] bg-[#FAFCFB] px-5 py-3">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#EAF3EF] px-2.5 py-1.5 text-[10px] font-black text-[#497F70]">
+            <div className="flex flex-wrap items-center gap-2 border-t border-[var(--erp-tone-ebe9ed)] bg-[#FBFBFB] px-5 py-3">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1.5 text-[10px] font-black text-[var(--erp-legacy-7a4e73)]">
                 <CalendarDays size={11} />
 
                 {customDateMode
@@ -2194,16 +2194,16 @@ export default function OutletBarangMasukPage() {
         )}
 
         {/* MAIN */}
-        <section className="overflow-hidden rounded-[24px] border border-[#DDE9E4] bg-white shadow-[0_10px_35px_rgba(24,53,45,0.05)]">
+        <section className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_10px_35px_rgba(24,53,45,0.05)]">
 
           {/* TOOLBAR */}
-          <div className="border-b border-[#E8EEEB] p-5 md:p-6">
+          <div className="border-b border-[var(--erp-tone-ebe9ed)] p-5 md:p-6">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <div className="h-2 w-2 rounded-full bg-[#497F70]" />
+                  <div className="h-2 w-2 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
-                  <h2 className="text-base font-black text-[#18352D]">
+                  <h2 className="text-base font-black text-[var(--erp-arb-281d30)]">
                     Daftar Penerimaan
                   </h2>
                 </div>
@@ -2234,7 +2234,7 @@ export default function OutletBarangMasukPage() {
                       )
                     }
                     placeholder="Cari transaksi, outlet, supplier..."
-                    className="w-full rounded-xl border border-[#D5E5DC] bg-[#FAFCFB] py-3 pl-10 pr-10 text-sm font-medium text-[#35564C] outline-none transition placeholder:text-slate-400 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] py-3 pl-10 pr-10 text-sm font-medium text-[var(--erp-arb-473b50)] outline-none transition placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                   {search && (
@@ -2251,7 +2251,7 @@ export default function OutletBarangMasukPage() {
                 </div>
 
                 {/* SOURCE */}
-                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 rounded-2xl border border-[#DDE9E4] bg-[#F8FBF9] p-1.5 xl:flex-none">
+                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] p-1.5 xl:flex-none">
 
                   <button
                     type="button"
@@ -2263,14 +2263,14 @@ export default function OutletBarangMasukPage() {
                     className={`group inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-black transition-all ${
                       selectedSource ===
                       "ALL"
-                        ? "bg-white text-[#18352D] shadow-[0_4px_14px_rgba(24,53,45,0.10)] ring-1 ring-inset ring-[#D5E5DC]"
-                        : "text-slate-500 hover:bg-white/80 hover:text-[#35564C]"
+                        ? "bg-card text-[var(--erp-arb-281d30)] shadow-[0_4px_14px_rgba(24,53,45,0.10)] ring-1 ring-inset ring-[var(--erp-tone-ddd9e1)]"
+                        : "text-slate-500 hover:bg-white/80 hover:text-[var(--erp-arb-473b50)]"
                     }`}
                   >
                     <span className={`flex h-6 w-6 items-center justify-center rounded-lg ${
                       selectedSource ===
                       "ALL"
-                        ? "bg-[#EAF3EF] text-[#497F70]"
+                        ? "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]"
                         : "bg-slate-100 text-slate-400"
                     }`}>
                       <Boxes size={13} />
@@ -2280,7 +2280,7 @@ export default function OutletBarangMasukPage() {
 
                     {selectedSource ===
                       "ALL" && (
-                      <span className="rounded-full bg-[#497F70] px-1.5 py-0.5 text-[9px] font-black text-white">
+                      <span className="rounded-full bg-[var(--erp-tone-7a4e73)] px-1.5 py-0.5 text-[9px] font-black text-white">
                         {data.length.toLocaleString(
                           "id-ID"
                         )}
@@ -2432,8 +2432,8 @@ export default function OutletBarangMasukPage() {
                     className={`inline-flex h-[46px] min-w-[150px] items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold transition-all ${
                       selectedStatus !==
                       "ALL"
-                        ? "border-[#AFCFC2] bg-[#EAF3EF] text-[#35564C] shadow-sm"
-                        : "border-[#D5E5DC] bg-[#FAFCFB] text-[#35564C] hover:border-[#BFD6CC] hover:bg-white"
+                        ? "border-[#AFCFC2] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-arb-473b50)] shadow-sm"
+                        : "border-[var(--erp-tone-ddd9e1)] bg-[#FBFBFB] text-[var(--erp-arb-473b50)] hover:border-[#BFD6CC] hover:bg-white"
                     }`}
                   >
                     <CheckCircle2 size={16} />
@@ -2458,14 +2458,14 @@ export default function OutletBarangMasukPage() {
 
                     {selectedStatus !==
                       "ALL" && (
-                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#497F70] px-1 text-[10px] font-black text-white">
+                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--erp-tone-7a4e73)] px-1 text-[10px] font-black text-white">
                         1
                       </span>
                     )}
                   </button>
 
                   {statusMenuOpen && (
-                    <div className="absolute right-0 z-50 mt-2 w-[220px] overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-1.5 shadow-[0_15px_45px_rgba(24,53,45,0.15)]">
+                    <div className="absolute right-0 z-50 mt-2 w-[220px] overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-1.5 shadow-[0_15px_45px_rgba(24,53,45,0.15)]">
                       <div className="px-3 pb-2 pt-2">
                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
                           Filter Status
@@ -2527,8 +2527,8 @@ export default function OutletBarangMasukPage() {
                             className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-bold transition ${
                               selectedStatus ===
                               value
-                                ? "bg-[#EAF3EF] text-[#35564C]"
-                                : "text-slate-600 hover:bg-[#F4F7F5]"
+                                ? "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-arb-473b50)]"
+                                : "text-slate-600 hover:bg-[var(--erp-panel-tone-f6f5f6)]"
                             }`}
                           >
                             <span className="flex items-center gap-2">
@@ -2542,7 +2542,7 @@ export default function OutletBarangMasukPage() {
                               value && (
                               <Check
                                 size={15}
-                                className="text-[#497F70]"
+                                className="text-[var(--erp-legacy-7a4e73)]"
                               />
                             )}
                           </button>
@@ -2552,8 +2552,8 @@ export default function OutletBarangMasukPage() {
                   )}
                 </div>
 
-                <div className="rounded-xl bg-[#F4F7F5] px-4 py-3 text-xs font-semibold text-slate-500">
-                  <span className="font-black text-[#35564C]">
+                <div className="rounded-xl bg-[var(--erp-panel-tone-f6f5f6)] px-4 py-3 text-xs font-semibold text-slate-500">
+                  <span className="font-black text-[var(--erp-arb-473b50)]">
                     {filteredData.length.toLocaleString(
                       "id-ID"
                     )}
@@ -2571,7 +2571,7 @@ export default function OutletBarangMasukPage() {
                 </span>
 
                 {search && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#EAF3EF] px-2.5 py-1.5 text-[11px] font-bold text-[#497F70]">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--erp-legacy-7a4e73)]">
                     Search: {search}
                   </span>
                 )}
@@ -2641,7 +2641,7 @@ export default function OutletBarangMasukPage() {
 
                 {!customDateMode &&
                   selectedMonth && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#EAF3EF] px-2.5 py-1.5 text-[11px] font-bold text-[#497F70]">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--erp-legacy-7a4e73)]">
                     <CalendarDays size={11} />
                     Bulan:{" "}
                     {monthOptions.find(
@@ -2676,7 +2676,7 @@ export default function OutletBarangMasukPage() {
           <div className="overflow-x-auto">
             <table className="min-w-[1250px] w-full text-sm">
               <thead>
-                <tr className="border-b border-[#E4EBE7] bg-[#F7F9F8]">
+                <tr className="border-b border-[var(--erp-tone-e8e6e9)] bg-[var(--erp-panel-tone-f8f7f9)]">
                   <th className="px-5 py-4 text-left text-[10px] font-black uppercase tracking-wider text-slate-400">
                     #
                   </th>
@@ -2718,13 +2718,13 @@ export default function OutletBarangMasukPage() {
                       className="px-5 py-20"
                     >
                       <div className="flex flex-col items-center justify-center">
-                        <div className="relative mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70]">
+                        <div className="relative mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                           <PackageCheck size={28} />
 
-                          <div className="absolute inset-0 animate-ping rounded-2xl border border-[#497F70]/20" />
+                          <div className="absolute inset-0 animate-ping rounded-2xl border border-[var(--erp-tone-7a4e73)]/20" />
                         </div>
 
-                        <p className="font-bold text-[#35564C]">
+                        <p className="font-bold text-[var(--erp-arb-473b50)]">
                           Memuat data penerimaan
                         </p>
 
@@ -2746,11 +2746,11 @@ export default function OutletBarangMasukPage() {
                       className="px-5 py-20"
                     >
                       <div className="flex flex-col items-center justify-center">
-                        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70]">
+                        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                           <PackageCheck size={29} />
                         </div>
 
-                        <p className="font-black text-[#35564C]">
+                        <p className="font-black text-[var(--erp-arb-473b50)]">
                           Tidak ada transaksi
                         </p>
 
@@ -2766,7 +2766,7 @@ export default function OutletBarangMasukPage() {
                             onClick={
                               resetFilter
                             }
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#497F70] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#3E6F62]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--erp-tone-584766)]"
                           >
                             <RotateCcw size={14} />
                             Kembali ke Bulan Berjalan
@@ -2831,7 +2831,7 @@ export default function OutletBarangMasukPage() {
                               ? "border-red-100 bg-red-50/20 hover:bg-red-50/50"
                               : isTransfer
                                 ? "border-blue-50 bg-blue-50/[0.18] hover:bg-blue-50/50"
-                                : "border-[#EDF2EF] hover:bg-[#FAFCFB]"
+                                : "border-[var(--erp-tone-f0eef1)] hover:bg-[#FBFBFB]"
                           }`}
                         >
                           <td className="px-5 py-5 align-top">
@@ -2843,7 +2843,7 @@ export default function OutletBarangMasukPage() {
                           <td className="px-5 py-5 align-top">
                             <div className="flex flex-col items-start gap-2">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-black tracking-tight text-[#18352D]">
+                                <span className="font-black tracking-tight text-[var(--erp-arb-281d30)]">
                                   {item.nomor}
                                 </span>
 
@@ -2902,12 +2902,12 @@ export default function OutletBarangMasukPage() {
 
                           <td className="px-5 py-5 align-top">
                             <div className="flex items-start gap-2">
-                              <div className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                              <div className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                                 <MapPin size={14} />
                               </div>
 
                               <div>
-                                <div className="font-black text-[#18352D]">
+                                <div className="font-black text-[var(--erp-arb-281d30)]">
                                   {
                                     destinationOutlet?.name ||
                                     "-"
@@ -2926,7 +2926,7 @@ export default function OutletBarangMasukPage() {
 
                           <td className="px-5 py-5 text-center align-top">
                             <div className="inline-flex min-w-[70px] flex-col items-center rounded-xl bg-slate-50 px-3 py-2">
-                              <span className="text-base font-black text-[#18352D]">
+                              <span className="text-base font-black text-[var(--erp-arb-281d30)]">
                                 {totalItem.toLocaleString(
                                   "id-ID"
                                 )}
@@ -2954,7 +2954,7 @@ export default function OutletBarangMasukPage() {
                           <td className="px-5 py-5 align-top">
                             <div className="min-w-[120px]">
                               <div className="mb-2 flex items-center justify-between">
-                                <span className="text-xs font-black text-[#497F70]">
+                                <span className="text-xs font-black text-[var(--erp-legacy-7a4e73)]">
                                   {totalReceived.toLocaleString(
                                     "id-ID"
                                   )}
@@ -2976,7 +2976,7 @@ export default function OutletBarangMasukPage() {
                                       ? "bg-emerald-500"
                                       : progress >
                                           0
-                                        ? "bg-[#497F70]"
+                                        ? "bg-[var(--erp-tone-7a4e73)]"
                                         : "bg-slate-200"
                                   }`}
                                   style={{
@@ -3023,7 +3023,7 @@ export default function OutletBarangMasukPage() {
                               className={`group/button inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-black transition-all ${
                                 hasVoid
                                   ? "bg-red-50 text-red-600 ring-1 ring-inset ring-red-200 hover:bg-red-100"
-                                  : "bg-[#EAF3EF] text-[#497F70] ring-1 ring-inset ring-[#CFE2D9] hover:bg-[#DCEDE5]"
+                                  : "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] ring-1 ring-inset ring-[var(--erp-tone-d9d4dd)] hover:bg-[var(--erp-panel-tone-e5e1e8)]"
                               }`}
                               title={
                                 hasVoid
@@ -3056,21 +3056,21 @@ export default function OutletBarangMasukPage() {
           {!loading &&
             filteredData.length >
               0 && (
-              <div className="flex flex-col gap-3 border-t border-[#E8EEEB] bg-[#FAFCFB] px-5 py-4 md:flex-row md:items-center md:justify-between">
+              <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-ebe9ed)] bg-[#FBFBFB] px-5 py-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-2 text-xs text-slate-400">
                   <PackageCheck
                     size={14}
-                    className="text-[#497F70]"
+                    className="text-[var(--erp-legacy-7a4e73)]"
                   />
 
                   Menampilkan{" "}
-                  <span className="font-black text-[#35564C]">
+                  <span className="font-black text-[var(--erp-arb-473b50)]">
                     {filteredData.length.toLocaleString(
                       "id-ID"
                     )}
                   </span>{" "}
                   dari{" "}
-                  <span className="font-black text-[#35564C]">
+                  <span className="font-black text-[var(--erp-arb-473b50)]">
                     {data.length.toLocaleString(
                       "id-ID"
                     )}

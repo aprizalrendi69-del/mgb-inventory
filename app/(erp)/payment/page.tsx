@@ -2677,7 +2677,7 @@ export default function PaymentPage() {
           PREMIUM HERO
       =================================================== */}
 
-      <section className="relative overflow-hidden border-b border-[#D9E7F4] bg-white">
+      <section className="relative overflow-hidden border-b border-[#D9E7F4] bg-card">
 
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(73,127,112,0.10),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(24,53,45,0.05),transparent_35%)]" />
 
@@ -2713,7 +2713,7 @@ export default function PaymentPage() {
 
                 <div className="flex flex-wrap items-center gap-2">
 
-                  <span className="rounded-full border border-[#C8DDF0] bg-[#F0F7F3] px-2.5 py-1 text-[9px] font-extrabold tracking-[0.16em] text-[#00529C]">
+                  <span className="rounded-full border border-[#C8DDF0] bg-[var(--erp-panel-tone-f4f2f5)] px-2.5 py-1 text-[9px] font-extrabold tracking-[0.16em] text-[#00529C]">
                     FINANCE
                   </span>
 
@@ -2732,7 +2732,7 @@ export default function PaymentPage() {
                   Pembayaran Supplier
                 </h1>
 
-                <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[#71817B]">
+                <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[#7F737D]">
                   Kelola pembayaran supplier,
                   invoice, outstanding,
                   dan histori transaksi
@@ -2779,7 +2779,7 @@ export default function PaymentPage() {
                   loading ||
                   loadingPayables
                 }
-                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-[#D5E3F0] bg-white px-4 py-3 text-xs font-bold text-[#52645D] shadow-sm transition hover:-translate-y-0.5 hover:border-[#A9C8E6] hover:bg-[#F6FAFE] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-[#D5E3F0] bg-card px-4 py-3 text-xs font-bold text-[#625460] shadow-sm transition hover:-translate-y-0.5 hover:border-[#A9C8E6] hover:bg-[#F6FAFE] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RefreshCw
                   size={16}
@@ -2808,7 +2808,7 @@ export default function PaymentPage() {
                 type="button"
                 onClick={() => void copyBulkSupplierWhatsAppMessage(filteredPayments)}
                 disabled={filteredPaidReceiptDocuments.length === 0}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-xs font-extrabold shadow-sm transition disabled:cursor-not-allowed disabled:opacity-40 ${copiedBulkMessageKey === "ALL_FILTERED" ? "border-emerald-300 bg-emerald-100 text-emerald-800" : "border-[#D6E4DE] bg-white text-[#176B45] hover:bg-[#F1F8F3]"}`}
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-xs font-extrabold shadow-sm transition disabled:cursor-not-allowed disabled:opacity-40 ${copiedBulkMessageKey === "ALL_FILTERED" ? "border-emerald-300 bg-emerald-100 text-emerald-800" : "border-[var(--erp-tone-ddd9e1)] bg-card text-[#433151] hover:bg-[var(--erp-panel-tone-f5f3f6)]"}`}
                 title="Salin pesan WhatsApp semua invoice lunas pada hasil filter"
               >
                 <FileText size={15} />
@@ -2819,7 +2819,7 @@ export default function PaymentPage() {
                 type="button"
                 onClick={() => downloadPaidReceipts(enrichedPayments, "ALL")}
                 disabled={allPaidReceiptDocuments.length === 0}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#C8DDF0] bg-white px-4 py-3 text-xs font-extrabold text-[#00529C] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#F0F7FC] disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#C8DDF0] bg-card px-4 py-3 text-xs font-extrabold text-[#00529C] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#F0F7FC] disabled:cursor-not-allowed disabled:opacity-40"
                 title="Unduh semua struk invoice yang sudah lunas"
               >
                 <Download size={15} />
@@ -2855,7 +2855,7 @@ export default function PaymentPage() {
         ================================================= */}
 
         {isOutletAdmin && (
-          <div className="overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-violet-200 bg-card shadow-sm">
 
             <div className="flex items-start gap-4 bg-gradient-to-r from-violet-50 via-white to-white px-5 py-4">
 
@@ -2872,7 +2872,7 @@ export default function PaymentPage() {
                   </p>
 
                   {user?.outletId && (
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[9px] font-extrabold text-violet-600 ring-1 ring-violet-200">
+                    <span className="rounded-full bg-card px-2.5 py-1 text-[9px] font-extrabold text-violet-600 ring-1 ring-violet-200">
                       OUTLET #{user.outletId}
                     </span>
                   )}
@@ -2901,7 +2901,7 @@ export default function PaymentPage() {
 
           {/* TOTAL PAYMENT */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#D9E7F4] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#D9E7F4] bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
 
             <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-[#00529C]/5 blur-2xl transition group-hover:bg-[#00529C]/10" />
 
@@ -2941,7 +2941,7 @@ export default function PaymentPage() {
 
           {/* TRANSACTIONS */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#D9E7F4] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#D9E7F4] bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
 
             <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-blue-500/5 blur-2xl" />
 
@@ -2977,7 +2977,7 @@ export default function PaymentPage() {
 
           {/* PAID */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#D9E7F4] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#D9E7F4] bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
 
             <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-emerald-500/5 blur-2xl" />
 
@@ -3013,7 +3013,7 @@ export default function PaymentPage() {
 
           {/* PARTIAL */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#D9E7F4] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#D9E7F4] bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
 
             <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-amber-500/5 blur-2xl" />
 
@@ -3049,7 +3049,7 @@ export default function PaymentPage() {
 
           {/* OUTSTANDING */}
 
-          <div className="group relative overflow-hidden rounded-2xl border border-red-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+          <div className="group relative overflow-hidden rounded-2xl border border-red-100 bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
 
             <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-red-500/5 blur-2xl" />
 
@@ -3089,7 +3089,7 @@ export default function PaymentPage() {
             MAIN PAYMENT PANEL
         ================================================= */}
 
-        <section className="overflow-hidden rounded-3xl border border-[#D9E7F4] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-[#D9E7F4] bg-card shadow-sm">
 
           {/* PANEL HEADER */}
 
@@ -3139,7 +3139,7 @@ export default function PaymentPage() {
 
             {/* FILTERS */}
 
-            <div className="mt-5 rounded-2xl border border-[#E0EBF5] bg-[#F9FBFA] p-4">
+            <div className="mt-5 rounded-2xl border border-[#E0EBF5] bg-[var(--erp-panel-tone-faf9fb)] p-4">
 
               <div className="mb-3 flex items-center justify-between">
 
@@ -3196,7 +3196,7 @@ export default function PaymentPage() {
                         )
                       }
                       placeholder="Invoice, supplier, PO, pembayaran..."
-                      className="h-11 w-full rounded-xl border border-[#D6E4DE] bg-white pl-10 pr-3 text-xs font-medium text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                      className="h-11 w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card pl-10 pr-3 text-xs font-medium text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                     />
 
                   </div>
@@ -3230,7 +3230,7 @@ export default function PaymentPage() {
                       disabled={
                         isOutletAdmin
                       }
-                      className="h-11 w-full appearance-none rounded-xl border border-[#D6E4DE] bg-white pl-10 pr-9 text-xs font-semibold text-gray-700 outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10 disabled:cursor-not-allowed disabled:bg-[#F1F4F2] disabled:text-gray-500"
+                      className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card pl-10 pr-9 text-xs font-semibold text-gray-700 outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10 disabled:cursor-not-allowed disabled:bg-[var(--erp-panel-tone-f3f2f3)] disabled:text-gray-500"
                     >
 
                       {!isOutletAdmin && (
@@ -3288,7 +3288,7 @@ export default function PaymentPage() {
                           e.target.value
                         )
                       }
-                      className="h-11 w-full appearance-none rounded-xl border border-[#D6E4DE] bg-white px-3 pr-9 text-xs font-semibold text-gray-700 outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                      className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3 pr-9 text-xs font-semibold text-gray-700 outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                     >
 
                       <option value="ALL">
@@ -3337,7 +3337,7 @@ export default function PaymentPage() {
                           e.target.value
                         )
                       }
-                      className="h-11 w-full appearance-none rounded-xl border border-[#D6E4DE] bg-white px-3 pr-9 text-xs font-semibold text-gray-700 outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                      className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3 pr-9 text-xs font-semibold text-gray-700 outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                     >
 
                       <option value="ALL">
@@ -3404,7 +3404,7 @@ export default function PaymentPage() {
                           e.target.value
                         )
                       }
-                      className="h-11 w-full rounded-xl border border-[#D6E4DE] bg-white pl-9 pr-3 text-xs font-medium text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                      className="h-11 w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card pl-9 pr-3 text-xs font-medium text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                     />
 
                   </div>
@@ -3436,7 +3436,7 @@ export default function PaymentPage() {
                           e.target.value
                         )
                       }
-                      className="h-11 w-full rounded-xl border border-[#D6E4DE] bg-white pl-9 pr-3 text-xs font-medium text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                      className="h-11 w-full rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card pl-9 pr-3 text-xs font-medium text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                     />
 
                   </div>
@@ -3497,7 +3497,7 @@ export default function PaymentPage() {
 
               <thead>
 
-                <tr className="border-b border-[#E4ECE8] bg-[#F5F9FD]">
+                <tr className="border-b border-[var(--erp-tone-e8e6ea)] bg-[#F5F9FD]">
 
                   <th className="w-14 px-5 py-4 text-left text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#73867E]">
                     No
@@ -3624,7 +3624,7 @@ export default function PaymentPage() {
                             onClick={
                               resetFilter
                             }
-                            className="mt-4 rounded-xl border border-[#D1E1F0] bg-white px-4 py-2.5 text-xs font-extrabold text-[#00529C] shadow-sm transition hover:bg-[#F5F8F6]"
+                            className="mt-4 rounded-xl border border-[#D1E1F0] bg-card px-4 py-2.5 text-xs font-extrabold text-[#00529C] shadow-sm transition hover:bg-[var(--erp-panel-tone-f7f6f7)]"
                           >
                             Bersihkan Filter
                           </button>
@@ -3701,7 +3701,7 @@ export default function PaymentPage() {
                           key={
                             payment.id
                           }
-                          className="group border-b border-[#EDF2EF] transition hover:bg-[#FBFDFC]"
+                          className="group border-b border-[var(--erp-tone-f0eef1)] transition hover:bg-[#FCFCFC]"
                         >
 
                           {/* NO */}
@@ -3759,7 +3759,7 @@ export default function PaymentPage() {
                                     className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[8px] font-extrabold tracking-[0.12em] ${
                                       scope ===
                                       "PUSAT"
-                                        ? "border-[#C9DED5] bg-[#E8F2FB] text-[#00529C]"
+                                        ? "border-[var(--erp-tone-d4ced9)] bg-[#E8F2FB] text-[#00529C]"
                                         : scope ===
                                           "OUTLET"
                                         ? "border-blue-200 bg-blue-50 text-blue-700"
@@ -3793,7 +3793,7 @@ export default function PaymentPage() {
                                 </div>
 
                                 {payment.referenceNumber && (
-                                  <div className="mt-2 inline-flex rounded-lg bg-[#F5F8F6] px-2.5 py-1.5 text-[9px] font-medium text-gray-500">
+                                  <div className="mt-2 inline-flex rounded-lg bg-[var(--erp-panel-tone-f7f6f7)] px-2.5 py-1.5 text-[9px] font-medium text-gray-500">
                                     Ref:{" "}
                                     {
                                       payment.referenceNumber
@@ -3815,7 +3815,7 @@ export default function PaymentPage() {
 
                               {hasInvoice ? (
 
-                                <div className="rounded-xl border border-[#DDE9E4] bg-[#F6FAFE] p-3">
+                                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[#F6FAFE] p-3">
 
                                   <div className="flex items-start gap-2.5">
 
@@ -3929,7 +3929,7 @@ export default function PaymentPage() {
 
                                 <div>
 
-                                  <span className="inline-flex rounded-full border border-[#C9DED5] bg-[#E8F2FB] px-2.5 py-1 text-[8px] font-extrabold tracking-wider text-[#00529C]">
+                                  <span className="inline-flex rounded-full border border-[var(--erp-tone-d4ced9)] bg-[#E8F2FB] px-2.5 py-1 text-[8px] font-extrabold tracking-wider text-[#00529C]">
                                     PUSAT
                                   </span>
 
@@ -4187,7 +4187,7 @@ export default function PaymentPage() {
                                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[9px] font-extrabold shadow-sm transition hover:-translate-y-0.5 ${
                                     copiedMessageId === payment.id
                                       ? "border-emerald-300 bg-emerald-100 text-emerald-800"
-                                      : "border-[#CDE3D5] bg-[#F1F8F3] text-[#176B45] hover:bg-[#E4F2E8]"
+                                      : "border-[var(--erp-tone-d9d3dd)] bg-[var(--erp-panel-tone-f5f3f6)] text-[#433151] hover:bg-[var(--erp-panel-tone-ebe9ed)]"
                                   }`}
                                   title="Salin pesan konfirmasi pembayaran untuk WhatsApp"
                                 >
@@ -4262,7 +4262,7 @@ export default function PaymentPage() {
           </div>
 
           {filteredPayments.length > PAYMENT_PAGE_SIZE && (
-            <div className="flex flex-col gap-3 border-t border-[#E4ECE8] bg-[#FBFDFC] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-e8e6ea)] bg-[#FCFCFC] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[11px] font-medium text-gray-500">
                 Menampilkan{" "}
                 <span className="font-extrabold text-gray-700">
@@ -4284,12 +4284,12 @@ export default function PaymentPage() {
                   type="button"
                   onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
                   disabled={currentPage <= 1}
-                  className="rounded-xl border border-[#D6E4DE] bg-white px-3.5 py-2 text-[11px] font-bold text-gray-600 transition hover:bg-[#F2F8F4] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3.5 py-2 text-[11px] font-bold text-gray-600 transition hover:bg-[var(--erp-panel-tone-f5f4f6)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Sebelumnya
                 </button>
 
-                <span className="min-w-[92px] text-center text-[11px] font-extrabold text-[#176B45]">
+                <span className="min-w-[92px] text-center text-[11px] font-extrabold text-[#433151]">
                   Halaman {currentPage} / {totalPages}
                 </span>
 
@@ -4297,7 +4297,7 @@ export default function PaymentPage() {
                   type="button"
                   onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
                   disabled={currentPage >= totalPages}
-                  className="rounded-xl border border-[#D6E4DE] bg-white px-3.5 py-2 text-[11px] font-bold text-gray-600 transition hover:bg-[#F2F8F4] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-xl border border-[var(--erp-tone-ddd9e1)] bg-card px-3.5 py-2 text-[11px] font-bold text-gray-600 transition hover:bg-[var(--erp-panel-tone-f5f4f6)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Berikutnya
                 </button>
@@ -4316,9 +4316,9 @@ export default function PaymentPage() {
       {showPayment &&
         canPay && (
 
-          <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#071713]/55 p-4 backdrop-blur-md">
+          <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[var(--erp-tone-0f0b13)]/55 p-4 backdrop-blur-md">
 
-            <div className="relative flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-white/60 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.25)]">
+            <div className="relative flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-white/60 bg-card shadow-[0_30px_100px_rgba(0,0,0,0.25)]">
 
               {/* MODAL TOP ACCENT */}
 
@@ -4461,7 +4461,7 @@ export default function PaymentPage() {
                               ? "Memuat invoice..."
                               : "Ketik invoice, nomor PO, nomor payable, atau supplier..."
                           }
-                          className="h-14 w-full rounded-xl border border-[#D1E1F0] bg-[#FAFCFB] py-3 pl-10 pr-11 text-xs font-semibold text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10 disabled:bg-gray-100"
+                          className="h-14 w-full rounded-xl border border-[#D1E1F0] bg-[#FBFBFB] py-3 pl-10 pr-11 text-xs font-semibold text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10 disabled:bg-gray-100"
                         />
 
                         <button
@@ -4510,7 +4510,7 @@ export default function PaymentPage() {
                             }
                           />
 
-                          <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-20 overflow-hidden rounded-2xl border border-[#D1E1F0] bg-white shadow-[0_20px_60px_rgba(0,59,115,0.16)]">
+                          <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-20 overflow-hidden rounded-2xl border border-[#D1E1F0] bg-card shadow-[0_20px_60px_rgba(0,59,115,0.16)]">
 
                             <div className="border-b border-[#E4EDF5] bg-[#F8FBFE] p-3">
 
@@ -4539,7 +4539,7 @@ export default function PaymentPage() {
                                     paymentPayableScope ===
                                     "ALL"
                                       ? "border-[#00529C] bg-[#E8F2FB] text-[#00529C] shadow-sm"
-                                      : "border-[#D7E5F0] bg-white text-gray-500 hover:border-[#A9C8E6] hover:text-[#00529C]"
+                                      : "border-[#D7E5F0] bg-card text-gray-500 hover:border-[#A9C8E6] hover:text-[#00529C]"
                                   }`}
                                 >
                                   Semua
@@ -4556,7 +4556,7 @@ export default function PaymentPage() {
                                     paymentPayableScope ===
                                     "PUSAT"
                                       ? "border-[#00529C] bg-[#E8F2FB] text-[#00529C] shadow-sm"
-                                      : "border-[#D7E5F0] bg-white text-gray-500 hover:border-[#A9C8E6] hover:text-[#00529C]"
+                                      : "border-[#D7E5F0] bg-card text-gray-500 hover:border-[#A9C8E6] hover:text-[#00529C]"
                                   }`}
                                 >
                                   <Landmark size={11} />
@@ -4574,7 +4574,7 @@ export default function PaymentPage() {
                                     paymentPayableScope ===
                                     "OUTLET"
                                       ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm"
-                                      : "border-[#D7E5F0] bg-white text-gray-500 hover:border-blue-200 hover:text-blue-700"
+                                      : "border-[#D7E5F0] bg-card text-gray-500 hover:border-blue-200 hover:text-blue-700"
                                   }`}
                                 >
                                   <Building2 size={11} />
@@ -4674,7 +4674,7 @@ export default function PaymentPage() {
                                           }
                                           className={`w-full rounded-xl border px-3.5 py-3 text-left transition ${
                                             isSelected
-                                              ? "border-[#8CB5A6] bg-[#F0F7F3] shadow-sm"
+                                              ? "border-[#8CB5A6] bg-[var(--erp-panel-tone-f4f2f5)] shadow-sm"
                                               : "border-transparent hover:border-[#D9E7F4] hover:bg-[#F7FAFC]"
                                           }`}
                                         >
@@ -4813,9 +4813,9 @@ export default function PaymentPage() {
                         : "LAINNYA";
 
                     return (
-                      <div className="overflow-hidden rounded-2xl border border-[#D9E7F4] bg-gradient-to-br from-[#F4F9F6] via-white to-white">
+                      <div className="overflow-hidden rounded-2xl border border-[#D9E7F4] bg-gradient-to-br from-[var(--erp-tone-f7f5f8)] via-white to-white">
 
-                        <div className="border-b border-[#E4ECE8] px-5 py-4">
+                        <div className="border-b border-[var(--erp-tone-e8e6ea)] px-5 py-4">
 
                           <div className="flex items-start justify-between gap-4">
 
@@ -4836,7 +4836,7 @@ export default function PaymentPage() {
                                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[8px] font-extrabold tracking-wide ${
                                     selectedScope ===
                                     "PUSAT"
-                                      ? "border-[#C9DED5] bg-[#E8F2FB] text-[#00529C]"
+                                      ? "border-[var(--erp-tone-d4ced9)] bg-[#E8F2FB] text-[#00529C]"
                                       : selectedScope ===
                                         "OUTLET"
                                       ? "border-blue-200 bg-blue-50 text-blue-700"
@@ -5062,7 +5062,7 @@ export default function PaymentPage() {
                         disabled={
                           savingPayment
                         }
-                        className="h-14 w-full rounded-xl border border-[#D1E1F0] bg-[#FAFCFB] py-3 pl-12 pr-4 text-lg font-black tracking-tight text-[#003B73] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                        className="h-14 w-full rounded-xl border border-[#D1E1F0] bg-[#FBFBFB] py-3 pl-12 pr-4 text-lg font-black tracking-tight text-[#003B73] outline-none transition focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                       />
 
                     </div>
@@ -5108,7 +5108,7 @@ export default function PaymentPage() {
                         disabled={
                           savingPayment
                         }
-                        className="h-12 w-full appearance-none rounded-xl border border-[#D1E1F0] bg-[#FAFCFB] px-4 pr-10 text-xs font-bold text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                        className="h-12 w-full appearance-none rounded-xl border border-[#D1E1F0] bg-[#FBFBFB] px-4 pr-10 text-xs font-bold text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                       >
 
                         <option value="TRANSFER">
@@ -5168,7 +5168,7 @@ export default function PaymentPage() {
                         disabled={
                           savingPayment
                         }
-                        className="h-12 w-full rounded-xl border border-[#D1E1F0] bg-[#FAFCFB] px-4 pl-10 text-xs font-semibold text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                        className="h-12 w-full rounded-xl border border-[#D1E1F0] bg-[#FBFBFB] px-4 pl-10 text-xs font-semibold text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                       />
 
                     </div>
@@ -5197,7 +5197,7 @@ export default function PaymentPage() {
                         savingPayment
                       }
                       placeholder="No. transfer / bukti pembayaran"
-                      className="h-12 w-full rounded-xl border border-[#D1E1F0] bg-[#FAFCFB] px-4 text-xs font-medium text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                      className="h-12 w-full rounded-xl border border-[#D1E1F0] bg-[#FBFBFB] px-4 text-xs font-medium text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                     />
 
                   </div>
@@ -5224,7 +5224,7 @@ export default function PaymentPage() {
                       }
                       rows={3}
                       placeholder="Keterangan pembayaran..."
-                      className="w-full resize-none rounded-xl border border-[#D1E1F0] bg-[#FAFCFB] px-4 py-3 text-xs font-medium text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
+                      className="w-full resize-none rounded-xl border border-[#D1E1F0] bg-[#FBFBFB] px-4 py-3 text-xs font-medium text-gray-700 outline-none focus:border-[#00529C] focus:ring-4 focus:ring-[#00529C]/10"
                     />
 
                   </div>
@@ -5235,7 +5235,7 @@ export default function PaymentPage() {
 
               {/* FOOTER */}
 
-              <div className="flex flex-col-reverse gap-2 border-t border-[#DFEAF4] bg-[#FAFCFB] px-6 py-4 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-2 border-t border-[#DFEAF4] bg-[#FBFBFB] px-6 py-4 sm:flex-row sm:justify-end">
 
                 <button
                   type="button"
@@ -5245,7 +5245,7 @@ export default function PaymentPage() {
                   onClick={
                     closePayment
                   }
-                  className="rounded-xl border border-[#D1E1F0] bg-white px-5 py-3 text-xs font-extrabold text-gray-600 shadow-sm transition hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-xl border border-[#D1E1F0] bg-card px-5 py-3 text-xs font-extrabold text-gray-600 shadow-sm transition hover:bg-gray-50 disabled:opacity-50"
                 >
                   Batal
                 </button>
@@ -5268,7 +5268,7 @@ export default function PaymentPage() {
                   onClick={
                     submitPayment
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#003B73] px-6 py-3 text-xs font-extrabold text-white shadow-lg shadow-[#003B73]/15 transition hover:bg-[#23483E] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#003B73] px-6 py-3 text-xs font-extrabold text-white shadow-lg shadow-[#003B73]/15 transition hover:bg-[var(--erp-tone-372942)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
 
                   {savingPayment && (

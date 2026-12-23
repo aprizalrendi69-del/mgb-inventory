@@ -1063,15 +1063,15 @@ export default function LaporanPurchaseOutletPage() {
   const quickButtonClass = (preset: string) =>
     `inline-flex h-9 items-center justify-center gap-2 rounded-xl border px-4 text-xs font-bold transition ${
       activeDatePreset === preset
-        ? "border-[#18352D] bg-[#18352D] text-white shadow-sm dark:border-emerald-500 dark:bg-emerald-600 dark:text-white"
-        : "border-[#D5E2DC] bg-white text-[#497F70] hover:border-[#497F70] hover:bg-[#EAF3EF] dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4] dark:hover:border-emerald-600 dark:hover:bg-[#1C382A]"
+        ? "border-[var(--erp-tone-281d30)] bg-[var(--erp-tone-281d30)] text-white shadow-sm dark:border-emerald-500 dark:bg-emerald-600 dark:text-white"
+        : "border-[var(--erp-tone-dcd8df)] bg-card text-[var(--erp-legacy-7a4e73)] hover:border-[var(--erp-tone-7a4e73)] hover:bg-[var(--erp-panel-tone-efedf0)] dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[#A9C3B4] dark:hover:border-emerald-600 dark:hover:bg-[var(--erp-tone-2b2133)]"
     }`;
 
   return (
-    <div className="purchase-report min-h-screen bg-[#F5F8F6] px-4 py-5 text-[#18352D] transition-colors duration-200 dark:bg-[#0B1713] dark:text-[#E4F0E9] md:px-6 lg:px-8">
+    <div className="purchase-report min-h-screen bg-[var(--erp-panel-tone-f7f6f7)] px-4 py-5 text-[var(--erp-arb-281d30)] transition-colors duration-200 dark:bg-[var(--erp-tone-110d15)] dark:text-[var(--erp-arb-eae7ed)] md:px-6 lg:px-8">
 
       {/* HERO */}
-      <div className="relative mb-6 overflow-hidden rounded-3xl bg-[#18352D] px-6 py-7 text-white shadow-[0_15px_45px_rgba(24,53,45,0.14)] md:px-8">
+      <div className="relative mb-6 overflow-hidden rounded-3xl bg-[var(--erp-tone-281d30)] px-6 py-7 text-white shadow-[0_15px_45px_rgba(24,53,45,0.14)] md:px-8">
         <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-1/3 h-52 w-52 rounded-full bg-emerald-300/5 blur-3xl" />
 
@@ -1128,7 +1128,7 @@ export default function LaporanPurchaseOutletPage() {
               type="button"
               onClick={downloadPDF}
               disabled={loadingPdf || !filteredData.length}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-[#18352D] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#F4FAF7] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-card px-5 text-sm font-bold text-[var(--erp-arb-281d30)] shadow-lg transition hover:-translate-y-0.5 hover:bg-[var(--erp-panel-tone-f7f6f8)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loadingPdf ? (
                 <RefreshCw size={16} className="animate-spin" />
@@ -1143,7 +1143,7 @@ export default function LaporanPurchaseOutletPage() {
 
       {/* OUTLET ADMIN NOTICE */}
       {isOutletAdmin && userOutlet && (
-        <div className="mb-6 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-white shadow-sm dark:border-blue-900 dark:from-blue-950/50 dark:to-[#14251E]">
+        <div className="mb-6 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-white shadow-sm dark:border-blue-900 dark:from-blue-950/50 dark:to-[var(--erp-tone-1d1722)]">
           <div className="flex items-center gap-4 px-5 py-4">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-900/60 dark:text-blue-300">
               <Building2 size={20} />
@@ -1164,7 +1164,7 @@ export default function LaporanPurchaseOutletPage() {
               </div>
             </div>
 
-            <div className="ml-auto hidden items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-blue-600 shadow-sm dark:bg-blue-950 dark:text-blue-200 md:flex">
+            <div className="ml-auto hidden items-center gap-2 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-blue-600 shadow-sm dark:bg-blue-950 dark:text-blue-200 md:flex">
               <CheckCircle2 size={13} />
               Data Terproteksi
             </div>
@@ -1180,7 +1180,7 @@ export default function LaporanPurchaseOutletPage() {
             value: formatNumber(totalPO),
             note: "Data sesuai filter aktif",
             icon: <ShoppingCart size={20} />,
-            box: "bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300",
+            box: "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/70 dark:text-emerald-300",
           },
           {
             label: "Total Nilai Purchase",
@@ -1206,14 +1206,14 @@ export default function LaporanPurchaseOutletPage() {
         ].map((card) => (
           <div
             key={card.label}
-            className="group relative overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_35px_rgba(24,53,45,0.08)] dark:border-[#263D32] dark:bg-[#14251E]"
+            className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-card p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_35px_rgba(24,53,45,0.08)] dark:border-[var(--erp-tone-322a39)] dark:bg-[var(--erp-tone-1d1722)]"
           >
             <div className="relative flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-[#91A99B]">
                   {card.label}
                 </p>
-                <p className="mt-2 truncate text-2xl font-black tracking-tight text-[#18352D] dark:text-[#E4F0E9]">
+                <p className="mt-2 truncate text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                   {card.value}
                 </p>
                 <p className="mt-1 text-xs text-gray-400 dark:text-[#81978A]">
@@ -1232,22 +1232,22 @@ export default function LaporanPurchaseOutletPage() {
       </div>
 
       {/* FILTER */}
-      <div className="mb-6 overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-[0_8px_30px_rgba(24,53,45,0.04)] dark:border-[#263D32] dark:bg-[#14251E]">
-        <div className="border-b border-[#EDF2EF] px-5 py-4 dark:border-[#263D32] md:px-6">
+      <div className="mb-6 overflow-hidden rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_8px_30px_rgba(24,53,45,0.04)] dark:border-[var(--erp-tone-322a39)] dark:bg-[var(--erp-tone-1d1722)]">
+        <div className="border-b border-[var(--erp-tone-f0eef1)] px-5 py-4 dark:border-[var(--erp-tone-322a39)] md:px-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/70 dark:text-emerald-300">
                 <Filter size={18} />
               </div>
 
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
+                  <h2 className="font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                     Filter Laporan
                   </h2>
 
                   {activeFilterCount > 0 && (
-                    <span className="rounded-full bg-[#18352D] px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="rounded-full bg-[var(--erp-tone-281d30)] px-2 py-0.5 text-[10px] font-bold text-white">
                       {activeFilterCount} aktif
                     </span>
                   )}
@@ -1262,7 +1262,7 @@ export default function LaporanPurchaseOutletPage() {
             <button
               type="button"
               onClick={resetFilter}
-              className="inline-flex items-center gap-2 self-start rounded-lg px-3 py-2 text-xs font-bold text-[#497F70] transition hover:bg-[#EAF3EF] dark:text-emerald-300 dark:hover:bg-emerald-950/60 md:self-auto"
+              className="inline-flex items-center gap-2 self-start rounded-lg px-3 py-2 text-xs font-bold text-[var(--erp-legacy-7a4e73)] transition hover:bg-[var(--erp-panel-tone-efedf0)] dark:text-emerald-300 dark:hover:bg-emerald-950/60 md:self-auto"
             >
               <RotateCcw size={14} />
               Reset Filter
@@ -1275,7 +1275,7 @@ export default function LaporanPurchaseOutletPage() {
           {/* QUICK DATE FILTER */}
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#35564C] dark:text-[#A9C3B4]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--erp-arb-473b50)] dark:text-[#A9C3B4]">
                 Periode Cepat
               </p>
               <p className="mt-1 text-[11px] text-gray-400 dark:text-[#81978A]">
@@ -1313,13 +1313,13 @@ export default function LaporanPurchaseOutletPage() {
             </div>
           </div>
 
-          <div className="mb-5 rounded-xl border border-[#DDE8E3] bg-[#F7FAF8] px-4 py-3 dark:border-[#344D40] dark:bg-[#0E1D16]">
+          <div className="mb-5 rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f9f8f9)] px-4 py-3 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)]">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-[#6B7F76] dark:text-[#9BB2A3]">
+              <span className="font-semibold text-[#7D6D7A] dark:text-[#9BB2A3]">
                 Periode aktif:
               </span>
 
-              <span className="font-bold text-[#18352D] dark:text-emerald-300">
+              <span className="font-bold text-[var(--erp-arb-281d30)] dark:text-emerald-300">
                 {tanggalAwal === tanggalAkhir
                   ? tanggalAwal
                   : `${tanggalAwal || "Semua"} s/d ${tanggalAkhir || "Semua"}`}
@@ -1343,7 +1343,7 @@ export default function LaporanPurchaseOutletPage() {
             }`}
           >
             <div className={isAdminPusat ? "lg:col-span-2" : "lg:col-span-1"}>
-              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)] dark:text-[#A9C3B4]">
                 <Search size={13} />
                 Cari Data
               </label>
@@ -1357,14 +1357,14 @@ export default function LaporanPurchaseOutletPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Nomor PO / supplier / outlet..."
-                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-4 text-sm text-[#18352D] outline-none transition placeholder:text-gray-400 hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9] dark:focus:border-emerald-500 dark:focus:bg-[#102219]"
+                  className="h-11 w-full rounded-xl border border-[var(--erp-tone-dcd8df)] bg-[var(--erp-panel-tone-faf9fb)] pl-10 pr-4 text-sm text-[var(--erp-arb-281d30)] outline-none transition placeholder:text-gray-400 hover:border-[#BFD3C9] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[var(--erp-arb-eae7ed)] dark:focus:border-emerald-500 dark:focus:bg-[var(--erp-tone-1a131f)]"
                 />
               </div>
             </div>
 
             {isAdminPusat && (
               <div>
-                <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+                <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)] dark:text-[#A9C3B4]">
                   <Building2 size={13} />
                   Outlet
                 </label>
@@ -1374,7 +1374,7 @@ export default function LaporanPurchaseOutletPage() {
                   <select
                     value={outletId}
                     onChange={(e) => setOutletId(e.target.value)}
-                    className="h-11 w-full appearance-none rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-9 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9]"
+                    className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-dcd8df)] bg-[var(--erp-panel-tone-faf9fb)] pl-10 pr-9 text-sm font-medium text-[var(--erp-arb-281d30)] outline-none transition hover:border-[#BFD3C9] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[var(--erp-arb-eae7ed)]"
                   >
                     <option value="">Semua Outlet</option>
                     {outletList.map((outlet) => (
@@ -1389,7 +1389,7 @@ export default function LaporanPurchaseOutletPage() {
             )}
 
             <div>
-              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)] dark:text-[#A9C3B4]">
                 <CheckCircle2 size={13} />
                 Status
               </label>
@@ -1398,7 +1398,7 @@ export default function LaporanPurchaseOutletPage() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="h-11 w-full appearance-none rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] px-4 pr-9 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9]"
+                  className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-dcd8df)] bg-[var(--erp-panel-tone-faf9fb)] px-4 pr-9 text-sm font-medium text-[var(--erp-arb-281d30)] outline-none transition hover:border-[#BFD3C9] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[var(--erp-arb-eae7ed)]"
                 >
                   <option value="">Semua Status</option>
                   <option value="DRAFT">DRAFT</option>
@@ -1412,7 +1412,7 @@ export default function LaporanPurchaseOutletPage() {
             </div>
 
             <div>
-              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)] dark:text-[#A9C3B4]">
                 <CalendarDays size={13} />
                 Dari Tanggal
               </label>
@@ -1423,13 +1423,13 @@ export default function LaporanPurchaseOutletPage() {
                   type="date"
                   value={tanggalAwal}
                   onChange={(e) => handleTanggalAwalChange(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-3 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9] [color-scheme:light] dark:[color-scheme:dark]"
+                  className="h-11 w-full rounded-xl border border-[var(--erp-tone-dcd8df)] bg-[var(--erp-panel-tone-faf9fb)] pl-10 pr-3 text-sm font-medium text-[var(--erp-arb-281d30)] outline-none transition hover:border-[#BFD3C9] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[var(--erp-arb-eae7ed)] [color-scheme:light] dark:[color-scheme:dark]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#35564C] dark:text-[#A9C3B4]">
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--erp-arb-473b50)] dark:text-[#A9C3B4]">
                 <CalendarDays size={13} />
                 Sampai Tanggal
               </label>
@@ -1440,7 +1440,7 @@ export default function LaporanPurchaseOutletPage() {
                   type="date"
                   value={tanggalAkhir}
                   onChange={(e) => handleTanggalAkhirChange(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#D5E2DC] bg-[#F9FBFA] pl-10 pr-3 text-sm font-medium text-[#18352D] outline-none transition hover:border-[#BFD3C9] focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#E4F0E9] [color-scheme:light] dark:[color-scheme:dark]"
+                  className="h-11 w-full rounded-xl border border-[var(--erp-tone-dcd8df)] bg-[var(--erp-panel-tone-faf9fb)] pl-10 pr-3 text-sm font-medium text-[var(--erp-arb-281d30)] outline-none transition hover:border-[#BFD3C9] focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[var(--erp-arb-eae7ed)] [color-scheme:light] dark:[color-scheme:dark]"
                 />
               </div>
             </div>
@@ -1449,15 +1449,15 @@ export default function LaporanPurchaseOutletPage() {
       </div>
 
       {/* DATA TABLE */}
-      <div className="overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-[0_8px_30px_rgba(24,53,45,0.04)] dark:border-[#263D32] dark:bg-[#14251E]">
-        <div className="flex flex-col gap-4 border-b border-[#EDF2EF] px-5 py-5 dark:border-[#263D32] md:flex-row md:items-center md:justify-between md:px-6">
+      <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_8px_30px_rgba(24,53,45,0.04)] dark:border-[var(--erp-tone-322a39)] dark:bg-[var(--erp-tone-1d1722)]">
+        <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-f0eef1)] px-5 py-5 dark:border-[var(--erp-tone-322a39)] md:flex-row md:items-center md:justify-between md:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/70 dark:text-emerald-300">
               <FileText size={18} />
             </div>
 
             <div>
-              <h2 className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
+              <h2 className="font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                 Data Purchase Order Outlet
               </h2>
 
@@ -1466,14 +1466,14 @@ export default function LaporanPurchaseOutletPage() {
                   {formatNumber(filteredData.length)} data ditemukan
                 </span>
                 <span className="h-1 w-1 rounded-full bg-gray-300" />
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#497F70] dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300">
                   <Layers3 size={12} />
                   {formatNumber(totalFilteredQty)} total qty
                 </span>
                 {activeFilterCount > 0 && (
                   <>
                     <span className="h-1 w-1 rounded-full bg-gray-300" />
-                    <span className="text-xs font-medium text-[#497F70] dark:text-emerald-300">
+                    <span className="text-xs font-medium text-[var(--erp-legacy-7a4e73)] dark:text-emerald-300">
                       Filter aktif
                     </span>
                   </>
@@ -1487,7 +1487,7 @@ export default function LaporanPurchaseOutletPage() {
               type="button"
               onClick={copyWhatsAppMessage}
               disabled={!filteredData.length}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-[#F7FAF8] px-4 text-xs font-bold text-[#35564C] transition hover:border-[#497F70] hover:bg-[#EAF3EF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#C6D9CD] dark:hover:bg-[#1C382A]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-d8d3dc)] bg-[var(--erp-panel-tone-f9f8f9)] px-4 text-xs font-bold text-[var(--erp-arb-473b50)] transition hover:border-[var(--erp-tone-7a4e73)] hover:bg-[var(--erp-panel-tone-efedf0)] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[#C6D9CD] dark:hover:bg-[var(--erp-tone-2b2133)]"
             >
               <Copy size={15} />
               {copied ? "Pesan Tersalin ✓" : "Salin Pesan"}
@@ -1512,7 +1512,7 @@ export default function LaporanPurchaseOutletPage() {
               type="button"
               onClick={downloadPDF}
               disabled={loadingPdf || !filteredData.length}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-[#F7FAF8] px-4 text-xs font-bold text-[#35564C] transition hover:border-[#497F70] hover:bg-[#EAF3EF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#C6D9CD] dark:hover:bg-[#1C382A]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-d8d3dc)] bg-[var(--erp-panel-tone-f9f8f9)] px-4 text-xs font-bold text-[var(--erp-arb-473b50)] transition hover:border-[var(--erp-tone-7a4e73)] hover:bg-[var(--erp-panel-tone-efedf0)] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[#C6D9CD] dark:hover:bg-[var(--erp-tone-2b2133)]"
             >
               {loadingPdf ? (
                 <RefreshCw size={15} className="animate-spin" />
@@ -1527,29 +1527,29 @@ export default function LaporanPurchaseOutletPage() {
         <div className="overflow-x-auto">
           <table className="min-w-[1180px] w-full text-sm">
             <thead>
-              <tr className="border-b border-[#E5ECE9] bg-[#F7F9F8] dark:border-[#263D32] dark:bg-[#192E24]">
-                <th className="w-16 px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
+              <tr className="border-b border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-panel-tone-f8f7f9)] dark:border-[var(--erp-tone-322a39)] dark:bg-[var(--erp-tone-241d2a)]">
+                <th className="w-16 px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#7D6D7A] dark:text-[#9BB2A3]">
                   No
                 </th>
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#7D6D7A] dark:text-[#9BB2A3]">
                   Dokumen Transaksi
                 </th>
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#7D6D7A] dark:text-[#9BB2A3]">
                   Tanggal
                 </th>
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#7D6D7A] dark:text-[#9BB2A3]">
                   Supplier
                 </th>
-                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
+                <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-[#7D6D7A] dark:text-[#9BB2A3]">
                   Outlet
                 </th>
-                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
+                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#7D6D7A] dark:text-[#9BB2A3]">
                   Status
                 </th>
-                <th className="px-5 py-4 text-right text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
+                <th className="px-5 py-4 text-right text-[11px] font-bold uppercase tracking-wider text-[#7D6D7A] dark:text-[#9BB2A3]">
                   Subtotal
                 </th>
-                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#6B7F76] dark:text-[#9BB2A3]">
+                <th className="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#7D6D7A] dark:text-[#9BB2A3]">
                   Detail
                 </th>
               </tr>
@@ -1560,10 +1560,10 @@ export default function LaporanPurchaseOutletPage() {
                 <tr>
                   <td colSpan={8} className="px-5 py-20 text-center">
                     <div className="mx-auto flex max-w-xs flex-col items-center">
-                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/70 dark:text-emerald-300">
                         <RefreshCw size={21} className="animate-spin" />
                       </div>
-                      <p className="font-semibold text-[#35564C] dark:text-[#C6D9CD]">
+                      <p className="font-semibold text-[var(--erp-arb-473b50)] dark:text-[#C6D9CD]">
                         Memuat laporan
                       </p>
                       <p className="mt-1 text-xs text-gray-400 dark:text-[#81978A]">
@@ -1576,10 +1576,10 @@ export default function LaporanPurchaseOutletPage() {
                 <tr>
                   <td colSpan={8} className="px-5 py-20 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center">
-                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1F4F2] text-gray-300 dark:bg-[#20362B] dark:text-[#62796B]">
+                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f2f3)] text-gray-300 dark:bg-[var(--erp-tone-2c2432)] dark:text-[var(--erp-arb-776474)]">
                         <FileText size={25} />
                       </div>
-                      <p className="font-bold text-[#35564C] dark:text-[#C6D9CD]">
+                      <p className="font-bold text-[var(--erp-arb-473b50)] dark:text-[#C6D9CD]">
                         Tidak ada data Purchase Order
                       </p>
                       <p className="mt-1 text-xs leading-5 text-gray-400 dark:text-[#81978A]">
@@ -1588,7 +1588,7 @@ export default function LaporanPurchaseOutletPage() {
                       <button
                         type="button"
                         onClick={resetFilter}
-                        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#EAF3EF] px-3 py-2 text-xs font-bold text-[#497F70] transition hover:bg-[#DDEEE7] dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-900"
+                        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[var(--erp-panel-tone-efedf0)] px-3 py-2 text-xs font-bold text-[var(--erp-legacy-7a4e73)] transition hover:bg-[var(--erp-panel-tone-e6e2e9)] dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-900"
                       >
                         <RotateCcw size={13} />
                         Reset Filter
@@ -1631,12 +1631,12 @@ export default function LaporanPurchaseOutletPage() {
         </div>
 
         {!loading && !loadingUser && filteredData.length > 0 && (
-          <div className="flex flex-col gap-3 border-t border-[#EDF2EF] bg-[#FBFCFB] px-5 py-4 dark:border-[#263D32] dark:bg-[#102019] md:flex-row md:items-center md:justify-between md:px-6">
+          <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-f0eef1)] bg-[#FBFCFB] px-5 py-4 dark:border-[var(--erp-tone-322a39)] dark:bg-[var(--erp-tone-19131d)] md:flex-row md:items-center md:justify-between md:px-6">
             <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 dark:text-[#81978A]">
               <span className="inline-flex items-center gap-2">
-                <TrendingUp size={14} className="text-[#497F70]" />
+                <TrendingUp size={14} className="text-[var(--erp-legacy-7a4e73)]" />
                 Menampilkan{" "}
-                <strong className="text-[#35564C] dark:text-[#C6D9CD]">
+                <strong className="text-[var(--erp-arb-473b50)] dark:text-[#C6D9CD]">
                   {formatNumber(filteredData.length)}
                 </strong>{" "}
                 Purchase Order
@@ -1645,9 +1645,9 @@ export default function LaporanPurchaseOutletPage() {
               <span className="hidden h-1 w-1 rounded-full bg-gray-300 md:block" />
 
               <span className="inline-flex items-center gap-1.5">
-                <Package size={13} className="text-[#497F70]" />
+                <Package size={13} className="text-[var(--erp-legacy-7a4e73)]" />
                 Total Qty{" "}
-                <strong className="text-[#35564C] dark:text-[#C6D9CD]">
+                <strong className="text-[var(--erp-arb-473b50)] dark:text-[#C6D9CD]">
                   {formatNumber(totalFilteredQty)}
                 </strong>
               </span>
@@ -1657,7 +1657,7 @@ export default function LaporanPurchaseOutletPage() {
               <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-[#81978A]">
                 Total Nilai
               </span>
-              <span className="rounded-lg bg-[#EAF3EF] px-3 py-1.5 text-xs font-bold text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+              <span className="rounded-lg bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-xs font-bold text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/70 dark:text-emerald-300">
                 {formatRupiah(totalNominal)}
               </span>
             </div>
@@ -1666,7 +1666,7 @@ export default function LaporanPurchaseOutletPage() {
       </div>
 
       {/* WHATSAPP PREMIUM PANEL */}
-      <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#CFE7D8] bg-gradient-to-br from-white via-[#F8FCF9] to-[#EDF9F1] px-5 py-5 shadow-[0_10px_35px_rgba(37,211,102,0.06)] dark:border-[#28543A] dark:from-[#14251E] dark:via-[#142B20] dark:to-[#173624]">
+      <div className="relative mt-5 overflow-hidden rounded-2xl border border-[var(--erp-tone-dcd7df)] bg-gradient-to-br from-white via-[#F8FCF9] to-[var(--erp-tone-f3f2f4)] px-5 py-5 shadow-[0_10px_35px_rgba(37,211,102,0.06)] dark:border-[var(--erp-tone-40304c)] dark:from-[var(--erp-tone-1d1722)] dark:via-[var(--erp-tone-201827)] dark:to-[var(--erp-tone-281d30)]">
         <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#25D366]/10 blur-2xl" />
 
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -1677,7 +1677,7 @@ export default function LaporanPurchaseOutletPage() {
 
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-bold text-[#18352D] dark:text-[#E4F0E9]">
+                <p className="text-sm font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                   Laporan WhatsApp Premium
                 </p>
                 <span className="rounded-full bg-[#25D366]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#20BD5B]">
@@ -1691,16 +1691,16 @@ export default function LaporanPurchaseOutletPage() {
               </p>
 
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4]">
-                  <ClipboardList size={12} className="text-[#497F70]" />
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-card px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[#A9C3B4]">
+                  <ClipboardList size={12} className="text-[var(--erp-legacy-7a4e73)]" />
                   {formatNumber(filteredData.length)} PO
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4]">
-                  <Package size={12} className="text-[#497F70]" />
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-card px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[#A9C3B4]">
+                  <Package size={12} className="text-[var(--erp-legacy-7a4e73)]" />
                   {formatNumber(totalFilteredQty)} Qty
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE8E3] bg-white px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4]">
-                  <CircleDollarSign size={12} className="text-[#497F70]" />
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-card px-2.5 py-1 text-[10px] font-semibold text-gray-500 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[#A9C3B4]">
+                  <CircleDollarSign size={12} className="text-[var(--erp-legacy-7a4e73)]" />
                   {formatRupiah(totalNominal)}
                 </span>
               </div>
@@ -1712,7 +1712,7 @@ export default function LaporanPurchaseOutletPage() {
               type="button"
               onClick={copyWhatsAppMessage}
               disabled={!filteredData.length}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#CFE0D8] bg-white px-4 text-xs font-bold text-[#35564C] shadow-sm transition hover:-translate-y-0.5 hover:border-[#497F70] hover:bg-[#F7FBF9] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#C6D9CD] dark:hover:bg-[#1C382A]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-d8d3dc)] bg-card px-4 text-xs font-bold text-[var(--erp-arb-473b50)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--erp-tone-7a4e73)] hover:bg-[var(--erp-panel-tone-f9f8fa)] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[#C6D9CD] dark:hover:bg-[var(--erp-tone-2b2133)]"
             >
               <Copy size={15} />
               {copied ? "Berhasil Disalin ✓" : "Salin Pesan"}
@@ -1742,7 +1742,7 @@ export default function LaporanPurchaseOutletPage() {
       {/* FOOTER */}
       <div className="mt-4 flex flex-col gap-2 px-1 text-[10px] text-gray-400 dark:text-[#81978A] md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-2">
-          <Sparkles size={12} className="text-[#497F70]" />
+          <Sparkles size={12} className="text-[var(--erp-legacy-7a4e73)]" />
           <span>
             MGB Inventory & Distribution · Procurement Reporting
           </span>
@@ -1807,29 +1807,29 @@ function FragmentRow({
 }: FragmentRowProps) {
   return (
     <>
-      <tr className="border-b border-[#EDF2EF] align-top transition hover:bg-[#FAFCFB] dark:border-[#263D32] dark:hover:bg-[#1A3025]">
+      <tr className="border-b border-[var(--erp-tone-f0eef1)] align-top transition hover:bg-[#FBFBFB] dark:border-[var(--erp-tone-322a39)] dark:hover:bg-[var(--erp-tone-261e2c)]">
         <td className="px-5 py-4 text-center">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#F3F6F4] text-xs font-bold text-gray-500 dark:bg-[#20362B] dark:text-[#A9C3B4]">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f5f4f5)] text-xs font-bold text-gray-500 dark:bg-[var(--erp-tone-2c2432)] dark:text-[#A9C3B4]">
             {index + 1}
           </span>
         </td>
 
         <td className="px-5 py-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/70 dark:text-emerald-300">
               <FileText size={15} />
             </div>
 
             <div className="min-w-0">
-              <div className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
+              <div className="font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                 {item.number || "-"}
               </div>
 
               <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                <span className="rounded-md bg-[#EAF3EF] px-2 py-0.5 text-[10px] font-bold text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+                <span className="rounded-md bg-[var(--erp-panel-tone-efedf0)] px-2 py-0.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/70 dark:text-emerald-300">
                   PURCHASE ORDER
                 </span>
-                <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-500 dark:bg-[#263D32] dark:text-[#A9C3B4]">
+                <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-500 dark:bg-[var(--erp-tone-322a39)] dark:text-[#A9C3B4]">
                   {formatNumber(items.length)} item
                 </span>
               </div>
@@ -1845,11 +1845,11 @@ function FragmentRow({
         </td>
 
         <td className="px-5 py-4">
-          <div className="font-semibold text-[#18352D] dark:text-[#E4F0E9]">
+          <div className="font-semibold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
             {item.supplier?.name || "-"}
           </div>
           {item.supplier?.code && (
-            <div className="mt-1 inline-flex rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500 dark:bg-[#263D32] dark:text-[#A9C3B4]">
+            <div className="mt-1 inline-flex rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500 dark:bg-[var(--erp-tone-322a39)] dark:text-[#A9C3B4]">
               {item.supplier.code}
             </div>
           )}
@@ -1857,12 +1857,12 @@ function FragmentRow({
 
         <td className="px-5 py-4">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2F6F4] text-[#497F70] dark:bg-[#20362B] dark:text-emerald-300">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f4f3f5)] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2c2432)] dark:text-emerald-300">
               <Building2 size={14} />
             </div>
 
             <div>
-              <div className="font-semibold text-[#18352D] dark:text-[#E4F0E9]">
+              <div className="font-semibold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                 {item.outlet?.name || "-"}
               </div>
               {item.outlet?.code && (
@@ -1885,7 +1885,7 @@ function FragmentRow({
         </td>
 
         <td className="px-5 py-4 text-right">
-          <div className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
+          <div className="font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
             {formatRupiah(item.total)}
           </div>
           <div className="mt-1 text-[10px] text-gray-400 dark:text-[#81978A]">
@@ -1899,8 +1899,8 @@ function FragmentRow({
             onClick={onToggle}
             className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-bold transition ${
               expanded
-                ? "border-[#497F70] bg-[#EAF3EF] text-[#35564C] dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
-                : "border-[#D5E2DC] bg-white text-[#497F70] hover:border-[#497F70] hover:bg-[#F5FAF7] dark:border-[#344D40] dark:bg-[#14251E] dark:text-emerald-300 dark:hover:bg-[#203A2C]"
+                ? "border-[var(--erp-tone-7a4e73)] bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-arb-473b50)] dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
+                : "border-[var(--erp-tone-dcd8df)] bg-card text-[var(--erp-legacy-7a4e73)] hover:border-[var(--erp-tone-7a4e73)] hover:bg-[var(--erp-panel-tone-f8f7f8)] dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-1d1722)] dark:text-emerald-300 dark:hover:bg-[var(--erp-tone-2e2535)]"
             }`}
           >
             <Package size={14} />
@@ -1911,18 +1911,18 @@ function FragmentRow({
       </tr>
 
       {expanded && (
-        <tr className="border-b border-[#DDE8E3] bg-[#F8FBF9] dark:border-[#344D40] dark:bg-[#102019]">
+        <tr className="border-b border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-faf9fa)] dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-19131d)]">
           <td colSpan={8} className="p-0">
             <div className="px-5 py-5 md:px-6">
-              <div className="overflow-hidden rounded-2xl border border-[#DDE8E3] bg-white shadow-sm dark:border-[#344D40] dark:bg-[#14251E]">
-                <div className="flex flex-col gap-3 border-b border-[#EDF2EF] bg-gradient-to-r from-[#F7FBF9] to-white px-5 py-4 dark:border-[#344D40] dark:from-[#192E24] dark:to-[#14251E] md:flex-row md:items-center md:justify-between">
+              <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-card shadow-sm dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-1d1722)]">
+                <div className="flex flex-col gap-3 border-b border-[var(--erp-tone-f0eef1)] bg-gradient-to-r from-[var(--erp-tone-f9f8fa)] to-white px-5 py-4 dark:border-[var(--erp-tone-413849)] dark:from-[var(--erp-tone-241d2a)] dark:to-[var(--erp-tone-1d1722)] md:flex-row md:items-center md:justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Package size={16} className="text-[#497F70]" />
-                      <h3 className="font-bold text-[#18352D] dark:text-[#E4F0E9]">
+                      <Package size={16} className="text-[var(--erp-legacy-7a4e73)]" />
+                      <h3 className="font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                         Detail Item Purchase Order
                       </h3>
-                      <span className="rounded-full bg-[#EAF3EF] px-2 py-0.5 text-[10px] font-bold text-[#497F70] dark:bg-emerald-950/70 dark:text-emerald-300">
+                      <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2 py-0.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] dark:bg-emerald-950/70 dark:text-emerald-300">
                         {formatNumber(items.length)} item
                       </span>
                     </div>
@@ -1933,14 +1933,14 @@ function FragmentRow({
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="rounded-xl border border-[#DDE8E3] bg-white px-3 py-2 text-xs font-semibold text-gray-500 dark:border-[#344D40] dark:bg-[#0E1D16] dark:text-[#A9C3B4]">
+                    <span className="rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-card px-3 py-2 text-xs font-semibold text-gray-500 dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-16111a)] dark:text-[#A9C3B4]">
                       Qty{" "}
-                      <strong className="text-[#18352D] dark:text-[#E4F0E9]">
+                      <strong className="text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                         {formatNumber(itemQty)}
                       </strong>
                     </span>
 
-                    <span className="rounded-xl bg-[#18352D] px-3 py-2 text-xs font-bold text-white">
+                    <span className="rounded-xl bg-[var(--erp-tone-281d30)] px-3 py-2 text-xs font-bold text-white">
                       Subtotal {formatRupiah(item.total)}
                     </span>
                   </div>
@@ -1950,7 +1950,7 @@ function FragmentRow({
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[760px] text-xs">
                       <thead>
-                        <tr className="border-b border-[#EDF2EF] bg-[#FBFCFB] dark:border-[#344D40] dark:bg-[#192E24]">
+                        <tr className="border-b border-[var(--erp-tone-f0eef1)] bg-[#FBFCFB] dark:border-[var(--erp-tone-413849)] dark:bg-[var(--erp-tone-241d2a)]">
                           <th className="w-14 px-5 py-3 text-center text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]">
                             No
                           </th>
@@ -1976,22 +1976,22 @@ function FragmentRow({
                         {items.map((detail, detailIndex) => (
                           <tr
                             key={String(detail.id ?? `${item.id}-${detailIndex}`)}
-                            className="border-b border-[#F0F3F1] last:border-0 dark:border-[#263D32]"
+                            className="border-b border-[var(--erp-tone-f2f1f2)] last:border-0 dark:border-[var(--erp-tone-322a39)]"
                           >
                             <td className="px-5 py-3 text-center text-gray-400 dark:text-[#81978A]">
                               {detailIndex + 1}
                             </td>
                             <td className="px-5 py-3">
-                              <span className="rounded-md bg-gray-100 px-2 py-1 font-mono text-[10px] font-bold text-gray-600 dark:bg-[#263D32] dark:text-[#C6D9CD]">
+                              <span className="rounded-md bg-gray-100 px-2 py-1 font-mono text-[10px] font-bold text-gray-600 dark:bg-[var(--erp-tone-322a39)] dark:text-[#C6D9CD]">
                                 {getItemCode(detail)}
                               </span>
                             </td>
                             <td className="px-5 py-3">
-                              <div className="font-semibold text-[#18352D] dark:text-[#E4F0E9]">
+                              <div className="font-semibold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                                 {getItemName(detail)}
                               </div>
                             </td>
-                            <td className="px-5 py-3 text-right font-bold text-[#35564C] dark:text-[#C6D9CD]">
+                            <td className="px-5 py-3 text-right font-bold text-[var(--erp-arb-473b50)] dark:text-[#C6D9CD]">
                               {formatNumber(getItemQty(detail))}{" "}
                               <span className="font-normal text-gray-400 dark:text-[#81978A]">
                                 {getItemUnit(detail)}
@@ -2000,7 +2000,7 @@ function FragmentRow({
                             <td className="px-5 py-3 text-right text-gray-500 dark:text-[#A9C3B4]">
                               {formatRupiah(getItemPrice(detail))}
                             </td>
-                            <td className="px-5 py-3 text-right font-bold text-[#18352D] dark:text-[#E4F0E9]">
+                            <td className="px-5 py-3 text-right font-bold text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                               {formatRupiah(getItemTotal(detail))}
                             </td>
                           </tr>
@@ -2008,20 +2008,20 @@ function FragmentRow({
                       </tbody>
 
                       <tfoot>
-                        <tr className="bg-[#F7FAF8] dark:bg-[#192E24]">
+                        <tr className="bg-[var(--erp-panel-tone-f9f8f9)] dark:bg-[var(--erp-tone-241d2a)]">
                           <td
                             colSpan={3}
                             className="px-5 py-3 text-right text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#9BB2A3]"
                           >
                             Subtotal PO
                           </td>
-                          <td className="px-5 py-3 text-right font-black text-[#35564C] dark:text-[#C6D9CD]">
+                          <td className="px-5 py-3 text-right font-black text-[var(--erp-arb-473b50)] dark:text-[#C6D9CD]">
                             {formatNumber(itemQty)}
                           </td>
                           <td className="px-5 py-3 text-right text-gray-400">
                             —
                           </td>
-                          <td className="px-5 py-3 text-right font-black text-[#18352D] dark:text-[#E4F0E9]">
+                          <td className="px-5 py-3 text-right font-black text-[var(--erp-arb-281d30)] dark:text-[var(--erp-arb-eae7ed)]">
                             {formatRupiah(item.total)}
                           </td>
                         </tr>

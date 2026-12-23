@@ -206,12 +206,12 @@ function SearchableSelect({
         className={`
           relative flex min-h-[48px] w-full
           items-center rounded-xl border
-          bg-[#FAFCFB]
+          bg-[#FBFBFB]
           transition
           ${
             open
-              ? "border-[#497F70] bg-white ring-2 ring-[#497F70]/10"
-              : "border-[#D5E5DC]"
+              ? "border-[var(--erp-tone-7a4e73)] bg-card ring-2 ring-[var(--erp-tone-7a4e73)]/10"
+              : "border-[var(--erp-tone-ddd9e1)]"
           }
           ${
             disabled
@@ -230,7 +230,7 @@ function SearchableSelect({
         }}
       >
         {icon && (
-          <div className="ml-3 shrink-0 text-[#497F70]">
+          <div className="ml-3 shrink-0 text-[var(--erp-legacy-7a4e73)]">
             {icon}
           </div>
         )}
@@ -276,7 +276,7 @@ function SearchableSelect({
                 px-3
                 py-3
                 text-sm
-                text-[#18352D]
+                text-[var(--erp-arb-281d30)]
                 outline-none
                 placeholder:text-gray-400
               "
@@ -286,7 +286,7 @@ function SearchableSelect({
             <div className="px-3 py-3">
               {selected ? (
                 <>
-                  <div className="truncate text-sm font-semibold text-[#18352D]">
+                  <div className="truncate text-sm font-semibold text-[var(--erp-arb-281d30)]">
                     {selected.code} -{" "}
                     {selected.name}
                   </div>
@@ -350,12 +350,12 @@ function SearchableSelect({
             overflow-hidden
             rounded-xl
             border
-            border-[#DDE9E4]
-            bg-white
+            border-[var(--erp-tone-e3e0e6)]
+            bg-card
             shadow-xl
           "
         >
-          <div className="border-b border-[#EDF2EF] bg-[#FAFCFB] px-4 py-2.5">
+          <div className="border-b border-[var(--erp-tone-f0eef1)] bg-[#FBFBFB] px-4 py-2.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">
                 Pilih data
@@ -412,8 +412,8 @@ function SearchableSelect({
                         transition
                         ${
                           isSelected
-                            ? "bg-[#EAF3EF]"
-                            : "hover:bg-[#F7FAF8]"
+                            ? "bg-[var(--erp-panel-tone-efedf0)]"
+                            : "hover:bg-[var(--erp-panel-tone-f9f8f9)]"
                         }
                       `}
                     >
@@ -428,8 +428,8 @@ function SearchableSelect({
                           rounded-lg
                           ${
                             isSelected
-                              ? "bg-[#497F70] text-white"
-                              : "bg-[#F0F5F2] text-[#497F70]"
+                              ? "bg-[var(--erp-tone-7a4e73)] text-white"
+                              : "bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-legacy-7a4e73)]"
                           }
                         `}
                       >
@@ -445,7 +445,7 @@ function SearchableSelect({
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-sm font-semibold text-[#18352D]">
+                        <div className="truncate text-sm font-semibold text-[var(--erp-arb-281d30)]">
                           {option.code}{" "}
                           -{" "}
                           {option.name}
@@ -2412,7 +2412,7 @@ export default function StockAwalOutletPage() {
   // ===================================================
 
   return (
-    <div className="min-h-full bg-[#F6F8F7] p-6 md:p-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f8)] p-6 md:p-8">
 
       {/* =================================================
           HEADER
@@ -2422,12 +2422,12 @@ export default function StockAwalOutletPage() {
 
         <div className="flex items-center gap-3">
 
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#497F70] text-white shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
             <Warehouse size={23} />
           </div>
 
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#18352D] md:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
               Stock Awal Outlet
             </h1>
 
@@ -2449,14 +2449,14 @@ export default function StockAwalOutletPage() {
               justify-center
               gap-2
               rounded-xl
-              bg-[#497F70]
+              bg-[var(--erp-tone-7a4e73)]
               px-4
               py-2.5
               text-sm
               font-semibold
               text-white
               shadow-sm
-              hover:bg-[#3D6D60]
+              hover:bg-[var(--erp-tone-574565)]
             "
           >
             <Upload size={16} />
@@ -2476,15 +2476,15 @@ export default function StockAwalOutletPage() {
               gap-2
               rounded-xl
               border
-              border-[#DDE9E4]
-              bg-white
+              border-[var(--erp-tone-e3e0e6)]
+              bg-card
               px-4
               py-2.5
               text-sm
               font-semibold
-              text-[#35564C]
+              text-[var(--erp-arb-473b50)]
               shadow-sm
-              hover:bg-[#F5F8F6]
+              hover:bg-[var(--erp-panel-tone-f7f6f7)]
               disabled:opacity-50
             "
           >
@@ -2510,11 +2510,11 @@ export default function StockAwalOutletPage() {
             FORM
         ================================================= */}
 
-        <div className="rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-sm md:p-6">
+        <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm md:p-6">
 
           <div className="mb-5 flex items-center gap-3">
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
 
               {editingId ? (
                 <Pencil size={19} />
@@ -2526,7 +2526,7 @@ export default function StockAwalOutletPage() {
 
             <div>
 
-              <h2 className="font-semibold text-[#18352D]">
+              <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
                 {editingId
                   ? "Edit Stock Outlet"
                   : "Tambah Stock Awal"}
@@ -2546,7 +2546,7 @@ export default function StockAwalOutletPage() {
 
             <div>
 
-              <label className="mb-2 block text-sm font-semibold text-[#35564C]">
+              <label className="mb-2 block text-sm font-semibold text-[var(--erp-arb-473b50)]">
                 Outlet
               </label>
 
@@ -2573,7 +2573,7 @@ export default function StockAwalOutletPage() {
 
             <div className="lg:col-span-2">
 
-              <label className="mb-2 block text-sm font-semibold text-[#35564C]">
+              <label className="mb-2 block text-sm font-semibold text-[var(--erp-arb-473b50)]">
                 Barang
               </label>
 
@@ -2596,7 +2596,7 @@ export default function StockAwalOutletPage() {
 
             <div>
 
-              <label className="mb-2 block text-sm font-semibold text-[#35564C]">
+              <label className="mb-2 block text-sm font-semibold text-[var(--erp-arb-473b50)]">
                 Qty Awal
               </label>
 
@@ -2615,16 +2615,16 @@ export default function StockAwalOutletPage() {
                   w-full
                   rounded-xl
                   border
-                  border-[#D5E5DC]
-                  bg-[#FAFCFB]
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-[#FBFBFB]
                   px-4
                   py-3
                   text-sm
                   outline-none
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                   focus:ring-2
-                  focus:ring-[#497F70]/10
+                  focus:ring-[var(--erp-legacy-7a4e73)]/10
                 "
               />
 
@@ -2634,7 +2634,7 @@ export default function StockAwalOutletPage() {
 
             <div>
 
-              <label className="mb-2 block text-sm font-semibold text-[#35564C]">
+              <label className="mb-2 block text-sm font-semibold text-[var(--erp-arb-473b50)]">
                 Harga Modal
               </label>
 
@@ -2655,16 +2655,16 @@ export default function StockAwalOutletPage() {
                   w-full
                   rounded-xl
                   border
-                  border-[#D5E5DC]
-                  bg-[#FAFCFB]
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-[#FBFBFB]
                   px-4
                   py-3
                   text-sm
                   outline-none
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                   focus:ring-2
-                  focus:ring-[#497F70]/10
+                  focus:ring-[var(--erp-legacy-7a4e73)]/10
                 "
               />
 
@@ -2678,7 +2678,7 @@ export default function StockAwalOutletPage() {
 
             <div>
 
-              <label className="mb-2 block text-sm font-semibold text-[#35564C]">
+              <label className="mb-2 block text-sm font-semibold text-[var(--erp-arb-473b50)]">
                 Minimum Stock
               </label>
 
@@ -2699,16 +2699,16 @@ export default function StockAwalOutletPage() {
                   w-full
                   rounded-xl
                   border
-                  border-[#D5E5DC]
-                  bg-[#FAFCFB]
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-[#FBFBFB]
                   px-4
                   py-3
                   text-sm
                   outline-none
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                   focus:ring-2
-                  focus:ring-[#497F70]/10
+                  focus:ring-[var(--erp-legacy-7a4e73)]/10
                 "
               />
 
@@ -2727,8 +2727,8 @@ export default function StockAwalOutletPage() {
                 className="
                   rounded-xl
                   border
-                  border-[#DDE9E4]
-                  bg-white
+                  border-[var(--erp-tone-e3e0e6)]
+                  bg-card
                   px-5
                   py-3
                   text-sm
@@ -2751,14 +2751,14 @@ export default function StockAwalOutletPage() {
                 justify-center
                 gap-2
                 rounded-xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 px-6
                 py-3
                 text-sm
                 font-semibold
                 text-white
                 shadow-sm
-                hover:bg-[#3D6D60]
+                hover:bg-[var(--erp-tone-574565)]
                 disabled:cursor-not-allowed
                 disabled:opacity-50
               "
@@ -2797,19 +2797,19 @@ export default function StockAwalOutletPage() {
             TABLE
         ================================================= */}
 
-        <div className="overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
 
-          <div className="flex flex-col gap-4 border-b border-[#E5ECE9] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+          <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-e9e7ea)] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
 
             <div className="flex items-center gap-3">
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                 <Package size={19} />
               </div>
 
               <div>
 
-                <h2 className="font-semibold text-[#18352D]">
+                <h2 className="font-semibold text-[var(--erp-arb-281d30)]">
                   Stock Outlet
                 </h2>
 
@@ -2840,14 +2840,14 @@ export default function StockAwalOutletPage() {
                   w-full
                   rounded-xl
                   border
-                  border-[#D5E5DC]
-                  bg-[#FAFCFB]
+                  border-[var(--erp-tone-ddd9e1)]
+                  bg-[#FBFBFB]
                   py-2.5
                   pl-9
                   pr-4
                   text-sm
                   outline-none
-                  focus:border-[#497F70]
+                  focus:border-[var(--erp-tone-7a4e73)]
                   focus:bg-white
                 "
               />
@@ -2860,35 +2860,35 @@ export default function StockAwalOutletPage() {
 
             <table className="min-w-[1100px] w-full text-sm">
 
-              <thead className="bg-[#F5F8F6]">
+              <thead className="bg-[var(--erp-panel-tone-f7f6f7)]">
 
-                <tr className="border-b border-[#E5ECE9]">
+                <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     Outlet
                   </th>
 
-                  <th className="px-5 py-4 text-left font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-left font-semibold text-[var(--erp-arb-473b50)]">
                     Barang
                   </th>
 
-                  <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                     Stock
                   </th>
 
-                  <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                     Minimum
                   </th>
 
-                  <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                     Harga Modal
                   </th>
 
-                  <th className="px-5 py-4 text-right font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-473b50)]">
                     Nilai Stock
                   </th>
 
-                  <th className="px-5 py-4 text-center font-semibold text-[#35564C]">
+                  <th className="px-5 py-4 text-center font-semibold text-[var(--erp-arb-473b50)]">
                     Aksi
                   </th>
 
@@ -2908,7 +2908,7 @@ export default function StockAwalOutletPage() {
 
                       <RefreshCw
                         size={20}
-                        className="mx-auto mb-2 animate-spin text-[#497F70]"
+                        className="mx-auto mb-2 animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
 
                       <p className="text-sm text-gray-500">
@@ -2948,12 +2948,12 @@ export default function StockAwalOutletPage() {
                     (item) => (
                       <tr
                         key={item.id}
-                        className="border-b border-[#EDF2EF] hover:bg-[#FAFCFB]"
+                        className="border-b border-[var(--erp-tone-f0eef1)] hover:bg-[#FBFBFB]"
                       >
 
                         <td className="px-5 py-4">
 
-                          <div className="font-semibold text-[#18352D]">
+                          <div className="font-semibold text-[var(--erp-arb-281d30)]">
                             {item.outlet.name}
                           </div>
 
@@ -2965,7 +2965,7 @@ export default function StockAwalOutletPage() {
 
                         <td className="px-5 py-4">
 
-                          <div className="font-semibold text-[#18352D]">
+                          <div className="font-semibold text-[var(--erp-arb-281d30)]">
                             {item.barang.name}
                           </div>
 
@@ -2977,7 +2977,7 @@ export default function StockAwalOutletPage() {
 
                         <td className="px-5 py-4 text-center">
 
-                          <span className="inline-flex rounded-full bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#497F70]">
+                          <span className="inline-flex rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]">
 
                             {formatNumber(
                               item.stock
@@ -3000,7 +3000,7 @@ export default function StockAwalOutletPage() {
                                 item.minimumStock
                               )
                                 ? "inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-600"
-                                : "inline-flex rounded-full bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#497F70]"
+                                : "inline-flex rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1 text-xs font-semibold text-[var(--erp-legacy-7a4e73)]"
                             }
                           >
                             {formatNumber(
@@ -3016,7 +3016,7 @@ export default function StockAwalOutletPage() {
                           )}
                         </td>
 
-                        <td className="px-5 py-4 text-right font-semibold text-[#18352D]">
+                        <td className="px-5 py-4 text-right font-semibold text-[var(--erp-arb-281d30)]">
                           {formatRupiah(
                             Number(
                               item.stock
@@ -3046,10 +3046,10 @@ export default function StockAwalOutletPage() {
                                 justify-center
                                 rounded-lg
                                 border
-                                border-[#DDE9E4]
-                                bg-white
-                                text-[#497F70]
-                                hover:bg-[#EAF3EF]
+                                border-[var(--erp-tone-e3e0e6)]
+                                bg-card
+                                text-[var(--erp-legacy-7a4e73)]
+                                hover:bg-[var(--erp-panel-tone-efedf0)]
                               "
                               title="Edit"
                             >
@@ -3074,7 +3074,7 @@ export default function StockAwalOutletPage() {
                                 rounded-lg
                                 border
                                 border-red-100
-                                bg-white
+                                bg-card
                                 text-red-500
                                 hover:bg-red-50
                               "
@@ -3111,17 +3111,17 @@ export default function StockAwalOutletPage() {
       {showImport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]">
 
-          <div className="flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl">
+          <div className="flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-card shadow-2xl">
 
             {/* =================================================
                 HEADER
             ================================================= */}
 
-            <div className="flex items-center justify-between border-b border-[#E5ECE9] bg-gradient-to-r from-[#F8FBF9] to-white px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[var(--erp-tone-e9e7ea)] bg-gradient-to-r from-[var(--erp-tone-faf9fa)] to-white px-6 py-5">
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <FileSpreadsheet
                     size={21}
                   />
@@ -3129,7 +3129,7 @@ export default function StockAwalOutletPage() {
 
                 <div>
 
-                  <h2 className="font-bold text-[#18352D]">
+                  <h2 className="font-bold text-[var(--erp-arb-281d30)]">
                     Import Stock Awal Outlet
                   </h2>
 
@@ -3166,20 +3166,20 @@ export default function StockAwalOutletPage() {
                 INFO PANEL
             ================================================= */}
 
-            <div className="border-b border-[#E5ECE9] bg-[#F8FBF9] px-6 py-4">
+            <div className="border-b border-[var(--erp-tone-e9e7ea)] bg-[var(--erp-panel-tone-faf9fa)] px-6 py-4">
 
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
 
-                <div className="flex items-start gap-3 rounded-xl border border-[#DDE9E4] bg-white p-3">
+                <div className="flex items-start gap-3 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card p-3">
 
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <Warehouse
                       size={17}
                     />
                   </div>
 
                   <div>
-                    <p className="text-xs font-bold text-[#35564C]">
+                    <p className="text-xs font-bold text-[var(--erp-arb-473b50)]">
                       Stock Pusat Aman
                     </p>
 
@@ -3190,7 +3190,7 @@ export default function StockAwalOutletPage() {
 
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-[#DDE9E4] bg-white p-3">
+                <div className="flex items-start gap-3 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card p-3">
 
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                     <RotateCcw
@@ -3199,7 +3199,7 @@ export default function StockAwalOutletPage() {
                   </div>
 
                   <div>
-                    <p className="text-xs font-bold text-[#35564C]">
+                    <p className="text-xs font-bold text-[var(--erp-arb-473b50)]">
                       Existing = UPDATE
                     </p>
 
@@ -3210,7 +3210,7 @@ export default function StockAwalOutletPage() {
 
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-[#DDE9E4] bg-white p-3">
+                <div className="flex items-start gap-3 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card p-3">
 
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                     <AlertTriangle
@@ -3219,7 +3219,7 @@ export default function StockAwalOutletPage() {
                   </div>
 
                   <div>
-                    <p className="text-xs font-bold text-[#35564C]">
+                    <p className="text-xs font-bold text-[var(--erp-arb-473b50)]">
                       Hindari Duplikat
                     </p>
 
@@ -3246,15 +3246,15 @@ export default function StockAwalOutletPage() {
                     gap-2
                     rounded-xl
                     border
-                    border-[#DDE9E4]
-                    bg-white
+                    border-[var(--erp-tone-e3e0e6)]
+                    bg-card
                     px-4
                     py-2.5
                     text-xs
                     font-semibold
-                    text-[#497F70]
+                    text-[var(--erp-legacy-7a4e73)]
                     shadow-sm
-                    hover:bg-[#EAF3EF]
+                    hover:bg-[var(--erp-panel-tone-efedf0)]
                   "
                 >
                   <Download size={14} />
@@ -3299,20 +3299,20 @@ export default function StockAwalOutletPage() {
                   rounded-2xl
                   border-2
                   border-dashed
-                  border-[#CFE0D8]
-                  bg-[#FAFCFB]
+                  border-[var(--erp-tone-d8d3dc)]
+                  bg-[#FBFBFB]
                   px-6
                   py-8
                   text-center
                   transition
-                  hover:border-[#497F70]
-                  hover:bg-[#F5F9F7]
+                  hover:border-[var(--erp-tone-7a4e73)]
+                  hover:bg-[var(--erp-panel-tone-f7f6f8)]
                   disabled:cursor-not-allowed
                   disabled:opacity-50
                 "
               >
 
-                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] transition group-hover:scale-105">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] transition group-hover:scale-105">
 
                   <FileSpreadsheet
                     size={29}
@@ -3320,7 +3320,7 @@ export default function StockAwalOutletPage() {
 
                 </div>
 
-                <p className="text-sm font-bold text-[#35564C]">
+                <p className="text-sm font-bold text-[var(--erp-arb-473b50)]">
                   {selectedFileName
                     ? "Ganti file Excel"
                     : "Pilih file Excel"}
@@ -3331,7 +3331,7 @@ export default function StockAwalOutletPage() {
                 </p>
 
                 {selectedFileName && (
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#EAF3EF] px-3 py-1.5 text-[11px] font-semibold text-[#497F70]">
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-[11px] font-semibold text-[var(--erp-legacy-7a4e73)]">
 
                     <FileCheck2
                       size={13}
@@ -3351,17 +3351,17 @@ export default function StockAwalOutletPage() {
             ================================================= */}
 
             {importRows.length > 0 && (
-              <div className="min-h-0 flex-1 overflow-hidden border-t border-[#E5ECE9]">
+              <div className="min-h-0 flex-1 overflow-hidden border-t border-[var(--erp-tone-e9e7ea)]">
 
                 {/* SUMMARY */}
 
-                <div className="border-b border-[#E5ECE9] bg-white px-6 py-4">
+                <div className="border-b border-[var(--erp-tone-e9e7ea)] bg-card px-6 py-4">
 
                   <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
 
                     <div>
 
-                      <p className="text-sm font-bold text-[#18352D]">
+                      <p className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                         Preview Import
                       </p>
 
@@ -3373,25 +3373,25 @@ export default function StockAwalOutletPage() {
 
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
 
-                      <div className="rounded-xl border border-[#DDE9E4] bg-[#FAFCFB] px-4 py-2.5">
+                      <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-4 py-2.5">
 
                         <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
                           Total
                         </p>
 
-                        <p className="mt-0.5 text-lg font-bold text-[#18352D]">
+                        <p className="mt-0.5 text-lg font-bold text-[var(--erp-arb-281d30)]">
                           {importRows.length}
                         </p>
 
                       </div>
 
-                      <div className="rounded-xl border border-[#DDE9E4] bg-[#FAFCFB] px-4 py-2.5">
+                      <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-4 py-2.5">
 
                         <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
                           Baru
                         </p>
 
-                        <p className="mt-0.5 text-lg font-bold text-[#497F70]">
+                        <p className="mt-0.5 text-lg font-bold text-[var(--erp-legacy-7a4e73)]">
                           {importNewCount}
                         </p>
 
@@ -3427,7 +3427,7 @@ export default function StockAwalOutletPage() {
 
                   <div className="mt-4 flex flex-wrap gap-2">
 
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3EF] px-3 py-1.5 text-[11px] font-semibold text-[#497F70]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-3 py-1.5 text-[11px] font-semibold text-[var(--erp-legacy-7a4e73)]">
 
                       <CircleDot
                         size={11}
@@ -3470,35 +3470,35 @@ export default function StockAwalOutletPage() {
 
                   <table className="min-w-[1200px] w-full text-xs">
 
-                    <thead className="sticky top-0 z-10 bg-[#F5F8F6] shadow-sm">
+                    <thead className="sticky top-0 z-10 bg-[var(--erp-panel-tone-f7f6f7)] shadow-sm">
 
-                      <tr className="border-b border-[#E5ECE9]">
+                      <tr className="border-b border-[var(--erp-tone-e9e7ea)]">
 
-                        <th className="px-4 py-3 text-left font-bold text-[#35564C]">
+                        <th className="px-4 py-3 text-left font-bold text-[var(--erp-arb-473b50)]">
                           #
                         </th>
 
-                        <th className="px-4 py-3 text-left font-bold text-[#35564C]">
+                        <th className="px-4 py-3 text-left font-bold text-[var(--erp-arb-473b50)]">
                           Outlet
                         </th>
 
-                        <th className="px-4 py-3 text-left font-bold text-[#35564C]">
+                        <th className="px-4 py-3 text-left font-bold text-[var(--erp-arb-473b50)]">
                           Barang
                         </th>
 
-                        <th className="px-4 py-3 text-right font-bold text-[#35564C]">
+                        <th className="px-4 py-3 text-right font-bold text-[var(--erp-arb-473b50)]">
                           Qty
                         </th>
 
-                        <th className="px-4 py-3 text-right font-bold text-[#35564C]">
+                        <th className="px-4 py-3 text-right font-bold text-[var(--erp-arb-473b50)]">
                           Harga Modal
                         </th>
 
-                        <th className="px-4 py-3 text-right font-bold text-[#35564C]">
+                        <th className="px-4 py-3 text-right font-bold text-[var(--erp-arb-473b50)]">
                           Min Stock
                         </th>
 
-                        <th className="px-4 py-3 text-left font-bold text-[#35564C]">
+                        <th className="px-4 py-3 text-left font-bold text-[var(--erp-arb-473b50)]">
                           Status
                         </th>
 
@@ -3517,7 +3517,7 @@ export default function StockAwalOutletPage() {
                             key={`${row.outletCode}-${row.barangCode}-${index}`}
                             className={`
                               border-b
-                              border-[#EDF2EF]
+                              border-[var(--erp-tone-f0eef1)]
                               transition
                               ${
                                 row.status ===
@@ -3528,7 +3528,7 @@ export default function StockAwalOutletPage() {
                                   : row.status ===
                                     "DONE"
                                   ? "bg-green-50/30"
-                                  : "hover:bg-[#FAFCFB]"
+                                  : "hover:bg-[#FBFBFB]"
                               }
                             `}
                           >
@@ -3540,7 +3540,7 @@ export default function StockAwalOutletPage() {
 
                             <td className="px-4 py-3">
 
-                              <div className="font-semibold text-[#18352D]">
+                              <div className="font-semibold text-[var(--erp-arb-281d30)]">
                                 {
                                   row.outletCode
                                 }
@@ -3556,7 +3556,7 @@ export default function StockAwalOutletPage() {
 
                             <td className="px-4 py-3">
 
-                              <div className="font-semibold text-[#18352D]">
+                              <div className="font-semibold text-[var(--erp-arb-281d30)]">
                                 {
                                   row.barangCode
                                 }
@@ -3572,7 +3572,7 @@ export default function StockAwalOutletPage() {
 
                             <td className="px-4 py-3 text-right">
 
-                              <div className="font-bold text-[#497F70]">
+                              <div className="font-bold text-[var(--erp-legacy-7a4e73)]">
                                 {formatNumber(
                                   row.qty
                                 )}
@@ -3597,7 +3597,7 @@ export default function StockAwalOutletPage() {
                               {row.status ===
                                 "READY" && (
                                 <div>
-                                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3EF] px-2.5 py-1.5 font-semibold text-[#497F70]">
+                                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1.5 font-semibold text-[var(--erp-legacy-7a4e73)]">
                                     <CircleDot
                                       size={
                                         12
@@ -3706,14 +3706,14 @@ export default function StockAwalOutletPage() {
                 FOOTER
             ================================================= */}
 
-            <div className="flex flex-col gap-3 border-t border-[#E5ECE9] bg-[#FAFCFB] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-[var(--erp-tone-e9e7ea)] bg-[#FBFBFB] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
 
               <div className="text-xs text-gray-400">
 
                 {importRows.length >
                 0 ? (
                   <>
-                    <span className="font-semibold text-[#35564C]">
+                    <span className="font-semibold text-[var(--erp-arb-473b50)]">
                       {importReadyCount}
                     </span>{" "}
                     baris siap diproses
@@ -3748,8 +3748,8 @@ export default function StockAwalOutletPage() {
                   className="
                     rounded-xl
                     border
-                    border-[#DDE9E4]
-                    bg-white
+                    border-[var(--erp-tone-e3e0e6)]
+                    bg-card
                     px-5
                     py-2.5
                     text-sm
@@ -3778,14 +3778,14 @@ export default function StockAwalOutletPage() {
                     justify-center
                     gap-2
                     rounded-xl
-                    bg-[#497F70]
+                    bg-[var(--erp-tone-7a4e73)]
                     px-5
                     py-2.5
                     text-sm
                     font-semibold
                     text-white
                     shadow-sm
-                    hover:bg-[#3D6D60]
+                    hover:bg-[var(--erp-tone-574565)]
                     disabled:cursor-not-allowed
                     disabled:opacity-50
                   "

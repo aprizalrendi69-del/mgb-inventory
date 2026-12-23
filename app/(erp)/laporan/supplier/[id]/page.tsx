@@ -337,13 +337,13 @@ export default function DetailSupplierPage({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex min-h-[400px] items-center justify-center rounded-2xl border border-gray-100 bg-white shadow-sm">
+          <div className="flex min-h-[400px] items-center justify-center rounded-2xl border border-gray-100 bg-card shadow-sm">
             <div className="flex flex-col items-center">
               <RefreshCw
                 size={30}
-                className="mb-3 animate-spin text-[#497F70]"
+                className="mb-3 animate-spin text-[var(--erp-legacy-7a4e73)]"
               />
 
               <p className="font-medium text-gray-700">
@@ -366,9 +366,9 @@ export default function DetailSupplierPage({
 
   if (!supplier) {
     return (
-      <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-10 text-center shadow-sm">
+          <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-card p-10 text-center shadow-sm">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gray-100 text-gray-400">
               <Users size={25} />
             </div>
@@ -389,7 +389,7 @@ export default function DetailSupplierPage({
                 items-center
                 gap-2
                 rounded-xl
-                bg-[#497F70]
+                bg-[var(--erp-tone-7a4e73)]
                 px-5
                 py-2.5
                 text-sm
@@ -397,7 +397,7 @@ export default function DetailSupplierPage({
                 text-white
                 shadow-sm
                 transition
-                hover:bg-[#3d6c5f]
+                hover:bg-[var(--erp-tone-564564)]
               "
             >
               <ArrowLeft size={16} />
@@ -414,7 +414,7 @@ export default function DetailSupplierPage({
   // =========================================================
 
   return (
-    <div className="min-h-screen bg-[#F6F8F7] p-4 md:p-6 lg:p-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-4 md:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl">
 
         {/* =====================================================
@@ -433,9 +433,9 @@ export default function DetailSupplierPage({
                     gap-2
                     text-sm
                     font-medium
-                    text-[#497F70]
+                    text-[var(--erp-legacy-7a4e73)]
                     transition
-                    hover:text-[#3d6c5f]
+                    hover:text-[var(--erp-arb-564564)]
                     hover:underline
                   "
                 >
@@ -445,7 +445,7 @@ export default function DetailSupplierPage({
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#497F70] text-white shadow-sm">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)] text-white shadow-sm">
                   <Users size={22} />
                 </div>
 
@@ -492,7 +492,7 @@ export default function DetailSupplierPage({
                 rounded-xl
                 border
                 border-gray-200
-                bg-white
+                bg-card
                 px-4
                 py-2.5
                 text-sm
@@ -522,7 +522,7 @@ export default function DetailSupplierPage({
             INFORMASI SUPPLIER
         ===================================================== */}
 
-        <div className="mb-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="mb-6 rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
           <div className="mb-4">
             <h2 className="font-semibold text-gray-900">
               Informasi Supplier
@@ -598,7 +598,7 @@ export default function DetailSupplierPage({
         ===================================================== */}
 
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-500">
@@ -622,7 +622,7 @@ export default function DetailSupplierPage({
             </p>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-500">
@@ -646,7 +646,7 @@ export default function DetailSupplierPage({
             </p>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-500">
@@ -676,7 +676,7 @@ export default function DetailSupplierPage({
             FILTER
         ===================================================== */}
 
-        <div className="mb-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="mb-6 rounded-2xl border border-gray-100 bg-card p-5 shadow-sm">
           <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="font-semibold text-gray-900">
@@ -694,7 +694,7 @@ export default function DetailSupplierPage({
                 className="
                   text-sm
                   font-medium
-                  text-[#497F70]
+                  text-[var(--erp-legacy-7a4e73)]
                   hover:underline
                 "
               >
@@ -747,7 +747,7 @@ export default function DetailSupplierPage({
                     text-sm
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                   "
                 />
@@ -814,7 +814,7 @@ export default function DetailSupplierPage({
                     text-sm
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                   "
                 />
@@ -862,7 +862,7 @@ export default function DetailSupplierPage({
                     text-sm
                     outline-none
                     transition
-                    focus:border-[#497F70]
+                    focus:border-[var(--erp-tone-7a4e73)]
                     focus:bg-white
                   "
                 />
@@ -883,7 +883,7 @@ export default function DetailSupplierPage({
                   justify-center
                   gap-2
                   rounded-xl
-                  bg-[#497F70]
+                  bg-[var(--erp-tone-7a4e73)]
                   px-5
                   py-2.5
                   text-sm
@@ -891,7 +891,7 @@ export default function DetailSupplierPage({
                   text-white
                   shadow-sm
                   transition
-                  hover:bg-[#3d6c5f]
+                  hover:bg-[var(--erp-tone-564564)]
                 "
               >
                 <CalendarDays size={16} />
@@ -992,8 +992,8 @@ export default function DetailSupplierPage({
           ================================================= */}
 
           {searchPO && (
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-[#D7E8E1] bg-[#EDF5F2] px-4 py-3">
-              <div className="flex items-center gap-2 text-sm text-[#497F70]">
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--erp-tone-e0dce3)] bg-[var(--erp-panel-tone-f1eff3)] px-4 py-3">
+              <div className="flex items-center gap-2 text-sm text-[var(--erp-legacy-7a4e73)]">
                 <Search size={16} />
 
                 <span>
@@ -1017,7 +1017,7 @@ export default function DetailSupplierPage({
             MENYATU
         ===================================================== */}
 
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-card shadow-sm">
 
           {/* HEADER */}
 
@@ -1076,7 +1076,7 @@ export default function DetailSupplierPage({
 
                     <div className="overflow-hidden rounded-xl border border-gray-200">
 
-                      <div className="bg-[#EDF5F2] px-4 py-4">
+                      <div className="bg-[var(--erp-panel-tone-f1eff3)] px-4 py-4">
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
 
                           {/* PO NUMBER */}
@@ -1087,7 +1087,7 @@ export default function DetailSupplierPage({
                             </p>
 
                             <div className="mt-1 flex items-center gap-2">
-                              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#497F70]">
+                              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-card text-[var(--erp-legacy-7a4e73)]">
                                 <ShoppingCart size={16} />
                               </div>
 

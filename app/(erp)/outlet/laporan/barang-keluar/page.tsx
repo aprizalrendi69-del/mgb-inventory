@@ -264,7 +264,7 @@ function SummaryCard({
   description: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-card p-4 shadow-sm">
       <div className="absolute -right-7 -top-7 h-20 w-20 rounded-full bg-emerald-50" />
 
       <div className="relative flex items-start justify-between gap-3">
@@ -751,7 +751,7 @@ export default function BarangKeluarOutletPage() {
 
       {/* HEADER */}
 
-      <div className="border-b border-slate-200 bg-white">
+      <div className="border-b border-slate-200 bg-card">
         <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
 
@@ -787,7 +787,7 @@ export default function BarangKeluarOutletPage() {
               <button
                 type="button"
                 onClick={() => setShowFilters((value) => !value)}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 text-sm font-bold text-slate-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
               >
                 <Filter size={16} />
                 Filter
@@ -803,7 +803,7 @@ export default function BarangKeluarOutletPage() {
                 type="button"
                 onClick={loadData}
                 disabled={loading}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 disabled:opacity-50"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-card px-4 text-sm font-bold text-slate-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 disabled:opacity-50"
               >
                 <RefreshCw
                   size={16}
@@ -904,7 +904,7 @@ export default function BarangKeluarOutletPage() {
           ].map((item) => (
             <div
               key={item.title}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-3"
+              className="rounded-xl border border-slate-200 bg-card px-3 py-3"
             >
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 {item.title}
@@ -920,7 +920,7 @@ export default function BarangKeluarOutletPage() {
         {/* FILTER PANEL */}
 
         {showFilters && (
-          <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm">
             <div className="border-b border-slate-100 bg-slate-50/70 px-4 py-3">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
@@ -966,7 +966,7 @@ export default function BarangKeluarOutletPage() {
                       if (event.key === "Enter") submitSearch();
                     }}
                     placeholder="Kode barang, nama barang, nomor transaksi..."
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-10 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-card pl-10 pr-10 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10"
                   />
 
                   {searchInput && (
@@ -992,7 +992,7 @@ export default function BarangKeluarOutletPage() {
                     onChange={(event) =>
                       setOutletId(event.target.value)
                     }
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-400"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-400"
                   >
                     <option value="">Semua Outlet</option>
 
@@ -1018,7 +1018,7 @@ export default function BarangKeluarOutletPage() {
                   onChange={(event) =>
                     setSource(event.target.value)
                   }
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-400"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-card px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-400"
                 >
                   {SOURCE_OPTIONS.map((option) => (
                     <option
@@ -1048,7 +1048,7 @@ export default function BarangKeluarOutletPage() {
                     onChange={(event) =>
                       setDateFrom(event.target.value)
                     }
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-card pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400"
                   />
                 </div>
               </div>
@@ -1070,7 +1070,7 @@ export default function BarangKeluarOutletPage() {
                     onChange={(event) =>
                       setDateTo(event.target.value)
                     }
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-card pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400"
                   />
                 </div>
               </div>
@@ -1092,7 +1092,7 @@ export default function BarangKeluarOutletPage() {
         {/* QUICK SEARCH */}
 
         {!showFilters && (
-          <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row">
+          <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-card p-3 shadow-sm sm:flex-row">
             <div className="relative flex-1">
               <Search
                 size={17}
@@ -1140,7 +1140,7 @@ export default function BarangKeluarOutletPage() {
               <button
                 type="button"
                 onClick={loadData}
-                className="rounded-lg bg-white px-3 py-2 text-xs font-bold text-red-700 shadow-sm"
+                className="rounded-lg bg-card px-3 py-2 text-xs font-bold text-red-700 shadow-sm"
               >
                 Coba Lagi
               </button>
@@ -1150,7 +1150,7 @@ export default function BarangKeluarOutletPage() {
 
         {/* TABLE */}
 
-        <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm">
 
           <div className="flex flex-col gap-3 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -1179,7 +1179,7 @@ export default function BarangKeluarOutletPage() {
                 <button
                   type="button"
                   onClick={clearSearch}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-card px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
                 >
                   Search: "{search}"
                   <X size={13} />
@@ -1424,7 +1424,7 @@ export default function BarangKeluarOutletPage() {
 
         <div className="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card text-emerald-700 shadow-sm">
               <Activity size={17} />
             </div>
 

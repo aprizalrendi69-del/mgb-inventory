@@ -595,7 +595,7 @@ export default function SuratJalanPage() {
     percentage?: number;
   }) {
     return (
-      <div className="group relative overflow-hidden rounded-[22px] border border-slate-200/80 bg-white px-5 py-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_16px_38px_rgba(15,23,42,0.075)]">
+      <div className="group relative overflow-hidden rounded-[22px] border border-slate-200/80 bg-card px-5 py-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_16px_38px_rgba(15,23,42,0.075)]">
         <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-slate-100/70 blur-3xl transition duration-500 group-hover:scale-150" />
 
         <div className="relative">
@@ -644,15 +644,15 @@ export default function SuratJalanPage() {
   // =========================================================
 
   return (
-    <div className="min-h-full bg-[#F4F7F6]">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f6f5f6)]">
       <div className="mx-auto w-full max-w-[1680px] p-4 md:p-6 lg:p-8">
 
         {/* HERO HEADER */}
 
-        <section className="relative mb-7 overflow-hidden rounded-[28px] bg-[#16352D] shadow-[0_18px_50px_rgba(22,53,45,0.13)]">
+        <section className="relative mb-7 overflow-hidden rounded-[28px] bg-[var(--erp-tone-271c2f)] shadow-[0_18px_50px_rgba(22,53,45,0.13)]">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#497F70]/25 blur-3xl" />
-            <div className="absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-[#497F70]/10 blur-3xl" />
+            <div className="absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[var(--erp-tone-7a4e73)]/25 blur-3xl" />
+            <div className="absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-[var(--erp-tone-7a4e73)]/10 blur-3xl" />
             <div className="absolute right-10 top-8 h-36 w-36 rounded-full border border-white/5" />
             <div className="absolute right-20 top-18 h-24 w-24 rounded-full border border-white/5" />
           </div>
@@ -660,13 +660,13 @@ export default function SuratJalanPage() {
           <div className="relative flex flex-col gap-7 px-6 py-7 md:px-8 md:py-8 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex min-w-0 items-start gap-4">
               <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[18px] border border-white/10 bg-white/10 shadow-lg backdrop-blur-sm">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#5B9282]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--erp-tone-8c6085)]/60 to-transparent" />
                 <Truck className="relative h-6 w-6 text-white" />
               </div>
 
               <div className="min-w-0">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-[#D5E9E2] backdrop-blur-sm">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-[var(--erp-arb-dfdbe3)] backdrop-blur-sm">
                     <Sparkles className="h-3 w-3" />
                     Logistics
                   </span>
@@ -690,7 +690,7 @@ export default function SuratJalanPage() {
             </div>
 
             <div className="flex shrink-0 items-center gap-3 rounded-[20px] border border-white/10 bg-white/[0.07] px-4 py-3 backdrop-blur-md">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#497F70]/30">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-tone-7a4e73)]/30">
                 <Activity className="h-4 w-4 text-[#A9D0C3]" />
               </div>
 
@@ -718,9 +718,9 @@ export default function SuratJalanPage() {
             value={totalData.toLocaleString("id-ID")}
             description="Sesuai periode filter"
             icon={<FileText className="h-5 w-5" />}
-            iconClass="text-[#497F70]"
-            iconBg="bg-[#EEF6F3]"
-            valueClass="text-[#18352D]"
+            iconClass="text-[var(--erp-legacy-7a4e73)]"
+            iconBg="bg-[var(--erp-panel-tone-f2f0f4)]"
+            valueClass="text-[var(--erp-arb-281d30)]"
           />
 
           <SummaryCard
@@ -758,7 +758,7 @@ export default function SuratJalanPage() {
 
         {/* MAIN CARD */}
 
-        <section className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_5px_25px_rgba(15,23,42,0.045)]">
+        <section className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-card shadow-[0_5px_25px_rgba(15,23,42,0.045)]">
 
           {/* CARD HEADER */}
 
@@ -766,12 +766,12 @@ export default function SuratJalanPage() {
             <div className="flex flex-col gap-5 px-5 py-5 lg:px-6">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6F3] text-[#497F70]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f4)] text-[var(--erp-legacy-7a4e73)]">
                     <PackageCheck className="h-4.5 w-4.5" />
                   </div>
 
                   <div>
-                    <h2 className="text-sm font-bold text-[#18352D]">
+                    <h2 className="text-sm font-bold text-[var(--erp-arb-281d30)]">
                       Daftar Surat Jalan
                     </h2>
 
@@ -796,7 +796,7 @@ export default function SuratJalanPage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Cari nomor SJ atau customer..."
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAF9] pl-10 pr-10 text-xs font-medium text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-[var(--erp-panel-tone-f9f8fa)] pl-10 pr-10 text-xs font-medium text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   />
 
                   {search && (
@@ -828,7 +828,7 @@ export default function SuratJalanPage() {
                         handleMonthChange(value);
                       }
                     }}
-                    className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-[#F8FAF9] pl-9 pr-9 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-[var(--erp-panel-tone-f9f8fa)] pl-9 pr-9 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
                     {dateMode === "CUSTOM" && (
                       <option value="">
@@ -860,7 +860,7 @@ export default function SuratJalanPage() {
                     onChange={(e) =>
                       handleStartDateChange(e.target.value)
                     }
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAF9] pl-9 pr-3 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-[var(--erp-panel-tone-f9f8fa)] pl-9 pr-3 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     title="Tanggal mulai"
                   />
                 </div>
@@ -877,7 +877,7 @@ export default function SuratJalanPage() {
                     onChange={(e) =>
                       handleEndDateChange(e.target.value)
                     }
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAF9] pl-9 pr-3 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-[var(--erp-panel-tone-f9f8fa)] pl-9 pr-3 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                     title="Tanggal akhir"
                   />
                 </div>
@@ -890,7 +890,7 @@ export default function SuratJalanPage() {
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-[#F8FAF9] pl-9 pr-9 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                    className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-[var(--erp-panel-tone-f9f8fa)] pl-9 pr-9 text-xs font-semibold text-slate-600 outline-none transition hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                   >
                     <option value="SEMUA">Semua Status</option>
                     <option value="PENDING">Pending</option>
@@ -911,7 +911,7 @@ export default function SuratJalanPage() {
                   type="button"
                   onClick={loadData}
                   disabled={loading}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-600 shadow-sm transition hover:border-[#C7DAD3] hover:bg-[#F8FAF9] hover:text-[#18352D] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-card px-4 text-xs font-bold text-slate-600 shadow-sm transition hover:border-[#C7DAD3] hover:bg-[var(--erp-panel-tone-f9f8fa)] hover:text-[var(--erp-arb-281d30)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RefreshCw
                     className={`h-3.5 w-3.5 ${
@@ -925,13 +925,13 @@ export default function SuratJalanPage() {
 
             {/* PERIOD INFO */}
 
-            <div className="flex flex-col gap-2 border-t border-slate-100 bg-[#FAFCFB] px-5 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-6">
+            <div className="flex flex-col gap-2 border-t border-slate-100 bg-[#FBFBFB] px-5 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-6">
               <div className="flex flex-wrap items-center gap-2 text-[10px] font-medium text-slate-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                 Periode
 
-                <span className="rounded-lg border border-[#DCE9E4] bg-white px-2 py-1 font-bold text-[#18352D]">
+                <span className="rounded-lg border border-[var(--erp-tone-e3dfe6)] bg-card px-2 py-1 font-bold text-[var(--erp-arb-281d30)]">
                   {dateMode === "MONTH"
                     ? monthOptions.find(
                         (item) => item.value === selectedMonth
@@ -966,7 +966,7 @@ export default function SuratJalanPage() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#497F70] transition hover:text-[#18352D]"
+                    className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] transition hover:text-[var(--erp-arb-281d30)]"
                   >
                     <X className="h-3 w-3" />
                     Reset filter
@@ -981,7 +981,7 @@ export default function SuratJalanPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1250px]">
               <thead>
-                <tr className="border-b border-slate-100 bg-[#F9FBFA]">
+                <tr className="border-b border-slate-100 bg-[var(--erp-panel-tone-faf9fb)]">
                   <th className="w-16 px-6 py-4 text-left text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
                     No
                   </th>
@@ -1035,9 +1035,9 @@ export default function SuratJalanPage() {
                   <tr>
                     <td colSpan={8} className="px-6 py-24 text-center">
                       <div className="mx-auto flex max-w-sm flex-col items-center">
-                        <div className="relative flex h-20 w-20 items-center justify-center rounded-[26px] border border-[#DCE9E4] bg-[#EEF6F3]">
-                          <div className="absolute inset-2 rounded-[20px] border border-[#DCE9E4]" />
-                          <Truck className="relative h-7 w-7 text-[#497F70]" />
+                        <div className="relative flex h-20 w-20 items-center justify-center rounded-[26px] border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f2f0f4)]">
+                          <div className="absolute inset-2 rounded-[20px] border border-[var(--erp-tone-e3dfe6)]" />
+                          <Truck className="relative h-7 w-7 text-[var(--erp-legacy-7a4e73)]" />
                         </div>
 
                         <p className="mt-6 text-sm font-bold text-slate-700">
@@ -1053,7 +1053,7 @@ export default function SuratJalanPage() {
                           <button
                             type="button"
                             onClick={resetFilters}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#18352D] px-4 py-2.5 text-[11px] font-bold text-white shadow-lg shadow-[#18352D]/10 transition hover:-translate-y-0.5 hover:bg-[#24483E]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-4 py-2.5 text-[11px] font-bold text-white shadow-lg shadow-[var(--erp-arb-281d30)]/10 transition hover:-translate-y-0.5 hover:bg-[var(--erp-tone-372a42)]"
                           >
                             <RefreshCw className="h-3.5 w-3.5" />
                             Reset Filter
@@ -1070,7 +1070,7 @@ export default function SuratJalanPage() {
                     return (
                       <tr
                         key={item.id}
-                        className="group transition-colors duration-200 hover:bg-[#FBFDFC]"
+                        className="group transition-colors duration-200 hover:bg-[#FCFCFC]"
                       >
                         {/* NO */}
 
@@ -1084,17 +1084,17 @@ export default function SuratJalanPage() {
 
                         <td className="px-5 py-5">
                           <div className="flex items-center gap-3">
-                            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DCE9E4] bg-[#EEF6F3] transition-all duration-200 group-hover:border-[#BCD5CA] group-hover:bg-[#E5F2ED]">
-                              <FileText className="h-4 w-4 text-[#497F70]" />
+                            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f2f0f4)] transition-all duration-200 group-hover:border-[#BCD5CA] group-hover:bg-[var(--erp-panel-tone-ece9ee)]">
+                              <FileText className="h-4 w-4 text-[var(--erp-legacy-7a4e73)]" />
                             </div>
 
                             <div className="min-w-0">
-                              <p className="font-mono text-[13px] font-bold tracking-tight text-[#18352D]">
+                              <p className="font-mono text-[13px] font-bold tracking-tight text-[var(--erp-arb-281d30)]">
                                 {item.number || "-"}
                               </p>
 
                               <div className="mt-1 flex items-center gap-1.5">
-                                <span className="h-1 w-1 rounded-full bg-[#497F70]" />
+                                <span className="h-1 w-1 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                                 <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-slate-400">
                                   Delivery Document
@@ -1192,7 +1192,7 @@ export default function SuratJalanPage() {
                           <div className="flex justify-center">
                             <Link
                               href={`/surat-jalan/${item.id}`}
-                              className="group/detail inline-flex h-9 items-center gap-2 rounded-xl border border-[#DCE9E4] bg-[#F1F8F5] px-3.5 text-[10px] font-bold text-[#497F70] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#18352D] hover:bg-[#18352D] hover:text-white hover:shadow-lg hover:shadow-[#18352D]/10"
+                              className="group/detail inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-[var(--erp-panel-tone-f5f3f6)] px-3.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--erp-tone-281d30)] hover:bg-[var(--erp-tone-281d30)] hover:text-white hover:shadow-lg hover:shadow-[var(--erp-arb-281d30)]/10"
                             >
                               <Eye className="h-3.5 w-3.5" />
                               Detail
@@ -1211,10 +1211,10 @@ export default function SuratJalanPage() {
           {/* TABLE FOOTER */}
 
           {!loading && filteredData.length > 0 && (
-            <div className="flex flex-col gap-4 border-t border-slate-100 bg-[#FAFCFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex flex-col gap-4 border-t border-slate-100 bg-[#FBFBFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF6F3]">
-                  <Truck className="h-3 w-3 text-[#497F70]" />
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f2f0f4)]">
+                  <Truck className="h-3 w-3 text-[var(--erp-legacy-7a4e73)]" />
                 </div>
 
                 <div>

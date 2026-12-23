@@ -1909,26 +1909,26 @@ export default function InventoryPage() {
    * RENDER
    * ======================================================= */
   return (
-    <div className="min-h-full bg-[#F6F9F7] px-4 py-5 text-[#17352D] transition-colors dark:bg-[#0B1411] dark:text-[#E7F0EC] sm:px-6 lg:px-8">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f8f7f8)] px-4 py-5 text-[var(--erp-arb-271d2f)] transition-colors dark:bg-[var(--erp-tone-100d12)] dark:text-[var(--erp-arb-ece9ee)] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1800px]">
 
         {/* =================================================
          * HERO
          * ================================================= */}
 
-        <div className="relative mb-6 overflow-hidden rounded-[28px] border border-[#DCE9E3] bg-white shadow-[0_12px_40px_rgba(31,73,61,0.07)] dark:border-[#243B33] dark:bg-[#111D19] dark:shadow-[0_12px_40px_rgba(0,0,0,0.25)]">
+        <div className="relative mb-6 overflow-hidden rounded-[28px] border border-[var(--erp-tone-e3dfe6)] bg-card shadow-[0_12px_40px_rgba(31,73,61,0.07)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.25)]">
 
-          <div className="absolute inset-0 bg-gradient-to-br from-[#F1F8F4] via-white to-[#F8FBF9] dark:from-[#14251F] dark:via-[#111D19] dark:to-[#0F1915]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--erp-tone-f5f3f6)] via-white to-[var(--erp-tone-faf9fa)] dark:from-[var(--erp-tone-1d1722)] dark:via-[var(--erp-tone-17131b)] dark:to-[var(--erp-tone-141117)]" />
 
-          <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#DCEEE6]/50 blur-3xl dark:bg-[#2C5A4A]/20" />
+          <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--erp-panel-tone-e5e2e8)]/50 blur-3xl dark:bg-[var(--erp-tone-453452)]/20" />
 
-          <div className="absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-[#EEF7F2] blur-3xl dark:bg-[#1D4034]/20" />
+          <div className="absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-[var(--erp-panel-tone-f3f1f4)] blur-3xl dark:bg-[var(--erp-tone-30233a)]/20" />
 
           <div className="relative flex flex-col gap-5 p-6 sm:p-7 xl:flex-row xl:items-center xl:justify-between">
 
             <div className="flex items-start gap-4">
 
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#173F34] text-white shadow-lg shadow-[#173F34]/15">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-2c2135)] text-white shadow-lg shadow-[var(--erp-arb-2c2135)]/15">
                 <Boxes
                   size={26}
                   strokeWidth={2}
@@ -1939,7 +1939,7 @@ export default function InventoryPage() {
 
                 <div className="mb-1.5 flex flex-wrap items-center gap-2">
 
-                  <span className="rounded-full bg-[#E8F3EE] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#497F70] dark:bg-[#203C32] dark:text-[#8EC2B1]">
+                  <span className="rounded-full bg-[var(--erp-panel-tone-eeebf0)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2f2537)] dark:text-[#8EC2B1]">
                     Mutasi Stock
                   </span>
 
@@ -1956,7 +1956,7 @@ export default function InventoryPage() {
 
                 </div>
 
-                <h1 className="text-2xl font-bold tracking-tight text-[#17352D] dark:text-[#E7F0EC] sm:text-3xl">
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)] sm:text-3xl">
                   Transaksi Stock Pusat
                 </h1>
 
@@ -1977,14 +1977,14 @@ export default function InventoryPage() {
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
 
-              <div className="rounded-2xl border border-[#DCE9E3] bg-white/90 px-4 py-3 shadow-sm dark:border-[#29443A] dark:bg-[#15231E]">
+              <div className="rounded-2xl border border-[var(--erp-tone-e3dfe6)] bg-white/90 px-4 py-3 shadow-sm dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
                 <div className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500">
                   <CalendarDays size={13} />
                   Periode
                 </div>
 
-                <div className="text-sm font-bold capitalize text-[#17352D] dark:text-[#E7F0EC]">
+                <div className="text-sm font-bold capitalize text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                   {monthLabel}
                 </div>
 
@@ -2007,7 +2007,7 @@ export default function InventoryPage() {
                   loading ||
                   loadingPrevious
                 }
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#D9E6E0] bg-white px-4 text-sm font-semibold text-[#31584C] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#BFD5CC] hover:bg-[#F8FBF9] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#29443A] dark:bg-[#15231E] dark:text-[#9BC7B7] dark:hover:border-[#386052] dark:hover:bg-[#1A2D26]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[var(--erp-tone-e0dce3)] bg-card px-4 text-sm font-semibold text-[var(--erp-arb-463851)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#BFD5CC] hover:bg-[var(--erp-panel-tone-faf9fa)] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-[#9BC7B7] dark:hover:border-[var(--erp-tone-4e3f59)] dark:hover:bg-[var(--erp-tone-241d2a)]"
               >
                 <RefreshCw
                   size={16}
@@ -2026,7 +2026,7 @@ export default function InventoryPage() {
                 type="button"
                 onClick={downloadMutationPdf}
                 disabled={loading || loadingPrevious || filteredData.length === 0}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#173F34] to-[#2F725B] px-4 text-sm font-bold text-white shadow-lg shadow-[#173F34]/15 transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-2c2135)] to-[var(--erp-tone-533d64)] px-4 text-sm font-bold text-white shadow-lg shadow-[var(--erp-arb-2c2135)]/15 transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
                 title="Unduh laporan mutasi stock dalam PDF A4 landscape"
               >
                 <FileText size={17} />
@@ -2042,7 +2042,7 @@ export default function InventoryPage() {
          * MONTH SELECTOR
          * ================================================= */}
 
-        <div className="mb-6 rounded-[22px] border border-[#DDE9E4] bg-white p-4 shadow-[0_8px_30px_rgba(31,73,61,0.045)] dark:border-[#243B33] dark:bg-[#111D19] dark:shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:p-5">
+        <div className="mb-6 rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card p-4 shadow-[0_8px_30px_rgba(31,73,61,0.045)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:p-5">
 
           <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
 
@@ -2050,13 +2050,13 @@ export default function InventoryPage() {
 
               <div className="flex items-center gap-2">
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-[#203C32] dark:text-[#8EC2B1]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2f2537)] dark:text-[#8EC2B1]">
                   <CalendarDays size={18} />
                 </div>
 
                 <div>
 
-                  <p className="text-sm font-bold text-[#17352D] dark:text-[#E7F0EC]">
+                  <p className="text-sm font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                     Pilih Bulan Transaksi
                   </p>
 
@@ -2086,7 +2086,7 @@ export default function InventoryPage() {
                     event.target.value
                   )
                 }
-                className="h-11 rounded-xl border border-[#DDE9E4] bg-white px-3 text-sm font-semibold text-[#17352D] outline-none transition focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#29443A] dark:bg-[#15231E] dark:text-[#E7F0EC]"
+                className="h-11 rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-3 text-sm font-semibold text-[var(--erp-arb-271d2f)] outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-[var(--erp-arb-ece9ee)]"
               />
 
               <button
@@ -2098,8 +2098,8 @@ export default function InventoryPage() {
                 }
                 className={`h-11 rounded-xl px-4 text-xs font-bold transition ${
                   isCurrentMonth
-                    ? "bg-[#315F51] text-white"
-                    : "border border-[#DDE9E4] bg-white text-[#497F70] hover:bg-[#F5F9F7] dark:border-[#29443A] dark:bg-[#15231E] dark:text-[#9BC7B7] dark:hover:bg-[#1A2D26]"
+                    ? "bg-[var(--erp-tone-4a3957)] text-white"
+                    : "border border-[var(--erp-tone-e3e0e6)] bg-card text-[var(--erp-legacy-7a4e73)] hover:bg-[var(--erp-panel-tone-f7f6f8)] dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-[#9BC7B7] dark:hover:bg-[var(--erp-tone-241d2a)]"
                 }`}
               >
                 Bulan Berjalan
@@ -2111,13 +2111,13 @@ export default function InventoryPage() {
 
           <div className="mt-4 grid grid-cols-1 gap-2 md:grid-cols-3">
 
-            <div className="rounded-xl border border-[#E3ECE7] bg-[#F8FBF9] px-4 py-3 dark:border-[#29443A] dark:bg-[#15231E]">
+            <div className="rounded-xl border border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-faf9fa)] px-4 py-3 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                 Stock Awal
               </p>
 
-              <p className="mt-1 text-xs font-semibold text-[#31584C] dark:text-[#9BC7B7]">
+              <p className="mt-1 text-xs font-semibold text-[var(--erp-arb-463851)] dark:text-[#9BC7B7]">
                 SO APPROVED sebelum{" "}
                 {monthLabel}
               </p>
@@ -2128,13 +2128,13 @@ export default function InventoryPage() {
 
             </div>
 
-            <div className="rounded-xl border border-[#E3ECE7] bg-[#F8FBF9] px-4 py-3 dark:border-[#29443A] dark:bg-[#15231E]">
+            <div className="rounded-xl border border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-faf9fa)] px-4 py-3 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                 Pembelian & Pengeluaran
               </p>
 
-              <p className="mt-1 text-xs font-semibold text-[#31584C] dark:text-[#9BC7B7]">
+              <p className="mt-1 text-xs font-semibold text-[var(--erp-arb-463851)] dark:text-[#9BC7B7]">
                 Hanya {monthLabel}
               </p>
 
@@ -2146,13 +2146,13 @@ export default function InventoryPage() {
 
             </div>
 
-            <div className="rounded-xl border border-[#E3ECE7] bg-[#F8FBF9] px-4 py-3 dark:border-[#29443A] dark:bg-[#15231E]">
+            <div className="rounded-xl border border-[var(--erp-tone-e8e5ea)] bg-[var(--erp-panel-tone-faf9fa)] px-4 py-3 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                 Stock Akhir
               </p>
 
-              <p className="mt-1 text-xs font-semibold text-[#31584C] dark:text-[#9BC7B7]">
+              <p className="mt-1 text-xs font-semibold text-[var(--erp-arb-463851)] dark:text-[#9BC7B7]">
                 {isCurrentMonth
                   ? "Stock terakhir saat ini"
                   : `Stock terakhir ${monthLabel}`}
@@ -2197,7 +2197,7 @@ export default function InventoryPage() {
             <button
               type="button"
               onClick={loadData}
-              className="rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-100 dark:border-red-900/60 dark:bg-[#241513] dark:text-red-300 dark:hover:bg-red-950/50"
+              className="rounded-lg border border-red-200 bg-card px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-100 dark:border-red-900/60 dark:bg-[#241513] dark:text-red-300 dark:hover:bg-red-950/50"
             >
               Coba Lagi
             </button>
@@ -2211,9 +2211,9 @@ export default function InventoryPage() {
 
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-[0_6px_24px_rgba(31,73,61,0.045)] dark:border-[#243B33] dark:bg-[#111D19] dark:shadow-[0_6px_24px_rgba(0,0,0,0.2)]">
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_6px_24px_rgba(31,73,61,0.045)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)] dark:shadow-[0_6px_24px_rgba(0,0,0,0.2)]">
 
-            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#EDF6F1] dark:bg-[#203C32]/60" />
+            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-panel-tone-f2f0f3)] dark:bg-[var(--erp-tone-2f2537)]/60" />
 
             <div className="relative flex items-start justify-between">
 
@@ -2223,7 +2223,7 @@ export default function InventoryPage() {
                   Item Stock
                 </p>
 
-                <p className="mt-2 text-3xl font-bold tracking-tight text-[#17352D] dark:text-[#E7F0EC]">
+                <p className="mt-2 text-3xl font-bold tracking-tight text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                   {(
                     summaryFromApi?.totalItem ??
                     summary.totalItem
@@ -2232,22 +2232,22 @@ export default function InventoryPage() {
                   )}
                 </p>
 
-                <p className="mt-2 text-xs text-[#497F70] dark:text-[#8EC2B1]">
+                <p className="mt-2 text-xs text-[var(--erp-legacy-7a4e73)] dark:text-[#8EC2B1]">
                   Periode {monthLabel}
                 </p>
 
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-[#203C32] dark:text-[#8EC2B1]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2f2537)] dark:text-[#8EC2B1]">
                 <Package size={21} />
               </div>
 
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-[0_6px_24px_rgba(31,73,61,0.045)] dark:border-[#243B33] dark:bg-[#111D19]">
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_6px_24px_rgba(31,73,61,0.045)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)]">
 
-            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#EEF7F2] dark:bg-[#203C32]/60" />
+            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--erp-panel-tone-f3f1f4)] dark:bg-[var(--erp-tone-2f2537)]/60" />
 
             <div className="relative flex items-start justify-between">
 
@@ -2257,7 +2257,7 @@ export default function InventoryPage() {
                   Stock Awal
                 </p>
 
-                <p className="mt-2 text-2xl font-bold tracking-tight text-[#17352D] dark:text-[#E7F0EC]">
+                <p className="mt-2 text-2xl font-bold tracking-tight text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                   {formatNumber(
                     summaryFromApi?.totalStockAwal ??
                       summary.totalStockAwal
@@ -2271,14 +2271,14 @@ export default function InventoryPage() {
 
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70] dark:bg-[#203C32] dark:text-[#8EC2B1]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2f2537)] dark:text-[#8EC2B1]">
                 <Warehouse size={21} />
               </div>
 
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-[0_6px_24px_rgba(31,73,61,0.045)] dark:border-[#243B33] dark:bg-[#111D19]">
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_6px_24px_rgba(31,73,61,0.045)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)]">
 
             <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-50 dark:bg-emerald-950/30" />
 
@@ -2312,7 +2312,7 @@ export default function InventoryPage() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-[0_6px_24px_rgba(31,73,61,0.045)] dark:border-[#243B33] dark:bg-[#111D19]">
+          <div className="group relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_6px_24px_rgba(31,73,61,0.045)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)]">
 
             <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-red-50 dark:bg-red-950/30" />
 
@@ -2346,7 +2346,7 @@ export default function InventoryPage() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#BFD9CF] bg-[#173F34] p-5 shadow-[0_10px_30px_rgba(31,73,61,0.12)]">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#BFD9CF] bg-[var(--erp-tone-2c2135)] p-5 shadow-[0_10px_30px_rgba(31,73,61,0.12)]">
 
             <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/10" />
 
@@ -2392,7 +2392,7 @@ export default function InventoryPage() {
 
           {/* PURCHASE */}
 
-          <div className="relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-[0_8px_28px_rgba(31,73,61,0.05)] dark:border-[#243B33] dark:bg-[#111D19]">
+          <div className="relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_8px_28px_rgba(31,73,61,0.05)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)]">
 
             <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-50 dark:bg-emerald-950/30" />
 
@@ -2422,7 +2422,7 @@ export default function InventoryPage() {
                 Cost Barang Masuk
               </p>
 
-              <p className="mt-1 text-2xl font-bold text-[#17352D] dark:text-[#E7F0EC]">
+              <p className="mt-1 text-2xl font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                 {formatCurrency(
                   costAnalysis.purchaseCurrent
                 )}
@@ -2484,7 +2484,7 @@ export default function InventoryPage() {
 
               </div>
 
-              <div className="mt-3 rounded-xl bg-[#F7FAF8] px-3 py-2 dark:bg-[#182720]">
+              <div className="mt-3 rounded-xl bg-[var(--erp-panel-tone-f9f8f9)] px-3 py-2 dark:bg-[var(--erp-tone-201b24)]">
 
                 <p className="text-[10px] text-gray-400 dark:text-gray-500">
                   Selisih
@@ -2517,7 +2517,7 @@ export default function InventoryPage() {
 
           {/* OUTGOING */}
 
-          <div className="relative overflow-hidden rounded-2xl border border-[#DDE9E4] bg-white p-5 shadow-[0_8px_28px_rgba(31,73,61,0.05)] dark:border-[#243B33] dark:bg-[#111D19]">
+          <div className="relative overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_8px_28px_rgba(31,73,61,0.05)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)]">
 
             <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-red-50 dark:bg-red-950/30" />
 
@@ -2547,7 +2547,7 @@ export default function InventoryPage() {
                 Cost Barang Keluar
               </p>
 
-              <p className="mt-1 text-2xl font-bold text-[#17352D] dark:text-[#E7F0EC]">
+              <p className="mt-1 text-2xl font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                 {formatCurrency(
                   costAnalysis.outgoingCurrent
                 )}
@@ -2609,7 +2609,7 @@ export default function InventoryPage() {
 
               </div>
 
-              <div className="mt-3 rounded-xl bg-[#F7FAF8] px-3 py-2 dark:bg-[#182720]">
+              <div className="mt-3 rounded-xl bg-[var(--erp-panel-tone-f9f8f9)] px-3 py-2 dark:bg-[var(--erp-tone-201b24)]">
 
                 <p className="text-[10px] text-gray-400 dark:text-gray-500">
                   Selisih
@@ -2642,7 +2642,7 @@ export default function InventoryPage() {
 
           {/* STOCK VALUE */}
 
-          <div className="relative overflow-hidden rounded-2xl border border-[#BFD9CF] bg-[#173F34] p-5 shadow-[0_10px_30px_rgba(31,73,61,0.12)]">
+          <div className="relative overflow-hidden rounded-2xl border border-[#BFD9CF] bg-[var(--erp-tone-2c2135)] p-5 shadow-[0_10px_30px_rgba(31,73,61,0.12)]">
 
             <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10" />
 
@@ -2697,17 +2697,17 @@ export default function InventoryPage() {
          * TABLE
          * ================================================= */}
 
-        <div className="overflow-hidden rounded-[24px] border border-[#DDE9E4] bg-white shadow-[0_10px_35px_rgba(31,73,61,0.055)] dark:border-[#243B33] dark:bg-[#111D19] dark:shadow-[0_10px_35px_rgba(0,0,0,0.25)]">
+        <div className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_10px_35px_rgba(31,73,61,0.055)] dark:border-[var(--erp-tone-302837)] dark:bg-[var(--erp-tone-17131b)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.25)]">
 
           {/* TABLE HEADER */}
 
-          <div className="border-b border-[#E7EFEB] px-5 py-5 dark:border-[#263D35] sm:px-6">
+          <div className="border-b border-[var(--erp-tone-ebe9ed)] px-5 py-5 dark:border-[var(--erp-tone-322a39)] sm:px-6">
 
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#173F34] text-white shadow-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-tone-2c2135)] text-white shadow-sm">
                   <FileText size={19} />
                 </div>
 
@@ -2715,12 +2715,12 @@ export default function InventoryPage() {
 
                   <div className="flex items-center gap-2">
 
-                    <h2 className="font-bold text-[#17352D] dark:text-[#E7F0EC]">
+                    <h2 className="font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                       Mutasi Stock{" "}
                       {monthLabel}
                     </h2>
 
-                    <span className="rounded-full bg-[#F0F5F2] px-2 py-0.5 text-[10px] font-bold text-[#497F70] dark:bg-[#203C32] dark:text-[#9BC7B7]">
+                    <span className="rounded-full bg-[var(--erp-panel-tone-f3f1f4)] px-2 py-0.5 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2f2537)] dark:text-[#9BC7B7]">
                       {filteredData.length}
                     </span>
 
@@ -2742,9 +2742,9 @@ export default function InventoryPage() {
 
               <div className="flex flex-wrap items-center gap-2">
 
-                <div className="flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-[#F8FBF9] px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[#29443A] dark:bg-[#15231E] dark:text-gray-400">
+                <div className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-gray-400">
 
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
 
                   {formatDate(
                     effectiveDateFrom
@@ -2756,7 +2756,7 @@ export default function InventoryPage() {
 
                 </div>
 
-                <div className="flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-white px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[#29443A] dark:bg-[#15231E] dark:text-gray-400">
+                <div className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-card px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-gray-400">
 
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
 
@@ -2773,7 +2773,7 @@ export default function InventoryPage() {
                     !filteredData.some((row) => getRowIn(row) !== 0 || getRowOut(row) !== 0)
                   }
                   title="Unduh PDF ringkasan mutasi saja tanpa rincian transaksi"
-                  className="inline-flex h-9 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#173F34] to-[#2F725B] px-3.5 text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--erp-tone-2c2135)] to-[var(--erp-tone-533d64)] px-3.5 text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <ArrowDownToLine size={15} />
                   PDF Mutasi Saja
@@ -2786,7 +2786,7 @@ export default function InventoryPage() {
 
           {/* FILTER */}
 
-          <div className="border-b border-[#E7EFEB] bg-[#FAFCFB] px-5 py-4 dark:border-[#263D35] dark:bg-[#0F1915] sm:px-6">
+          <div className="border-b border-[var(--erp-tone-ebe9ed)] bg-[#FBFBFB] px-5 py-4 dark:border-[var(--erp-tone-322a39)] dark:bg-[var(--erp-tone-141117)] sm:px-6">
 
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
 
@@ -2806,7 +2806,7 @@ export default function InventoryPage() {
                       event.target.value
                     )
                   }
-                  className="h-11 w-full rounded-xl border border-[#DDE9E4] bg-white pl-10 pr-10 text-sm text-[#17352D] outline-none transition-all placeholder:text-gray-400 focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#29443A] dark:bg-[#15231E] dark:text-[#E7F0EC]"
+                  className="h-11 w-full rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card pl-10 pr-10 text-sm text-[var(--erp-arb-271d2f)] outline-none transition-all placeholder:text-gray-400 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-[var(--erp-arb-ece9ee)]"
                 />
 
                 {search && (
@@ -2815,7 +2815,7 @@ export default function InventoryPage() {
                     onClick={() =>
                       setSearch("")
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-[#20352D]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-[var(--erp-tone-2b2431)]"
                   >
                     <X size={15} />
                   </button>
@@ -2865,8 +2865,8 @@ export default function InventoryPage() {
                         }
                         className={`inline-flex h-11 items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-all ${
                           active
-                            ? "border-[#315F51] bg-[#315F51] text-white shadow-sm"
-                            : "border-[#DDE9E4] bg-white text-[#526D64] hover:border-[#BFD4CC] hover:bg-[#F7FAF8] dark:border-[#29443A] dark:bg-[#15231E] dark:text-[#9BC7B7] dark:hover:bg-[#1A2D26]"
+                            ? "border-[var(--erp-tone-4a3957)] bg-[var(--erp-tone-4a3957)] text-white shadow-sm"
+                            : "border-[var(--erp-tone-e3e0e6)] bg-card text-[var(--erp-arb-6a5567)] hover:border-[#BFD4CC] hover:bg-[var(--erp-panel-tone-f9f8f9)] dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-[#9BC7B7] dark:hover:bg-[var(--erp-tone-241d2a)]"
                         }`}
                       >
                         {
@@ -2877,7 +2877,7 @@ export default function InventoryPage() {
                           className={`rounded-full px-1.5 py-0.5 text-[10px] ${
                             active
                               ? "bg-white/15 text-white"
-                              : "bg-[#F1F5F3] text-gray-500 dark:bg-[#20352D] dark:text-gray-400"
+                              : "bg-[var(--erp-panel-tone-f3f2f4)] text-gray-500 dark:bg-[var(--erp-tone-2b2431)] dark:text-gray-400"
                           }`}
                         >
                           {
@@ -2904,7 +2904,7 @@ export default function InventoryPage() {
                       event.target.value
                     )
                   }
-                  className="h-11 appearance-none rounded-xl border border-[#DDE9E4] bg-white pl-3.5 pr-9 text-xs font-semibold text-[#526D64] outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10 dark:border-[#29443A] dark:bg-[#15231E] dark:text-[#9BC7B7]"
+                  className="h-11 appearance-none rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card pl-3.5 pr-9 text-xs font-semibold text-[var(--erp-arb-6a5567)] outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-[#9BC7B7]"
                 >
                   <option value="ALL">
                     Semua Mutasi
@@ -2941,7 +2941,7 @@ export default function InventoryPage() {
 
               <thead>
 
-                <tr className="border-b border-[#E4ECE8] bg-[#F7F9F8] dark:border-[#293F37] dark:bg-[#16231F]">
+                <tr className="border-b border-[var(--erp-tone-e8e6ea)] bg-[var(--erp-panel-tone-f8f7f9)] dark:border-[var(--erp-tone-352d3b)] dark:bg-[var(--erp-tone-1d1821)]">
 
                   {[
                     ["No", "center"],
@@ -2987,7 +2987,7 @@ export default function InventoryPage() {
 
                       <div className="flex flex-col items-center">
 
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] dark:bg-[#203C32] dark:text-[#9BC7B7]">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2f2537)] dark:text-[#9BC7B7]">
                           <RefreshCw
                             size={22}
                             className="animate-spin"
@@ -3021,7 +3021,7 @@ export default function InventoryPage() {
 
                       <div className="flex flex-col items-center">
 
-                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70] dark:bg-[#203C32] dark:text-[#9BC7B7]">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2f2537)] dark:text-[#9BC7B7]">
                           <Boxes size={26} />
                         </div>
 
@@ -3045,7 +3045,7 @@ export default function InventoryPage() {
                             onClick={
                               resetFilters
                             }
-                            className="mt-4 rounded-xl bg-[#173F34] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#255648]"
+                            className="mt-4 rounded-xl bg-[var(--erp-tone-2c2135)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--erp-tone-3f2f4c)]"
                           >
                             Reset Filter
                           </button>
@@ -3178,7 +3178,7 @@ export default function InventoryPage() {
                               row
                             )}-${index}`
                           }
-                          className="group border-b border-[#EEF2F0] transition-colors hover:bg-[#F8FBF9] dark:border-[#22372F] dark:hover:bg-[#16251F]"
+                          className="group border-b border-[var(--erp-tone-f0eff1)] transition-colors hover:bg-[var(--erp-panel-tone-faf9fa)] dark:border-[var(--erp-tone-2d2633)] dark:hover:bg-[var(--erp-tone-1e1922)]"
                         >
 
                           {/* NO */}
@@ -3191,7 +3191,7 @@ export default function InventoryPage() {
 
                           <td className="px-4 py-4">
 
-                            <span className="rounded-lg bg-[#F1F6F3] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#41675B] dark:bg-[#20352D] dark:text-[#9BC7B7]">
+                            <span className="rounded-lg bg-[var(--erp-panel-tone-f4f2f5)] px-2.5 py-1.5 font-mono text-xs font-semibold text-[var(--erp-arb-554860)] dark:bg-[var(--erp-tone-2b2431)] dark:text-[#9BC7B7]">
                               {getRowCode(
                                 row
                               )}
@@ -3205,13 +3205,13 @@ export default function InventoryPage() {
 
                             <div className="flex items-center gap-3">
 
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF5F1] text-[#497F70] transition group-hover:bg-[#E3F0EA] dark:bg-[#20352D] dark:text-[#9BC7B7] dark:group-hover:bg-[#29463B]">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-legacy-7a4e73)] transition group-hover:bg-[var(--erp-panel-tone-eae7ec)] dark:bg-[var(--erp-tone-2b2431)] dark:text-[#9BC7B7] dark:group-hover:bg-[var(--erp-tone-392e41)]">
                                 <Package size={16} />
                               </div>
 
                               <div>
 
-                                <p className="text-sm font-semibold text-[#1D3931] dark:text-[#E7F0EC]">
+                                <p className="text-sm font-semibold text-[var(--erp-arb-2c2234)] dark:text-[var(--erp-arb-ece9ee)]">
                                   {getRowName(
                                     row
                                   )}
@@ -3235,7 +3235,7 @@ export default function InventoryPage() {
 
                           <td className="px-4 py-4 text-center">
 
-                            <span className="rounded-lg bg-[#F7F9F8] px-2.5 py-1.5 text-xs font-semibold text-gray-600 dark:bg-[#1A2B25] dark:text-gray-300">
+                            <span className="rounded-lg bg-[var(--erp-panel-tone-f8f7f9)] px-2.5 py-1.5 text-xs font-semibold text-gray-600 dark:bg-[var(--erp-tone-231d28)] dark:text-gray-300">
                               {getRowUnit(
                                 row
                               )}
@@ -3249,7 +3249,7 @@ export default function InventoryPage() {
 
                             <div>
 
-                              <p className="text-sm font-bold text-[#17352D] dark:text-[#E7F0EC]">
+                              <p className="text-sm font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                                 {formatNumber(
                                   opening
                                 )}
@@ -3319,7 +3319,7 @@ export default function InventoryPage() {
                                 className={`text-base font-bold ${
                                   isLow
                                     ? "text-red-600 dark:text-red-400"
-                                    : "text-[#17352D] dark:text-[#E7F0EC]"
+                                    : "text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]"
                                 }`}
                               >
                                 {formatNumber(
@@ -3341,7 +3341,7 @@ export default function InventoryPage() {
 
                             <div>
 
-                              <p className="text-sm font-bold text-[#31584C] dark:text-[#9BC7B7]">
+                              <p className="text-sm font-bold text-[var(--erp-arb-463851)] dark:text-[#9BC7B7]">
                                 {formatCurrency(
                                   cost
                                 )}
@@ -3364,7 +3364,7 @@ export default function InventoryPage() {
 
                             {costPercentage ===
                             0 ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-gray-50 px-2.5 py-1 text-[10px] font-bold text-gray-500 dark:bg-[#1A2924] dark:text-gray-400">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-gray-50 px-2.5 py-1 text-[10px] font-bold text-gray-500 dark:bg-[var(--erp-tone-221d26)] dark:text-gray-400">
                                 0%
                               </span>
                             ) : (
@@ -3374,7 +3374,7 @@ export default function InventoryPage() {
                                     ? "bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400"
                                     : costDown
                                     ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400"
-                                    : "bg-gray-50 text-gray-500 dark:bg-[#1A2924]"
+                                    : "bg-gray-50 text-gray-500 dark:bg-[var(--erp-tone-221d26)]"
                                 }`}
                               >
 
@@ -3436,7 +3436,7 @@ export default function InventoryPage() {
                                   ? "bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400"
                                   : incomingDown
                                   ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400"
-                                  : "bg-gray-50 text-gray-500 dark:bg-[#1A2924] dark:text-gray-400"
+                                  : "bg-gray-50 text-gray-500 dark:bg-[var(--erp-tone-221d26)] dark:text-gray-400"
                               }`}
                             >
 
@@ -3497,7 +3497,7 @@ export default function InventoryPage() {
                                   ? "bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400"
                                   : outgoingDown
                                   ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400"
-                                  : "bg-gray-50 text-gray-500 dark:bg-[#1A2924] dark:text-gray-400"
+                                  : "bg-gray-50 text-gray-500 dark:bg-[var(--erp-tone-221d26)] dark:text-gray-400"
                               }`}
                             >
 
@@ -3558,7 +3558,7 @@ export default function InventoryPage() {
                                   row
                                 )
                               }
-                              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-white px-3 text-[10px] font-bold text-[#497F70] transition hover:border-[#BFD4CC] hover:bg-[#F5F9F7] dark:border-[#29443A] dark:bg-[#15231E] dark:text-[#9BC7B7] dark:hover:bg-[#1D322A]"
+                              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-card px-3 text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] transition hover:border-[#BFD4CC] hover:bg-[var(--erp-panel-tone-f7f6f8)] dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-[#9BC7B7] dark:hover:bg-[var(--erp-tone-28212e)]"
                             >
                               Detail
                               <ChevronRight
@@ -3580,13 +3580,13 @@ export default function InventoryPage() {
 
           {/* FOOTER */}
 
-          <div className="flex flex-col justify-between gap-3 border-t border-[#E6EEE9] bg-[#F8FAF9] px-5 py-4 dark:border-[#263D35] dark:bg-[#0F1915] sm:flex-row sm:items-center sm:px-6">
+          <div className="flex flex-col justify-between gap-3 border-t border-[var(--erp-tone-eae8ec)] bg-[var(--erp-panel-tone-f9f8fa)] px-5 py-4 dark:border-[var(--erp-tone-322a39)] dark:bg-[var(--erp-tone-141117)] sm:flex-row sm:items-center sm:px-6">
 
             <div className="text-xs text-gray-500 dark:text-gray-400">
 
               Menampilkan{" "}
 
-              <span className="font-bold text-[#17352D] dark:text-[#E7F0EC]">
+              <span className="font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                 {filteredData.length.toLocaleString(
                   "id-ID"
                 )}
@@ -3594,7 +3594,7 @@ export default function InventoryPage() {
 
               dari{" "}
 
-              <span className="font-bold text-[#17352D] dark:text-[#E7F0EC]">
+              <span className="font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                 {transactionRows.length.toLocaleString(
                   "id-ID"
                 )}
@@ -3602,7 +3602,7 @@ export default function InventoryPage() {
 
               item stock pada{" "}
 
-              <span className="font-bold capitalize text-[#17352D] dark:text-[#E7F0EC]">
+              <span className="font-bold capitalize text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                 {monthLabel}
               </span>
 
@@ -3610,25 +3610,25 @@ export default function InventoryPage() {
 
             <div className="flex flex-wrap items-center gap-2">
 
-              <div className="flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-white px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[#29443A] dark:bg-[#15231E] dark:text-gray-400">
+              <div className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-card px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-gray-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Masuk
               </div>
 
-              <div className="flex items-center gap-1.5 rounded-lg border border-[#F1DCDC] bg-white px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-red-950/50 dark:bg-[#15231E] dark:text-gray-400">
+              <div className="flex items-center gap-1.5 rounded-lg border border-[#F1DCDC] bg-card px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-red-950/50 dark:bg-[var(--erp-tone-1d1721)] dark:text-gray-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
                 Keluar
               </div>
 
-              <div className="flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-white px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[#29443A] dark:bg-[#15231E] dark:text-gray-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#497F70]" />
+              <div className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-card px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-gray-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--erp-tone-7a4e73)]" />
                 Stock Akhir
               </div>
 
-              <div className="flex items-center gap-1.5 rounded-lg border border-[#DDE9E4] bg-white px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[#29443A] dark:bg-[#15231E] dark:text-gray-400">
+              <div className="flex items-center gap-1.5 rounded-lg border border-[var(--erp-tone-e3e0e6)] bg-card px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)] dark:text-gray-400">
                 <CircleDollarSign
                   size={11}
-                  className="text-[#497F70]"
+                  className="text-[var(--erp-legacy-7a4e73)]"
                 />
                 Cost
               </div>
@@ -3645,7 +3645,7 @@ export default function InventoryPage() {
 
       {selectedRow && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#102B24]/40 p-4 backdrop-blur-sm dark:bg-black/65"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--erp-tone-1e1625)]/40 p-4 backdrop-blur-sm dark:bg-black/65"
           onMouseDown={(event) => {
             if (
               event.target ===
@@ -3656,17 +3656,17 @@ export default function InventoryPage() {
           }}
         >
 
-          <div className="max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-[26px] border border-[#DDE9E4] bg-white shadow-[0_30px_100px_rgba(0,0,0,0.18)] dark:border-[#29443A] dark:bg-[#111D19] dark:shadow-[0_30px_100px_rgba(0,0,0,0.5)]">
+          <div className="max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_30px_100px_rgba(0,0,0,0.18)] dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-17131b)] dark:shadow-[0_30px_100px_rgba(0,0,0,0.5)]">
 
             {/* HEADER */}
 
-            <div className="border-b border-[#E6EEE9] bg-gradient-to-br from-[#F1F8F4] via-white to-[#F8FBF9] px-5 py-5 dark:border-[#293F37] dark:from-[#14251F] dark:via-[#111D19] dark:to-[#0F1915] sm:px-6">
+            <div className="border-b border-[var(--erp-tone-eae8ec)] bg-gradient-to-br from-[var(--erp-tone-f5f3f6)] via-white to-[var(--erp-tone-faf9fa)] px-5 py-5 dark:border-[var(--erp-tone-352d3b)] dark:from-[var(--erp-tone-1d1722)] dark:via-[var(--erp-tone-17131b)] dark:to-[var(--erp-tone-141117)] sm:px-6">
 
               <div className="flex items-start justify-between gap-4">
 
                 <div className="flex items-start gap-3">
 
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#173F34] text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-tone-2c2135)] text-white">
                     <Package size={20} />
                   </div>
 
@@ -3674,13 +3674,13 @@ export default function InventoryPage() {
 
                     <div className="flex flex-wrap items-center gap-2">
 
-                      <h3 className="text-lg font-bold text-[#17352D] dark:text-[#E7F0EC]">
+                      <h3 className="text-lg font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                         {getRowName(
                           selectedRow
                         )}
                       </h3>
 
-                      <span className="rounded-lg bg-[#EAF3EF] px-2 py-1 font-mono text-[10px] font-bold text-[#497F70] dark:bg-[#203C32] dark:text-[#9BC7B7]">
+                      <span className="rounded-lg bg-[var(--erp-panel-tone-efedf0)] px-2 py-1 font-mono text-[10px] font-bold text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2f2537)] dark:text-[#9BC7B7]">
                         {getRowCode(
                           selectedRow
                         )}
@@ -3704,7 +3704,7 @@ export default function InventoryPage() {
                       null
                     )
                   }
-                  className="rounded-xl p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-[#20352D] dark:hover:text-gray-200"
+                  className="rounded-xl p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-[var(--erp-tone-2b2431)] dark:hover:text-gray-200"
                 >
                   <X size={19} />
                 </button>
@@ -3715,13 +3715,13 @@ export default function InventoryPage() {
 
               <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-8">
 
-                <div className="rounded-xl border border-[#DDE9E4] bg-white p-3 dark:border-[#29443A] dark:bg-[#15231E]">
+                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card p-3 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
                   <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                     Stock Awal
                   </p>
 
-                  <p className="mt-1 text-lg font-bold text-[#17352D] dark:text-[#E7F0EC]">
+                  <p className="mt-1 text-lg font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                     {formatNumber(
                       getRowOpening(
                         selectedRow
@@ -3765,7 +3765,7 @@ export default function InventoryPage() {
 
                 </div>
 
-                <div className="rounded-xl border border-[#BFD9CF] bg-[#173F34] p-3">
+                <div className="rounded-xl border border-[#BFD9CF] bg-[var(--erp-tone-2c2135)] p-3">
 
                   <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-white/55">
                     Stock Akhir
@@ -3781,13 +3781,13 @@ export default function InventoryPage() {
 
                 </div>
 
-                <div className="rounded-xl border border-[#DDE9E4] bg-white p-3 dark:border-[#29443A] dark:bg-[#15231E]">
+                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card p-3 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
                   <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                     Cost
                   </p>
 
-                  <p className="mt-1 text-sm font-bold text-[#31584C] dark:text-[#9BC7B7]">
+                  <p className="mt-1 text-sm font-bold text-[var(--erp-arb-463851)] dark:text-[#9BC7B7]">
                     {formatCurrency(
                       getRowCost(
                         selectedRow
@@ -3797,7 +3797,7 @@ export default function InventoryPage() {
 
                 </div>
 
-                <div className="rounded-xl border border-[#DDE9E4] bg-white p-3 dark:border-[#29443A] dark:bg-[#15231E]">
+                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card p-3 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
                   <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                     Cost %
@@ -3832,7 +3832,7 @@ export default function InventoryPage() {
 
                 </div>
 
-                <div className="rounded-xl border border-emerald-100 bg-white p-3 dark:border-emerald-900/40 dark:bg-[#15231E]">
+                <div className="rounded-xl border border-emerald-100 bg-card p-3 dark:border-emerald-900/40 dark:bg-[var(--erp-tone-1d1721)]">
 
                   <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                     Nilai Masuk
@@ -3848,7 +3848,7 @@ export default function InventoryPage() {
 
                 </div>
 
-                <div className="rounded-xl border border-red-100 bg-white p-3 dark:border-red-900/40 dark:bg-[#15231E]">
+                <div className="rounded-xl border border-red-100 bg-card p-3 dark:border-red-900/40 dark:bg-[var(--erp-tone-1d1721)]">
 
                   <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                     Nilai Keluar
@@ -3869,13 +3869,13 @@ export default function InventoryPage() {
 
             {/* BODY */}
 
-            <div className="max-h-[55vh] overflow-y-auto p-5 dark:bg-[#111D19] sm:p-6">
+            <div className="max-h-[55vh] overflow-y-auto p-5 dark:bg-[var(--erp-tone-17131b)] sm:p-6">
 
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
                 <div>
 
-                  <h4 className="text-sm font-bold text-[#17352D] dark:text-[#E7F0EC]">
+                  <h4 className="text-sm font-bold text-[var(--erp-arb-271d2f)] dark:text-[var(--erp-arb-ece9ee)]">
                     Riwayat Transaksi
                   </h4>
 
@@ -3889,14 +3889,14 @@ export default function InventoryPage() {
 
                 <div className="flex flex-wrap items-center gap-2">
 
-                  <span className="rounded-lg bg-[#F3F7F5] px-3 py-1.5 text-[10px] font-bold text-gray-500 dark:bg-[#1A2B25] dark:text-gray-400">
+                  <span className="rounded-lg bg-[var(--erp-panel-tone-f5f4f6)] px-3 py-1.5 text-[10px] font-bold text-gray-500 dark:bg-[var(--erp-tone-231d28)] dark:text-gray-400">
                     Satuan:{" "}
                     {getRowUnit(
                       selectedRow
                     )}
                   </span>
 
-                  <span className="rounded-lg bg-[#F3F7F5] px-3 py-1.5 text-[10px] font-bold text-gray-500 dark:bg-[#1A2B25] dark:text-gray-400">
+                  <span className="rounded-lg bg-[var(--erp-panel-tone-f5f4f6)] px-3 py-1.5 text-[10px] font-bold text-gray-500 dark:bg-[var(--erp-tone-231d28)] dark:text-gray-400">
                     Cost:{" "}
                     {formatCurrency(
                       getRowCost(
@@ -3912,11 +3912,11 @@ export default function InventoryPage() {
               {getTransactions(
                 selectedRow
               ).length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#DDE9E4] bg-[#FAFCFB] px-5 py-12 text-center dark:border-[#29443A] dark:bg-[#15231E]">
+                <div className="rounded-2xl border border-dashed border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-5 py-12 text-center dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
                   <FileText
                     size={26}
-                    className="mx-auto text-[#497F70] dark:text-[#8EC2B1]"
+                    className="mx-auto text-[var(--erp-legacy-7a4e73)] dark:text-[#8EC2B1]"
                   />
 
                   <p className="mt-3 text-sm font-semibold text-gray-600 dark:text-gray-300">
@@ -3934,7 +3934,7 @@ export default function InventoryPage() {
 
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-2xl border border-[#E1EAE6] dark:border-[#29443A]">
+                <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e6e3e8)] dark:border-[var(--erp-tone-382e3f)]">
 
                   <div className="overflow-x-auto">
 
@@ -3942,7 +3942,7 @@ export default function InventoryPage() {
 
                       <thead>
 
-                        <tr className="border-b border-[#E4ECE8] bg-[#F7F9F8] dark:border-[#293F37] dark:bg-[#16231F]">
+                        <tr className="border-b border-[var(--erp-tone-e8e6ea)] bg-[var(--erp-panel-tone-f8f7f9)] dark:border-[var(--erp-tone-352d3b)] dark:bg-[var(--erp-tone-1d1821)]">
 
                           <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
                             Tanggal
@@ -4034,7 +4034,7 @@ export default function InventoryPage() {
                                   transaction.id ??
                                   `${reference}-${index}`
                                 }
-                                className="border-b border-[#EEF2F0] last:border-b-0 hover:bg-[#FAFCFB] dark:border-[#22372F] dark:hover:bg-[#16251F]"
+                                className="border-b border-[var(--erp-tone-f0eff1)] last:border-b-0 hover:bg-[#FBFBFB] dark:border-[var(--erp-tone-2d2633)] dark:hover:bg-[var(--erp-tone-1e1922)]"
                               >
 
                                 <td className="px-4 py-3.5 text-xs text-gray-600 dark:text-gray-300">
@@ -4064,7 +4064,7 @@ export default function InventoryPage() {
                                       KELUAR
                                     </span>
                                   ) : (
-                                    <span className="rounded-full bg-gray-50 px-2.5 py-1 text-[10px] font-bold text-gray-500 dark:bg-[#1A2924] dark:text-gray-400">
+                                    <span className="rounded-full bg-gray-50 px-2.5 py-1 text-[10px] font-bold text-gray-500 dark:bg-[var(--erp-tone-221d26)] dark:text-gray-400">
                                       {direction ||
                                         "TRANSAKSI"}
                                     </span>
@@ -4074,7 +4074,7 @@ export default function InventoryPage() {
 
                                 <td className="px-4 py-3.5">
 
-                                  <span className="rounded-lg bg-[#F2F6F4] px-2 py-1 font-mono text-[10px] font-semibold text-[#497F70] dark:bg-[#20352D] dark:text-[#9BC7B7]">
+                                  <span className="rounded-lg bg-[var(--erp-panel-tone-f4f3f5)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--erp-legacy-7a4e73)] dark:bg-[var(--erp-tone-2b2431)] dark:text-[#9BC7B7]">
                                     {reference}
                                   </span>
 
@@ -4114,7 +4114,7 @@ export default function InventoryPage() {
 
                                 <td className="px-4 py-3.5 text-right">
 
-                                  <span className="text-xs font-semibold text-[#31584C] dark:text-[#9BC7B7]">
+                                  <span className="text-xs font-semibold text-[var(--erp-arb-463851)] dark:text-[#9BC7B7]">
                                     {formatCurrency(
                                       transactionUnitCost
                                     )}
@@ -4160,13 +4160,13 @@ export default function InventoryPage() {
 
               <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
 
-                <div className="rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4 dark:border-[#29443A] dark:bg-[#15231E]">
+                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] p-4 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
                   <div className="flex items-center gap-2">
 
                     <Warehouse
                       size={15}
-                      className="text-[#497F70] dark:text-[#8EC2B1]"
+                      className="text-[var(--erp-legacy-7a4e73)] dark:text-[#8EC2B1]"
                     />
 
                     <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
@@ -4175,7 +4175,7 @@ export default function InventoryPage() {
 
                   </div>
 
-                  <p className="mt-2 text-xs font-semibold text-[#31584C] dark:text-[#9BC7B7]">
+                  <p className="mt-2 text-xs font-semibold text-[var(--erp-arb-463851)] dark:text-[#9BC7B7]">
                     {selectedRow.stockAwalSource
                       ? "Stock Opname APPROVED"
                       : "Stock Opname / saldo periode sebelumnya"}
@@ -4199,13 +4199,13 @@ export default function InventoryPage() {
 
                 </div>
 
-                <div className="rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4 dark:border-[#29443A] dark:bg-[#15231E]">
+                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] p-4 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
                   <div className="flex items-center gap-2">
 
                     <CircleDollarSign
                       size={15}
-                      className="text-[#497F70] dark:text-[#8EC2B1]"
+                      className="text-[var(--erp-legacy-7a4e73)] dark:text-[#8EC2B1]"
                     />
 
                     <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
@@ -4216,7 +4216,7 @@ export default function InventoryPage() {
 
                   <div className="mt-2">
 
-                    <p className="text-lg font-bold text-[#31584C] dark:text-[#9BC7B7]">
+                    <p className="text-lg font-bold text-[var(--erp-arb-463851)] dark:text-[#9BC7B7]">
                       {formatCurrency(
                         getRowCost(
                           selectedRow
@@ -4241,13 +4241,13 @@ export default function InventoryPage() {
 
                 </div>
 
-                <div className="rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4 dark:border-[#29443A] dark:bg-[#15231E]">
+                <div className="rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] p-4 dark:border-[var(--erp-tone-382e3f)] dark:bg-[var(--erp-tone-1d1721)]">
 
                   <div className="flex items-center gap-2">
 
                     <Percent
                       size={15}
-                      className="text-[#497F70] dark:text-[#8EC2B1]"
+                      className="text-[var(--erp-legacy-7a4e73)] dark:text-[#8EC2B1]"
                     />
 
                     <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500">
@@ -4417,7 +4417,7 @@ export default function InventoryPage() {
 
             {/* FOOTER */}
 
-            <div className="flex items-center justify-between gap-3 border-t border-[#E6EEE9] bg-[#F8FAF9] px-5 py-4 dark:border-[#293F37] dark:bg-[#0F1915] sm:px-6">
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--erp-tone-eae8ec)] bg-[var(--erp-panel-tone-f9f8fa)] px-5 py-4 dark:border-[var(--erp-tone-352d3b)] dark:bg-[var(--erp-tone-141117)] sm:px-6">
 
               <div className="text-[10px] text-gray-400 dark:text-gray-500">
                 Periode{" "}
@@ -4437,7 +4437,7 @@ export default function InventoryPage() {
                     null
                   )
                 }
-                className="rounded-xl bg-[#173F34] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#255648]"
+                className="rounded-xl bg-[var(--erp-tone-2c2135)] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-3f2f4c)]"
               >
                 Tutup
               </button>

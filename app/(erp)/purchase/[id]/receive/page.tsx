@@ -1038,7 +1038,7 @@ export default function ReceivePage() {
   if (loading) {
     return (
       <div className="p-8">
-        <div className="rounded-xl border bg-white p-6">
+        <div className="rounded-xl border bg-card p-6">
           Memuat data penerimaan...
         </div>
       </div>
@@ -1109,7 +1109,7 @@ export default function ReceivePage() {
           TABLE
       ==================================================== */}
 
-      <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
 
         <div className="overflow-x-auto">
 

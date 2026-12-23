@@ -78,7 +78,7 @@ const dateLabel = (v: string) =>
     : "-";
 
 const inputClass =
-  "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500";
+  "mt-1.5 w-full rounded-xl border border-slate-200 bg-card px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500";
 
 const labelClass =
   "block text-xs font-semibold text-slate-600 dark:text-slate-300";
@@ -760,7 +760,7 @@ export default function DailyPaymentBudgetPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f7f5] px-3 py-5 text-slate-900 transition-colors dark:bg-[#081510] dark:text-slate-100 sm:px-5 lg:px-7">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f6f5f6)] px-3 py-5 text-slate-900 transition-colors dark:bg-[var(--erp-tone-0f0b12)] dark:text-slate-100 sm:px-5 lg:px-7">
       <div className="mx-auto max-w-[1800px] space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0 flex-1">
@@ -769,7 +769,7 @@ export default function DailyPaymentBudgetPage() {
                 onClick={() => {
                   window.location.href = "/finance/dashboard";
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-card px-3 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <ArrowLeft size={15} /> Kembali ke Dashboard
               </button>
@@ -838,8 +838,8 @@ export default function DailyPaymentBudgetPage() {
           </div>
         )}
 
-        <section className="overflow-hidden border border-[#2f7656] bg-white shadow-[0_8px_28px_rgba(17,64,44,.09)] dark:border-emerald-900 dark:bg-[#10231b]">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 bg-[#f8fcfa] px-4 py-3 dark:border-emerald-900/70 dark:bg-[#142b21]">
+        <section className="overflow-hidden border border-[var(--erp-tone-553f66)] bg-card shadow-[0_8px_28px_rgba(17,64,44,.09)] dark:border-emerald-900 dark:bg-[var(--erp-tone-1a1320)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 bg-[var(--erp-panel-tone-faf9fb)] px-4 py-3 dark:border-emerald-900/70 dark:bg-[var(--erp-tone-201827)]">
             <div>
               <h2 className="font-black tracking-wide">
                 DAFTAR ANGGARAN PEMBAYARAN
@@ -855,7 +855,7 @@ export default function DailyPaymentBudgetPage() {
                   type="date"
                   value={filterDate}
                   onChange={(e) => setFilterDate(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="rounded-lg border border-slate-300 bg-card px-3 py-2 text-xs text-slate-800 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 />
               )}
 
@@ -868,7 +868,7 @@ export default function DailyPaymentBudgetPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Cari supplier / outlet..."
-                  className="w-48 rounded-lg border border-slate-300 bg-white py-2 pl-8 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 sm:w-60"
+                  className="w-48 rounded-lg border border-slate-300 bg-card py-2 pl-8 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 sm:w-60"
                 />
               </div>
 
@@ -889,7 +889,7 @@ export default function DailyPaymentBudgetPage() {
 
               <button
                 onClick={() => void load()}
-                className="rounded-lg border border-slate-300 bg-white p-2 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded-lg border border-slate-300 bg-card p-2 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 <RefreshCw size={15} />
               </button>
@@ -941,9 +941,9 @@ export default function DailyPaymentBudgetPage() {
                       key={row.id}
                       className={`${
                         index % 2 === 0
-                          ? "bg-[#e8fafa] dark:bg-[#17352c]"
-                          : "bg-white dark:bg-[#102b25]"
-                      } border-b border-[#d6eeee] text-slate-800 transition-colors hover:bg-[#d8f4f1] dark:border-emerald-900/50 dark:text-slate-100 dark:hover:bg-[#1b4034]`}
+                          ? "bg-[#e8fafa] dark:bg-[var(--erp-tone-271d2f)]"
+                          : "bg-card dark:bg-[var(--erp-tone-1e1625)]"
+                      } border-b border-[#d6eeee] text-slate-800 transition-colors hover:bg-[var(--erp-panel-tone-e6e3e9)] dark:border-emerald-900/50 dark:text-slate-100 dark:hover:bg-[var(--erp-tone-2f2338)]`}
                     >
                       <td className="px-2.5 py-2 text-center tabular-nums">
                         {index + 1}
@@ -1021,7 +1021,7 @@ export default function DailyPaymentBudgetPage() {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-emerald-100 bg-[#f8fcfa] px-4 py-2.5 text-[11px] text-slate-500 dark:border-emerald-900/70 dark:bg-[#142b21] dark:text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-emerald-100 bg-[var(--erp-panel-tone-faf9fb)] px-4 py-2.5 text-[11px] text-slate-500 dark:border-emerald-900/70 dark:bg-[var(--erp-tone-201827)] dark:text-slate-400">
             <span>Checklist bersifat penanda visual untuk daftar pembayaran.</span>
             <span className="font-bold text-slate-700 dark:text-slate-200">
               {paymentRows.length} transaksi · {money(grandTotal)}
@@ -1031,7 +1031,7 @@ export default function DailyPaymentBudgetPage() {
 
         {showComposer && (
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(380px,.85fr)]">
-            <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,45,35,.08)] dark:border-slate-700 dark:bg-[#111c25]">
+            <section className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-[0_18px_50px_rgba(15,45,35,.08)] dark:border-slate-700 dark:bg-[#111c25]">
               <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800">
                 <div>
                   <div className="flex items-center gap-2 font-bold">
@@ -1081,7 +1081,7 @@ export default function DailyPaymentBudgetPage() {
                     }}
                     className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
                       sourceType === "PAYABLE"
-                        ? "bg-white text-emerald-700 shadow-sm dark:bg-[#1b3329] dark:text-emerald-300"
+                        ? "bg-card text-emerald-700 shadow-sm dark:bg-[var(--erp-tone-281f2f)] dark:text-emerald-300"
                         : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                     }`}
                   >
@@ -1096,7 +1096,7 @@ export default function DailyPaymentBudgetPage() {
                     }}
                     className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
                       sourceType === "MANUAL"
-                        ? "bg-white text-emerald-700 shadow-sm dark:bg-[#1b3329] dark:text-emerald-300"
+                        ? "bg-card text-emerald-700 shadow-sm dark:bg-[var(--erp-tone-281f2f)] dark:text-emerald-300"
                         : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                     }`}
                   >
@@ -1134,11 +1134,11 @@ export default function DailyPaymentBudgetPage() {
                           setPayableId("");
                         }}
                         placeholder="Ketik nama supplier, nomor invoice, PO, atau outlet..."
-                        className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
+                        className="w-full rounded-xl border border-slate-200 bg-card py-3 pl-10 pr-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
                       />
 
                       {payablePickerOpen && (
-                        <div className="absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl dark:border-slate-700 dark:bg-[#17251f]">
+                        <div className="absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-slate-200 bg-card p-2 shadow-2xl dark:border-slate-700 dark:bg-[var(--erp-tone-1f1923)]">
                           <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             {filteredPayables.length} tagihan ditemukan
                           </div>
@@ -1398,7 +1398,7 @@ export default function DailyPaymentBudgetPage() {
               </div>
             </section>
 
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_18px_50px_rgba(15,45,35,.08)] dark:border-slate-700 dark:bg-[#111c25]">
+            <section className="rounded-2xl border border-slate-200 bg-card p-5 shadow-[0_18px_50px_rgba(15,45,35,.08)] dark:border-slate-700 dark:bg-[#111c25]">
               <div className="mb-3 flex items-center justify-between">
                 <div>
                   <h2 className="font-bold">Tagihan Belum Lunas</h2>
@@ -1428,7 +1428,7 @@ export default function DailyPaymentBudgetPage() {
                           : ""
                       );
                     }}
-                    className="w-full rounded-xl border border-slate-100 bg-white p-3 text-left transition hover:border-emerald-300 hover:bg-emerald-50 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/30"
+                    className="w-full rounded-xl border border-slate-100 bg-card p-3 text-left transition hover:border-emerald-300 hover:bg-emerald-50 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/30"
                   >
                     <div className="flex justify-between gap-2">
                       <b className="truncate text-sm text-slate-800 dark:text-slate-100">
@@ -1448,7 +1448,7 @@ export default function DailyPaymentBudgetPage() {
           </div>
         )}
 
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,45,35,.08)] dark:border-slate-700 dark:bg-[#111c25]">
+        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-[0_18px_50px_rgba(15,45,35,.08)] dark:border-slate-700 dark:bg-[#111c25]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 dark:border-slate-800">
             <div>
               <h2 className="font-bold">Riwayat & Realisasi Pembayaran</h2>
@@ -1467,7 +1467,7 @@ export default function DailyPaymentBudgetPage() {
                   setFilterDate(e.target.value);
                   setNeedFilter("DATE");
                 }}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-card px-3 py-2 text-xs text-slate-800 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               />
               <button
                 onClick={() => {
@@ -1655,7 +1655,7 @@ export default function DailyPaymentBudgetPage() {
 
       {deleteConfirmPlanId !== null && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-rose-200 bg-white p-6 text-slate-900 shadow-2xl dark:border-rose-900 dark:bg-[#111c30] dark:text-slate-100">
+          <div className="w-full max-w-md rounded-3xl border border-rose-200 bg-card p-6 text-slate-900 shadow-2xl dark:border-rose-900 dark:bg-[#111c30] dark:text-slate-100">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300">
               <Trash2 size={22} />
             </div>
@@ -1697,7 +1697,7 @@ export default function DailyPaymentBudgetPage() {
 
       {ketEditor && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-[#111c30] dark:text-slate-100">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-card p-5 text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-[#111c30] dark:text-slate-100">
             <div className="flex items-start justify-between">
               <div>
                 <div className="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
@@ -1729,7 +1729,7 @@ export default function DailyPaymentBudgetPage() {
                 if (e.key === "Enter") void saveKet();
               }}
               placeholder="Masukkan KET..."
-              className="mt-5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
+              className="mt-5 w-full rounded-xl border border-slate-200 bg-card px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
             />
 
             <div className="mt-4 flex justify-end gap-2">
@@ -1759,7 +1759,7 @@ export default function DailyPaymentBudgetPage() {
 
       {payingItem && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-[#111c30] dark:text-slate-100">
+          <div className="w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-card text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-[#111c30] dark:text-slate-100">
             <div className="flex items-start justify-between border-b border-slate-100 p-5 dark:border-slate-800">
               <div>
                 <div className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">

@@ -90,7 +90,7 @@ export default function AttendanceDetailPage() {
   if (loading) {
     return (
       <div className="p-8">
-        <div className="bg-white rounded-xl shadow-sm border p-8 text-center">
+        <div className="bg-card rounded-xl shadow-sm border p-8 text-center">
           <div className="text-gray-500">
             Memuat data absensi...
           </div>
@@ -109,7 +109,7 @@ export default function AttendanceDetailPage() {
           ← Kembali
         </button>
 
-        <div className="bg-white rounded-xl border border-red-200 p-8 text-center">
+        <div className="bg-card rounded-xl border border-red-200 p-8 text-center">
           <div className="text-red-600 font-semibold mb-2">
             Gagal Memuat Data
           </div>
@@ -125,7 +125,7 @@ export default function AttendanceDetailPage() {
   if (!data) {
     return (
       <div className="p-8">
-        <div className="bg-white rounded-xl shadow-sm border p-8 text-center">
+        <div className="bg-card rounded-xl shadow-sm border p-8 text-center">
           Data tidak ditemukan.
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function AttendanceDetailPage() {
 
       {/* EMPLOYEE INFORMATION */}
       <div className="
-        bg-white
+        bg-card
         rounded-xl
         border
         border-gray-200
@@ -394,7 +394,7 @@ export default function AttendanceDetailPage() {
 
       {/* DATE FILTER */}
       <div className="
-        bg-white
+        bg-card
         rounded-xl
         border
         border-gray-200
@@ -511,7 +511,7 @@ export default function AttendanceDetailPage() {
 
       {/* ATTENDANCE TABLE */}
       <div className="
-        bg-white
+        bg-card
         rounded-xl
         border
         border-gray-200

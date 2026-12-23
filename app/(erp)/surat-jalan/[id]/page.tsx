@@ -895,12 +895,12 @@ export default function SuratJalanDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-full bg-[#F5F8F6]">
+      <div className="min-h-full bg-[var(--erp-panel-tone-f7f6f7)]">
         <div className="mx-auto max-w-[1500px] p-5 md:p-8">
           <div className="mb-6 h-6 w-28 animate-pulse rounded-lg bg-slate-200" />
 
-          <div className="overflow-hidden rounded-[28px] border border-[#DCE8E2] bg-white shadow-[0_20px_60px_rgba(31,61,49,0.07)]">
-            <div className="h-56 animate-pulse bg-gradient-to-br from-[#DCEAE4] via-[#EAF3EF] to-white" />
+          <div className="overflow-hidden rounded-[28px] border border-[var(--erp-tone-e2dfe5)] bg-card shadow-[0_20px_60px_rgba(31,61,49,0.07)]">
+            <div className="h-56 animate-pulse bg-gradient-to-br from-[var(--erp-tone-e3e0e6)] via-[var(--erp-tone-efedf0)] to-white" />
 
             <div className="space-y-5 p-7">
               <div className="h-7 w-72 animate-pulse rounded-lg bg-slate-200" />
@@ -916,7 +916,7 @@ export default function SuratJalanDetailPage() {
 
           <div className="flex min-h-[220px] items-center justify-center">
             <div className="flex items-center gap-3 text-sm font-medium text-slate-500">
-              <RefreshCw className="h-5 w-5 animate-spin text-[#497F70]" />
+              <RefreshCw className="h-5 w-5 animate-spin text-[var(--erp-legacy-7a4e73)]" />
               Memuat detail Surat Jalan...
             </div>
           </div>
@@ -931,9 +931,9 @@ export default function SuratJalanDetailPage() {
 
   if (!data) {
     return (
-      <div className="flex min-h-[500px] items-center justify-center bg-[#F5F8F6] p-6">
+      <div className="flex min-h-[500px] items-center justify-center bg-[var(--erp-panel-tone-f7f6f7)] p-6">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-sm">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-card shadow-sm">
             <FileText className="h-7 w-7 text-slate-400" />
           </div>
 
@@ -948,7 +948,7 @@ export default function SuratJalanDetailPage() {
           <button
             type="button"
             onClick={() => router.push("/surat-jalan")}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#29483A] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#29483A]/15 transition hover:-translate-y-0.5 hover:bg-[#203C31]"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-3a2e43)] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[var(--erp-arb-3a2e43)]/15 transition hover:-translate-y-0.5 hover:bg-[var(--erp-tone-2f2537)]"
           >
             <ArrowLeft className="h-4 w-4" />
             Kembali ke Surat Jalan
@@ -963,7 +963,7 @@ export default function SuratJalanDetailPage() {
   ======================================================= */
 
   return (
-    <div className="min-h-full bg-[#F2F5F3]">
+    <div className="min-h-full bg-[var(--erp-panel-tone-f4f3f4)]">
       <div className="mx-auto max-w-[1720px] p-4 md:p-6 2xl:px-9 2xl:py-8">
 
         {/* TOP NAV */}
@@ -972,7 +972,7 @@ export default function SuratJalanDetailPage() {
           <button
             type="button"
             onClick={() => router.push("/surat-jalan")}
-            className="group inline-flex items-center gap-2 rounded-xl border border-[#D9E5DF] bg-white px-4 py-2.5 text-sm font-semibold text-[#35564C] shadow-sm transition hover:-translate-y-0.5 hover:border-[#BFD3CA] hover:bg-[#FBFDFC]"
+            className="group inline-flex items-center gap-2 rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card px-4 py-2.5 text-sm font-semibold text-[var(--erp-arb-473b50)] shadow-sm transition hover:-translate-y-0.5 hover:border-[#BFD3CA] hover:bg-[#FCFCFC]"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             Surat Jalan
@@ -984,12 +984,12 @@ export default function SuratJalanDetailPage() {
               onClick={load}
               disabled={loading}
               title="Refresh"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9E5DF] bg-white text-[#497F70] shadow-sm transition hover:bg-[#F5FAF7] disabled:opacity-50"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card text-[var(--erp-legacy-7a4e73)] shadow-sm transition hover:bg-[var(--erp-panel-tone-f8f7f8)] disabled:opacity-50"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             </button>
 
-            <div className="hidden h-5 w-px bg-[#DDE7E2] md:block" />
+            <div className="hidden h-5 w-px bg-[var(--erp-panel-tone-e2dfe5)] md:block" />
 
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
               Delivery Management
@@ -998,7 +998,7 @@ export default function SuratJalanDetailPage() {
         </div>
 
         {/* DOCUMENT COMMAND CENTER */}
-        <section className="mb-6 overflow-hidden rounded-[26px] border border-[#183F32] bg-[#102F26] text-white shadow-[0_24px_70px_rgba(16,47,38,0.18)]">
+        <section className="mb-6 overflow-hidden rounded-[26px] border border-[var(--erp-tone-2d2136)] bg-[var(--erp-tone-201827)] text-white shadow-[0_24px_70px_rgba(16,47,38,0.18)]">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_330px]">
             <div className="relative overflow-hidden px-6 py-7 md:px-9 md:py-9">
               <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border-[48px] border-white/[0.035]" />
@@ -1031,14 +1031,14 @@ export default function SuratJalanDetailPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between border-t border-white/10 bg-[#173D31] p-5 md:p-6 lg:border-l lg:border-t-0">
+            <div className="flex flex-col justify-between border-t border-white/10 bg-[var(--erp-tone-2b2034)] p-5 md:p-6 lg:border-l lg:border-t-0">
               <div>
                 <div className="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-100/55">Document actions</div>
                 <div className="mt-1 text-lg font-black text-white">Kelola dokumen</div>
                 <p className="mt-1 text-xs leading-5 text-emerald-50/55">Akses cepat untuk proses dan distribusi dokumen.</p>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-2">
-                {isDraft && <button type="button" onClick={() => setShowReleaseModal(true)} disabled={processing} className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 py-3.5 text-sm font-black text-[#103629] shadow-lg shadow-black/10 transition hover:bg-emerald-200 disabled:cursor-not-allowed disabled:opacity-60">{processing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{processing ? "Memproses..." : "Proses Pengiriman"}</button>}
+                {isDraft && <button type="button" onClick={() => setShowReleaseModal(true)} disabled={processing} className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 py-3.5 text-sm font-black text-[var(--erp-arb-241b2b)] shadow-lg shadow-black/10 transition hover:bg-emerald-200 disabled:cursor-not-allowed disabled:opacity-60">{processing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{processing ? "Memproses..." : "Proses Pengiriman"}</button>}
                 <button type="button" onClick={printSuratJalan} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-3 text-xs font-bold text-white transition hover:bg-white/10"><Printer className="h-4 w-4" /> Print</button>
                 <button type="button" onClick={copyWhatsAppMessage} disabled={copyingWhatsApp} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-3 text-xs font-bold text-white transition hover:bg-white/10 disabled:opacity-50">{copyingWhatsApp ? <Loader2 className="h-4 w-4 animate-spin" /> : <Copy className="h-4 w-4" />}{copyingWhatsApp ? "Menyalin" : "Salin"}</button>
                 <button type="button" onClick={shareWhatsApp} className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200/20 bg-emerald-200/10 px-3 py-3 text-xs font-bold text-emerald-100 transition hover:bg-emerald-200/15"><Send className="h-4 w-4" /> Bagikan melalui WhatsApp</button>
@@ -1046,7 +1046,7 @@ export default function SuratJalanDetailPage() {
               <button type="button" onClick={load} disabled={loading} className="mt-4 inline-flex items-center justify-center gap-2 self-start text-xs font-semibold text-emerald-100/60 transition hover:text-white disabled:opacity-40"><RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} /> Perbarui data</button>
             </div>
           </div>
-          <div className="grid gap-3 border-t border-white/10 bg-[#0D281F]/70 px-5 py-4 md:grid-cols-[180px_minmax(0,1fr)] md:items-center md:px-8">
+          <div className="grid gap-3 border-t border-white/10 bg-[var(--erp-tone-1b1421)]/70 px-5 py-4 md:grid-cols-[180px_minmax(0,1fr)] md:items-center md:px-8">
             <div><div className="text-[9px] font-black uppercase tracking-[0.18em] text-emerald-100/45">Workflow status</div><div className="mt-1 text-sm font-bold text-white">Progress pengiriman</div></div>
             <div className="grid grid-cols-3 gap-2">
               <div className={`rounded-xl border px-3 py-2.5 transition ${data.status === "DRAFT" ? "border-slate-300/60 bg-slate-400/15 ring-1 ring-slate-300/20" : "border-white/10 bg-white/[0.035]"}`}><div className="flex items-center gap-2"><span className={`flex h-7 w-7 items-center justify-center rounded-lg ${data.status === "DRAFT" ? "bg-slate-300/20 text-slate-200" : "bg-white/5 text-slate-400"}`}><FileText className="h-4 w-4"/></span><span className="text-xs font-bold text-white">Draft</span></div><div className="mt-2 text-[9px] text-emerald-100/55">{data.status === "DRAFT" ? "Status saat ini" : "Dokumen dibuat"}</div></div>
@@ -1058,7 +1058,7 @@ export default function SuratJalanDetailPage() {
 
         {/* SUMMARY CARDS */}
 
-        <section className="mb-6 grid overflow-hidden rounded-2xl border border-[#DDE9E3] bg-white shadow-sm grid-cols-2 xl:grid-cols-4 divide-x divide-y xl:divide-y-0 divide-[#E8EFEB]">
+        <section className="mb-6 grid overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm grid-cols-2 xl:grid-cols-4 divide-x divide-y xl:divide-y-0 divide-[var(--erp-arb-eceaed)]">
           <SummaryCard
             icon={<Package className="h-5 w-5" />}
             label="Jenis Barang Aktif"
@@ -1096,25 +1096,25 @@ export default function SuratJalanDetailPage() {
 
             {/* DOCUMENT INFO */}
 
-            <section className="overflow-hidden rounded-2xl border border-[#DDE9E3] bg-white shadow-sm">
-              <div className="border-b border-[#E8EFEB] px-5 py-5 md:px-6">
+            <section className="overflow-hidden rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
+              <div className="border-b border-[var(--erp-tone-eceaed)] px-5 py-5 md:px-6">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <div className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#78938A]">
                       Document Overview
                     </div>
-                    <h2 className="mt-1 text-lg font-black text-[#18352D]">
+                    <h2 className="mt-1 text-lg font-black text-[var(--erp-arb-281d30)]">
                       Informasi Pengiriman
                     </h2>
                   </div>
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <Truck className="h-5 w-5" />
                   </div>
                 </div>
               </div>
 
-              <div className="grid gap-px bg-[#E8EFEB] sm:grid-cols-2 2xl:grid-cols-4">
+              <div className="grid gap-px bg-[var(--erp-panel-tone-eceaed)] sm:grid-cols-2 2xl:grid-cols-4">
                 <InfoCell icon={<FileText className="h-4 w-4" />} label="Delivery Order" value={data.number} />
                 <InfoCell icon={<CalendarDays className="h-4 w-4" />} label="Tanggal Pengiriman" value={formatDate(data.deliveryDate)} />
                 <InfoCell icon={<Building2 className="h-4 w-4" />} label="Tujuan Outlet" value={data.outlet?.name || "-"} secondary={data.outlet?.code || undefined} />
@@ -1130,19 +1130,19 @@ export default function SuratJalanDetailPage() {
 
             {/* ITEM TABLE */}
 
-            <section className="overflow-hidden rounded-[26px] border border-[#DDE9E3] bg-white shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
-              <div className="flex flex-col gap-4 border-b border-[#E8EFEB] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
+            <section className="overflow-hidden rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
+              <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-eceaed)] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
                 <div>
                   <div className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#78938A]">
                     Shipment Items
                   </div>
-                  <h2 className="mt-1 text-lg font-black text-[#18352D]">
+                  <h2 className="mt-1 text-lg font-black text-[var(--erp-arb-281d30)]">
                     Detail Barang
                   </h2>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#DDE9E3] bg-[#F8FBF9] px-3 py-1.5 text-xs font-bold text-[#497F70]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] px-3 py-1.5 text-xs font-bold text-[var(--erp-legacy-7a4e73)]">
                     <Package className="h-3.5 w-3.5" />
                     {formatNumber(activeItems.length)} item aktif
                   </span>
@@ -1159,12 +1159,12 @@ export default function SuratJalanDetailPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[980px] table-auto border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E4ECE8] bg-[#F8FAF9]">
+                    <tr className="border-b border-[var(--erp-tone-e8e6ea)] bg-[var(--erp-panel-tone-f9f8fa)]">
                       <th className="w-14 px-5 py-4 text-center text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#78938A]">No</th>
                       <th className="min-w-[340px] px-5 py-4 text-left text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#78938A]">Barang</th>
                       <th className="w-28 px-4 py-4 text-right text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#78938A]">Qty Awal</th>
                       <th className="w-28 px-4 py-4 text-right text-[10px] font-extrabold uppercase tracking-[0.14em] text-red-500">Qty Void</th>
-                      <th className="w-28 px-4 py-4 text-right text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#497F70]">Sisa Qty</th>
+                      <th className="w-28 px-4 py-4 text-right text-[10px] font-extrabold uppercase tracking-[0.14em] text-[var(--erp-legacy-7a4e73)]">Sisa Qty</th>
                       <th className="w-36 px-4 py-4 text-right text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#78938A]">Harga</th>
                       <th className="w-40 px-4 py-4 text-right text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#78938A]">Subtotal</th>
                       <th className="w-36 px-4 py-4 text-center text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#78938A]">Status</th>
@@ -1178,7 +1178,7 @@ export default function SuratJalanDetailPage() {
                     {data.items.length === 0 ? (
                       <tr>
                         <td colSpan={isReleased ? 9 : 8} className="px-6 py-16 text-center">
-                          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1F5F3] text-slate-400">
+                          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f2f4)] text-slate-400">
                             <Package className="h-6 w-6" />
                           </div>
                           <div className="mt-3 text-sm font-bold text-slate-600">
@@ -1203,19 +1203,19 @@ export default function SuratJalanDetailPage() {
                         return (
                           <tr
                             key={item.id}
-                            className={`border-b border-[#EDF2EF] transition last:border-b-0 ${
+                            className={`border-b border-[var(--erp-tone-f0eef1)] transition last:border-b-0 ${
                               fullyVoided
                                 ? "bg-red-50/40"
                                 : itemVoidedQty > 0
                                   ? "bg-amber-50/20"
-                                  : "hover:bg-[#FAFCFB]"
+                                  : "hover:bg-[#FBFBFB]"
                             }`}
                           >
                             <td className="px-5 py-5 text-center align-top">
                               <span className={`inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold ${
                                 fullyVoided
                                   ? "bg-red-100 text-red-500"
-                                  : "bg-[#F0F5F2] text-[#497F70]"
+                                  : "bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-legacy-7a4e73)]"
                               }`}>
                                 {index + 1}
                               </span>
@@ -1224,7 +1224,7 @@ export default function SuratJalanDetailPage() {
                             <td className="px-5 py-5 align-top">
                               <div className={fullyVoided ? "opacity-60" : ""}>
                                 <div className="flex items-start gap-3">
-                                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                                     <Package className="h-4 w-4" />
                                   </div>
 
@@ -1232,7 +1232,7 @@ export default function SuratJalanDetailPage() {
                                     <div className={`break-words leading-6 font-bold ${
                                       fullyVoided
                                         ? "text-slate-500 line-through"
-                                        : "text-[#18352D]"
+                                        : "text-[var(--erp-arb-281d30)]"
                                     }`}>
                                       {item.barang?.name || "-"}
                                     </div>
@@ -1261,7 +1261,7 @@ export default function SuratJalanDetailPage() {
                             </td>
 
                             <td className="px-4 py-5 text-right align-top">
-                              <div className="font-black text-[#29483A]">
+                              <div className="font-black text-[var(--erp-arb-3a2e43)]">
                                 {formatNumber(originalQty)}
                               </div>
                               <div className="mt-1 text-xs text-slate-400">
@@ -1285,7 +1285,7 @@ export default function SuratJalanDetailPage() {
                             <td className="px-4 py-5 text-right align-top">
                               <div className={`font-black ${
                                 remainingQty > 0
-                                  ? "text-[#29483A]"
+                                  ? "text-[var(--erp-arb-3a2e43)]"
                                   : "text-red-500"
                               }`}>
                                 {formatNumber(remainingQty)}
@@ -1302,7 +1302,7 @@ export default function SuratJalanDetailPage() {
                             </td>
 
                             <td className="px-4 py-5 text-right align-top">
-                              <div className="font-black text-[#18352D]">
+                              <div className="font-black text-[var(--erp-arb-281d30)]">
                                 {formatCurrency(subtotal)}
                               </div>
                               {itemVoidedQty > 0 && (
@@ -1343,7 +1343,7 @@ export default function SuratJalanDetailPage() {
                                     type="button"
                                     onClick={() => openVoidModal(item)}
                                     disabled={isVoiding || processing}
-                                    className="inline-flex items-center gap-1.5 rounded-xl border border-red-100 bg-white px-3 py-2 text-xs font-bold text-red-600 shadow-sm transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex items-center gap-1.5 rounded-xl border border-red-100 bg-card px-3 py-2 text-xs font-bold text-red-600 shadow-sm transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
                                   >
                                     {isVoiding ? (
                                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1369,7 +1369,7 @@ export default function SuratJalanDetailPage() {
                 </table>
               </div>
 
-              <div className="border-t border-[#E6EEEA] bg-[#FAFCFB] px-5 py-4 md:px-6">
+              <div className="border-t border-[var(--erp-tone-eae8ec)] bg-[#FBFBFB] px-5 py-4 md:px-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="text-xs text-slate-400">
                     Qty awal dokumen:{" "}
@@ -1384,7 +1384,7 @@ export default function SuratJalanDetailPage() {
                       <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
                         Qty Aktif
                       </div>
-                      <div className="mt-0.5 text-lg font-black text-[#29483A]">
+                      <div className="mt-0.5 text-lg font-black text-[var(--erp-arb-3a2e43)]">
                         {formatNumber(totalQty)}
                       </div>
                     </div>
@@ -1406,7 +1406,7 @@ export default function SuratJalanDetailPage() {
                       <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
                         Nilai Aktif
                       </div>
-                      <div className="mt-0.5 text-lg font-black text-[#29483A]">
+                      <div className="mt-0.5 text-lg font-black text-[var(--erp-arb-3a2e43)]">
                         {formatCurrency(totalValue)}
                       </div>
                     </div>
@@ -1418,9 +1418,9 @@ export default function SuratJalanDetailPage() {
             {/* REMARKS */}
 
             {data.remarks && (
-              <section className="rounded-[26px] border border-[#DDE9E3] bg-white p-5 shadow-[0_12px_35px_rgba(35,70,55,0.05)] md:p-6">
+              <section className="rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_12px_35px_rgba(35,70,55,0.05)] md:p-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <FileText className="h-5 w-5" />
                   </div>
 
@@ -1428,7 +1428,7 @@ export default function SuratJalanDetailPage() {
                     <div className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#78938A]">
                       Remarks
                     </div>
-                    <h2 className="mt-1 text-base font-black text-[#18352D]">
+                    <h2 className="mt-1 text-base font-black text-[var(--erp-arb-281d30)]">
                       Keterangan Pengiriman
                     </h2>
                     <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-500">
@@ -1442,7 +1442,7 @@ export default function SuratJalanDetailPage() {
             {/* VOID HISTORY */}
 
             {voidedItems.length > 0 && (
-              <section className="overflow-hidden rounded-[26px] border border-red-100 bg-white shadow-[0_12px_35px_rgba(127,29,29,0.04)]">
+              <section className="overflow-hidden rounded-[26px] border border-red-100 bg-card shadow-[0_12px_35px_rgba(127,29,29,0.04)]">
                 <div className="border-b border-red-100 bg-red-50/60 px-5 py-5 md:px-6">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-red-600">
@@ -1566,9 +1566,9 @@ export default function SuratJalanDetailPage() {
             <div className="mb-1 flex items-center justify-between px-1">
               <div>
                 <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#78938A]">Operational panel</div>
-                <div className="mt-1 text-sm font-black text-[#18352D]">Ringkasan operasional</div>
+                <div className="mt-1 text-sm font-black text-[var(--erp-arb-281d30)]">Ringkasan operasional</div>
               </div>
-              <span className="rounded-full bg-[#EAF3EF] px-2.5 py-1 text-[10px] font-extrabold text-[#497F70]">LIVE DATA</span>
+              <span className="rounded-full bg-[var(--erp-panel-tone-efedf0)] px-2.5 py-1 text-[10px] font-extrabold text-[var(--erp-legacy-7a4e73)]">LIVE DATA</span>
             </div>
                       {/* SUMMARY PANELS — moved above the item detail */}
 
@@ -1578,8 +1578,8 @@ export default function SuratJalanDetailPage() {
 
             {/* DESTINATION */}
 
-            <section className="overflow-hidden rounded-[26px] border border-[#DDE9E3] bg-white shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
-              <div className="relative overflow-hidden bg-[#29483A] px-5 py-6">
+            <section className="overflow-hidden rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
+              <div className="relative overflow-hidden bg-[var(--erp-tone-3a2e43)] px-5 py-6">
                 <div className="absolute -right-12 -top-20 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
                 <div className="relative">
                   <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#BFD8CE]">
@@ -1590,7 +1590,7 @@ export default function SuratJalanDetailPage() {
                     {data.outlet?.name || data.customer?.name || "Tujuan Pengiriman"}
                   </div>
                   {data.outlet?.code && (
-                    <div className="mt-1 text-sm font-medium text-[#C7DDD4]">
+                    <div className="mt-1 text-sm font-medium text-[var(--erp-arb-d3cdd7)]">
                       {data.outlet.code}
                     </div>
                   )}
@@ -1608,26 +1608,26 @@ export default function SuratJalanDetailPage() {
 
             {/* STOCK IMPACT */}
 
-            <section className="rounded-[26px] border border-[#DDE9E3] bg-white p-5 shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
+            <section className="rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#78938A]">
                     Stock Flow
                   </div>
-                  <h3 className="mt-1 text-base font-black text-[#18352D]">
+                  <h3 className="mt-1 text-base font-black text-[var(--erp-arb-281d30)]">
                     Dampak Transaksi
                   </h3>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <Zap className="h-5 w-5" />
                 </div>
               </div>
 
               <div className="mt-5 space-y-1">
                 <FlowStep number="01" title="Gudang Pusat" description="Stock utama" active />
-                <div className="ml-[18px] h-5 w-px bg-[#DCE8E2]" />
+                <div className="ml-[18px] h-5 w-px bg-[var(--erp-panel-tone-e2dfe5)]" />
                 <FlowStep number="02" title="Release" description={isReleased ? "Stock sudah keluar" : "Menunggu proses"} active={isReleased} />
-                <div className="ml-[18px] h-5 w-px bg-[#DCE8E2]" />
+                <div className="ml-[18px] h-5 w-px bg-[var(--erp-panel-tone-e2dfe5)]" />
                 <FlowStep
                   number="03"
                   title="Outlet Transfer"
@@ -1642,7 +1642,7 @@ export default function SuratJalanDetailPage() {
                   }
                   active={isReleased}
                 />
-                <div className="ml-[18px] h-5 w-px bg-[#DCE8E2]" />
+                <div className="ml-[18px] h-5 w-px bg-[var(--erp-panel-tone-e2dfe5)]" />
                 <FlowStep
                   number="04"
                   title="Penerimaan"
@@ -1654,16 +1654,16 @@ export default function SuratJalanDetailPage() {
 
             {/* RECEIVING INFO */}
 
-            <section className="rounded-[26px] border border-[#DDE9E3] bg-white p-5 shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
+            <section className="rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                   <PackageCheck className="h-5 w-5" />
                 </div>
                 <div>
                   <div className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#78938A]">
                     Receiving
                   </div>
-                  <h3 className="mt-1 text-base font-black text-[#18352D]">
+                  <h3 className="mt-1 text-base font-black text-[var(--erp-arb-281d30)]">
                     Informasi Penerimaan
                   </h3>
                 </div>
@@ -1697,12 +1697,12 @@ export default function SuratJalanDetailPage() {
 
             {/* EXPORT */}
 
-            <section className="rounded-[26px] border border-[#DDE9E3] bg-white p-5 shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
+            <section className="rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_12px_35px_rgba(35,70,55,0.05)]">
               <div>
                 <div className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#78938A]">
                   Document Tools
                 </div>
-                <h3 className="mt-1 text-base font-black text-[#18352D]">
+                <h3 className="mt-1 text-base font-black text-[var(--erp-arb-281d30)]">
                   Export Dokumen
                 </h3>
               </div>
@@ -1711,35 +1711,35 @@ export default function SuratJalanDetailPage() {
                 <button
                   type="button"
                   onClick={handleExportPDF}
-                  className="group flex items-center justify-between rounded-xl border border-[#DDE9E3] bg-[#FAFCFB] px-3.5 py-3 text-left transition hover:border-[#C5DAD0] hover:bg-[#F4F9F6]"
+                  className="group flex items-center justify-between rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-3.5 py-3 text-left transition hover:border-[#C5DAD0] hover:bg-[var(--erp-panel-tone-f7f5f8)]"
                 >
                   <span className="flex items-center gap-3">
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-500">
                       <FileText className="h-4 w-4" />
                     </span>
                     <span>
-                      <span className="block text-xs font-bold text-[#35564C]">Export PDF</span>
+                      <span className="block text-xs font-bold text-[var(--erp-arb-473b50)]">Export PDF</span>
                       <span className="block text-[10px] text-slate-400">Surat Jalan</span>
                     </span>
                   </span>
-                  <Download className="h-4 w-4 text-slate-300 transition group-hover:text-[#497F70]" />
+                  <Download className="h-4 w-4 text-slate-300 transition group-hover:text-[var(--erp-legacy-7a4e73)]" />
                 </button>
 
                 <button
                   type="button"
                   onClick={handleExportExcel}
-                  className="group flex items-center justify-between rounded-xl border border-[#DDE9E3] bg-[#FAFCFB] px-3.5 py-3 text-left transition hover:border-[#C5DAD0] hover:bg-[#F4F9F6]"
+                  className="group flex items-center justify-between rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-[#FBFBFB] px-3.5 py-3 text-left transition hover:border-[#C5DAD0] hover:bg-[var(--erp-panel-tone-f7f5f8)]"
                 >
                   <span className="flex items-center gap-3">
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-600">
                       <FileSpreadsheet className="h-4 w-4" />
                     </span>
                     <span>
-                      <span className="block text-xs font-bold text-[#35564C]">Export Excel</span>
+                      <span className="block text-xs font-bold text-[var(--erp-arb-473b50)]">Export Excel</span>
                       <span className="block text-[10px] text-slate-400">Data transaksi</span>
                     </span>
                   </span>
-                  <Download className="h-4 w-4 text-slate-300 transition group-hover:text-[#497F70]" />
+                  <Download className="h-4 w-4 text-slate-300 transition group-hover:text-[var(--erp-legacy-7a4e73)]" />
                 </button>
               </div>
             </section>
@@ -1749,7 +1749,7 @@ export default function SuratJalanDetailPage() {
 
         {/* FOOTER */}
 
-        <footer className="mt-8 flex flex-col gap-3 border-t border-[#DCE7E2] pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
+        <footer className="mt-8 flex flex-col gap-3 border-t border-[var(--erp-tone-e2dee5)] pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-[#719287]" />
             <span>
@@ -1773,14 +1773,14 @@ export default function SuratJalanDetailPage() {
 
       {selectedVoidItem && (
         <div
-          className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-[#10231C]/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-[var(--erp-tone-1a1320)]/60 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closeVoidModal();
             }
           }}
         >
-          <div className="my-auto w-full max-w-xl overflow-hidden rounded-[28px] border border-white/60 bg-white shadow-[0_30px_100px_rgba(16,35,28,0.30)]">
+          <div className="my-auto w-full max-w-xl overflow-hidden rounded-[28px] border border-white/60 bg-card shadow-[0_30px_100px_rgba(16,35,28,0.30)]">
 
             <div className="relative overflow-hidden bg-gradient-to-br from-[#6B2929] via-[#8F3030] to-[#632424] px-6 py-6 text-white">
               <div className="absolute -right-16 -top-20 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
@@ -1818,14 +1818,14 @@ export default function SuratJalanDetailPage() {
 
               {/* ITEM INFO */}
 
-              <div className="rounded-2xl border border-[#E1EBE6] bg-[#F8FBF9] p-4">
+              <div className="rounded-2xl border border-[var(--erp-tone-e6e3e9)] bg-[var(--erp-panel-tone-faf9fa)] p-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <Package className="h-5 w-5" />
                   </div>
 
                   <div className="min-w-0">
-                    <div className="text-sm font-black text-[#29483A]">
+                    <div className="text-sm font-black text-[var(--erp-arb-3a2e43)]">
                       {selectedVoidItem.barang?.name || "-"}
                     </div>
                     <div className="mt-1 text-xs text-slate-400">
@@ -1838,11 +1838,11 @@ export default function SuratJalanDetailPage() {
               {/* QTY INFORMATION */}
 
               <div className="grid grid-cols-3 gap-2">
-                <div className="rounded-xl border border-[#E3EBE7] bg-white p-3">
+                <div className="rounded-xl border border-[var(--erp-tone-e7e5e9)] bg-card p-3">
                   <div className="text-[9px] font-extrabold uppercase tracking-wide text-slate-400">
                     Qty Awal
                   </div>
-                  <div className="mt-2 text-lg font-black text-[#29483A]">
+                  <div className="mt-2 text-lg font-black text-[var(--erp-arb-3a2e43)]">
                     {formatNumber(getOriginalQty(selectedVoidItem))}
                   </div>
                   <div className="text-[10px] text-slate-400">
@@ -1880,7 +1880,7 @@ export default function SuratJalanDetailPage() {
               <div>
                 <label
                   htmlFor="partial-void-qty"
-                  className="mb-2 block text-xs font-extrabold uppercase tracking-wide text-[#35564C]"
+                  className="mb-2 block text-xs font-extrabold uppercase tracking-wide text-[var(--erp-arb-473b50)]"
                 >
                   Quantity yang akan di-void
                   <span className="ml-1 text-red-500">*</span>
@@ -1897,7 +1897,7 @@ export default function SuratJalanDetailPage() {
                     onChange={(event) => setVoidQty(event.target.value)}
                     placeholder="Masukkan jumlah qty"
                     disabled={voidingItemId !== null}
-                    className="w-full rounded-xl border border-[#D9E5DF] bg-white px-4 py-3.5 pr-20 text-lg font-bold text-[#29483A] outline-none transition placeholder:text-sm placeholder:font-normal placeholder:text-slate-300 focus:border-red-300 focus:ring-4 focus:ring-red-50 disabled:bg-slate-50"
+                    className="w-full rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card px-4 py-3.5 pr-20 text-lg font-bold text-[var(--erp-arb-3a2e43)] outline-none transition placeholder:text-sm placeholder:font-normal placeholder:text-slate-300 focus:border-red-300 focus:ring-4 focus:ring-red-50 disabled:bg-slate-50"
                   />
                   <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
                     {selectedVoidItem.barang?.unit || "unit"}
@@ -1948,7 +1948,7 @@ export default function SuratJalanDetailPage() {
               <div>
                 <label
                   htmlFor="partial-void-reason"
-                  className="mb-2 block text-xs font-extrabold uppercase tracking-wide text-[#35564C]"
+                  className="mb-2 block text-xs font-extrabold uppercase tracking-wide text-[var(--erp-arb-473b50)]"
                 >
                   Alasan Void
                   <span className="ml-1 text-red-500">*</span>
@@ -1962,7 +1962,7 @@ export default function SuratJalanDetailPage() {
                   maxLength={1000}
                   disabled={voidingItemId !== null}
                   placeholder="Tuliskan alasan pembatalan quantity barang..."
-                  className="w-full resize-y rounded-xl border border-[#D9E5DF] bg-white px-4 py-3 text-sm text-[#29483A] outline-none transition placeholder:text-slate-300 focus:border-red-300 focus:ring-4 focus:ring-red-50 disabled:bg-slate-50"
+                  className="w-full resize-y rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card px-4 py-3 text-sm text-[var(--erp-arb-3a2e43)] outline-none transition placeholder:text-slate-300 focus:border-red-300 focus:ring-4 focus:ring-red-50 disabled:bg-slate-50"
                 />
 
                 <div className="mt-1 flex justify-between text-[10px] text-slate-400">
@@ -1989,7 +1989,7 @@ export default function SuratJalanDetailPage() {
                   type="button"
                   onClick={closeVoidModal}
                   disabled={voidingItemId !== null}
-                  className="rounded-xl border border-[#D9E5DF] bg-white px-5 py-3 text-sm font-bold text-[#35564C] transition hover:bg-[#F7FAF8] disabled:opacity-50"
+                  className="rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card px-5 py-3 text-sm font-bold text-[var(--erp-arb-473b50)] transition hover:bg-[var(--erp-panel-tone-f9f8f9)] disabled:opacity-50"
                 >
                   Batal
                 </button>
@@ -2030,9 +2030,9 @@ export default function SuratJalanDetailPage() {
       ===================================================== */}
 
       {showReleaseModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#10231C]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl overflow-hidden rounded-[28px] border border-white/60 bg-white shadow-[0_30px_100px_rgba(16,35,28,0.28)]">
-            <div className="relative overflow-hidden bg-[#29483A] px-6 py-6 text-white">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--erp-tone-1a1320)]/50 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-xl overflow-hidden rounded-[28px] border border-white/60 bg-card shadow-[0_30px_100px_rgba(16,35,28,0.28)]">
+            <div className="relative overflow-hidden bg-[var(--erp-tone-3a2e43)] px-6 py-6 text-white">
               <div className="absolute -right-16 -top-20 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4">
@@ -2060,13 +2060,13 @@ export default function SuratJalanDetailPage() {
             </div>
 
             <div className="p-6">
-              <div className="rounded-2xl border border-[#DDE9E3] bg-[#F8FBF9] p-4">
+              <div className="rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-faf9fa)] p-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                     <Info className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#29483A]">
+                    <div className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                       Anda akan me-release dokumen ini
                     </div>
                     <div className="mt-1 text-xs leading-5 text-slate-500">
@@ -2112,7 +2112,7 @@ export default function SuratJalanDetailPage() {
                 <button
                   type="button"
                   onClick={() => setShowReleaseModal(false)}
-                  className="rounded-xl border border-[#D9E5DF] bg-white px-5 py-3 text-sm font-bold text-[#35564C] transition hover:bg-[#F7FAF8]"
+                  className="rounded-xl border border-[var(--erp-tone-dfdce2)] bg-card px-5 py-3 text-sm font-bold text-[var(--erp-arb-473b50)] transition hover:bg-[var(--erp-panel-tone-f9f8f9)]"
                 >
                   Batal
                 </button>
@@ -2121,7 +2121,7 @@ export default function SuratJalanDetailPage() {
                   type="button"
                   onClick={processDelivery}
                   disabled={processing}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#29483A] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#29483A]/15 transition hover:bg-[#203C31] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-3a2e43)] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[var(--erp-arb-3a2e43)]/15 transition hover:bg-[var(--erp-tone-2f2537)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {processing ? (
                     <>
@@ -2162,20 +2162,20 @@ function SummaryCard({
   danger?: boolean;
 }) {
   return (
-    <div className="group relative min-w-0 overflow-hidden bg-white p-4 transition hover:bg-[#F8FBF9] md:p-5">
-      <div className={`absolute -right-7 -top-7 h-24 w-24 rounded-full blur-2xl transition group-hover:scale-125 ${danger ? "bg-red-50" : "bg-[#EAF3EF]"}`} />
+    <div className="group relative min-w-0 overflow-hidden bg-card p-4 transition hover:bg-[var(--erp-panel-tone-faf9fa)] md:p-5">
+      <div className={`absolute -right-7 -top-7 h-24 w-24 rounded-full blur-2xl transition group-hover:scale-125 ${danger ? "bg-red-50" : "bg-[var(--erp-panel-tone-efedf0)]"}`} />
       <div className="relative">
         <div className="flex items-start justify-between">
-          <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${danger ? "bg-red-50 text-red-500" : "bg-[#EAF3EF] text-[#497F70]"}`}>
+          <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${danger ? "bg-red-50 text-red-500" : "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]"}`}>
             {icon}
           </div>
-          <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${danger ? "bg-red-50 text-red-500" : "bg-[#F4F8F6] text-[#719287]"}`}>
+          <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${danger ? "bg-red-50 text-red-500" : "bg-[var(--erp-panel-tone-f6f5f7)] text-[#719287]"}`}>
             {tag}
           </span>
         </div>
 
         <div className="mt-5">
-          <div className="truncate text-2xl font-black tracking-tight text-[#18352D]">
+          <div className="truncate text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)]">
             {value}
           </div>
           <div className="mt-1 text-xs font-semibold text-slate-400">
@@ -2229,13 +2229,13 @@ function HistoryMetric({
     <div className={`rounded-lg border px-3 py-2 ${
       danger
         ? "border-red-100 bg-red-50"
-        : "border-[#E1EBE6] bg-white"
+        : "border-[var(--erp-tone-e6e3e9)] bg-card"
     }`}>
       <div className="text-[9px] font-bold uppercase tracking-wide text-slate-400">
         {label}
       </div>
       <div className={`mt-1 text-sm font-black ${
-        danger ? "text-red-600" : "text-[#29483A]"
+        danger ? "text-red-600" : "text-[var(--erp-arb-3a2e43)]"
       }`}>
         {value}
       </div>
@@ -2259,9 +2259,9 @@ function InfoCell({
   secondary?: string;
 }) {
   return (
-    <div className="bg-white px-5 py-5">
+    <div className="bg-card px-5 py-5">
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0F5F2] text-[#497F70]">
+        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-legacy-7a4e73)]">
           {icon}
         </div>
 
@@ -2269,7 +2269,7 @@ function InfoCell({
           <div className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
             {label}
           </div>
-          <div className="mt-1 truncate text-sm font-bold text-[#35564C]">
+          <div className="mt-1 truncate text-sm font-bold text-[var(--erp-arb-473b50)]">
             {value}
           </div>
           {secondary && (
@@ -2298,7 +2298,7 @@ function SidebarRow({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F0F5F2] text-[#497F70]">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-legacy-7a4e73)]">
         {icon}
       </div>
 
@@ -2306,7 +2306,7 @@ function SidebarRow({
         <div className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
           {label}
         </div>
-        <div className="mt-1 break-words text-sm font-bold text-[#35564C]">
+        <div className="mt-1 break-words text-sm font-bold text-[var(--erp-arb-473b50)]">
           {value}
         </div>
       </div>
@@ -2333,14 +2333,14 @@ function FlowStep({
     <div className="flex items-center gap-3">
       <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[10px] font-black ${
         active
-          ? "bg-[#29483A] text-white shadow-sm"
-          : "bg-[#F0F5F2] text-[#719287]"
+          ? "bg-[var(--erp-tone-3a2e43)] text-white shadow-sm"
+          : "bg-[var(--erp-panel-tone-f3f1f4)] text-[#719287]"
       }`}>
         {active ? <CheckCircle2 className="h-4 w-4" /> : number}
       </div>
 
       <div className="min-w-0">
-        <div className="text-xs font-bold text-[#35564C]">
+        <div className="text-xs font-bold text-[var(--erp-arb-473b50)]">
           {title}
         </div>
         <div className="mt-0.5 text-[10px] text-slate-400">
@@ -2365,13 +2365,13 @@ function ReleaseImpact({
   description: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-[#E1EBE6] bg-white p-3.5">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#497F70]">
+    <div className="flex items-start gap-3 rounded-xl border border-[var(--erp-tone-e6e3e9)] bg-card p-3.5">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
         {icon}
       </div>
 
       <div className="min-w-0">
-        <div className="text-xs font-bold text-[#35564C]">
+        <div className="text-xs font-bold text-[var(--erp-arb-473b50)]">
           {title}
         </div>
         <div className="mt-1 text-xs leading-5 text-slate-400">

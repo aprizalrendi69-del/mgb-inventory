@@ -896,7 +896,7 @@ export default function ExpiredPage() {
           .join(" + ");
 
   return (
-    <div className="min-h-screen bg-[#f3f6f4] text-slate-800 transition-colors duration-300 dark:bg-[#09120f] dark:text-slate-100">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f5f4f5)] text-slate-800 transition-colors duration-300 dark:bg-[var(--erp-tone-0e0b10)] dark:text-slate-100">
       {/* =====================================================
           BACKGROUND DECORATION
       ====================================================== */}
@@ -909,7 +909,7 @@ export default function ExpiredPage() {
         {/* =====================================================
             PREMIUM HEADER
         ====================================================== */}
-        <section className="relative mb-6 overflow-hidden rounded-[28px] border border-slate-200/80 dark:border-[#2a3b33] dark:border-[#2a3b33] bg-white dark:bg-[#111c18] shadow-[0_12px_45px_-20px_rgba(15,23,42,0.22)]">
+        <section className="relative mb-6 overflow-hidden rounded-[28px] border border-slate-200/80 dark:border-[var(--erp-tone-332d38)] dark:border-[var(--erp-tone-332d38)] bg-card dark:bg-[var(--erp-tone-17131a)] shadow-[0_12px_45px_-20px_rgba(15,23,42,0.22)]">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_90%_20%,rgba(73,127,112,0.12),transparent_30%)]" />
 
           <div className="relative flex flex-col gap-6 p-5 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
@@ -917,7 +917,7 @@ export default function ExpiredPage() {
               <div className="relative shrink-0">
                 <div className="absolute inset-0 rounded-2xl bg-emerald-500/20 blur-xl" />
 
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#497F70] to-[#18352D] text-white shadow-lg shadow-emerald-900/20">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--erp-tone-7a4e73)] to-[var(--erp-tone-281d30)] text-white shadow-lg shadow-emerald-900/20">
                   <Package className="h-7 w-7" />
                 </div>
               </div>
@@ -967,7 +967,7 @@ export default function ExpiredPage() {
                 type="button"
                 onClick={load}
                 disabled={loading}
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-white dark:bg-[#111c18] px-4 text-sm font-bold text-slate-700 dark:text-slate-300 shadow-sm transition-all hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-[#1b2a23] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-card dark:bg-[var(--erp-tone-17131a)] px-4 text-sm font-bold text-slate-700 dark:text-slate-300 shadow-sm transition-all hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-[var(--erp-tone-231e27)] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <RefreshCw
                   className={`h-4 w-4 transition-transform ${
@@ -985,7 +985,7 @@ export default function ExpiredPage() {
                 disabled={
                   loading || filtered.length === 0
                 }
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#18352D] px-4 text-sm font-bold text-white shadow-lg shadow-[#18352D]/15 transition-all hover:-translate-y-0.5 hover:bg-[#21483e] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-4 text-sm font-bold text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15 transition-all hover:-translate-y-0.5 hover:bg-[var(--erp-tone-362841)] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
               >
                 <FileDown className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
                 Export PDF
@@ -999,8 +999,8 @@ export default function ExpiredPage() {
         ====================================================== */}
         <section className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {/* TOTAL */}
-          <div className="group relative overflow-hidden rounded-[22px] border border-slate-200/80 dark:border-[#2a3b33] dark:border-[#2a3b33] bg-white dark:bg-[#111c18] p-5 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
-            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-slate-100 dark:bg-[#22312a] opacity-70 transition-transform duration-500 group-hover:scale-125" />
+          <div className="group relative overflow-hidden rounded-[22px] border border-slate-200/80 dark:border-[var(--erp-tone-332d38)] dark:border-[var(--erp-tone-332d38)] bg-card dark:bg-[var(--erp-tone-17131a)] p-5 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
+            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-slate-100 dark:bg-[var(--erp-tone-2a252e)] opacity-70 transition-transform duration-500 group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
               <div>
@@ -1018,18 +1018,18 @@ export default function ExpiredPage() {
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 dark:bg-[#22312a] text-slate-600 dark:text-slate-300 transition-transform group-hover:scale-105">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 dark:bg-[var(--erp-tone-2a252e)] text-slate-600 dark:text-slate-300 transition-transform group-hover:scale-105">
                 <Package className="h-5 w-5" />
               </div>
             </div>
 
-            <div className="relative mt-4 h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-[#22312a]">
+            <div className="relative mt-4 h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-[var(--erp-tone-2a252e)]">
               <div className="h-full w-full rounded-full bg-slate-300" />
             </div>
           </div>
 
           {/* EXPIRED */}
-          <div className="group relative overflow-hidden rounded-[22px] border border-red-100 dark:border-red-900/60 bg-white dark:bg-[#111c18] p-5 shadow-[0_8px_30px_-18px_rgba(127,29,29,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
+          <div className="group relative overflow-hidden rounded-[22px] border border-red-100 dark:border-red-900/60 bg-card dark:bg-[var(--erp-tone-17131a)] p-5 shadow-[0_8px_30px_-18px_rgba(127,29,29,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
             <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-red-50 dark:bg-red-950/35 transition-transform duration-500 group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
@@ -1071,7 +1071,7 @@ export default function ExpiredPage() {
           </div>
 
           {/* WARNING */}
-          <div className="group relative overflow-hidden rounded-[22px] border border-amber-100 dark:border-amber-900/60 bg-white dark:bg-[#111c18] p-5 shadow-[0_8px_30px_-18px_rgba(146,64,14,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
+          <div className="group relative overflow-hidden rounded-[22px] border border-amber-100 dark:border-amber-900/60 bg-card dark:bg-[var(--erp-tone-17131a)] p-5 shadow-[0_8px_30px_-18px_rgba(146,64,14,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
             <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-amber-50 dark:bg-amber-950/35 transition-transform duration-500 group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
@@ -1113,7 +1113,7 @@ export default function ExpiredPage() {
           </div>
 
           {/* AMAN */}
-          <div className="group relative overflow-hidden rounded-[22px] border border-emerald-100 dark:border-emerald-900/60 bg-white dark:bg-[#111c18] p-5 shadow-[0_8px_30px_-18px_rgba(6,78,59,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
+          <div className="group relative overflow-hidden rounded-[22px] border border-emerald-100 dark:border-emerald-900/60 bg-card dark:bg-[var(--erp-tone-17131a)] p-5 shadow-[0_8px_30px_-18px_rgba(6,78,59,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
             <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-50 dark:bg-emerald-950/40 transition-transform duration-500 group-hover:scale-125" />
 
             <div className="relative flex items-start justify-between">
@@ -1158,7 +1158,7 @@ export default function ExpiredPage() {
         {/* =====================================================
             PREMIUM FILTER / CONTROL BAR
         ====================================================== */}
-        <section className="mb-5 overflow-hidden rounded-[22px] border border-slate-200/80 dark:border-[#2a3b33] dark:border-[#2a3b33] bg-white dark:bg-[#111c18] shadow-[0_8px_30px_-20px_rgba(15,23,42,0.3)]">
+        <section className="mb-5 overflow-hidden rounded-[22px] border border-slate-200/80 dark:border-[var(--erp-tone-332d38)] dark:border-[var(--erp-tone-332d38)] bg-card dark:bg-[var(--erp-tone-17131a)] shadow-[0_8px_30px_-20px_rgba(15,23,42,0.3)]">
           <div className="p-3 sm:p-4">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
               {/* SEARCH */}
@@ -1172,14 +1172,14 @@ export default function ExpiredPage() {
                   onChange={(e) =>
                     setSearch(e.target.value)
                   }
-                  className="h-12 w-full rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-slate-50/80 dark:bg-[#17231e] pl-11 pr-11 text-sm font-medium text-slate-800 dark:text-slate-200 outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 hover:border-slate-300 focus:border-[#497F70] focus:bg-white dark:focus:bg-[#111c18] focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-12 w-full rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-slate-50/80 dark:bg-[var(--erp-tone-1d1921)] pl-11 pr-11 text-sm font-medium text-slate-800 dark:text-slate-200 outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white dark:focus:bg-[var(--erp-tone-17131a)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 />
 
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch("")}
-                    className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 dark:text-slate-500 transition hover:bg-slate-100 dark:hover:bg-[#26372f] hover:text-slate-700 dark:hover:text-slate-100"
+                    className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 dark:text-slate-500 transition hover:bg-slate-100 dark:hover:bg-[var(--erp-tone-2f2934)] hover:text-slate-700 dark:hover:text-slate-100"
                     aria-label="Hapus pencarian"
                   >
                     <X className="h-4 w-4" />
@@ -1189,7 +1189,7 @@ export default function ExpiredPage() {
 
               {/* STATUS MULTI SELECT */}
               <div className="w-full xl:w-auto">
-                <div className="flex h-12 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-slate-50/80 dark:bg-[#17231e] p-1.5 shadow-inner">
+                <div className="flex h-12 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-slate-50/80 dark:bg-[var(--erp-tone-1d1921)] p-1.5 shadow-inner">
                   {/* ALL */}
                   <button
                     type="button"
@@ -1199,7 +1199,7 @@ export default function ExpiredPage() {
                     className={[
                       "inline-flex h-9 items-center justify-center rounded-lg px-3.5 text-xs font-black transition-all",
                       statusFilters.length === 0
-                        ? "bg-[#18352D] text-white shadow-md shadow-[#18352D]/15"
+                        ? "bg-[var(--erp-tone-281d30)] text-white shadow-md shadow-[var(--erp-arb-281d30)]/15"
                         : "text-slate-500 dark:text-slate-400 hover:bg-white hover:text-slate-700 dark:hover:text-slate-100",
                     ].join(" ")}
                   >
@@ -1268,7 +1268,7 @@ export default function ExpiredPage() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-white dark:bg-[#111c18] px-4 text-sm font-bold text-slate-600 dark:text-slate-300 transition hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-[#1b2a23]"
+                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-card dark:bg-[var(--erp-tone-17131a)] px-4 text-sm font-bold text-slate-600 dark:text-slate-300 transition hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-[var(--erp-tone-231e27)]"
                 >
                   <X className="h-4 w-4" />
                   Reset
@@ -1277,7 +1277,7 @@ export default function ExpiredPage() {
             </div>
 
             {/* ACTIVE FILTER SUMMARY */}
-            <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 dark:border-[#25352d] pt-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 dark:border-[var(--erp-tone-2e2832)] pt-3 text-xs sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-400 dark:text-slate-500">
                 <span className="font-medium">
                   Menampilkan
@@ -1301,7 +1301,7 @@ export default function ExpiredPage() {
                       •
                     </span>
 
-                    <span className="font-semibold text-[#497F70]">
+                    <span className="font-semibold text-[var(--erp-legacy-7a4e73)]">
                       Filter aktif
                     </span>
                   </>
@@ -1310,7 +1310,7 @@ export default function ExpiredPage() {
 
               <div className="flex flex-wrap items-center gap-2">
                 {statusFilters.length > 0 && (
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-[#2a3b33] bg-slate-50 dark:bg-[#17231e] px-2.5 py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-slate-50 dark:bg-[var(--erp-tone-1d1921)] px-2.5 py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">
                     <span>Status:</span>
 
                     <span className="font-black text-slate-700 dark:text-slate-300">
@@ -1339,8 +1339,8 @@ export default function ExpiredPage() {
         {/* =====================================================
             DATA TABLE
         ====================================================== */}
-        <section className="overflow-hidden rounded-[24px] border border-slate-200/80 dark:border-[#2a3b33] dark:border-[#2a3b33] bg-white dark:bg-[#111c18] shadow-[0_10px_40px_-22px_rgba(15,23,42,0.35)]">
-          <div className="flex flex-col gap-3 border-b border-slate-100 dark:border-[#25352d] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <section className="overflow-hidden rounded-[24px] border border-slate-200/80 dark:border-[var(--erp-tone-332d38)] dark:border-[var(--erp-tone-332d38)] bg-card dark:bg-[var(--erp-tone-17131a)] shadow-[0_10px_40px_-22px_rgba(15,23,42,0.35)]">
+          <div className="flex flex-col gap-3 border-b border-slate-100 dark:border-[var(--erp-tone-2e2832)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div>
               <h2 className="text-sm font-black text-slate-900 dark:text-slate-100">
                 Daftar Batch
@@ -1360,7 +1360,7 @@ export default function ExpiredPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1120px]">
               <thead>
-                <tr className="border-b border-slate-100 dark:border-[#25352d] bg-slate-50/80 dark:bg-[#17231e]">
+                <tr className="border-b border-slate-100 dark:border-[var(--erp-tone-2e2832)] bg-slate-50/80 dark:bg-[var(--erp-tone-1d1921)]">
                   <th className="w-[180px] px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
                     Barang
                   </th>
@@ -1391,7 +1391,7 @@ export default function ExpiredPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-slate-100 dark:divide-[#25352d]">
+              <tbody className="divide-y divide-slate-100 dark:divide-[var(--erp-arb-2e2832)]">
                 {loading ? (
                   <>
                     {[1, 2, 3, 4, 5].map(
@@ -1402,15 +1402,15 @@ export default function ExpiredPage() {
                             className="px-5 py-4"
                           >
                             <div className="flex animate-pulse items-center gap-4">
-                              <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-[#22312a]" />
+                              <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-[var(--erp-tone-2a252e)]" />
 
                               <div className="flex-1 space-y-2">
-                                <div className="h-3 w-36 rounded-full bg-slate-100 dark:bg-[#22312a]" />
-                                <div className="h-2.5 w-24 rounded-full bg-slate-50 dark:bg-[#17231e]" />
+                                <div className="h-3 w-36 rounded-full bg-slate-100 dark:bg-[var(--erp-tone-2a252e)]" />
+                                <div className="h-2.5 w-24 rounded-full bg-slate-50 dark:bg-[var(--erp-tone-1d1921)]" />
                               </div>
 
-                              <div className="hidden h-3 w-28 rounded-full bg-slate-100 dark:bg-[#22312a] sm:block" />
-                              <div className="hidden h-8 w-20 rounded-lg bg-slate-100 dark:bg-[#22312a] md:block" />
+                              <div className="hidden h-3 w-28 rounded-full bg-slate-100 dark:bg-[var(--erp-tone-2a252e)] sm:block" />
+                              <div className="hidden h-8 w-20 rounded-lg bg-slate-100 dark:bg-[var(--erp-tone-2a252e)] md:block" />
                             </div>
                           </td>
                         </tr>
@@ -1424,7 +1424,7 @@ export default function ExpiredPage() {
                       className="px-5 py-20 text-center"
                     >
                       <div className="mx-auto flex max-w-sm flex-col items-center">
-                        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-[22px] bg-slate-100 dark:bg-[#22312a]">
+                        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-[22px] bg-slate-100 dark:bg-[var(--erp-tone-2a252e)]">
                           <Package className="h-7 w-7 text-slate-300 dark:text-slate-600" />
                         </div>
 
@@ -1441,7 +1441,7 @@ export default function ExpiredPage() {
                           <button
                             type="button"
                             onClick={resetFilters}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#18352D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#21483e]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-362841)]"
                           >
                             <X className="h-3.5 w-3.5" />
                             Reset Filter
@@ -1463,7 +1463,7 @@ export default function ExpiredPage() {
                         {/* BARANG */}
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-[#22312a] text-slate-500 dark:text-slate-400 transition-colors group-hover:bg-[#497F70]/10 group-hover:text-[#497F70]">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-[var(--erp-tone-2a252e)] text-slate-500 dark:text-slate-400 transition-colors group-hover:bg-[var(--erp-tone-7a4e73)]/10 group-hover:text-[var(--erp-legacy-7a4e73)]">
                               <Package className="h-4.5 w-4.5" />
                             </div>
 
@@ -1487,7 +1487,7 @@ export default function ExpiredPage() {
 
                         {/* BATCH */}
                         <td className="px-5 py-4">
-                          <div className="inline-flex max-w-[170px] items-center rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-slate-50 dark:bg-[#17231e] px-3 py-2">
+                          <div className="inline-flex max-w-[170px] items-center rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-slate-50 dark:bg-[var(--erp-tone-1d1921)] px-3 py-2">
                             <span
                               className="truncate font-mono text-xs font-bold text-slate-600 dark:text-slate-300"
                               title={
@@ -1518,7 +1518,7 @@ export default function ExpiredPage() {
 
                         {/* EXPIRED DATE */}
                         <td className="px-5 py-4 text-center">
-                          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-100 dark:border-[#25352d] bg-slate-50/70 dark:bg-[#17231e] px-3 py-2">
+                          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-100 dark:border-[var(--erp-tone-2e2832)] bg-slate-50/70 dark:bg-[var(--erp-tone-1d1921)] px-3 py-2">
                             <CalendarDays className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
 
                             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -1606,7 +1606,7 @@ export default function ExpiredPage() {
           </div>
 
           {!loading && filtered.length > 0 && (
-            <div className="flex flex-col gap-2 border-t border-slate-100 dark:border-[#25352d] bg-slate-50/50 dark:bg-[#14201b] px-5 py-3 text-xs text-slate-400 dark:text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex flex-col gap-2 border-t border-slate-100 dark:border-[var(--erp-tone-2e2832)] bg-slate-50/50 dark:bg-[var(--erp-tone-1a161e)] px-5 py-3 text-xs text-slate-400 dark:text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <span>
                 Menampilkan{" "}
                 <strong className="text-slate-600 dark:text-slate-300">
@@ -1633,8 +1633,8 @@ export default function ExpiredPage() {
       ====================================================== */}
       {historyOpen && (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(e) => { if (e.target === e.currentTarget) setHistoryOpen(false); }}>
-          <section className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-[26px] border border-slate-200 dark:border-[#30483c] bg-white dark:bg-[#101c16] shadow-2xl">
-            <header className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-[#293d32] bg-slate-50 dark:bg-[#15251c] px-5 py-5 sm:px-7">
+          <section className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-[26px] border border-slate-200 dark:border-[var(--erp-tone-3d3444)] bg-card dark:bg-[var(--erp-tone-16121a)] shadow-2xl">
+            <header className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-[var(--erp-tone-342d3a)] bg-slate-50 dark:bg-[var(--erp-tone-1e1822)] px-5 py-5 sm:px-7">
               <div className="flex items-start gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300"><History className="h-5 w-5" /></div>
                 <div>
@@ -1643,33 +1643,33 @@ export default function ExpiredPage() {
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Batch yang stoknya sudah nol disimpan di sini. Tambahkan stok untuk mengembalikannya ke daftar expired.</p>
                 </div>
               </div>
-              <button type="button" onClick={() => setHistoryOpen(false)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-[#263a2e]" aria-label="Tutup catatan"><X className="h-5 w-5" /></button>
+              <button type="button" onClick={() => setHistoryOpen(false)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-[var(--erp-tone-312937)]" aria-label="Tutup catatan"><X className="h-5 w-5" /></button>
             </header>
 
             <div className="overflow-auto p-4 sm:p-6">
               {historyData.length === 0 ? (
-                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 dark:border-[#30483c] bg-slate-50 dark:bg-[#14231a] px-5 py-14 text-center">
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 dark:border-[var(--erp-tone-3d3444)] bg-slate-50 dark:bg-[var(--erp-tone-1c1720)] px-5 py-14 text-center">
                   <Package className="h-9 w-9 text-slate-300 dark:text-slate-600" />
                   <h3 className="mt-3 text-sm font-black text-slate-800 dark:text-slate-100">Belum ada catatan barang kosong</h3>
                   <p className="mt-1 max-w-md text-xs leading-5 text-slate-500 dark:text-slate-400">Batch akan otomatis masuk ke catatan ini ketika quantity pada batch menjadi nol.</p>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#30483c]">
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[var(--erp-tone-3d3444)]">
                   <table className="w-full min-w-[760px] text-left">
-                    <thead className="bg-slate-100 dark:bg-[#1b3024]">
+                    <thead className="bg-slate-100 dark:bg-[var(--erp-tone-261f2c)]">
                       <tr className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-300">
                         <th className="px-4 py-3">Barang</th><th className="px-4 py-3">Batch</th><th className="px-4 py-3 text-right">Qty</th><th className="px-4 py-3">Tanggal Expired</th><th className="px-4 py-3 text-center">Status</th><th className="px-4 py-3 text-center">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-[#293d32]">
+                    <tbody className="divide-y divide-slate-100 dark:divide-[var(--erp-arb-342d3a)]">
                       {historyData.map((item) => (
-                        <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-[#17291f]">
+                        <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-[var(--erp-tone-211a26)]">
                           <td className="px-4 py-4"><p className="text-sm font-bold text-slate-800 dark:text-slate-100">{item.namaBarang}</p><p className="mt-1 font-mono text-[10px] text-slate-500 dark:text-slate-400">{item.kodeBarang || "-"}</p></td>
                           <td className="px-4 py-4 font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">{item.batchNumber || "-"}</td>
                           <td className="px-4 py-4 text-right text-sm font-black tabular-nums text-amber-700 dark:text-amber-300">{formatNumber(item.qty)}</td>
                           <td className="px-4 py-4 text-xs font-semibold text-slate-600 dark:text-slate-300">{formatDate(item.expiredDate)}</td>
                           <td className="px-4 py-4 text-center"><span className="inline-flex rounded-full border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 text-[10px] font-black text-amber-700 dark:text-amber-300">STOK KOSONG</span></td>
-                          <td className="px-4 py-4 text-center"><button type="button" onClick={() => openRestore(item)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#18352D] px-3 text-xs font-bold text-white transition hover:bg-[#285344]"><Plus className="h-3.5 w-3.5" /> Tambah Barang</button></td>
+                          <td className="px-4 py-4 text-center"><button type="button" onClick={() => openRestore(item)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[var(--erp-tone-281d30)] px-3 text-xs font-bold text-white transition hover:bg-[var(--erp-tone-3f304b)]"><Plus className="h-3.5 w-3.5" /> Tambah Barang</button></td>
                         </tr>
                       ))}
                     </tbody>
@@ -1677,9 +1677,9 @@ export default function ExpiredPage() {
                 </div>
               )}
             </div>
-            <footer className="flex items-center justify-between gap-3 border-t border-slate-100 dark:border-[#293d32] bg-slate-50 dark:bg-[#15251c] px-5 py-4">
+            <footer className="flex items-center justify-between gap-3 border-t border-slate-100 dark:border-[var(--erp-tone-342d3a)] bg-slate-50 dark:bg-[var(--erp-tone-1e1822)] px-5 py-4">
               <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total batch tersimpan: <strong className="text-slate-800 dark:text-slate-100">{historyData.length}</strong></p>
-              <button type="button" onClick={() => setHistoryOpen(false)} className="h-10 rounded-xl border border-slate-200 dark:border-[#30483c] bg-white dark:bg-[#1a2b21] px-4 text-xs font-bold text-slate-700 dark:text-slate-200">Tutup</button>
+              <button type="button" onClick={() => setHistoryOpen(false)} className="h-10 rounded-xl border border-slate-200 dark:border-[var(--erp-tone-3d3444)] bg-card dark:bg-[var(--erp-tone-231d28)] px-4 text-xs font-bold text-slate-700 dark:text-slate-200">Tutup</button>
             </footer>
           </section>
         </div>
@@ -1687,23 +1687,23 @@ export default function ExpiredPage() {
 
       {restoreItem && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget && !restoreLoading) setRestoreItem(null); }}>
-          <section className="w-full max-w-md overflow-hidden rounded-[24px] border border-slate-200 dark:border-[#30483c] bg-white dark:bg-[#101c16] shadow-2xl">
-            <header className="flex items-start justify-between border-b border-slate-100 dark:border-[#293d32] bg-slate-50 dark:bg-[#15251c] p-5">
+          <section className="w-full max-w-md overflow-hidden rounded-[24px] border border-slate-200 dark:border-[var(--erp-tone-3d3444)] bg-card dark:bg-[var(--erp-tone-16121a)] shadow-2xl">
+            <header className="flex items-start justify-between border-b border-slate-100 dark:border-[var(--erp-tone-342d3a)] bg-slate-50 dark:bg-[var(--erp-tone-1e1822)] p-5">
               <div><p className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Tambah Stok Batch</p><h3 className="mt-1 text-lg font-black text-slate-900 dark:text-white">Kembalikan ke Monitoring</h3></div>
-              <button type="button" disabled={restoreLoading} onClick={() => setRestoreItem(null)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-[#263a2e]"><X className="h-5 w-5" /></button>
+              <button type="button" disabled={restoreLoading} onClick={() => setRestoreItem(null)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-[var(--erp-tone-312937)]"><X className="h-5 w-5" /></button>
             </header>
             <div className="space-y-4 p-5">
-              <div className="rounded-xl border border-slate-200 dark:border-[#30483c] bg-slate-50 dark:bg-[#17291f] p-4">
+              <div className="rounded-xl border border-slate-200 dark:border-[var(--erp-tone-3d3444)] bg-slate-50 dark:bg-[var(--erp-tone-211a26)] p-4">
                 <p className="text-sm font-black text-slate-800 dark:text-slate-100">{restoreItem.namaBarang}</p>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Kode: {restoreItem.kodeBarang || "-"} · Batch: {restoreItem.batchNumber || "-"}</p>
                 <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Tanggal expired: <strong className="text-slate-700 dark:text-slate-200">{formatDate(restoreItem.expiredDate)}</strong></p>
               </div>
-              <div><label className="mb-2 block text-xs font-black uppercase tracking-wide text-slate-600 dark:text-slate-300">Jumlah barang yang ditambahkan</label><input autoFocus type="number" min="0.0001" step="any" value={restoreQty} onChange={(e) => setRestoreQty(e.target.value)} disabled={restoreLoading} className="h-12 w-full rounded-xl border border-slate-200 dark:border-[#365143] bg-white dark:bg-[#17291f] px-4 text-base font-black text-slate-900 dark:text-white outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/15" placeholder="Masukkan qty" /></div>
+              <div><label className="mb-2 block text-xs font-black uppercase tracking-wide text-slate-600 dark:text-slate-300">Jumlah barang yang ditambahkan</label><input autoFocus type="number" min="0.0001" step="any" value={restoreQty} onChange={(e) => setRestoreQty(e.target.value)} disabled={restoreLoading} className="h-12 w-full rounded-xl border border-slate-200 dark:border-[var(--erp-tone-453b4c)] bg-card dark:bg-[var(--erp-tone-211a26)] px-4 text-base font-black text-slate-900 dark:text-white outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/15" placeholder="Masukkan qty" /></div>
               <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">Qty akan ditambahkan ke batch yang sama. Data batch dan tanggal expired tetap dipertahankan. Setelah berhasil, batch otomatis muncul kembali pada daftar monitoring.</p>
             </div>
-            <footer className="flex justify-end gap-2 border-t border-slate-100 dark:border-[#293d32] bg-slate-50 dark:bg-[#15251c] p-4">
-              <button type="button" disabled={restoreLoading} onClick={() => setRestoreItem(null)} className="h-10 rounded-xl border border-slate-200 dark:border-[#30483c] bg-white dark:bg-[#1a2b21] px-4 text-xs font-bold text-slate-700 dark:text-slate-200">Batal</button>
-              <button type="button" disabled={restoreLoading || !Number.isFinite(Number(restoreQty)) || Number(restoreQty) <= 0} onClick={handleRestore} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#18352D] px-5 text-xs font-bold text-white hover:bg-[#285344] disabled:cursor-not-allowed disabled:opacity-50">{restoreLoading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}{restoreLoading ? "Menyimpan..." : "Tambah Stok"}</button>
+            <footer className="flex justify-end gap-2 border-t border-slate-100 dark:border-[var(--erp-tone-342d3a)] bg-slate-50 dark:bg-[var(--erp-tone-1e1822)] p-4">
+              <button type="button" disabled={restoreLoading} onClick={() => setRestoreItem(null)} className="h-10 rounded-xl border border-slate-200 dark:border-[var(--erp-tone-3d3444)] bg-card dark:bg-[var(--erp-tone-231d28)] px-4 text-xs font-bold text-slate-700 dark:text-slate-200">Batal</button>
+              <button type="button" disabled={restoreLoading || !Number.isFinite(Number(restoreQty)) || Number(restoreQty) <= 0} onClick={handleRestore} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-5 text-xs font-bold text-white hover:bg-[var(--erp-tone-3f304b)] disabled:cursor-not-allowed disabled:opacity-50">{restoreLoading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}{restoreLoading ? "Menyimpan..." : "Tambah Stok"}</button>
             </footer>
           </section>
         </div>
@@ -1724,14 +1724,14 @@ export default function ExpiredPage() {
             }
           }}
         >
-          <div className="w-full max-w-xl overflow-hidden rounded-[28px] border border-white/60 dark:border-[#30443a] bg-white dark:bg-[#111c18] shadow-[0_30px_100px_-25px_rgba(15,23,42,0.5)]">
+          <div className="w-full max-w-xl overflow-hidden rounded-[28px] border border-white/60 dark:border-[var(--erp-tone-3b3440)] bg-card dark:bg-[var(--erp-tone-17131a)] shadow-[0_30px_100px_-25px_rgba(15,23,42,0.5)]">
             {/* MODAL HEADER */}
-            <div className="relative overflow-hidden border-b border-slate-100 dark:border-[#25352d] px-6 py-6 sm:px-7">
+            <div className="relative overflow-hidden border-b border-slate-100 dark:border-[var(--erp-tone-2e2832)] px-6 py-6 sm:px-7">
               <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-emerald-50 dark:bg-emerald-950/40 blur-2xl" />
 
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#18352D] text-white shadow-lg shadow-[#18352D]/15">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-tone-281d30)] text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15">
                     <Pencil className="h-5 w-5" />
                   </div>
 
@@ -1759,7 +1759,7 @@ export default function ExpiredPage() {
                     setEditOpen(false)
                   }
                   disabled={editLoading}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 dark:text-slate-500 transition hover:bg-slate-100 dark:hover:bg-[#26372f] hover:text-slate-700 dark:hover:text-slate-100 disabled:opacity-50"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 dark:text-slate-500 transition hover:bg-slate-100 dark:hover:bg-[var(--erp-tone-2f2934)] hover:text-slate-700 dark:hover:text-slate-100 disabled:opacity-50"
                   aria-label="Tutup"
                 >
                   <X className="h-5 w-5" />
@@ -1793,7 +1793,7 @@ export default function ExpiredPage() {
                   }
                   disabled={editLoading}
                   placeholder="Contoh: BATCH-2026-001"
-                  className="h-12 w-full rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-slate-50/70 dark:bg-[#17231e] px-4 text-sm font-semibold text-slate-800 dark:text-slate-200 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 hover:border-slate-300 focus:border-[#497F70] focus:bg-white dark:focus:bg-[#111c18] focus:ring-4 focus:ring-[#497F70]/10 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-12 w-full rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-slate-50/70 dark:bg-[var(--erp-tone-1d1921)] px-4 text-sm font-semibold text-slate-800 dark:text-slate-200 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white dark:focus:bg-[var(--erp-tone-17131a)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
 
@@ -1822,7 +1822,7 @@ export default function ExpiredPage() {
                       }
                       disabled={editLoading}
                       placeholder="0"
-                      className="h-12 w-full rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-slate-50/70 dark:bg-[#17231e] pl-11 pr-4 text-sm font-bold tabular-nums text-slate-800 dark:text-slate-200 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 hover:border-slate-300 focus:border-[#497F70] focus:bg-white dark:focus:bg-[#111c18] focus:ring-4 focus:ring-[#497F70]/10 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="h-12 w-full rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-slate-50/70 dark:bg-[var(--erp-tone-1d1921)] pl-11 pr-4 text-sm font-bold tabular-nums text-slate-800 dark:text-slate-200 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white dark:focus:bg-[var(--erp-tone-17131a)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:cursor-not-allowed disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -1851,16 +1851,16 @@ export default function ExpiredPage() {
                         )
                       }
                       disabled={editLoading}
-                      className="h-12 w-full rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-slate-50/70 dark:bg-[#17231e] pl-11 pr-4 text-sm font-semibold text-slate-800 dark:text-slate-200 outline-none transition-all hover:border-slate-300 focus:border-[#497F70] focus:bg-white dark:focus:bg-[#111c18] focus:ring-4 focus:ring-[#497F70]/10 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="h-12 w-full rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-slate-50/70 dark:bg-[var(--erp-tone-1d1921)] pl-11 pr-4 text-sm font-semibold text-slate-800 dark:text-slate-200 outline-none transition-all hover:border-slate-300 focus:border-[var(--erp-tone-7a4e73)] focus:bg-white dark:focus:bg-[var(--erp-tone-17131a)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10 disabled:cursor-not-allowed disabled:opacity-60"
                     />
                   </div>
                 </div>
               </div>
 
               {/* PREVIEW */}
-              <div className="rounded-2xl border border-slate-100 dark:border-[#25352d] bg-slate-50/80 dark:bg-[#17231e] p-4">
+              <div className="rounded-2xl border border-slate-100 dark:border-[var(--erp-tone-2e2832)] bg-slate-50/80 dark:bg-[var(--erp-tone-1d1921)] p-4">
                 <div className="mb-3 flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#497F70]" />
+                  <ShieldCheck className="h-4 w-4 text-[var(--erp-legacy-7a4e73)]" />
 
                   <span className="text-xs font-black text-slate-700 dark:text-slate-300">
                     Preview Data
@@ -1911,14 +1911,14 @@ export default function ExpiredPage() {
             </div>
 
             {/* MODAL FOOTER */}
-            <div className="flex flex-col-reverse gap-2 border-t border-slate-100 dark:border-[#25352d] bg-slate-50/70 dark:bg-[#17231e] px-6 py-4 sm:flex-row sm:justify-end sm:px-7">
+            <div className="flex flex-col-reverse gap-2 border-t border-slate-100 dark:border-[var(--erp-tone-2e2832)] bg-slate-50/70 dark:bg-[var(--erp-tone-1d1921)] px-6 py-4 sm:flex-row sm:justify-end sm:px-7">
               <button
                 type="button"
                 onClick={() =>
                   setEditOpen(false)
                 }
                 disabled={editLoading}
-                className="h-11 rounded-xl border border-slate-200 dark:border-[#2a3b33] bg-white dark:bg-[#111c18] px-5 text-sm font-bold text-slate-600 dark:text-slate-300 transition hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-[#1b2a23] disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-11 rounded-xl border border-slate-200 dark:border-[var(--erp-tone-332d38)] bg-card dark:bg-[var(--erp-tone-17131a)] px-5 text-sm font-bold text-slate-600 dark:text-slate-300 transition hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-[var(--erp-tone-231e27)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Batal
               </button>
@@ -1927,7 +1927,7 @@ export default function ExpiredPage() {
                 type="button"
                 onClick={handleUpdate}
                 disabled={editLoading}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#18352D] px-6 text-sm font-bold text-white shadow-lg shadow-[#18352D]/15 transition hover:bg-[#21483e] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-281d30)] px-6 text-sm font-bold text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15 transition hover:bg-[var(--erp-tone-362841)] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {editLoading && (
                   <RefreshCw className="h-4 w-4 animate-spin" />

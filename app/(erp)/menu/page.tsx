@@ -1923,13 +1923,13 @@ export default function MenuPage() {
   if (authLoading) {
     return (
       <div className="flex min-h-[70vh] items-center justify-center">
-        <div className="flex items-center gap-3 rounded-2xl border border-[#DDE9E4] bg-white px-6 py-5 shadow-sm">
+        <div className="flex items-center gap-3 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card px-6 py-5 shadow-sm">
           <Loader2
-            className="animate-spin text-[#497F70]"
+            className="animate-spin text-[var(--erp-legacy-7a4e73)]"
             size={20}
           />
 
-          <span className="text-sm font-semibold text-[#18352D]">
+          <span className="text-sm font-semibold text-[var(--erp-arb-281d30)]">
             Memeriksa akses...
           </span>
         </div>
@@ -1942,7 +1942,7 @@ export default function MenuPage() {
    * ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#F6F9F7] px-4 py-5 md:px-6 lg:px-8">
+    <div className="min-h-screen bg-[var(--erp-panel-tone-f8f7f8)] px-4 py-5 md:px-6 lg:px-8">
       {/* ===================================================
           TOAST
       =================================================== */}
@@ -1997,7 +1997,7 @@ export default function MenuPage() {
             Master Menu
           </div>
 
-          <h1 className="text-2xl font-black tracking-tight text-[#18352D] md:text-3xl">
+          <h1 className="text-2xl font-black tracking-tight text-[var(--erp-arb-281d30)] md:text-3xl">
             Menu & BOM
           </h1>
 
@@ -2011,10 +2011,10 @@ export default function MenuPage() {
         <div className="flex flex-wrap items-center gap-2">
           {/* OUTLET */}
 
-          <div className="flex h-11 items-center gap-2 rounded-xl border border-[#D7E4DE] bg-white px-3 shadow-sm">
+          <div className="flex h-11 items-center gap-2 rounded-xl border border-[var(--erp-tone-dedae1)] bg-card px-3 shadow-sm">
             <Building2
               size={17}
-              className="text-[#497F70]"
+              className="text-[var(--erp-legacy-7a4e73)]"
             />
 
             <select
@@ -2029,7 +2029,7 @@ export default function MenuPage() {
                   ),
                 )
               }
-              className="min-w-[160px] bg-transparent text-sm font-semibold text-[#29483A] outline-none"
+              className="min-w-[160px] bg-transparent text-sm font-semibold text-[var(--erp-arb-3a2e43)] outline-none"
             >
               {outlets.map(
                 (outlet) => (
@@ -2059,7 +2059,7 @@ export default function MenuPage() {
             disabled={
               refreshing
             }
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#D7E4DE] bg-white px-4 text-sm font-bold text-[#497F70] shadow-sm transition hover:bg-[#F3F8F5] disabled:opacity-50"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--erp-tone-dedae1)] bg-card px-4 text-sm font-bold text-[var(--erp-legacy-7a4e73)] shadow-sm transition hover:bg-[var(--erp-panel-tone-f6f4f7)] disabled:opacity-50"
           >
             <RefreshCw
               size={17}
@@ -2080,7 +2080,7 @@ export default function MenuPage() {
             onClick={
               openNewMenu
             }
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#497F70] px-4 text-sm font-bold text-white shadow-lg shadow-[#497F70]/15 transition hover:-translate-y-0.5 hover:bg-[#3D6D60]"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-4 text-sm font-bold text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/15 transition hover:-translate-y-0.5 hover:bg-[var(--erp-tone-574565)]"
           >
             <Plus size={18} />
 
@@ -2115,7 +2115,7 @@ export default function MenuPage() {
             onClick={() =>
               load(true)
             }
-            className="rounded-lg bg-white px-3 py-2 text-xs font-bold shadow-sm"
+            className="rounded-lg bg-card px-3 py-2 text-xs font-bold shadow-sm"
           >
             Coba Lagi
           </button>
@@ -2127,9 +2127,9 @@ export default function MenuPage() {
       =================================================== */}
 
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-[22px] border border-[#DDE9E4] bg-white p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
+        <div className="rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
           <div className="mb-4 flex items-center justify-between">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
               <FileText size={19} />
             </div>
 
@@ -2143,13 +2143,13 @@ export default function MenuPage() {
             Total Menu
           </p>
 
-          <p className="mt-1 text-2xl font-black text-[#18352D]">
+          <p className="mt-1 text-2xl font-black text-[var(--erp-arb-281d30)]">
             {globalStats.menuCount}
           </p>
         </div>
 
-        <div className="rounded-[22px] border border-[#DDE9E4] bg-white p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
-          <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF5F1] text-[#497F70]">
+        <div className="rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
+          <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-legacy-7a4e73)]">
             <Package size={19} />
           </div>
 
@@ -2157,13 +2157,13 @@ export default function MenuPage() {
             Total BOM
           </p>
 
-          <p className="mt-1 text-2xl font-black text-[#18352D]">
+          <p className="mt-1 text-2xl font-black text-[var(--erp-arb-281d30)]">
             {globalStats.bomCount}
           </p>
         </div>
 
-        <div className="rounded-[22px] border border-[#DDE9E4] bg-white p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
-          <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF5F1] text-[#497F70]">
+        <div className="rounded-[22px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
+          <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f3)] text-[var(--erp-legacy-7a4e73)]">
             <Clock3 size={19} />
           </div>
 
@@ -2171,12 +2171,12 @@ export default function MenuPage() {
             Bahan BOM
           </p>
 
-          <p className="mt-1 text-2xl font-black text-[#18352D]">
+          <p className="mt-1 text-2xl font-black text-[var(--erp-arb-281d30)]">
             {globalStats.ingredientCount}
           </p>
         </div>
 
-        <div className="rounded-[22px] border border-[#F0D5D0] bg-white p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
+        <div className="rounded-[22px] border border-[#F0D5D0] bg-card p-5 shadow-[0_8px_30px_rgba(24,53,45,0.04)]">
           <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-500">
             <AlertTriangle
               size={19}
@@ -2197,12 +2197,12 @@ export default function MenuPage() {
           MAIN
       =================================================== */}
 
-      <div className="overflow-hidden rounded-[26px] border border-[#DDE9E4] bg-white shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
+      <div className="overflow-hidden rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
         {/* TOOLBAR */}
 
-        <div className="flex flex-col gap-4 border-b border-[#E8EEEB] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="flex flex-col gap-4 border-b border-[var(--erp-tone-ebe9ed)] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6">
           <div>
-            <h2 className="font-bold text-[#18352D]">
+            <h2 className="font-bold text-[var(--erp-arb-281d30)]">
               Daftar Menu
             </h2>
 
@@ -2226,7 +2226,7 @@ export default function MenuPage() {
                 )
               }
               placeholder="Cari menu, kode, atau BOM..."
-              className="h-11 w-full rounded-xl border border-[#D7E4DE] bg-[#FAFCFB] pl-10 pr-4 text-sm outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+              className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] bg-[#FBFBFB] pl-10 pr-4 text-sm outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
             />
           </div>
         </div>
@@ -2236,7 +2236,7 @@ export default function MenuPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[920px]">
             <thead>
-              <tr className="border-b border-[#E8EEEB] bg-[#F8FBF9]">
+              <tr className="border-b border-[var(--erp-tone-ebe9ed)] bg-[var(--erp-panel-tone-faf9fa)]">
                 <th className="px-6 py-4 text-left text-[11px] font-black uppercase tracking-wider text-[#71847D]">
                   Menu
                 </th>
@@ -2273,7 +2273,7 @@ export default function MenuPage() {
                     <div className="flex items-center justify-center gap-3 text-sm font-semibold text-[#71847D]">
                       <Loader2
                         size={20}
-                        className="animate-spin text-[#497F70]"
+                        className="animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
 
                       Memuat menu...
@@ -2287,11 +2287,11 @@ export default function MenuPage() {
                     colSpan={6}
                     className="px-6 py-16 text-center"
                   >
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF5F1] text-[#789087]">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f3)] text-[#789087]">
                       <Search size={24} />
                     </div>
 
-                    <p className="mt-4 text-sm font-bold text-[#18352D]">
+                    <p className="mt-4 text-sm font-bold text-[var(--erp-arb-281d30)]">
                       Menu tidak ditemukan
                     </p>
 
@@ -2341,17 +2341,17 @@ export default function MenuPage() {
                     return (
                       <tr
                         key={menu.id}
-                        className="border-b border-[#EEF2F0] transition hover:bg-[#FBFDFC]"
+                        className="border-b border-[var(--erp-tone-f0eff1)] transition hover:bg-[#FCFCFC]"
                       >
                         <td className="px-6 py-5">
                           <div>
-                            <p className="font-bold text-[#18352D]">
+                            <p className="font-bold text-[var(--erp-arb-281d30)]">
                               {menu.name}
                             </p>
 
                             <div className="mt-1 flex items-center gap-2">
                               {menu.code && (
-                                <span className="rounded-md bg-[#F1F5F3] px-2 py-1 text-[10px] font-bold text-[#71847D]">
+                                <span className="rounded-md bg-[var(--erp-panel-tone-f3f2f4)] px-2 py-1 text-[10px] font-bold text-[#71847D]">
                                   {menu.code}
                                 </span>
                               )}
@@ -2373,7 +2373,7 @@ export default function MenuPage() {
                         <td className="px-4 py-5">
                           {recipe ? (
                             <div>
-                              <p className="text-sm font-semibold text-[#29483A]">
+                              <p className="text-sm font-semibold text-[var(--erp-arb-3a2e43)]">
                                 {recipe.name}
                               </p>
 
@@ -2391,13 +2391,13 @@ export default function MenuPage() {
                         </td>
 
                         <td className="px-4 py-5 text-center">
-                          <span className="inline-flex min-w-8 items-center justify-center rounded-lg bg-[#F1F5F3] px-2.5 py-1.5 text-xs font-bold text-[#497F70]">
+                          <span className="inline-flex min-w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f3f2f4)] px-2.5 py-1.5 text-xs font-bold text-[var(--erp-legacy-7a4e73)]">
                             {recipeItems.length}
                           </span>
                         </td>
 
                         <td className="px-4 py-5 text-right">
-                          <span className="text-sm font-bold text-[#29483A]">
+                          <span className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                             {money(
                               menu.price ??
                                 menu.sellingPrice ??
@@ -2436,7 +2436,7 @@ export default function MenuPage() {
                                   menu,
                                 )
                               }
-                              className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#D7E4DE] bg-white px-3 text-xs font-bold text-[#497F70] transition hover:border-[#AFC9BD] hover:bg-[#F3F8F5]"
+                              className="inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--erp-tone-dedae1)] bg-card px-3 text-xs font-bold text-[var(--erp-legacy-7a4e73)] transition hover:border-[#AFC9BD] hover:bg-[var(--erp-panel-tone-f6f4f7)]"
                             >
                               <Edit3
                                 size={15}
@@ -2476,11 +2476,11 @@ export default function MenuPage() {
       =================================================== */}
 
       {editorOpen && (
-        <div className="fixed inset-0 z-[90] flex items-end justify-center bg-[#12251F]/45 p-0 backdrop-blur-sm md:items-center md:p-6">
-          <div className="flex max-h-[94vh] w-full max-w-[1280px] flex-col overflow-hidden rounded-t-[30px] bg-[#F7FAF8] shadow-2xl md:rounded-[30px]">
+        <div className="fixed inset-0 z-[90] flex items-end justify-center bg-[var(--erp-tone-1c1522)]/45 p-0 backdrop-blur-sm md:items-center md:p-6">
+          <div className="flex max-h-[94vh] w-full max-w-[1280px] flex-col overflow-hidden rounded-t-[30px] bg-[var(--erp-panel-tone-f9f8f9)] shadow-2xl md:rounded-[30px]">
             {/* MODAL HEADER */}
 
-            <div className="flex shrink-0 items-center justify-between border-b border-[#E2EBE6] bg-white px-5 py-4 md:px-7">
+            <div className="flex shrink-0 items-center justify-between border-b border-[var(--erp-tone-e7e4e9)] bg-card px-5 py-4 md:px-7">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -2488,7 +2488,7 @@ export default function MenuPage() {
                     closeEditor
                   }
                   disabled={saving}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDE8E3] bg-white text-[#607A70] transition hover:bg-[#F2F7F4] disabled:opacity-50"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--erp-tone-e3dfe6)] bg-card text-[var(--erp-arb-776374)] transition hover:bg-[var(--erp-panel-tone-f5f3f6)] disabled:opacity-50"
                 >
                   <ArrowLeft
                     size={18}
@@ -2502,7 +2502,7 @@ export default function MenuPage() {
                       : "Menu Baru"}
                   </p>
 
-                  <h2 className="text-lg font-black text-[#18352D]">
+                  <h2 className="text-lg font-black text-[var(--erp-arb-281d30)]">
                     {selectedMenu
                       ? selectedMenu.name
                       : "Buat Menu"}
@@ -2516,7 +2516,7 @@ export default function MenuPage() {
                   closeEditor
                 }
                 disabled={saving}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2F6F4] text-[#607A70] transition hover:bg-[#E8F0EC] disabled:opacity-50"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f4f3f5)] text-[var(--erp-arb-776374)] transition hover:bg-[var(--erp-panel-tone-eceaee)] disabled:opacity-50"
               >
                 <X size={18} />
               </button>
@@ -2529,7 +2529,7 @@ export default function MenuPage() {
                 {/* LEFT */}
 
                 <div className="space-y-5">
-                  <section className="rounded-[24px] border border-[#DDE9E4] bg-white p-5 shadow-sm">
+                  <section className="rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
                     <div className="mb-5">
                       <p className="text-xs font-black uppercase tracking-wider text-[#71847D]">
                         Informasi Menu
@@ -2545,7 +2545,7 @@ export default function MenuPage() {
                       {/* NAME */}
 
                       <div>
-                        <label className="mb-2 block text-xs font-bold text-[#526B61]">
+                        <label className="mb-2 block text-xs font-bold text-[#695465]">
                           Nama Menu
                         </label>
 
@@ -2562,14 +2562,14 @@ export default function MenuPage() {
                             )
                           }
                           placeholder="Contoh: Chicken Katsu"
-                          className="h-11 w-full rounded-xl border border-[#D7E4DE] bg-[#FAFCFB] px-3.5 text-sm font-semibold outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                          className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] bg-[#FBFBFB] px-3.5 text-sm font-semibold outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                         />
                       </div>
 
                       {/* CODE */}
 
                       <div>
-                        <label className="mb-2 block text-xs font-bold text-[#526B61]">
+                        <label className="mb-2 block text-xs font-bold text-[#695465]">
                           Kode Menu
                         </label>
 
@@ -2586,14 +2586,14 @@ export default function MenuPage() {
                             )
                           }
                           placeholder="Opsional"
-                          className="h-11 w-full rounded-xl border border-[#D7E4DE] bg-[#FAFCFB] px-3.5 text-sm font-semibold outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                          className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] bg-[#FBFBFB] px-3.5 text-sm font-semibold outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                         />
                       </div>
 
                       {/* PRICE */}
 
                       <div>
-                        <label className="mb-2 block text-xs font-bold text-[#526B61]">
+                        <label className="mb-2 block text-xs font-bold text-[#695465]">
                           Harga Jual
                         </label>
 
@@ -2612,14 +2612,14 @@ export default function MenuPage() {
                             )
                           }
                           placeholder="0"
-                          className="h-11 w-full rounded-xl border border-[#D7E4DE] bg-[#FAFCFB] px-3.5 text-right text-sm font-semibold outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                          className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] bg-[#FBFBFB] px-3.5 text-right text-sm font-semibold outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                         />
                       </div>
 
                       {/* DESCRIPTION */}
 
                       <div>
-                        <label className="mb-2 block text-xs font-bold text-[#526B61]">
+                        <label className="mb-2 block text-xs font-bold text-[#695465]">
                           Deskripsi
                         </label>
 
@@ -2637,7 +2637,7 @@ export default function MenuPage() {
                           }
                           rows={4}
                           placeholder="Deskripsi menu..."
-                          className="w-full resize-none rounded-xl border border-[#D7E4DE] bg-[#FAFCFB] px-3.5 py-3 text-sm font-medium outline-none transition focus:border-[#497F70] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                          className="w-full resize-none rounded-xl border border-[var(--erp-tone-dedae1)] bg-[#FBFBFB] px-3.5 py-3 text-sm font-medium outline-none transition focus:border-[var(--erp-tone-7a4e73)] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                         />
                       </div>
                     </div>
@@ -2645,16 +2645,16 @@ export default function MenuPage() {
 
                   {/* OUTLET */}
 
-                  <section className="rounded-[24px] border border-[#DDE9E4] bg-white p-5 shadow-sm">
+                  <section className="rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card p-5 shadow-sm">
                     <div className="mb-4 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#497F70]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]">
                         <Building2
                           size={18}
                         />
                       </div>
 
                       <div>
-                        <p className="font-bold text-[#18352D]">
+                        <p className="font-bold text-[var(--erp-arb-281d30)]">
                           Outlet HPP
                         </p>
 
@@ -2678,7 +2678,7 @@ export default function MenuPage() {
                           ),
                         )
                       }
-                      className="h-11 w-full rounded-xl border border-[#D7E4DE] bg-[#FAFCFB] px-3 text-sm font-bold text-[#29483A] outline-none focus:border-[#497F70]"
+                      className="h-11 w-full rounded-xl border border-[var(--erp-tone-dedae1)] bg-[#FBFBFB] px-3 text-sm font-bold text-[var(--erp-arb-3a2e43)] outline-none focus:border-[var(--erp-tone-7a4e73)]"
                     >
                       {outlets.map(
                         (
@@ -2706,16 +2706,16 @@ export default function MenuPage() {
 
                   {/* HPP SUMMARY */}
 
-                  <section className="rounded-[24px] border border-[#DDE9E4] bg-[#F4F8F6] p-5">
+                  <section className="rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-[var(--erp-panel-tone-f6f5f7)] p-5">
                     <div className="flex items-start gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#497F70] shadow-sm">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-[var(--erp-legacy-7a4e73)] shadow-sm">
                         <Info
                           size={18}
                         />
                       </div>
 
                       <div>
-                        <p className="text-sm font-bold text-[#29483A]">
+                        <p className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                           Cara hitung HPP
                         </p>
 
@@ -2731,7 +2731,7 @@ export default function MenuPage() {
                       </div>
                     </div>
 
-                    <div className="mt-4 rounded-xl bg-white px-4 py-3 text-xs font-semibold text-[#607A70]">
+                    <div className="mt-4 rounded-xl bg-card px-4 py-3 text-xs font-semibold text-[var(--erp-arb-776374)]">
                       Qty Base × HPP Aktual
                       Base = Subtotal HPP
                     </div>
@@ -2743,15 +2743,15 @@ export default function MenuPage() {
                 <div className="min-w-0 space-y-5">
                   {/* BOM HEADER */}
 
-                  <section className="overflow-hidden rounded-[24px] border border-[#DDE9E4] bg-white shadow-sm">
-                    <div className="border-b border-[#E8EEEB] px-5 py-5 md:px-6">
+                  <section className="overflow-hidden rounded-[24px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-sm">
+                    <div className="border-b border-[var(--erp-tone-ebe9ed)] px-5 py-5 md:px-6">
                       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div>
                           <p className="text-xs font-black uppercase tracking-wider text-[#71847D]">
                             Bill of Material
                           </p>
 
-                          <h3 className="mt-1 text-lg font-black text-[#18352D]">
+                          <h3 className="mt-1 text-lg font-black text-[var(--erp-arb-281d30)]">
                             Bahan Menu
                           </h3>
 
@@ -2763,12 +2763,12 @@ export default function MenuPage() {
                         </div>
 
                         <div className="grid grid-cols-3 gap-2">
-                          <div className="rounded-xl bg-[#F3F7F5] px-3 py-2.5 text-center">
+                          <div className="rounded-xl bg-[var(--erp-panel-tone-f5f4f6)] px-3 py-2.5 text-center">
                             <p className="text-[9px] font-black uppercase tracking-wider text-[#80918A]">
                               Bahan
                             </p>
 
-                            <p className="mt-0.5 text-lg font-black text-[#29483A]">
+                            <p className="mt-0.5 text-lg font-black text-[var(--erp-arb-3a2e43)]">
                               {
                                 items.length
                               }
@@ -2801,12 +2801,12 @@ export default function MenuPage() {
                             </p>
                           </div>
 
-                          <div className="rounded-xl bg-[#F3F7F5] px-3 py-2.5 text-center">
+                          <div className="rounded-xl bg-[var(--erp-panel-tone-f5f4f6)] px-3 py-2.5 text-center">
                             <p className="text-[9px] font-black uppercase tracking-wider text-[#80918A]">
                               Est. HPP
                             </p>
 
-                            <p className="mt-0.5 text-sm font-black text-[#29483A]">
+                            <p className="mt-0.5 text-sm font-black text-[var(--erp-arb-3a2e43)]">
                               {money(
                                 bomStats.estimatedCost,
                               )}
@@ -2818,7 +2818,7 @@ export default function MenuPage() {
 
                     {/* ADD MATERIAL */}
 
-                    <div className="border-b border-[#E8EEEB] bg-[#FAFCFB] p-5 md:p-6">
+                    <div className="border-b border-[var(--erp-tone-ebe9ed)] bg-[#FBFBFB] p-5 md:p-6">
                       <div className="relative">
                         <Search
                           size={17}
@@ -2838,7 +2838,7 @@ export default function MenuPage() {
                             )
                           }
                           placeholder="Cari bahan untuk ditambahkan..."
-                          className="h-12 w-full rounded-xl border border-[#D7E4DE] bg-white pl-10 pr-4 text-sm font-medium outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                          className="h-12 w-full rounded-xl border border-[var(--erp-tone-dedae1)] bg-card pl-10 pr-4 text-sm font-medium outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                         />
 
                         {materialSearch && (
@@ -2859,7 +2859,7 @@ export default function MenuPage() {
                       </div>
 
                       {materialSearch && (
-                        <div className="mt-2 max-h-64 overflow-y-auto rounded-xl border border-[#DDE9E4] bg-white shadow-lg">
+                        <div className="mt-2 max-h-64 overflow-y-auto rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card shadow-lg">
                           {materialOptions.length ===
                           0 ? (
                             <div className="px-4 py-4 text-xs text-[#8A9993]">
@@ -2881,10 +2881,10 @@ export default function MenuPage() {
                                       barang.id,
                                     )
                                   }
-                                  className="flex w-full items-center justify-between border-b border-[#EFF3F1] px-4 py-3 text-left transition last:border-0 hover:bg-[#F4F8F6]"
+                                  className="flex w-full items-center justify-between border-b border-[var(--erp-tone-f1f0f2)] px-4 py-3 text-left transition last:border-0 hover:bg-[var(--erp-panel-tone-f6f5f7)]"
                                 >
                                   <div>
-                                    <p className="text-sm font-bold text-[#29483A]">
+                                    <p className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                                       {
                                         barang.name
                                       }
@@ -2904,7 +2904,7 @@ export default function MenuPage() {
 
                                   <Plus
                                     size={17}
-                                    className="text-[#497F70]"
+                                    className="text-[var(--erp-legacy-7a4e73)]"
                                   />
                                 </button>
                               ),
@@ -2919,7 +2919,7 @@ export default function MenuPage() {
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[950px]">
                         <thead>
-                          <tr className="border-b border-[#E8EEEB] bg-[#F8FBF9]">
+                          <tr className="border-b border-[var(--erp-tone-ebe9ed)] bg-[var(--erp-panel-tone-faf9fa)]">
                             <th className="px-5 py-4 text-left text-[10px] font-black uppercase tracking-wider text-[#71847D]">
                               Bahan
                             </th>
@@ -2956,13 +2956,13 @@ export default function MenuPage() {
                                 colSpan={7}
                                 className="px-6 py-16 text-center"
                               >
-                                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF5F1] text-[#789087]">
+                                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f3)] text-[#789087]">
                                   <Package
                                     size={24}
                                   />
                                 </div>
 
-                                <p className="mt-4 text-sm font-bold text-[#29483A]">
+                                <p className="mt-4 text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                                   Belum ada bahan
                                 </p>
 
@@ -3025,7 +3025,7 @@ export default function MenuPage() {
                                     key={
                                       item.tempId
                                     }
-                                    className={`border-b border-[#EEF2F0] transition ${
+                                    className={`border-b border-[var(--erp-tone-f0eff1)] transition ${
                                       exceeded
                                         ? "bg-red-50/40"
                                         : "hover:bg-[#FCFDFC]"
@@ -3039,7 +3039,7 @@ export default function MenuPage() {
                                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                                             exceeded
                                               ? "bg-red-100 text-red-600"
-                                              : "bg-[#EAF3EF] text-[#497F70]"
+                                              : "bg-[var(--erp-panel-tone-efedf0)] text-[var(--erp-legacy-7a4e73)]"
                                           }`}
                                         >
                                           <Package
@@ -3048,7 +3048,7 @@ export default function MenuPage() {
                                         </div>
 
                                         <div className="min-w-0">
-                                          <p className="truncate text-sm font-bold text-[#29483A]">
+                                          <p className="truncate text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                                             {barang?.name ??
                                               "Barang tidak ditemukan"}
                                           </p>
@@ -3086,7 +3086,7 @@ export default function MenuPage() {
                                                 .value,
                                             )
                                           }
-                                          className="h-10 w-24 rounded-xl border border-[#D7E4DE] bg-white px-3 text-right text-sm font-bold text-[#29483A] outline-none focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                                          className="h-10 w-24 rounded-xl border border-[var(--erp-tone-dedae1)] bg-card px-3 text-right text-sm font-bold text-[var(--erp-arb-3a2e43)] outline-none focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                                         />
 
                                         <span className="w-10 text-[10px] font-bold text-[#8A9993]">
@@ -3102,7 +3102,7 @@ export default function MenuPage() {
                                     <td className="px-3 py-4 text-right">
                                       {stock ? (
                                         <div>
-                                          <p className="text-sm font-bold text-[#29483A]">
+                                          <p className="text-sm font-bold text-[var(--erp-arb-3a2e43)]">
                                             {numberFormat(
                                               convertToBaseQty(
                                                 Number(
@@ -3140,7 +3140,7 @@ export default function MenuPage() {
                                             className={`text-sm font-black ${
                                               exceeded
                                                 ? "text-red-600"
-                                                : "text-[#29483A]"
+                                                : "text-[var(--erp-arb-3a2e43)]"
                                             }`}
                                           >
                                             {money(
@@ -3192,10 +3192,10 @@ export default function MenuPage() {
                                               )
                                             }
                                             placeholder="Tanpa batas"
-                                            className={`h-10 w-[135px] rounded-xl border bg-white pl-9 pr-3 text-right text-sm font-bold outline-none transition ${
+                                            className={`h-10 w-[135px] rounded-xl border bg-card pl-9 pr-3 text-right text-sm font-bold outline-none transition ${
                                               exceeded
                                                 ? "border-red-300 text-red-700 focus:border-red-500 focus:ring-4 focus:ring-red-500/10"
-                                                : "border-[#D7E4DE] text-[#29483A] focus:border-[#497F70] focus:ring-4 focus:ring-[#497F70]/10"
+                                                : "border-[var(--erp-tone-dedae1)] text-[var(--erp-arb-3a2e43)] focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                                             }`}
                                           />
                                         </div>
@@ -3227,7 +3227,7 @@ export default function MenuPage() {
                                     {/* SUBTOTAL */}
 
                                     <td className="px-3 py-4 text-right">
-                                      <p className="text-sm font-black text-[#29483A]">
+                                      <p className="text-sm font-black text-[var(--erp-arb-3a2e43)]">
                                         {money(
                                           subtotal,
                                         )}
@@ -3265,16 +3265,16 @@ export default function MenuPage() {
                         {items.length >
                           0 && (
                           <tfoot>
-                            <tr className="bg-[#F7FAF8]">
+                            <tr className="bg-[var(--erp-panel-tone-f9f8f9)]">
                               <td
                                 colSpan={5}
-                                className="px-5 py-5 text-right text-xs font-black uppercase tracking-wider text-[#607A70]"
+                                className="px-5 py-5 text-right text-xs font-black uppercase tracking-wider text-[var(--erp-arb-776374)]"
                               >
                                 Estimasi Total HPP
                               </td>
 
                               <td className="px-3 py-5 text-right">
-                                <span className="text-lg font-black text-[#18352D]">
+                                <span className="text-lg font-black text-[var(--erp-arb-281d30)]">
                                   {money(
                                     bomStats.estimatedCost,
                                   )}
@@ -3295,7 +3295,7 @@ export default function MenuPage() {
                     0 && (
                     <section className="rounded-[22px] border border-red-200 bg-red-50 p-5">
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-red-600 shadow-sm">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-red-600 shadow-sm">
                           <AlertTriangle
                             size={19}
                           />
@@ -3330,7 +3330,7 @@ export default function MenuPage() {
                     0 && (
                     <section className="rounded-[22px] border border-amber-200 bg-amber-50 p-5">
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-amber-600 shadow-sm">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-amber-600 shadow-sm">
                           <Info
                             size={19}
                           />
@@ -3360,14 +3360,14 @@ export default function MenuPage() {
 
                   {/* INFO */}
 
-                  <div className="flex items-start gap-3 rounded-2xl border border-[#DDE9E4] bg-white px-4 py-4">
+                  <div className="flex items-start gap-3 rounded-2xl border border-[var(--erp-tone-e3e0e6)] bg-card px-4 py-4">
                     <Info
                       size={17}
-                      className="mt-0.5 shrink-0 text-[#497F70]"
+                      className="mt-0.5 shrink-0 text-[var(--erp-legacy-7a4e73)]"
                     />
 
                     <p className="text-xs leading-5 text-[#71847D]">
-                      <strong className="text-[#29483A]">
+                      <strong className="text-[var(--erp-arb-3a2e43)]">
                         Max HPP
                       </strong>{" "}
                       disimpan per bahan BOM dan
@@ -3388,7 +3388,7 @@ export default function MenuPage() {
                 FOOTER
             ================================================= */}
 
-            <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[#E2EBE6] bg-white px-5 py-4 md:flex-row md:items-center md:justify-between md:px-7">
+            <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[var(--erp-tone-e7e4e9)] bg-card px-5 py-4 md:flex-row md:items-center md:justify-between md:px-7">
               <div className="text-xs text-[#84948E]">
                 {selectedOutlet
                   ? `HPP outlet: ${selectedOutlet.name}`
@@ -3402,7 +3402,7 @@ export default function MenuPage() {
                     closeEditor
                   }
                   disabled={saving}
-                  className="h-11 rounded-xl border border-[#D7E4DE] bg-white px-5 text-sm font-bold text-[#607A70] transition hover:bg-[#F4F8F6] disabled:opacity-50"
+                  className="h-11 rounded-xl border border-[var(--erp-tone-dedae1)] bg-card px-5 text-sm font-bold text-[var(--erp-arb-776374)] transition hover:bg-[var(--erp-panel-tone-f6f5f7)] disabled:opacity-50"
                 >
                   Batal
                 </button>
@@ -3413,7 +3413,7 @@ export default function MenuPage() {
                     saveMenu
                   }
                   disabled={saving}
-                  className="inline-flex h-11 min-w-[150px] items-center justify-center gap-2 rounded-xl bg-[#497F70] px-5 text-sm font-bold text-white shadow-lg shadow-[#497F70]/15 transition hover:-translate-y-0.5 hover:bg-[#3D6D60] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-11 min-w-[150px] items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-7a4e73)] px-5 text-sm font-bold text-white shadow-lg shadow-[var(--erp-legacy-7a4e73)]/15 transition hover:-translate-y-0.5 hover:bg-[var(--erp-tone-574565)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving ? (
                     <>

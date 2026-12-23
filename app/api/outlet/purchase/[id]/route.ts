@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
-import { Role } from "@prisma/client";
+import { Role, PaymentMethod } from "@prisma/client";
 
 // =====================================================
 // CURRENT USER
@@ -1248,6 +1248,14 @@ export async function PATCH(
       );
     }
 
+    const paymentMethod = body?.paymentMethod;
+    if (!Object.values(PaymentMethod).includes(paymentMethod)) {
+      return NextResponse.json(
+        { success: false, message: "Metode pembayaran tidak valid" },
+        { status: 400 }
+      );
+    }
+
     // =================================================
     // OUTLET
     // =================================================
@@ -1822,6 +1830,19 @@ export async function PATCH(
             }
           }
 
+          // Dokumen dengan pembayaran/hutang tidak boleh diubah diam-diam.
+          const financial = await tx.payment.findFirst({
+            where: { outletPurchaseId: purchaseId },
+            select: { id: true },
+          });
+          const payable = await tx.purchasePayable.findFirst({
+            where: { outletPurchaseId: purchaseId },
+            select: { id: true },
+          });
+          if (financial || payable) {
+            throw new Error("Purchase sudah memiliki pembayaran atau hutang. Perubahan memerlukan pembalikan transaksi keuangan.");
+          }
+
           // ===========================================
           // OUTLET FINAL
           // ===========================================
@@ -1873,6 +1894,8 @@ export async function PATCH(
                 supplierId,
 
                 purchaseDate,
+
+                paymentMethod,
 
                 remarks:
                   remarks || null,

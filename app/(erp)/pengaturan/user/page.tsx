@@ -141,7 +141,7 @@ function roleDescription(role: Role) {
 function roleBadgeClass(role: Role) {
   switch (role) {
     case "ADMIN":
-      return "border-[#d7e5e0] bg-[#edf5f2] text-[#18352D]";
+      return "border-[var(--erp-tone-dedae2)] bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-arb-281d30)]";
     case "MANAGER":
       return "border-blue-100 bg-blue-50 text-blue-700";
     case "OUTLET_ADMIN":
@@ -575,14 +575,14 @@ export default function Page() {
     !currentUser
   ) {
     return (
-      <main className="min-h-screen bg-[#f6f8f7] p-6">
+      <main className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] p-6">
         <div className="mx-auto max-w-4xl">
-          <div className="rounded-[28px] border border-red-100 bg-white p-10 text-center shadow-sm">
+          <div className="rounded-[28px] border border-red-100 bg-card p-10 text-center shadow-sm">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-500">
               <ShieldCheck size={30} />
             </div>
 
-            <h1 className="mt-5 text-2xl font-black text-[#18352D]">
+            <h1 className="mt-5 text-2xl font-black text-[var(--erp-arb-281d30)]">
               Tidak dapat memuat User
             </h1>
 
@@ -593,7 +593,7 @@ export default function Page() {
             <button
               type="button"
               onClick={loadUsers}
-              className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#18352D] px-5 py-3 text-sm font-bold text-white"
+              className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[var(--erp-tone-281d30)] px-5 py-3 text-sm font-bold text-white"
             >
               <RefreshCw size={16} />
               Coba Lagi
@@ -605,7 +605,7 @@ export default function Page() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f8f7] px-4 py-5 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[var(--erp-panel-tone-f7f6f8)] px-4 py-5 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1500px]">
         {/* ================================================= */}
         {/* HEADER */}
@@ -615,23 +615,23 @@ export default function Page() {
           <div>
             <Link
               href="/pengaturan"
-              className="mb-4 inline-flex items-center gap-2 text-xs font-bold text-slate-400 transition hover:text-[#497F70]"
+              className="mb-4 inline-flex items-center gap-2 text-xs font-bold text-slate-400 transition hover:text-[var(--erp-legacy-7a4e73)]"
             >
               <ArrowLeft size={14} />
               Pengaturan
             </Link>
 
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] bg-[#18352D] text-[#b9d7cd] shadow-lg shadow-[#18352D]/15">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] bg-[var(--erp-tone-281d30)] text-[#b9d7cd] shadow-lg shadow-[var(--erp-arb-281d30)]/15">
                 <Users size={27} />
               </div>
 
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#497F70]">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--erp-legacy-7a4e73)]">
                   System Administration
                 </p>
 
-                <h1 className="mt-1 text-3xl font-black tracking-tight text-[#18352D] sm:text-4xl">
+                <h1 className="mt-1 text-3xl font-black tracking-tight text-[var(--erp-arb-281d30)] sm:text-4xl">
                   User & Hak Akses
                 </h1>
 
@@ -648,7 +648,7 @@ export default function Page() {
               type="button"
               onClick={loadUsers}
               disabled={loading}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[#dce7e2] bg-white px-4 text-sm font-bold text-[#18352D] shadow-sm transition hover:border-[#a9c6bd] hover:bg-[#f8faf9] disabled:opacity-50"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card px-4 text-sm font-bold text-[var(--erp-arb-281d30)] shadow-sm transition hover:border-[#a9c6bd] hover:bg-[var(--erp-panel-tone-f9f8fa)] disabled:opacity-50"
             >
               <RefreshCw
                 size={16}
@@ -665,7 +665,7 @@ export default function Page() {
               <button
                 type="button"
                 onClick={openCreate}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[#18352D] px-5 text-sm font-bold text-white shadow-lg shadow-[#18352D]/15 transition hover:-translate-y-0.5 hover:bg-[#24493f]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--erp-tone-281d30)] px-5 text-sm font-bold text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15 transition hover:-translate-y-0.5 hover:bg-[var(--erp-tone-382a43)]"
               >
                 <Plus size={17} />
                 Tambah User
@@ -745,10 +745,10 @@ export default function Page() {
         {/* MAIN CARD */}
         {/* ================================================= */}
 
-        <div className="overflow-hidden rounded-[28px] border border-[#dce7e2] bg-white shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
+        <div className="overflow-hidden rounded-[28px] border border-[var(--erp-tone-e2dee5)] bg-card shadow-[0_18px_60px_rgba(24,53,45,0.07)]">
           {/* FILTER BAR */}
 
-          <div className="border-b border-[#edf1ef] p-4 sm:p-5">
+          <div className="border-b border-[var(--erp-tone-efeef0)] p-4 sm:p-5">
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
               <div className="relative min-w-0 flex-1">
                 <Search
@@ -764,7 +764,7 @@ export default function Page() {
                     )
                   }
                   placeholder="Cari username, nama, role, atau outlet..."
-                  className="h-11 w-full rounded-2xl border border-[#dfe8e4] bg-[#f8faf9] pl-11 pr-4 text-sm font-medium text-[#18352D] outline-none transition placeholder:text-slate-400 focus:border-[#82a99e] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+                  className="h-11 w-full rounded-2xl border border-[var(--erp-tone-e4e1e6)] bg-[var(--erp-panel-tone-f9f8fa)] pl-11 pr-4 text-sm font-medium text-[var(--erp-arb-281d30)] outline-none transition placeholder:text-slate-400 focus:border-[#82a99e] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
                 />
               </div>
 
@@ -812,11 +812,11 @@ export default function Page() {
             <div className="mt-3 flex items-center justify-between">
               <p className="text-xs font-medium text-slate-400">
                 Menampilkan{" "}
-                <span className="font-black text-[#18352D]">
+                <span className="font-black text-[var(--erp-arb-281d30)]">
                   {filteredUsers.length}
                 </span>{" "}
                 dari{" "}
-                <span className="font-black text-[#18352D]">
+                <span className="font-black text-[var(--erp-arb-281d30)]">
                   {users.length}
                 </span>{" "}
                 user
@@ -832,7 +832,7 @@ export default function Page() {
                     setRoleFilter("ALL");
                     setStatusFilter("ALL");
                   }}
-                  className="text-xs font-bold text-[#497F70] hover:underline"
+                  className="text-xs font-bold text-[var(--erp-legacy-7a4e73)] hover:underline"
                 >
                   Reset Filter
                 </button>
@@ -845,7 +845,7 @@ export default function Page() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px]">
               <thead>
-                <tr className="border-b border-[#edf1ef] bg-[#fafcfb]">
+                <tr className="border-b border-[var(--erp-tone-efeef0)] bg-[#FBFBFB]">
                   <th className="px-5 py-4 text-left text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">
                     User
                   </th>
@@ -877,10 +877,10 @@ export default function Page() {
                     >
                       <Loader2
                         size={28}
-                        className="mx-auto animate-spin text-[#497F70]"
+                        className="mx-auto animate-spin text-[var(--erp-legacy-7a4e73)]"
                       />
 
-                      <p className="mt-3 text-sm font-bold text-[#18352D]">
+                      <p className="mt-3 text-sm font-bold text-[var(--erp-arb-281d30)]">
                         Memuat data user...
                       </p>
 
@@ -896,11 +896,11 @@ export default function Page() {
                       colSpan={5}
                       className="px-5 py-20 text-center"
                     >
-                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f0f5f3] text-[#497F70]">
+                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f3f1f4)] text-[var(--erp-legacy-7a4e73)]">
                         <Users size={25} />
                       </div>
 
-                      <p className="mt-4 text-sm font-black text-[#18352D]">
+                      <p className="mt-4 text-sm font-black text-[var(--erp-arb-281d30)]">
                         Tidak ada user
                       </p>
 
@@ -915,7 +915,7 @@ export default function Page() {
                     (user) => (
                       <tr
                         key={user.id}
-                        className="group border-b border-[#f0f3f2] transition hover:bg-[#fbfdfc]"
+                        className="group border-b border-[var(--erp-tone-f2f1f2)] transition hover:bg-[#FCFCFC]"
                       >
                         {/* USER */}
 
@@ -927,10 +927,10 @@ export default function Page() {
                                 alt={
                                   user.fullname
                                 }
-                                className="h-11 w-11 rounded-2xl border border-[#dce7e2] object-cover"
+                                className="h-11 w-11 rounded-2xl border border-[var(--erp-tone-e2dee5)] object-cover"
                               />
                             ) : (
-                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#e8f1ee] text-xs font-black text-[#497F70]">
+                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-edeaef)] text-xs font-black text-[var(--erp-legacy-7a4e73)]">
                                 {initials(
                                   user.fullname
                                 )}
@@ -938,7 +938,7 @@ export default function Page() {
                             )}
 
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-black text-[#18352D]">
+                              <p className="truncate text-sm font-black text-[var(--erp-arb-281d30)]">
                                 {user.fullname}
                               </p>
 
@@ -977,14 +977,14 @@ export default function Page() {
                         <td className="px-5 py-4">
                           {user.outlet ? (
                             <div className="flex items-center gap-2">
-                              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f1f6f4] text-[#497F70]">
+                              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f4f2f5)] text-[var(--erp-legacy-7a4e73)]">
                                 <Store
                                   size={15}
                                 />
                               </div>
 
                               <div>
-                                <p className="text-xs font-bold text-[#18352D]">
+                                <p className="text-xs font-bold text-[var(--erp-arb-281d30)]">
                                   {
                                     user
                                       .outlet
@@ -1040,7 +1040,7 @@ export default function Page() {
                                   user
                                 )
                               }
-                              className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#dce7e2] bg-white px-3 text-xs font-bold text-[#18352D] shadow-sm transition hover:border-[#a9c6bd] hover:bg-[#f6faf8]"
+                              className="inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-3 text-xs font-bold text-[var(--erp-arb-281d30)] shadow-sm transition hover:border-[#a9c6bd] hover:bg-[var(--erp-panel-tone-f8f7f9)]"
                             >
                               <Edit3
                                 size={14}
@@ -1059,11 +1059,11 @@ export default function Page() {
 
           {/* FOOTER */}
 
-          <div className="flex flex-col gap-2 border-t border-[#edf1ef] bg-[#fafcfb] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 border-t border-[var(--erp-tone-efeef0)] bg-[#FBFBFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <ShieldCheck
                 size={14}
-                className="text-[#497F70]"
+                className="text-[var(--erp-legacy-7a4e73)]"
               />
 
               <span>
@@ -1084,13 +1084,13 @@ export default function Page() {
       {/* ================================================= */}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#10251f]/60 p-4 backdrop-blur-sm">
-          <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-white/30 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.25)]">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--erp-tone-1b1421)]/60 p-4 backdrop-blur-sm">
+          <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-white/30 bg-card shadow-[0_30px_100px_rgba(0,0,0,0.25)]">
             {/* MODAL HEADER */}
 
-            <div className="flex items-center justify-between border-b border-[#edf1ef] bg-[#fafcfb] px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[var(--erp-tone-efeef0)] bg-[#FBFBFB] px-6 py-5">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#18352D] text-[#b9d7cd]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-tone-281d30)] text-[#b9d7cd]">
                   {editingUser ? (
                     <Edit3 size={20} />
                   ) : (
@@ -1099,7 +1099,7 @@ export default function Page() {
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-black text-[#18352D]">
+                  <h2 className="text-lg font-black text-[var(--erp-arb-281d30)]">
                     {editingUser
                       ? "Edit User"
                       : "Tambah User"}
@@ -1142,7 +1142,7 @@ export default function Page() {
 
                 <section>
                   <div className="mb-4">
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#497F70]">
+                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--erp-legacy-7a4e73)]">
                       Informasi Akun
                     </p>
 
@@ -1234,7 +1234,7 @@ export default function Page() {
                                 !prev
                             )
                           }
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#497F70]"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[var(--erp-legacy-7a4e73)]"
                         >
                           {showPassword ? (
                             <EyeOff
@@ -1269,9 +1269,9 @@ export default function Page() {
 
                 {/* ACCESS */}
 
-                <section className="border-t border-[#edf1ef] pt-6">
+                <section className="border-t border-[var(--erp-tone-efeef0)] pt-6">
                   <div className="mb-4">
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#497F70]">
+                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--erp-legacy-7a4e73)]">
                       Hak Akses
                     </p>
 
@@ -1415,12 +1415,12 @@ export default function Page() {
                           className={`rounded-2xl border p-4 text-left transition ${
                             form.role ===
                             role.value
-                              ? "border-[#9fc1b6] bg-[#f0f6f3] shadow-sm"
-                              : "border-[#e5ece9] bg-white hover:border-[#bfd4cc]"
+                              ? "border-[#9fc1b6] bg-[var(--erp-panel-tone-f3f2f4)] shadow-sm"
+                              : "border-[var(--erp-tone-e9e7ea)] bg-card hover:border-[#bfd4cc]"
                           } disabled:cursor-not-allowed disabled:opacity-60`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-black text-[#18352D]">
+                            <span className="text-xs font-black text-[var(--erp-arb-281d30)]">
                               {role.label}
                             </span>
 
@@ -1428,7 +1428,7 @@ export default function Page() {
                               role.value && (
                               <CheckCircle2
                                 size={16}
-                                className="text-[#497F70]"
+                                className="text-[var(--erp-legacy-7a4e73)]"
                               />
                             )}
                           </div>
@@ -1444,8 +1444,8 @@ export default function Page() {
 
                 {/* STATUS */}
 
-                <section className="border-t border-[#edf1ef] pt-6">
-                  <div className="flex items-center justify-between rounded-2xl border border-[#e2ebe7] bg-[#f8faf9] p-4">
+                <section className="border-t border-[var(--erp-tone-efeef0)] pt-6">
+                  <div className="flex items-center justify-between rounded-2xl border border-[var(--erp-tone-e7e4e9)] bg-[var(--erp-panel-tone-f9f8fa)] p-4">
                     <div className="flex items-center gap-3">
                       <div
                         className={`flex h-10 w-10 items-center justify-center rounded-xl ${
@@ -1460,7 +1460,7 @@ export default function Page() {
                       </div>
 
                       <div>
-                        <p className="text-xs font-black text-[#18352D]">
+                        <p className="text-xs font-black text-[var(--erp-arb-281d30)]">
                           Status Akun
                         </p>
 
@@ -1487,12 +1487,12 @@ export default function Page() {
                       }
                       className={`relative h-7 w-12 rounded-full transition ${
                         form.active
-                          ? "bg-[#497F70]"
+                          ? "bg-[var(--erp-tone-7a4e73)]"
                           : "bg-slate-300"
                       } disabled:opacity-50`}
                     >
                       <span
-                        className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition ${
+                        className={`absolute top-1 h-5 w-5 rounded-full bg-card shadow-sm transition ${
                           form.active
                             ? "left-6"
                             : "left-1"
@@ -1505,12 +1505,12 @@ export default function Page() {
 
               {/* MODAL FOOTER */}
 
-              <div className="flex flex-col-reverse gap-3 border-t border-[#edf1ef] bg-[#fafcfb] px-6 py-4 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-[var(--erp-tone-efeef0)] bg-[#FBFBFB] px-6 py-4 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={closeModal}
                   disabled={saving}
-                  className="h-11 rounded-2xl border border-[#dce7e2] bg-white px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+                  className="h-11 rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
                 >
                   Batal
                 </button>
@@ -1518,7 +1518,7 @@ export default function Page() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[#18352D] px-6 text-sm font-bold text-white shadow-lg shadow-[#18352D]/15 transition hover:bg-[#24493f] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--erp-tone-281d30)] px-6 text-sm font-bold text-white shadow-lg shadow-[var(--erp-arb-281d30)]/15 transition hover:bg-[var(--erp-tone-382a43)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving ? (
                     <>
@@ -1554,12 +1554,12 @@ export default function Page() {
           width: 100%;
           height: 44px;
           border-radius: 14px;
-          border: 1px solid #dfe8e4;
-          background: #f8faf9;
+          border: 1px solid var(--erp-legacy-e4e1e6);
+          background: #F9F8FA;
           padding: 0 14px;
           font-size: 13px;
           font-weight: 600;
-          color: #18352d;
+          color: var(--erp-legacy-281d30);
           outline: none;
           transition:
             border-color 150ms ease,
@@ -1597,13 +1597,13 @@ function StatCard({
   value: number;
 }) {
   return (
-    <div className="rounded-[22px] border border-[#dce7e2] bg-white p-4 shadow-sm">
+    <div className="rounded-[22px] border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm">
       <div className="flex items-center justify-between">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf5f2] text-[#497F70]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f1eff3)] text-[var(--erp-legacy-7a4e73)]">
           {icon}
         </div>
 
-        <span className="text-xl font-black text-[#18352D]">
+        <span className="text-xl font-black text-[var(--erp-arb-281d30)]">
           {value}
         </span>
       </div>
@@ -1628,7 +1628,7 @@ function FilterSelect({
 }) {
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#497F70]">
+      <div className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[var(--erp-legacy-7a4e73)]">
         {icon}
       </div>
 
@@ -1637,7 +1637,7 @@ function FilterSelect({
         onChange={(event) =>
           onChange(event.target.value)
         }
-        className="h-11 min-w-[155px] appearance-none rounded-2xl border border-[#dfe8e4] bg-[#f8faf9] pl-9 pr-9 text-xs font-bold text-[#18352D] outline-none transition focus:border-[#82a99e] focus:bg-white focus:ring-4 focus:ring-[#497F70]/10"
+        className="h-11 min-w-[155px] appearance-none rounded-2xl border border-[var(--erp-tone-e4e1e6)] bg-[var(--erp-panel-tone-f9f8fa)] pl-9 pr-9 text-xs font-bold text-[var(--erp-arb-281d30)] outline-none transition focus:border-[#82a99e] focus:bg-white focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
       >
         {children}
       </select>
@@ -1661,7 +1661,7 @@ function FormField({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-xs font-black text-[#18352D]">
+      <span className="mb-2 block text-xs font-black text-[var(--erp-arb-281d30)]">
         {label}
         {required && (
           <span className="ml-1 text-red-500">
