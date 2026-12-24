@@ -9829,36 +9829,7 @@ html[data-erp-theme][data-theme="dark"] {
   --chart-1: var(--erp-brand-light);
   --chart-2: color-mix(in srgb, var(--erp-brand-light) 68%, white);
 }
-html[data-erp-theme] .mgb-dashboard {
-  background: var(--erp-wall-base) !important;
-  color: var(--erp-text) !important;
-}
-html[data-erp-theme] .mgb-dashboard section {
-  background: var(--erp-panel) !important;
-  border-color: var(--erp-line) !important;
-  box-shadow: 0 6px 24px rgb(0 0 0 / .06) !important;
-}
-html[data-erp-theme] .mgb-dashboard :is([class~="text-white"], [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"]) {
-  color: var(--erp-text) !important;
-}
-html[data-erp-theme] .mgb-dashboard :is([class~="text-slate-400"], [class~="text-slate-500"], [class~="text-slate-600"]) {
-  color: var(--erp-muted) !important;
-}
-html[data-erp-theme] .mgb-dashboard :is([class~="text-purple-200"], [class~="text-purple-100/65"]) {
-  color: var(--erp-accent) !important;
-}
-html[data-erp-theme] .mgb-dashboard :is([class~="border-white/10"], [class~="border-white/[.07]"], [class~="border-white/25"]) {
-  border-color: var(--erp-line) !important;
-}
-html[data-erp-theme] .mgb-dashboard :is([class~="bg-white/10"], [class~="bg-white/[.03]"], [class~="bg-white/[.04]"], [class~="bg-white/5"]) {
-  background-color: var(--erp-hover) !important;
-}
-html[data-erp-theme] .mgb-dashboard .recharts-cartesian-axis-tick text {
-  fill: var(--erp-muted) !important;
-}
-html[data-erp-theme] .mgb-dashboard .recharts-cartesian-grid line {
-  stroke: var(--erp-line) !important;
-}
+/* Dashboard: preserve its own background, cards, chart colors and typography. */
 html[data-erp-theme] .mgb-dynamic-island,
 html[data-erp-theme] .mgb-island-lens {
   background-color: #09090b !important;
@@ -10032,151 +10003,42 @@ html[data-theme="dark"] .mgb-dynamic-island {
   color: #ffffff !important;
 }
 
-/* MGB: dark appearance contrast layer. Keep light appearance untouched.
-   Neutral surfaces and readable ink take precedence over palette utilities.
-   Includes portalled menus (rendered directly under body). */
-html[data-theme="dark"][data-theme="dark"] {
+/* Dark appearance: retain the active palette and semantic colors.
+   Avoid global !important color rules on text, buttons and SVGs: they
+   erase status colors, icon tones and component-level foregrounds. */
+html[data-theme="dark"] {
   color-scheme: dark;
-  --dm-bg: #141414;
-  --dm-panel: #202020;
-  --dm-control: #292929;
-  --dm-hover: #353535;
-  --dm-border: #484848;
-  --dm-text: #f5f5f5;
-  --dm-muted: #c6c6c6;
-  --erp-wall-base: var(--dm-bg);
-  --erp-wall-one: #1a1a1a;
-  --erp-wall-two: #181818;
-  --erp-wall-three: #222222;
-  --erp-panel: var(--dm-panel);
-  --erp-hover: var(--dm-hover);
-  --erp-line: var(--dm-border);
-  --erp-text: var(--dm-text);
-  --erp-muted: var(--dm-muted);
-  --erp-ink: var(--dm-text);
-  --erp-accent: var(--dm-text);
-  --erp-soft: var(--dm-control);
-  --erp-mid: var(--dm-hover);
-  --background: var(--dm-bg);
-  --foreground: var(--dm-text);
-  --card: var(--dm-panel);
-  --card-foreground: var(--dm-text);
-  --popover: var(--dm-panel);
-  --popover-foreground: var(--dm-text);
-  --primary: var(--dm-hover);
-  --primary-foreground: var(--dm-text);
-  --secondary: var(--dm-control);
-  --secondary-foreground: var(--dm-text);
-  --muted: var(--dm-control);
-  --muted-foreground: var(--dm-muted);
-  --accent: var(--dm-hover);
-  --accent-foreground: var(--dm-text);
-  --border: var(--dm-border);
-  --input: var(--dm-border);
-  --sidebar: var(--dm-panel);
-  --sidebar-foreground: var(--dm-text);
-  --sidebar-primary: var(--dm-hover);
-  --sidebar-primary-foreground: var(--dm-text);
-  --sidebar-accent: var(--dm-hover);
-  --sidebar-accent-foreground: var(--dm-text);
-  --sidebar-border: var(--dm-border);
+  --dm-text: var(--erp-text);
+  --dm-panel: var(--erp-panel);
+  --dm-border: var(--erp-line);
+  --erp-text: color-mix(in srgb, var(--erp-brand-light, #d5d5d5) 10%, #f1f2f4);
+  --erp-muted: color-mix(in srgb, var(--erp-brand-light, #b5b5b5) 15%, #aeb4bf);
+  --erp-toolbar: var(--erp-muted);
+  --erp-ink: var(--erp-text);
+  --erp-accent: var(--erp-brand-light, #d4d4d4);
+  --foreground: var(--erp-text);
+  --card-foreground: var(--erp-text);
+  --popover-foreground: var(--erp-text);
+  --muted-foreground: var(--erp-muted);
 }
-/* Tailwind background utilities, including arbitrary colors, opacity
-   modifiers and gradients. Do not turn transparent layout wrappers into cards. */
-html[data-theme="dark"][data-theme="dark"] :is(
-  [class*="bg-white"], [class*="bg-slate-"], [class*="bg-gray-"],
-  [class*="bg-zinc-"], [class*="bg-neutral-"], [class*="bg-stone-"],
-  [class*="bg-emerald-"], [class*="bg-green-"], [class*="bg-purple-"],
-  [class*="bg-violet-"], [class*="bg-indigo-"], [class*="bg-blue-"],
-  [class*="bg-pink-"], [class*="bg-rose-"], [class*="bg-red-"],
-  [class*="bg-amber-"], [class*="bg-yellow-"], [class*="bg-teal-"],
-  [class*="bg-cyan-"], [class*="bg-orange-"], [class*="bg-lime-"],
-  [class*="bg-[#"], [class*="bg-[rgb"], [class*="bg-[hsl"],
-  [class*="bg-card"], [class*="bg-popover"], [class*="bg-background"],
-  [class*="bg-primary"], [class*="bg-secondary"], [class*="bg-muted"],
-  [class*="bg-accent"], [class*="bg-sidebar"], [class*="bg-destructive"],
-  [class*="bg-gradient-"], [class*="bg-linear-"]
-) {
-  background-color: var(--dm-panel) !important;
-  background-image: none !important;
-  color: var(--dm-text) !important;
+/* Neutral text has a softer hierarchy; semantic colors remain intact. */
+html[data-theme="dark"] :is([class~="text-slate-400"], [class~="text-gray-400"],
+  [class~="text-zinc-400"], [class~="text-neutral-400"], [class~="text-stone-400"],
+  [class~="text-slate-500"], [class~="text-gray-500"], [class~="text-zinc-500"],
+  [class~="text-neutral-500"], [class~="text-stone-500"], [class~="text-muted-foreground"]) {
+  color: var(--erp-muted) !important;
 }
-/* Inline light backgrounds used by older forms and menus. */
-html[data-theme="dark"][data-theme="dark"] :is(
-  [style*="background-color: white"], [style*="background-color: rgb(255, 255, 255)"],
-  [style*="background-color: #fff"], [style*="background-color: #FFF"],
-  [style*="background: white"], [style*="background: #fff"], [style*="background: #FFF"]
-) { background: var(--dm-panel) !important; color: var(--dm-text) !important; }
-/* Readable labels, values, placeholders and icons, independent of palette. */
-html[data-theme="dark"][data-theme="dark"] :is(
-  [class*="text-slate-"], [class*="text-gray-"], [class*="text-zinc-"],
-  [class*="text-neutral-"], [class*="text-stone-"], [class*="text-emerald-"],
-  [class*="text-green-"], [class*="text-purple-"], [class*="text-violet-"],
-  [class*="text-indigo-"], [class*="text-blue-"], [class*="text-pink-"],
-  [class*="text-rose-"], [class*="text-red-"], [class*="text-amber-"],
-  [class*="text-yellow-"], [class*="text-teal-"], [class*="text-cyan-"],
-  [class*="text-orange-"], [class*="text-lime-"], [class*="text-[#"],
-  [class*="text-primary"], [class*="text-secondary"], [class*="text-muted"],
-  [class*="text-accent"], [class*="text-foreground"], [class*="text-card"],
-  [class*="text-popover"], [class*="text-sidebar"], [class*="text-destructive"]
-) { color: var(--dm-text) !important; }
-html[data-theme="dark"][data-theme="dark"] :is(
-  button, [role="button"], input, textarea, select, option,
-  [role="listbox"], [role="option"], [role="menu"], [role="menuitem"],
-  [role="combobox"], [role="dialog"], [data-radix-popper-content-wrapper],
-  [data-slot="select-content"], [data-slot="dropdown-menu-content"],
-  [data-slot="popover-content"], [data-slot="select-item"],
-  [data-slot="dropdown-menu-item"]
-) {
-  color: var(--dm-text) !important;
-  background-color: var(--dm-control) !important;
-  border-color: var(--dm-border) !important;
-  -webkit-text-fill-color: var(--dm-text) !important;
+html[data-theme="dark"] :is([class~="text-slate-600"], [class~="text-slate-700"],
+  [class~="text-slate-800"], [class~="text-slate-900"], [class~="text-gray-600"],
+  [class~="text-gray-700"], [class~="text-gray-800"], [class~="text-gray-900"],
+  [class~="text-zinc-700"], [class~="text-zinc-800"], [class~="text-zinc-900"],
+  [class~="text-neutral-700"], [class~="text-neutral-800"], [class~="text-neutral-900"]) {
+  color: var(--erp-text) !important;
 }
-html[data-theme="dark"][data-theme="dark"] :is(button, [role="button"], [role="option"], [role="menuitem"]):is(:hover, [data-highlighted], [aria-selected="true"]) {
-  background-color: var(--dm-hover) !important;
-  color: var(--dm-text) !important;
+html[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: var(--erp-muted) !important;
+  opacity: 1;
 }
-html[data-theme="dark"][data-theme="dark"] :is(input, textarea)::placeholder {
-  color: var(--dm-muted) !important;
-  -webkit-text-fill-color: var(--dm-muted) !important;
-  opacity: 1 !important;
-}
-html[data-theme="dark"][data-theme="dark"] :is(button, [role="button"], [role="combobox"]) svg {
-  color: var(--dm-text) !important;
-}
-html[data-theme="dark"][data-theme="dark"] :is(
-  [class*="border-white"], [class*="border-slate-"], [class*="border-gray-"],
-  [class*="border-zinc-"], [class*="border-[#"], [class*="border-emerald-"],
-  [class*="border-purple-"], [class*="border-violet-"]
-) { border-color: var(--dm-border) !important; }
-/* Header and island must never inherit a light surface from the palette. */
-html[data-theme="dark"][data-theme="dark"] .mgb-app-header {
-  background: var(--dm-panel) !important;
-  color: var(--dm-text) !important;
-  border-color: var(--dm-border) !important;
-}
-html[data-theme="dark"][data-theme="dark"] :is(.mgb-dynamic-island, .mgb-island-lens) {
-  background: #090909 !important;
-  color: var(--dm-text) !important;
-}
-/* Native select popup and custom dropdown option text. */
-html[data-theme="dark"][data-theme="dark"] :is(select, option, optgroup,
-  [role="listbox"], [role="option"], [role="menu"], [role="menuitem"],
-  [data-slot="select-content"], [data-slot="dropdown-menu-content"],
-  [data-slot="popover-content"]) {
-  color-scheme: dark;
-  background-color: var(--dm-control) !important;
-  color: var(--dm-text) !important;
-  -webkit-text-fill-color: var(--dm-text) !important;
-}
-html[data-theme="dark"][data-theme="dark"] :is(
-  [style*="color: rgb("], [style*="color: #"], [style*="color: var("]
-) { color: var(--dm-text) !important; -webkit-text-fill-color: var(--dm-text) !important; }
-html[data-theme="dark"][data-theme="dark"] :is(
-  input, textarea, select, button, [role="combobox"], [role="option"],
-  [role="menuitem"]
-) :is(span, label, svg) { color: var(--dm-text) !important; }
 
 /* Exceptions to the dark contrast layer: the island is always black;
    the sidebar scrim must not recolor or obscure the page behind it. */
@@ -10282,4 +10144,694 @@ html[data-theme="dark"][data-theme="dark"] header.mgb-app-header::after {
   background: transparent !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+
+
+/* MGB modal scrim: dark appearance.
+   Apply only to full-screen modal wrappers, not their inner surfaces.
+   The dark contrast layer above must not turn the scrim into an opaque card. */
+html[data-theme="dark"][data-theme="dark"] :is(
+  .fixed.inset-0.flex[class*="backdrop-blur"],
+  .fixed.inset-0.flex[class*="bg-black/"],
+  .fixed.inset-0.flex[class*="bg-slate-950/"],
+  .fixed.inset-0.flex[class*="bg-[var(--erp-tone-"],
+  .fixed.inset-0.flex[class*="bg-[#"]
+):not(.mgb-sidebar-backdrop) {
+  background-color: rgba(0, 0, 0, 0.16) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(12px) saturate(115%) !important;
+  backdrop-filter: blur(12px) saturate(115%) !important;
+}
+
+@scope (html) to (.mgb-dashboard) {
+/* MGB: foreground contrast on explicitly light or saturated surfaces.
+   Do not change the active palette or darken the whole page. */
+html[data-theme="dark"] :is(
+  [class~="bg-white"], [class~="bg-[#FFFFFF]"], [class~="bg-[#ffffff]"],
+  [class~="bg-slate-50"], [class~="bg-gray-50"], [class~="bg-zinc-50"],
+  [class~="bg-neutral-50"], [class~="bg-slate-100"], [class~="bg-gray-100"],
+  [class~="bg-zinc-100"], [class~="bg-neutral-100"]
+):not(.mgb-dynamic-island):not(.mgb-island-lens) {
+  background-color: var(--erp-panel, #242424) !important;
+  color: var(--erp-text, #e7e9ed) !important;
+}
+/* When a component explicitly uses a light fill, keep its ink dark.
+   Match complete utility tokens so hover/dark variants are not misread. */
+html[data-theme="dark"] :is(
+  [class~="bg-white"], [class~="bg-[#FFFFFF]"], [class~="bg-[#ffffff]"],
+  [class~="bg-yellow-100"], [class~="bg-amber-100"], [class~="bg-yellow-200"],
+  [class~="bg-amber-200"], [class~="bg-emerald-100"], [class~="bg-green-100"],
+  [class~="bg-blue-100"], [class~="bg-sky-100"], [class~="bg-purple-100"],
+  [class~="bg-violet-100"], [class~="bg-red-100"], [class~="bg-rose-100"]
+):not(.mgb-dynamic-island):not(.mgb-island-lens) {
+  --mgb-on-light: #20242c;
+}
+/* Light colored badges/cards retain their original fill and readable ink. */
+html[data-theme="dark"] :is(
+  [class~="bg-yellow-100"], [class~="bg-amber-100"], [class~="bg-yellow-200"],
+  [class~="bg-amber-200"], [class~="bg-emerald-100"], [class~="bg-green-100"],
+  [class~="bg-blue-100"], [class~="bg-sky-100"], [class~="bg-purple-100"],
+  [class~="bg-violet-100"], [class~="bg-red-100"], [class~="bg-rose-100"]
+) {
+  color: var(--mgb-on-light) !important;
+}
+html[data-theme="dark"] :is(
+  [class~="bg-yellow-100"], [class~="bg-amber-100"], [class~="bg-yellow-200"],
+  [class~="bg-amber-200"], [class~="bg-emerald-100"], [class~="bg-green-100"],
+  [class~="bg-blue-100"], [class~="bg-sky-100"], [class~="bg-purple-100"],
+  [class~="bg-violet-100"], [class~="bg-red-100"], [class~="bg-rose-100"]
+) :is(span, p, strong, small, svg, [class*="text-"]) {
+  color: #20242c !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+/* Saturated fills: keep white ink on dark, saturated colors, including icons. */
+html[data-theme="dark"] :is(
+  [class~="bg-purple-600"], [class~="bg-purple-700"], [class~="bg-violet-600"],
+  [class~="bg-violet-700"], [class~="bg-blue-600"], [class~="bg-blue-700"],
+  [class~="bg-emerald-700"], [class~="bg-green-700"], [class~="bg-red-600"],
+  [class~="bg-red-700"], [class~="bg-black"]
+) {
+  color: #fff !important;
+}
+html[data-theme="dark"] :is(
+  [class~="bg-purple-600"], [class~="bg-purple-700"], [class~="bg-violet-600"],
+  [class~="bg-violet-700"], [class~="bg-blue-600"], [class~="bg-blue-700"],
+  [class~="bg-emerald-700"], [class~="bg-green-700"], [class~="bg-red-600"],
+  [class~="bg-red-700"], [class~="bg-black"]
+) :is(span, p, strong, small, svg, [class*="text-"]) {
+  color: #fff !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+/* Explicit light text on light surfaces is unreadable: fix the local ink. */
+html[data-theme="dark"] :is([class~="bg-white"], [class~="bg-[#FFFFFF]"], [class~="bg-[#ffffff]"]) :is(
+  [class~="text-white"], [class~="text-slate-100"], [class~="text-gray-100"]
+) { color: var(--erp-text, #e7e9ed) !important; }
+
+
+/* Dark surfaces: legacy Tailwind gradients and decorative light overlays.
+   Keep light mode and the active theme palette unchanged. */
+html[data-theme="dark"] :is(
+  [class*="bg-gradient-"], [class*="bg-linear-"],
+  [class*="bg-[linear-gradient"], [class*="bg-[radial-gradient"],
+  [class*="bg-[conic-gradient"], [class*="bg-[repeating-"],
+  [class*="bg-[image:"] 
+):not([class*="bg-clip-text"]):not(.mgb-dynamic-island):not(.mgb-island-lens) {
+  background-color: var(--erp-panel, #242424) !important;
+  background-image: linear-gradient(125deg,
+    var(--erp-panel, #242424),
+    color-mix(in srgb, var(--erp-panel, #242424) 90%, var(--erp-brand, #70506e)),
+    var(--erp-panel, #242424)) !important;
+  color: var(--erp-text, #e7e9ed);
+}
+/* Decorative gradient layers must not wash out the dark surface. */
+html[data-theme="dark"] :is(
+  [class*="bg-gradient-"], [class*="bg-linear-"],
+  [class*="bg-[linear-gradient"], [class*="bg-[radial-gradient"],
+  [class*="bg-[conic-gradient"], [class*="bg-[repeating-"],
+  [class*="bg-[image:"]
+):not([class*="bg-clip-text"]):not(.mgb-dynamic-island):not(.mgb-island-lens)::before,
+html[data-theme="dark"] :is(
+  [class*="bg-gradient-"], [class*="bg-linear-"],
+  [class*="bg-[linear-gradient"], [class*="bg-[radial-gradient"],
+  [class*="bg-[conic-gradient"], [class*="bg-[repeating-"],
+  [class*="bg-[image:"]
+):not([class*="bg-clip-text"]):not(.mgb-dynamic-island):not(.mgb-island-lens)::after {
+  --tw-gradient-from: var(--erp-panel, #242424) !important;
+  --tw-gradient-via: var(--erp-panel, #242424) !important;
+  --tw-gradient-to: var(--erp-panel, #242424) !important;
+}
+/* Text over dark gradient panels must not retain light-surface ink. */
+html[data-theme="dark"] :is(
+  [class*="bg-gradient-"], [class*="bg-linear-"],
+  [class*="bg-[linear-gradient"], [class*="bg-[radial-gradient"],
+  [class*="bg-[conic-gradient"], [class*="bg-[image:"]
+):not([class*="bg-clip-text"]):not(.mgb-dynamic-island):not(.mgb-island-lens)
+:is([class~="text-slate-900"], [class~="text-gray-900"], [class~="text-zinc-900"],
+   [class~="text-neutral-900"], [class~="text-slate-800"], [class~="text-gray-800"],
+   [class~="text-zinc-800"], [class~="text-neutral-800"]) {
+  color: var(--erp-text, #e7e9ed) !important;
+}
+
+}
+
+/* Dynamic Island: always solid black, independent of theme and mode. */
+html[data-erp-theme] .mgb-dynamic-island,
+html[data-erp-theme] .mgb-dynamic-island:hover,
+html[data-erp-theme] .mgb-dynamic-island:active,
+html[data-erp-theme] .mgb-dynamic-island .mgb-island-lens {
+  background: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html[data-erp-theme] .mgb-dynamic-island > span:first-child {
+  background: transparent !important;
+}
+html[data-theme="dark"][data-theme="dark"] .mgb-dynamic-island,
+html[data-theme="dark"][data-theme="dark"] .mgb-dynamic-island:hover,
+html[data-theme="dark"][data-theme="dark"] .mgb-dynamic-island:active,
+html[data-theme="dark"][data-theme="dark"] .mgb-dynamic-island .mgb-island-lens {
+  background: #000 !important;
+}
+
+/* MGB Finance dashboard: dark surfaces only.
+   Keep chart series, status colors and light mode untouched. */
+html[data-theme="dark"] .mgb-finance[data-finance-theme] {
+  --finance-bg: #242326;
+  --finance-panel: #302b32;
+  --finance-panel-alt: #39323b;
+  --finance-soft: #39323b;
+  --finance-text: #f1edf2;
+  --finance-muted: #c4bac7;
+  --finance-border: #514653;
+  background: var(--finance-bg) !important;
+  color: var(--finance-text) !important;
+}
+html[data-theme="dark"] .mgb-finance[data-finance-theme] .finance-panel {
+  background: var(--finance-panel) !important;
+  border-color: var(--finance-border) !important;
+  color: var(--finance-text) !important;
+}
+html[data-theme="dark"] .mgb-finance[data-finance-theme] .finance-navbar,
+html[data-theme="dark"] .mgb-finance[data-finance-theme] .finance-nav-link:not(.finance-nav-active) {
+  background: var(--finance-panel-alt) !important;
+  border-color: var(--finance-border) !important;
+}
+
+/* Dark appearance: neutral charcoal foundation with the selected brand tint.
+   Do not recolor chart series, status indicators or the black Dynamic Island. */
+html[data-theme="dark"][data-erp-theme]:not(.light) {
+  --erp-soft: color-mix(in srgb, var(--erp-brand) 24%, #211e24);
+  --erp-mid: color-mix(in srgb, var(--erp-brand) 40%, #211e24);
+  --erp-wall-base: color-mix(in srgb, var(--erp-brand) 12%, #1b1a1e);
+  --erp-wall-one: color-mix(in srgb, var(--erp-brand) 20%, #252329);
+  --erp-wall-two: color-mix(in srgb, var(--erp-brand) 9%, #242226);
+  --erp-wall-three: color-mix(in srgb, var(--erp-brand) 26%, #302a32);
+  --erp-panel: color-mix(in srgb, var(--erp-brand) 12%, #252327);
+  --erp-hover: color-mix(in srgb, var(--erp-brand) 22%, #302b32);
+  --erp-line: color-mix(in srgb, var(--erp-brand) 22%, #403a43);
+  --erp-muted: #bcb5c7;
+  --erp-text: #f2eef6;
+  --erp-toolbar: #c9c0d1;
+  --erp-tone-040305: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #040305 55%, #29262c));
+  --erp-tone-070608: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #070608 55%, #29262c));
+  --erp-tone-080609: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #080609 55%, #29262c));
+  --erp-tone-0a070c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0a070c 55%, #29262c));
+  --erp-tone-0a080c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0a080c 55%, #29262c));
+  --erp-tone-0b090c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0b090c 55%, #29262c));
+  --erp-tone-0c090e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0c090e 55%, #29262c));
+  --erp-tone-0c090f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0c090f 55%, #29262c));
+  --erp-tone-0d0a0f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0d0a0f 55%, #29262c));
+  --erp-tone-0d0a10: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0d0a10 55%, #29262c));
+  --erp-tone-0d0c0e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0d0c0e 55%, #29262c));
+  --erp-tone-0e0a11: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0e0a11 55%, #29262c));
+  --erp-tone-0e0b10: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0e0b10 55%, #29262c));
+  --erp-tone-0e0b11: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0e0b11 55%, #29262c));
+  --erp-tone-0e0c10: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0e0c10 55%, #29262c));
+  --erp-tone-0f0b12: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0f0b12 55%, #29262c));
+  --erp-tone-0f0b13: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #0f0b13 55%, #29262c));
+  --erp-tone-100c13: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #100c13 55%, #29262c));
+  --erp-tone-100c14: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #100c14 55%, #29262c));
+  --erp-tone-100d12: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #100d12 55%, #29262c));
+  --erp-tone-100d13: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #100d13 55%, #29262c));
+  --erp-tone-110d14: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #110d14 55%, #29262c));
+  --erp-tone-110d15: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #110d15 55%, #29262c));
+  --erp-tone-110e14: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #110e14 55%, #29262c));
+  --erp-tone-120d16: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #120d16 55%, #29262c));
+  --erp-tone-120e15: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #120e15 55%, #29262c));
+  --erp-tone-120f15: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #120f15 55%, #29262c));
+  --erp-tone-130e16: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #130e16 55%, #29262c));
+  --erp-tone-130e17: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #130e17 55%, #29262c));
+  --erp-tone-131015: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #131015 55%, #29262c));
+  --erp-tone-131115: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #131115 55%, #29262c));
+  --erp-tone-140e18: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #140e18 55%, #29262c));
+  --erp-tone-140f18: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #140f18 55%, #29262c));
+  --erp-tone-141116: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #141116 55%, #29262c));
+  --erp-tone-141117: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #141117 55%, #29262c));
+  --erp-tone-150f19: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #150f19 55%, #29262c));
+  --erp-tone-151019: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #151019 55%, #29262c));
+  --erp-tone-151218: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #151218 55%, #29262c));
+  --erp-tone-16101a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #16101a 55%, #29262c));
+  --erp-tone-16101b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #16101b 55%, #29262c));
+  --erp-tone-16111a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #16111a 55%, #29262c));
+  --erp-tone-161219: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #161219 55%, #29262c));
+  --erp-tone-16121a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #16121a 55%, #29262c));
+  --erp-tone-161318: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #161318 55%, #29262c));
+  --erp-tone-161319: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #161319 55%, #29262c));
+  --erp-tone-17111b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #17111b 55%, #29262c));
+  --erp-tone-17121b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #17121b 55%, #29262c));
+  --erp-tone-17131a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #17131a 55%, #29262c));
+  --erp-tone-17131b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #17131b 55%, #29262c));
+  --erp-tone-18111d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #18111d 55%, #29262c));
+  --erp-tone-18121d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #18121d 55%, #29262c));
+  --erp-tone-18131c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #18131c 55%, #29262c));
+  --erp-tone-18141b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #18141b 55%, #29262c));
+  --erp-tone-18151a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #18151a 55%, #29262c));
+  --erp-tone-18151e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #18151e 55%, #29262c));
+  --erp-tone-19131d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #19131d 55%, #29262c));
+  --erp-tone-19151c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #19151c 55%, #29262c));
+  --erp-tone-19151d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #19151d 55%, #29262c));
+  --erp-tone-19161c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #19161c 55%, #29262c));
+  --erp-tone-1a131f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1a131f 55%, #29262c));
+  --erp-tone-1a1320: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1a1320 55%, #29262c));
+  --erp-tone-1a161d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1a161d 55%, #29262c));
+  --erp-tone-1a161e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1a161e 55%, #29262c));
+  --erp-tone-1a171c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1a171c 55%, #29262c));
+  --erp-tone-1a181b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1a181b 55%, #29262c));
+  --erp-tone-1b1421: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1b1421 55%, #29262c));
+  --erp-tone-1b151f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1b151f 55%, #29262c));
+  --erp-tone-1b1520: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1b1520 55%, #29262c));
+  --erp-tone-1b161f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1b161f 55%, #29262c));
+  --erp-tone-1c1521: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1c1521 55%, #29262c));
+  --erp-tone-1c1522: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1c1522 55%, #29262c));
+  --erp-tone-1c1620: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1c1620 55%, #29262c));
+  --erp-tone-1c1720: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1c1720 55%, #29262c));
+  --erp-tone-1c191f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1c191f 55%, #29262c));
+  --erp-tone-1d1623: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1d1623 55%, #29262c));
+  --erp-tone-1d1721: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1d1721 55%, #29262c));
+  --erp-tone-1d1722: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1d1722 55%, #29262c));
+  --erp-tone-1d1821: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1d1821 55%, #29262c));
+  --erp-tone-1d1920: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1d1920 55%, #29262c));
+  --erp-tone-1d1921: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1d1921 55%, #29262c));
+  --erp-tone-1e1624: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1e1624 55%, #29262c));
+  --erp-tone-1e1625: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1e1625 55%, #29262c));
+  --erp-tone-1e1724: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1e1724 55%, #29262c));
+  --erp-tone-1e1822: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1e1822 55%, #29262c));
+  --erp-tone-1e1922: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1e1922 55%, #29262c));
+  --erp-tone-1e1a22: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1e1a22 55%, #29262c));
+  --erp-tone-1e1b21: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1e1b21 55%, #29262c));
+  --erp-tone-1f1725: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1f1725 55%, #29262c));
+  --erp-tone-1f1726: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1f1726 55%, #29262c));
+  --erp-tone-1f1825: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1f1825 55%, #29262c));
+  --erp-tone-1f1923: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1f1923 55%, #29262c));
+  --erp-tone-1f1a23: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1f1a23 55%, #29262c));
+  --erp-tone-1f1b23: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #1f1b23 55%, #29262c));
+  --erp-tone-201826: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #201826 55%, #29262c));
+  --erp-tone-201827: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #201827 55%, #29262c));
+  --erp-tone-201926: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #201926 55%, #29262c));
+  --erp-tone-201a24: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #201a24 55%, #29262c));
+  --erp-tone-201a25: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #201a25 55%, #29262c));
+  --erp-tone-201b24: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #201b24 55%, #29262c));
+  --erp-tone-201d22: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #201d22 55%, #29262c));
+  --erp-tone-211a26: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #211a26 55%, #29262c));
+  --erp-tone-211b25: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #211b25 55%, #29262c));
+  --erp-tone-211c25: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #211c25 55%, #29262c));
+  --erp-tone-211c29: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #211c29 55%, #29262c));
+  --erp-tone-211c2a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #211c2a 55%, #29262c));
+  --erp-tone-221929: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #221929 55%, #29262c));
+  --erp-tone-22192a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #22192a 55%, #29262c));
+  --erp-tone-221a28: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #221a28 55%, #29262c));
+  --erp-tone-221d26: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #221d26 55%, #29262c));
+  --erp-tone-231b29: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #231b29 55%, #29262c));
+  --erp-tone-231c28: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #231c28 55%, #29262c));
+  --erp-tone-231d27: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #231d27 55%, #29262c));
+  --erp-tone-231d28: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #231d28 55%, #29262c));
+  --erp-tone-231e27: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #231e27 55%, #29262c));
+  --erp-tone-241b2c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #241b2c 55%, #29262c));
+  --erp-tone-241d2a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #241d2a 55%, #29262c));
+  --erp-tone-241e28: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #241e28 55%, #29262c));
+  --erp-tone-241e29: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #241e29 55%, #29262c));
+  --erp-tone-241f28: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #241f28 55%, #29262c));
+  --erp-tone-242027: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #242027 55%, #29262c));
+  --erp-tone-251b2d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #251b2d 55%, #29262c));
+  --erp-tone-251c2c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #251c2c 55%, #29262c));
+  --erp-tone-252228: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #252228 55%, #29262c));
+  --erp-tone-261c2d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #261c2d 55%, #29262c));
+  --erp-tone-261c2e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #261c2e 55%, #29262c));
+  --erp-tone-261d38: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #261d38 55%, #29262c));
+  --erp-tone-261e2c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #261e2c 55%, #29262c));
+  --erp-tone-261f2c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #261f2c 55%, #29262c));
+  --erp-tone-26222a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #26222a 55%, #29262c));
+  --erp-tone-271c2f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #271c2f 55%, #29262c));
+  --erp-tone-271d2f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #271d2f 55%, #29262c));
+  --erp-tone-271e2e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #271e2e 55%, #29262c));
+  --erp-tone-27202c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #27202c 55%, #29262c));
+  --erp-tone-27202d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #27202d 55%, #29262c));
+  --erp-tone-281d30: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #281d30 55%, #29262c));
+  --erp-tone-281e30: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #281e30 55%, #29262c));
+  --erp-tone-281f2f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #281f2f 55%, #29262c));
+  --erp-tone-281f30: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #281f30 55%, #29262c));
+  --erp-tone-28202e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #28202e 55%, #29262c));
+  --erp-tone-28212e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #28212e 55%, #29262c));
+  --erp-tone-291e31: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #291e31 55%, #29262c));
+  --erp-tone-291e32: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #291e32 55%, #29262c));
+  --erp-tone-291f31: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #291f31 55%, #29262c));
+  --erp-tone-292332: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #292332 55%, #29262c));
+  --erp-tone-2a1f32: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2a1f32 55%, #29262c));
+  --erp-tone-2a1f33: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2a1f33 55%, #29262c));
+  --erp-tone-2a252e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2a252e 55%, #29262c));
+  --erp-tone-2b2033: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2b2033 55%, #29262c));
+  --erp-tone-2b2034: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2b2034 55%, #29262c));
+  --erp-tone-2b2133: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2b2133 55%, #29262c));
+  --erp-tone-2b2430: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2b2430 55%, #29262c));
+  --erp-tone-2b2431: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2b2431 55%, #29262c));
+  --erp-tone-2b2530: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2b2530 55%, #29262c));
+  --erp-tone-2c2035: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2c2035 55%, #29262c));
+  --erp-tone-2c2135: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2c2135 55%, #29262c));
+  --erp-tone-2c2334: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2c2334 55%, #29262c));
+  --erp-tone-2c2432: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2c2432 55%, #29262c));
+  --erp-tone-2c2433: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2c2433 55%, #29262c));
+  --erp-tone-2c2730: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2c2730 55%, #29262c));
+  --erp-tone-2d2136: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2d2136 55%, #29262c));
+  --erp-tone-2d2434: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2d2434 55%, #29262c));
+  --erp-tone-2d2435: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2d2435 55%, #29262c));
+  --erp-tone-2d2632: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2d2632 55%, #29262c));
+  --erp-tone-2d2633: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2d2633 55%, #29262c));
+  --erp-tone-2e2535: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2e2535 55%, #29262c));
+  --erp-tone-2e2832: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2e2832 55%, #29262c));
+  --erp-tone-2e2932: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2e2932 55%, #29262c));
+  --erp-tone-2f2338: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2f2338 55%, #29262c));
+  --erp-tone-2f2536: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2f2536 55%, #29262c));
+  --erp-tone-2f2537: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2f2537 55%, #29262c));
+  --erp-tone-2f2933: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2f2933 55%, #29262c));
+  --erp-tone-2f2934: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #2f2934 55%, #29262c));
+  --erp-tone-30233a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #30233a 55%, #29262c));
+  --erp-tone-302737: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #302737 55%, #29262c));
+  --erp-tone-302836: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #302836 55%, #29262c));
+  --erp-tone-302837: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #302837 55%, #29262c));
+  --erp-tone-302935: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #302935 55%, #29262c));
+  --erp-tone-302936: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #302936 55%, #29262c));
+  --erp-tone-302939: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #302939 55%, #29262c));
+  --erp-tone-302b38: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #302b38 55%, #29262c));
+  --erp-tone-31243b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #31243b 55%, #29262c));
+  --erp-tone-312937: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #312937 55%, #29262c));
+  --erp-tone-312a37: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #312a37 55%, #29262c));
+  --erp-tone-322a39: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #322a39 55%, #29262c));
+  --erp-tone-332a3b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #332a3b 55%, #29262c));
+  --erp-tone-332c38: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #332c38 55%, #29262c));
+  --erp-tone-332d38: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #332d38 55%, #29262c));
+  --erp-tone-332e37: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #332e37 55%, #29262c));
+  --erp-tone-34273f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #34273f 55%, #29262c));
+  --erp-tone-342d39: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #342d39 55%, #29262c));
+  --erp-tone-342d3a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #342d3a 55%, #29262c));
+  --erp-tone-352740: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #352740 55%, #29262c));
+  --erp-tone-352840: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #352840 55%, #29262c));
+  --erp-tone-35293e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #35293e 55%, #29262c));
+  --erp-tone-352d3b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #352d3b 55%, #29262c));
+  --erp-tone-352e3a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #352e3a 55%, #29262c));
+  --erp-tone-352e3b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #352e3b 55%, #29262c));
+  --erp-tone-353238: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #353238 55%, #29262c));
+  --erp-tone-362841: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #362841 55%, #29262c));
+  --erp-tone-362a3f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #362a3f 55%, #29262c));
+  --erp-tone-362a40: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #362a40 55%, #29262c));
+  --erp-tone-362e3c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #362e3c 55%, #29262c));
+  --erp-tone-362f3c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #362f3c 55%, #29262c));
+  --erp-tone-372942: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #372942 55%, #29262c));
+  --erp-tone-372a42: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #372a42 55%, #29262c));
+  --erp-tone-37303d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #37303d 55%, #29262c));
+  --erp-tone-37323b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #37323b 55%, #29262c));
+  --erp-tone-382943: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #382943 55%, #29262c));
+  --erp-tone-382944: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #382944 55%, #29262c));
+  --erp-tone-382a43: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #382a43 55%, #29262c));
+  --erp-tone-382b43: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #382b43 55%, #29262c));
+  --erp-tone-382e3f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #382e3f 55%, #29262c));
+  --erp-tone-38313d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #38313d 55%, #29262c));
+  --erp-tone-392a44: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #392a44 55%, #29262c));
+  --erp-tone-392c44: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #392c44 55%, #29262c));
+  --erp-tone-392e41: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #392e41 55%, #29262c));
+  --erp-tone-392e42: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #392e42 55%, #29262c));
+  --erp-tone-3a2b45: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3a2b45 55%, #29262c));
+  --erp-tone-3a2b46: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3a2b46 55%, #29262c));
+  --erp-tone-3a2e43: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3a2e43 55%, #29262c));
+  --erp-tone-3a2f43: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3a2f43 55%, #29262c));
+  --erp-tone-3b2c46: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3b2c46 55%, #29262c));
+  --erp-tone-3b2e46: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3b2e46 55%, #29262c));
+  --erp-tone-3b2f45: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3b2f45 55%, #29262c));
+  --erp-tone-3b3043: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3b3043 55%, #29262c));
+  --erp-tone-3b3440: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3b3440 55%, #29262c));
+  --erp-tone-3b3441: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3b3441 55%, #29262c));
+  --erp-tone-3c2c49: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3c2c49 55%, #29262c));
+  --erp-tone-3c3045: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3c3045 55%, #29262c));
+  --erp-tone-3c3443: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3c3443 55%, #29262c));
+  --erp-tone-3d2e48: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3d2e48 55%, #29262c));
+  --erp-tone-3d3147: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3d3147 55%, #29262c));
+  --erp-tone-3d3444: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3d3444 55%, #29262c));
+  --erp-tone-3d3547: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3d3547 55%, #29262c));
+  --erp-tone-3d3741: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3d3741 55%, #29262c));
+  --erp-tone-3d3742: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3d3742 55%, #29262c));
+  --erp-tone-3e2e4a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3e2e4a 55%, #29262c));
+  --erp-tone-3e3545: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3e3545 55%, #29262c));
+  --erp-tone-3f2f4c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3f2f4c 55%, #29262c));
+  --erp-tone-3f304b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3f304b 55%, #29262c));
+  --erp-tone-3f3844: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3f3844 55%, #29262c));
+  --erp-tone-3f3845: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #3f3845 55%, #29262c));
+  --erp-tone-40304c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #40304c 55%, #29262c));
+  --erp-tone-40304e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #40304e 55%, #29262c));
+  --erp-tone-403848: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #403848 55%, #29262c));
+  --erp-tone-403946: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #403946 55%, #29262c));
+  --erp-tone-41304e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #41304e 55%, #29262c));
+  --erp-tone-41304f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #41304f 55%, #29262c));
+  --erp-tone-413849: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #413849 55%, #29262c));
+  --erp-tone-42314f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #42314f 55%, #29262c));
+  --erp-tone-423150: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #423150 55%, #29262c));
+  --erp-tone-433151: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #433151 55%, #29262c));
+  --erp-tone-433251: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #433251 55%, #29262c));
+  --erp-tone-43394a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #43394a 55%, #29262c));
+  --erp-tone-433d47: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #433d47 55%, #29262c));
+  --erp-tone-443252: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #443252 55%, #29262c));
+  --erp-tone-443352: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #443352 55%, #29262c));
+  --erp-tone-44374e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #44374e 55%, #29262c));
+  --erp-tone-453353: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #453353 55%, #29262c));
+  --erp-tone-453354: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #453354 55%, #29262c));
+  --erp-tone-453452: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #453452 55%, #29262c));
+  --erp-tone-453b4c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #453b4c 55%, #29262c));
+  --erp-tone-463e4c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #463e4c 55%, #29262c));
+  --erp-tone-463e4d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #463e4d 55%, #29262c));
+  --erp-tone-473853: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #473853 55%, #29262c));
+  --erp-tone-483854: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #483854 55%, #29262c));
+  --erp-tone-483954: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #483954 55%, #29262c));
+  --erp-tone-483d50: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #483d50 55%, #29262c));
+  --erp-tone-483d51: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #483d51 55%, #29262c));
+  --erp-tone-483f50: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #483f50 55%, #29262c));
+  --erp-tone-484052: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #484052 55%, #29262c));
+  --erp-tone-49356d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #49356d 55%, #29262c));
+  --erp-tone-493658: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #493658 55%, #29262c));
+  --erp-tone-493857: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #493857 55%, #29262c));
+  --erp-tone-493955: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #493955 55%, #29262c));
+  --erp-tone-493956: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #493956 55%, #29262c));
+  --erp-tone-493a55: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #493a55 55%, #29262c));
+  --erp-tone-493d52: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #493d52 55%, #29262c));
+  --erp-tone-493e51: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #493e51 55%, #29262c));
+  --erp-tone-493f50: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #493f50 55%, #29262c));
+  --erp-tone-4a3859: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #4a3859 55%, #29262c));
+  --erp-tone-4a3957: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #4a3957 55%, #29262c));
+  --erp-tone-4c385c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #4c385c 55%, #29262c));
+  --erp-tone-4c3c58: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #4c3c58 55%, #29262c));
+  --erp-tone-4d395c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #4d395c 55%, #29262c));
+  --erp-tone-4e3f59: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #4e3f59 55%, #29262c));
+  --erp-tone-4f3a5f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #4f3a5f 55%, #29262c));
+  --erp-tone-503b61: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #503b61 55%, #29262c));
+  --erp-tone-503c60: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #503c60 55%, #29262c));
+  --erp-tone-513c61: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #513c61 55%, #29262c));
+  --erp-tone-514158: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #514158 55%, #29262c));
+  --erp-tone-51445a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #51445a 55%, #29262c));
+  --erp-tone-51445c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #51445c 55%, #29262c));
+  --erp-tone-523c63: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #523c63 55%, #29262c));
+  --erp-tone-523e62: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #523e62 55%, #29262c));
+  --erp-tone-524c56: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #524c56 55%, #29262c));
+  --erp-tone-533d64: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #533d64 55%, #29262c));
+  --erp-tone-543e65: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #543e65 55%, #29262c));
+  --erp-tone-543e66: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #543e66 55%, #29262c));
+  --erp-tone-543f65: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #543f65 55%, #29262c));
+  --erp-tone-544163: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #544163 55%, #29262c));
+  --erp-tone-553f66: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #553f66 55%, #29262c));
+  --erp-tone-553f67: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #553f67 55%, #29262c));
+  --erp-tone-564068: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #564068 55%, #29262c));
+  --erp-tone-564464: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #564464 55%, #29262c));
+  --erp-tone-564564: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #564564 55%, #29262c));
+  --erp-tone-574466: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #574466 55%, #29262c));
+  --erp-tone-574565: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #574565 55%, #29262c));
+  --erp-tone-574c5f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #574c5f 55%, #29262c));
+  --erp-tone-58416b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #58416b 55%, #29262c));
+  --erp-tone-584666: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #584666 55%, #29262c));
+  --erp-tone-584766: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #584766 55%, #29262c));
+  --erp-tone-5b4c63: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #5b4c63 55%, #29262c));
+  --erp-tone-5d4a64: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #5d4a64 55%, #29262c));
+  --erp-tone-5f545e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #5f545e 55%, #29262c));
+  --erp-tone-674962: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #674962 55%, #29262c));
+  --erp-tone-6a4464: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #6a4464 55%, #29262c));
+  --erp-tone-6a4665: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #6a4665 55%, #29262c));
+  --erp-tone-6b4465: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #6b4465 55%, #29262c));
+  --erp-tone-6c4466: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #6c4466 55%, #29262c));
+  --erp-tone-6f4368: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #6f4368 55%, #29262c));
+  --erp-tone-6f4b69: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #6f4b69 55%, #29262c));
+  --erp-tone-713f69: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #713f69 55%, #29262c));
+  --erp-tone-71576d: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #71576d 55%, #29262c));
+  --erp-tone-723f6a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #723f6a 55%, #29262c));
+  --erp-tone-724b6c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #724b6c 55%, #29262c));
+  --erp-tone-733f6a: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #733f6a 55%, #29262c));
+  --erp-tone-73566f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #73566f 55%, #29262c));
+  --erp-tone-765671: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #765671 55%, #29262c));
+  --erp-tone-794571: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #794571 55%, #29262c));
+  --erp-tone-7a4671: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7a4671 55%, #29262c));
+  --erp-tone-7a4972: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7a4972 55%, #29262c));
+  --erp-tone-7a4e73: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7a4e73 55%, #29262c));
+  --erp-tone-7b5375: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7b5375 55%, #29262c));
+  --erp-tone-7c3b71: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7c3b71 55%, #29262c));
+  --erp-tone-7c3c72: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7c3c72 55%, #29262c));
+  --erp-tone-7d4974: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7d4974 55%, #29262c));
+  --erp-tone-7d4d75: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7d4d75 55%, #29262c));
+  --erp-tone-7e4174: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #7e4174 55%, #29262c));
+  --erp-tone-80618e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #80618e 55%, #29262c));
+  --erp-tone-834178: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #834178 55%, #29262c));
+  --erp-tone-844a7b: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #844a7b 55%, #29262c));
+  --erp-tone-84517c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #84517c 55%, #29262c));
+  --erp-tone-866380: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #866380 55%, #29262c));
+  --erp-tone-87537e: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #87537e 55%, #29262c));
+  --erp-tone-875b80: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #875b80 55%, #29262c));
+  --erp-tone-886082: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #886082 55%, #29262c));
+  --erp-tone-895580: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #895580 55%, #29262c));
+  --erp-tone-8a6784: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #8a6784 55%, #29262c));
+  --erp-tone-8b63c7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #8b63c7 55%, #29262c));
+  --erp-tone-8c6085: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #8c6085 55%, #29262c));
+  --erp-tone-8d6486: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #8d6486 55%, #29262c));
+  --erp-tone-914785: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #914785 55%, #29262c));
+  --erp-tone-916b9c: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #916b9c 55%, #29262c));
+  --erp-tone-925084: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #925084 55%, #29262c));
+  --erp-tone-935389: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #935389 55%, #29262c));
+  --erp-tone-944888: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #944888 55%, #29262c));
+  --erp-tone-964889: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #964889 55%, #29262c));
+  --erp-tone-9a548f: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #9a548f 55%, #29262c));
+  --erp-tone-9a85c5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #9a85c5 55%, #29262c));
+  --erp-tone-9e5292: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #9e5292 55%, #29262c));
+  --erp-tone-a78bb4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #a78bb4 55%, #29262c));
+  --erp-tone-b995c7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #b995c7 55%, #29262c));
+  --erp-tone-b9a5c6: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #b9a5c6 55%, #29262c));
+  --erp-tone-c9c3d4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #c9c3d4 55%, #29262c));
+  --erp-tone-d3cdd7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d3cdd7 55%, #29262c));
+  --erp-tone-d3cdd8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d3cdd8 55%, #29262c));
+  --erp-tone-d4ced8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d4ced8 55%, #29262c));
+  --erp-tone-d4ced9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d4ced9 55%, #29262c));
+  --erp-tone-d4cfd8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d4cfd8 55%, #29262c));
+  --erp-tone-d5cfd9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d5cfd9 55%, #29262c));
+  --erp-tone-d6d0da: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d6d0da 55%, #29262c));
+  --erp-tone-d7cce0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d7cce0 55%, #29262c));
+  --erp-tone-d7d3db: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d7d3db 55%, #29262c));
+  --erp-tone-d7d6df: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d7d6df 55%, #29262c));
+  --erp-tone-d8d2dc: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d8d2dc 55%, #29262c));
+  --erp-tone-d8d3dc: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d8d3dc 55%, #29262c));
+  --erp-tone-d9d3dd: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d9d3dd 55%, #29262c));
+  --erp-tone-d9d4dd: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #d9d4dd 55%, #29262c));
+  --erp-tone-dad4de: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dad4de 55%, #29262c));
+  --erp-tone-dad5de: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dad5de 55%, #29262c));
+  --erp-tone-dad7dd: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dad7dd 55%, #29262c));
+  --erp-tone-dbd6de: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dbd6de 55%, #29262c));
+  --erp-tone-dbd6df: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dbd6df 55%, #29262c));
+  --erp-tone-dbd7df: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dbd7df 55%, #29262c));
+  --erp-tone-dbd8de: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dbd8de 55%, #29262c));
+  --erp-tone-dcd7df: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dcd7df 55%, #29262c));
+  --erp-tone-dcd7e0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dcd7e0 55%, #29262c));
+  --erp-tone-dcd8df: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dcd8df 55%, #29262c));
+  --erp-tone-dcd8e0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dcd8e0 55%, #29262c));
+  --erp-tone-dcd9df: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dcd9df 55%, #29262c));
+  --erp-tone-ddd8e1: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ddd8e1 55%, #29262c));
+  --erp-tone-ddd9e0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ddd9e0 55%, #29262c));
+  --erp-tone-ddd9e1: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ddd9e1 55%, #29262c));
+  --erp-tone-dddadf: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dddadf 55%, #29262c));
+  --erp-tone-dddae0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dddae0 55%, #29262c));
+  --erp-tone-ded8e5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ded8e5 55%, #29262c));
+  --erp-tone-ded9e2: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ded9e2 55%, #29262c));
+  --erp-tone-dedae1: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dedae1 55%, #29262c));
+  --erp-tone-dedae2: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dedae2 55%, #29262c));
+  --erp-tone-dedbe1: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dedbe1 55%, #29262c));
+  --erp-tone-dfdbe2: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dfdbe2 55%, #29262c));
+  --erp-tone-dfdbe3: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dfdbe3 55%, #29262c));
+  --erp-tone-dfdce2: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #dfdce2 55%, #29262c));
+  --erp-tone-e0dce3: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e0dce3 55%, #29262c));
+  --erp-tone-e0dce4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e0dce4 55%, #29262c));
+  --erp-tone-e1dde4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e1dde4 55%, #29262c));
+  --erp-tone-e1dde5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e1dde5 55%, #29262c));
+  --erp-tone-e1dee3: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e1dee3 55%, #29262c));
+  --erp-tone-e1dee4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e1dee4 55%, #29262c));
+  --erp-tone-e1dfe3: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e1dfe3 55%, #29262c));
+  --erp-tone-e2dee5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e2dee5 55%, #29262c));
+  --erp-tone-e2dfe4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e2dfe4 55%, #29262c));
+  --erp-tone-e2dfe5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e2dfe5 55%, #29262c));
+  --erp-tone-e3dfe6: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e3dfe6 55%, #29262c));
+  --erp-tone-e3e0e6: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e3e0e6 55%, #29262c));
+  --erp-tone-e3e1e4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e3e1e4 55%, #29262c));
+  --erp-tone-e4e0e7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e4e0e7 55%, #29262c));
+  --erp-tone-e4e1e6: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e4e1e6 55%, #29262c));
+  --erp-tone-e4e1e7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e4e1e7 55%, #29262c));
+  --erp-tone-e4e2e5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e4e2e5 55%, #29262c));
+  --erp-tone-e4e2e6: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e4e2e6 55%, #29262c));
+  --erp-tone-e5e1e8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e5e1e8 55%, #29262c));
+  --erp-tone-e5e2e7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e5e2e7 55%, #29262c));
+  --erp-tone-e5e2e8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e5e2e8 55%, #29262c));
+  --erp-tone-e5e3e7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e5e3e7 55%, #29262c));
+  --erp-tone-e6e2e9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e6e2e9 55%, #29262c));
+  --erp-tone-e6e3e8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e6e3e8 55%, #29262c));
+  --erp-tone-e6e3e9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e6e3e9 55%, #29262c));
+  --erp-tone-e6e4e8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e6e4e8 55%, #29262c));
+  --erp-tone-e7e4e9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e7e4e9 55%, #29262c));
+  --erp-tone-e7e4ea: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e7e4ea 55%, #29262c));
+  --erp-tone-e7e5e9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e7e5e9 55%, #29262c));
+  --erp-tone-e8e5ea: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e8e5ea 55%, #29262c));
+  --erp-tone-e8e5eb: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e8e5eb 55%, #29262c));
+  --erp-tone-e8e6e9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e8e6e9 55%, #29262c));
+  --erp-tone-e8e6ea: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e8e6ea 55%, #29262c));
+  --erp-tone-e9e6eb: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e9e6eb 55%, #29262c));
+  --erp-tone-e9e6ec: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e9e6ec 55%, #29262c));
+  --erp-tone-e9e7ea: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e9e7ea 55%, #29262c));
+  --erp-tone-e9e7eb: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #e9e7eb 55%, #29262c));
+  --erp-tone-eae7ec: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eae7ec 55%, #29262c));
+  --erp-tone-eae7ed: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eae7ed 55%, #29262c));
+  --erp-tone-eae8eb: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eae8eb 55%, #29262c));
+  --erp-tone-eae8ec: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eae8ec 55%, #29262c));
+  --erp-tone-ebe8ed: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ebe8ed 55%, #29262c));
+  --erp-tone-ebe9ec: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ebe9ec 55%, #29262c));
+  --erp-tone-ebe9ed: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ebe9ed 55%, #29262c));
+  --erp-tone-ece9ee: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #ece9ee 55%, #29262c));
+  --erp-tone-eceaed: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eceaed 55%, #29262c));
+  --erp-tone-eceaee: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eceaee 55%, #29262c));
+  --erp-tone-edeaef: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #edeaef 55%, #29262c));
+  --erp-tone-edebef: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #edebef 55%, #29262c));
+  --erp-tone-eeebf0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eeebf0 55%, #29262c));
+  --erp-tone-eeecef: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eeecef 55%, #29262c));
+  --erp-tone-eeecf0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #eeecf0 55%, #29262c));
+  --erp-tone-efedf0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #efedf0 55%, #29262c));
+  --erp-tone-efedf1: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #efedf1 55%, #29262c));
+  --erp-tone-efeef0: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #efeef0 55%, #29262c));
+  --erp-tone-f0eef1: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f0eef1 55%, #29262c));
+  --erp-tone-f0eef2: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f0eef2 55%, #29262c));
+  --erp-tone-f0eff1: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f0eff1 55%, #29262c));
+  --erp-tone-f1eff2: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f1eff2 55%, #29262c));
+  --erp-tone-f1eff3: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f1eff3 55%, #29262c));
+  --erp-tone-f1f0f2: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f1f0f2 55%, #29262c));
+  --erp-tone-f2f0f3: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f2f0f3 55%, #29262c));
+  --erp-tone-f2f0f4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f2f0f4 55%, #29262c));
+  --erp-tone-f2f1f2: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f2f1f2 55%, #29262c));
+  --erp-tone-f2f1f3: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f2f1f3 55%, #29262c));
+  --erp-tone-f3f1f4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f3f1f4 55%, #29262c));
+  --erp-tone-f3f2f3: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f3f2f3 55%, #29262c));
+  --erp-tone-f3f2f4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f3f2f4 55%, #29262c));
+  --erp-tone-f4f2f5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f4f2f5 55%, #29262c));
+  --erp-tone-f4f3f4: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f4f3f4 55%, #29262c));
+  --erp-tone-f4f3f5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f4f3f5 55%, #29262c));
+  --erp-tone-f5f3f6: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f5f3f6 55%, #29262c));
+  --erp-tone-f5f4f5: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f5f4f5 55%, #29262c));
+  --erp-tone-f5f4f6: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f5f4f6 55%, #29262c));
+  --erp-tone-f6f4f7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f6f4f7 55%, #29262c));
+  --erp-tone-f6f5f6: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f6f5f6 55%, #29262c));
+  --erp-tone-f6f5f7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f6f5f7 55%, #29262c));
+  --erp-tone-f7f5f8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f7f5f8 55%, #29262c));
+  --erp-tone-f7f6f7: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f7f6f7 55%, #29262c));
+  --erp-tone-f7f6f8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f7f6f8 55%, #29262c));
+  --erp-tone-f8f7f8: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f8f7f8 55%, #29262c));
+  --erp-tone-f8f7f9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f8f7f9 55%, #29262c));
+  --erp-tone-f9f8f9: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f9f8f9 55%, #29262c));
+  --erp-tone-f9f8fa: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #f9f8fa 55%, #29262c));
+  --erp-tone-faf9fa: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #faf9fa 55%, #29262c));
+  --erp-tone-faf9fb: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #faf9fb 55%, #29262c));
+  --erp-tone-faf9fc: color-mix(in srgb, var(--erp-brand) 14%, color-mix(in srgb, #faf9fc 55%, #29262c));
+}
+/* Finance surfaces use the same selected brand; chart series remain independent. */
+html[data-theme="dark"][data-erp-theme] .mgb-finance[data-finance-theme] {
+  --finance-bg: var(--erp-wall-base);
+  --finance-panel: var(--erp-panel);
+  --finance-panel-alt: var(--erp-hover);
+  --finance-soft: var(--erp-hover);
+  --finance-text: var(--erp-text);
+  --finance-muted: var(--erp-muted);
+  --finance-border: var(--erp-line);
 }

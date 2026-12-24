@@ -184,132 +184,75 @@ export default function BarangKeluarDetailPage() {
   // LOAD MASTER BARANG
   // =====================================================
 
-  async function loadBarang() {
-    try {
+  const [searchError, setSearchError] = useState("");
+  const [searched, setSearched] = useState(false);
+
+  // Search only after typing. Abort stale requests when the query changes.
+  useEffect(() => {
+    const keyword = searchBarang.trim();
+    setBarangList([]);
+    setSearchError("");
+    setSearched(false);
+    setLoadingBarang(false);
+    if (!showAddModal || !keyword) return;
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
       setLoadingBarang(true);
-
-      const keyword = searchBarang.trim();
-
-      const url = keyword
-        ? `/api/master/barang?usedOnly=1&search=${encodeURIComponent(keyword)}`
-        : `/api/master/barang?usedOnly=1`;
-
-      const res = await fetch(url, {
-        cache: "no-store",
-      });
-
-      const json = await res.json();
-
-      if (!res.ok) {
-        throw new Error(
-          json.message || "Gagal mengambil data barang"
+      try {
+        const res = await fetch(
+          `/api/master/barang?usedOnly=1&search=${encodeURIComponent(keyword)}`,
+          { cache: "no-store", signal: controller.signal }
         );
+        const json = await res.json();
+        if (!res.ok || json.success === false) {
+          throw new Error(json.message || "Gagal mengambil data barang");
+        }
+        const list: any[] = Array.isArray(json) ? json
+          : Array.isArray(json.data) ? json.data
+          : Array.isArray(json.data?.items) ? json.data.items
+          : Array.isArray(json.items) ? json.items : [];
+        const normalized: BarangSearch[] = list.map((barang: any) => ({
+          id: Number(barang.id),
+          code: barang.code ?? barang.kodeBarang ?? barang.kode ?? "",
+          name: barang.name ?? barang.namaBarang ?? barang.nama ?? "",
+          stock: Number(barang.stock ?? 0),
+          sellingPrice: Number(barang.sellingPrice ?? 0),
+          priceSummary: barang.priceSummary
+            ? { lastPrice: Number(barang.priceSummary.lastPrice ?? 0) } : null,
+        }));
+        if (!controller.signal.aborted) {
+          setBarangList(normalized);
+          setSearched(true);
+        }
+      } catch (error: any) {
+        if (!controller.signal.aborted) {
+          setSearchError(error?.message || "Gagal mengambil data barang");
+          setSearched(true);
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoadingBarang(false);
       }
-
-      let list: any[] = [];
-
-      if (Array.isArray(json)) {
-        list = json;
-      } else if (Array.isArray(json.data)) {
-        list = json.data;
-      } else if (Array.isArray(json.data?.items)) {
-        list = json.data.items;
-      } else if (Array.isArray(json.items)) {
-        list = json.items;
-      }
-
-      const normalized: BarangSearch[] = list.map((barang: any) => ({
-        id: Number(barang.id),
-
-        code:
-          barang.code ??
-          barang.kodeBarang ??
-          barang.kode ??
-          "",
-
-        name:
-          barang.name ??
-          barang.namaBarang ??
-          barang.nama ??
-          "",
-
-        stock: Number(barang.stock ?? 0),
-
-        sellingPrice:
-          barang.sellingPrice != null
-            ? Number(barang.sellingPrice)
-            : 0,
-
-        priceSummary: barang.priceSummary
-          ? {
-              lastPrice:
-                barang.priceSummary.lastPrice != null
-                  ? Number(barang.priceSummary.lastPrice)
-                  : 0,
-            }
-          : null,
-      }));
-
-      setBarangList(normalized);
-    } catch (error: any) {
-      console.error("LOAD MASTER BARANG ERROR:", error);
-
-      alert(error?.message || "Gagal mengambil data barang");
-
-      setBarangList([]);
-    } finally {
-      setLoadingBarang(false);
-    }
-  }
-
-  // =====================================================
-  // BUKA MODAL TAMBAH
-  // =====================================================
+    }, 300);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [searchBarang, showAddModal]);
 
   function openAddModal() {
-    if (!data) return;
-
-    if (data.status !== "DRAFT") {
-      alert(
-        "Delivery Order yang sudah RELEASED tidak dapat diubah."
-      );
-      return;
-    }
-
+    if (!data || data.status !== "DRAFT") return;
     setSearchBarang("");
     setBarangList([]);
+    setSearchError("");
+    setSearched(false);
     setShowAddModal(true);
-
-    loadBarang();
   }
 
-  // =====================================================
-  // CLOSE MODAL
-  // =====================================================
-
   function closeAddModal() {
-    if (loadingBarang) return;
-
     setShowAddModal(false);
     setSearchBarang("");
     setBarangList([]);
+    setSearchError("");
+    setSearched(false);
   }
-
-  // =====================================================
-  // SEARCH BARANG
-  // =====================================================
-
-  useEffect(() => {
-    if (!showAddModal) return;
-
-    const timer = setTimeout(() => {
-      loadBarang();
-    }, 300);
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [searchBarang, showAddModal]);
 
   // =====================================================
   // TAMBAH BARANG
@@ -1977,361 +1920,87 @@ export default function BarangKeluarDetailPage() {
 
       {/* ================================================= */}
       {/* MODAL TAMBAH BARANG */}
-      {/* ================================================= */}
-
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-
-          <div
-            className="absolute inset-0"
-            onClick={() => {
-              if (!loadingBarang) {
-                closeAddModal();
-              }
-            }}
-          />
-
-          <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-white/70 bg-card shadow-[0_30px_100px_rgba(15,23,42,0.25)]">
-
-            {/* MODAL HEADER */}
-
-            <div className="relative overflow-hidden border-b border-slate-100">
-
-              <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[var(--erp-panel-tone-efedf1)] blur-3xl" />
-
-              <div className="relative flex items-center justify-between px-5 py-5 md:px-7">
-
-                <div className="flex items-center gap-3">
-
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f4)] ring-4 ring-[var(--erp-tone-faf9fa)]">
-                    <Sparkles className="h-5 w-5 text-[var(--erp-legacy-7a4e73)]" />
-                  </div>
-
-                  <div>
-
-                    <div className="flex items-center gap-2">
-
-                      <h2 className="text-base font-black text-slate-900 md:text-lg">
-                        Tambah Barang
-                      </h2>
-
-                      <span className="rounded-full bg-[var(--erp-panel-tone-f2f0f4)] px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[var(--erp-legacy-7a4e73)]">
-                        Draft
-                      </span>
-
-                    </div>
-
-                    <p className="mt-1 text-xs text-slate-400">
-                      Pilih barang dari Master Barang untuk
-                      ditambahkan ke dokumen.
-                    </p>
-
-                  </div>
-
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-3 backdrop-blur-sm sm:p-6"
+          onClick={closeAddModal}>
+          <section role="dialog" aria-modal="true" aria-labelledby="add-barang-title"
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[var(--erp-line,#8884)] bg-card text-foreground shadow-2xl">
+            <header className="flex items-center justify-between gap-4 border-b border-[var(--erp-line,#8884)] px-5 py-5 sm:px-7">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--erp-accent,#64748b)]/15 text-[var(--erp-accent,#64748b)]">
+                  <Package className="h-6 w-6" />
                 </div>
-
-                <button
-                  type="button"
-                  onClick={closeAddModal}
-                  disabled={loadingBarang}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-
+                <div>
+                  <h2 id="add-barang-title" className="text-lg font-bold tracking-tight">Tambah Barang</h2>
+                  <p className="mt-0.5 text-xs text-muted-foreground">Cari barang untuk ditambahkan ke dokumen.</p>
+                </div>
               </div>
-            </div>
-
-            {/* SEARCH */}
-
-            <div className="border-b border-slate-100 bg-[#FBFBFB] px-5 py-4 md:px-7">
-
+              <button type="button" onClick={closeAddModal} aria-label="Tutup modal"
+                className="rounded-xl p-2 text-muted-foreground transition hover:bg-muted hover:text-foreground"><X className="h-5 w-5" /></button>
+            </header>
+            <div className="border-b border-[var(--erp-line,#8884)] px-5 py-4 sm:px-7">
               <div className="relative">
-
-                <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-
-                <input
-                  type="text"
-                  value={searchBarang}
-                  onChange={(e) =>
-                    setSearchBarang(e.target.value)
-                  }
-                  autoFocus
-                  placeholder="Cari kode atau nama barang..."
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-card pl-11 pr-11 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--erp-tone-7a4e73)] focus:ring-4 focus:ring-[var(--erp-tone-7a4e73)]/10"
-                />
-
-                {searchBarang && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSearchBarang("")
-                    }
-                    className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <input autoFocus value={searchBarang} onChange={(e) => setSearchBarang(e.target.value)}
+                  placeholder="Ketik kode atau nama barang..." aria-label="Cari barang"
+                  className="h-12 w-full rounded-2xl border border-[var(--erp-line,#8884)] bg-background pl-11 pr-11 text-sm text-foreground outline-none transition focus:border-[var(--erp-accent,#64748b)] focus:ring-2 focus:ring-[var(--erp-accent,#64748b)]/20" />
+                {searchBarang && <button type="button" onClick={() => setSearchBarang("")} aria-label="Hapus pencarian"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted-foreground hover:bg-muted"><X className="h-4 w-4" /></button>}
               </div>
-
-              <div className="mt-3 flex items-center justify-between">
-
-                <div className="flex items-center gap-2">
-
-                  <Search className="h-3 w-3 text-slate-300" />
-
-                  <p className="text-[10px] font-medium text-slate-400">
-                    {searchBarang
-                      ? `Hasil pencarian untuk "${searchBarang}"`
-                      : "Gunakan kode atau nama untuk mencari barang."}
-                  </p>
-
-                </div>
-
-                {!loadingBarang && (
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-500">
-                    {barangList.length} barang
-                  </span>
-                )}
-
-              </div>
-
+              <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
+                {loadingBarang ? "Mencari barang..." : searched && !searchError ? `${barangList.length} barang ditemukan` : "Pencarian dimulai saat Anda mengetik."}
+              </p>
             </div>
-
-            {/* LIST */}
-
-            <div className="min-h-0 flex-1 overflow-y-auto">
-
+            <div className="min-h-[220px] flex-1 overflow-y-auto sm:min-h-[300px]" aria-live="polite">
               {loadingBarang ? (
-                <div className="flex min-h-[340px] items-center justify-center">
-
-                  <div className="flex flex-col items-center text-center">
-
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--erp-panel-tone-f2f0f4)]">
-                      <RefreshCw className="h-6 w-6 animate-spin text-[var(--erp-legacy-7a4e73)]" />
-                    </div>
-
-                    <p className="mt-4 text-sm font-black text-slate-700">
-                      Memuat Master Barang
-                    </p>
-
-                    <p className="mt-1 text-xs text-slate-400">
-                      Mengambil data barang terbaru...
-                    </p>
-
-                  </div>
-
+                <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 text-muted-foreground">
+                  <RefreshCw className="h-6 w-6 animate-spin" /><span className="text-sm">Mencari barang...</span>
                 </div>
-              ) : barangList.length > 0 ? (
-                <div className="divide-y divide-slate-100">
-
+              ) : searchError ? (
+                <div className="flex min-h-[220px] flex-col items-center justify-center gap-2 px-6 text-center">
+                  <AlertTriangle className="h-6 w-6 text-amber-500" /><p className="text-sm font-semibold">Pencarian gagal</p>
+                  <p className="text-xs text-muted-foreground">{searchError}. Ubah kata pencarian untuk mencoba lagi.</p>
+                </div>
+              ) : !searchBarang.trim() || !searched ? (
+                <div className="flex min-h-[220px] flex-col items-center justify-center gap-2 px-6 text-center">
+                  <div className="mb-2 rounded-2xl bg-muted p-4 text-muted-foreground"><Search className="h-6 w-6" /></div>
+                  <p className="text-sm font-semibold">Cari barang dari master</p>
+                  <p className="text-xs text-muted-foreground">Masukkan kode atau nama barang untuk menampilkan hasil.</p>
+                </div>
+              ) : barangList.length === 0 ? (
+                <div className="flex min-h-[220px] flex-col items-center justify-center gap-2 px-6 text-center">
+                  <Search className="mb-2 h-6 w-6 text-muted-foreground" /><p className="text-sm font-semibold">Barang tidak ditemukan</p>
+                  <p className="text-xs text-muted-foreground">Coba kata pencarian lain.</p>
+                </div>
+              ) : (
+                <div className="space-y-2 p-3 sm:p-5">
                   {barangList.map((barang) => {
-
-                    const alreadyExists =
-                      data.items.some(
-                        (item) =>
-                          Number(item.barangId) ===
-                          Number(barang.id)
-                      );
-
-                    const summaryPrice =
-                      Number(
-                        barang.priceSummary?.lastPrice ??
-                          0
-                      );
-
-                    const sellingPrice =
-                      Number(
-                        barang.sellingPrice ?? 0
-                      );
-
-                    const displayPrice =
-                      summaryPrice > 0
-                        ? summaryPrice
-                        : sellingPrice;
-
-                    const stock =
-                      Number(barang.stock || 0);
-
+                    const exists = data.items.some((item) => Number(item.barangId) === barang.id);
+                    const price = Number(barang.priceSummary?.lastPrice ?? 0) > 0
+                      ? Number(barang.priceSummary?.lastPrice) : Number(barang.sellingPrice ?? 0);
                     return (
-                      <button
-                        key={barang.id}
-                        type="button"
-                        onClick={() =>
-                          !alreadyExists &&
-                          addBarang(barang)
-                        }
-                        disabled={alreadyExists}
-                        className={`group flex w-full items-center gap-4 px-5 py-4 text-left transition md:px-7 ${
-                          alreadyExists
-                            ? "cursor-not-allowed bg-slate-50/80"
-                            : "hover:bg-[var(--erp-panel-tone-f8f7f8)]"
-                        }`}
-                      >
-
-                        {/* ICON */}
-
-                        <div
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
-                            alreadyExists
-                              ? "bg-slate-100"
-                              : "bg-[var(--erp-panel-tone-f2f0f4)] group-hover:bg-[var(--erp-panel-tone-ebe9ed)]"
-                          }`}
-                        >
-                          {alreadyExists ? (
-                            <Check className="h-5 w-5 text-[var(--erp-legacy-7a4e73)]" />
-                          ) : (
-                            <Package className="h-5 w-5 text-[var(--erp-legacy-7a4e73)]" />
-                          )}
-                        </div>
-
-                        {/* INFO */}
-
+                      <button key={barang.id} type="button" disabled={exists} onClick={() => addBarang(barang)}
+                        className="flex w-full items-center gap-3 rounded-2xl border border-[var(--erp-line,#8884)] p-3 text-left transition enabled:hover:bg-muted disabled:opacity-55 sm:gap-4 sm:p-4">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"><Package className="h-5 w-5" /></div>
                         <div className="min-w-0 flex-1">
-
-                          <div className="flex flex-wrap items-center gap-2">
-
-                            <p
-                              className={`truncate text-sm font-bold ${
-                                alreadyExists
-                                  ? "text-slate-400"
-                                  : "text-slate-800"
-                              }`}
-                            >
-                              {barang.name}
-                            </p>
-
-                            {alreadyExists && (
-                              <span className="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-slate-500">
-                                Sudah Ditambahkan
-                              </span>
-                            )}
-
-                          </div>
-
-                          <div className="mt-1.5 flex items-center gap-2">
-
-                            <span className="rounded-md border border-slate-200 bg-card px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500">
-                              {barang.code || "-"}
-                            </span>
-
-                          </div>
-
+                          <p className="truncate text-sm font-semibold">{barang.name}</p>
+                          <p className="mt-1 text-xs text-muted-foreground">{barang.code || "-"} · Stok {formatNumber(barang.stock)}</p>
+                          {exists && <p className="mt-1 text-xs text-muted-foreground">Sudah ditambahkan</p>}
                         </div>
-
-                        {/* STOCK */}
-
-                        <div className="hidden shrink-0 text-right sm:block">
-
-                          <p className="text-[9px] font-black uppercase tracking-[0.13em] text-slate-400">
-                            Stock
-                          </p>
-
-                          <p
-                            className={`mt-1 text-sm font-black ${
-                              stock > 0
-                                ? "text-slate-700"
-                                : "text-red-600"
-                            }`}
-                          >
-                            {formatNumber(stock)}
-                          </p>
-
-                        </div>
-
-                        {/* PRICE */}
-
-                        <div className="hidden w-36 shrink-0 text-right md:block">
-
-                          <p className="text-[9px] font-black uppercase tracking-[0.13em] text-slate-400">
-                            Last Price
-                          </p>
-
-                          <p
-                            className={`mt-1 text-sm font-black ${
-                              displayPrice > 0
-                                ? "text-slate-700"
-                                : "text-red-500"
-                            }`}
-                          >
-                            {formatCurrency(
-                              displayPrice
-                            )}
-                          </p>
-
-                        </div>
-
-                        {/* ACTION */}
-
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-400 transition group-hover:bg-[var(--erp-tone-281d30)] group-hover:text-white">
-
-                          {alreadyExists ? (
-                            <Check className="h-4 w-4" />
-                          ) : (
-                            <Plus className="h-4 w-4" />
-                          )}
-
-                        </div>
-
+                        <div className="shrink-0 text-right"><p className="text-[10px] text-muted-foreground">Last Price</p><p className="text-sm font-semibold">{formatCurrency(price)}</p></div>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">{exists ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}</span>
                       </button>
                     );
                   })}
-
-                </div>
-              ) : (
-                <div className="flex min-h-[340px] flex-col items-center justify-center px-5 text-center">
-
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100">
-                    <Search className="h-7 w-7 text-slate-300" />
-                  </div>
-
-                  <p className="mt-5 text-sm font-black text-slate-700">
-                    Barang tidak ditemukan
-                  </p>
-
-                  <p className="mt-1.5 max-w-sm text-xs leading-5 text-slate-400">
-                    Coba gunakan kode atau nama barang yang
-                    berbeda.
-                  </p>
-
                 </div>
               )}
-
             </div>
-
-            {/* MODAL FOOTER */}
-
-            <div className="flex flex-col gap-3 border-t border-slate-100 bg-[#FBFBFB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-7">
-
-              <div className="flex items-center gap-2.5">
-
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f2f0f4)]">
-                  <CircleDollarSign className="h-3.5 w-3.5 text-[var(--erp-legacy-7a4e73)]" />
-                </div>
-
-                <p className="text-[10px] font-medium leading-5 text-slate-500">
-                  Harga otomatis mengambil{" "}
-                  <strong className="font-bold text-slate-700">
-                    Last Price
-                  </strong>{" "}
-                  terlebih dahulu.
-                </p>
-
-              </div>
-
-              <button
-                type="button"
-                onClick={closeAddModal}
-                disabled={loadingBarang}
-                className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-card px-5 text-sm font-bold text-slate-600 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Tutup
-              </button>
-
-            </div>
-
-          </div>
+            <footer className="flex items-center justify-between gap-3 border-t border-[var(--erp-line,#8884)] px-5 py-4 sm:px-7">
+              <p className="text-xs text-muted-foreground">Harga menggunakan Last Price jika tersedia.</p>
+              <button type="button" onClick={closeAddModal} className="rounded-xl border border-[var(--erp-line,#8884)] px-4 py-2 text-sm font-semibold transition hover:bg-muted">Tutup</button>
+            </footer>
+          </section>
         </div>
       )}
     </div>

@@ -54,6 +54,9 @@ type Barang = {
   name: string;
   unit: string;
 
+  transactionCount?: number | string | null;
+  lastTransactionAt?: string | Date | null;
+
   purchasePrice?: number | string | null;
 
   hargaPembelian?: number | string | null;
@@ -642,6 +645,12 @@ export default function PurchaseOutletDetailPage() {
         source?.unit ||
         source?.barang?.unit ||
         "",
+
+      transactionCount:
+        source?.transactionCount ?? source?.barang?.transactionCount ?? 0,
+
+      lastTransactionAt:
+        source?.lastTransactionAt ?? source?.barang?.lastTransactionAt ?? null,
 
       purchasePrice:
         source?.purchasePrice ??
@@ -3098,6 +3107,16 @@ export default function PurchaseOutletDetailPage() {
                                             }
                                           </span>
 
+                                        </div>
+
+                                        <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[10px] font-semibold text-[var(--erp-accent)]">
+                                          <span>{Number(item.transactionCount ?? 0).toLocaleString("id-ID")} transaksi</span>
+                                          <span aria-hidden="true">•</span>
+                                          <span>
+                                            Terakhir: {item.lastTransactionAt && !Number.isNaN(new Date(item.lastTransactionAt).getTime())
+                                              ? new Date(item.lastTransactionAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })
+                                              : "Belum ada transaksi"}
+                                          </span>
                                         </div>
 
                                       </div>

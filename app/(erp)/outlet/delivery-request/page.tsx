@@ -938,11 +938,12 @@ export default function DeliveryRequestPage() {
       className="delivery-request-page min-h-screen bg-[var(--erp-panel-tone-f6f4f7)] p-4 md:p-6"
       style={{
         backgroundImage:
-          "radial-gradient(circle at 10% 0%, rgba(16,185,129,0.055), transparent 28%), radial-gradient(circle at 90% 15%, rgba(4,28,23,0.045), transparent 30%)",
+          "radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--erp-brand) 5%, transparent), transparent 28%), radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--erp-brand) 4%, transparent), transparent 30%)",
       }}
     >
       <style jsx global>{`
         .delivery-request-page {
+          --dr-brand-ink: var(--erp-brand, #714b67);
           color-scheme: light;
           --dr-page: #F6F4F7;
           --dr-surface: #ffffff;
@@ -952,20 +953,28 @@ export default function DeliveryRequestPage() {
           --dr-text: var(--erp-legacy-19131d);
           --dr-text-soft: var(--erp-legacy-4a4350);
           --dr-muted: #7F727D;
-          --dr-accent: #0b6b55;
+          --dr-accent: var(--erp-accent, #714b67);
         }
 
-        @media (prefers-color-scheme: dark) {
-          .delivery-request-page {
+          html[data-theme="dark"] .delivery-request-page {
+            --dr-brand-ink: var(--erp-brand-light, #c7a5c5);
+            --dr-page: var(--erp-wall-base);
+            --dr-surface: var(--erp-panel);
+            --dr-surface-soft: var(--erp-panel);
+            --dr-surface-muted: var(--erp-hover);
+            --dr-border: var(--erp-line);
+            --dr-text: var(--erp-text);
+            --dr-text-soft: var(--erp-text);
+            --dr-muted: var(--erp-muted);
             color-scheme: dark;
-            background-color: var(--erp-legacy-110d14) !important;
+            background-color: var(--erp-wall-base) !important;
             background-image:
-              radial-gradient(circle at 8% 0%, rgba(16,185,129,.10), transparent 28%),
-              radial-gradient(circle at 92% 12%, rgba(20,184,166,.07), transparent 30%) !important;
+              radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--erp-brand-light) 8%, transparent), transparent 28%),
+              radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--erp-brand-light) 5%, transparent), transparent 30%) !important;
             color: var(--erp-legacy-edebef);
           }
 
-          .delivery-request-page :is(
+          html[data-theme="dark"] .delivery-request-page :is(
             [class*="bg-card"],
             [class*="bg-[#F"],
             [class*="bg-[#E"],
@@ -977,11 +986,11 @@ export default function DeliveryRequestPage() {
             [class*="bg-[#F1"],
             [class*="bg-[#EC"]
           ) {
-            background-color: var(--erp-legacy-19131e) !important;
+            background-color: var(--erp-panel) !important;
             background-image: none !important;
           }
 
-          .delivery-request-page :is(
+          html[data-theme="dark"] .delivery-request-page :is(
             [class*="bg-[var(--erp-panel-tone-f6f4f7)]"],
             [class*="bg-[var(--erp-panel-tone-f9f8f9)]"],
             [class*="bg-[var(--erp-panel-tone-faf9fa)]"],
@@ -990,20 +999,20 @@ export default function DeliveryRequestPage() {
             [class*="bg-[var(--erp-panel-tone-f7f6f8)]"],
             [class*="bg-[var(--erp-panel-tone-faf9fb)]"]
           ) {
-            background-color: var(--erp-legacy-1e1625) !important;
+            background-color: var(--erp-panel) !important;
           }
 
-          .delivery-request-page :is(
+          html[data-theme="dark"] .delivery-request-page :is(
             [class*="bg-[var(--erp-panel-tone-f0eef1)]"],
             [class*="bg-[var(--erp-panel-tone-f0eef2)]"],
             [class*="bg-[var(--erp-panel-tone-e7e4ea)]"],
             [class*="bg-[var(--erp-panel-tone-efedf1)]"],
             [class*="bg-[var(--erp-panel-tone-f2f0f3)]"]
           ) {
-            background-color: var(--erp-legacy-261c2e) !important;
+            background-color: var(--erp-hover) !important;
           }
 
-          .delivery-request-page :is(
+          html[data-theme="dark"] .delivery-request-page :is(
             [class*="text-[#19131D]"],
             [class*="text-[#302836]"],
             [class*="text-[#3B3440]"],
@@ -1015,50 +1024,50 @@ export default function DeliveryRequestPage() {
             color: var(--erp-legacy-ece9ee) !important;
           }
 
-          .delivery-request-page :is(
+          html[data-theme="dark"] .delivery-request-page :is(
             [class*="text-[#7F727D]"],
             [class*="text-[#879892]"],
             [class*="text-[#8A9B95]"],
             [class*="text-[#9AA9A4]"],
             [class*="text-[#A7B8B2]"]
           ) {
-            color: #9ab2a8 !important;
+            color: var(--erp-muted) !important;
           }
 
-          .delivery-request-page :is(
+          html[data-theme="dark"] .delivery-request-page :is(
             [class*="border-[#D"],
             [class*="border-[#C"],
             [class*="border-[#B"],
             [class*="border-[#E"]
           ) {
-            border-color: rgba(133, 176, 157, .20) !important;
+            border-color: color-mix(in srgb, var(--erp-brand-light) 20%, transparent) !important;
           }
 
-          .delivery-request-page :is(input, select, textarea) {
+          html[data-theme="dark"] .delivery-request-page :is(input, select, textarea) {
             color: var(--erp-legacy-ece9ee) !important;
-            background-color: var(--erp-legacy-1e1625) !important;
-            border-color: rgba(133, 176, 157, .24) !important;
+            background-color: var(--erp-panel) !important;
+            border-color: color-mix(in srgb, var(--erp-brand-light) 24%, transparent) !important;
             color-scheme: dark;
           }
 
-          .delivery-request-page :is(input, select, textarea)::placeholder {
-            color: #78948a !important;
+          html[data-theme="dark"] .delivery-request-page :is(input, select, textarea)::placeholder {
+            color: var(--erp-muted) !important;
           }
 
-          .delivery-request-page select option {
+          html[data-theme="dark"] .delivery-request-page select option {
             color: var(--erp-legacy-ece9ee);
-            background: var(--erp-legacy-1e1625);
+            background: var(--erp-panel);
           }
 
-          .delivery-request-page table tbody tr {
-            border-color: rgba(133, 176, 157, .16) !important;
+          html[data-theme="dark"] .delivery-request-page table tbody tr {
+            border-color: color-mix(in srgb, var(--erp-brand-light) 16%, transparent) !important;
           }
 
-          .delivery-request-page table tbody tr:hover {
-            background-color: rgba(16, 185, 129, .075) !important;
+          html[data-theme="dark"] .delivery-request-page table tbody tr:hover {
+            background-color: color-mix(in srgb, var(--erp-brand-light) 8%, transparent) !important;
           }
 
-          .delivery-request-page :is(
+          html[data-theme="dark"] .delivery-request-page :is(
             [class*="shadow-[0_"],
             [class*="shadow-sm"],
             [class*="shadow-md"]
@@ -1066,70 +1075,93 @@ export default function DeliveryRequestPage() {
             box-shadow: 0 14px 36px rgba(0, 0, 0, .20) !important;
           }
 
-          .delivery-request-page [class*="bg-gradient-to-r"] {
-            background-image: linear-gradient(90deg, var(--erp-legacy-1e1625), var(--erp-legacy-19131e), var(--erp-legacy-1e1625)) !important;
+          html[data-theme="dark"] .delivery-request-page [class*="bg-gradient-to-r"] {
+            background-image: linear-gradient(90deg, var(--erp-panel), var(--erp-panel), var(--erp-panel)) !important;
           }
 
-          .delivery-request-page [class*="hover:bg-[#F"]:hover,
-          .delivery-request-page [class*="hover:bg-[#E"]:hover {
-            background-color: var(--erp-legacy-291e32) !important;
+          html[data-theme="dark"] .delivery-request-page [class*="hover:bg-[#F"]:hover,
+          html[data-theme="dark"] .delivery-request-page [class*="hover:bg-[#E"]:hover {
+            background-color: var(--erp-hover) !important;
           }
 
-          .delivery-request-page [class*="text-red-900"],
-          .delivery-request-page [class*="text-red-800"] {
+          html[data-theme="dark"] .delivery-request-page [class*="text-red-900"],
+          html[data-theme="dark"] .delivery-request-page [class*="text-red-800"] {
             color: #fecaca !important;
           }
 
-          .delivery-request-page [class*="text-amber-900"],
-          .delivery-request-page [class*="text-amber-800"] {
+          html[data-theme="dark"] .delivery-request-page [class*="text-amber-900"],
+          html[data-theme="dark"] .delivery-request-page [class*="text-amber-800"] {
             color: #fde68a !important;
           }
 
-          .delivery-request-page [class*="text-violet-900"] {
+          html[data-theme="dark"] .delivery-request-page [class*="text-violet-900"] {
             color: #ddd6fe !important;
           }
 
-          .delivery-request-page [class*="border-red-"],
-          .delivery-request-page [class*="border-amber-"],
-          .delivery-request-page [class*="border-violet-"] {
+          html[data-theme="dark"] .delivery-request-page [class*="border-red-"],
+          html[data-theme="dark"] .delivery-request-page [class*="border-amber-"],
+          html[data-theme="dark"] .delivery-request-page [class*="border-violet-"] {
             border-color: rgba(255, 255, 255, .14) !important;
           }
 
-          .delivery-request-page [class*="bg-red-50"],
-          .delivery-request-page [class*="bg-amber-50"],
-          .delivery-request-page [class*="bg-violet-50"] {
+          html[data-theme="dark"] .delivery-request-page [class*="bg-red-50"],
+          html[data-theme="dark"] .delivery-request-page [class*="bg-amber-50"],
+          html[data-theme="dark"] .delivery-request-page [class*="bg-violet-50"] {
             background-color: rgba(127, 29, 29, .20) !important;
           }
 
-          .delivery-request-page [class*="text-emerald-700"],
-          .delivery-request-page [class*="text-green-700"] {
-            color: #6ee7b7 !important;
+          html[data-theme="dark"] .delivery-request-page [class*="text-emerald-700"],
+          html[data-theme="dark"] .delivery-request-page [class*="text-green-700"] {
+            color: var(--erp-brand-light) !important;
           }
 
-          .delivery-request-page [class*="border-emerald-"] {
-            border-color: rgba(52, 211, 153, .24) !important;
+          html[data-theme="dark"] .delivery-request-page [class*="border-emerald-"] {
+            border-color: color-mix(in srgb, var(--erp-brand-light) 24%, transparent) !important;
           }
 
-          .delivery-request-page [class*="bg-emerald-50"],
-          .delivery-request-page [class*="bg-green-50"] {
-            background-color: rgba(16, 185, 129, .12) !important;
+          html[data-theme="dark"] .delivery-request-page [class*="bg-emerald-50"],
+          html[data-theme="dark"] .delivery-request-page [class*="bg-green-50"] {
+            background-color: color-mix(in srgb, var(--erp-brand) 18%, transparent) !important;
           }
 
-          .delivery-request-page [class*="text-slate-600"] {
+          html[data-theme="dark"] .delivery-request-page [class*="text-slate-600"] {
             color: #cbd5e1 !important;
           }
 
-          .delivery-request-page [class*="bg-slate-100"] {
-            background-color: var(--erp-legacy-312937) !important;
+          html[data-theme="dark"] .delivery-request-page [class*="bg-slate-100"] {
+            background-color: var(--erp-hover) !important;
           }
 
-          .delivery-request-page [class*="border-dashed"] {
-            border-color: rgba(133, 176, 157, .32) !important;
+          html[data-theme="dark"] .delivery-request-page [class*="border-dashed"] {
+            border-color: color-mix(in srgb, var(--erp-brand-light) 32%, transparent) !important;
           }
 
-          .delivery-request-page [class*="backdrop-blur"] {
+          html[data-theme="dark"] .delivery-request-page [class*="backdrop-blur"] {
             backdrop-filter: blur(14px);
           }
+
+        /* Brand hero: use the selected theme, never the legacy warehouse green. */
+        .delivery-request-page .dr-brand-hero {
+          background-color: var(--erp-brand, #714b67);
+          color: #fff;
+        }
+        html[data-theme="dark"] .delivery-request-page .dr-brand-hero {
+          background-color: color-mix(in srgb, var(--erp-brand) 32%, var(--erp-panel));
+        }
+        .delivery-request-page .dr-brand-hero [class*="text-emerald-"] {
+          color: #f3edf5;
+        }
+        .delivery-request-page .dr-brand-hero [class*="border-emerald-"] {
+          border-color: color-mix(in srgb, var(--erp-brand-light) 35%, transparent);
+        }
+        .delivery-request-page .dr-brand-hero [class*="bg-emerald-"] {
+          background-color: var(--erp-brand-light);
+        }
+        .delivery-request-page .dr-brand-hero [class*="bg-emerald-400/10"] {
+          background-color: color-mix(in srgb, var(--erp-brand-light) 14%, transparent);
+        }
+        .delivery-request-page .dr-brand-hero [class*="bg-emerald-400/10"]:not([class*="rounded-full"]) {
+          background-color: transparent;
         }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -1145,12 +1177,12 @@ export default function DeliveryRequestPage() {
             PREMIUM HEADER
         ================================================== */}
 
-        <section className="relative overflow-hidden rounded-[30px] border border-[var(--erp-tone-261c2e)] bg-[#041C17] shadow-[0_24px_70px_rgba(4,28,23,0.18)]">
+        <section className="dr-brand-hero relative overflow-hidden rounded-[30px] border border-[var(--erp-line)] shadow-[0_24px_70px_rgba(0,0,0,0.18)]">
           <div
             className="absolute inset-0 opacity-90"
             style={{
               background:
-                "radial-gradient(circle at 90% 0%, rgba(16,185,129,0.24), transparent 30%), radial-gradient(circle at 65% 110%, rgba(16,185,129,0.10), transparent 38%)",
+                "radial-gradient(circle at 90% 0%, color-mix(in srgb, var(--erp-brand-light) 22%, transparent), transparent 35%), radial-gradient(circle at 65% 110%, color-mix(in srgb, var(--erp-brand) 22%, transparent), transparent 40%)",
             }}
           />
 
@@ -1164,7 +1196,7 @@ export default function DeliveryRequestPage() {
                 <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] border border-emerald-300/20 bg-[var(--erp-tone-18121d)] text-emerald-300 shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
                   <Package className="h-7 w-7" />
 
-                  <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-[3px] border-[#041C17] bg-emerald-400" />
+                  <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-[3px] border-[var(--erp-brand)] bg-emerald-400" />
                 </div>
 
                 <div>
@@ -1308,7 +1340,7 @@ export default function DeliveryRequestPage() {
                     <span
                       className={`text-[11px] font-black tracking-wider ${
                         step.active
-                          ? "text-[#0B6B55]"
+                          ? "text-[var(--dr-brand-ink)]"
                           : "text-[#9AA9A4]"
                       }`}
                     >
@@ -1391,7 +1423,7 @@ export default function DeliveryRequestPage() {
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-tone-18121d)] text-emerald-300"><CalendarDays className="h-5 w-5" /></div>
-                <div><div className="flex items-center gap-2"><h2 className="text-sm font-black text-[#19131D]">Filter & Pencarian</h2>{hasActiveFilters && <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#0B6B55]">Aktif</span>}</div><p className="mt-0.5 text-[11px] text-[#7F727D]">Persempit data berdasarkan periode, outlet, status, atau kata kunci.</p></div>
+                <div><div className="flex items-center gap-2"><h2 className="text-sm font-black text-[#19131D]">Filter & Pencarian</h2>{hasActiveFilters && <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[var(--dr-brand-ink)]">Aktif</span>}</div><p className="mt-0.5 text-[11px] text-[#7F727D]">Persempit data berdasarkan periode, outlet, status, atau kata kunci.</p></div>
               </div>
               {hasActiveFilters && <button type="button" onClick={resetFilters} className="inline-flex h-9 items-center justify-center gap-2 self-start rounded-xl border border-[var(--erp-tone-e2dee5)] bg-card px-3.5 text-xs font-bold text-[#625460] shadow-sm transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] hover:text-[#18121D] lg:self-auto"><XCircle className="h-4 w-4" />Reset Filter</button>}
             </div>
@@ -1403,7 +1435,7 @@ export default function DeliveryRequestPage() {
             {isAdmin && <div className="relative"><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">Outlet</label><select value={outletFilter} onChange={(event) => setOutletFilter(event.target.value)} className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-3.5 pr-9 text-sm font-bold text-[#3B3440] outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"><option value="ALL">Semua Outlet</option>{outletOptions.map((outlet) => <option key={outlet.id} value={outlet.id}>{outlet.code} - {outlet.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 -translate-y-1/2 text-[#8A9B95]" /></div>}
             <div className="relative"><label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.12em] text-[#879892]">Status</label><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as "ALL" | DeliveryRequestStatus)} className="h-11 w-full appearance-none rounded-xl border border-[var(--erp-tone-e3e0e6)] bg-card px-3.5 pr-9 text-sm font-bold text-[#3B3440] outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"><option value="ALL">Semua Status</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="PROCESSING">Processing</option><option value="COMPLETED">Completed</option><option value="REJECTED">Rejected</option><option value="CANCELLED">Cancelled</option></select><ChevronDown className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 -translate-y-1/2 text-[#8A9B95]" /></div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-faf9fa)] px-5 py-3"><div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#7F727D]"><span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-e2dee5)] bg-card px-2.5 py-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{filteredData.length} hasil</span>{(fromDate || toDate) && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[#0B6B55]">{fromDate || "Awal"} → {toDate || "Sekarang"}</span>}{isAdmin && outletFilter !== "ALL" && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[#0B6B55]">{outletOptions.find((x) => String(x.id) === outletFilter)?.code || "Outlet"}</span>}</div><span className="text-[10px] font-medium text-[#8A9B95]">Tanggal berdasarkan tanggal request.</span></div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--erp-tone-eceaed)] bg-[var(--erp-panel-tone-faf9fa)] px-5 py-3"><div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#7F727D]"><span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--erp-tone-e2dee5)] bg-card px-2.5 py-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{filteredData.length} hasil</span>{(fromDate || toDate) && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[var(--dr-brand-ink)]">{fromDate || "Awal"} → {toDate || "Sekarang"}</span>}{isAdmin && outletFilter !== "ALL" && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[var(--dr-brand-ink)]">{outletOptions.find((x) => String(x.id) === outletFilter)?.code || "Outlet"}</span>}</div><span className="text-[10px] font-medium text-[#8A9B95]">Tanggal berdasarkan tanggal request.</span></div>
         </section>
 
         {/* ==================================================
@@ -1439,7 +1471,7 @@ export default function DeliveryRequestPage() {
         {loading ? (
           <div className="rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card p-16 text-center shadow-[0_10px_35px_rgba(4,28,23,0.045)]">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[var(--erp-panel-tone-f0eef1)]">
-              <Loader2 className="h-7 w-7 animate-spin text-[#0B6B55]" />
+              <Loader2 className="h-7 w-7 animate-spin text-[var(--dr-brand-ink)]" />
             </div>
 
             <p className="mt-5 text-sm font-extrabold text-[#19131D]">
@@ -1452,7 +1484,7 @@ export default function DeliveryRequestPage() {
           </div>
         ) : filteredData.length === 0 ? (
           <div className="rounded-[26px] border border-dashed border-[#BFD3CC] bg-card p-14 text-center shadow-sm">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)]">
               <Package className="h-8 w-8" />
             </div>
 
@@ -1484,7 +1516,7 @@ export default function DeliveryRequestPage() {
                 </p>
               </div>
 
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-[var(--erp-panel-tone-f0eef2)] px-3 py-1.5 text-xs font-bold text-[#0B6B55]">
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-[var(--erp-panel-tone-f0eef2)] px-3 py-1.5 text-xs font-bold text-[var(--dr-brand-ink)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_7px_rgba(16,185,129,0.5)]" />
                 {filteredData.length} Request
               </div>
@@ -1572,7 +1604,7 @@ export default function DeliveryRequestPage() {
 
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55] transition group-hover:border-emerald-200 group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)] transition group-hover:border-emerald-200 group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
                                 <FileText className="h-4 w-4" />
                               </div>
 
@@ -1601,7 +1633,7 @@ export default function DeliveryRequestPage() {
 
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-2.5">
-                              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
+                              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)]">
                                 <Store className="h-4 w-4" />
                               </div>
 
@@ -1666,7 +1698,7 @@ export default function DeliveryRequestPage() {
                             </p>
 
                             {noteCount > 0 && (
-                              <p className="mt-1 text-[11px] font-bold text-[#0B6B55]">
+                              <p className="mt-1 text-[11px] font-bold text-[var(--dr-brand-ink)]">
                                 {noteCount}{" "}
                                 catatan barang
                               </p>
@@ -1868,7 +1900,7 @@ function SummaryCard({
     },
 
     emerald: {
-      icon: "border-emerald-100 bg-emerald-50 text-[#0B6B55]",
+      icon: "border-emerald-100 bg-emerald-50 text-[var(--dr-brand-ink)]",
       glow: "group-hover:border-emerald-200",
     },
 
@@ -2016,7 +2048,7 @@ function SearchableBarangSelect({
             }
           }}
           disabled={disabled}
-          className="flex h-10 w-10 shrink-0 items-center justify-center text-[#7F727D] transition hover:text-[#0B6B55] disabled:cursor-not-allowed"
+          className="flex h-10 w-10 shrink-0 items-center justify-center text-[#7F727D] transition hover:text-[var(--dr-brand-ink)] disabled:cursor-not-allowed"
           aria-label="Buka pilihan barang"
         >
           <ChevronDown
@@ -2071,7 +2103,7 @@ function SearchableBarangSelect({
                     disabled={isExcluded}
                     className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition ${
                       isSelected
-                        ? "bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]"
+                        ? "bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)]"
                         : isExcluded
                           ? "cursor-not-allowed opacity-35"
                           : "text-[#302836] hover:bg-[var(--erp-panel-tone-f5f3f6)]"
@@ -2081,7 +2113,7 @@ function SearchableBarangSelect({
                       className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                         isSelected
                           ? "bg-[var(--erp-tone-18121d)] text-emerald-300"
-                          : "bg-[var(--erp-panel-tone-f4f2f5)] text-[#0B6B55]"
+                          : "bg-[var(--erp-panel-tone-f4f2f5)] text-[var(--dr-brand-ink)]"
                       }`}
                     >
                       <Package className="h-4 w-4" />
@@ -2111,7 +2143,7 @@ function SearchableBarangSelect({
                     </div>
 
                     {isSelected && (
-                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0B6B55]" />
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--dr-brand-ink)]" />
                     )}
                   </button>
                 );
@@ -4095,7 +4127,7 @@ function DetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#041C17]/80 p-3 backdrop-blur-md md:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-md md:p-5"
       onMouseDown={(event) => {
         if (
           event.target ===
@@ -4111,12 +4143,12 @@ function DetailModal({
             MODAL HEADER
         ================================================== */}
 
-        <div className="relative overflow-hidden border-b border-[var(--erp-tone-261c2e)] bg-[#041C17]">
+        <div className="dr-brand-hero relative overflow-hidden border-b border-[var(--erp-line)]">
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 85% 10%, rgba(16,185,129,0.20), transparent 32%), radial-gradient(circle at 65% 100%, rgba(16,185,129,0.08), transparent 35%)",
+                "radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--erp-brand-light) 20%, transparent), transparent 32%), radial-gradient(circle at 65% 100%, color-mix(in srgb, var(--erp-brand) 12%, transparent), transparent 35%)",
             }}
           />
 
@@ -4335,7 +4367,7 @@ function DetailModal({
             {/* STATUS */}
 
             <div className="overflow-hidden rounded-2xl border border-[var(--erp-tone-dad4de)] bg-card shadow-sm">
-              <div className="h-1 bg-gradient-to-r from-[#041C17] via-emerald-500 to-[var(--erp-tone-18121d)]" />
+              <div className="h-1 bg-gradient-to-r from-[var(--erp-brand)] via-emerald-500 to-[var(--erp-tone-18121d)]" />
 
               <div className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
                 <div>
@@ -4403,7 +4435,7 @@ function DetailModal({
 
                 <div className="flex flex-wrap items-center gap-2">
                   {totalNotes > 0 && (
-                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-3 py-1.5 text-xs font-bold text-[#0B6B55]">
+                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-3 py-1.5 text-xs font-bold text-[var(--dr-brand-ink)]">
                       <FileText className="h-3.5 w-3.5" />
                       {totalNotes} catatan
                     </div>
@@ -4414,7 +4446,7 @@ function DetailModal({
                       type="button"
                       onClick={startEditRequest}
                       disabled={savingEdit || loadingBarang}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-18121d)] px-3.5 py-2 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0B6B55] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-tone-18121d)] px-3.5 py-2 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--erp-brand)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       Edit Request
@@ -4448,7 +4480,7 @@ function DetailModal({
                     {/* FORM TAMBAH BARANG - SELALU DI ATAS TABEL */}
                     <div className="border-b border-[var(--erp-tone-e2dee5)] bg-card p-4">
                       <div className="mb-3 flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)]">
                           <Plus className="h-4 w-4" />
                         </div>
                         <div>
@@ -4527,7 +4559,7 @@ function DetailModal({
                             !newBarangId ||
                             editItems.length >= barangs.length
                           }
-                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-18121d)] px-4 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0B6B55] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--erp-tone-18121d)] px-4 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--erp-brand)] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <Plus className="h-4 w-4" />
                           Tambah
@@ -4618,7 +4650,7 @@ function DetailModal({
                                 </td>
 
                                 <td className="px-4 py-3">
-                                  <span className="inline-flex rounded-lg border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-2.5 py-1 text-xs font-bold text-[#0B6B55]">
+                                  <span className="inline-flex rounded-lg border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-2.5 py-1 text-xs font-bold text-[var(--dr-brand-ink)]">
                                     {getTransactionUnit(selectedBarang)}
                                   </span>
                                 </td>
@@ -4678,7 +4710,7 @@ function DetailModal({
                           type="button"
                           onClick={saveEditRequest}
                           disabled={savingEdit || loadingBarang}
-                          className="inline-flex items-center gap-2 rounded-xl bg-[#041C17] px-4 py-2.5 text-xs font-black text-white shadow-[0_8px_20px_rgba(4,28,23,0.18)] transition hover:bg-[var(--erp-tone-18121d)] disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-brand)] px-4 py-2.5 text-xs font-black text-white shadow-[0_8px_20px_rgba(4,28,23,0.18)] transition hover:bg-[var(--erp-tone-18121d)] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {savingEdit ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -4716,7 +4748,7 @@ function DetailModal({
                             <tr key={item.id} className="transition hover:bg-[var(--erp-panel-tone-f5f3f6)]">
                               <td className="px-4 py-4">
                                 <div className="flex items-start gap-3">
-                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
+                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)]">
                                     <Package className="h-4 w-4" />
                                   </div>
                                   <div className="min-w-0">
@@ -4735,7 +4767,7 @@ function DetailModal({
                                 </span>
                               </td>
                               <td className="px-4 py-4">
-                                <span className="inline-flex rounded-lg border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-2.5 py-1 text-xs font-bold text-[#0B6B55]">
+                                <span className="inline-flex rounded-lg border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-2.5 py-1 text-xs font-bold text-[var(--dr-brand-ink)]">
                                   {getTransactionUnit(item.barang)}
                                 </span>
                               </td>
@@ -4779,7 +4811,7 @@ function DetailModal({
             {request.remarks && (
               <div className="rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)]">
                     <FileText className="h-5 w-5" />
                   </div>
 
@@ -4800,7 +4832,7 @@ function DetailModal({
 
             <div className="rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)]">
                   <UserRound className="h-5 w-5" />
                 </div>
 
@@ -4831,17 +4863,17 @@ function DetailModal({
 
             {request.delivery && (
               <div className="overflow-hidden rounded-2xl border border-emerald-200 bg-[var(--erp-panel-tone-f0eef2)] shadow-sm">
-                <div className="h-1 bg-gradient-to-r from-[#041C17] via-emerald-500 to-[var(--erp-tone-18121d)]" />
+                <div className="h-1 bg-gradient-to-r from-[var(--erp-brand)] via-emerald-500 to-[var(--erp-tone-18121d)]" />
 
                 <div className="flex items-start gap-4 p-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white bg-card text-[#0B6B55] shadow-sm">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white bg-card text-[var(--dr-brand-ink)] shadow-sm">
                     <PackageCheck className="h-5 w-5" />
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-wider text-[#0B6B55]">
+                        <p className="text-[10px] font-black uppercase tracking-wider text-[var(--dr-brand-ink)]">
                           Delivery sudah terbentuk
                         </p>
 
@@ -4872,7 +4904,7 @@ function DetailModal({
                     {request.delivery
                       .deliveryDate && (
                       <div className="mt-3 flex items-center gap-2 text-xs text-[#4A4350]">
-                        <CalendarDays className="h-3.5 w-3.5 text-[#0B6B55]" />
+                        <CalendarDays className="h-3.5 w-3.5 text-[var(--dr-brand-ink)]" />
 
                         Tanggal Delivery:{" "}
                         <strong>
@@ -5012,7 +5044,7 @@ function DetailModal({
                 isDeleting ||
                 downloadingPdf
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-card px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-card px-4 py-2.5 text-sm font-black text-[var(--dr-brand-ink)] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp
@@ -5026,7 +5058,7 @@ function DetailModal({
                 isDeleting ||
                 downloadingPdf
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-card px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-card px-4 py-2.5 text-sm font-black text-[var(--dr-brand-ink)] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-f0eef1)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {copiedWhatsApp ? (
                 <CheckCircle2 className="h-4 w-4" />
@@ -5045,7 +5077,7 @@ function DetailModal({
                 downloadingPdf ||
                 isDeleting
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-4 py-2.5 text-sm font-black text-[#0B6B55] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-e7e4ea)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-[var(--erp-panel-tone-f0eef1)] px-4 py-2.5 text-sm font-black text-[var(--dr-brand-ink)] transition hover:border-emerald-300 hover:bg-[var(--erp-panel-tone-e7e4ea)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {downloadingPdf ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -5065,7 +5097,7 @@ function DetailModal({
                 isDeleting ||
                 downloadingPdf
               }
-              className="inline-flex items-center gap-2 rounded-xl bg-[#041C17] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(4,28,23,0.18)] transition hover:bg-[var(--erp-tone-18121d)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--erp-brand)] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(4,28,23,0.18)] transition hover:bg-[var(--erp-tone-18121d)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <ArrowLeft className="h-4 w-4" />
               Tutup
@@ -5093,7 +5125,7 @@ function DetailMetric({
   return (
     <div className="group rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55] transition group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)] transition group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
           <Icon className="h-5 w-5" />
         </div>
 
@@ -5129,7 +5161,7 @@ function InfoBox({
   return (
     <div className="group rounded-2xl border border-[var(--erp-tone-e2dee5)] bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[#0B6B55] transition group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--erp-tone-dfdbe2)] bg-[var(--erp-panel-tone-f0eef1)] text-[var(--dr-brand-ink)] transition group-hover:bg-[var(--erp-panel-tone-e7e4ea)]">
           <Icon className="h-5 w-5" />
         </div>
 
