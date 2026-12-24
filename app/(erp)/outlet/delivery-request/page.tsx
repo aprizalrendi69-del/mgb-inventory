@@ -2160,6 +2160,8 @@ function DetailModal({
   const [editingRequest, setEditingRequest] =
     useState(false);
 
+  const [editRequestDate, setEditRequestDate] = useState("");
+
   const [savingEdit, setSavingEdit] =
     useState(false);
 
@@ -2219,6 +2221,7 @@ function DetailModal({
       return;
     }
 
+    setEditRequestDate(request.requestDate?.slice(0, 10) || "");
     setEditItems(
       request.items.map((item) => ({
         id: item.id,
@@ -2328,6 +2331,11 @@ function DetailModal({
   }
 
   async function saveEditRequest() {
+    if (!editRequestDate) {
+      alert("Tanggal request wajib diisi.");
+      return;
+    }
+
     if (!canEdit) {
       window.alert(
         "Delivery Request hanya dapat diedit selama belum diproses oleh Gudang Pusat."
@@ -2396,6 +2404,7 @@ function DetailModal({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
+            requestDate: editRequestDate,
             items: editItems.map((item) => ({
               id: item.id,
               barangId: Number(item.barangId),
@@ -4429,6 +4438,11 @@ function DetailModal({
                         </div>
 
                       </div>
+                    </div>
+
+                    <div className="border-b border-[var(--erp-tone-e2dee5)] bg-card p-4">
+                      <label className="mb-2 block text-xs font-semibold text-foreground" htmlFor="outlet-request-date">Tanggal Request</label>
+                      <input id="outlet-request-date" type="date" value={editRequestDate} onChange={(e) => setEditRequestDate(e.target.value)} disabled={savingEdit} className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground" />
                     </div>
 
                     {/* FORM TAMBAH BARANG - SELALU DI ATAS TABEL */}

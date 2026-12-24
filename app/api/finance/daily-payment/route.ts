@@ -91,36 +91,6 @@ function resolvePayableOutlet(payable: any) {
   };
 }
 
-/**
- * Memeriksa apakah item PAYABLE sudah memiliki realisasi pembayaran
- * setelah item tersebut dibuat.
- */
-async function hasPayableRealization(
-  payableId: number,
-  createdAt: Date,
-  plannedAmount: number
-) {
-  const payment = await prisma.payment.aggregate({
-    where: {
-      payableId,
-      status: "PAID",
-      paymentDate: {
-        gte: createdAt,
-      },
-    },
-    _sum: {
-      amount: true,
-    },
-  });
-
-  const paidAmount = Math.min(
-    Number(plannedAmount || 0),
-    Number(payment._sum.amount || 0)
-  );
-
-  return paidAmount > 0;
-}
-
 // =====================================================
 // GET
 // =====================================================
@@ -139,7 +109,6 @@ export async function GET() {
           { planDate: "desc" },
           { id: "desc" },
         ],
-        take: 120,
         include: {
           items: {
             orderBy: { createdAt: "asc" },
@@ -250,24 +219,6 @@ export async function GET() {
     // AMBIL REALISASI PEMBAYARAN
     // =================================================
 
-    const payments = payableIds.length
-      ? await prisma.payment.findMany({
-          where: {
-            payableId: { in: payableIds },
-            status: "PAID",
-          },
-          select: {
-            payableId: true,
-            amount: true,
-            paymentDate: true,
-          },
-        })
-      : [];
-
-    // =================================================
-    // HITUNG PROGRESS DAN LENGKAPI DATA ITEM
-    // =================================================
-
     const plansWithProgress = plans.map((plan: any) => ({
       ...plan,
 
@@ -287,35 +238,8 @@ export async function GET() {
         let paidAmount = Number(item.paidAmount || 0);
         let status = item.status;
 
-        if (
-          item.sourceType === "PAYABLE" &&
-          item.payableId
-        ) {
-          const paidAfterPlan = payments
-            .filter(
-              (payment: any) =>
-                payment.payableId === item.payableId &&
-                new Date(payment.paymentDate).getTime() >=
-                  new Date(item.createdAt).getTime()
-            )
-            .reduce(
-              (sum: number, payment: any) =>
-                sum + Number(payment.amount || 0),
-              0
-            );
-
-          paidAmount = Math.min(
-            Number(item.plannedAmount || 0),
-            paidAfterPlan
-          );
-
-          status =
-            paidAmount >= Number(item.plannedAmount || 0)
-              ? "PAID"
-              : paidAmount > 0
-                ? "PARTIAL"
-                : item.status;
-        }
+        // Progress berasal dari realisasi item ini, bukan semua pembayaran
+        // supplier setelah tanggal rencana (bisa milik transaksi lain).
 
         return {
           ...item,
@@ -352,6 +276,7 @@ export async function GET() {
     return NextResponse.json({
       success: true,
 
+      role: user.role,
       plans: plansWithProgress,
 
       payables: payables.map((row: any) => {
@@ -424,6 +349,7 @@ export async function POST(req: NextRequest) {
     const prepared: any[] = [];
 
     for (const item of items) {
+      const paymentNote = String(item.paymentNote || "").trim().slice(0, 500) || null;
       const amount = Number(item.plannedAmount);
 
       if (!Number.isFinite(amount) || amount <= 0) {
@@ -503,33 +429,8 @@ export async function POST(req: NextRequest) {
             },
           });
 
-        let reserved = 0;
-
-        for (const existing of existingItems as any[]) {
-          const settled = await prisma.payment.aggregate({
-            where: {
-              payableId,
-              status: "PAID",
-              paymentDate: {
-                gte: existing.createdAt,
-              },
-            },
-            _sum: {
-              amount: true,
-            },
-          });
-
-          const paidForPlan = Math.min(
-            Number(existing.plannedAmount || 0),
-            Number(settled._sum.amount || 0)
-          );
-
-          reserved += Math.max(
-            0,
-            Number(existing.plannedAmount || 0) -
-              paidForPlan
-          );
-        }
+        const reserved = existingItems.reduce((sum: number, existing: any) =>
+          sum + Math.max(0, Number(existing.plannedAmount || 0) - Number(existing.paidAmount || 0)), 0);
 
         if (
           reserved + amount >
@@ -543,6 +444,7 @@ export async function POST(req: NextRequest) {
         const outlet = resolvePayableOutlet(payable);
 
         prepared.push({
+          paymentNote,
           payableId,
 
           sourceType: "PAYABLE",
@@ -598,6 +500,7 @@ export async function POST(req: NextRequest) {
           .slice(0, 160);
 
         prepared.push({
+          paymentNote,
           sourceType: "MANUAL",
 
           supplierName: supplierName.slice(0, 160),
@@ -685,6 +588,21 @@ export async function PATCH(req: NextRequest) {
 
   try {
     const body = await req.json();
+
+    if (body.action === "update-plan-note") {
+      const id = Number(body.planId);
+      if (!Number.isInteger(id) || id <= 0 || typeof body.note !== "string") {
+        return jsonError("Catatan atau pengajuan tidak valid.");
+      }
+      const plan = await prisma.dailyPaymentPlan.findUnique({ where: { id } });
+      if (!plan) return jsonError("Rencana pembayaran tidak ditemukan.", 404);
+      if (plan.status === "CANCELLED") return jsonError("Pengajuan yang dibatalkan tidak dapat diubah.");
+      const updated = await prisma.dailyPaymentPlan.update({
+        where: { id },
+        data: { note: body.note.trim().slice(0, 1000) || null },
+      });
+      return NextResponse.json({ success: true, item: updated });
+    }
 
     // =================================================
     // UPDATE KET
@@ -779,6 +697,37 @@ export async function PATCH(req: NextRequest) {
       });
     }
 
+    // Kembalikan realisasi MANUAL ke rencana. Tidak mengubah Purchase Payable.
+    if (body.action === "uncheck-manual-paid") {
+      const id = Number(body.itemId);
+      if (!Number.isInteger(id) || id <= 0) return jsonError("Item tidak valid.");
+      const item = await prisma.dailyPaymentPlanItem.findUnique({
+        where: { id }, include: { plan: true },
+      });
+      if (!item) return jsonError("Item tidak ditemukan.", 404);
+      if (item.plan.status === "CANCELLED") return jsonError("Rencana sudah dibatalkan.");
+      const updated = await prisma.$transaction(async (tx) => {
+        if (item.sourceType === "PAYABLE" && item.payableId) {
+          const marker = `DAILY_PAYMENT_ITEM:${item.id}`;
+          const linked = await tx.payment.findMany({ where: { payableId: item.payableId, status: "PAID", note: marker } });
+          const total = linked.reduce((sum, p) => sum + p.amount, 0);
+          if (Math.abs(total - Number(item.paidAmount || 0)) > 0.01 || total <= 0) {
+            throw new Error("Realisasi lama tidak dapat dipastikan keterkaitannya. Koreksi melalui Purchase Payable terlebih dahulu.");
+          }
+          const payable = await tx.purchasePayable.findUniqueOrThrow({ where: { id: item.payableId } });
+          const paidAmount = Math.max(0, Number(payable.paidAmount) - total);
+          const outstanding = Math.max(0, Number(payable.amount) - paidAmount);
+          await tx.payment.updateMany({ where: { payableId: item.payableId, status: "PAID", note: marker }, data: { status: "CANCELLED" } });
+          await tx.purchasePayable.update({ where: { id: payable.id }, data: { paidAmount, outstanding, status: outstanding <= 0 ? "PAID" : "OUTSTANDING" } });
+        }
+        return tx.dailyPaymentPlanItem.update({ where: { id }, data: {
+          paidAmount: 0, status: "PLANNED", paymentDate: null,
+          paymentMethod: null, paymentReference: null,
+        } });
+      });
+      return NextResponse.json({ success: true, item: updated });
+    }
+
     // =================================================
     // MARK MANUAL PAID
     // =================================================
@@ -807,17 +756,10 @@ export async function PATCH(req: NextRequest) {
         });
 
       if (
-        !item ||
-        item.sourceType !== "MANUAL"
+        !item
       ) {
         return jsonError(
-          "Hanya item manual yang dapat diselesaikan dari halaman ini."
-        );
-      }
-
-      if (item.plan.status !== "APPROVED") {
-        return jsonError(
-          "Setujui rencana pembayaran terlebih dahulu sebelum mencatat realisasi."
+          "Item rencana tidak ditemukan."
         );
       }
 
@@ -839,41 +781,40 @@ export async function PATCH(req: NextRequest) {
         );
       }
 
-      const updated =
-        await prisma.dailyPaymentPlanItem.update({
-          where: { id },
-
-          data: {
-            paidAmount: nextPaidAmount,
-
-            status:
-              nextPaidAmount >= Number(item.plannedAmount)
-                ? "PAID"
-                : "PARTIAL",
-
-            paymentDate: validDate(
-              body.paymentDate ||
-                new Date().toISOString()
-            ),
-
-            paymentMethod: String(
-              body.paymentMethod || "TRANSFER"
-            ).slice(0, 60),
-
-            paymentReference:
-              String(body.paymentReference || "")
-                .trim()
-                .slice(0, 120) || null,
-
-            paymentNote:
-              body.paymentNote !== undefined
-                ? String(body.paymentNote || "")
-                    .trim()
-                    .slice(0, 500) || null
-                : item.paymentNote,
-          },
-        });
-
+      const updated = await prisma.$transaction(async (tx) => {
+        const fresh = await tx.dailyPaymentPlanItem.findUniqueOrThrow({ where: { id }, include: { plan: true } });
+        if (fresh.plan.status === "CANCELLED") throw new Error("Rencana sudah dibatalkan.");
+        const next = Number(fresh.paidAmount || 0) + amount;
+        if (next > Number(fresh.plannedAmount) + 0.01) throw new Error("Realisasi melebihi anggaran.");
+        const date = validDate(body.paymentDate || new Date().toISOString());
+        const method = String(body.paymentMethod || "TRANSFER");
+        if (fresh.sourceType === "PAYABLE" && fresh.payableId) {
+          const payable = await tx.purchasePayable.findUniqueOrThrow({ where: { id: fresh.payableId } });
+          if (amount > Number(payable.outstanding) + 0.01) throw new Error("Nominal melebihi sisa hutang.");
+          const methods = ["CASH", "TRANSFER", "TRANSFER_FINANCE", "TRANSFER_CREDIT_CARD", "TRANSFER_PETTY_CASH_CENTER", "COD", "CBD"] as const;
+          const paymentMethod = methods.find(m => m === method);
+          if (!paymentMethod) throw new Error("Metode pembayaran tidak valid.");
+          const paidAmount = Number(payable.paidAmount) + amount;
+          const outstanding = Math.max(0, Number(payable.amount) - paidAmount);
+          await tx.payment.create({ data: {
+            number: `DP-${crypto.randomUUID()}`, payableId: payable.id,
+            purchaseId: payable.purchaseId, outletPurchaseId: payable.outletPurchaseId,
+            supplierId: payable.supplierId, amount, paymentDate: date, method: paymentMethod,
+            status: "PAID", note: `DAILY_PAYMENT_ITEM:${id}`,
+            referenceNumber: String(body.paymentReference || "").trim().slice(0, 120) || null,
+            createdBy: user.id, approvedBy: user.id, approvedAt: new Date(),
+          } });
+          await tx.purchasePayable.update({ where: { id: payable.id }, data: {
+            paidAmount, outstanding, status: outstanding <= 0 ? "PAID" : "OUTSTANDING",
+          } });
+        }
+        return tx.dailyPaymentPlanItem.update({ where: { id }, data: {
+          paidAmount: next, status: next >= Number(fresh.plannedAmount) ? "PAID" : "PARTIAL",
+          paymentDate: date, paymentMethod: method.slice(0, 60),
+          paymentReference: String(body.paymentReference || "").trim().slice(0, 120) || null,
+          paymentNote: body.paymentNote !== undefined ? String(body.paymentNote || "").trim().slice(0, 500) || null : fresh.paymentNote,
+        } });
+      });
       return NextResponse.json({
         success: true,
         item: updated,
@@ -1017,30 +958,8 @@ export async function DELETE(req: NextRequest) {
         );
       }
 
-      if (Number(item.paidAmount || 0) > 0) {
-        return jsonError(
-          "Item yang sudah memiliki realisasi pembayaran tidak dapat dihapus."
-        );
-      }
-
-      if (
-        item.sourceType === "PAYABLE" &&
-        item.payableId
-      ) {
-        const hasRealization =
-          await hasPayableRealization(
-            Number(item.payableId),
-            item.createdAt,
-            Number(item.plannedAmount || 0)
-          );
-
-        if (hasRealization) {
-          return jsonError(
-            "Item tagihan sudah memiliki realisasi pembayaran dan tidak dapat dihapus."
-          );
-        }
-      }
-
+      // Admin dan Finance boleh menghapus rencana, bukan transaksi hutang.
+      // Pembayaran Purchase Payable tidak dihapus atau diubah.
       await prisma.$transaction(async (tx: any) => {
         await tx.dailyPaymentPlanItem.delete({
           where: { id: itemId },
@@ -1074,39 +993,7 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
-    const hasManualRealization = plan.items.some(
-      (item: any) =>
-        Number(item.paidAmount || 0) > 0
-    );
-
-    if (hasManualRealization) {
-      return jsonError(
-        "Rencana yang sudah memiliki realisasi pembayaran tidak dapat dihapus."
-      );
-    }
-
-    for (const item of plan.items as any[]) {
-      if (
-        item.sourceType !== "PAYABLE" ||
-        !item.payableId
-      ) {
-        continue;
-      }
-
-      const hasRealization =
-        await hasPayableRealization(
-          Number(item.payableId),
-          item.createdAt,
-          Number(item.plannedAmount || 0)
-        );
-
-      if (hasRealization) {
-        return jsonError(
-          `Rencana tidak dapat dihapus karena tagihan ${item.referenceNumber || item.payableId} sudah memiliki realisasi pembayaran.`
-        );
-      }
-    }
-
+    // Hanya menghapus rencana harian; transaksi Purchase Payable tetap utuh.
     await prisma.$transaction(async (tx: any) => {
       await tx.dailyPaymentPlanItem.deleteMany({
         where: {

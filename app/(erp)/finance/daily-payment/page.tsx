@@ -87,6 +87,13 @@ const secondaryText =
   "text-slate-500 dark:text-slate-400";
 
 export default function DailyPaymentBudgetPage() {
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [inlineOpen, setInlineOpen] = useState(false);
+  const [inline, setInline] = useState({ supplier: "", outlet: "", invoice: "", product: "", reference: "", amount: "", note: "" });
+  const [inlineKet, setInlineKet] = useState("");
+  const [inlineDate, setInlineDate] = useState(dateValue());
+  const [inlinePayable, setInlinePayable] = useState<number | null>(null);
+  const [deleteItemId, setDeleteItemId] = useState<number | null>(null);
   const [plans, setPlans] = useState<Plan[]>([]);
   const [payables, setPayables] = useState<Payable[]>([]);
   const [loading, setLoading] = useState(true);
@@ -106,8 +113,6 @@ export default function DailyPaymentBudgetPage() {
   const [dueDate, setDueDate] = useState("");
   const [invoiceDate, setInvoiceDate] = useState("");
   const [manualOutlet, setManualOutlet] = useState("");
-  const [payableSearch, setPayableSearch] = useState("");
-  const [payablePickerOpen, setPayablePickerOpen] = useState(false);
   const [plannedAmount, setPlannedAmount] = useState("");
   const [draftItems, setDraftItems] = useState<DraftItem[]>([]);
 
@@ -120,11 +125,12 @@ export default function DailyPaymentBudgetPage() {
   const [paymentDateInput, setPaymentDateInput] = useState(dateValue());
   const [payingSaving, setPayingSaving] = useState(false);
 
-  const [needFilter, setNeedFilter] = useState<"TODAY" | "ALL" | "DATE">("TODAY");
-  const [checklist, setChecklist] = useState<Record<number, boolean>>({});
+  const [needFilter, setNeedFilter] = useState<"TODAY" | "WEEK" | "MONTH" | "SIX_MONTHS" | "YEAR" | "ALL" | "DATE">("TODAY");
   const [showComposer, setShowComposer] = useState(false);
   const [ketEditor, setKetEditor] = useState<{ id: number; value: string } | null>(null);
   const [ketSaving, setKetSaving] = useState(false);
+  const [noteEditor, setNoteEditor] = useState<{ planId: number; value: string } | null>(null);
+  const [noteSaving, setNoteSaving] = useState(false);
   const [deletingPlanId, setDeletingPlanId] = useState<number | null>(null);
   const [deleteConfirmPlanId, setDeleteConfirmPlanId] = useState<number | null>(null);
 
@@ -140,6 +146,7 @@ export default function DailyPaymentBudgetPage() {
         throw new Error(data.error || "Gagal memuat data.");
       }
 
+      setIsAdmin(["ADMIN", "ADMIN_PUSAT", "FINANCE"].includes(data.role));
       setPlans(data.plans || []);
       setPayables(data.payables || []);
     } catch (e) {
@@ -177,53 +184,61 @@ export default function DailyPaymentBudgetPage() {
     }
   }, [selectedPayable, sourceType]);
 
-  const filteredPayables = useMemo(() => {
-    const q = payableSearch.trim().toLocaleLowerCase("id-ID");
-
-    return payables.filter(
-      (p) =>
-        Number(p.outstanding || 0) > 0 &&
-        (!q ||
-          [
-            p.supplierName,
-            p.invoiceNumber,
-            p.transactionNumber,
-            p.outletName,
-            p.source,
-          ].some((v) =>
-            String(v || "").toLocaleLowerCase("id-ID").includes(q)
-          ))
-    );
-  }, [payables, payableSearch]);
-
   const draftTotal = draftItems.reduce(
     (sum, item) => sum + item.plannedAmount,
     0
   );
 
-  const filteredPlans = useMemo(
-    () =>
-      plans.filter((plan) => {
-        const matchesDate =
-          !filterDate || dateValue(new Date(plan.planDate)) === filterDate;
+  const filteredPlans = useMemo(() => {
+    const now = new Date();
+    const today = dateValue(now);
+    const from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (needFilter === "WEEK") from.setDate(from.getDate() - 6);
+    if (needFilter === "MONTH") from.setDate(1);
+    if (needFilter === "SIX_MONTHS") { from.setDate(1); from.setMonth(from.getMonth() - 5); }
+    if (needFilter === "YEAR") { from.setMonth(0, 1); }
+    const q = search.trim().toLowerCase();
+    return plans.filter((plan) => {
+      const day = dateValue(new Date(plan.planDate));
+      const matchesDate = needFilter === "ALL" ||
+        (needFilter === "TODAY" && day === today) ||
+        (needFilter === "DATE" && day === filterDate) ||
+        (["WEEK", "MONTH", "SIX_MONTHS", "YEAR"].includes(needFilter) && day >= dateValue(from) && day <= today);
+      return matchesDate && (!q || [plan.title, ...plan.items.flatMap((i) => [i.supplierName, i.outletName, i.description, i.referenceNumber])].some((v) => String(v || "").toLowerCase().includes(q)));
+    });
+  }, [plans, filterDate, search, needFilter]);
 
-        const q = search.toLowerCase();
+  function chooseInlinePayable(id: number) {
+    const p = payables.find((x) => x.id === id);
+    if (!p) return;
+    setInlinePayable(id);
+    setInline({ supplier: p.supplierName, outlet: p.outletName || "", invoice: p.invoiceDate ? dateValue(new Date(p.invoiceDate)) : "", product: `Pembayaran tagihan ${p.invoiceNumber}`, reference: p.transactionNumber || p.invoiceNumber, amount: String(p.outstanding), note: "" });
+  }
 
-        const matchesSearch =
-          !q ||
-          [
-            plan.title,
-            ...plan.items.flatMap((i) => [
-              i.supplierName,
-              i.description,
-              i.referenceNumber,
-            ]),
-          ].some((v) => String(v || "").toLowerCase().includes(q));
+  async function saveInline() {
+    if (!inline.supplier.trim() || !inline.product.trim() || !Number.isFinite(Number(inline.amount)) || Number(inline.amount) <= 0) {
+      setError("Isi supplier, produk dan nominal yang valid."); return;
+    }
+    setSaving(true); setError(""); setNotice("");
+    try {
+      const res = await fetch("/api/finance/daily-payment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        planDate: inlineDate || dateValue(), title: "Rencana Pembayaran Harian", note: inline.note,
+        items: [{ sourceType: inlinePayable ? "PAYABLE" : "MANUAL", payableId: inlinePayable || undefined, supplierName: inline.supplier, outletName: inline.outlet, invoiceDate: inline.invoice, description: inline.product, referenceNumber: inline.reference, plannedAmount: Number(inline.amount), paymentNote: inlineKet.trim().slice(0, 500) }]
+      }) });
+      const data = await res.json(); if (!res.ok || !data.success) throw new Error(data.error || "Gagal menyimpan.");
+      setInline({ supplier: "", outlet: "", invoice: "", product: "", reference: "", amount: "", note: "" }); setInlinePayable(null); setInlineKet(""); setInlineOpen(false); setNeedFilter(inlineDate === dateValue() ? "TODAY" : "DATE"); setFilterDate(inlineDate || dateValue()); setNotice("Baris anggaran berhasil disimpan sebagai pengajuan."); await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Gagal menyimpan."); } finally { setSaving(false); }
+  }
 
-        return matchesDate && matchesSearch;
-      }),
-    [plans, filterDate, search]
-  );
+  async function deleteItem() {
+    if (!deleteItemId) return;
+    setSaving(true); setError("");
+    try {
+      const res = await fetch("/api/finance/daily-payment", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ itemId: deleteItemId }) });
+      const data = await res.json(); if (!res.ok || !data.success) throw new Error(data.error || "Gagal menghapus baris.");
+      setDeleteItemId(null); setNotice("Baris anggaran dihapus. Catatan pembayaran Purchase Payable tidak diubah."); await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Gagal menghapus baris."); } finally { setSaving(false); }
+  }
 
   function addDraftItem() {
     const amount = Number(plannedAmount);
@@ -292,7 +307,6 @@ export default function DailyPaymentBudgetPage() {
 
     if (sourceType === "PAYABLE") {
       setPayableId("");
-      setPayableSearch("");
       setInvoiceDate("");
     } else {
       setSupplierName("");
@@ -369,6 +383,28 @@ export default function DailyPaymentBudgetPage() {
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Gagal memperbarui rencana.");
+    }
+  }
+
+  async function savePlanNote() {
+    if (!noteEditor || noteSaving) return;
+    setNoteSaving(true);
+    setError("");
+    try {
+      const res = await fetch("/api/finance/daily-payment", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "update-plan-note", planId: noteEditor.planId, note: noteEditor.value }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Gagal menyimpan catatan.");
+      setNoteEditor(null);
+      setNotice("Catatan berhasil disimpan.");
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Gagal menyimpan catatan.");
+    } finally {
+      setNoteSaving(false);
     }
   }
 
@@ -494,6 +530,23 @@ export default function DailyPaymentBudgetPage() {
     }
   }
 
+  async function uncheckPaid(itemId: number) {
+    setPayingSaving(true);
+    setError("");
+    try {
+      const res = await fetch("/api/finance/daily-payment", {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "uncheck-manual-paid", itemId }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Gagal membatalkan checklist.");
+      setNotice("Checklist dibatalkan. Baris kembali menjadi rencana pembayaran.");
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Gagal membatalkan checklist.");
+    } finally { setPayingSaving(false); }
+  }
+
   const todayPlans = plans.filter(
     (p) => dateValue(new Date(p.planDate)) === dateValue()
   );
@@ -540,20 +593,7 @@ export default function DailyPaymentBudgetPage() {
       })
     );
 
-    const visible = rows.filter((row) => {
-      if (needFilter === "TODAY") {
-        return dateValue(new Date(row.requestDate)) === dateValue();
-      }
-
-      if (needFilter === "DATE") {
-        return (
-          !filterDate ||
-          dateValue(new Date(row.requestDate)) === filterDate
-        );
-      }
-
-      return true;
-    });
+    const visible = rows;
 
     const groupTotals = new Map<string, number>();
 
@@ -737,7 +777,7 @@ export default function DailyPaymentBudgetPage() {
           doc.setLineWidth(0.45);
           doc.rect(x, y, size, size);
 
-          if (checklist[paymentRows[data.row.index]?.id]) {
+          if (paymentRows[data.row.index]?.status === "PAID") {
             doc.setLineWidth(0.7);
             doc.line(x + 0.8, y + 2.2, x + 1.8, y + 3.2);
             doc.line(x + 1.8, y + 3.2, x + 3.6, y + 0.9);
@@ -850,6 +890,20 @@ export default function DailyPaymentBudgetPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Periode anggaran"
+                value={needFilter}
+                onChange={(e) => setNeedFilter(e.target.value as typeof needFilter)}
+                className="rounded-lg border border-[var(--erp-line)] bg-[var(--erp-panel)] px-3 py-2 text-xs text-[var(--erp-text,inherit)]"
+              >
+                <option value="TODAY">Hari ini</option>
+                <option value="WEEK">7 hari terakhir</option>
+                <option value="MONTH">Bulan ini</option>
+                <option value="SIX_MONTHS">6 bulan terakhir</option>
+                <option value="YEAR">Tahun ini</option>
+                <option value="DATE">Tanggal tertentu</option>
+                <option value="ALL">Semua tanggal</option>
+              </select>
               {needFilter === "DATE" && (
                 <input
                   type="date"
@@ -880,6 +934,7 @@ export default function DailyPaymentBudgetPage() {
                 <Download size={15} /> Download PDF
               </button>
 
+              <button onClick={() => { setInlineDate(dateValue()); setInlineKet(""); setInlineOpen(true); setShowComposer(false); setNeedFilter("TODAY"); }} className="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold"><Plus size={15}/> Tambah Baris</button>
               <button
                 onClick={() => setShowComposer((v) => !v)}
                 className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-600"
@@ -899,11 +954,6 @@ export default function DailyPaymentBudgetPage() {
           {loading ? (
             <div className="p-14 text-center text-sm text-slate-500 dark:text-slate-400">
               Memuat data anggaran pembayaran...
-            </div>
-          ) : paymentRows.length === 0 ? (
-            <div className="p-14 text-center text-sm text-slate-500 dark:text-slate-400">
-              <ClipboardCheck size={30} className="mx-auto mb-2 text-emerald-600" />
-              Belum ada pengajuan untuk filter ini.
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -936,6 +986,29 @@ export default function DailyPaymentBudgetPage() {
                 </thead>
 
                 <tbody>
+                  {inlineOpen && <tr className="border-b bg-card align-top">
+                    <td className="px-2 py-2">Baru</td><td className="px-2 py-2"><input type="date" className={inputClass} value={inlineDate} onChange={e => setInlineDate(e.target.value)} /></td>
+                    <td className="px-2 py-2"><input className={inputClass} list="inline-suppliers" placeholder="Cari nama supplier" value={inline.supplier} onChange={e => { setInlinePayable(null); setInline({ ...inline, supplier: e.target.value, reference: "" }); }} />
+                      <datalist id="inline-suppliers">{Array.from(new Set(payables.filter(p => p.outstanding > 0).map(p => p.supplierName.trim()).filter(Boolean))).sort().map(name => <option key={name} value={name} />)}</datalist></td>
+                    <td className="px-2 py-2"><input className={inputClass} value={inline.outlet} onChange={e => setInline({ ...inline, outlet: e.target.value })}/></td>
+                    <td className="px-2 py-2"><input type="date" className={inputClass} value={inline.invoice} onChange={e => setInline({ ...inline, invoice: e.target.value })}/></td>
+                    <td className="px-2 py-2"><input className={inputClass} value={inline.product} onChange={e => setInline({ ...inline, product: e.target.value })}/></td>
+                    <td className="px-2 py-2">
+                      {payables.some(p => p.outstanding > 0 && p.supplierName.trim().toLowerCase() === inline.supplier.trim().toLowerCase()) ?
+                        <select className={inputClass} value={inlinePayable ?? ""} onChange={e => { if (e.target.value) chooseInlinePayable(Number(e.target.value)); else { setInlinePayable(null); setInline({ ...inline, reference: "" }); } }}>
+                          <option value="">Pilih hutang / PO</option>
+                          {payables.filter(p => p.outstanding > 0 && p.supplierName.trim().toLowerCase() === inline.supplier.trim().toLowerCase()).map(p => <option key={p.id} value={p.id}>{p.transactionNumber || p.invoiceNumber} · {p.invoiceNumber} · {p.outletName} · {money(p.outstanding)}</option>)}
+                        </select> : <input className={inputClass} value={inline.reference} placeholder="Nomor referensi manual" onChange={e => setInline({ ...inline, reference: e.target.value })}/>}
+                    </td>
+                    <td className="px-2 py-2"><input type="number" className={inputClass} value={inline.amount} onChange={e => setInline({ ...inline, amount: e.target.value })}/></td>
+                    <td className="px-2 py-2"><span>Baru</span></td>
+                    <td className="px-2 py-2"><button disabled={saving} onClick={() => void saveInline()} className="rounded-lg border px-2 py-1">Simpan</button><button onClick={() => { setInlineOpen(false); setInlinePayable(null); setInlineKet(""); setInline({ supplier: "", outlet: "", invoice: "", product: "", reference: "", amount: "", note: "" }); }} className="mt-1 rounded-lg border px-2 py-1">Batal</button></td>
+                    <td className="px-2 py-2"><input className={inputClass} value={inlineKet} maxLength={500} placeholder="Isi KET" onChange={e => setInlineKet(e.target.value)}/></td>
+                    <td className="px-2 py-2"><input className={inputClass} value={inline.note} placeholder="Catatan" onChange={e => setInline({ ...inline, note: e.target.value })}/></td>
+                  </tr>}
+                  {paymentRows.length === 0 && (
+                    <tr><td colSpan={12} className="p-6 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada pengajuan untuk periode ini. Gunakan Buat Pengajuan untuk menambahkan anggaran.</td></tr>
+                  )}
                   {paymentRows.map((row, index) => (
                     <tr
                       key={row.id}
@@ -947,6 +1020,7 @@ export default function DailyPaymentBudgetPage() {
                     >
                       <td className="px-2.5 py-2 text-center tabular-nums">
                         {index + 1}
+                        {isAdmin && <button title="Hapus baris anggaran" aria-label="Hapus baris anggaran" onClick={() => setDeleteItemId(row.id)} className="ml-1 text-red-600"><Trash2 size={13}/></button>}
                       </td>
 
                       <td className="whitespace-nowrap px-2.5 py-2">
@@ -984,13 +1058,21 @@ export default function DailyPaymentBudgetPage() {
                         <input
                           aria-label={`Checklist ${row.supplier}`}
                           type="checkbox"
-                          checked={!!checklist[row.id]}
-                          onChange={(e) =>
-                            setChecklist((old) => ({
-                              ...old,
-                              [row.id]: e.target.checked,
-                            }))
-                          }
+                          checked={row.status === "PAID"}
+                          disabled={payingSaving || row.status === "CANCELLED"}
+                          title={row.status === "PAID" ? "Batalkan checklist rencana" : "Tandai rencana sudah dibayar (tidak mengubah saldo hutang)"}
+                          onChange={() => {
+                            const plan = plans.find((p) => p.id === row.planId);
+                            const item = plan?.items.find((i) => i.id === row.id);
+                            if (!plan || !item) return;
+                            if (row.status === "PAID") { void uncheckPaid(item.id); return; }
+                            if (plan.status === "CANCELLED") {
+                              setError("Rencana pembayaran sudah dibatalkan.");
+                              return;
+                            }
+                            setError("");
+                            openPaymentModal(item);
+                          }}
                           className="h-[18px] w-[18px] cursor-pointer accent-slate-950"
                         />
                       </td>
@@ -1022,13 +1104,14 @@ export default function DailyPaymentBudgetPage() {
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-emerald-100 bg-[var(--erp-panel-tone-faf9fb)] px-4 py-2.5 text-[11px] text-slate-500 dark:border-emerald-900/70 dark:bg-[var(--erp-tone-201827)] dark:text-slate-400">
-            <span>Checklist bersifat penanda visual untuk daftar pembayaran.</span>
+            <span>Checklist menandai rencana pembayaran. Saldo hutang dan transaksi pembayaran tetap dikelola melalui Purchase Payable.</span>
             <span className="font-bold text-slate-700 dark:text-slate-200">
               {paymentRows.length} transaksi · {money(grandTotal)}
             </span>
           </div>
         </section>
 
+        {deleteItemId !== null && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"><div className="max-w-sm rounded-xl bg-card p-5 shadow-xl"><h3 className="font-bold">Hapus baris anggaran?</h3><p className="my-3 text-sm">Baris ini akan dihapus dari anggaran, termasuk jika sudah dicentang. Pembayaran hutang di Purchase Payable tidak dibatalkan.</p><div className="flex justify-end gap-2"><button onClick={() => setDeleteItemId(null)} className="rounded-lg border px-3 py-2">Batal</button><button disabled={saving} onClick={() => void deleteItem()} className="rounded-lg bg-red-700 px-3 py-2 text-white">Hapus</button></div></div></div>}
         {showComposer && (
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(380px,.85fr)]">
             <section className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-[0_18px_50px_rgba(15,45,35,.08)] dark:border-slate-700 dark:bg-[#111c25]">
@@ -1106,92 +1189,25 @@ export default function DailyPaymentBudgetPage() {
 
                 {sourceType === "PAYABLE" ? (
                   <div className="space-y-3">
-                    <label className={labelClass}>
-                      Cari & pilih tagihan supplier
-                    </label>
-
-                    <div className="relative">
-                      <Search
-                        size={17}
-                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                      />
-
-                      <input
-                        value={
-                          payablePickerOpen
-                            ? payableSearch
-                            : selectedPayable
-                              ? `${selectedPayable.supplierName} · ${selectedPayable.invoiceNumber}`
-                              : payableSearch
-                        }
-                        onFocus={() => {
-                          setPayablePickerOpen(true);
-                          setPayableSearch("");
-                        }}
-                        onChange={(e) => {
-                          setPayableSearch(e.target.value);
-                          setPayablePickerOpen(true);
-                          setPayableId("");
-                        }}
-                        placeholder="Ketik nama supplier, nomor invoice, PO, atau outlet..."
-                        className="w-full rounded-xl border border-slate-200 bg-card py-3 pl-10 pr-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
-                      />
-
-                      {payablePickerOpen && (
-                        <div className="absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-slate-200 bg-card p-2 shadow-2xl dark:border-slate-700 dark:bg-[var(--erp-tone-1f1923)]">
-                          <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            {filteredPayables.length} tagihan ditemukan
-                          </div>
-
-                          {filteredPayables.length ? (
-                            filteredPayables.map((p) => (
-                              <button
-                                type="button"
-                                key={p.id}
-                                onClick={() => {
-                                  setPayableId(String(p.id));
-                                  setPayableSearch("");
-                                  setPayablePickerOpen(false);
-                                  setPlannedAmount(String(p.outstanding));
-                                  setInvoiceDate(
-                                    p.invoiceDate
-                                      ? dateValue(new Date(p.invoiceDate))
-                                      : ""
-                                  );
-                                }}
-                                className={`mb-1 flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-3 text-left transition ${
-                                  String(p.id) === payableId
-                                    ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40"
-                                    : "border-transparent hover:border-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/30"
-                                }`}
-                              >
-                                <span className="min-w-0">
-                                  <span className="block truncate text-sm font-bold text-slate-800 dark:text-slate-100">
-                                    {p.supplierName}
-                                  </span>
-                                  <span className="mt-1 block truncate text-[11px] text-slate-500 dark:text-slate-400">
-                                    Invoice {p.invoiceNumber} · PO{" "}
-                                    {p.transactionNumber || "-"} · {p.outletName}
-                                  </span>
-                                </span>
-
-                                <span className="shrink-0 text-right">
-                                  <span className="block text-xs font-black text-emerald-700 dark:text-emerald-400">
-                                    {money(p.outstanding)}
-                                  </span>
-                                  <span className="text-[10px] text-slate-400">
-                                    Sisa tagihan
-                                  </span>
-                                </span>
-                              </button>
-                            ))
-                          ) : (
-                            <div className="p-5 text-center text-xs text-slate-500 dark:text-slate-400">
-                              Tidak ada tagihan yang cocok.
-                            </div>
-                          )}
-                        </div>
-                      )}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <label className={labelClass}>
+                        Supplier
+                        <input className={inputClass} list="composer-suppliers" value={supplierName}
+                          placeholder="Cari nama supplier"
+                          onChange={(e) => { setSupplierName(e.target.value); setPayableId(""); setPlannedAmount(""); setReferenceNumber(""); }} />
+                        <datalist id="composer-suppliers">
+                          {Array.from(new Set(payables.filter(p => p.outstanding > 0).map(p => p.supplierName.trim()).filter(Boolean))).sort().map(name => <option key={name} value={name} />)}
+                        </datalist>
+                      </label>
+                      <label className={labelClass}>
+                        Nomor referensi / PO
+                        <select className={inputClass} value={payableId} disabled={!supplierName.trim()}
+                          onChange={(e) => { setPayableId(e.target.value); setPlannedAmount(""); }}>
+                          <option value="">Pilih hutang / PO</option>
+                          {payables.filter(p => p.outstanding > 0 && p.supplierName.trim().toLowerCase() === supplierName.trim().toLowerCase()).map(p =>
+                            <option key={p.id} value={p.id}>{p.transactionNumber || p.invoiceNumber} · {p.invoiceNumber} · {p.outletName} · {money(p.outstanding)}</option>)}
+                        </select>
+                      </label>
                     </div>
 
                     {selectedPayable && (
@@ -1552,12 +1568,10 @@ export default function DailyPaymentBudgetPage() {
                         )}
 
                         <button
-                          disabled={deletingPlanId === plan.id || paid > 0}
+                          disabled={deletingPlanId === plan.id}
                           onClick={() => setDeleteConfirmPlanId(plan.id)}
                           title={
-                            paid > 0
-                              ? "Riwayat dengan realisasi tidak dapat dihapus"
-                              : "Hapus riwayat"
+                            "Hapus rencana pembayaran harian"
                           }
                           className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950/40"
                         >
@@ -1695,7 +1709,20 @@ export default function DailyPaymentBudgetPage() {
         </div>
       )}
 
-      {ketEditor && (
+      {noteEditor && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            <div role="dialog" aria-modal="true" aria-label="Edit catatan" className="w-full max-w-md rounded-xl bg-card p-5 shadow-xl">
+              <h3 className="font-bold">Edit Catatan Pengajuan</h3>
+              <p className="my-2 text-sm">Catatan berlaku untuk seluruh baris dalam pengajuan ini.</p>
+              <textarea autoFocus rows={4} maxLength={1000} className={inputClass} value={noteEditor.value} onChange={e => setNoteEditor({ ...noteEditor, value: e.target.value })} placeholder="Isi catatan..." />
+              <div className="mt-3 flex justify-end gap-2">
+                <button type="button" disabled={noteSaving} onClick={() => setNoteEditor(null)} className="rounded-lg border px-3 py-2">Batal</button>
+                <button type="button" disabled={noteSaving} onClick={() => void savePlanNote()} className="rounded-lg border px-3 py-2">{noteSaving ? "Menyimpan..." : "Simpan"}</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {ketEditor && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-card p-5 text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-[#111c30] dark:text-slate-100">
             <div className="flex items-start justify-between">

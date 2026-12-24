@@ -9,6 +9,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
+import ChatItemAnalyzer from "../../../../../components/ChatItemAnalyzer";
+
 import {
   ArrowLeft,
   Plus,
@@ -2376,6 +2378,33 @@ export default function PurchaseOutletNewPage() {
                   </div>
                 </div>
               </section>
+
+              <ChatItemAnalyzer
+                key={String(outletId)}
+                products={outletBarang.map(item => item.barang)}
+                disabled={!outletId || loadingBarang || saving}
+                getPrice={(id) => {
+                  const selected = outletBarang.find(x => Number(x.barang.id) === id);
+                  return selected ? getDefaultPurchasePrice(selected) : 0;
+                }}
+                onAdd={(rows) => {
+                  const additions: PurchaseItem[] = [];
+                  const ids = new Set(items.map(i => Number(i.barangId)));
+                  for (const row of rows) {
+                    const selected = outletBarang.find(x => Number(x.barang.id) === row.id);
+                    if (!selected || !Number.isFinite(row.qty) || row.qty <= 0) return "Barang atau qty tidak valid.";
+                    if (ids.has(row.id)) return `${selected.barang.name} sudah ada atau terpilih dua kali. Periksa detail PO.`;
+                    const price = Number(row.price ?? getDefaultPurchasePrice(selected));
+                    if (!Number.isFinite(price) || price <= 0) return `Harga ${selected.barang.name} belum tersedia. Tambahkan melalui form barang manual dan isi harga.`;
+                    ids.add(row.id);
+                    additions.push({ barangId: selected.barang.id, barang: selected.barang,
+                      qty: row.qty, price, subtotal: row.qty * price,
+                      hargaTerakhir: Number(selected.hargaTerakhir ?? 0) || null });
+                  }
+                  setItems(current => [...current, ...additions]);
+                  return undefined;
+                }}
+              />
 
               <section className="overflow-visible rounded-[26px] border border-[var(--erp-tone-e3e0e6)] bg-card shadow-[0_8px_30px_rgba(24,53,45,0.045)]">
                 <div className="border-b border-[var(--erp-tone-ebe9ed)] px-5 py-5 sm:px-6">

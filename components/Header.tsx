@@ -128,7 +128,18 @@ type DateFilter = "all" | "today" | "7days" | "30days" | "custom";
 // NOTIFICATION HELPERS
 // =========================================================
 
+// Request baru dari outlet adalah pekerjaan Gudang Pusat, bukan penerimaan outlet.
+function isDeliveryRequestCreatedNotification(item: NotificationItem): boolean {
+  const type = String(item.type ?? "").trim().toUpperCase();
+  if (type === "DELIVERY_REQUEST_CREATED") return true;
+  // Kompatibilitas notifikasi lama yang belum memiliki tipe event khusus.
+  const title = String(item.title ?? "").trim().toLowerCase();
+  return (type === "DELIVERY_REQUEST" || type === "") &&
+    (title.includes("delivery request baru") || title.includes("permintaan delivery baru"));
+}
+
 function isDeliveryNotification(item: NotificationItem): boolean {
+  if (isDeliveryRequestCreatedNotification(item)) return false;
   const type = String(item.type ?? "").trim().toUpperCase();
   const title = String(item.title ?? "").trim().toLowerCase();
   const message = String(item.message ?? item.description ?? "")
@@ -468,6 +479,7 @@ function isPayableNotification(item: NotificationItem): boolean {
 function getNotificationDestination(item: NotificationItem): string | null {
   const link = getNotificationLink(item);
   if (!link) return null;
+  if (isDeliveryRequestCreatedNotification(item)) return "Barang Keluar Pusat";
   if (/^\/outlet\/purchase\/\d+/.test(link)) return "Detail Purchase Outlet";
   if (/^\/purchase\/\d+/.test(link)) return "Detail Purchase Pusat";
   if (link.startsWith("/outlet/barang-masuk")) return "Barang Masuk Outlet";
@@ -476,6 +488,8 @@ function getNotificationDestination(item: NotificationItem): string | null {
 }
 
 function getNotificationLink(item: NotificationItem): string | null {
+  // Berlaku juga untuk notifikasi lama yang tersimpan dengan link outlet.
+  if (isDeliveryRequestCreatedNotification(item)) return "/barang-keluar";
   // Pengingat jatuh tempo membuka detail Purchase sumber (OP ke outlet,
   // PO ke pusat). Notifikasi pembayaran berhasil justru membuka Purchase
   // Payable dan mempertahankan filter payableId dokumen yang dibayar.

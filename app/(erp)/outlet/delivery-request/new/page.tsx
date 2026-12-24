@@ -7,6 +7,8 @@ import {
   type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
+import ChatItemAnalyzer from "../../../../../components/ChatItemAnalyzer";
+
 import {
   ArrowLeft,
   ArrowRight,
@@ -1426,6 +1428,26 @@ export default function DeliveryRequestNewPage() {
                   </div>
                 </div>
               </section>
+
+              <ChatItemAnalyzer
+                products={barangList.map(b => ({
+                  ...b, name: getBarangName(b), code: getBarangCode(b), unit: getUnit(b),
+                }))}
+                disabled={loading || submitting || !barangList.length}
+                onAdd={(rows) => {
+                  const ids = new Set(items.map(i => Number(i.barangId)));
+                  const additions: RequestItem[] = [];
+                  for (const row of rows) {
+                    const b = barangList.find(x => Number(x.id) === row.id);
+                    if (!b || !Number.isFinite(row.qty) || row.qty <= 0) return "Barang atau qty tidak valid.";
+                    if (ids.has(row.id)) return `${getBarangName(b)} sudah ada atau terpilih dua kali. Periksa daftar request.`;
+                    ids.add(row.id);
+                    additions.push({ barangId: b.id, barang: b, qty: row.qty, note: "" });
+                  }
+                  setItems(current => [...current, ...additions]);
+                  return undefined;
+                }}
+              />
 
               {/* BARANG */}
 

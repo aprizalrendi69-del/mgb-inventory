@@ -1289,6 +1289,28 @@ export async function POST(req: NextRequest) {
     }
 
     // ========================================================
+    // Notifikasi internal untuk Admin dan Gudang ketika request baru dibuat.
+    try {
+      const recipients = await prisma.user.findMany({
+        where: { active: true, role: { in: ["ADMIN", "GUDANG"] }, id: { not: user.id } },
+        select: { id: true },
+      });
+      if (recipients.length) {
+        await prisma.notificationEvent.createMany({
+          data: recipients.map((recipient) => ({
+            userId: recipient.id,
+            actorId: user.id,
+            type: "DELIVERY_REQUEST_CREATED",
+            title: "Delivery Request Baru",
+            message: `Delivery Request ${createdRequest.number} dari ${createdRequest.outlet.name} menunggu proses Gudang Pusat.`,
+            link: "/barang-keluar",
+          })),
+        });
+      }
+    } catch (notificationError) {
+      console.error("DELIVERY REQUEST NOTIFICATION ERROR:", notificationError);
+    }
+
     // 15. RESPONSE
     // ========================================================
 

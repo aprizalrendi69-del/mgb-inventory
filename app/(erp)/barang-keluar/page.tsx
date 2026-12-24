@@ -120,6 +120,7 @@ export default function BarangKeluarPage() {
   // =========================================================
 
   const [editingRequest, setEditingRequest] = useState(false);
+  const [editRequestDate, setEditRequestDate] = useState("");
   const [editItems, setEditItems] = useState<any[]>([]);
   const [savingRequestEdit, setSavingRequestEdit] = useState(false);
   const [deletingRequest, setDeletingRequest] = useState(false);
@@ -667,6 +668,7 @@ export default function BarangKeluarPage() {
       return;
     }
 
+    setEditRequestDate(String(requestDetail.requestDate || "").slice(0, 10));
     setEditItems(
       (requestDetail.items || []).map((item: any) => ({
         id: item.id,
@@ -779,6 +781,11 @@ export default function BarangKeluarPage() {
       return;
     }
 
+    if (!editRequestDate) {
+      alert("Tanggal request wajib diisi.");
+      return;
+    }
+
     if (editItems.length === 0) {
       alert("Delivery Request harus memiliki minimal satu barang.");
       return;
@@ -814,6 +821,7 @@ export default function BarangKeluarPage() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
+            requestDate: editRequestDate,
             items: editItems.map((item) => ({
               id: item.id,
               barangId: Number(item.barangId),
@@ -4867,6 +4875,11 @@ export default function BarangKeluarPage() {
                       <div className="rounded-xl border border-[var(--erp-tone-d3cdd8)] bg-card px-3 py-2 text-[11px] font-semibold text-[#41304F] dark:bg-[var(--erp-tone-151218)] dark:border-[var(--erp-tone-3d3742)]">
                         Stock pusat tidak boleh terlewati
                       </div>
+                    </div>
+
+                    <div className="border-b border-border bg-card p-4">
+                      <label htmlFor="central-request-date" className="mb-2 block text-xs font-semibold text-foreground">Tanggal Request</label>
+                      <input id="central-request-date" type="date" value={editRequestDate} onChange={(e) => setEditRequestDate(e.target.value)} disabled={savingRequestEdit} className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground" />
                     </div>
 
                     <div className="overflow-x-auto bg-card dark:bg-[var(--erp-tone-151218)]">
